@@ -17,6 +17,7 @@ const icons={
  rail:'M5 16V5q0-3 7-3t7 3v11q0 2-2 2H7q-2 0-2-2ZM5 6h14M5 12h14M12 6v6M8 15h1m6 0h1M8 18l-3 4m11-4 3 4',
  phone:'M6 4q0-2 2-2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2ZM10 5h4m-3 14h2',
  campus:'M3 21V6l9-4v19M12 8h9v13H2M6 8h2m-2 4h2m-2 4h2m8-5h2m-2 4h2',
+ lab:'M3 4h13v10H3zM7 18h5M9.5 14v4M18 14h4v5h-4zM18 16.5h4',
  city:'M4 10l2-5h12l2 5M3 10h18v8H3zM6 14h2m8 0h2M5 18v2m14-2v2',
  renewable:'M12 21v-9m-1-4L5 5l-3 1 8 5m4-2 4-7-4 2-2 4m2 3 8 4-3-4-5-2M7 21h10',
  turbine:'M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M12 9.5V3q5 1 4 6m-1.5 3H21q-1 5-6 4m-3-1.5V21q-5-1-4-6m1.5-3H3q1-5 6-4',
@@ -76,6 +77,12 @@ const places={
  camera:['카메라','phone','렌즈가 빛을 모으면 이미지 센서가 전기 신호로 바꿉니다. 프로세서가 이 신호로 사진을 만듭니다.','electronics-camera electronics-processor'],
  cell:['배터리 셀','cells','납작한 파우치 셀이 화면과 기판에 전기를 공급합니다. 셀의 내부 구조를 대표적인 파우치형 전지로 살펴보세요.','battery-ncm-pouch battery-stacker'],
  oled:['OLED 화면','phone','이 스마트폰에는 OLED를 씁니다. 다른 스마트폰과 TV, 전광판은 어디에서 빛을 만들고 어떻게 색을 낼까요?','display-oled electronics-phone display-oled-tandem display-lcd display-mini-led display-qd-oled display-led display-micro-led'],
+ spark:['DGX 스파크','lab','큰 AI 모델을 데이터센터가 아닌 책상 위에서 돌리는 컴퓨터입니다. CPU와 GPU가 메모리 128GB를 함께 써서, 모델이 배운 숫자(가중치)가 2,000억 개인 것까지 올립니다. 상자를 열면 팬과 방열 핀, 칩과 메모리까지 따라갈 수 있어요.',
+  'ai-dgx-spark semiconductor-nvme-ssd ai-substrate ai-pcb ai-drmos ai-inductor ai-mlcc ai-tim'],
+ link:['연결 케이블','lab','한 대에 들어가지 않는 모델은 두 대로 나눠 담습니다. 뒤쪽의 빠른 네트워크 단자(QSFP)끼리 짧은 구리 케이블로 잇습니다. 엔비디아가 승인한 선은 40~50cm입니다. 같은 단자에 광모듈을 꽂을 수도 있습니다.','ai-dac ai-optics ai-nic'],
+ mac:['맥 스튜디오','lab','애플이 만든 책상 위 컴퓨터입니다. 스파크처럼 CPU와 GPU가 메모리를 함께 쓰고, 상위 모델(M5 Ultra)은 메모리를 512GB까지 고를 수 있고 속도도 빠릅니다. 대신 엔비디아 GPU용 프로그램(CUDA)은 돌아가지 않습니다. 스파크는 데이터센터용 DGX와 같은 운영 체제와 프로그램을 씁니다.',''],
+ screen:['모니터','lab','화면이 빛을 만드는 방식은 여러 가지입니다. 뒤에서 비추는 LCD와 스스로 빛나는 OLED를 나란히 살펴보세요.','display-lcd display-mini-led display-oled-tandem display-qd-oled'],
+ handset:['스마트폰','phone','책상 위의 또 다른 컴퓨터입니다. 칩 하나가 앱과 그래픽, 카메라 영상을 모두 맡고, 메모리를 함께 쓰는 점은 스파크와 같습니다.','electronics-phone electronics-processor display-oled electronics-camera'],
  hall:['AI 서버실','hall','서버 랙 안에서 GPU가 연산하고, 스위치가 랙 사이로 데이터를 나릅니다. 건물 사이는 광케이블로 잇습니다. 랙을 열면 트레이와 칩까지 따라갈 수 있어요.',
   'ai-rack ai-tray ai-server ai-switch ai-storage semiconductor-cowos semiconductor-hbm semiconductor-hbm4 semiconductor-socamm semiconductor-npu-card ai-enterprise-ssd ai-bbu ai-fiber'],
  cooling:['냉각 설비','cooling','서버에서 나온 열은 냉각수를 따라 이동합니다. 냉각판에서 시작해 건물 밖으로 열을 내보내는 설비까지 살펴보세요.',
@@ -114,6 +121,7 @@ const places={
 const lines={wafers:'fab',electrodes:'cells',assembly:'phone'}
 const themes={
  campus:['데이터센터',[['hall',65,12,87],['cooling',72,-328,50],['grid',-487,-15,62],['storage',469,-35,48],['backup',-138,347,56],['solar',-181,-42,131],['gas',94,280,92]]],
+ lab:['AI 연구실',[['spark',322,10,32],['link',274,-164,14],['mac',101,-13,59],['screen',-86,-150,122],['handset',-328,88,7]]],
  renewable:['전력',[['wind',-145,46,163],['solar',-47,357,32],['inverter',231,355,54],['grid',-277,139,38],['storage',436,258,51],['water',280,-44,47],['tank',585,-36,73],['fuel',346,101,34]]],
  works:['첨단 제조',[['wafers',-297,-190,80],['electrodes',229,-185,68],['assembly',110,267,65]]],
  port:['항만',[['ship',20,265,134],['crane',65,-1,230],['box',115,-266,70],['agv',313,-12,53]]],
@@ -264,6 +272,7 @@ const paths={
  renewable:energy,
  thermal:[['연료','thermal','gasline'],['가스터빈','thermal','gt'],['남은 열 회수','thermal','hrsg'],['증기터빈','thermal','st'],['승압','thermal','step']],
  network:[['송전','network','trunk'],['변전','network','grid'],['저장','network','storage'],['충전','network','charge']],
+ lab:[['개인용','lab','spark'],['기기 간 연결','lab','link'],['데이터센터','campus','hall']],
  works:[['반도체','fab'],['배터리','cells'],['스마트폰','phone']],
  farm:[['파종','farm','planter'],['관개','farm','pivot'],['수확','farm','combine']],
  dam:[['수압관','dam','pipe'],['수차','dam','runner'],['발전기','dam','dynamo']],
@@ -275,7 +284,7 @@ const paths={
  lng:[['LNG선','lng','carrier'],['하역암','lng','unloader'],['저장','lng','terminaltank'],['기화','lng','regas']],
  port:[['선박','port','ship'],['크레인','port','crane'],['운반차','port','agv'],['야드','port','box']],
  rail:[['변전소','rail','grid'],['집전','rail','wire'],['전력 변환','rail','traction'],['대차','rail','bogie']],
- phone:[['칩 제조','fab','euv'],['기판 조립','phone','smt'],['완제품','phone','phone']],
+ phone:[['칩 제조','fab','euv'],['기판 조립','phone','smt'],['스마트폰','phone','phone']],
 
 }
 function showPath(){
@@ -315,6 +324,11 @@ function showDetail(id){
  if(id==='step')next=link('전기가 지나가는 전력망',route('network','trunk'))
  if(id==='trunk')next=link('전압을 낮추는 변전소',route('network','grid'))
  if(id==='grid'&&active!=='network')next=link('전력망에서 하는 일 보기',route('network','grid'))
+ if(id==='spark')next=link('데이터센터에서는 무엇이 다를까?',route('campus','hall'))
+ if(id==='mac')next=link('같은 방식의 DGX 스파크 열어 보기','ai-dgx-spark.html')
+ if(id==='link')next=link('서버실의 랙 사이 연결',route('campus','hall'))
+ if(id==='screen')next=link('디스플레이 7종 비교','compare.html#display')
+ if(id==='handset')next=link('스마트폰 생산라인',route('phone','phone'))
  if(id==='euv')next=link('EUV 빛의 경로 따라가기','ai-euv.html#light')
  if(id==='oled')next=link('디스플레이 7종 비교','compare.html#display')
  if(id==='solar')next=link('태양전지 세 가지 비교','compare.html#solar')+next
@@ -336,14 +350,16 @@ function showDetail(id){
  if(globeKey)next+=link('관련 무역 흐름 · 지구본','#globe/'+globeKey)
  if(processStep)next=link('디램 공정 따라가기 · DDR5와 HBM','memory-process.html#'+processStep)+next
  const products=items.split(' ').filter(Boolean).map(k=>objects.get(k))
- const missing={trunk:'송전 철탑'}[id]
+ const missing={trunk:'송전 철탑',mac:'맥 스튜디오'}[id]
+ // 같은 쓰임의 두 컴퓨터를 숫자로 견준다. 근거는 data/pages/spark/refs.json (사양은 엔비디아와 애플, 가격은 보도)
+ const versus=['spark','mac'].includes(id)?'<h3>개인용 AI 컴퓨터 비교</h3><table class="versus"><tr><th></th><th>DGX 스파크</th><th>맥 스튜디오<br>M5 Ultra</th></tr>'+[['통합 메모리','128GB','96~512GB'],['메모리 속도 (1초)','273GB','1,200GB'],['기기 간 연결 (1초)','25GB','10GB'],['미국 판매가','6,950달러<br>(SSD 4TB)','5,499달러부터<br>(96GB, SSD 1TB)']].map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table><small>통합 메모리는 CPU와 GPU가 함께 쓰는 메모리입니다. 메모리가 크면 더 큰 모델을 올리고, 빠르면 답이 빨리 나옵니다. 기기 간 연결은 선 하나, 한 방향 기준이며, 스파크는 단자 둘을 합쳐도 25GB입니다. 사양은 엔비디아와 애플의 자료(최대), 가격은 2026년 8월과 10월 보도 기준입니다.</small>':''
  if(ship&&membraneShip)[products[0],products[1]]=[products[1],products[0]]
  const types=ship?`<div class="ship-style" role="group" aria-label="풍경 속 LNG선 형식"><button data-tank="moss" aria-pressed="${!membraneShip}">모스형</button><button data-tank="membrane" aria-pressed="${membraneShip}">멤브레인형</button></div>`:''
  const suppliers=[...new Set(products.map(p=>p.suppliers).filter(Boolean))]
  inside.innerHTML='<div class="drawer-top">'+(groupOf(active)?viewGroups[groupOf(active)][0]+' · '+viewGroups[groupOf(active)][1][active]:views[active][0])+'<button aria-label="상세 닫기">×</button></div>'+
-  '<h2>'+name+'</h2>'+types+'<p>'+desc+'</p>'+next+'<h3>제품과 부품 구조도</h3>'+(missing?'<small class="missing">'+missing+' 구조도는 아직 없습니다.</small>':'')+
+  '<h2>'+name+'</h2>'+types+'<p>'+desc+'</p>'+next+versus+'<h3>제품과 부품 구조도</h3>'+(missing?'<small class="missing">'+missing+' 구조도는 아직 없습니다.</small>':'')+
   products.map((item,i)=>(id==='oled'&&i===2?'<h3>다른 화면 방식 살펴보기</h3>':'')+productCard(item)).join('')+
-  (suppliers.length?'<h3>공급망 관련 기업 예시</h3><ul>'+suppliers.map(v=>'<li>'+v+'</li>').join('')+'</ul><small>제품군별 예시이며 개별 납품 관계는 확인이 필요합니다.</small>':'')+
+  (suppliers.length?'<h3>공급망 관련 기업 예시</h3>'+(id==='spark'?'<small>맨 위 항목(엔비디아부터 델타까지)은 회사 자료와 분해 사진으로 확인한 회사입니다. 나머지 항목은 부품군의 예시이며, 이 제품에 납품한다는 뜻이 아닙니다.</small>':'')+'<ul>'+suppliers.map(v=>'<li>'+v+'</li>').join('')+'</ul>'+(id==='spark'?'':'<small>제품군별 예시이며 개별 납품 관계는 확인이 필요합니다.</small>'):'')+
   (ship?link('컨테이너선과 비교하기',route('port','ship')):'')+
   (id==='ev'?link('배터리 셀 비교','compare.html#battery-cell'):'')
  if(ship)for(const button of inside.querySelectorAll('[data-tank]'))button.onclick=()=>{
@@ -386,7 +402,8 @@ function makeScene(key){
    button.pos=z===undefined?[x,y]:landscape.project(x,y,z)
    pins.appendChild(button)
  }
- panX=panY=0;zoom=1
+ // 폰에서는 책상의 가운데보다 스파크 쪽을 먼저 보인다
+ panX=compact()&&key==='lab'?-88:0;panY=0;zoom=1
 }
 function position(){
  if(scenes.hidden)return
@@ -395,7 +412,7 @@ function position(){
  // 주변을 덜어 낸 풍경은 설비 전체가 아래 메뉴 위에 들어오게 맞춘다
  const whole=!compact()&&{campus:[1610,880],renewable:[1610,1010],thermal:[1500,960],network:[1560,1060]}[active]
  const lift=whole?{campus:24,thermal:0,network:-10}[active]??58:0
- const base=whole?Math.max(w/2500,h/1700,Math.min(w/whole[0],(h-100)/whole[1])):Math.max(w/2500,h/1700,framing,Math.min((subjects[active]||active==='works'||harborViews.has(active)) ? .49 : .61,h/1100))
+ const base=whole?Math.max(w/2500,h/1700,Math.min(w/whole[0],(h-100)/whole[1])):Math.max(w/2500,h/1700,framing,Math.min((subjects[active]||active==='works'||active==='lab'||harborViews.has(active)) ? .49 : .61,h/1100))
  // 폰에서는 서버동과 충전소의 차 두 대가 잘리지 않는 크기로 시작한다
  scale=(compact()&&active==='campus'?Math.max(h/1700,w/850):base)*zoom
  const chosen=[...pins.children].find(b=>b.dataset.id===selected)

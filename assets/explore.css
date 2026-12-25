@@ -130,7 +130,7 @@ html[data-theme=dark] #world{filter:brightness(.7) saturate(.83) hue-rotate(10de
 #themeGrid svg{width:26px;height:26px;color:var(--accent)}
 #inside ul{padding:0;list-style:none;line-height:1.6;margin:6px 0}
 #inside li{margin-bottom:5px}
-#inside small{color:var(--ink2)}
+#inside small{color:var(--ink2);word-break:keep-all}
 @media(max-width:1320px){
  .places a,#showThemes{font-size:12px;flex-direction:column;justify-content:center;gap:5px}
  .places a{height:52px;padding:0 10px}
@@ -236,3 +236,9 @@ html[data-theme=dark] .place.edge{background:#262b32e6;color:#c3ccd6;box-shadow:
 @media(max-width:560px){#lessons{padding:20px 14px 40px}#lessons ol{grid-template-columns:1fr;gap:10px}#lessons .ld{margin-bottom:22px}.lj{margin:-8px 0 20px;gap:6px}.lj button{height:36px;padding:0 12px}#lessons section+section{margin-top:26px}
   #lessons a{display:grid;grid-template-columns:124px 1fr;grid-template-rows:auto auto 1fr}#lessons img{grid-row:1/4;height:100%;object-fit:contain;border:0;border-right:1px solid var(--bd)}
   #lessons b,#lessons small,#lessons p{margin-inline:12px}#lessons b{margin-top:11px;font-size:15px}#lessons p{margin-top:6px;margin-bottom:12px;font-size:13px;line-height:1.5}}
+/* 책상 위 AI 컴퓨터 비교 */
+#inside .versus{width:100%;border-collapse:collapse;font-size:12.5px;margin:0 0 8px}
+#inside .versus th{font-weight:500;text-align:left;color:var(--ink2,#6b7785);padding:7px 0;vertical-align:top}
+#inside .versus tr:first-child th{font-weight:700;color:inherit;text-align:right;line-height:1.35}
+#inside .versus td{text-align:right;font-weight:600;padding:7px 0;vertical-align:top}
+#inside .versus tr+tr>*{border-top:1px solid #8a97a433}

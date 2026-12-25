@@ -1095,6 +1095,57 @@ const landscape = (() => {
       box(-38,357,54,18,82,19,snow)+box(-54,349,17,34,82,21,mint))
     return s+operator(289,282,blue,1.89)+operator(-313,109,mint,1.8)+operator(400,-24,blue,1.79)
   }
+  // 개발자의 책상. 다른 풍경보다 가깝게 본다(1칸 = 약 1.6mm). 스파크 한 대가 94칸 = 15cm 다
+  function lab(){
+    const gold=['#e9dcbc','#d2be96','#ab966e'],desk=['#fbfdff','#d5e1ea','#a9bfcf'],face=(y,cx,cz,r,c,k=1)=>polygon(c,...Array.from({length:20},(_,i)=>[cx+r*k*Math.cos(i*Math.PI/10),y,cz+r*Math.sin(i*Math.PI/10)]))
+    let s=geometryBackground('#cfdee8')+'<defs><pattern id="metalFoam" width="7" height="7.4" patternUnits="userSpaceOnUse"><path d="M0 0H7V7.4H0Z" fill="#c2ad82"/><ellipse cx="1.7" cy="1.6" rx="1.5" ry="1.2" fill="#4d412c"/><ellipse cx="5.1" cy="2.9" rx="1.4" ry="1.5" fill="#5d4f37"/><ellipse cx="2.3" cy="5.2" rx="1.7" ry="1.4" fill="#43382a"/><ellipse cx="6.1" cy="6.3" rx="1" ry=".9" fill="#5d4f37"/></pattern></defs>'
+    // 방: 벽, 창, 화이트보드
+    s+=top(-1340,-352,2680,1700,-190,'#dbe6ed')+repeat(9,i=>line('#cbd9e3',1.5,[-1340,-200+i*170,-190],[1340,-200+i*170,-190]))+repeat(16,i=>line('#cbd9e3',1.5,[-1300+i*170,-352,-190],[-1300+i*170,1340,-190]))
+    s+=box(-1340,-372,2680,20,-190,470,snow)+front(-1340,-352,2680,-190,16,steel[1])
+    s+=repeat(3,i=>front(-452+i*176,-351,160,-6,214,'#b5c8d6')+front(-444+i*176,-351,144,2,198,'#bfe4f0')+polygon('#dff3f9',[-430+i*176,-351,2],[-388+i*176,-351,2],[-318+i*176,-351,200],[-360+i*176,-351,200])+front(-374+i*176,-351,4,2,198,'#e9f2f7'))
+    s+=front(150,-351,330,-36,206,'#9db3c4')+front(156,-351,318,-30,194,'#ffffff')+
+      repeat(3,i=>front(182+i*96,-351,62,92,34,[blue[0],mint[0],sun[0]][i])+front(188+i*96,-351,40,112,5,'#ffffffcc')+front(188+i*96,-351,28,101,4,'#ffffff99'))+
+      repeat(2,i=>line('#5b7688',3,[246+i*96,-351,109],[275+i*96,-351,109])+polygon('#5b7688',[279+i*96,-351,109],[270+i*96,-351,114],[270+i*96,-351,104]))+
+      line('#e0672f',4,[186,-351,22],[226,-351,30],[262,-351,26],[302,-351,48],[340,-351,56],[380,-351,72],[436,-351,78])+line('#5b7688',2.5,[182,-351,84],[182,-351,4],[446,-351,4])+box(156,-352,318,7,-40,5,steel)
+    // 책상
+    s+=polygon('#183e6026',[-392,-190,-190],[500,-190,-190],[500,330,-190],[-392,330,-190])
+    for(const [x,y] of [[402,-222],[-422,218],[402,218]])s+=box(x,y,22,22,-190,168,slate)
+    s+=box(-430,-230,860,480,-22,22,desk)
+    // 스탠드와 화분
+    s+=at(-372,-166,0,ellipse(-5,5,34,16.5,'#183e602f'))+cyl(-372,-166,30,0,6,'#7f98ac','#4d6980')+line('#4d6980',7,[-372,-166,6],[-398,-166,112],[-338,-138,178])+line('#8ea6b8',2,[-374,-166,6],[-400,-166,112])+
+      at(-334,-136,176,'<path d="M-9 -8L9 -12 34 20Q12 38 -20 32Z" fill="#2ba597"/><path d="M-9 -8L0 -10 2 34Q-10 36 -20 32Z" fill="#53cbb9"/><ellipse cx="8" cy="26" rx="27" ry="8.5" transform="rotate(-11 8 26)" fill="#fff3cd"/>')
+    s+=at(384,-196,0,ellipse(-8,6,26,13,'#183e602f'))+cyl(384,-196,21,0,34,'#8a6a50','#e6edf2')+at(384,-196,36,repeat(9,i=>'<path transform="rotate('+(-76+i*19)+')" d="M0 2Q-11 -24 0 -'+(52+i%3*9)+'Q11 -24 0 2Z" fill="'+['#2c8d78','#49b493','#7fd1a5'][i%3]+'"/>'))
+    // 모니터
+    s+=area('screen',shade(-122,-198,124,74,5)+box(-122,-198,124,74,0,5,steel)+box(-74,-178,28,12,5,60,slate)+box(-250,-164,380,14,30,182,dark)+front(-243,-150,366,37,168,'#10283d')+
+      front(-243,-150,74,37,168,'#17364f')+repeat(7,i=>front(-235,-150,[44,56,38,50,56,34,48][i],184-i*19,6,i===1?'#5cd1bf':'#48708f'))+
+      repeat(9,i=>front(-158+[0,10,20,20,30,20,10,0,0][i],-150,[62,84,58,96,70,88,42,74,30][i],184-i*16,6,['#5d9fff','#d5e6f2','#ffd269','#d5e6f2','#5cd1bf','#d5e6f2','#ffae3a','#5d9fff','#d5e6f2'][i]))+
+      front(-26,-150,140,118,78,'#1b3f5c')+[[0,3],[1,4],[2,3]].map(([c,n],j,a)=>repeat(n,i=>(a[j+1]?repeat(a[j+1][1],k=>line('#3f6f8f',1.2,[-2+j*46,-150,157+(i-(n-1)/2)*18],[-2+(j+1)*46,-150,157+(k-(a[j+1][1]-1)/2)*18])):''))).join('')+
+      [[0,3],[1,4],[2,3]].map(([c,n],j)=>repeat(n,i=>face(-150,-2+j*46,157+(i-(n-1)/2)*18,5.4,[blue[0],mint[0],sun[0]][j]))).join('')+
+      front(-26,-150,140,48,60,'#1b3f5c')+repeat(12,i=>front(-18+i*10.6,-150,7,54,[12,20,17,28,25,34,30,41,38,46,42,48][i],i>8?'#5cd1bf':'#3f86c9')))
+    // 스파크 두 대와 둘을 잇는 케이블. 뒤쪽 단자에 꽂으므로 상자 뒤로 돌아 나간다
+    s+=line('#93a7b6',3,[272,-60,8],[272,-120,2],[288,-228,0])+line('#93a7b6',3,[392,-60,8],[396,-130,2],[405,-228,0])
+    const loop=[[214,-60,14],...Array.from({length:21},(_,i)=>[274-60*Math.cos(i*Math.PI/20),-106-58*Math.sin(i*Math.PI/20),13-2*Math.sin(i*Math.PI/20)]),[334,-60,14]]
+    s+=area('link',line('#183e6030',10,...loop.map(([x,y])=>[x+4,y+4,0]))+line('#1f3346',9,...loop)+line('#57728a',2.4,...loop.map(([x,y,z])=>[x,y,z+3]))+[214,334].map(x=>box(x-12,-92,24,30,8,13,steel)+top(x-5,-90,10,22,21.2,'#5d9fff')).join(''))
+    // 맥 스튜디오. 스파크와 같은 비율로 그린다(19.7 × 19.7 × 9.5cm → 123 × 123 × 59칸). 네 모서리가 둥글어 면마다 밝기를 잇는다
+    const studio=(x,y,w,r,h)=>{
+      const ring=(k,z)=>[[1,-1,-90],[1,1,0],[-1,1,90],[-1,-1,180]].flatMap(([a,b,t])=>Array.from({length:13},(_,i)=>{const u=(t+7.5*i)*Math.PI/180,q=r-k;return[x+w/2+a*(w/2-r)+q*Math.cos(u),y+w/2+b*(w/2-r)+q*Math.sin(u),z,u]}))
+      const wall=(k,lo,hi,tone)=>{const a=ring(k,lo);return a.map((p,i)=>{const q=a[(i+1)%a.length],t=i%13===12?p[3]:(p[3]+q[3])/2,nx=Math.cos(t),ny=Math.sin(t);if(nx+ny<=.02)return'';const f=.845+.085*(ny-nx);const c='rgb('+tone.map(c=>Math.round(c*f)).join(',')+')';return polygon(c+'" stroke="'+c+'" stroke-width=".7',p.slice(0,3),q.slice(0,3),[q[0],q[1],hi],[p[0],p[1],hi])}).join('')}
+      const f=y+w,slot=(u,wd,z,ht)=>front(x+u,f,wd,z,ht,'#3d4852')
+      return polygon('#183e602f',...ring(0,0).map(([a,b,,t])=>Math.cos(t)*.19+Math.sin(t)*.48>0?[a+h*.19,b+h*.48,0]:[a,b,0]))+wall(5,0,4,[70,80,92])+wall(0,4,h,[226,232,238])+polygon('#f1f4f7',...ring(0,h).map(p=>p.slice(0,3)))+polygon('#ffffff',...ring(3,h+.1).map(p=>p.slice(0,3)))+polygon('#e6ebf0',...ring(4.4,h+.2).map(p=>p.slice(0,3)))+
+        slot(30,8,16,3)+slot(44,8,16,3)+slot(58,17,16.4,2.2)+front(x+w-32,f,2.4,16.4,2.4,'#ffffff')
+    }
+    s+=area('mac',studio(40,-75,123,23,59))
+    const spark=x=>shade(x,-60,94,94,32)+box(x+9,-51,76,76,0,3,['#8f7d5c','#8f7d5c','#6f6047'])+box(x,-60,94,94,3,29,gold)+top(x+1.6,-60,90.8,3,32.1,'url(#metalFoam)')+top(x+1.6,31,90.8,3,32.1,'url(#metalFoam)')+front(x+1.8,34,90.4,3,29,'url(#metalFoam)')+
+      [5,74.4].map((a,i)=>front(x+a,34,14.6,6,23,gold[0])+front(x+a+(i?7.6:2.6),34,4.4,9.4,16,'#33291b')).join('')+polygon('#ffffff55',[x+30,-57,32.1],[x+54,-57,32.1],[x+30,31,32.1],[x+6,31,32.1])
+    s+=area('spark',spark(190)+spark(310))
+    // 머그, 자판, 마우스, 전화기, 공책
+    s+=at(-300,-66,0,ellipse(-10,7,31,15,'#183e602f'))+cyl(-300,-66,25,0,50,'#f3f8fb','#fdfefe')+at(-300,-66,50,ellipse(0,0,20.5,9.4,'#6a4731')+ellipse(-3,-1,12,4.6,'#7d5740'))+at(-300,-66,26,'<path d="M24 -15q19 -2 17 13t-19 13" fill="none" stroke="#dfe9f0" stroke-width="7"/>')
+    s+=shade(-214,66,236,84,9)+box(-214,66,236,84,0,8,steel)+repeat(5,r=>repeat(r===4?7:14,k=>r===4?top(-208+[0,19,38,57,136,155,174][k],134,k===3?76:16,12.5,8.2,'#ffffff'):top(-208+k*16.1,71+r*15.6,13.6,12.6,8.2,k===13&&r<3||!k&&r?'#c6d6e2':'#ffffff')))
+    s+=at(76,104,0,ellipse(-6,5,33,17,'#183e602f')+ellipse(0,-3,30,16,'#a9bfcf')+ellipse(0,-9,29,15,'#ffffff')+'<path d="M-1 -23.6L15 -17 4 -11.6" fill="none" stroke="#9db3c4" stroke-width="2"/>')
+    s+=area('handset',shade(-352,40,48,96,6)+box(-352,40,48,96,0,6,dark)+top(-349,43,42,90,6.2,'#2f7be0')+polygon('#4d95f2',[-349,43,6.3],[-307,43,6.3],[-349,100,6.3])+repeat(12,i=>top(-344+i%4*9.2,86+Math.floor(i/4)*12,6.6,8.6,6.5,['#fff','#ffd269','#5cd1bf','#fb8b63'][(i*3+Math.floor(i/4))%4]))+top(-341,54,26,5,6.5,'#ffffffcc'))
+    s+=shade(-196,176,164,60,7)+box(-196,176,164,60,0,7,mint)+top(-192,178,156,55,7.4,'#fdfefe')+line('#cddae3',1.4,[-114,178,7.6],[-114,233,7.6])+repeat(5,i=>line('#b9cad6',1.6,[-184,186+i*9.6,7.6],[-184+[52,60,44,58,36][i],186+i*9.6,7.6]))+repeat(3,i=>top(-104+i*22,192+i%2*14,15,12,7.7,[blue[0],mint[0],sun[0]][i]))+line('#5b7688',1.6,[-89,198,7.8],[-82,212,7.8])+line('#5b7688',1.6,[-67,212,7.8],[-60,198,7.8])+line('#e0672f',5,[-22,186,4],[14,232,4])+line('#ffd3bf',1.4,[-22,185,6],[14,231,6])
+    return s
+  }
   function dam(){
     let s=geometryBackground('#6bbdcf')+gradient('wall','#f2ede1','#b1c2cc','#687f92')+
       gradient('lake','#8ecfd7','#3696ab')+rect(-450,-400,2500,960,'url(#lake)')+
@@ -1300,7 +1351,7 @@ const landscape = (() => {
   const layered=['campus','renewable','thermal','network','port','lng','rail','farm']
   function draw(id,membrane=false,quiet=false,layers=false) {
     const illustration={works,fab,cells:cellLine,phone:phoneLine,port:harbor,lng:()=>lngTerminal(membrane),rail:railway,
-      renewable:renewables,thermal,network,campus:()=>district()+campus(),orbit,ocean,farm,dam,clinic}[id]
+      renewable:renewables,thermal,network,campus:()=>district()+campus(),orbit,ocean,farm,dam,clinic,lab}[id]
     calm=quiet
     standing=quiet&&layered.includes(id)?[]:null
     const flat=illustration(),items=standing&&inDepth(standing)
