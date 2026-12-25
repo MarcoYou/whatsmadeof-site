@@ -102,6 +102,8 @@ function builder(bodies,part){
   disc(ax,a,u,v,r,c,o){B.flat(ax,a,ringUV(u,v,r,o&&o.n||Math.max(8,Math.min(32,Math.round(8+r*2)))),c,o);},
   /* 선: 여러 가닥을 한 묶음으로. 면 위의 무늬에 쓴다 */
   lines(list,w,op,c){list.forEach(q=>{for(let i=0;i<q.length-1;i++)body(true,()=>cur.items.push({k:'l',p:[T(q[i]),T(q[i+1])].map(p=>add3(p,[.03,.03,.03])),w:w||.5,op:op==null?.5:op,c:c||INK}));});},
+  /* 촘촘한 선 무늬를 한 획으로: 타일의 이음선처럼 수천 가닥이어도 도형은 하나다. 자르지 않으므로 바탕 면보다 늘 앞에 놓이게 무리를 따로 떼어 준다 */
+  hatch(list,w,op,c){const L=list.map(q=>q.map(T)),A=L.flat();if(!A.length)return;const lo=[0,1,2].map(k=>Math.min(...A.map(p=>p[k]))),hi=[0,1,2].map(k=>Math.max(...A.map(p=>p[k])));body(true,()=>cur.items.push({k:'u',at:mul3(add3(lo,hi),.5),r:.01,pts:[lo,hi],draw:g=>el('path',{d:L.map(q=>'M'+q.map(p=>fmt(PP(p))).join('L')).join(''),fill:'none',stroke:c||INK,'stroke-width':w||.5,'stroke-opacity':op==null?.5:op,'stroke-linejoin':'round',class:'ln'},g)}));},
   /* 공: 솔더볼, 구슬 */
   ball(x,y,z,r,c){const p=T([x,y,z]);body(true,()=>cur.items.push({k:'u',at:p,r,draw:g=>{const q=PP(p);el('circle',{cx:q[0].toFixed(1),cy:q[1].toFixed(1),r:(r*1.12).toFixed(2),fill:ballFill(c),class:'ball'},g);}}));},
   /* 짧은 핀·볼트 하나 */
@@ -216,7 +218,7 @@ function paintItems(g,items){for(const G of gather(items)){const t=G.items[0];
 /* ── 층과 부품 ── */
 const LAYERS=PAGE.layers.map(L=>({name:L.name,tip:L.tip,ex:L.ex,gs:[],subs:L.parts.map(p=>({name:p.name,spec:p.spec,sw:p.c,frags:[]}))}));
 const partOf={};LAYERS.forEach((L,li)=>L.subs.forEach((s,si)=>{if(partOf[s.name])throw Error('부품 이름이 겹칩니다: '+s.name);partOf[s.name]={L,s,li,si};}));
-const DETAIL={},BOD={ex:[],asm:[]},drawnP={};let ground=null,dual=false;
+const DETAIL={},BOD={ex:[],asm:[]},drawnP={};let ground=null,aside=null,dual=false;
 /* 부품 그리기: part(이름, b=>{…}) 두 모습이 같을 때 · part(이름,{asm:b=>…, ex:b=>…}) 조립(실제 비율)과 분해(두께 과장)가 다를 때 */
 const part=(name,f)=>{const q=partOf[name];if(!q)throw Error('page.mjs 에 없는 부품입니다: '+name);drawnP[name]=1;const two=typeof f!=='function';if(two)dual=true;[['ex',two?f.ex:f],['asm',two?f.asm:f]].forEach(([k,fn])=>{if(fn)fn(builder(BOD[k],q));});};
 const detail=(key,f)=>{if(!PAGE.detail[key])throw Error('page.mjs 에 없는 상세도입니다: '+key);DETAIL[key]=f;};
@@ -244,7 +246,7 @@ const arrow=(A,p,col,w)=>arrowP(A,p.map(a=>A.F('L',a[0],a[1])),col,w);
 /* x 방향으로 누운 원통, 위에서 본 원, 단면을 x 로 늘인 기둥 */
 function dcylx(A,x0,x1,y,z,r,fill){const R=x=>ringP(0,0,1,32).map(([c,s])=>A.Q(x,y+r*c,z+r*s)),h=hull(R(x0).concat(R(x1)));A.poly(h,shade(fill,.86));A.poly(h,'url(#gC)',{stroke:'none'});A.poly(R(x1),shade(fill,1.08));}
 function dprism(A,prof,x0,x1,fill){const n=prof.length;for(let i=0;i<n;i++){const p=prof[i],q=prof[(i+1)%n],ny=q[1]-p[1],nz=-(q[0]-p[0]);if(ny+nz<=0)continue;A.poly([A.Q(x0,p[0],p[1]),A.Q(x1,p[0],p[1]),A.Q(x1,q[0],q[1]),A.Q(x0,q[0],q[1])],shade(fill,nz>ny?1.04:.8));}A.poly(prof.map(p=>A.Q(x1,p[0],p[1])),shade(fill,.92));}
-PAGE.draw({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground:(...a)=>{(ground||(ground=[])).push(a);}});
+PAGE.draw({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground:(...a)=>{(ground||(ground=[])).push(a);},aside:(o,f)=>{aside={...o,f};}});
 for(const n in partOf)if(!drawnP[n])throw Error('그리지 않은 부품입니다: '+n);
 for(const k in PAGE.detail)if(!DETAIL[k])throw Error('그리지 않은 상세도입니다: '+k);
 
@@ -254,6 +256,9 @@ const ORDER={ex:[],asm:[]};
 if(ground){const g=el('g',{id:'gnd','pointer-events':'none'},stack),df=svg.querySelector('defs'),w={shC:[11,.2,'#151a22'],shA:[6,.34,'#151a22'],shB:[1.6,.5,'#0e1218']},q={shC:[],shA:[],shB:[]};
  for(const[a,b,c,d,z,o]of ground){const f=(u,v,s,t)=>[P(u,s,z),P(v,s,z),P(v,t,z),P(u,t,z)];if(o==='air')q.shC.push(f(a,b,c,d));else{q.shA.push(f(a+6,b+10,c+8,d+13));q.shB.push(f(a+1,b+3,c+1,d+4));}}
  for(const id in w){const[r,op,fill]=w[id],p=q[id].flat();if(!p.length)continue;const xs=p.map(t=>t[0]),ys=p.map(t=>t[1]),x=Math.min(...xs)-3*r,y=Math.min(...ys)-3*r;el('feGaussianBlur',{stdDeviation:r},el('filter',{id,filterUnits:'userSpaceOnUse',x,y,width:Math.max(...xs)+3*r-x,height:Math.max(...ys)+3*r-y},df));const G=el('g',{opacity:op,filter:'url(#'+id+')'},g);q[id].forEach(t=>el('polygon',{points:pt(t),fill},G));}}
+/* 곁그림: 본 그림 옆 빈자리에 두는 작은 전체 모습. 부품이 아니라 층 목록에 없고, 늘 맨 뒤에 놓인다. 누르면 o.part 를 고르고 상세도 o.d 를 연다. o.ex 는 분해했을 때 옮길 화면 거리, o.text 는 [가로, 세로, 글, 꼴] */
+let asideG=null;if(aside){const B=[],q=partOf[aside.part];if(!q)throw Error('page.mjs 에 없는 부품입니다: '+aside.part);if(!DETAIL[aside.d])throw Error('그리지 않은 상세도입니다: '+aside.d);asideG=el('g',{id:'aside'},stack);aside.f(builder(B,q));fragments(sortBodies(B)).forEach(f=>paintItems(asideG,f.items));(aside.text||[]).forEach(([x,y,t,k],i,a)=>{el('text',{x,y,dy:((i-a.length+1)*1.22).toFixed(2)+'em',class:k||''},asideG).textContent=t;});
+ asideG.addEventListener('mouseenter',()=>tip(aside.name,aside.spec));asideG.addEventListener('mouseleave',()=>resetTip());asideG.addEventListener('click',e=>{e.stopPropagation();select(0,-2);});}
 const SEQ=[];
 (dual?['ex','asm']:['ex']).forEach(k=>{const F=fragments(sortBodies(BOD[k]));F.forEach((f,i)=>{const{L,s,li,si}=f.part,w=el('g',{class:'layer'+(dual?k==='ex'?' o-ex':' o-asm':'')},stack),g=el('g',{class:'sub'},w);paintItems(g,f.items);L.gs.push(w);s.frags.push(g);f.g=g;f.w=w;g.addEventListener('mouseenter',()=>{tip(s.name,s.spec);hoverBox(s.g,s.name);});g.addEventListener('mouseleave',()=>{resetTip();hoverBox(null);});g.addEventListener('click',e=>{e.stopPropagation();select(li+1,state.sel===li+1?si:-1);});SEQ.push({w,li,i:SEQ.length,k});});
  F.slice().sort((a,b)=>b.ar-a.ar).forEach(f=>{const s=f.part.s;if(!s.g){s.g=f.g;}});});
@@ -281,7 +286,7 @@ function layout(){
  if(go||MV.ex!==state.ex||!MV.mv){clearTimeout(MV.o);/* 움직이는 도중에 다시 누르면 지금 있는 자리에서 잇는다 */const now=LAY.map(g=>{if(!go||!MV.mv||!globalThis.DOMMatrix)return[0,0];const m=new DOMMatrix(getComputedStyle(g).transform);return[m.e,m.f];});MV.mv=go;arrange(state.ex||go?'ex':'asm');LAY.forEach((g,li)=>{g.style.transition=go?'none':'';g.style.transform=go?'translate('+(MV.at[li][0]-at[li][0]+now[li][0]).toFixed(1)+'px,'+(MV.at[li][1]-at[li][1]+now[li][1]).toFixed(1)+'px)':'';});}
  LAYERS.forEach((L,li)=>{const tr='translate('+at[li][0].toFixed(1)+'px,'+at[li][1].toFixed(1)+'px)';L.subs.forEach(s=>s.frags.forEach(g=>g.style.transform=tr));L.gs.forEach(w=>w.classList.toggle('on',state.sel===li+1));LAY[li].classList.toggle('on',state.sel===li+1);});
  if(go){stack.getBoundingClientRect();LAY.forEach(g=>{g.style.transition='';g.style.transform='';});MV.o=setTimeout(()=>{MV.mv=false;if(!state.ex)arrange('asm');},600);}
- MV.ex=state.ex;MV.at=at;
+ MV.ex=state.ex;MV.at=at;if(asideG)asideG.style.transform=state.ex&&aside.ex?'translate('+aside.ex.map(v=>v+'px').join(',')+')':'';
  svg.classList.toggle('col',!state.ex);svg.setAttribute('viewBox',viewOf(state.ex?'ex':'asm'));
  svg.classList.toggle('dim',state.sel>0);svg.classList.toggle('asm',!state.ex);{const g=document.getElementById('gnd');if(g&&g.style)g.style.opacity=state.ex||state.sel?0:1;}
  document.getElementById('bEx').classList.toggle('on',state.ex);document.getElementById('bCo').classList.toggle('on',!state.ex);
@@ -291,7 +296,7 @@ function layout(){
  resetTip();renderTree();showPanel();renderDetail();first=false;
  selBox(null);clearTimeout(layout.t);layout.t=setTimeout(drawSel,760);
 }
-function select(n,si){if(n!==state.sel){const v=document.querySelector('.right');if(v)v.scrollTop=0;}state.sel=n;state.sub=n?si:-1;layout();if(state.zoom>1)pivot();}
+function select(n,si){if(n!==state.sel){const v=document.querySelector('.right');if(v)v.scrollTop=0;}state.sel=n;state.sub=n||si===-2?si:-1;layout();if(state.zoom>1)pivot();}
 
 /* selection overlay */
 function svgRect(node){if(node.gs)return unite(node.gs.filter(w=>w.firstChild).map(w=>rect1(w.firstChild)));if(node.frags)return unite(node.frags.map(rect1));return rect1(node);}
@@ -351,9 +356,9 @@ function wrap(s,n){const out=[];let line='';s.split(' ').forEach(w=>{if((line+' 
 const DH={list:[],i:0,sig:'',s:null};
 const f2p=document.getElementById('f2p'),f2f=document.getElementById('f2f');
 function renderDetail(){
- if(!state.sel||state.sub<0){cv.classList.remove('split');DH.sig='';const c=document.getElementById('ci');if(c)c.style.display='none';return;}
- const s=LAYERS[state.sel-1].subs[state.sub],sig=state.sel+':'+state.sub;
- if(sig!==DH.sig){DH.sig=sig;DH.s=s;{const c=document.getElementById('ci');if(c)c.style.display='none';}DH.list=[DKEY[s.name]||'clone'];DH.i=0;}
+ const as=aside&&!state.sel&&state.sub===-2;if(!as&&(!state.sel||state.sub<0)){cv.classList.remove('split');DH.sig='';const c=document.getElementById('ci');if(c)c.style.display='none';return;}
+ const s=as?aside:LAYERS[state.sel-1].subs[state.sub],sig=state.sel+':'+state.sub;
+ if(sig!==DH.sig){DH.sig=sig;DH.s=s;{const c=document.getElementById('ci');if(c)c.style.display='none';}DH.list=[as?aside.d:DKEY[s.name]||'clone'];DH.i=0;}
  {const was=cv.classList.contains('split');cv.classList.add('split');drawDetail();if(!was&&matchMedia('(max-width:1180px)').matches)setTimeout(()=>document.getElementById('frame2').scrollIntoView({behavior:'smooth',block:'nearest'}),80);}}
 function goDetail(k){DH.list=DH.list.slice(0,DH.i+1);DH.list.push(k);DH.i++;drawDetail();}
 /* 휴대폰 폭에서는 상세도의 번호 설명 글자가 안 읽힘 → 그림엔 번호만, 설명은 그림 아래 목록으로 */
@@ -398,7 +403,7 @@ function drawDetail(){
   {const bb=body.getBBox(),label=DH.i===0?s.name:DNAME[key],cg=el('g',{style:'cursor:pointer'},lg);
    /* 제목도 번호처럼 그림이 줄어든 만큼 키운다 */const t=el('text',{x:bb.x+bb.width/2,y:bb.y-22*mk,'text-anchor':'middle','font-size':11*mk,'font-weight':600,fill:'#fff','font-family':FF},cg);t.textContent=label;
    const tb=t.getBBox();const r=el('rect',{x:tb.x-12*mk,y:tb.y-5*mk,width:tb.width+24*mk,height:tb.height+10*mk,rx:tb.height/2+5*mk,fill:'#1e1e1e'},cg);cg.insertBefore(r,t);
-   const sp=DH.i===0?s.spec:'',lyr=LAYERS[state.sel-1].name;
+   const sp=DH.i===0?s.spec:'',lyr=state.sel?LAYERS[state.sel-1].name:PAGE.title;
    cg.addEventListener('click',e=>{e.stopPropagation();showInfo(label,sp,DH.i===0?lyr+' › '+s.name:DH.list.map(k=>k==='clone'?s.name:DNAME[k]).slice(0,DH.i+1).join(' › '));});
    cg.addEventListener('mouseenter',()=>{cg.style.opacity=.8;tip(label,'눌러서 오른쪽에 설명 보기');});cg.addEventListener('mouseleave',()=>{cg.style.opacity=1;resetTip();});}
  }else{s.frags.forEach(f=>{const c=f.cloneNode(true);c.removeAttribute('style');c.setAttribute('class','');root.appendChild(c);});}
@@ -435,7 +440,7 @@ function renderTree(){
    h+='<li class="row sub'+(state.sub===si?' on':'')+'" data-n="'+n+'" data-s="'+si+'" style="--d:2"><span class="chev"></span><i class="ic" style="border-radius:3px;background:'+s.sw+';box-shadow:inset 0 0 0 1px var(--swb);width:12px;height:12px;margin:0 2px"></i>'+lvB(s.name)+'<span class="nm">'+esc(s.name)+'</span></li>';}}
  {const f=document.activeElement&&tree.contains(document.activeElement)?document.activeElement.dataset:null;tree.innerHTML=h;tree.setAttribute('role','tree');tree.querySelectorAll('.row').forEach(q=>{q.tabIndex=0;q.setAttribute('role','treeitem');q.setAttribute('aria-level',+q.style.getPropertyValue('--d')+1);if(q.dataset.s===undefined)q.setAttribute('aria-expanded',q.classList.contains('open'));q.setAttribute('aria-selected',q.classList.contains('on'));});if(f){const g=[...tree.querySelectorAll('.row')].find(q=>q.dataset.n===f.n&&q.dataset.s===f.s);if(g)g.focus();}}}
 tree.addEventListener('keydown',e=>{const q=e.target.closest('.row');if(q&&(e.key==='Enter'||e.key===' ')){e.preventDefault();q.click();}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.sub>=0&&document.activeElement!==document.getElementById('sq'))select(state.sel,-1);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.sub!==-1&&document.activeElement!==document.getElementById('sq'))select(state.sel,-1);});
 tree.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const n=+r.dataset.n;
  if(r.dataset.s!==undefined)select(n,+r.dataset.s);else if(n&&state.sel===n&&state.sub<0)select(0,-1);else select(n,-1);});
 tree.addEventListener('mouseover',e=>{const r=e.target.closest('.row');if(!r||!+r.dataset.n){hoverBox(null);return;}const L=LAYERS[+r.dataset.n-1];const s2=r.dataset.s!==undefined?L.subs[+r.dataset.s]:null;hoverBox(s2?s2.g:L,s2?s2.name:L.name);if(s2)tip(s2.name,s2.spec);else tip(L.name,L.tip);});
@@ -500,7 +505,7 @@ function m2fit(g){if(!g)return;const k=m2LK();if(k<1.08)return;const box=g.query
   const L={x:+r.getAttribute('x'),y:+r.getAttribute('y'),w:+r.getAttribute('width'),h:+r.getAttribute('height')};
   let ax,ay;if(L.x>=B.x+B.w-1){ax=L.x;ay=L.y+L.h/2;}else if(L.x+L.w<=B.x+1){ax=L.x+L.w;ay=L.y+L.h/2;}else{ax=L.x;ay=L.y+L.h;}
   const x0=ax+(L.x-ax)*k,x1=ax+(L.x+L.w-ax)*k;let dx=0;if(x1>vb.x+vb.width-4)dx=vb.x+vb.width-4-x1;if(x0+dx<vb.x+4)dx=vb.x+4-x0;
-  const s=document.createElementNS(NS,'g');s.setAttribute('transform','translate('+(ax+dx)+' '+ay+') scale('+k+') translate('+(-ax)+' '+(-ay)+')');
+  const y0=ay+(L.y-ay)*k,y1=y0+L.h*k,dy=y0<vb.y+4?vb.y+4-y0:y1>vb.y+vb.height-4?vb.y+vb.height-4-y1:0,s=document.createElementNS(NS,'g');s.setAttribute('transform','translate('+(ax+dx)+' '+(ay+dy)+') scale('+k+') translate('+(-ax)+' '+(-ay)+')');
   g.insertBefore(s,r);s.appendChild(r);s.appendChild(t);});}
 {const _h=hoverBox;hoverBox=function(){const o=_h.apply(this,arguments);try{m2fit(hov);}catch(e){}return o;};const _s=selBox;selBox=function(){const o=_s.apply(this,arguments);try{m2fit(selG);}catch(e){}return o;};}
 

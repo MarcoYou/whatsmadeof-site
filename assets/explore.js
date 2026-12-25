@@ -126,7 +126,7 @@ const themes={
  works:['첨단 제조',[['wafers',-297,-190,80],['electrodes',229,-185,68],['assembly',110,267,65]]],
  port:['항만',[['ship',20,265,134],['crane',65,-1,230],['box',115,-266,70],['agv',313,-12,53]]],
  rail:['철도역',[['train',-117,56,95],['bogie',222,106,21],['wire',63,62,147],['traction',-128,440,78],['grid',236,456,69]]],
- orbit:['지구 궤도',[['sat',795,312],['wing',1234,269],['wheel',927,441],['scope',595,506]]],
+ orbit:['지구 궤도',[['starship',345,255],['sat',795,312],['wing',1234,269],['wheel',927,441],['scope',595,506]]],
  ocean:['해저 통신망',[['rov',695,343],['prop',968,403],['subsea',449,636],['amp',1034,706]]],
  farm:['곡물 농장',[['tractor',-29,-97,138],['planter',-249,-98,71],['pivot',184,-258,127],['combine',-103,221,125]]],
  clinic:['영상의학센터',[['ct',-211,-171,121],['mri',231,-120,175],['scan',209,306,191],['probehead',-32,367,100]]]
@@ -149,14 +149,14 @@ for(const [id,key] of Object.entries(lines)){
 }
 // Product order follows the points in each scene. The first item is the illustrated subject.
 const neighbors={
- sat:'wing wheel scope',wing:'sat',scope:'sat wheel',wheel:'sat',
+ starship:'sat wing wheel scope',sat:'wing wheel scope',wing:'sat',scope:'sat wheel',wheel:'sat',
  rov:'prop subsea',prop:'rov',subsea:'amp rov',amp:'subsea',
  tractor:'planter',planter:'tractor',pivot:'planter',combine:'tractor',
  gate:'pipe',pipe:'runner',runner:'dynamo pipe',dynamo:'runner',
  scan:'probehead',probehead:'scan',ct:'mri',mri:'ct'
 }
 const subjects={
- orbit:['space','위성 본체','태양전지판','반작용 휠','관측 카메라'],
+ orbit:['space','스타십','위성 본체','태양전지판','반작용 휠','관측 카메라'],
  ocean:['marine','수중 로봇','추진기','해저 케이블','광중계기'],
  farm:['agro','트랙터','파종기','관개 장치','콤바인'],
  dam:['hydro','방류 수문','수압관','수차','발전기'],
@@ -276,7 +276,7 @@ const paths={
  works:[['반도체','fab'],['배터리','cells'],['스마트폰','phone']],
  farm:[['파종','farm','planter'],['관개','farm','pivot'],['수확','farm','combine']],
  dam:[['수압관','dam','pipe'],['수차','dam','runner'],['발전기','dam','dynamo']],
- orbit:[['발전','orbit','wing'],['자세 제어','orbit','wheel'],['지구 촬영','orbit','scope']],
+ orbit:[['위성 배출','orbit','starship'],['발전','orbit','wing'],['자세 제어','orbit','wheel'],['지구 촬영','orbit','scope']],
  ocean:[['광케이블','ocean','subsea'],['광중계기','ocean','amp'],['로봇 점검','ocean','rov']],
  clinic:[['X선','clinic','ct'],['자기공명','clinic','mri'],['초음파','clinic','scan']],
  fab:[['노광','fab','euv'],['식각','fab','etch'],['검사','fab','probe'],['패키징','fab','test']],
@@ -311,6 +311,7 @@ function showDetail(id){
  if(ship)next=link('모스형 · 멤브레인형 비교','compare.html#lng')+link('Mark III · NO96 주름과 열수축','compare.html#membrane')
  if(id==='amp')next=link('점검 로봇은 어떻게 움직일까?',route('ocean','rov'))
  if(id==='scope')next=link('스마트폰 카메라와 비교하기',route('phone','camera'))
+ if(id==='starship')next=link('궤도에 오른 위성은 무엇으로 움직일까?',route('orbit','sat'))
  if(id==='wing')next=link('지상 태양광 패널 살펴보기',route('renewable','solar'))
  if(id==='dynamo')next=link('바람으로 발전기 돌리기',route('renewable','wind'))
  if(['wind','solar','inverter'].includes(id))next=link('재생전력으로 수소 만들기',route('renewable','water'))
@@ -356,7 +357,7 @@ function showDetail(id){
  if(ship&&membraneShip)[products[0],products[1]]=[products[1],products[0]]
  const types=ship?`<div class="ship-style" role="group" aria-label="풍경 속 LNG선 형식"><button data-tank="moss" aria-pressed="${!membraneShip}">모스형</button><button data-tank="membrane" aria-pressed="${membraneShip}">멤브레인형</button></div>`:''
  // 맨 위 제품의 회사만 확인한 것이고 나머지는 부품군의 예시임을 앞에서 밝힌다
- const own={spark:'맨 위 항목(엔비디아부터 델타까지)은 회사 자료와 분해 사진으로 확인한 회사입니다.',ev:'맨 위 항목(테슬라부터 한국타이어까지)은 정부 자료, 회사의 발표와 발언, 보도에 나온 모델 Y의 회사입니다.'}[id]
+ const own={spark:'맨 위 항목(엔비디아부터 델타까지)은 회사 자료와 분해 사진으로 확인한 회사입니다.',ev:'맨 위 항목(테슬라부터 한국타이어까지)은 정부 자료, 회사의 발표와 발언, 보도에 나온 모델 Y의 회사입니다.',starship:'맨 위 항목(스페이스X와 스피어)은 두 회사의 공시로 확인한 회사입니다. 그 아래는 풍경에 함께 그린 지구 관측 위성의 회사입니다.'}[id]
  const suppliers=[...new Set(products.map(p=>p.suppliers).filter(Boolean))]
  inside.innerHTML='<div class="drawer-top">'+(groupOf(active)?viewGroups[groupOf(active)][0]+' · '+viewGroups[groupOf(active)][1][active]:views[active][0])+'<button aria-label="상세 닫기">×</button></div>'+
   '<h2>'+name+'</h2>'+types+'<p>'+desc+'</p>'+next+versus+'<h3>제품과 부품 구조도</h3>'+(missing?'<small class="missing">'+missing+' 구조도는 아직 없습니다.</small>':'')+
@@ -404,8 +405,8 @@ function makeScene(key){
    button.pos=z===undefined?[x,y]:landscape.project(x,y,z)
    pins.appendChild(button)
  }
- // 폰에서는 책상의 가운데보다 스파크 쪽을 먼저 보인다
- panX=compact()&&key==='lab'?-88:0;panY=0;zoom=1
+ // 폰에서는 책상의 가운데보다 스파크 쪽을, 위성보다 스타십 쪽을 먼저 보인다
+ panX=compact()?{lab:-88,orbit:125}[key]||0:0;panY=0;zoom=1
 }
 function position(){
  if(scenes.hidden)return
