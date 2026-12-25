@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 194"><title>304L 스테인리스강 격자 주름과 교차부</title>
+<defs>
+<linearGradient id="plate" x2=".8" y2=".7">
+ <stop stop-color="#70889f"/><stop offset=".22" stop-color="#d9e4eb"/><stop offset=".36" stop-color="#a1b6c7"/><stop offset=".6" stop-color="#f5faff"/><stop offset=".82" stop-color="#96abbf"/><stop offset="1" stop-color="#c8dbe7"/>
+</linearGradient>
+<linearGradient id="rib" x2="0" y2="1">
+ <stop stop-color="#536b84"/><stop offset=".09" stop-color="#fff"/><stop offset=".18" stop-color="#d6e5f3"/><stop offset=".41" stop-color="#8ea8c1"/><stop offset=".68" stop-color="#364f69"/><stop offset=".88" stop-color="#6c8499"/><stop offset="1" stop-color="#bacddc"/>
+</linearGradient>
+<radialGradient id="node" cx=".3" cy=".16" r=".8">
+ <stop stop-color="white"/><stop offset=".44" stop-color="#aec4db"/><stop offset=".82" stop-color="#415a76"/><stop offset="1" stop-color="#96aec2"/>
+</radialGradient>
+<pattern id="grain" patternUnits="userSpaceOnUse" width="5" height="6" patternTransform="rotate(-21.3)">
+ <path d="M0 1H5M0 3H5" stroke="white" stroke-width=".55"/><path d="M0 5H5" stroke="#436283" stroke-width=".4"/>
+</pattern>
+<g id="major">
+ <path d="M-17 13.26H123L115 17.26H-24Z" fill="#455e74" opacity=".32"/>
+ <path d="M-17 13.26C-9.01 6.76 -11.05 -25 0 -25H140C149.18 -25 151.05 -8.619 157 -13.26L123 13.26Z" fill="url(#rib)"/>
+ <path d="M0 -23H140" stroke="#f6fcff" stroke-width="1.4"/>
+  </g><g id="minor">
+ <path d="M-13 10.14H227L219 14.14H-20Z" fill="#455e74" opacity=".32"/>
+ <path d="M-13 10.14C-6.89 5.17 -8.45 -17 0 -17H240C247.02 -17 248.45 -6.591 253 -10.14L227 10.14Z" fill="url(#rib)"/>
+ <path d="M0 -15H240" stroke="#f6fcff" stroke-width="1.4"/>
+ <path d="M227 10.14 C233.11 5.17 231.55 -17 240 -17 C247.02 -17 248.45 -6.591 253 -10.14Z" fill="#364e64" stroke="#dbe9f3" stroke-width="2.6"/>
+ <path d="M227 10.14 C233.11 5.17 231.55 -17 240 -17 C247.02 -17 248.45 -6.591 253 -10.14" fill="none" stroke="#fff" stroke-width="1.3"/>
+ </g><g id="open-end"><path d="M123 13.26 C130.99 6.76 128.95 -25 140 -25 C149.18 -25 151.05 -8.619 157 -13.26Z" fill="#364e64" stroke="#dbe9f3" stroke-width="2.6"/>
+ <path d="M123 13.26 C130.99 6.76 128.95 -25 140 -25 C149.18 -25 151.05 -8.619 157 -13.26" fill="none" stroke="#fff" stroke-width="1.3"/>
+</g>
+</defs>
+<path d="M160 28L407 124L260 184L13 86Z" fill="#c0d1dc" opacity=".38"/>
+<path d="M20 75L260 168L400 114V118L260 172L20 79Z" fill="#5d7892"/>
+<path d="M160 20L400 113.6L260 168.2L20 74.6Z" fill="url(#plate)" stroke="#8ba5b9"/>
+<path d="M160 20L400 113.6L260 168.2L20 74.6Z" fill="url(#grain)" opacity=".28"/>
+<use href="#major" transform="translate(200 35.6) scale(-1 1) matrix(1 .39 0 1 0 0)"/><use href="#major" transform="translate(280 66.8) scale(-1 1) matrix(1 .39 0 1 0 0)"/><use href="#major" transform="translate(360 98.0) scale(-1 1) matrix(1 .39 0 1 0 0)"/><use href="#minor" transform="translate(125 33.65) matrix(1 .39 0 1 0 0)"/><use href="#minor" transform="translate(55 60.95) matrix(1 .39 0 1 0 0)"/><g transform="translate(165 49.25)">
+<path d="M-29 -10Q-17 -15 -9 -23Q0 -30 10 -23L29 -12Q16 -9 11 -1L0 9L-12 1Z" fill="url(#node)"/>
+<path d="M-27 -10Q-12 -17 -8 -23Q0 -29 10 -22L26 -13M-9 -23Q0 -18 8 -22" fill="none" stroke="#f5fbff" stroke-width="1.5"/>
+<path d="M-15 -7L0 -12L15 -7L0 5Z" fill="url(#rib)"/>
+<path d="M-13 -6L0 -11L13 -6" stroke="white" stroke-width="1.3" fill="none"/>
+</g><g transform="translate(95 76.55)">
+<path d="M-29 -10Q-17 -15 -9 -23Q0 -30 10 -23L29 -12Q16 -9 11 -1L0 9L-12 1Z" fill="url(#node)"/>
+<path d="M-27 -10Q-12 -17 -8 -23Q0 -29 10 -22L26 -13M-9 -23Q0 -18 8 -22" fill="none" stroke="#f5fbff" stroke-width="1.5"/>
+<path d="M-15 -7L0 -12L15 -7L0 5Z" fill="url(#rib)"/>
+<path d="M-13 -6L0 -11L13 -6" stroke="white" stroke-width="1.3" fill="none"/>
+</g><g transform="translate(245 80.45)">
+<path d="M-29 -10Q-17 -15 -9 -23Q0 -30 10 -23L29 -12Q16 -9 11 -1L0 9L-12 1Z" fill="url(#node)"/>
+<path d="M-27 -10Q-12 -17 -8 -23Q0 -29 10 -22L26 -13M-9 -23Q0 -18 8 -22" fill="none" stroke="#f5fbff" stroke-width="1.5"/>
+<path d="M-15 -7L0 -12L15 -7L0 5Z" fill="url(#rib)"/>
+<path d="M-13 -6L0 -11L13 -6" stroke="white" stroke-width="1.3" fill="none"/>
+</g><g transform="translate(175 107.75)">
+<path d="M-29 -10Q-17 -15 -9 -23Q0 -30 10 -23L29 -12Q16 -9 11 -1L0 9L-12 1Z" fill="url(#node)"/>
+<path d="M-27 -10Q-12 -17 -8 -23Q0 -29 10 -22L26 -13M-9 -23Q0 -18 8 -22" fill="none" stroke="#f5fbff" stroke-width="1.5"/>
+<path d="M-15 -7L0 -12L15 -7L0 5Z" fill="url(#rib)"/>
+<path d="M-13 -6L0 -11L13 -6" stroke="white" stroke-width="1.3" fill="none"/>
+</g><g transform="translate(325 111.65)">
+<path d="M-29 -10Q-17 -15 -9 -23Q0 -30 10 -23L29 -12Q16 -9 11 -1L0 9L-12 1Z" fill="url(#node)"/>
+<path d="M-27 -10Q-12 -17 -8 -23Q0 -29 10 -22L26 -13M-9 -23Q0 -18 8 -22" fill="none" stroke="#f5fbff" stroke-width="1.5"/>
+<path d="M-15 -7L0 -12L15 -7L0 5Z" fill="url(#rib)"/>
+<path d="M-13 -6L0 -11L13 -6" stroke="white" stroke-width="1.3" fill="none"/>
+</g><g transform="translate(255 138.95)">
+<path d="M-29 -10Q-17 -15 -9 -23Q0 -30 10 -23L29 -12Q16 -9 11 -1L0 9L-12 1Z" fill="url(#node)"/>
+<path d="M-27 -10Q-12 -17 -8 -23Q0 -29 10 -22L26 -13M-9 -23Q0 -18 8 -22" fill="none" stroke="#f5fbff" stroke-width="1.5"/>
+<path d="M-15 -7L0 -12L15 -7L0 5Z" fill="url(#rib)"/>
+<path d="M-13 -6L0 -11L13 -6" stroke="white" stroke-width="1.3" fill="none"/>
+</g>
+<use href="#open-end" transform="translate(200 35.6) scale(-1 1) matrix(1 .39 0 1 0 0)"/>
+<use href="#open-end" transform="translate(280 66.8) scale(-1 1) matrix(1 .39 0 1 0 0)"/>
+<use href="#open-end" transform="translate(360 98.0) scale(-1 1) matrix(1 .39 0 1 0 0)"/>
+</svg>

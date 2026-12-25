@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 194"><title>인바 띠판의 평행한 세움 용접선</title>
+<defs>
+<linearGradient id="plate" x2=".8" y2=".7">
+ <stop stop-color="#70889f"/><stop offset=".22" stop-color="#d9e4eb"/><stop offset=".36" stop-color="#a1b6c7"/><stop offset=".6" stop-color="#f5faff"/><stop offset=".82" stop-color="#96abbf"/><stop offset="1" stop-color="#c8dbe7"/>
+</linearGradient>
+<linearGradient id="rib" x2="0" y2="1">
+ <stop stop-color="#536b84"/><stop offset=".09" stop-color="#fff"/><stop offset=".18" stop-color="#d6e5f3"/><stop offset=".41" stop-color="#8ea8c1"/><stop offset=".68" stop-color="#364f69"/><stop offset=".88" stop-color="#6c8499"/><stop offset="1" stop-color="#bacddc"/>
+</linearGradient>
+<pattern id="grain" patternUnits="userSpaceOnUse" width="5" height="6" patternTransform="rotate(-21.3)">
+ <path d="M0 1H5M0 3H5" stroke="white" stroke-width=".55"/><path d="M0 5H5" stroke="#436283" stroke-width=".4"/>
+</pattern>
+<g id="joint">
+ <path d="M0 0L140 0L129 10H-12Z" fill="#34516c" opacity=".38"/>
+ <path d="M0 0V-22H140V0Z" fill="url(#rib)" stroke="#566e88"/>
+ <path d="M0 -21H140" stroke="#273e57" stroke-width="4"/>
+ <path d="M0 -22H140" stroke="white" stroke-width="2.5"/>
+ <path d="M0 -22H140" stroke="#7591a7" stroke-width="2" stroke-dasharray="1 2"/>
+ <path d="M146 -5Q141 -2 141 -8V-22H138V-4Q138 1 132 6" stroke="#41576a" stroke-width="2" fill="none"/>
+ <path d="M140 -22V-4Q140 0 132 6" stroke="white" stroke-width="1.5" fill="none"/>
+</g>
+</defs>
+<path d="M160 28L407 124L260 184L13 86Z" fill="#c0d1dc" opacity=".38"/>
+<path d="M20 75L260 168L400 114V118L260 172L20 79Z" fill="#5d7892"/>
+<path d="M160 20L400 113.6L260 168.2L20 74.6Z" fill="url(#plate)" stroke="#8ba5b9"/>
+<path d="M160 20L400 113.6L260 168.2L20 74.6Z" fill="url(#grain)" opacity=".28"/>
+<use href="#joint" transform="matrix(-1 .39 0 1 220 43.4)"/><use href="#joint" transform="matrix(-1 .39 0 1 280 66.8)"/><use href="#joint" transform="matrix(-1 .39 0 1 340 90.2)"/></svg>

@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>LFP ESS 컨테이너 분해 구조도 · ESS · WhatsMadeOf</title>
+<meta name="claude:search" content="20피트 LFP 에너지저장장치(ESS) 컨테이너를 바닥·냉각 배관, 고압 박스·제어함, 배터리 랙·팩 48개, 칠러, 소화 설비, 벽·지붕의 6개 층으로 나눈 등각 분해도입니다. 팩 → 셀 → 젤리롤 → LFP 양극·흑연 음극·분리막·전해액까지 단면 상세도로 이어집니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style id="theme">:root{--dot:#d4d4d4}
+html[data-theme="dark"]{--ui:#2c2c2c;--canvas:#1e1e1e;--bd:#444;--ink:#f5f5f5;--ink2:#a0a0a0;--ink3:#6b6b6b;--sel:#0d99ff;--selbg:#1f3a52;--hover:#383838;--dot:#3a3a3a;color-scheme:dark}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]){--ui:#2c2c2c;--canvas:#1e1e1e;--bd:#444;--ink:#f5f5f5;--ink2:#a0a0a0;--ink3:#6b6b6b;--sel:#0d99ff;--selbg:#1f3a52;--hover:#383838;--dot:#3a3a3a;color-scheme:dark}}
+#thm{margin-left:auto;flex:none;height:28px;padding:0 10px;border:1px solid var(--bd);border-radius:6px;background:var(--ui,var(--panel));color:var(--ink);font:12.5px "Pretendard Variable","Pretendard",sans-serif;cursor:pointer;white-space:nowrap}#thm:hover{border-color:var(--sel)}
+</style>
+<style>
+/* VOICE: 차분한 엔지니어링 도면, 군더더기 없는 디자인 툴 화면
+   IDEA: 디자인 툴 편집 화면 = 레이어 목록 / 캔버스 / 속성 패널
+   PICTURE: 흰 설계도 프레임 위 LFP ESS 컨테이너 등각 분해 선화
+   COLOUR and TYPE: 흰색 UI, 회색 캔버스, 선택 파랑 #0d99ff, 소재별 연한 색 / Pretendard
+   LAYOUT: 48px 상단바, 240px 왼쪽, 가변 캔버스, 300px 오른쪽, 8px 단위 */
+:root{--ui:#ffffff;--canvas:#f5f5f5;--bd:var(--bd);--ink:#1e1e1e;--ink2:#757575;--ink3:#b3b3b3;--sel:#0d99ff;--selbg:#e5f4ff;--hover:#f5f5f5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--ui);color:var(--ink);font:13px/1.5 "Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+</style>
+<style id="crumb">@media(max-width:600px){.bc-g{display:none}}</style>
+<style id="lv">.row .lv{flex:none;min-width:26px;padding:0 4px;height:16px;line-height:16px;border-radius:4px;font-size:10px;font-weight:500;text-align:center;background:#eef0f4;color:#4a4f59}.row .lv.mat{background:#fbefe0;color:#8a5414}.lvk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:4px 16px 8px 32px;font-size:11px;color:var(--ink3);list-style:none}.lvk .lv{display:inline-block;min-width:22px;padding:0 4px;height:15px;line-height:15px;border-radius:4px;font-size:10px;text-align:center;background:#eef0f4;color:#4a4f59}.lvk .lv.mat{background:#fbefe0;color:#8a5414}</style></head>
+<body>
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#battery" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#battery" style="color:var(--ink2);text-decoration:none">2차전지</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">ESS</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">LFP ESS 컨테이너 분해 구조도</b>
+    </div>
+<div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 칠러)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr) 300px;height:calc(100vh - 48px)}
+.side{background:var(--ui);overflow-y:auto}
+.left{border-right:1px solid var(--bd)}
+.right{border-left:1px solid var(--bd)}
+.ph{height:40px;display:flex;align-items:center;padding:0 16px;font-weight:600;border-bottom:1px solid var(--bd)}
+.ph .tab{margin-right:16px;color:var(--ink2);font-weight:500}
+.ph .tab.on{color:var(--ink);font-weight:600}
+@media (max-width:960px){.app{grid-template-columns:1fr;height:auto}.left{order:2;border-right:0;border-top:1px solid var(--bd)}.right{order:3;border-left:0;border-top:1px solid var(--bd)}.cv{order:1;height:78vh}}
+
+/* layer tree */
+.tree{list-style:none;margin:0;padding:8px 0}
+.row{height:32px;display:flex;align-items:center;gap:8px;padding:0 16px 0 calc(8px + var(--d,0) * 16px);cursor:pointer;white-space:nowrap;user-select:none}
+.row:hover{background:var(--hover)}
+.row.on{background:var(--selbg)}
+.row.hv{box-shadow:inset 0 0 0 1px var(--sel)}
+.row .chev{width:16px;height:16px;flex:none;display:grid;place-items:center;color:var(--ink2);transition:transform .15s}
+.row.open .chev{transform:rotate(90deg)}
+.row .ic{width:16px;height:16px;flex:none}
+.row .nm{overflow:hidden;text-overflow:ellipsis}
+.row .ct{margin-left:auto;color:var(--ink3);font-size:12px}
+.row.sub .nm{color:var(--ink2)}
+.row.sub.on{background:var(--selbg)}.row.sub.on .nm{color:var(--ink)}
+
+/* canvas */
+.cv{position:relative;background-color:var(--canvas);background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.2px);background-size:16px 16px;overflow:hidden}
+.frame{position:absolute;left:50%;top:48px;bottom:72px;aspect-ratio:600/760;max-width:calc(100% - 48px);transform:translateX(-50%);background-color:#fff;background-image:linear-gradient(#eef0f4 1px,transparent 1px),linear-gradient(90deg,#eef0f4 1px,transparent 1px),linear-gradient(#f6f7f9 1px,transparent 1px),linear-gradient(90deg,#f6f7f9 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.06)}
+.frame{transition:left .35s cubic-bezier(.2,.85,.25,1),max-width .35s}
+.f2{display:none}
+.cv.split .frame{left:calc(25% + 4px);max-width:calc(50% - 32px)}
+.cv.split .f2{display:block;left:calc(75% - 4px)}
+#fig2{display:block;width:100%;height:100%}
+.f2x{position:absolute;right:8px;top:8px;width:24px;height:24px;border:0;border-radius:5px;background:transparent;color:var(--ink2);font:16px/1 "Pretendard Variable","Pretendard",sans-serif;cursor:pointer}
+.f2x:hover{background:var(--hover)}
+.f2nav{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:4px;z-index:1}
+.f2nav button{width:24px;height:24px;border:0;border-radius:5px;background:var(--ui);box-shadow:0 0 0 1px var(--bd);color:var(--ink);font:16px/1 "Pretendard Variable","Pretendard",sans-serif;cursor:pointer}
+.f2nav button:hover:not(:disabled){background:var(--hover)}
+.f2nav button:disabled{color:var(--ink3);cursor:default}
+.f2nav span{display:none}
+.f2nav span{display:none}
+.flabel{position:absolute;left:0;top:-24px;font-size:12px;color:var(--ink2);white-space:nowrap}
+.zw{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .2s}
+#fig{display:block;width:100%;height:100%}
+.sheet{position:absolute;right:0;top:-24px;display:flex;font-size:11px;line-height:16px;color:var(--ink2);background:var(--ui);border:1px solid var(--bd);border-radius:3px;white-space:nowrap;pointer-events:none}
+.sheet span{padding:0 6px;border-right:1px solid var(--bd)}
+.sheet span:nth-child(odd){color:var(--ink3);padding-right:2px;border-right:0}
+.sheet span:last-child{border-right:0}
+#f2l{max-width:calc(100% - 200px)!important}
+#frame>.sheet span:nth-child(-n+2){display:none}
+.tip{position:absolute;left:16px;bottom:16px;max-width:min(320px,calc(100% - 32px));background:var(--ui);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.08);padding:8px 12px;pointer-events:none}
+.tip b{display:block;font-weight:600}
+.tip span{display:block;color:var(--ink2);font-size:12px}
+.tb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:40px;padding:4px;background:var(--ui);border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.1)}
+.tb button{height:32px;min-width:32px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:500 13px "Pretendard Variable","Pretendard",sans-serif;cursor:pointer}
+.tb button:hover{background:var(--hover)}
+.tb button.on{background:var(--sel);color:#fff}
+.tb .sep{width:1px;height:20px;background:var(--bd);margin:0 4px}
+.tb .z{min-width:48px;text-align:center;color:var(--ink2);font-variant-numeric:tabular-nums}
+@media (max-width:600px){.tip{bottom:auto;top:8px;left:8px}.frame{top:56px}}
+
+/* drawing */
+.fc{stroke:rgba(0,0,0,.16);stroke-width:.9;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.sil{fill:none;stroke:#1e1e1e;stroke-width:.9;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.ln{vector-effect:non-scaling-stroke;stroke-linecap:round}
+.ball{stroke:#71717a;stroke-width:.6;vector-effect:non-scaling-stroke}
+.sub{transition:transform .7s cubic-bezier(.2,.85,.25,1);cursor:pointer;filter:drop-shadow(0 5px 5px rgba(0,0,0,.13))}
+.layer,.gpu{transition:opacity .3s}
+#fig.dim .layer:not(.on),#fig.dim .gpu{opacity:.18}
+#fig.asm .shell-xr,#fig:not(.asm) .shell-op{display:none}
+#fig.asm .xd{stroke-dasharray:none}
+.ov rect{vector-effect:non-scaling-stroke}
+@media (prefers-reduced-motion:reduce){.sub,.zw{transition:none}}
+
+/* inspector */
+.panel{display:none}
+.panel.on{display:block}
+.ihead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--bd)}
+.ihead b{font-weight:600}
+.ihead .k{margin-left:auto;color:var(--ink3);font-size:12px}
+.sec{padding:12px 16px 16px;border-bottom:1px solid var(--bd)}
+.st{font-weight:600;font-size:12px;margin:0 0 8px}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pf{display:flex;flex-direction:column;justify-content:center;min-height:32px;padding:4px 8px;background:var(--hover);border-radius:5px}
+.pf.w{grid-column:1/-1}
+.pf span{font-size:11px;color:var(--ink2);line-height:1.3}
+.pf b{font-weight:500;font-variant-numeric:tabular-nums;line-height:1.4}
+.easy{margin:0 0 8px}
+.why{margin:0;padding-left:16px;color:var(--ink2)}
+.why li{margin:2px 0}
+.fill{display:flex;align-items:center;gap:8px;height:32px;cursor:pointer;border-radius:5px;padding:0 4px;margin:0 -4px}
+.fill:hover{background:var(--hover)}
+.fill i{width:16px;height:16px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);flex:none}
+.fill code{margin-left:auto;font:12px "Pretendard Variable","Pretendard",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink2)}
+details{border-top:1px solid var(--bd)}
+details:first-of-type{border-top:0}
+summary{height:32px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:16px;height:16px;flex:none;background:no-repeat center/8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 1l3 3-3 3' fill='none' stroke='%23757575' stroke-width='1.2'/%3E%3C/svg%3E");transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details p{margin:0 0 8px 24px;color:var(--ink2)}
+.co{margin:0 0 12px 24px;font-size:12px;color:var(--ink2)}
+.co b{color:var(--ink);font-weight:600}
+.src{margin:0;font-size:12px;color:var(--ink2)}
+.links{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.links li span{display:block;font-size:11px;color:var(--ink3)}
+.links a{color:var(--sel);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.note{padding:12px 16px 24px;font-size:12px;color:var(--ink3)}
+</style>
+
+<style id="mobile">
+/* 휴대폰·태블릿 대응: 캔버스 폭(컨테이너 쿼리)과 화면 폭에 맞춰 안내 카드·도구막대·상세도 배치를 바꾼다 */
+.cv{container-type:inline-size;container-name:cv}
+button,a,summary,.row,.fill,.sub,#fig,#fig2{touch-action:manipulation}
+@container cv (max-width:1000px){.tb{left:auto;right:16px;transform:none}}
+@container cv (max-width:780px){
+ .tip{left:8px;right:8px;top:8px;bottom:auto;max-width:none;padding:6px 10px}
+ .tip small{display:none}
+ .tip b,.tip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .frame{top:90px}
+ .tb{left:50%;right:auto;transform:translateX(-50%)}
+ #frame>.flabel{max-width:45%;overflow:hidden;text-overflow:ellipsis}
+ #frame>.sheet span:nth-child(-n+4){display:none}
+}
+@container cv (max-width:440px){
+ .tb{gap:2px;padding:3px;max-width:calc(100% - 16px)}
+ .tb button,.tb a.chem{padding:0 6px}
+ .tb .sep{margin:0 2px}
+ .tb .z{min-width:40px}
+ .frame{max-width:calc(100% - 24px);bottom:68px}
+}
+@media (max-width:960px){
+ .cv{height:78vh;height:78svh}
+ .right{order:2}.left{order:3}
+ .cv.split{height:150vh;height:150svh}
+ .cv.split .frame{left:50%;max-width:calc(100% - 48px);bottom:calc(50% + 16px)}
+ .cv.split .f2{top:calc(50% + 40px);bottom:72px}
+}
+@media (min-width:961px) and (max-width:1180px){.app{grid-template-columns:200px minmax(0,1fr) 260px}}
+@media (max-width:600px){
+ header>div{flex-wrap:wrap;height:auto!important;padding:8px 12px!important;row-gap:8px}
+ header>div>div:first-of-type{flex:1 1 calc(100% - 120px)}
+ header>div>div:first-of-type>span{display:none}
+ header>div>div:first-of-type>b{overflow:hidden;text-overflow:ellipsis}
+ #sw{order:3;flex:1 1 auto!important;margin-left:0!important}
+ header>div>div[style*="flex:1"]:not(#sw){display:none}
+ #tEx{order:4}
+}
+@media (pointer:coarse){
+ #sq{font-size:16px!important}
+ .tb{height:44px}.tb button,.tb a.chem{height:36px}
+ .f2nav button,.f2x{width:36px;height:36px}
+ .row,summary,.fill{height:40px}
+}
+</style>
+<style id="mobile2">
+.tb button,.tb a.chem,.tb .z{white-space:nowrap;flex:none}
+@container cv (max-width:780px){.tip small{display:none!important}}
+@media (max-width:600px){
+header>div{row-gap:0!important}
+header>div::after{content:"";order:2;flex-basis:100%;height:0}
+header>div>div:first-of-type{order:1;flex:1 1 0!important;min-width:0;gap:6px!important}
+header>div>div:first-of-type>a{flex:none;font-size:12px}
+header>div>div:first-of-type>b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#tEx{order:2!important;padding:0 12px!important;flex:none}
+#thm{order:3;margin-top:8px;flex:none}
+#sw{order:4!important;flex:1 1 0!important;min-width:0!important;margin-top:8px;margin-left:8px!important}
+}
+@container cv (max-width:520px){
+.tb:has(a.chem:nth-of-type(3)){flex-wrap:wrap;height:auto!important;justify-content:center;row-gap:2px;width:calc(100% - 16px);max-width:400px}
+.tb:has(a.chem:nth-of-type(3))::after{content:"";order:2;flex-basis:100%;height:0}
+.tb:has(a.chem:nth-of-type(3)) span.sep:first-of-type{display:none}
+.tb:has(a.chem:nth-of-type(3)) span.sep:nth-of-type(2),.tb:has(a.chem:nth-of-type(3)) #zOut,.tb:has(a.chem:nth-of-type(3)) #zv,.tb:has(a.chem:nth-of-type(3)) #zIn{order:1}
+.tb:has(a.chem:nth-of-type(3)) a.chem{order:3}
+.cv:not(.split):has(.tb a.chem:nth-of-type(3)) .frame{bottom:110px}
+.cv.split:has(.tb a.chem:nth-of-type(3)) .f2{bottom:110px}
+}
+
+#m2leg{display:none;position:absolute;left:0;right:0;bottom:0;max-height:44%;overflow:auto;margin:0;padding:6px 8px 8px;list-style:none;background:#fff;border-top:1px solid #e6e6e6;color:#1e1e1e;font-size:12.5px;line-height:1.35}
+#m2leg li{display:grid;grid-template-columns:22px 1fr;column-gap:8px;padding:6px 2px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+#m2leg li:last-child{border-bottom:0}
+#m2leg i{grid-row:span 2;width:20px;height:20px;border-radius:50%;background:#1e1e1e;color:#fff;font:600 11px/20px "Pretendard Variable","Pretendard",sans-serif;text-align:center;font-style:normal}
+#m2leg li.lk i{background:#0d99ff}#m2leg li.lk b{color:#0d99ff}
+#m2leg b{font-weight:600}
+#m2leg span{color:#666;font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#m2leg span:empty{display:none}
+@container cv (max-width:780px){.f2 .sheet span:nth-child(-n+2){display:none}.f2 #f2l{max-width:52%!important}}
+</style>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span><span class="tab">에셋</span></div>
+    <!-- battery links --><nav aria-label="2차전지 탐색" style="display:flex;flex-wrap:wrap;gap:10px;padding:10px 16px;border-bottom:1px solid var(--bd);font-size:12px"><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="battery-process.html#pack">공정도</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="explore.html#scene/cells/pack">공장</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="index.html#battery/2025/0/site/0">생산 거점</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="index.html#battery/2025/0">무역 흐름</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="index.html#electrolyte/2025/0">소재·원료</a></nav><!-- end battery links -->
+    <ul class="tree" id="tree"></ul>
+  </aside>
+
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">ESS-01 · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="180 380 546 496" preserveAspectRatio="xMidYMid meet" role="img" aria-label="LFP ESS 컨테이너 층별 분해 등각 투영 선화">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>ESS-01</span><span>VIEW</span><span>등각 · 분해</span><span>SCALE</span><span>1칸 ≈ 20mm · 배치는 예시</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품 확대 등각도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">LFP ESS 컨테이너 (20ft · 5MWh)</b><span id="ts">마우스를 올리면 부품 이름이, 누르면 하위 소재가 펼쳐집니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid #bfe3ff;border-radius:8px;background:#f2f9ff">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>LFP ESS 컨테이너 (20ft)</b><span class="k">프레임 · 6개 층</span></div><!-- AI links --><div class="sec"><div class="st">관련 설비 · 함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-ups.html">이중변환 무정전전원장치 · UPS ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="renewable-inverter.html">태양광 계통연계 인버터 ↗</a></div>
+<!-- /AI links -->
+      <div class="sec"><div class="st">핵심 수치 (예시 제품)</div><div class="props">
+        <div class="pf"><span>용량</span><b>5.015 MWh</b></div>
+        <div class="pf"><span>셀</span><b>LFP 314Ah · 3.2V</b></div>
+        <div class="pf"><span>셀 수</span><b>4,992개</b></div>
+        <div class="pf"><span>팩</span><b>셀 104개 직렬 × 48개</b></div>
+        <div class="pf"><span>클러스터</span><b>팩 4개 직렬 × 12개</b></div>
+        <div class="pf"><span>정격 전압</span><b>1,331.2 V</b></div>
+        <div class="pf w"><span>크기 · 무게</span><b>6.06 × 2.44 × 2.90 m · 약 42~45 t</b></div>
+        <div class="pf w"><span>냉각 · 소화</span><b>액체 + 공기 냉각 · 에어로졸 + 물 분무</b></div>
+      </div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div>
+        <p class="easy">전기를 싸게 남을 때 담아 두었다가 비쌀 때·모자랄 때 꺼내 쓰는 '전기 창고'입니다. 컨테이너 하나에 작은 배터리 셀 약 5천 개가 줄지어 들어 있습니다.</p>
+        <ol class="why">
+          <li>셀 하나는 3.2V·약 1kWh로 작습니다.</li>
+          <li>왜 직렬로 잇나? 전압을 높여야 같은 전력을 적은 전류로 보낼 수 있어 손실이 줄어듭니다. 셀 416개를 직렬로 이어 약 1,331V를 만듭니다(클러스터).</li>
+          <li>왜 클러스터를 12개 두나? 병렬로 묶어 용량(시간)을 늘립니다. 12 × 416 = 4,992셀 ≈ 5MWh.</li>
+          <li>왜 LFP? 니켈계보다 에너지는 낮지만 불이 덜 나고 오래가며 싸서, 무게보다 안전·수명이 중요한 ESS에 맞습니다.</li>
+          <li>이 컨테이너는 직류(DC)만 담습니다. 교류로 바꾸는 PCS는 보통 바깥에 따로 둡니다.</li>
+        </ol></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links">
+        <li><span>제품 사양서</span><a href="https://www.elecnova-ess.com/eco-b20ft5015lp-2-1">Elecnova: 20ft 5.015MWh 액체냉각 배터리 컨테이너</a></li>
+        <li><span>제품 사양서</span><a href="https://www.suntech-power.com/download/STE-5ML-DC_EN.pdf">Suntech: STE-5ML DC 사양서</a></li>
+        <li><span>셀 사양</span><a href="https://www.nkon.nl/en/eve-mb31-prismatic-314ah-lifepo4-3-2v-a-grade.html">EVE MB31 314Ah 각형 LFP 셀 (판매처 사양)</a></li>
+        <li><span>언론</span><a href="https://ceoscoredaily.com/page/view/2026030417030771088">CEO스코어데일리: 20ft 표준 ESS로 격돌 (2026.3)</a></li>
+        <li><span>회사 발표</span><a href="https://www.samsungsdi.co.kr/sdi-now/sdi-news/5148.html?idx=5148">삼성SDI: SBB 2.0 미국 양산 출하 (2026.12)</a></li>
+        <li><span>언론</span><a href="https://www.ddaily.co.kr/page/view/2025060208540360516">디지털데일리: LG에너지솔루션, 미국에서 ESS용 파우치형 LFP 양산 (2025.6)</a></li>
+        <li><span>국내 배터리 회사</span><a href="https://files-scs.pstatic.net/2023/07/06/F0pbCne821/한눈에 보는 배터리 제조공정_LG엔솔_13쪽.pdf">LG에너지솔루션: 한눈에 보는 배터리 제조공정</a></li>
+        <li><span>국내 배터리 회사</span><a href="https://news.samsungsdi.com/global/articleView?seq=302">삼성SDI 뉴스룸: 분리막 기술 (2025.8)</a></li>
+      </ul></div>
+      <div class="sec"><p class="src">수치는 위 두 사양서(같은 12P416S 구성)를 기준으로 했습니다. 셀·팩·클러스터 개수는 사양서로 확인했지만, 팩 48개를 6열 × 8단으로 놓은 배치, 고압 박스·칠러 위치는 공개 자료로 확인하지 못한 예시입니다. 국내 업체의 LFP 컨테이너로는 LG에너지솔루션 JF2 AC LINK 5.1MWh(수냉식, CEO스코어데일리)와, 삼성SDI가 2026년 12월 미국 공장에서 처음 내보낸 SBB 2.0(삼성SDI)이 있습니다. 같은 20ft 크기인 삼성SDI SBB 1.5(5.26MWh)는 LFP가 아니라 삼원계 제품입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 바닥 · 뒤 벽 · 냉각 배관</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>1 / 6 (맨 아래)</b></div><div class="pf"><span>바닥</span><b>강철 프레임</b></div>
+        <div class="pf w"><span>냉각수</span><b>칠러 → 주배관 → 열마다 분기관 → 팩 냉각판</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">수십 톤을 받치는 강철 바닥과, 셀 열을 빼내는 '냉각수 혈관'입니다.</p>
+        <ol class="why"><li>셀은 25℃ 안팎에서 가장 오래갑니다.</li><li>왜 물로 식히나? 공기보다 열을 훨씬 많이 실어 나르고, 셀끼리 온도 차를 줄입니다.</li><li>그래서 팩마다 바닥 냉각판을 두고 배관으로 냉각수를 돌립니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>강철 바닥 프레임</summary><p>형강 뼈대 위에 강판을 깐 바닥입니다. 네 귀퉁이 코너 캐스팅으로 크레인에 걸어 옮깁니다.</p></details>
+        <details><summary>뒤 · 옆 벽</summary><p>단열재를 강판 사이에 넣은 벽입니다. 그림에서는 뒤쪽 두 면만 불투명하게 그렸습니다.</p></details>
+        <details><summary>냉각수 주배관</summary><p>칠러에서 나온 차가운 냉각수(파랑)가 랙으로 가고, 데워진 냉각수(주황)가 돌아옵니다.</p></details>
+        <details><summary>랙 분기 배관</summary><p>주배관에서 각 열 뒤로 올라가 팩마다 냉각수를 나눠 줍니다. 팩과는 빠른 연결구로 잇습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: Elecnova·Suntech 사양서(액체 냉각). 배관 위치는 예시입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 고압 박스 · 제어함</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>2 / 6</b></div><div class="pf"><span>고압 박스</span><b>클러스터마다 1개, 12개</b></div>
+        <div class="pf w"><span>BMS 단계</span><b>팩(BMU) → 클러스터(BCU) → 전체(BAU) → EMS</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">전기를 켜고 끄는 '두꺼비집'과, 셀 5천 개를 지켜보는 '관제실'입니다.</p>
+        <ol class="why"><li>셀 하나라도 과충전·과열되면 위험합니다.</li><li>왜 단계를 나누나? 5천 개를 한 기판이 다 볼 수 없어서 팩·클러스터·전체로 나눠 정보를 올립니다.</li><li>이상이 보이면 고압 박스의 릴레이가 그 클러스터만 끊습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>고압 박스 12개 (BCU)</summary><p>메인 릴레이, 퓨즈, 전류 센서, 처음 켤 때 쓰는 프리차지 회로, 클러스터 관리 기판(BCU)이 들어 있습니다.</p></details>
+        <details><summary>DC 합류함</summary><p>12개 클러스터를 퓨즈를 거쳐 굵은 구리 버스바 한 쌍으로 모아 바깥 PCS로 보냅니다.</p></details>
+        <details><summary>제어반 (BMS·EMS)</summary><p>전체 BMS와 운영 소프트웨어(EMS)가 충전·방전 시점과 냉각·소화 설비를 조절합니다.</p></details></div>
+      <div class="sec"><p class="src">출처: Suntech 사양서(EMS·BMS 내장). 박스 위치와 생김새는 예시입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 배터리 랙 · 팩</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>3 / 6</b></div><div class="pf"><span>팩 수</span><b>48개</b></div>
+        <div class="pf"><span>팩 구성</span><b>1P104S · 104.5kWh</b></div><div class="pf"><span>셀 무게</span><b>약 5.6kg</b></div>
+        <div class="pf w"><span>셀 크기 (314Ah 일반 규격)</span><b>약 174 × 72 × 207 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">셀 104개를 한 상자에 줄 세워 직렬로 이은 '팩'을 선반에 꽂아 둔 모습입니다.</p>
+        <ol class="why"><li>셀은 충전하면 조금 부풉니다.</li><li>왜 양 끝을 누르나? 부풀면 수명이 줄어서 엔드 플레이트로 묶어 잡습니다.</li><li>왜 셀 사이 패드? 한 셀이 뜨거워져도 옆으로 번지는 걸 늦추려고입니다.</li><li>그림의 앞쪽 맨 위 팩 하나만 파랗게 칠했습니다. 누르면 팩 → 셀 → 전극 순서로 속을 볼 수 있습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>자세히 볼 배터리 팩</summary><p>바닥 냉각판, 열전도 패드, 셀 104개, 셀을 잇는 버스바, 전압·온도를 재는 CSC 기판, 덮개로 이뤄집니다.</p><div class="co">ESS용 LFP 셀 <b>CATL, EVE, 하이티움, BYD</b> · 국내 <b>LG에너지솔루션</b>(미국에서 만드는 파우치형 LFP), <b>삼성SDI</b>(2026년 10월부터 미국에서 만드는 273Ah 각형 LFP), <b>SK온</b>(파우치형 LFP)</div></details>
+        <details><summary>배터리 팩 47개 (겉모양)</summary><p>같은 팩입니다. 팩 4개를 직렬로 이으면 클러스터 하나(셀 416개)가 됩니다.</p></details>
+        <details><summary>랙 프레임</summary><p>팩을 밀어 넣어 얹는 강철 기둥·선반입니다. 바닥에 볼트로 고정합니다.</p></details></div>
+      <div class="sec"><p class="src">출처: Elecnova·Suntech 사양서(1P104S, 12P416S), EVE 셀 사양. 6열 × 8단 배치는 예시입니다. 셀 모양은 각형이 가장 흔하지만 LG에너지솔루션·SK온처럼 파우치형 LFP를 쓰는 곳도 있습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 칠러</b><span class="k">그룹 · 1</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>4 / 6</b></div><div class="pf"><span>방식</span><b>액체 + 공기 냉각</b></div>
+        <div class="pf w"><span>위치 (예시)</span><b>컨테이너 한쪽 끝, 팬은 바깥을 향함</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">냉각수를 식히는 '냉장고'입니다. 셀에서 가져온 열을 팬으로 바깥에 버립니다.</p>
+        <ol class="why"><li>충전·방전할 때 셀에서 열이 납니다.</li><li>왜 칠러? 바깥이 더워도 냉각수를 일정 온도로 맞출 수 있습니다.</li><li>그래서 압축기로 식힌 냉각수를 펌프로 계속 돌립니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>칠러 (액체 냉각기)</summary><p>압축기, 응축기 팬, 열교환기, 순환 펌프로 이뤄집니다. 실내 공기 조절까지 함께 맡는 제품이 많습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: Elecnova 사양서(가변 속도 압축기, 액체+공기 냉각). 위치는 예시입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 소화 · 안전 설비</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>5 / 6</b></div><div class="pf"><span>소화</span><b>에어로졸 + 물 분무</b></div>
+        <div class="pf w"><span>감지</span><b>가스(수소·일산화탄소) · 연기 · 온도</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">셀 하나가 뜨거워져 옆으로 번지는 '열 폭주'를 일찍 알아채고 막는 장치입니다.</p>
+        <ol class="why"><li>셀이 망가지면 불이 나기 전에 먼저 가스가 나옵니다.</li><li>왜 가스 감지기? 연기보다 먼저 이상을 알아챌 수 있습니다.</li><li>그래도 번지면 에어로졸로 불꽃을 끊고, 물 분무로 식힙니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>물 분무 배관</summary><p>천장을 따라 노즐을 둔 배관입니다. 열 폭주가 번질 때 물로 셀을 식힙니다.</p></details>
+        <details><summary>에어로졸 소화기</summary><p>불이 나면 미세한 가루를 뿜어 불꽃 반응을 끊습니다. 팩 안에도 넣는 제품이 있습니다(Suntech).</p></details>
+        <details><summary>가스 · 연기 감지기</summary><p>수소·일산화탄소·연기·온도를 재서 BMS·EMS에 알립니다.</p></details></div>
+      <div class="sec"><p class="src">출처: Elecnova·Suntech 사양서(에어로졸 + 물 분무). 감지기 종류와 위치는 일반적인 예시입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 앞 벽 · 문 · 지붕</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>6 / 6 (맨 위)</b></div><div class="pf"><span>규격</span><b>20ft 하이큐브</b></div>
+        <div class="pf w"><span>바깥 크기</span><b>6,058 × 2,438 × 2,896 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">배터리를 비·먼지·더위에서 지키는 '철제 집'입니다. 표준 컨테이너 크기라 배·트럭으로 그대로 옮깁니다.</p>
+        <ol class="why"><li>공장에서 다 넣고 시험한 뒤 통째로 보냅니다.</li><li>왜 문이 많나? 사람이 안에 들어가지 않고 바깥에서 열마다 바로 정비합니다(제품마다 다름).</li><li>지붕 배출 패널은 가스가 차 터질 때 압력을 위로 빼냅니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>앞 벽 · 정비 문</summary><p>긴 면에 문을 여러 개 둬 랙 앞을 바로 엽니다. 조립 그림은 안이 보이게 앞 두 면을 잘라 두었고, 분해 그림에서는 점선으로 그렸습니다.</p></details>
+        <details><summary>지붕 · 배출 패널</summary><p>지붕 판입니다. 빨간 테두리는 압력을 빼는 배출 패널 자리(예시)입니다.</p></details></div>
+      <div class="sec"><p class="src">출처: Elecnova·Suntech 사양서(크기). 문·배출 패널 배치는 예시입니다.</p></div>
+    </div>
+  </aside>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('fig'),stack=document.getElementById('stack'),ov=document.getElementById('ov');
+const C=Math.cos(Math.PI/6),S=.5,OX=360,OY=600,CU='#c2702b';
+const P=(x,y,z)=>[OX+(x-y)*C,OY+(x+y)*S-z];
+const pt=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+const M={
+ sr:{t:'#3d8155',l:'#2f6a45',r:'#245637'},abf:{t:'#c69658',l:'#b08146',r:'#956c38'},ccl:{t:'#d6c27e',l:'#c1ab66',r:'#a69152'},
+ uf:{t:'rgba(205,150,62,.42)',l:'rgba(190,136,52,.42)',r:'rgba(170,120,44,.42)',d:'3 2'},
+ si:{sh:1,t:'#bcc1cc',l:'#a2a8b5',r:'#8a909e'},rdl:{t:'#cf9467',l:'#b97d52',r:'#a06a43'},pad:{t:'#d9dbe0',l:'#c3c6cd',r:'#aeb2ba'},
+ gpu:{t:'rgba(150,156,168,.55)',l:'rgba(126,132,145,.55)',r:'rgba(108,114,128,.55)',d:'4 3'},
+ base:{sh:1,t:'#97a3c2',l:'#7f8cad',r:'#6a7797'},phy:{sh:1,t:'#a3aecb',l:'#8a96b6',r:'#74809f'},
+ dram:{sh:1,t:'#b7b2cd',l:'#9f99ba',r:'#8882a6'},muf:{t:'#3b3b41',l:'#303036',r:'#26262b'},
+ emc:{t:'rgba(22,22,26,.16)',l:'rgba(22,22,26,.24)',r:'rgba(22,22,26,.32)',d:'4 3'},
+ ny:{t:'#5b6170',l:'#4b505d',r:'#3d414c'},alf:{sh:1,t:'#d3d6dc',l:'#b9bdc5',r:'#a2a7b0'},cpp:{t:'#eef0f2',l:'#dcdfe3',r:'#c9cdd3'},
+ gr:{sh:1,t:'#45454b',l:'#36363b',r:'#2a2a2e'},cu:{sh:1,t:'#d58a55',l:'#bf7442',r:'#a46136'},pe:{t:'rgba(246,247,249,.94)',l:'rgba(226,229,234,.94)',r:'rgba(208,212,219,.94)'},
+ cer:{t:'#e8e2d3',l:'#d6cfbd',r:'#c2baa6'},ncm:{sh:1,t:'#343b52',l:'#282e41',r:'#1f2433'},ele:{t:'rgba(120,170,230,.18)',l:'rgba(100,150,215,.24)',r:'rgba(85,135,200,.3)',d:'4 3'},
+ ni:{sh:1,t:'#c39a78',l:'#a98163',r:'#8f6b51'},ts:{t:'#e9cd63',l:'#d3b64c',r:'#b99d3d'},pet:{t:'#e7e9ed',l:'#d4d7dc',r:'#c0c4ca'},adh:{t:'#eadcab',l:'#d8c992',r:'#c4b47c'},ptop:{t:'rgba(170,176,188,.34)',l:'rgba(150,156,168,.42)',r:'rgba(132,138,150,.5)',d:'4 3'}};
+const opq=c=>{const m=/rgba\(([^)]*)\)/.exec(c||'');if(!m)return null;const v=m[1].split(',').map(Number);return v[3]<1?'rgb('+v[0]+','+v[1]+','+v[2]+')':null;};
+function box(g,x0,x1,y0,y1,z0,z1,m){
+ [[P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1),m.l],[P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1),m.r],[P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1),m.t]].forEach(f=>{
+  const a={points:pt(f.slice(0,4)),fill:f[4],class:'fc'+(m.d?' xd':'')};if(m.d)a['stroke-dasharray']=m.d;const o=opq(f[4]);if(o){a['data-tr']=f[4];a['data-op']=o;}el('polygon',a,g);});
+ if(m.sh)el('polygon',{points:pt([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)]),fill:'url(#sh)'},g);
+ if(!m.d){el('polygon',{points:pt([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)]),fill:'url(#gL)'},g);
+  el('polygon',{points:pt([P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1)]),fill:'url(#gR)'},g);
+  el('polygon',{points:pt([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)]),fill:'url(#gT)'},g);
+  el('polyline',{points:pt([P(x0,y1,z1),P(x1,y1,z1),P(x1,y0,z1)]),fill:'none',stroke:'#fff','stroke-opacity':.75,'stroke-width':.8,class:'ln'},g);}}
+function sil(g,x0,x1,y0,y1,z0,z1,d){const a={points:pt([P(x0,y0,z1),P(x1,y0,z1),P(x1,y0,z0),P(x1,y1,z0),P(x0,y1,z0),P(x0,y1,z1)]),class:'sil'+(d?' xd':'')};if(d)a['stroke-dasharray']=d;el('polygon',a,g);}
+function ln(g,a,b,s,w,x){const o={x1:a[0].toFixed(1),y1:a[1].toFixed(1),x2:b[0].toFixed(1),y2:b[1].toFixed(1),stroke:s,'stroke-width':w||.9,class:'ln'};if(x)Object.assign(o,x);return el('line',o,g);}
+function ball(g,x,y,z,r){const p=P(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:'url(#gs)',class:'ball'},g);}
+function dot(g,x,y,z,r,f){const p=P(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:f},g);}
+function grid(x0,x1,dx,y0,y1,dy){const a=[];for(let x=x0;x<=x1+.01;x+=dx)for(let y=y0;y<=y1+.01;y+=dy)a.push([x,y]);return a.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1]));}
+function topRect(g,x0,x1,y0,y1,z,fill,stroke,w){return el('polygon',{points:pt([P(x0,y0,z),P(x1,y0,z),P(x1,y1,z),P(x0,y1,z)]),fill:fill,stroke:stroke||'none','stroke-width':w||.6,class:'ln'},g);}
+
+const LAYERS=[];
+function layer(name,tip){const g=el('g',{class:'layer'},stack);const L={g,name,tip,subs:[]};LAYERS.push(L);return L;}
+function sub(L,name,spec,sw,draw){const g=el('g',{class:'sub'},L.g);draw(g);const s={g,name,spec,sw};L.subs.push(s);
+ const li=LAYERS.indexOf(L),si=L.subs.length-1;
+ g.addEventListener('mouseenter',()=>{tip(name,spec);hoverBox(g,name);});
+ g.addEventListener('mouseleave',()=>{resetTip();hoverBox(null);});
+ g.addEventListener('click',e=>{e.stopPropagation();select(li+1,state.sel===li+1?si:-1);});
+ return s;}
+
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+/* LFP ESS 20ft 컨테이너. 좌표 1칸 ≈ 20mm. x=길이(0~300), y=폭(0~120, y=120 쪽이 문), z=높이(0~143) */
+Object.assign(M,{
+ frame:{t:'#5a5f69',l:'#4a4e57',r:'#3c3f47'},corner:{t:'#3a3d44',l:'#2e3136',r:'#24262b'},
+ post:{t:'#9aa0aa',l:'#868c97',r:'#737984'},pack:{t:'#e6e8ec',l:'#d3d7dd',r:'#bfc4cc'},
+ pkd:{sh:1,t:'#dbe7f6',l:'#bfd2ec',r:'#a4bee2'},hv:{t:'#cfd3da',l:'#babfc7',r:'#a5abb4'},
+ ctrl:{t:'#555b68',l:'#474c58',r:'#3a3f49'},dc:{t:'#d9c7a6',l:'#c5b28f',r:'#b09d7b'},
+ chil:{sh:1,t:'#eef0f3',l:'#dadde2',r:'#c6cad1'},cw:{sh:1,t:'#5c9be0',l:'#4a86ca',r:'#3c73b1'},hw:{sh:1,t:'#e8935a',l:'#d27d45',r:'#b86a38'},
+ red:{sh:1,t:'#d6503f',l:'#bf4334',r:'#a2382b'},det:{t:'#f4f5f7',l:'#e1e3e7',r:'#cdd0d6'},
+ wallb:{t:'#cfd4db',l:'#bcc2ca',r:'#a8afb8'},wall:{t:'rgba(150,160,172,.12)',l:'rgba(140,150,165,.16)',r:'rgba(125,135,150,.2)',d:'4 3'}});
+const faceL=(g,y,u0,u1,z0,z1,f,o)=>el('polygon',Object.assign({points:pt([P(u0,y,z0),P(u1,y,z0),P(u1,y,z1),P(u0,y,z1)]),fill:f,class:'ln'},o||{}),g);
+const faceR=(g,x,u0,u1,z0,z1,f,o)=>el('polygon',Object.assign({points:pt([P(x,u0,z0),P(x,u1,z0),P(x,u1,z1),P(x,u0,z1)]),fill:f,class:'ln'},o||{}),g);
+const ringR=(g,x,yc,zc,r,f,o)=>{const p=[];for(let i=0;i<36;i++){const a=i/36*2*Math.PI;p.push(P(x,yc+r*Math.cos(a),zc+r*Math.sin(a)));}return el('polygon',Object.assign({points:pt(p),fill:f,class:'ln'},o||{}),g);};
+const COLX=i=>38+i*37.33,PZ=k=>8+k*13.5,PY=[18,110];
+
+/* ① 바닥 프레임 · 냉각 배관 */
+const L1=layer('① 바닥 · 뒤 벽 · 냉각 배관','강철 바닥과 뒤쪽 벽, 칠러와 랙을 잇는 냉각수 배관');
+sub(L1,'강철 바닥 프레임','형강 뼈대 위 강판 바닥. 셀·랙 무게(전체 약 42~45톤)를 받침','#4A4E57',g=>{box(g,0,300,0,120,0,5,M.frame);sil(g,0,300,0,120,0,5);
+ [[0,7],[293,300]].forEach(xr=>[[0,7],[113,120]].forEach(yr=>{box(g,xr[0],xr[1],yr[0],yr[1],0,6,M.corner);}));
+ for(let x=20;x<290;x+=40)ln(g,P(x,120,0),P(x,120,5),'rgba(255,255,255,.25)',.6);});
+sub(L1,'뒤 · 옆 벽','단열재를 강판 사이에 넣은 벽. 뒤쪽 두 면만 불투명으로 그림','#BCC2CA',g=>{box(g,0,300,0,2,5,140,M.wallb);box(g,0,2,2,120,5,140,M.wallb);});
+sub(L1,'냉각수 주배관','칠러 ↔ 랙. 파랑은 차가운 공급, 주황은 데워져 돌아오는 회수','#4F8FD6',g=>{box(g,36,268,3,7,5,8.5,M.cw);box(g,36,268,8,12,5,8.5,M.hw);});
+
+sub(L1,'랙 분기 배관','각 열 뒤쪽을 따라 올라가며 팩마다 냉각수를 나눠 줌','#4A86CA',g=>{for(let i=0;i<6;i++){const xc=COLX(i)+17.6;box(g,xc-3,xc-.5,12.5,15.5,8.5,117,M.cw);box(g,xc+.5,xc+3,12.5,15.5,8.5,117,M.hw);}});
+
+/* ② 고압 박스 · 제어함 (뒤쪽 끝) */
+const L2=layer('② 고압 박스 · 제어함','클러스터마다 하나씩 있는 고압 박스와, 12개를 하나로 모으는 합류함·제어반');
+sub(L2,'고압 박스 12개 (BCU)','클러스터 전기를 켜고 끄는 스위치·퓨즈·전류 센서 + 클러스터 관리 기판','#BABFC7',g=>{
+ [[20,62],[66,108]].forEach(yr=>{for(let k=0;k<6;k++){const z0=8+k*16;box(g,2,34,yr[0],yr[1],z0,z0+14,M.hv);faceL(g,yr[1],6,12,z0+4,z0+10,'#e07b2c');faceL(g,yr[1],24,30,z0+5,z0+9,'#3f8f5a');sil(g,2,34,yr[0],yr[1],z0,z0+14);}});});
+sub(L2,'DC 합류함','12개 클러스터의 직류를 한 쌍의 굵은 선으로 모아 밖(PCS)으로 보냄','#C5B28F',g=>{box(g,2,34,20,62,104,130,M.dc);faceL(g,62,8,28,110,124,'rgba(0,0,0,.12)');sil(g,2,34,20,62,104,130);});
+sub(L2,'제어반 (BMS·EMS)','셀·팩·클러스터 정보를 모아 판단하는 두뇌. 통신·전원 장치','#474C58',g=>{box(g,2,34,66,108,104,130,M.ctrl);for(let z=110;z<126;z+=4)faceL(g,108,7,29,z,z+1.6,'rgba(255,255,255,.18)');sil(g,2,34,66,108,104,130);});
+
+/* ③ 배터리 랙 · 팩 */
+const L3=layer('③ 배터리 랙 · 팩','셀 104개짜리 팩 48개. 팩 4개를 직렬로 이은 클러스터가 12개');
+const packFace=(g,x0,x1,z0,z1)=>{faceL(g,PY[1],x0+3,x0+9,z0+3,z1-3,'#3a3f49');faceL(g,PY[1],x1-10,x1-6,z0+4,z1-4,'#e07b2c');faceL(g,PY[1],x1-5,x1-2,z0+4,z1-4,'#2b2f36');ln(g,P(x0+12,PY[1],(z0+z1)/2),P(x1-13,PY[1],(z0+z1)/2),'rgba(0,0,0,.18)',.6);};
+sub(L3,'랙 프레임','강철 기둥. 팩을 8단으로 받침(6열). 선반은 팩에 가려 그리지 않음','#868C97',g=>{
+ for(let i=0;i<=6;i++){const x=COLX(i)-2;[[16,18],[110,112]].forEach(yr=>box(g,x,x+1.6,yr[0],yr[1],5,119,M.post));}});
+sub(L3,'배터리 팩 47개 (겉모양)','같은 팩이 6열 × 8단. 실제 배치는 제조사마다 다름(예시)','#D3D7DD',g=>{
+ for(let i=0;i<6;i++)for(let k=0;k<8;k++){if(i===5&&k===7)continue;const x0=COLX(i),x1=x0+35.3,z0=PZ(k),z1=z0+12;box(g,x0,x1,PY[0],PY[1],z0,z1,M.pack);packFace(g,x0,x1,z0,z1);sil(g,x0,x1,PY[0],PY[1],z0,z1);}});
+sub(L3,'자세히 볼 배터리 팩','LFP 셀 104개 직렬(1P104S), 약 104.5kWh. 바닥에 냉각판','#BFD2EC',g=>{const x0=COLX(5),x1=x0+35.3,z0=PZ(7),z1=z0+12;box(g,x0,x1,PY[0],PY[1],z0,z1,M.pkd);packFace(g,x0,x1,z0,z1);sil(g,x0,x1,PY[0],PY[1],z0,z1);});
+
+/* ④ 칠러 (앞쪽 끝) */
+const L4=layer('④ 칠러','냉각수를 식혀 다시 돌려보내는 액체 냉각기. 바깥쪽 끝 면에 팬');
+sub(L4,'칠러 (액체 냉각기)','압축기·응축기 팬·펌프. 냉각수를 식혀 다시 보냄. 실내 공기 조절도 함께 맡는 제품이 많음','#DADDE2',g=>{box(g,266,298,10,110,5,122,M.chil);sil(g,266,298,10,110,5,122);
+ [35,85].forEach(yc=>{ringR(g,298,yc,88,19,'#3b3f47');ringR(g,298,yc,88,16,'#555962');for(let a=0;a<6;a++){const t=a/6*Math.PI;ln(g,P(298,yc+15*Math.cos(t),88+15*Math.sin(t)),P(298,yc-15*Math.cos(t),88-15*Math.sin(t)),'#8a8f98',.6);}ringR(g,298,yc,88,4,'#9aa0aa');});
+ for(let z=18;z<60;z+=4)ln(g,P(298,20,z),P(298,100,z),'#a9aeb6',.7);});
+
+/* ⑤ 소화 · 안전 설비 (천장) */
+const L5=layer('⑤ 소화 · 안전 설비','에어로졸 소화기, 물 분무 배관, 가스·연기 감지기');
+sub(L5,'물 분무 배관','천장을 따라가는 소화 배관. 열 폭주가 번지면 물을 뿜음','#BF4334',g=>{box(g,36,268,58,61,131,133.5,M.red);for(let i=0;i<6;i++){const xc=COLX(i)+17.6;box(g,xc-1.2,xc+1.2,58.3,60.7,126,131,M.red);}});
+sub(L5,'에어로졸 소화기','불을 끄는 미세 가루를 뿜는 통. 팩 안에도 따로 넣는 제품이 있음','#D6503F',g=>{for(let i=0;i<6;i++){const xc=COLX(i)+17.6;[30,88].forEach(y=>{box(g,xc-4,xc+4,y-3,y+3,127,134,M.red);sil(g,xc-4,xc+4,y-3,y+3,127,134);});}});
+sub(L5,'가스 · 연기 감지기','수소·일산화탄소·연기·온도를 재서 이상을 먼저 알아챔','#E1E3E7',g=>{[[60,40],[150,80],[240,40],[100,95],[200,20]].forEach(p=>{box(g,p[0]-3,p[0]+3,p[1]-3,p[1]+3,134,136,M.det);dot(g,p[0],p[1],136,1.2,'#d6503f');});});
+
+/* ⑥ 컨테이너 벽 · 문 · 지붕 */
+const L6=layer('⑥ 앞 벽 · 문 · 지붕','20피트 표준 컨테이너 크기(6.06 × 2.44 × 2.90m) 강철 외함');
+/* 조립 상태: 불투명한 강철 외함(shell-op). 분해·선택 상태: 속이 보이는 투시선(shell-xr) */
+sub(L6,'앞 벽 · 정비 문','긴 면에 열마다 문이 있어 랙을 바로 앞에서 정비. 조립 그림은 속이 보이게 앞 두 면을 잘라 둠','#A8AFB8',g=>{
+ const xr=el('g',{class:'shell-xr'},g),op=el('g',{class:'shell-op'},g);
+ sil(xr,0,300,0,120,5,140,'4 3');
+ for(let i=0;i<6;i++){const x0=COLX(i)+1,x1=x0+33.3;faceL(xr,120,x0,x1,10,132,'rgba(150,160,172,.12)',{stroke:'#6b7280','stroke-width':.7,'stroke-dasharray':'3 2'});ln(xr,P(x1-4,120,64),P(x1-4,120,78),'#4b5563',1.2);}
+ faceL(xr,120,4,34,10,132,'rgba(150,160,172,.12)',{stroke:'#6b7280','stroke-width':.7,'stroke-dasharray':'3 2'});
+ /* 조립 상태: 앞 두 면은 잘라서 열어 둠(속이 보이게). 모서리 기둥만 남김 */
+ [[0,7,113,120],[293,300,113,120],[293,300,0,7]].forEach(r=>box(op,r[0],r[1],r[2],r[3],5,137,M.frame));});
+sub(L6,'지붕 · 배출 패널','지붕. 가스가 차 압력이 오르면 먼저 열리는 배출 패널이 달린 제품이 많음','#C9CED6',g=>{
+ const xr=el('g',{class:'shell-xr'},g),op=el('g',{class:'shell-op'},g);
+ box(xr,0,300,0,120,140,143,M.wall);sil(xr,0,300,0,120,140,143,'4 3');
+ [[60,110],[190,240]].forEach(x=>topRect(xr,x[0],x[1],30,90,143,'rgba(214,80,63,.12)','#d6503f',.8));
+ box(op,0,300,0,120,140,143,M.wallb);
+ [[60,110],[190,240]].forEach(x=>topRect(op,x[0],x[1],30,90,143,'#e8cbc6','#d6503f',.8));
+ [[0,7],[293,300]].forEach(xr2=>[[0,7],[113,120]].forEach(yr=>box(g,xr2[0],xr2[1],yr[0],yr[1],137,143,M.corner)));});
+
+/* 분해할 때 층마다 움직이는 방향 (x, y, 높이). 키 큰 부품이라 위로만 올리면 겹쳐서 옆으로도 뺌 */
+L2.exv=[-60,0,0];L3.exv=[0,0,0];L4.exv=[100,0,0];L5.exv=[0,0,80];L6.exv=[0,0,240];
+const padS=null,gpuS={style:{}};
+
+
+/* state */
+const state={ex:false,sel:0,sub:-1,zoom:1};
+const GAP=48,SG=18;
+const tn=document.getElementById('tn'),ts=document.getElementById('ts');if(matchMedia('(hover:none)').matches)ts.textContent='부품을 누르면 이름이 뜨고 하위 소재가 펼쳐집니다.';const TN0=tn.textContent,TS0=ts.textContent;
+function tip(a,b){tn.textContent=a;ts.textContent=b;}
+function resetTip(){if(state.sel){const L=LAYERS[state.sel-1];if(state.sub>=0){const s=L.subs[state.sub];tip(s.name,s.spec);}else tip(L.name,L.tip);}else tip(TN0,TS0);}
+
+function layout(){let topOff=0;
+ LAYERS.forEach((L,li)=>{const n=li+1;
+  L.subs.forEach((s,si)=>{const v=state.ex&&L.exv?L.exv:[0,0,0];let off=v[2];if(state.sel===n)off+=si*SG;if(state.sel&&state.sel<n)off+=(LAYERS[state.sel-1].subs.length-1)*SG+12;
+   topOff=Math.max(topOff,off);const sx=(v[0]-v[1])*C,sy=(v[0]+v[1])*S-off;
+   s.g.style.transform='translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px)';if(s===padS)gpuS.style.transform=s.g.style.transform;});
+  if(L.fixed)L.g.style.opacity=(!state.ex||state.sel===n)?1:0;
+  L.g.classList.toggle('on',state.sel===n);});
+ {const top=Math.min(380,OY-143-topOff-40);svg.setAttribute('viewBox','180 '+top+' 546 '+(876-top));}
+ svg.classList.toggle('dim',state.sel>0);{const asm=!state.ex&&!state.sel;svg.classList.toggle('asm',asm);document.querySelectorAll('#stack [data-op]').forEach(p=>p.setAttribute('fill',p.getAttribute(asm?'data-op':'data-tr')));}
+ document.getElementById('bEx').classList.toggle('on',state.ex);document.getElementById('bCo').classList.toggle('on',!state.ex);
+ document.getElementById('bAll').classList.toggle('on',state.sel===0);
+ document.getElementById('tEx').textContent=state.ex?'조립하기':'분해하기';
+ resetTip();renderTree();showPanel();renderDetail();
+ selBox(null);clearTimeout(layout.t);layout.t=setTimeout(drawSel,760);
+}
+function select(n,si){state.sel=n;state.sub=n?si:-1;layout();}
+
+/* selection overlay */
+function svgRect(node){const r=node.getBoundingClientRect(),m=svg.getScreenCTM().inverse();
+ const a=new DOMPoint(r.left,r.top).matrixTransform(m),b=new DOMPoint(r.right,r.bottom).matrixTransform(m);return {x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y};}
+let hov=null;
+function hoverBox(node,label){if(hov){hov.remove();hov=null;}document.querySelectorAll('.row.hv').forEach(r=>r.classList.remove('hv'));
+ if(!node)return;const r=svgRect(node);hov=el('g',{},ov);
+ el('rect',{x:r.x-2,y:r.y-2,width:r.w+4,height:r.h+4,fill:'none',stroke:'#0d99ff','stroke-width':.6,'stroke-opacity':.45},hov);
+ if(label){const t=el('text',{x:r.x+r.w+12,y:r.y+r.h/2+4,'font-size':11,'font-family':'Pretendard Variable, Pretendard, sans-serif','font-weight':600,fill:'#fff'},hov);t.textContent=label;
+  const w=t.getComputedTextLength()+12;let x=r.x+r.w+8;if(x+w>696){x=r.x-8-w;}t.setAttribute('x',x+6);
+  hov.insertBefore(el('rect',{x:x,y:r.y+r.h/2-9,width:w,height:18,rx:3,fill:'#1e1e1e','fill-opacity':.78}),t);}
+ const hit=[...document.querySelectorAll('.row')].find(row=>{const n=+row.dataset.n;if(!n)return false;const L=LAYERS[n-1];return (row.dataset.s!==undefined?L.subs[+row.dataset.s].g:L.g)===node||(row.dataset.s===undefined&&L.g.contains(node)&&!(state.sel===n));});
+ if(hit)hit.classList.add('hv');}
+let selG=null;
+function selBox(r,label){if(selG){selG.remove();selG=null;}if(!r)return;selG=el('g',{},ov);
+ el('rect',{x:r.x-3,y:r.y-3,width:r.w+6,height:r.h+6,fill:'none',stroke:'#0d99ff','stroke-width':.75,'stroke-opacity':.6},selG);
+ [[r.x-3,r.y-3],[r.x+r.w+3,r.y-3],[r.x-3,r.y+r.h+3],[r.x+r.w+3,r.y+r.h+3]].forEach(p=>el('rect',{x:p[0]-2,y:p[1]-2,width:4,height:4,fill:'#fff',stroke:'#0d99ff','stroke-width':.6,'stroke-opacity':.6},selG));
+ const t=el('text',{x:r.x-3,y:r.y-10,'font-size':11,'font-family':'Pretendard Variable, Pretendard, sans-serif','font-weight':600,fill:'#fff'},selG);t.textContent=label;
+ const w=t.getComputedTextLength()+12;const bg=el('rect',{x:r.x-3,y:r.y-25,width:w,height:18,rx:3,fill:'#0d99ff','fill-opacity':.82});selG.insertBefore(bg,t);t.setAttribute('x',r.x+3);}
+function drawSel(){if(!state.sel){selBox(null);return;}const L=LAYERS[state.sel-1];const node=state.sub>=0?L.subs[state.sub].g:L.g;selBox(svgRect(node),state.sub>=0?L.subs[state.sub].name:L.name);}
+
+/* detail view: the selected component alone, enlarged, in a second frame */
+const cv=document.getElementById('cv'),fig2=document.getElementById('fig2');
+/* section-cut detail drawings: each component sliced open, with numbered callouts */
+const DC={cu:'#c2702b',sol:'#b8bcc4',si:'#9aa0ad',ox:'#dde2ea',abf:'#b08146',gl:'#efe7c8',rs:'#c9b16a',sr:'#2f6a45',ni:'#8a8e96',au:'#e3b23c',emc:'#2a2a2f',muf:'#45454c',uf:'#c9963e',ta:'#5d6270',diel:'#e4e8ef',fet:'#c8cfdc',fin:'#6b7da8',gate:'#4b5060',cap:'#8a6fd1',die:'#a7a2c2',air:'#fafafa',pore:'#e7ebf1',pore2:'#e9ecf2',ny:'#5b6170',cpp:'#e9ecef',adh:'#d8c88e',alf:'#c6c9d0',pet:'#7a8090',gr:'#3b3b40',ncm:'#2c3346',pe:'#f1f2f5',cer:'#e2dccb',li:'#8a6fd1',ele:'#cfe1f3',ts:'#e6c85a'};
+const shade=(h,k)=>{if(h[0]!=='#')return h;const n=parseInt(h.slice(1),16),f=c=>Math.max(0,Math.min(255,Math.round(c*k)));return 'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')';};
+function kit(g,W,D){
+ const A={g,W,D,co:[]};
+ A.Q=(x,y,z)=>[(x-y)*C,(x+y)*.5-z];
+ A.F=(f,u,z)=>f==='L'?A.Q(u,D,z):A.Q(W,u,z);
+ A.poly=(pts,fill,o)=>el('polygon',Object.assign({points:pt(pts),fill:fill,stroke:'rgba(0,0,0,.22)','stroke-width':.4,class:'ln','stroke-linejoin':'round'},o||{}),g);
+ A.rect=(f,u0,u1,z0,z1,fill,o)=>A.poly([A.F(f,u0,z0),A.F(f,u1,z0),A.F(f,u1,z1),A.F(f,u0,z1)],fill,o);
+ A.both=(u0,u1,v0,v1,z0,z1,fill,o)=>{A.rect('L',u0,u1,z0,z1,fill,o);A.rect('R',v0,v1,z0,z1,fill,o);};
+ A.circ=(f,uc,zc,ru,rz,fill,lo,hi,o)=>{const p=[];for(let i=0;i<40;i++){const a=i/40*2*Math.PI;let z=zc+rz*Math.sin(a);if(lo!=null)z=Math.max(lo,Math.min(hi,z));p.push(A.F(f,uc+ru*Math.cos(a),z));}return A.poly(p,fill,o);};
+ A.top=(pts,z,fill,o)=>A.poly(pts.map(p=>A.Q(p[0],p[1],z)),fill,o);
+ A.trect=(x0,x1,y0,y1,z,fill,o)=>A.top([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],z,fill,o);
+ A.disk=(x,y,z,r,fill,half,o)=>{const p=[];for(let i=0;i<=32;i++){const a=half?Math.PI+i/32*Math.PI:i/32*2*Math.PI;p.push([x+r*Math.cos(a),y+r*Math.sin(a)]);}return A.top(p,z,fill,o);};
+ A.sphere=(x,y,z,r)=>{const p=A.Q(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:'url(#gs)',class:'ball'},g);};
+ A.dots=(f,u0,u1,z0,z1,n,r,fill,seed,keep)=>{let s=seed||7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const u=u0+rnd()*(u1-u0),z=z0+rnd()*(z1-z0);if(keep&&!keep(u,z))continue;const p=A.F(f,u,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:(r*(.6+rnd()*.8)).toFixed(2),fill:fill},g);}};
+ A.strata=(x0,x1,y0,y1,list)=>{list.forEach(s=>{const [z0,z1,f]=s;
+   A.poly([A.Q(x0,y1,z0),A.Q(x1,y1,z0),A.Q(x1,y1,z1),A.Q(x0,y1,z1)],shade(f,.94));
+   A.poly([A.Q(x1,y0,z0),A.Q(x1,y1,z0),A.Q(x1,y1,z1),A.Q(x1,y0,z1)],shade(f,.82));});
+  const t=list[list.length-1],b=list[0];A.poly([A.Q(x0,y0,t[1]),A.Q(x1,y0,t[1]),A.Q(x1,y1,t[1]),A.Q(x0,y1,t[1])],shade(t[2],1.06));
+  A.zmin=Math.min(A.zmin==null?1e9:A.zmin,b[0]);
+  A.poly([A.Q(x0,y1,b[0]),A.Q(x1,y1,b[0]),A.Q(x1,y1,t[1]),A.Q(x0,y1,t[1])],'url(#gL)',{stroke:'none'});
+  A.poly([A.Q(x1,y0,b[0]),A.Q(x1,y1,b[0]),A.Q(x1,y1,t[1]),A.Q(x1,y0,t[1])],'url(#gR)',{stroke:'none'});
+  A.poly([A.Q(x0,y0,t[1]),A.Q(x1,y0,t[1]),A.Q(x1,y1,t[1]),A.Q(x0,y1,t[1])],'url(#gT)',{stroke:'none'});
+  el('polyline',{points:pt([A.Q(x0,y1,t[1]),A.Q(x1,y1,t[1]),A.Q(x1,y0,t[1])]),fill:'none',stroke:'#fff','stroke-opacity':.8,'stroke-width':.9,class:'ln'},g);
+  el('polygon',{points:pt([A.Q(x0,y0,t[1]),A.Q(x1,y0,t[1]),A.Q(x1,y0,b[0]),A.Q(x1,y1,b[0]),A.Q(x0,y1,b[0]),A.Q(x0,y1,t[1])]),class:'sil'},g);};
+ A.wires=(z,h,i,step,w)=>{/* alternate direction per metal layer */
+  const sq=(f,len)=>{for(let u=6;u<len-6;u+=step)A.rect(f,u,u+w,z,z+h,DC.cu);},st=(f,len)=>{for(let u=8;u<len-8;u+=step*4)A.rect(f,u,Math.min(u+step*3,len-8),z,z+h,DC.cu);};
+  if(i%2===0){sq('L',W);st('R',D);}else{st('L',W);sq('R',D);}};
+ A.cyl=(x,y,z0,z1,r,fill)=>{const side=[],top=[];for(let i=0;i<=24;i++){const a=(-45+i*7.5)*Math.PI/180;side.push(A.Q(x+r*Math.cos(a),y+r*Math.sin(a),z0));}
+  for(let i=24;i>=0;i--){const a=(-45+i*7.5)*Math.PI/180;side.push(A.Q(x+r*Math.cos(a),y+r*Math.sin(a),z1));}
+  A.poly(side,fill);A.poly(side,'url(#gC)',{stroke:'none'});A.disk(x,y,z1,r,shade(fill,1.12));};
+ A.ball=(x,y,z,r)=>{const p=A.Q(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:'url(#gs)',class:'ball'},g);};
+ A.call=(p,name,spec)=>A.co.push([p,name,spec]);
+ return A;}
+function tsvL(A,f,u,z0,z1,w){A.rect(f,u-w-2.5,u+w+2.5,z0,z1,DC.ox);A.rect(f,u-w-1,u+w+1,z0,z1,DC.ta);A.rect(f,u-w,u+w,z0,z1,DC.cu);}
+function tsvT(A,x,y,z,w,half){A.disk(x,y,z,w+2.5,DC.ox,half);A.disk(x,y,z,w+1,DC.ta,half);A.disk(x,y,z,w,DC.cu,half);}
+
+const DETAIL={
+ frame(A){const{W,D}=A;
+  [20,70,120,170].forEach(x=>{A.strata(x,x+14,0,D,[[0,3,'#4a4e57']]);A.strata(x+5,x+9,0,D,[[3,19,'#4a4e57']]);A.strata(x,x+14,0,D,[[19,22,'#4a4e57']]);});
+  A.strata(0,W,0,D,[[22,27,'#6b7079']]);
+  A.strata(W-20,W,D-24,D,[[0,30,'#2e3136']]);A.disk(W-10,D-12,30,5,'#15171a');
+  A.call(A.F('L',70,12),'형강 뼈대','I자 모양 강철 보. 수십 톤을 받침');
+  A.call(A.F('L',130,25),'바닥 강판','랙을 볼트로 고정하는 판');
+  A.call(A.F('R',D-10,28),'코너 캐스팅','네 귀퉁이 표준 철물. 크레인·트레일러에 걸어 고정');
+  A.call(A.Q(60,40,27),'배수 · 누액 감지','바닥에 고인 냉각수를 알아채는 센서(제품마다 다름)');},
+ wall(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,4,'#a8afb8'],[4,40,'#e8cf72'],[40,44,'#c3c9d1']]);
+  A.dots('L',0,W,6,38,140,.8,'rgba(150,120,40,.5)',5);A.dots('R',0,D,6,38,80,.8,'rgba(150,120,40,.5)',6);
+  A.call(A.F('L',40,2),'바깥 강판','비·먼지·충격을 막는 외판');
+  A.call(A.F('L',100,22),'단열재','암면·우레탄 등. 바깥 더위·추위를 막아 냉방 부담을 줄임');
+  A.call(A.F('R',40,42),'안쪽 강판','');
+  A.call(A.Q(140,40,44),'밀폐 구조','틈을 막아 먼지·습기 차단(등급은 제품마다)');},
+ hv(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,4,'#babfc7']]);
+  A.strata(10,70,10,40,[[4,40,'#2b2f36']]);A.strata(10,70,55,85,[[4,40,'#2b2f36']]);
+  A.cyl(100,30,4,24,9,'#eef0f2');A.disk(100,30,24,4,'#c2702b');
+  A.strata(130,190,20,30,[[4,9,DC.cu]]);A.strata(150,165,18,32,[[9,14,'#6b7079']]);
+  A.strata(120,190,55,90,[[4,8,'#2f6a45']]);[[130,62],[150,70],[170,62],[160,82]].forEach(p=>A.trect(p[0],p[0]+10,p[1],p[1]+8,8.1,'#1e1e1e'));
+  A.strata(80,110,60,85,[[4,16,'#3f8f5a']]);
+  A.strata(W-14,W,10,40,[[10,30,'#e07b2c']]);A.strata(W-14,W,55,85,[[10,30,'#e07b2c']]);
+  A.call(A.Q(40,85,30),'메인 릴레이 (컨택터)','클러스터의 +·− 회로를 붙였다 떼는 큰 스위치');
+  A.call(A.Q(100,30,24),'퓨즈','큰 단락 전류가 흐르면 녹아 끊김');
+  A.call(A.Q(160,25,14),'전류 센서 (션트)','흐르는 전류를 재서 BMS로 보냄');
+  A.call(A.Q(95,85,10),'프리차지 저항','처음 켤 때 큰 순간 전류를 줄여 줌');
+  A.call(A.Q(160,75,8),'BCU 기판','클러스터 관리 장치. 팩 4개의 정보를 모음');
+  A.call(A.F('R',70,20),'고압 커넥터','팩 줄과 합류함을 잇는 단자');},
+ dc(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,4,'#c5b28f']]);
+  for(let i=0;i<12;i++){const x=8+i*15;A.strata(x,x+9,10,24,[[4,14,'#eef0f2']]);A.disk(x+4.5,17,14,2.5,'#c2702b');}
+  A.strata(4,W-4,34,42,[[4,9,DC.cu]]);A.strata(4,W-4,50,58,[[4,9,DC.cu]]);
+  A.strata(W-46,W-10,66,D-6,[[4,34,'#4b5060']]);A.cyl(W-28,(66+D-6)/2,34,40,6,'#d6503f');
+  A.strata(W-10,W+16,70,76,[[12,18,'#d6503f']]);A.strata(W-10,W+16,83,89,[[12,18,'#2b2f36']]);
+  A.call(A.Q(60,17,14),'클러스터 퓨즈 12개','클러스터마다 하나씩, 들어오는 전류를 지킴');
+  A.call(A.Q(60,58,6.5),'구리 버스바 (+ · −)','12개 줄을 하나로 모으는 굵은 구리 막대');
+  A.call(A.Q(W-28,(66+D-6)/2,40),'차단 스위치','정비할 때 전체 직류를 끊음');
+  A.call(A.Q(W+8,86,18),'PCS로 나가는 선','직류→교류 변환은 바깥 PCS가 맡음');},
+ ctrl(A){const{W,D}=A;
+  const tier=(z,x0,x1,col)=>{A.strata(x0,x1,10,D-10,[[z,z+4,col]]);};
+  tier(0,10,W-10,'#2f6a45');for(let i=0;i<8;i++)A.trect(20+i*22,32+i*22,20,30,4.1,'#1e1e1e');
+  tier(30,40,W-40,'#2f6a45');for(let i=0;i<4;i++)A.trect(55+i*30,70+i*30,25,38,34.1,'#1e1e1e');
+  tier(60,70,W-70,'#3a5a8c');A.trect(85,115,30,45,64.1,'#1e1e1e');
+  [[60,30],[100,30],[140,30]].forEach(p=>A.poly([A.Q(p[0],D/2,4),A.Q(p[0],D/2,30)],'none',{stroke:'#0d99ff','stroke-width':.7,'stroke-dasharray':'2 2'}));
+  A.poly([A.Q(100,D/2,34),A.Q(100,D/2,60)],'none',{stroke:'#0d99ff','stroke-width':.7,'stroke-dasharray':'2 2'});
+  A.call(A.Q(40,D-10,2),'BMU · CSC (팩마다)','셀 104개의 전압·온도를 재는 기판. 48개');
+  A.call(A.Q(70,D-10,32),'BCU (클러스터마다)','팩 4개를 묶어 관리하고 릴레이를 조작. 12개');
+  A.call(A.Q(W-70,40,62),'BAU / 시스템 BMS','컨테이너 전체를 한 번에 판단. 1개');
+  A.call(A.Q(100,D/2,62),'EMS','언제 충전·방전할지 정하는 운영 소프트웨어');
+  A.call(A.Q(140,D/2,20),'통신선','아래 단계 정보를 위로 올림(점선)');},
+ pack(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,8,DC.alf]]);for(let u=12;u<W-6;u+=18)A.circ('L',u,4,4,2.2,'#5c9be0',null,null,{stroke:'#3c73b1','stroke-width':.4});
+  A.strata(4,W-4,4,D-4,[[8,10.5,'#d8a7a0']]);
+  A.strata(0,8,4,D-4,[[10.5,62,'#6b7079']]);
+  for(let i=0;i<8;i++){const x=10+i*25.5;A.strata(x,x+22,8,D-8,[[10.5,58,'#8fa3bf']]);A.strata(x,x+22,8,D-8,[[58,60,'#c6c9d0']]);
+   A.cyl(x+11,24,60,63,3.2,i%2?'#c2702b':'#c6c9d0');A.cyl(x+11,D-24,60,63,3.2,i%2?'#c6c9d0':'#c2702b');if(i<7){A.strata(x+22,x+25.5,8,D-8,[[10.5,58,'#f3efe3']]);}}
+  for(let i=0;i<7;i++){const x=10+i*25.5+11;A.strata(x-2,x+27.5,i%2?18:D-30,i%2?30:D-18,[[63,65,'#c6c9d0']]);}
+  A.strata(10,W-10,D/2-6,D/2+6,[[63,64.5,'#2f6a45']]);
+  A.strata(W-8,W,4,D-4,[[10.5,62,'#6b7079']]);
+  A.call(A.F('L',50,4),'냉각판','팩 바닥 알루미늄 판. 속 통로로 냉각수가 흐름');
+  A.call(A.Q(90,D-4,9.5),'열전도 패드','셀 바닥 열을 냉각판으로 넘기는 말랑한 패드');
+  A.call(A.Q(60,D-8,34),'각형 LFP 셀','314Ah · 3.2V. 팩 하나에 104개 직렬(그림은 8개)');
+  A.call(A.Q(33.5,D-8,46),'셀 사이 단열 패드','한 셀이 뜨거워져도 옆으로 번지는 걸 늦춤');
+  A.call(A.Q(84,D-24,65),'버스바','앞 셀 +와 다음 셀 −를 잇는 알루미늄 판');
+  A.call(A.Q(140,D/2,64.5),'CSC 기판','셀마다 전압·온도를 재서 BMS로 보냄');
+  A.call(A.F('R',30,40),'엔드 플레이트','셀이 충전 때 부푸는 걸 양 끝에서 눌러 잡음');},
+ cell(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,4,DC.alf]]);A.strata(0,W,0,4,[[4,100,DC.alf]]);A.strata(0,4,4,D,[[4,100,DC.alf]]);
+  A.strata(6,W-6,6,D-6,[[4,6,'#7fa7d9']]);
+  [[8,D/2-1],[D/2+1,D-8]].forEach(r=>{A.strata(8,W-8,r[0],r[1],[[6,80,'#2c2f38']]);const st=(y,h,c)=>A.poly([A.Q(W-8,y,6),A.Q(W-8,y+h,6),A.Q(W-8,y+h,80),A.Q(W-8,y,80)],c,{stroke:'none'});for(let y=r[0]+2;y<r[1]-3;y+=5){st(y,1.2,'#c6c9d0');st(y+2.5,1,'#c2702b');}});
+  A.strata(30,60,14,D-8,[[80,98,DC.alf]]);A.strata(W-60,W-30,14,D-8,[[80,98,DC.cu]]);
+  A.strata(0,W,0,D,[[100,106,'#cfd3da']]);
+  A.cyl(45,D/2,106,116,10,'#c6c9d0');A.cyl(W-45,D/2,106,116,10,'#c2702b');A.disk(W-45,D/2,116,10,'#c6c9d0');
+  A.disk(W/2,D/2,106.1,9,'#9aa0aa');A.disk(W/2,D/2,106.2,5,'#c6c9d0');A.disk(W/2+22,D/2-14,106.1,3,'#3a3f49');
+  A.call(A.Q(W-20,D,2),'알루미늄 캔','셀 몸통. 약 174 × 72 × 207mm(314Ah 일반 규격)');
+  A.call(A.Q(W/4,D-8,50),'젤리롤','양극·분리막·음극을 길게 겹쳐 감은 뭉치. 앞뒤로 2개(제품마다 다름)');
+  A.call(A.Q(W/2+30,D-6,5),'절연 필름','젤리롤과 캔 사이를 막는 플라스틱');
+  A.call(A.Q(45,D/2,116),'양극 단자','알루미늄. 버스바와 용접');
+  A.call(A.Q(W-45,D/2,116),'음극 단자','속은 구리, 위는 알루미늄을 붙인 복합 단자가 흔함');
+  A.call(A.Q(W/2,D/2,106),'방폭 밸브','속 압력이 오르면 먼저 터져 가스를 내보냄');
+  A.call(A.Q(W/2+22,D/2-14,106),'주입구','전해액을 넣은 뒤 막는 구멍');
+  A.call(A.Q(52,D-8,86),'탭 연결편','젤리롤 끝(무지부)과 단자를 잇는 금속 조각');},
+ roll(A){const{W,D}=A;const L=[];let z=0;
+  for(let k=0;k<2;k++)[[2,DC.pe],[9,DC.gr],[2,DC.cu],[9,DC.gr],[2,DC.pe],[9,'#4c5a4e'],[2,DC.alf],[9,'#4c5a4e']].forEach(s=>{L.push([z,z+s[0],s[1]]);z+=s[0];});
+  A.strata(0,W,0,D,L);
+  A.call(A.F('L',40,7),'흑연 음극','구리박 양면에 흑연. 충전한 리튬을 보관');
+  A.call(A.F('L',80,12),'구리 박','');
+  A.call(A.F('L',120,22),'분리막','두 극 사이 구멍 뚫린 막. 모든 판 사이에 끼움');
+  A.call(A.F('R',30,28),'LFP 양극','알루미늄박 양면에 인산철리튬');
+  A.call(A.F('R',60,33),'알루미늄 박','');
+  A.call(A.F('R',90,60),'반복','이 묶음이 수십 바퀴 감겨 젤리롤이 됨');
+  A.call(A.Q(100,50,z),'전해액','모든 판과 막의 구멍 속에 스며 있음');},
+ lfp(A){const{W,D}=A,r=rng(41);
+  A.strata(0,W,0,D,[[0,10,DC.alf],[10,64,DC.pore2]]);
+  ['L','R'].forEach((f,fi)=>{const len=f==='L'?W:D;
+   for(let i=0;i<(f==='L'?150:110);i++){const rr=1.6+r()*1.8,u=rr+2+r()*(len-2*rr-4),z=12+rr+r()*(50-2*rr);A.circ(f,u,z,rr,rr,'#5b6a5d',10.6,63.4,{stroke:'#1b1d1f','stroke-width':.6});}
+   A.dots(f,2,len-2,11,63,f==='L'?90:65,.7,'#0b0b0d',fi+5);A.dots(f,2,len-2,11,63,30,1,'rgba(255,255,255,.65)',fi+13);});
+  for(let i=0;i<260;i++){const x=4+r()*(W-8),y=4+r()*(D-8);A.disk(x,y,64,1.2+r()*1.4,'#6d7c6f',false,{stroke:'#1b1d1f','stroke-width':.35});}
+  A.call(A.F('L',60,40),'LFP 입자','인산철리튬. 알갱이가 아주 작음(수백 ㎚)');
+  A.call(A.F('L',120,24),'탄소 코팅','입자 겉 검은 테. LFP는 전기가 잘 안 통해 얇게 감쌈');
+  A.call(A.F('L',30,56),'바인더','흰 점. 입자를 붙이는 풀');
+  A.call(A.F('R',30,30),'도전재','검은 점. 전자가 다니는 길');
+  A.call(A.F('R',80,50),'기공','입자 사이 빈틈. 전해액이 채움');
+  A.call(A.F('R',110,5),'알루미늄 집전체','');},
+ al(A){const{W,D}=A;
+  A.strata(0,130,0,D,[[0,10,'#4c5a4e']]);A.strata(0,W,0,D,[[10,30,DC.alf]]);A.strata(0,130,0,D,[[30,42,'#4c5a4e']]);
+  A.dots('L',0,W,11,29,50,.6,'rgba(255,255,255,.7)',4);
+  A.call(A.F('L',150,20),'알루미늄 박','양극 쪽 전자를 모으는 얇은 알루미늄판');
+  A.call(A.F('L',60,36),'LFP 활물질','');
+  A.call(A.F('L',60,5),'양면 코팅','아랫면에도 같은 활물질을 바름');
+  A.call(A.Q(178,50,30),'무지부','코팅 안 한 끝. 여기에 탭 연결편을 붙임');
+  A.call(A.F('R',40,20),'왜 알루미늄','양극의 높은 전압에서 구리는 녹지만 알루미늄은 버팀');},
+ plate(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,16,DC.alf]]);for(let u=14;u<W-8;u+=22){A.circ('L',u,8,6,3.5,'#5c9be0',null,null,{stroke:'#3c73b1','stroke-width':.5});}
+  for(let u=14;u<D-8;u+=22)A.circ('R',u,8,6,3.5,'#5c9be0',null,null,{stroke:'#3c73b1','stroke-width':.5});
+  A.strata(4,W-4,4,D-4,[[16,20,'#d8a7a0']]);
+  [[8,90],[96,W-8]].forEach(x=>A.strata(x[0],x[1],10,D-10,[[20,40,'#8fa3bf']]));
+  A.strata(W-20,W,D-14,D,[[0,16,'#3a3f49']]);
+  A.call(A.F('L',40,4),'냉각판 (알루미늄)','팩 바닥판. 셀 열을 받아 냉각수로 넘김');
+  A.call(A.F('L',80,8),'냉각 유로','판 속 통로. 물+글리콜 혼합액이 흐름(일반적)');
+  A.call(A.F('L',120,18),'열전도 패드','셀과 판 사이 빈틈을 메워 열이 잘 넘어가게');
+  A.call(A.Q(W-8,40,30),'셀 바닥','');
+  A.call(A.F('R',D-6,8),'빠른 연결구','분기 배관과 팩을 잇는 냉각수 연결부');},
+ loop(A){const{W,D}=A;
+  A.strata(0,50,0,70,[[0,70,'#dadde2']]);A.disk(25,35,70.1,14,'#3b3f47');A.disk(25,35,70.2,11,'#555962');
+  A.cyl(70,15,0,14,7,'#4a86ca');
+  A.strata(50,W-10,8,14,[[2,8,'#5c9be0']]);A.strata(50,W-10,22,28,[[2,8,'#e8935a']]);
+  A.strata(W-16,W-10,8,14,[[8,70,'#5c9be0']]);A.strata(W-26,W-20,22,28,[[8,70,'#e8935a']]);
+  [14,34,54].forEach(z=>A.strata(125,W-30,34,D,[[z,z+4,DC.alf]]));
+  A.call(A.Q(25,70,40),'칠러','압축기로 냉각수를 식힘. 바깥 끝 면 팬으로 열을 버림');
+  A.call(A.Q(70,15,14),'순환 펌프','냉각수를 계속 돌림');
+  A.call(A.Q(200,11,8),'공급관 (파랑)','식은 냉각수가 랙으로 감');
+  A.call(A.Q(205,25,8),'회수관 (주황)','셀 열을 받아 데워진 냉각수가 돌아옴');
+  A.call(A.F('L',170,56),'팩 냉각판','팩마다 바닥 판을 지나며 열을 가져감');
+  A.call(A.Q(W-10,11,40),'냉각액','물 + 에틸렌글리콜 혼합(일반적). 얼지 않게');},
+ fire(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,4,'#e1e3e7']]);
+  A.strata(20,80,15,55,[[4,60,'#d6503f']]);A.strata(26,74,21,49,[[8,40,'#3a3f49']]);A.strata(26,74,21,49,[[40,52,'#e8e2d3']]);
+  A.strata(100,W-10,28,34,[[50,56,'#bf4334']]);A.strata(140,146,27,35,[[30,50,'#bf4334']]);A.disk(143,31,30,5,'#9aa0aa');
+  A.strata(150,180,D-30,D-10,[[4,10,'#f4f5f7']]);A.disk(165,D-20,10.1,3,'#d6503f');
+  A.call(A.Q(50,49,24),'에어로졸 발생제','불이 나면 타면서 미세 가루를 뿜어 불꽃 반응을 끊음');
+  A.call(A.Q(50,49,46),'냉각층','뿜어 나오는 가루의 온도를 낮춤');
+  A.call(A.Q(78,55,58),'소화기 통','');
+  A.call(A.Q(143,31,30),'물 분무 노즐','셀 열 폭주가 번질 때 물로 식힘');
+  A.call(A.Q(W-10,31,53),'물 분무 배관','');
+  A.call(A.Q(165,D-20,10),'가스 감지기','수소·일산화탄소를 먼저 감지해 경보');},
+ rack(A){const{W,D}=A;
+  [[0,8],[W-8,W]].forEach(x=>A.strata(x[0],x[1],0,8,[[0,110,'#868c97']]));
+  [30,70].forEach(z=>{A.strata(8,18,0,D,[[z,z+3,'#9aa0aa']]);A.strata(W-18,W-8,0,D,[[z,z+3,'#9aa0aa']]);});
+  [33,73].forEach(z=>{A.strata(12,W-12,10,D-2,[[z,z+25,'#d3d7dd']]);A.poly([A.Q(20,D-2,z+5),A.Q(34,D-2,z+5),A.Q(34,D-2,z+20),A.Q(20,D-2,z+20)],'#3a3f49',{stroke:'none'});A.poly([A.Q(W-40,D-2,z+6),A.Q(W-30,D-2,z+6),A.Q(W-30,D-2,z+19),A.Q(W-40,D-2,z+19)],'#e07b2c',{stroke:'none'});});
+  [[0,8],[W-8,W]].forEach(x=>A.strata(x[0],x[1],D-8,D,[[0,110,'#868c97']]));
+  [[4,40],[W-4,80]].forEach(p=>A.disk(p[0],D,p[1],1.6,'#2b2f36'));
+  A.call(A.F('L',4,95),'기둥','강철 기둥. 팩 무게를 받침');
+  A.call(A.Q(W-13,D-2,31.5),'선반 레일','팩을 밀어 넣어 얹는 받침');
+  A.call(A.Q(110,D-2,45),'배터리 팩','');
+  A.call(A.Q(W-35,D-2,85),'고압 커넥터','위아래 팩을 직렬로 잇는 단자');
+  A.call(A.F('L',4,2),'바닥 고정','바닥 볼트·윗부분 연결로 흔들림을 막음(제품마다)');},
+ gr(A){const{W,D}=A,r=rng(5);
+  A.strata(0,W,0,D,[[0,10,DC.cu],[10,74,DC.pore]]);
+  ['L','R'].forEach((f,fi)=>{const len=f==='L'?W:D;
+   for(let i=0;i<(f==='L'?64:46);i++){const ru=6+r()*6,u=ru+2+r()*(len-2*ru-4),z=14+r()*56;A.circ(f,u,z,ru,2+r()*1.8,DC.gr,10.6,73.4,{stroke:'#c9a56b','stroke-width':.7});}
+   A.dots(f,2,len-2,11,73,f==='L'?130:95,.7,'#0b0b0d',fi+3);A.dots(f,2,len-2,11,73,40,1.1,'rgba(255,255,255,.6)',fi+9);});
+  for(let i=0;i<80;i++){const x=8+r()*(W-16),y=8+r()*(D-16);A.disk(x,y,74,2.5+r()*4,shade(DC.gr,1.25),false,{stroke:'#c9a56b','stroke-width':.4});}
+  A.call(A.F('L',60,46),'흑연 입자','판 모양. 층 사이 틈에 리튬을 저장');
+  A.call(A.F('L',100,62),'SEI 피막','입자 겉 노란 테두리. 첫 충전 때 생기는 보호막');
+  A.call(A.F('L',30,26),'바인더','흰 점. 입자를 서로 붙이는 풀');
+  A.call(A.F('R',30,30),'도전재','검은 점. 전자가 다니는 길(카본블랙 등)');
+  A.call(A.F('R',80,52),'기공','입자 사이 빈틈. 전해액이 채움');
+  A.call(A.F('R',110,5),'구리 집전체','');},
+ cu(A){const{W,D}=A;
+  A.strata(0,130,0,D,[[0,10,DC.gr]]);A.strata(0,W,0,D,[[10,34,DC.cu]]);A.strata(0,130,0,D,[[34,46,DC.gr]]);
+  for(let x=140;x<W-4;x+=7)for(let y=6;y<D-4;y+=7)A.disk(x+((y/7)%2)*3,y,34,1.3,shade(DC.cu,1.18),false,{stroke:'none'});
+  A.call(A.F('L',150,22),'구리 박','음극 쪽 전자를 모으는 얇은 구리판');
+  A.call(A.F('L',60,40),'흑연 활물질','');
+  A.call(A.F('L',60,5),'양면 코팅','아랫면에도 같은 활물질을 바름');
+  A.call(A.Q(178,50,34),'무지부','코팅 안 한 끝. 여기에 탭 연결편을 붙임');
+  A.call(A.F('R',40,22),'거친 면','표면 요철로 활물질이 잘 붙음(개념)');},
+ sep(A){const{W,D}=A,r=rng(23);
+  A.strata(0,W,0,D,[[0,8,DC.cer],[8,52,DC.pe],[52,60,DC.cer]]);
+  ['L','R'].forEach((f,fi)=>{const len=f==='L'?W:D;
+   for(let i=0;i<(f==='L'?130:95);i++){const u=3+r()*(len-14),z=10+r()*40,du=4+r()*8,dz=(r()-.5)*5;A.poly([A.F(f,u,z),A.F(f,u+du,Math.max(9,Math.min(51,z+dz)))],'none',{stroke:'#b7bcc7','stroke-width':.6});}
+   for(let i=0;i<(f==='L'?40:28);i++){const u=4+r()*(len-8),z=12+r()*36;A.circ(f,u,z,1.6+r()*1.6,1+r(),'#ffffff',8.5,51.5,{stroke:'#c2c6cf','stroke-width':.4});}
+   [[0,8],[52,60]].forEach(b=>A.dots(f,1,len-1,b[0]+.6,b[1]-.6,f==='L'?120:85,.9,'#b3a890',fi*2+b[0]));});
+  for(let i=0;i<160;i++){const x=4+r()*(W-8),y=4+r()*(D-8);A.disk(x,y,60,.9+r()*1.2,'#d7cfba',false,{stroke:'none'});}
+  [6,22,38,56].forEach(z=>A.circ('L',170,z,2.6,2.6,DC.li,null,null,{stroke:'#fff','stroke-width':.5}));
+  A.call(A.F('L',40,30),'PE 기재','구멍 뚫린 폴리에틸렌 막. 5~30㎛');
+  A.call(A.F('L',90,40),'미세 기공','흰 구멍. 크기 10~500㎚');
+  A.call(A.F('L',170,38),'리튬 이온 통로','보라 점. 이온만 구멍으로 지나감');
+  A.call(A.F('R',40,56),'세라믹 코팅','세라믹 입자 + 내열 바인더. 열 수축 방지');
+  A.call(A.F('R',90,4),'아랫면 코팅','양면에 입히기도 함(삼성SDI 동시 코팅)');},
+ ele(A){const{W,D}=A,r=rng(31);
+  A.strata(0,W,0,D,[[0,70,DC.ele]]);
+  const ring=(f,u,z,s)=>{const p=[];for(let k=0;k<5;k++){const a=k/5*2*Math.PI;p.push(A.F(f,u+s*Math.cos(a),z+s*Math.sin(a)));}A.poly(p,'none',{stroke:'#6b8fb8','stroke-width':.7});};
+  ['L','R'].forEach(f=>{const len=f==='L'?W:D;
+   for(let i=0;i<(f==='L'?26:18);i++)ring(f,6+r()*(len-12),6+r()*58,3.2);
+   for(let i=0;i<(f==='L'?14:10);i++){const u=8+r()*(len-16),z=8+r()*54;A.circ(f,u,z,2.6,2.6,DC.li,null,null,{stroke:'#fff','stroke-width':.5});}
+   for(let i=0;i<(f==='L'?8:6);i++){const u=10+r()*(len-20),z=10+r()*50;A.circ(f,u,z,2.8,2.8,'#3d8155');for(let k=0;k<6;k++){const a=k/6*2*Math.PI;A.circ(f,u+5*Math.cos(a),z+5*Math.sin(a),1.3,1.3,'#7fbf8f');}}});
+  for(let i=0;i<30;i++)A.disk(8+r()*(W-16),8+r()*(D-16),70,2,DC.li,false,{stroke:'#fff','stroke-width':.4});
+  A.call(A.F('L',40,30),'리튬 이온 (Li⁺)','보라 점. 양극↔음극을 오가며 전기를 나름');
+  A.call(A.F('L',110,50),'리튬염 LiPF₆','초록 덩어리는 짝이 되는 PF₆⁻ 음이온');
+  A.call(A.F('L',70,12),'유기 용매','고리 모양 분자. 이온이 움직이는 액체(개념)');
+  A.call(A.F('R',40,40),'첨가제','소량 성분. SEI 피막을 잘 만들게 도움(개념)');
+  A.call(A.F('R',100,60),'주입구','셀 뚜껑 구멍으로 넣고 막음');}};
+const DSIZE={frame:[200,100],wall:[200,120],hv:[200,100],dc:[200,100],ctrl:[220,110],rack:[200,110],pack:[220,110],cell:[200,80],roll:[200,110],lfp:[220,160],al:[200,140],gr:[220,160],cu:[200,140],sep:[220,160],ele:[200,140],plate:[200,100],loop:[220,90],fire:[200,90]};
+const DKEY={'강철 바닥 프레임':'frame','뒤 · 옆 벽':'wall','냉각수 주배관':'loop','랙 분기 배관':'loop','고압 박스 12개 (BCU)':'hv','DC 합류함':'dc','제어반 (BMS·EMS)':'ctrl','랙 프레임':'rack','배터리 팩 47개 (겉모양)':'pack','자세히 볼 배터리 팩':'pack','칠러 (액체 냉각기)':'loop','물 분무 배관':'fire','에어로졸 소화기':'fire','가스 · 연기 감지기':'fire','앞 벽 · 정비 문':'wall','지붕 · 배출 패널':'wall'};
+function wrap(s,n){const out=[];let line='';s.split(' ').forEach(w=>{if((line+' '+w).trim().length>n&&line){out.push(line);line=w;}else line=(line+' '+w).trim();});if(line)out.push(line);return out;}
+const DNAME={frame:'바닥 프레임',wall:'벽 패널',hv:'고압 박스',dc:'DC 합류함',ctrl:'BMS 계층',rack:'랙 프레임',pack:'배터리 팩',cell:'각형 LFP 셀',roll:'젤리롤',lfp:'LFP 양극 코팅',al:'알루미늄 집전체',gr:'흑연 음극 코팅',cu:'구리 집전체',sep:'분리막',ele:'전해액',plate:'냉각판',loop:'냉각 회로',fire:'소화 설비'};
+/* which callout opens which detail drawing */
+const DLINK={frame:{},wall:{},rack:{'배터리 팩':'pack'},hv:{'BCU 기판':'ctrl'},dc:{'클러스터 퓨즈 12개':'hv'},ctrl:{'BMU · CSC (팩마다)':'pack','BCU (클러스터마다)':'hv'},
+ pack:{'냉각판':'plate','각형 LFP 셀':'cell','CSC 기판':'ctrl'},cell:{'젤리롤':'roll','주입구':'ele','탭 연결편':'al'},
+ roll:{'흑연 음극':'gr','구리 박':'cu','분리막':'sep','LFP 양극':'lfp','알루미늄 박':'al','전해액':'ele'},
+ lfp:{'알루미늄 집전체':'al','기공':'ele'},al:{'LFP 활물질':'lfp','무지부':'cell'},gr:{'구리 집전체':'cu','기공':'ele'},cu:{'흑연 활물질':'gr','무지부':'cell'},
+ sep:{'리튬 이온 통로':'ele'},ele:{'첨가제':'gr','주입구':'cell'},plate:{'냉각 유로':'loop'},loop:{'팩 냉각판':'plate'},fire:{}};
+const DH={list:[],i:0,sig:'',s:null};
+const f2p=document.getElementById('f2p'),f2f=document.getElementById('f2f');
+function renderDetail(){
+ if(!state.sel||state.sub<0){cv.classList.remove('split');DH.sig='';const c=document.getElementById('ci');if(c)c.style.display='none';return;}
+ const s=LAYERS[state.sel-1].subs[state.sub],sig=state.sel+':'+state.sub;
+ if(sig!==DH.sig){DH.sig=sig;DH.s=s;{const c=document.getElementById('ci');if(c)c.style.display='none';}DH.list=[DKEY[s.name]||(s.name.startsWith('DRAM')?'dram':'clone')];DH.i=0;}
+ {const was=cv.classList.contains('split');cv.classList.add('split');drawDetail();if(!was&&matchMedia('(max-width:960px)').matches)setTimeout(()=>document.getElementById('frame2').scrollIntoView({behavior:'smooth',block:'nearest'}),80);}}
+function goDetail(k){DH.list=DH.list.slice(0,DH.i+1);DH.list.push(k);DH.i++;drawDetail();}
+/* mobile2: 휴대폰 폭에서는 상세도의 번호 설명 글자가 5~6px로 줄어 안 읽힘 → 그림엔 번호만, 설명은 그림 아래 목록으로 */
+let m2L=null;
+function m2legend(){const f=document.getElementById('frame2');let L=document.getElementById('m2leg');
+ if(!m2L||!m2L.length){if(L)L.style.display='none';fig2.style.height='';return;}
+ if(!L){L=document.createElement('ol');L.id='m2leg';f.appendChild(L);L.addEventListener('click',e=>e.stopPropagation());}
+ L.innerHTML='';m2L.forEach(it=>{const li=document.createElement('li');li.innerHTML='<i></i><b></b><span></span>';
+  li.querySelector('i').textContent=it.num;li.querySelector('b').textContent=it.link?it.name+' ›':it.name;li.querySelector('span').textContent=it.spec||'';
+  if(it.link)li.classList.add('lk');li.addEventListener('click',()=>{showInfo(it.name,it.spec,it.where);if(it.link)goDetail(it.link);});L.appendChild(li);});
+ L.style.display='block';fig2.style.height='56%';}
+function drawDetail(){
+ const key=DH.list[DH.i],s=DH.s,title=key==='clone'?s.name:DNAME[key];
+ fig2.innerHTML='';
+ const root=el('g',{},fig2);
+ if(key!=='clone'){const [W,D]=DSIZE[key],body=el('g',{},root),A=kit(body,W,D);DETAIL[key](A);const links=DLINK[key]||{};
+  if(A.zmin!=null){const z=A.zmin,sh=el('polygon',{points:pt([A.Q(-6,-6,z),A.Q(W+10,-6,z),A.Q(W+10,D+10,z),A.Q(-6,D+10,z)].map(p=>[p[0]+6,p[1]+14])),fill:'rgba(0,0,0,.22)',filter:'url(#blur)'});body.insertBefore(sh,body.firstChild);}
+  /* two label columns (left and right of the block), each sorted top to bottom, so leader lines don't cross */
+  const b=body.getBBox(),cx=b.x+b.width*.5,lg=el('g',{},root),FF='Pretendard Variable, Pretendard, sans-serif';
+  const m2c=document.getElementById('frame2').getBoundingClientRect().width<440;m2L=m2c?[]:null;
+  const cols={L:{x:b.x-(m2c?14:30),items:[]},R:{x:b.x+b.width+(m2c?14:30),items:[]}};
+  A.co.forEach(c=>cols[c[0][0]<cx?'L':'R'].items.push(c));
+  let num=0;
+  ['L','R'].forEach(side=>{const col=cols[side],lx=col.x,dir=side==='R'?1:-1;let last=-1e9;
+   col.items.sort((p,q)=>p[0][1]-q[0][1]).forEach(c=>{const[p,name,spec]=c,lines=spec&&!m2c?wrap(spec,15):[],link=links[name];num++;
+    const ly=Math.max(p[1],last+(m2c?17:14));last=m2c?ly:ly+4+lines.length*11+10;
+    const ex=lx-dir*14,cg=el('g',{},lg),ink=link?'#0d99ff':'#1e1e1e';
+    el('polyline',{points:pt([p,[ex,ly],[lx,ly]]),fill:'none',stroke:ink,'stroke-width':.55,'stroke-opacity':.75,class:'ln'},cg);
+    el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:link?2.4:1.8,fill:'#fff',stroke:ink,'stroke-width':.7},cg);
+    const nx=lx+dir*7,tx=lx+dir*18,anc=side==='R'?'start':'end';
+    el('circle',{cx:nx,cy:ly,r:m2c?8:6.5,fill:ink},cg);
+    el('text',{x:nx,y:ly+(m2c?3.8:3.2),'text-anchor':'middle','font-size':m2c?10.5:8.5,'font-weight':600,fill:'#fff','font-family':FF},cg).textContent=num;
+    if(m2c)m2L.push({num,name,spec,link});else el('text',{x:tx,y:ly+3.6,'text-anchor':anc,'font-size':10.5,'font-weight':600,fill:ink,'font-family':FF},cg).textContent=link?name+' ›':name;
+    lines.forEach((ln2,j)=>{el('text',{x:tx,y:ly+16+j*11,'text-anchor':anc,'font-size':8.5,fill:'#757575','font-family':FF},cg).textContent=ln2;});
+    {const bb=cg.getBBox();el('rect',{x:bb.x-3,y:bb.y-3,width:bb.width+6,height:bb.height+6,fill:'transparent'},cg);
+     cg.style.cursor='pointer';const where=(DH.list.map(k=>k==='clone'?s.name:DNAME[k]).slice(0,DH.i+1).join(' › '));if(m2c)m2L[m2L.length-1].where=where;
+     cg.addEventListener('click',e=>{e.stopPropagation();showInfo(name,spec,where);if(link)goDetail(link);});
+     cg.addEventListener('mouseenter',()=>{cg.style.opacity=.7;tip(name,link?'눌러서 설명 보기 + '+DNAME[link]+' 상세도로 이동':'눌러서 오른쪽에 설명 보기');});
+     cg.addEventListener('mouseleave',()=>{cg.style.opacity=1;resetTip();});}});});
+  /* 위쪽 칩: 지금 보는 부품 이름 */
+  {const bb=body.getBBox(),label=DH.i===0?s.name:DNAME[key],cg=el('g',{style:'cursor:pointer'},lg);
+   const t=el('text',{x:bb.x+bb.width/2,y:bb.y-22,'text-anchor':'middle','font-size':11,'font-weight':600,fill:'#fff','font-family':FF},cg);t.textContent=label;
+   const tb=t.getBBox();const r=el('rect',{x:tb.x-12,y:tb.y-5,width:tb.width+24,height:tb.height+10,rx:(tb.height+10)/2,fill:'#1e1e1e'},cg);cg.insertBefore(r,t);
+   const sp=DH.i===0?s.spec:'',lyr=LAYERS[state.sel-1].name;
+   cg.addEventListener('click',e=>{e.stopPropagation();showInfo(label,sp,DH.i===0?lyr+' › '+s.name:DH.list.map(k=>k==='clone'?s.name:DNAME[k]).slice(0,DH.i+1).join(' › '));});
+   cg.addEventListener('mouseenter',()=>{cg.style.opacity=.8;tip(label,'눌러서 오른쪽에 설명 보기');});cg.addEventListener('mouseleave',()=>{cg.style.opacity=1;resetTip();});}
+ }else{m2L=null;const c=s.g.cloneNode(true);c.removeAttribute('style');c.setAttribute('class','');root.appendChild(c);}
+ const b=root.getBBox(),pad=Math.max(b.width,b.height)*.06;
+ fig2.setAttribute('viewBox',[b.x-pad,b.y-pad,b.width+pad*2,b.height+pad*2].map(v=>v.toFixed(1)).join(' '));
+ m2legend();
+ document.getElementById('f2l').textContent=DH.list.map(k=>k==='clone'?s.name:DNAME[k]).slice(0,DH.i+1).join(' › ');
+ document.getElementById('f2n').textContent=title;
+ document.getElementById('f2s').textContent=key!=='clone'?'단면 개념도 · 비례 아님':'확대';
+ f2p.disabled=DH.i<=0;f2f.disabled=DH.i>=DH.list.length-1;}
+f2p.addEventListener('click',e=>{e.stopPropagation();if(DH.i>0){DH.i--;drawDetail();}});
+f2f.addEventListener('click',e=>{e.stopPropagation();if(DH.i<DH.list.length-1){DH.i++;drawDetail();}});
+document.getElementById('f2x').addEventListener('click',e=>{e.stopPropagation();select(state.sel,-1);});
+document.getElementById('frame2').addEventListener('click',e=>e.stopPropagation());
+
+/* layer tree (top layer first, as in design tools) */
+const ICG='<svg class="ic" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="#757575" stroke-dasharray="2 1.5"/></svg>';
+const ICF='<svg class="ic" viewBox="0 0 16 16"><path d="M5 2v12M11 2v12M2 5h12M2 11h12" stroke="#757575" fill="none"/></svg>';
+const CHV='<span class="chev"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M2 1l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 8단계 표시 (docs/taxonomy.md): l=부품(대) m=부품(중) s=부품(소) mat=소재. 여러 단계가 섞인 묶음 층은 표시 안 함. 끝이 공백인 키는 번호가 붙는 이름의 앞부분 */
+const LV={"① 바닥 · 뒤 벽 · 냉각 배관": "l", "강철 바닥 프레임": "l", "뒤 · 옆 벽": "l", "냉각수 주배관": "l", "랙 분기 배관": "l", "② 고압 박스 · 제어함": "l", "고압 박스 12개 (BCU)": "l", "DC 합류함": "l", "제어반 (BMS·EMS)": "l", "③ 배터리 랙 · 팩": "l", "랙 프레임": "m", "배터리 팩 47개 (겉모양)": "m", "자세히 볼 배터리 팩": "m", "④ 칠러": "l", "칠러 (액체 냉각기)": "l", "⑤ 소화 · 안전 설비": "l", "물 분무 배관": "l", "에어로졸 소화기": "l", "가스 · 연기 감지기": "l", "⑥ 앞 벽 · 문 · 지붕": "l", "앞 벽 · 정비 문": "l", "지붕 · 배출 패널": "l"};
+const LVT={l:'대',m:'중',s:'소',mat:'소재'},LVN={l:'부품(대)',m:'부품(중)',s:'부품(소)',mat:'소재'};
+function lvOf(n){if(LV[n])return LV[n];const k=Object.keys(LV).find(k=>k.endsWith(' ')&&n.startsWith(k));return k?LV[k]:'';}
+function lvB(n){const c=lvOf(n);return c?'<span class="lv'+(c==='mat'?' mat':'')+'" title="'+LVN[c]+'">'+LVT[c]+'</span>':'';}
+const LVKEY='<li class="lvk" aria-hidden="true"><span class="lv">대</span><span class="lv">중</span><span class="lv">소</span>부품 단계<span class="lv mat">소재</span>물질</li>';
+function renderTree(){
+ let h='<li class="row'+(state.sel===0?' on':'')+' open" data-n="0" style="--d:0">'+CHV+ICF+'<span class="nm">LFP ESS 컨테이너</span><span class="ct">프레임</span></li>'+LVKEY;
+ for(let li=LAYERS.length-1;li>=0;li--){const L=LAYERS[li],n=li+1,open=state.sel===n;
+  h+='<li class="row'+(open&&state.sub<0?' on':'')+(open?' open':'')+'" data-n="'+n+'" style="--d:1">'+CHV+ICG+lvB(L.name)+'<span class="nm">'+esc(L.name)+'</span><span class="ct">'+L.subs.length+'</span></li>';
+  if(open)for(let si=L.subs.length-1;si>=0;si--){const s=L.subs[si];
+   h+='<li class="row sub'+(state.sub===si?' on':'')+'" data-n="'+n+'" data-s="'+si+'" style="--d:2"><span class="chev"></span><i class="ic" style="border-radius:3px;background:'+s.sw+';box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);width:12px;height:12px;margin:0 2px"></i>'+lvB(s.name)+'<span class="nm">'+esc(s.name)+'</span></li>';}}
+ tree.innerHTML=h;}
+const tree=document.getElementById('tree');
+tree.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const n=+r.dataset.n;
+ if(r.dataset.s!==undefined)select(n,+r.dataset.s);else if(n&&state.sel===n&&state.sub<0)select(0,-1);else select(n,-1);});
+tree.addEventListener('mouseover',e=>{const r=e.target.closest('.row');if(!r||!+r.dataset.n){hoverBox(null);return;}const L=LAYERS[+r.dataset.n-1];const s2=r.dataset.s!==undefined?L.subs[+r.dataset.s]:null;hoverBox(s2?s2.g:L.g,s2?s2.name:L.name);if(s2)tip(s2.name,s2.spec);else tip(L.name,L.tip);});
+tree.addEventListener('mouseleave',()=>{hoverBox(null);resetTip();});
+
+/* inspector */
+function showPanel(){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.p===state.sel));
+ if(!state.sel)return;const L=LAYERS[state.sel-1],box=document.querySelector('.panel[data-p="'+state.sel+'"] .fills');
+ box.innerHTML=L.subs.map((s,si)=>'<div class="fill" data-s="'+si+'"'+(state.sub===si?' style="background:var(--selbg)"':'')+'><i style="background:'+s.sw+'"></i><span>'+esc(s.name)+'</span><code>'+s.sw.replace('#','').toUpperCase()+'</code></div>').join('');syncDetails();}
+document.querySelectorAll('.fills').forEach(f=>f.addEventListener('click',e=>{const r=e.target.closest('.fill');if(r)select(state.sel,+r.dataset.s);}));
+
+
+/* 상세도: 위쪽 칩(지금 보는 부품) + 번호 항목을 누르면 오른쪽 '선택한 부분' 카드에 설명 */
+const ciBox=document.getElementById('ci');
+function findDesc(name){const core=t=>norm(t).replace(/[\d,.]+(개|장|벌|줄|겹|대|가닥|층|곳|단)$/,''),a=core(name),d=[...document.querySelectorAll('.panel details')].find(d=>{const t=(d.querySelector('summary')||d).textContent;return core(t)===a||t.split(/[·+]/).some(x=>core(x)===a)});return d&&(d.querySelector('p')||{}).textContent||'';}
+function showInfo(name,spec,where){if(!ciBox)return;document.getElementById('cin').textContent=name;document.getElementById('ciw').textContent=where||'';
+ const more=findDesc(name);document.getElementById('cis').textContent=[spec,more].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' ');
+ ciBox.style.display='block';ciBox.parentElement.scrollTop=0;}
+document.getElementById('cix').addEventListener('click',()=>{ciBox.style.display='none';});
+/* 부품 검색: 이름·설명에서 찾아 그 층을 펼치고 부품을 선택 */
+(function(){const q=document.getElementById('sq'),box=document.getElementById('sr');if(!q)return;
+ const N=t=>t.toLowerCase().replace(/\s+/g,'');
+ const IDX=[];LAYERS.forEach((L,li)=>{IDX.push({n:li+1,si:-1,name:L.name,spec:L.tip});L.subs.forEach((s,si)=>IDX.push({n:li+1,si,name:s.name,spec:s.spec,ly:L.name}));});
+ let hits=[],cur=0;
+ const go=h=>{state.ex=true;select(h.n,h.si);box.style.display='none';q.blur();};
+ const show=()=>{const v=N(q.value);if(!v){box.style.display='none';return;}
+  hits=IDX.map(h=>{const a=N(h.name),b=N(h.spec||'');const sc=a.startsWith(v)?3:a.includes(v)?2:b.includes(v)?1:0;return{h,sc};}).filter(x=>x.sc).sort((x,y)=>y.sc-x.sc).slice(0,8).map(x=>x.h);cur=0;
+  box.innerHTML=hits.length?hits.map((h,i)=>'<div data-i="'+i+'" style="padding:7px 9px;border-radius:6px;cursor:pointer;font-size:12.5px;'+(i===0?'background:var(--selbg)':'')+'"><b style="font-weight:600">'+esc(h.name)+'</b><div style="font-size:11px;color:var(--ink2)">'+esc(h.ly?h.ly+' · ':'층 · ')+esc((h.spec||'').slice(0,40))+'</div></div>').join(''):'<div style="padding:8px;font-size:12px;color:var(--ink2)">맞는 부품이 없어요</div>';
+  box.style.display='block';};
+ q.addEventListener('input',show);q.addEventListener('focus',show);
+ q.addEventListener('keydown',e=>{if(e.key==='Enter'&&hits[cur]){e.preventDefault();go(hits[cur]);}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!hits.length)return;cur=(cur+(e.key==='ArrowDown'?1:hits.length-1))%hits.length;box.querySelectorAll('[data-i]').forEach((d,i)=>d.style.background=i===cur?'#e5f4ff':'');}
+  else if(e.key==='Escape'){box.style.display='none';q.blur();}});
+ box.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();go(hits[+d.dataset.i]);}});
+ document.addEventListener('click',e=>{if(!e.target.closest('#sw'))box.style.display='none';});
+})();
+/* 오른쪽 설명(접는 항목)을 누르면 왼쪽 트리·그림도 그 부품으로 */
+const norm=t=>t.replace(/\(.*?\)/g,'').replace(/[\s·+]/g,'').toLowerCase();
+function subOf(n,txt){if(!n)return -1;const a=norm(txt);return LAYERS[n-1].subs.findIndex(s=>{const b=norm(s.name);return a===b||a.startsWith(b)||b.startsWith(a)||b.includes(a)||(a.length>=3&&b.includes(a.slice(0,3))&&a.includes(b.slice(0,3)));});}
+document.querySelectorAll('.panel').forEach(p=>{const n=+p.dataset.p;p.querySelectorAll('details>summary').forEach(sm=>{const si=subOf(n,sm.textContent);if(si<0)return;sm.dataset.s=si;sm.title='누르면 그림에서 이 부품을 선택';
+ sm.addEventListener('click',()=>{const d=sm.parentElement;setTimeout(()=>{if(d.open&&!(state.sel===n&&state.sub===si))select(n,si);},0);});});});
+function syncDetails(){if(!state.sel||state.sub<0)return;const p=document.querySelector('.panel[data-p="'+state.sel+'"]');if(!p)return;p.querySelectorAll('details>summary[data-s]').forEach(sm=>{const on=+sm.dataset.s===state.sub;sm.parentElement.open=on;sm.style.color=on?'#0d99ff':'';});}
+
+
+/* controls */
+document.getElementById('cv').addEventListener('click',e=>{if(!e.target.closest('.tb')&&state.sel)select(0,-1);});
+document.getElementById('bAll').addEventListener('click',()=>select(0,-1));
+document.getElementById('bEx').addEventListener('click',()=>{state.ex=true;layout();});
+document.getElementById('bCo').addEventListener('click',()=>{state.ex=false;layout();});
+document.getElementById('tEx').addEventListener('click',()=>{state.ex=!state.ex;layout();});
+const zw=document.getElementById('zw'),zv=document.getElementById('zv');
+function zoom(d){state.zoom=Math.min(2,Math.max(.5,Math.round((state.zoom+d)*10)/10));zw.style.transform='scale('+state.zoom+')';zv.textContent=Math.round(state.zoom*100)+'%';selBox(null);setTimeout(drawSel,220);}
+document.getElementById('zIn').addEventListener('click',()=>zoom(.1));
+document.getElementById('zOut').addEventListener('click',()=>zoom(-.1));
+const ro=new ResizeObserver(()=>drawSel());ro.observe(document.getElementById('frame'));
+
+layout();
+setTimeout(()=>{state.ex=true;layout();},400);
+
+/* mobile2: 휴대폰처럼 그림이 작게 그려지면 부품 이름표(11px 고정)가 6~7px로 줄어 안 읽힘 → 그림 크기에 맞춰 이름표만 키움 */
+function m2LK(){const w=svg.getBoundingClientRect().width,vb=svg.viewBox.baseVal;if(!w||!vb||!vb.width)return 1;return Math.min(2.4,Math.max(1,vb.width/w*0.95));}
+function m2fit(g){if(!g)return;const k=m2LK();if(k<1.08)return;const box=g.querySelector('rect');if(!box)return;
+ const B={x:+box.getAttribute('x'),y:+box.getAttribute('y'),w:+box.getAttribute('width'),h:+box.getAttribute('height')};
+ const vb=svg.viewBox.baseVal;
+ [...g.children].filter(t=>t.tagName==='text').forEach(t=>{const r=t.previousElementSibling;if(!r||r.tagName!=='rect'||r===box)return;
+  const L={x:+r.getAttribute('x'),y:+r.getAttribute('y'),w:+r.getAttribute('width'),h:+r.getAttribute('height')};
+  let ax,ay;if(L.x>=B.x+B.w-1){ax=L.x;ay=L.y+L.h/2;}else if(L.x+L.w<=B.x+1){ax=L.x+L.w;ay=L.y+L.h/2;}else{ax=L.x;ay=L.y+L.h;}
+  const x0=ax+(L.x-ax)*k,x1=ax+(L.x+L.w-ax)*k;let dx=0;if(x1>vb.x+vb.width-4)dx=vb.x+vb.width-4-x1;if(x0+dx<vb.x+4)dx=vb.x+4-x0;
+  const s=document.createElementNS(NS,'g');s.setAttribute('transform','translate('+(ax+dx)+' '+ay+') scale('+k+') translate('+(-ax)+' '+(-ay)+')');
+  g.insertBefore(s,r);s.appendChild(r);s.appendChild(t);});}
+if(typeof hoverBox==='function'){const _h=hoverBox;hoverBox=function(){const o=_h.apply(this,arguments);try{m2fit(hov);}catch(e){}return o;};}
+if(typeof selBox==='function'){const _s=selBox;selBox=function(){const o=_s.apply(this,arguments);try{m2fit(selG);}catch(e){}return o;};}
+}
+</script>
+<script>(function(){var d=document.documentElement,b=document.createElement('button');b.type='button';b.id='thm';
+function cur(){var t=d.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function paint(){var dk=cur()==='dark';b.textContent=dk?'☀ 라이트':'☾ 다크';b.setAttribute('aria-label',dk?'라이트 테마로 바꾸기':'다크 테마로 바꾸기');}
+b.onclick=function(){var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('pxTheme',n);}catch(e){}paint();};
+var h=document.querySelector('header>div[style*="height:48px"]')||document.querySelector('header');h.appendChild(b);paint();})();</script>
+</body>
+</html>

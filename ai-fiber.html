@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>864심 광케이블 분해 구조도 · AI 공급망 · WhatsMadeOf</title>
+<meta name="claude:search" content="AI 데이터센터 건물과 건물을 잇는 864심(광섬유 864가닥) 광케이블의 속 구조. 검은 외피, 찢는 끈과 보강 유리실, 물막이 테이프와 부푸는 실, 색깔 관 6개와 젤, 중심 인장선, 12심 리본 72장, 광섬유 한 가닥의 코팅과 클래딩과 코어까지 7개 층과 단면 상세도">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/diagram.css">
+<!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer-kit.css"><!-- /explorer -->
+</head>
+<body>
+<!-- data/pages/fiber 에서 만든 페이지입니다. 직접 고치지 말고 node scripts/page/build.mjs fiber 를 돌립니다 -->
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#ai" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#ai" style="color:var(--ink2);text-decoration:none">AI 공급망</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">광통신</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">864심 광케이블 분해 구조도</b>
+    </div>
+    <div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 부푸는 실)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">OF-CABLE-864 · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="0 220 620 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="864심 광케이블 층별 분해 등각 투영 그림">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>OF-CABLE-864</span><span>VIEW</span><span id="shV">등각 · 분해</span><span>SCALE</span><span id="shS">1칸 = 0.1mm · 리본 한 장 4배, 광섬유 한 가닥 40배</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품의 단면 상세도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">864심 광케이블 (대한광통신 864심)</b><span id="ts">마우스를 올리면 이름이 뜹니다. 누르면 그 층이, 한 번 더 누르면 단면 상세도가 열립니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid var(--sel);border-radius:8px;background:var(--selbg)">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>864심 광케이블</b><span class="k">프레임 · 7개 층</span></div><!-- understand --><div class="sec" id="und"><div class="st">이것만 이해하면 됩니다</div><ol class="why" style="color:var(--ink)"><li style="margin:0 0 6px">864심 광케이블은 데이터센터 건물 사이의 데이터를 빛으로 나르는 케이블입니다. 심은 광섬유 한 가닥이고, 광섬유는 지름 0.125mm의 가는 유리입니다. <b>왜 빛이 옆으로 새지 않을까요?</b> 가운데 유리에서는 빛이 둘레보다 0.36%쯤 느리게 갑니다(코닝 제품 값). 이 차이 때문에 경계에 얕게 닿은 빛(축에서 약 5도 안쪽)은 모두 되돌아옵니다. 여기에 유리가 아주 맑아, 1km를 가도 열에 아홉은 남습니다.</li><li style="margin:0 0 6px">케이블의 끝은 다른 케이블이나 장비와 이어 붙여야 합니다. 그래서 광섬유를 12가닥씩 띠(리본)로 묶고, 띠를 12장씩 쌓아 색깔 관 여섯 개에 넣습니다. <b>왜 묶을까요?</b> 한 가닥씩 붙이면 864번입니다. 띠로 묶으면 기계가 12가닥을 한꺼번에 녹여 붙여 72번이면 끝납니다.<br><span style="color:var(--ink2)">케이블 하나를 잇는 횟수: 한 가닥씩 864번, 12가닥씩 72번</span></li><li style="margin:0 0 6px">광섬유의 무게는 케이블의 10분의 1이 안 됩니다. <b>왜 나머지가 훨씬 무거울까요?</b> 유리는 당기거나 누르거나 젖으면 약해지기 때문입니다. 보강 유리실과 인장선 막대가 당기는 힘을, 외피가 눌림과 햇빛을, 채움 젤과 물막이 테이프가 물을 대신 맡습니다. 관 속에도 여유를 두어, 케이블이 조금 늘어나도 광섬유는 당겨지지 않습니다.<br><span style="color:var(--ink2)">케이블 1km의 무게 (광섬유는 계산값): 전체 600kg, 광섬유 57kg</span></li><li style="margin:0 0 6px">바꿔 보면: 납작한 리본을 둥글게 말리는 롤러블 리본으로 바꾸면 같은 864가닥이 더 가는 케이블에 들어갑니다. <b>왜 그럴까요?</b> 네모난 묶음을 둥근 관에 넣으면 둘레가 남습니다. 군데군데만 붙인 롤러블 리본은 둥글게 말려 그 자리를 채웁니다. 관은 7.9mm에서 6.6mm로 가늘어집니다(프리즈미안의 두 제품). 가는 쪽은 젤도 쓰지 않으니, 차이가 모두 리본 때문은 아닙니다. 대신 가닥이 흐트러지기 쉬워 접속기에 가지런히 놓기 어렵습니다. 접속 시간이 50~100% 더 든다는 현장의 말이 있습니다(미국 광섬유협회, 잰 값은 아님).<br><span style="color:var(--ink2)">864심 케이블의 겉 지름 (프리즈미안): 납작한 리본 26.7mm, 롤러블 리본 22.5mm</span></li></ol><div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--selbg)"><p style="margin:0"><b>확인 질문</b><br>관로에 끌어 넣느라 케이블이 조금 늘어났습니다. 그런데도 빛의 세기가 그대로라면 무엇이 광섬유를 지킨 것일까요?</p><details><summary style="cursor:pointer;color:var(--sel)">답 보기</summary><p style="margin:0">보강 유리실과 인장선 막대가 힘을 받아 케이블이 많이 늘어나지 못하게 합니다. 그래도 늘어난 몫은 관 속의 여유가 받아 줍니다. 구불구불하게 누운 리본이 펴지기만 할 뿐, 유리는 당겨지지 않습니다.</p></details></div></div><!-- /understand --><!-- AI links --><div class="sec"><div class="st">관련 설비 · 함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-photonics.html">실리콘 포토닉스 칩 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-cpo.html">공동 패키지 광학 · CPO ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="marine-amp.html">해저 광중계기 ↗</a></div>
+<!-- /AI links -->
+      <div class="sec"><div class="st">함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-optics.html">케이블 양 끝에서 빛과 전기를 바꾸는 광 트랜시버 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-switch.html">광섬유가 모여드는 데이터센터 이더넷 스위치 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="marine-subsea.html">바다 밑을 건너는 해저 광통신 케이블 ↗</a></div>
+      <div class="sec"><div class="st">핵심 수치 (기준 모델: 대한광통신 MT Ribbon SJNA 864심)</div><div class="props"><div class="pf"><span>광섬유</span><b>864가닥 (864심)</b></div><div class="pf"><span>겉 지름</span><b>29.4 mm</b></div><div class="pf"><span>무게</span><b>1km에 600 kg</b></div><div class="pf"><span>유리 지름 (국제 규격)</span><b>0.125 mm</b></div><div class="pf w"><span>짜임</span><b>관 6개 × 리본 12장 × 12가닥</b></div><div class="pf w"><span>광섬유 규격</span><b>빛이 한 갈래로만 가는 표준형 (G.652.D)</b></div><div class="pf w"><span>빛의 손실 (국제 규격 ITU-T G.652.D)</span><b>1km에 최대 약 9% (0.40 dB)</b></div><div class="pf"><span>1km에 든 광섬유</span><b>864 km (계산)</b></div><div class="pf"><span>단면에서 유리의 몫</span><b>1.6% (계산)</b></div><div class="pf w"><span>설치할 때 당길 수 있는 힘 (같은 짜임의 프리즈미안 제품)</span><b>최대 4,500 N (약 460kg을 매단 힘)</b></div><div class="pf w"><span>2026년 미국 공급 계약 (회사 발표)</span><b>약 2,744만 달러</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">광섬유 864가닥을 500원 동전보다 조금 굵게 담아, 데이터센터 건물 사이를 빛으로 잇는 케이블입니다.</p><ol class="why"><li>AI는 계산용 칩(GPU) 수만 개를 한 몸처럼 묶어 계산합니다. 왜 광섬유가 많이 드나? 칩끼리 쉬지 않고 값을 주고받아야 해서, 장비와 장비, 건물과 건물 사이에 길을 촘촘히 깔기 때문입니다. 길마다 광섬유가 따로 들어갑니다. 코닝은 생성형 AI 망이 기존 데이터센터보다 광섬유를 10배 쓴다고 적었습니다.</li><li>한 통에 864가닥을 담습니다. 왜 가는 케이블을 여러 줄 깔지 않나? 땅속 관로는 굵기가 정해져 있고 새로 파려면 돈과 시간이 듭니다. 한 줄에 많이 담을수록 이미 있는 관로 하나로 더 많이 보냅니다.</li><li>1km에 600kg인데 그 가운데 광섬유는 약 57kg뿐입니다(계산). 왜 나머지가 이렇게 많나? 유리는 당기고 누르고 젖는 데 약합니다. 그래서 층마다 맡은 일이 다릅니다. 보강 유리실은 당기는 힘을, 외피는 햇빛과 긁힘을, 채움 젤과 물막이 테이프는 물을 막습니다.</li></ol></div>
+      <div class="sec"><div class="st">수출과 AI 수요</div><p class="easy">대한광통신은 미국 빅테크의 AI 데이터센터에 864심 케이블을 보냅니다. 2026년 2월 378만 달러, 6월 <b>2,368만 달러</b>를 계약했고, 회사가 밝힌 누적은 2,744만 달러(약 411억 원)입니다. 공급은 2026년 7월부터 2027년 말까지입니다. 6월 계약분은 전량 국내에서 만든다고 밝혔고, 2월 계약분은 만드는 곳을 밝히지 않았습니다. 거래소의 공급계약 공시는 없고 회사 발표입니다. 10월에는 공급 중인 864심 케이블이 북미 통신망 규격(GR-20) 시험 인증을 받았습니다. 864심만의 수출 통계는 찾지 못했습니다.</p><p class="easy">세계 시장에서는 작은 계약입니다. 2026년 1월 메타가 코닝과 맺은 광케이블 계약은 여러 해에 걸쳐 최대 60억 달러로, 위 누적 금액의 200배가 넘습니다.</p><p class="easy">대한광통신의 2026년 1~9월 매출은 1,436억 원으로 한 해 전보다 333억 원 늘었습니다. 이 가운데 최대 206억 원은 4월 30일에 지분 90%를 사들인 미국 회사 인캡 아메리카의 몫입니다(내부거래를 빼기 전). 그래서 모두 수출이 늘어난 것은 아닙니다. 인캡은 주로 전력회사가 송전선에 쓰는 광케이블을 만듭니다. 영업손실은 한 해 사이 164억 원에서 0.8억 원으로 줄었지만 순손실은 52억 원입니다. 분기보고서에는 계속기업 관련 중요한 불확실성이 적혀 있습니다. 3월에는 유상증자로 약 550억 원을 모았고, 새 주식은 기존 주식 수의 17.8%입니다.</p><p class="easy">광섬유 값도 올랐습니다. 트렌드포스는 2026년 평균 값을 2025년의 약 2.8배(데이터센터 사이와 장거리 간선망용), 약 3.7배(통신용), 5배 초과(데이터센터 안에 까는 것)로 내다봤습니다(2026년 10월 전망). 원료인 유리 막대(모재, 프리폼) 공장을 늘리는 데 18~24개월이 걸려, 적어도 2028년까지 모자란다는 전망입니다.</p></div>
+      <div class="sec"><div class="st">누가 만드나</div><p class="easy" style="margin:0">가닥 수가 많은 광케이블은 <b>코닝</b>, <b>프리즈미안</b>, <b>후지쿠라</b>, <b>스미토모전기</b>와 한국의 <b>대한광통신</b>이 만듭니다. 대한광통신은 모재(프리폼)부터 광섬유, 케이블까지 한 회사에서 만든다고 밝힙니다. <b>LS전선</b>도 광케이블을 만들지만 864심 제품이 있는지는 확인하지 못했습니다.</p></div>
+      <div class="sec"><div class="st">왜 이 모델인가</div><p class="easy" style="margin:0">미국 데이터센터에 864심 케이블을 공급하는 한국 회사의 제품이고, 사양표와 단면도가 함께 공개돼 있습니다. 864가닥을 144가닥씩 여섯 묶음으로 나누는 것은 프리즈미안, 코닝과 같습니다. 프리즈미안은 같은 관 방식이고, 코닝은 관과 젤 대신 얇은 막으로 싸서 22.9mm로 더 가늡니다. 다만 대한광통신의 864심 제품은 둘입니다. 이 리본형(29.4mm)과, 작은 관 72개에 담은 더 가는 형(22.0mm, 1km에 340kg)입니다. 미국에 보낸 것이 어느 쪽인지는 밝히지 않았습니다.</p></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links"><li><span>제품 페이지</span><a href="https://www.taihanfiber.com/eng/product/product_view.html?prod_seq=158" target="_blank" rel="noopener">대한광통신: MT Ribbon SJNA (사양표, 단면도, 벗긴 그림)</a></li><li><span>제품 페이지</span><a href="https://www.taihanfiber.com/eng/product/product_view.html?prod_seq=150" target="_blank" rel="noopener">대한광통신: 864심 고밀도 마이크로모듈 케이블 (관 72개, 22.0mm)</a></li><li><span>회사 발표</span><a href="https://www.taihanfiber.com/about/newsroom_view.html?searchWord=&amp;pageNo=1&amp;bbs_seq=15" target="_blank" rel="noopener">대한광통신: 864심 1차 계약 378만 달러 (2026-02)</a></li><li><span>회사 발표</span><a href="https://www.taihanfiber.com/about/newsroom_view.html?searchWord=&amp;pageNo=1&amp;bbs_seq=20" target="_blank" rel="noopener">대한광통신: 864심 2차 계약 2,368만 달러 (2026-06)</a></li><li><span>회사 발표</span><a href="https://www.taihanfiber.com/about/newsroom_view.html?searchWord=&amp;pageNo=1&amp;bbs_seq=23" target="_blank" rel="noopener">대한광통신: 864심 케이블 GR-20 시험 인증 (2026-10)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001249" target="_blank" rel="noopener">대한광통신: 2026년 3분기 분기보고서 (매출, 영업손익, 인캡 아메리카 인수, 순손실, 계속기업)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260223002079" target="_blank" rel="noopener">대한광통신: 유상증자 결정 (새 주식 2,350만 주, 2026-02)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260306000600" target="_blank" rel="noopener">대한광통신: 증권발행실적 (유상증자 549.9억 원, 2026-03)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000922" target="_blank" rel="noopener">LS: 2026년 3분기 분기보고서 (LS전선의 통신 매출과 광케이블 생산)</a></li><li><span>회사 소식</span><a href="https://incabamerica.com/news/taihan-fiber-optics-acquires-incab-america/" target="_blank" rel="noopener">인캡 아메리카: 대한광통신의 인수와 제품 (송전선용 광케이블, 2026-05)</a></li><li><span>데이터시트</span><a href="https://na.prysmian.com/sites/na.prysmian.com/files/media/products/TLS-DS-A-205-MassLinkMulti-Tube-Ribbon-Cable.pdf" target="_blank" rel="noopener">프리즈미안: MassLink 864심, 납작한 리본 (관 7.9mm, 설치 4,500N, 잔류 800N, 벗긴 사진, 2026-10)</a></li><li><span>데이터시트</span><a href="https://na.prysmian.com/sites/na.prysmian.com/files/media/products/TLS-DS-A-309-0725_432-1728f%20MassLink%20FlexRibbon%20Multi-Tube%20NA-ARM-AJ%20250um.pdf" target="_blank" rel="noopener">프리즈미안: MassLink 864심, 롤러블 리본 (22.5mm, 2025-07)</a></li><li><span>제품 페이지</span><a href="https://www.optic-product.fujikura.com/fiber-optic-cable/outdoor/outdoor-wtc-144-13824f/" target="_blank" rel="noopener">후지쿠라: 옥외 WTC 케이블 (144~13,824심)</a></li><li><span>제품 페이지</span><a href="https://sumitomoelectric.com/products/optical-cables/highfibercount" target="_blank" rel="noopener">스미토모전기: 가닥 수가 많은 광케이블 (최대 6,912심)</a></li><li><span>데이터시트</span><a href="https://ecatalog.corning.com/optical-communications/US/en/Fiber-Optic-Cables/Outdoor/Outdoor-Duct-Cables/RocketRibbon%C2%AE-HD-Cable-250/p/864ZQ4-14700S53" target="_blank" rel="noopener">코닝: RocketRibbon HD 864심 (묶음의 짜임, 막으로 싼 구조, 열두 색 순서)</a></li><li><span>국제 규격</span><a href="https://www.itu.int/rec/T-REC-G.652" target="_blank" rel="noopener">ITU-T G.652: 단일모드 광섬유 (유리 지름, 손실, 굽힘, 2024-08)</a></li><li><span>국제 규격</span><a href="https://www.itu.int/rec/T-REC-G.657" target="_blank" rel="noopener">ITU-T G.657: 굽힘에 강한 광섬유 (굽힘 손실, 2024-08)</a></li><li><span>미국 연방규정</span><a href="https://www.law.cornell.edu/cfr/text/7/1755.902" target="_blank" rel="noopener">7 CFR 1755.902: 농촌통신용 광케이블 (외피, 표시, 찢는 끈, 코팅)</a></li><li><span>국제 규격 견본</span><a href="https://cdn.standards.iteh.ai/samples/104330/341f13d04a4f4503872e4de7333df30a/IEC-60794-1-31-2021.pdf" target="_blank" rel="noopener">IEC 60794-1-31: 광섬유 리본의 치수와 세 가지 짜임 (2021)</a></li><li><span>데이터시트</span><a href="https://www.corning.com/media/worldwide/csm/documents/M1100025%20SMF28e%20Photonic%20Fiber%20042616.pdf" target="_blank" rel="noopener">코닝: SMF-28e+ (코어 8.2µm, 굴절률 차 0.36%, 2016-04)</a></li><li><span>데이터시트</span><a href="https://www.europe.fujikura.com/wp-content/uploads/2025/07/90R-data-sheet.pdf" target="_blank" rel="noopener">후지쿠라: 90R 리본 융착 접속기 (12가닥, 시간, 손실, 2025-07)</a></li><li><span>기술 안내서</span><a href="https://www.thefoa.org/tech/ref/OSP/cable.html" target="_blank" rel="noopener">미국 광섬유협회: 옥외 케이블의 짜임 (금속 인장선과 접지)</a></li><li><span>해설</span><a href="https://www.nobelprize.org/prizes/physics/2009/popular-information/" target="_blank" rel="noopener">노벨 위원회: 2009년 물리학상 (유리를 맑게 해야 빛이 멀리 가는 까닭)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US10852473B2/en" target="_blank" rel="noopener">US 10,852,473: 광섬유 코팅 두 겹의 두께와 무르기 (프리즈미안)</a></li><li><span>특허</span><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6631229" target="_blank" rel="noopener">US 6,631,229: 물막이 가루와 GR-20 물 시험</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US7346244B2/en" target="_blank" rel="noopener">US 7,346,244: 피복을 입힌 중심 인장선 (줄어듦을 막는 까닭)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US9726843B2/en" target="_blank" rel="noopener">US 9,726,843: SZ 꼬임 (방향을 바꾸기까지 6~8바퀴, 코닝)</a></li><li><span>특허</span><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8141392" target="_blank" rel="noopener">US 8,141,392: 유리 막대에서 광섬유 뽑기 (2,000℃, 분당 1,500m)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US12541068B2/en" target="_blank" rel="noopener">US 12,541,068: 리본 둘레에 여유를 두는 까닭과 크기 (약 60%, 코닝)</a></li><li><span>기술 안내서</span><a href="https://www.thefoa.org/tech/ref/cable/HighFiberCountCables.html" target="_blank" rel="noopener">미국 광섬유협회: 고심수 케이블 (롤러블 리본의 접속 시간, 2020)</a></li><li><span>회사 글</span><a href="https://www.corning.com/optical-communications/worldwide/en/home/the-signal-network-blog/ai-data-center-design-strategies.html" target="_blank" rel="noopener">코닝: AI 데이터센터 설계 전략 (광섬유 10배)</a></li><li><span>회사 발표</span><a href="https://about.fb.com/news/2026/01/meta-6-billion-agreement-corning-support-us-manufacturing/" target="_blank" rel="noopener">메타: 코닝과 최대 60억 달러 계약 (2026-01)</a></li><li><span>시장 자료</span><a href="https://www.trendforce.com/presscenter/news/20261019-13275.html" target="_blank" rel="noopener">트렌드포스: 광섬유 값과 부족 전망 (2026-10-19)</a></li></ul></div>
+      <div class="sec"><p class="src">가닥과 관의 수, 겉 지름, 무게는 대한광통신 사양표의 값이고, 놓인 자리와 색은 같은 회사의 단면도를 따랐습니다. 층마다의 두께는 공개되지 않아, 겉 지름과 무게에 맞는 여러 조합 가운데 하나를 그렸습니다. 회사의 단면도와 벗긴 그림은 외피가 4mm대로 더 두껍고 관이 약 6mm로 더 가늡니다. 그러나 같은 제품의 432심(23.2mm)도 외피 두께가 같다면, 4mm대에서는 관이 가늘어져 리본이 들어갈 자리가 없습니다(계산). 그래서 얇은 쪽을 골랐습니다. 실제 두께는 확인하지 못했습니다. 관의 지름은 짜임이 같은 프리즈미안 제품에서 빌렸습니다. 꼬임은 짧은 토막에서 잘 드러나지 않아 곧게 그렸습니다. 분해한 그림에서 앞으로 빼낸 리본 한 장은 4배, 광섬유 한 가닥은 40배로 키웠습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 외피 · 표시</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>1 / 7</b></div><div class="pf"><span>겉 지름</span><b>29.4 mm</b></div><div class="pf"><span>두께</span><b>약 2 mm (계산)</b></div><div class="pf"><span>재질</span><b>고밀도 폴리에틸렌</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">관로에서 긁히고 밖에서 햇빛을 받는 일을 속 대신 맡는 검은 플라스틱 껍질입니다.</p><ol class="why"><li>검은색입니다. 왜? 폴리에틸렌은 자외선을 오래 받으면 삭습니다. 검은 탄소 가루(카본블랙)를 섞으면 가루가 자외선을 대신 받습니다. 미국 농촌통신 규격은 2.35% 이상 넣게 합니다.</li><li>겉에 길이를 이어 적습니다. 왜? 관로에 들어간 케이블은 잴 수 없습니다. 들어가고 나온 자리의 숫자를 빼면 묻힌 길이를 압니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>외피</summary><p>햇빛에 견디게 만든 고밀도 폴리에틸렌입니다. 관로에 쓸리고 눌리는 일을 맨 먼저 받습니다. 앞쪽을 조금 잘라 속을 보였습니다.</p></details>
+        <details><summary>길이 · 심수 표시</summary><p>가닥 수와 길이를 1m 안쪽 간격으로 적습니다(미국 농촌통신 규격). 실제 글자는 찾지 못해 대표 배치로 적었습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 대한광통신 사양표와 단면도(겉 지름, 자외선에 견디는 검은 고밀도 폴리에틸렌), 미국 연방규정 7 CFR 1755.902(탄소 가루, 표시). 회사는 무엇으로 자외선을 막는지 적지 않아, 탄소 가루는 미국 규격에서 빌린 설명입니다. 두께는 겉 지름과 무게, 같은 제품 432심의 지름에 함께 맞춘 계산값입니다. 이 제품이 미국 농촌통신 규격에 등록됐다는 뜻은 아닙니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 유리실 보강층</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>2 / 7</b></div><div class="pf"><span>보강 유리실 (글라스 얀)</span><b>17가닥</b></div><div class="pf"><span>찢는 끈 (립코드)</span><b>2가닥</b></div><div class="pf"><span>금속</span><b>없음</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">케이블을 끌어당길 때 드는 힘을 광섬유 대신 받는 납작한 보강 유리실입니다.</p><ol class="why"><li>유리실이 먼저 버팁니다. 왜? 광섬유는 공장에서 1%쯤 늘어나는 힘(0.69GPa, 계산)으로 당겨 보고 통과한 것만 씁니다. 그보다 더 늘어나면 약한 자리부터 끊어질 수 있어, 유리실이 힘을 받아 케이블이 그만큼 늘어나지 않게 합니다.</li><li>쇠를 쓰지 않습니다. 왜? 쇠가 든 케이블은 번개나 누전에 대비해 땅에 전기를 이어 주는 공사(접지)가 따로 듭니다. 전기가 안 통하는 재료만 쓰면 그 공사가 없어집니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>보강 유리실 17가닥 (글라스 얀)</summary><p>가운데의 인장선 막대와 함께 당기는 힘을 나눠 받습니다. 이 제품의 허용 장력은 찾지 못했습니다. 짜임이 같은 프리즈미안 제품은 설치할 때 최대 4,500N, 깔고 난 뒤 800N입니다.</p></details>
+        <details><summary>찢는 끈 2가닥 (립코드)</summary><p>칼로 가르면 속의 관까지 벨 수 있어 끈으로 가릅니다. 끊어지지 않고 1m 이상 가를 수 있어야 합니다(미국 농촌통신 규격). 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 대한광통신 단면도(유리실 17가닥, 찢는 끈 2가닥의 자리는 그림에서 셈), ITU-T G.652(당김 시험), 미국 연방규정(찢는 끈), 광섬유협회 안내서(금속 인장선의 접지). 유리실의 폭과 두께는 계산값입니다. 당길 수 있는 힘은 프리즈미안 데이터시트의 값입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 물막이층</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>3 / 7</b></div><div class="pf"><span>테이프</span><b>1겹</b></div><div class="pf"><span>부푸는 실 (방수 얀)</span><b>9가닥</b></div><div class="pf"><span>물 시험 (북미 규격 GR-20)</span><b>물 높이 1m, 24시간</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">물이 닿으면 기저귀처럼 부풀어 틈을 메우는 테이프와 실입니다.</p><ol class="why"><li>물이 따라 흐르는 것을 막습니다. 왜? 외피에 구멍 하나만 나도 물이 빈틈을 타고 케이블을 이은 상자(접속함)와 장비까지 갑니다. 그 자리에서 부풀어 막으면 젖는 곳이 구멍 둘레로 끝납니다.</li><li>관 바깥에는 젤을 쓰지 않습니다. 왜? 젤은 접속(끝과 끝을 녹여 잇는 일)할 때마다 닦아 내야 합니다. 마른 테이프와 실은 걷어 내기만 하면 됩니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>물막이 테이프</summary><p>부직포에 물을 빨아들이는 고분자 가루를 먹인 테이프입니다. 물이 닿으면 크게 부풀어 틈을 막고, 관 여섯 개를 한 묶음으로 감쌉니다.</p></details>
+        <details><summary>부푸는 실 9가닥 (방수 얀)</summary><p>둥근 관을 모으면 사이에 골이 생겨 물이 지나는 길이 됩니다. 바깥 골에 여섯, 안쪽 골에 셋을 넣어 테이프가 닿지 않는 자리를 맡깁니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 대한광통신 단면도(테이프 한 겹, 실 아홉 가닥의 자리), 미국 특허 6,631,229(흡수 가루, 물 시험 조건). 테이프의 두께와 겹친 자리는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 색깔 관 6개</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>4 / 7</b></div><div class="pf"><span>관 하나</span><b>리본 12장, 144가닥</b></div><div class="pf"><span>지름 (프리즈미안 제품)</span><b>7.9 mm</b></div><div class="pf"><span>리본 둘레의 여유</span><b>관 속의 약 63% (계산)</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">리본 묶음을 하나씩 담은 관입니다. 색을 보고 몇 번째 144가닥인지 가려냅니다.</p><ol class="why"><li>리본은 관 속의 절반도 차지하지 않습니다. 나머지는 무른 젤입니다. 왜 이렇게 여유를 두나? 케이블을 당기거나 온도가 바뀌면 관의 길이가 달라집니다. 리본이 젤 속에서 옆으로 움직일 수 있어야 함께 늘어나지 않습니다.</li><li>관을 막대에 감다가 몇 바퀴마다 방향을 뒤집는 방식(SZ 꼬임)이 많습니다. 왜? 뒤집히는 자리에서는 관이 느슨해져, 케이블을 자르지 않고도 관을 꺼낼 수 있습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>색깔 관 6개 (버퍼 튜브)</summary><p>사양표에 TPEE라고 적힌 잘 휘는 폴리에스터 탄성체입니다. 관 여섯 개가 서로 맞닿아 둥글게 섭니다. 벽 두께 약 0.8mm는 계산값입니다.</p></details>
+        <details><summary>채움 젤</summary><p>물이 관을 따라 흐르지 못하게 막고 리본의 흔들림을 받아 냅니다. 리본이 천천히 움직이는 것은 막지 않습니다. 접속할 때 닦아 냅니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 대한광통신 사양표와 단면도(관 6개와 색의 순서, 소재), 프리즈미안 데이터시트(관 지름 7.9mm, SZ 꼬임), 코닝 특허(리본 둘레에 여유를 두는 까닭). 관의 안지름은 계산값이고, 이 제품의 꼬는 방식은 확인하지 못했습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 중심 인장선</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>5 / 7</b></div><div class="pf"><span>막대</span><b>약 4.4 mm (계산)</b></div><div class="pf"><span>피복까지</span><b>약 8 mm (계산)</b></div><div class="pf"><span>금속</span><b>없음</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">한가운데를 지나는 곧은 막대입니다. 당기는 힘을 받고, 추위에 케이블이 줄어드는 것도 막습니다.</p><ol class="why"><li>가운데에 단단한 막대를 둡니다. 왜? 추워지면 플라스틱은 유리보다 훨씬 많이 줄어듭니다. 막대가 버티지 않으면 관과 외피가 줄면서 광섬유가 구불구불 접히고 빛이 샙니다.</li><li>막대에 피복을 입혀 굵힙니다. 왜? 같은 굵기의 관 여섯 개가 빈틈없이 둘러서려면 가운데도 관과 같은 굵기여야 합니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>인장선 막대</summary><p>유리섬유를 한 방향으로 모아 수지로 굳혀, 강하면서 전기가 통하지 않습니다. 비슷한 막대를 다룬 특허의 보기는 유리가 80%쯤이고 나머지가 에폭시입니다.</p></details>
+        <details><summary>막대 피복</summary><p>막대를 관과 같은 굵기로 키우고, 관이 단단한 막대에 바로 눌리지 않게 받칩니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 대한광통신 단면도(흰 막대와 검은 피복, 소재 이름), 미국 특허 7,346,244(줄어듦을 막는 까닭, 피복으로 굵기를 맞춤, 유리 80% 막대의 보기). 막대의 지름은 단면도에서 막대와 피복이 이루는 비율로 셈했고, 그 비율이 실물과 같은지는 확인하지 못했습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 리본 72장</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>6 / 7</b></div><div class="pf"><span>묶음</span><b>6개</b></div><div class="pf"><span>한 묶음</span><b>12장</b></div><div class="pf"><span>한 장</span><b>12가닥, 폭 약 3.1 mm (계산)</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">광섬유 12가닥을 나란히 붙인 얇은 띠입니다. 12장을 쌓아 관 하나에 넣습니다.</p><ol class="why"><li>12가닥씩 띠로 묶습니다. 왜? 접속 기계가 띠를 통째로 물고 12가닥을 한꺼번에 녹여 붙입니다. 864번 할 일이 72번으로 줄어듭니다.</li><li>가닥마다 색이 다릅니다. 왜? 케이블 반대쪽 끝에서 같은 가닥을 찾아야 합니다. 관의 색, 리본의 번호, 가닥의 색을 차례로 읽으면 864가닥이 모두 가려집니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>리본 묶음 6개</summary><p>납작한 리본을 쌓은 네모난 기둥입니다. 윗면의 점 하나가 광섬유 한 가닥이고, 864개를 그대로 그렸습니다. 한 가닥은 유리와 플라스틱 코팅으로 되어 있습니다.</p></details>
+        <details><summary>빼낸 리본 한 장</summary><p>파랑에서 하늘색까지 열두 색이 정해진 순서로 놓입니다. 유리와 코팅을 합쳐 한 가닥의 지름은 0.25mm입니다. 색 덕분에 뒤집힌 리본을 바로 알아챕니다.</p></details>
+        <details><summary>리본 수지</summary><p>자외선을 쬐어 굳힌 얇은 수지입니다. 접속하기 전에 뜨거운 집게로 벗기면 열두 가닥이 낱낱이 드러납니다. 두께는 공개되지 않았습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 대한광통신 사양표(리본당 12가닥, 관당 12장), IEC 60794-1-31(리본 치수의 한도 3.4 × 0.36mm), 코닝 데이터시트(열두 색의 순서). 폭 3.1mm와 두께 0.3mm는 가닥 지름으로 셈한 값입니다. 분해한 그림에서 빼낸 한 장은 4배로 키웠습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="7">
+      <div class="ihead"><b>⑦ 광섬유 한 가닥</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>7 / 7</b></div><div class="pf"><span>코팅까지</span><b>0.25 mm</b></div><div class="pf"><span>유리</span><b>0.125 mm</b></div><div class="pf"><span>빛이 지나는 코어 (코닝 제품)</span><b>약 0.008 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">빛이 지나는 가는 유리입니다. 864가닥이 모두 이 구조입니다.</p><ol class="why"><li>유리를 두 겹으로 만듭니다. 왜? 가운데 유리를 빛이 0.36%쯤(코닝 제품 값) 느리게 가도록 만들면, 경계에 얕게 닿은 빛이 되돌아와 밖으로 새지 않습니다.</li><li>유리를 아주 맑게 만듭니다. 왜? 빛을 가두기만 해서는 멀리 못 갑니다. 1960년대의 광섬유는 20m 만에 빛이 1%만 남았습니다. 유리의 불순물을 걷어 낸 지금은 1km를 가도 열에 아홉이 남습니다.</li><li>코팅도 두 겹입니다. 왜? 외부 코팅은 단단해 긁힘을 막고, 내부 코팅은 2,000배쯤(특허의 값) 물러서 눌리는 힘이 유리에 닿기 전에 흩어집니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>색 입힘층</summary><p>파랑이면 리본의 첫째 가닥입니다. 두께는 공개되지 않아 0.005mm로 그린 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>외부 코팅 (2차)</summary><p>유리에 흠집이 나지 않게 막는 단단한 수지입니다. 흠집은 유리가 끊어지는 출발점이 됩니다. 손으로 만질 수 있는 것은 이 층 덕분입니다.</p></details>
+        <details><summary>내부 코팅 (1차)</summary><p>바깥에서 누르는 힘을 받아 뭉개지는 무른 수지입니다. 유리가 미세하게 휘어 빛이 새는 것을 막습니다.</p></details>
+        <details><summary>유리 클래딩</summary><p>아주 깨끗한 석영 유리입니다. 코어보다 굴절률(빛이 느려지는 정도)이 조금 낮아, 빛을 안쪽으로 되돌리는 거울 구실을 합니다.</p></details>
+        <details><summary>유리 코어</summary><p>굴절률을 조금 높인 석영 유리입니다. 이렇게 가늘어야 빛이 한 갈래로만 갑니다. 여러 갈래로 가면 도착하는 때가 어긋나 신호가 번집니다. 색은 구별하려고 넣었습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: ITU-T G.652(유리 지름 0.125mm), 코닝 SMF-28e+ 데이터시트(코어 0.0082mm, 굴절률 차 0.36%), 프리즈미안 특허(코팅 두 겹의 두께와 무르기), 미국 연방규정(코팅까지 0.25mm), 노벨 위원회 해설(유리를 맑게 한 까닭). 대한광통신 광섬유의 코어와 코팅 두께는 찾지 못해 이 값들을 빌렸습니다.</p></div>
+    </div>
+  </aside>
+</main>
+<script>
+const PAGE={"title":"864심 광케이블","scale":["실제 비율 · 1칸 = 0.1mm","1칸 = 0.1mm · 리본 한 장 4배, 광섬유 한 가닥 40배"],"layers":[{"name":"① 외피 · 표시","tip":"햇빛과 긁힘과 눌림을 맨 먼저 받는 검은 통","ex":[-110,110,0],"lv":"m","parts":[{"name":"외피","spec":"두께 약 2mm(계산)의 검은 고밀도 폴리에틸렌","c":"#33363b","lv":"m","d":"jacket"},{"name":"길이 · 심수 표시","spec":"가닥 수(심수)와 길이를 적은 흰 글자","c":"#e8eaec","lv":"s","d":"jacket"}]},{"name":"② 유리실 보강층","tip":"당기는 힘을 광섬유 대신 받는 층","ex":[-110,110,196],"lv":"m","parts":[{"name":"보강 유리실 17가닥 (글라스 얀)","spec":"가는 유리섬유를 납작하게 모은 보강 다발 (글라스 얀)","c":"#e6e8e2","lv":"s","d":"yarn"},{"name":"찢는 끈 2가닥 (립코드)","spec":"당기면 외피가 세로로 갈라지는 빨간 실","c":"#c8402f","lv":"s","d":"rip"}]},{"name":"③ 물막이층","tip":"물이 케이블을 따라 흐르지 못하게 막는 층","ex":[-110,110,350],"lv":"s","parts":[{"name":"물막이 테이프","spec":"흡수 가루를 먹인 부직포 한 겹","c":"#c3c9cd","lv":"s","d":"tape"},{"name":"부푸는 실 9가닥 (방수 얀)","spec":"관과 관 사이의 골에 넣은 흡수 실","c":"#d8cfb6","lv":"s","d":"swell"}]},{"name":"④ 색깔 관 6개","tip":"리본 묶음을 하나씩 헐겁게 담은 관","ex":[107,-107,-470],"lv":"m","parts":[{"name":"색깔 관 6개 (버퍼 튜브)","spec":"파랑, 주황, 초록, 갈색, 회색, 흰색의 순서","c":"#2f6aa8","lv":"m","d":"tube"},{"name":"채움 젤","spec":"리본 둘레를 채운 무르고 끈끈한 물질","c":"#e9e3c9","lv":"s","d":"slack"}]},{"name":"⑤ 중심 인장선","tip":"관 여섯 개가 기대는 한가운데 막대","ex":[107,-107,-363],"lv":"s","parts":[{"name":"인장선 막대","spec":"유리섬유를 수지로 굳힌 막대 (FRP)","c":"#e3dcc4","lv":"s","d":"csm"},{"name":"막대 피복","spec":"굵기를 관과 맞추는 검은 껍질","c":"#4a4e55","lv":"s","d":"csm"}]},{"name":"⑥ 리본 72장","tip":"광섬유 12가닥을 나란히 붙인 띠","ex":[107,-107,-138],"lv":"s","parts":[{"name":"리본 묶음 6개","spec":"12장씩 쌓은 144가닥, 약 3.1 × 3.7mm","c":"#5b87a8","lv":"s","d":"stack"},{"name":"빼낸 리본 한 장","spec":"열두 색의 광섬유가 나란한 띠","c":"#d9783a","lv":"s","d":"ribbon"},{"name":"리본 수지","spec":"12가닥을 띠로 붙잡는 투명한 수지","c":"#dfe9ea","lv":"s","d":"matrix"}]},{"name":"⑦ 광섬유 한 가닥","tip":"빛이 지나는 가는 유리와 그것을 감싼 코팅","ex":[107,-107,-68],"lv":"s","parts":[{"name":"색 입힘층","spec":"가닥을 가려내는 얇은 색 잉크","c":"#2f6aa8","lv":"s","d":"coat"},{"name":"외부 코팅 (2차)","spec":"두께 약 0.025mm(특허의 값)의 단단한 수지","c":"#cdd6d9","lv":"s","d":"coat"},{"name":"내부 코팅 (1차)","spec":"두께 약 0.034mm(특허의 값)의 무른 수지","c":"#efe6cf","lv":"s","d":"micro"},{"name":"유리 클래딩","spec":"코어를 감싼 지름 0.125mm의 석영 유리","c":"#cfe3ea","lv":"s","d":"guide"},{"name":"유리 코어","spec":"빛이 지나는 지름 약 0.008mm(코닝 제품 값)의 유리","c":"#6fb3cc","lv":"s","d":"guide"}]}],"detail":{"cable":{"name":"케이블 단면","size":[210,60],"link":{"외피":"jacket","보강 유리실":"yarn","물막이 테이프":"tape","부푸는 실":"swell","색깔 관":"tube","중심 인장선":"csm","리본 묶음":"stack","찢는 끈":"rip"}},"jacket":{"name":"외피 단면","size":[200,110],"link":{"찢는 끈":"rip","보강 유리실":"yarn","물막이 테이프":"tape","케이블 단면":"cable"}},"rip":{"name":"립코드로 외피를 가르는 단면","size":[200,110],"link":{"보강 유리실":"yarn"}},"yarn":{"name":"보강 유리실 단면","size":[200,110],"link":{"물막이 테이프":"tape","외피":"jacket"}},"tape":{"name":"물막이 테이프: 마른 때와 젖은 때","size":[210,110],"link":{"색깔 관":"tube"}},"swell":{"name":"관 사이 골과 방수 얀","size":[210,90],"link":{"물막이 테이프":"tape","색깔 관":"tube"}},"tube":{"name":"색깔 관 하나의 단면","size":[172,130],"link":{"리본 묶음":"stack","채움 젤":"slack","관의 색":"sz"}},"slack":{"name":"케이블이 늘어날 때 리본의 여유 길이","size":[220,70],"link":{"리본 묶음":"stack","관 벽":"tube"}},"sz":{"name":"관의 SZ 꼬임 (방향을 뒤집어 감기)","size":[230,70],"link":{"중심 인장선":"csm","색깔 관":"tube"}},"csm":{"name":"중심 인장선 단면","size":[200,100],"link":{"관이 감기는 자리":"sz"}},"stack":{"name":"리본 묶음 단면","size":[194.4,104],"link":{"리본 한 장":"ribbon","채움 젤":"slack","광섬유 한 가닥":"coat"}},"ribbon":{"name":"12심 리본 단면","size":[220.4,90],"link":{"광섬유 한 가닥":"coat","리본 수지":"matrix","한꺼번에 접속":"splice","롤러블 리본과 견주기":"roll"}},"matrix":{"name":"리본 수지 단면","size":[200,90],"link":{"광섬유 한 가닥":"coat","벗긴 뒤의 접속":"splice"}},"roll":{"name":"납작한 리본과 롤러블 리본의 단면 비교","size":[230,80],"link":{"납작한 리본 12장":"stack"}},"splice":{"name":"12심 리본 융착 접속","size":[220,100],"link":{"리본 한 장":"ribbon","녹아 붙은 자리":"guide"}},"coat":{"name":"광섬유 단면","size":[200,100],"link":{"내부 코팅":"micro","유리 클래딩":"guide","유리 코어":"guide"}},"micro":{"name":"누르는 힘을 흡수하는 내부 코팅","size":[230,80],"link":{"새는 빛":"bend"}},"guide":{"name":"코어와 클래딩의 전반사","size":[230,80],"link":{"크게 휘면":"bend","유리의 출발점":"draw"}},"bend":{"name":"굽힘 손실","size":[220,80],"link":{"유리 코어":"guide"}},"draw":{"name":"모재(프리폼)에서 광섬유 뽑기","size":[200,90],"link":{"코팅 입히기":"coat"}}}};
+PAGE.draw=({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground})=>{
+/* 1칸 = 0.1mm. 케이블을 세워 놓고(축 z) 켜마다 물려 벗긴다. 각도는 위에서 보아 시계 방향, 45도가 보는 쪽이다
+   겉 지름 29.4mm 는 사양표. 켜의 두께는 겉 지름과 무게 600kg/km 에 함께 맞춘 계산값(research.md) */
+const RO=147,RJ=127,RT=119.6,RP=79.7,RC=39.8,RI=31.5,RB=22,at=(r,a)=>[r*Math.cos(a*RD),r*Math.sin(a*RD)],rc=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],mul=(a,k)=>a.map(v=>v*k);
+const mix=(a,b,k)=>{const f=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),p=f(a),q=f(b);return'#'+p.map((v,i)=>Math.round(v+(q[i]-v)*k).toString(16).padStart(2,'0')).join('');};
+/* 표준 색 순서 열두 가지. 앞의 여섯은 관의 색으로도 쓴다 */
+const F12=['#2f6aa8','#d9783a','#3e8f58','#7d5236','#8a9096','#eceded','#c0392f','#2f3237','#e0c044','#7b5da8','#e2a0b8','#7cc4cf'];
+const TUBE=range(6,i=>({c:F12[i],a:75+60*i,x:RP*Math.cos((75+60*i)*RD),y:RP*Math.sin((75+60*i)*RD)}));
+/* 부푸는 실: 바깥 골 여섯(반지름 1.4mm 짜리 원이 들어가는 자리)과 안쪽 골 셋 */
+const SWELL=range(6,i=>at(105.4,45+60*i)).concat([45,165,285].map(a=>at(46.2,a)));
+
+/* 통: 바깥 반지름 r1, 안쪽 r0. w=[a0,a1] 각도만큼 zc 위를 잘라 낸다. 검은 플라스틱이라 빛을 받는 쪽에 옅은 광택을 준다 */
+const shell=(b,z0,z1,r0,r1,c,o)=>b.solid(face=>{const s=5,n=72,[a0,a1]=o.w,zc=o.zc,q=(r,k,z)=>[r*Math.cos(k*s*RD),r*Math.sin(k*s*RD),z],cut=k=>{const a=k*s;return a>=a0&&a<a1;};
+ range(n).forEach(k=>{const d=(k+.5)*s,m=d*RD,N=[Math.cos(m),Math.sin(m),0],t=cut(k)?zc:z1,g=d>180?d-360:d,h=.15*Math.exp(-(((g-66)/20)**2))+.08*Math.exp(-(((g+24)/9)**2));face([q(r1,k,z0),q(r1,k+1,z0),q(r1,k+1,t),q(r1,k,t)],N,mix(c,'#ffffff',h),{e:[true,k===26,true,k===63]});
+  if(o.ins)face([q(r0,k,z0),q(r0,k+1,z0),q(r0,k+1,t),q(r0,k,t)],mul(N,-1),o.ins,{e:[false,false,true,false]});face([q(r0,k,t),q(r0,k+1,t),q(r1,k+1,t),q(r1,k,t)],[0,0,1],o.top,{e:[true,false,true,false],gl:.12});});
+ [[a0,1],[a1,-1]].forEach(([a,g])=>{const k=a/s;face([q(r0,k,zc),q(r1,k,zc),q(r1,k,z1),q(r0,k,z1)],[-Math.sin(a*RD)*g,Math.cos(a*RD)*g,0],o.cut,{e:true,gl:0});});});
+
+/* ① 외피: 앞쪽을 조금 잘라 두께와 속을 보인다. 겉의 글자는 케이블 길이를 따라 적는다 */
+const jacket=(b,z1,zc,ins)=>shell(b,0,z1,RJ,RO,'#34373c',{w:[30,115],zc,top:'#5a5f66',ins,cut:'#737880'});
+part('외피',{asm:b=>jacket(b,200,70),ex:b=>jacket(b,150,54,'#2b2e33')});
+const mark=(b,z,str,size)=>b.turn('z',-98,[0,0,0],q=>q.turn('y',-90,[0,0,0],k=>k.text('y',RO+.2,z,-9,str,size,'#eef0f2',{w:600,ls:.8})));
+part('길이 · 심수 표시',{asm:b=>mark(b,34,'864F 0327m',24),ex:b=>mark(b,14,'864F 0327m',24)});
+
+/* ② 유리실 17가닥: 납작한 띠가 테이프를 빙 두른다. 찢는 끈은 외피 바로 안쪽 두 곳 */
+const yarn=(b,zf,zb,z1,rag)=>{const r=rng(5);range(17).forEach(i=>{const a=70+i*360/17,g=(a+720)%360,z0=g>17&&g<126?zf:zb,h=z1-r()*rag,x=RT+6.05;b.turn('z',a,[0,0,0],q=>{q.box(RT+2.6,RT+6,-21.6,21.6,z0,h,'#eceee8',{e:true,eo:.34,thin:1});if(g>140&&g<310){if(zf===zb)q.lines(range(8,k=>[[RT+2.55,-16+k*4.6+(r()-.5)*2,z0],[RT+2.55,-16+k*4.6+(r()-.5)*2,h]]),.45,.5,'#a3a89d');return;}
+ q.lines(range(9,k=>[[x,-17.6+k*4.4+(r()-.5)*2,z0],[x,-17.6+k*4.4+(r()-.5)*2,h]]),.45,.5,'#a3a89d');q.lines(range(7,()=>{const v=-20+r()*40;return[[x-2,v,h-1],[x-2+r()*3,v+(r()-.5)*4,h+2+r()*7]];}),.7,.9,'#cfd2c9');});});};
+part('보강 유리실 17가닥 (글라스 얀)',{asm:b=>yarn(b,66,196,262,12),ex:b=>yarn(b,152,152,272,8)});
+const rip=(b,a,z0,z1,out)=>{const[x,y]=at(RJ+1.4,a),d=at(1,a+24),q=[[x,y,z0],[x,y,z1]].concat(out?[[x+d[0]*3,y+d[1]*3,z1+17],[x+d[0]*12,y+d[1]*12,z1+32],[x+d[0]*28,y+d[1]*28,z1+38],[x+d[0]*44,y+d[1]*44,z1+26],[x+d[0]*54,y+d[1]*54,z1+2],[x+d[0]*58,y+d[1]*58,z1-24]]:[]);b.pipe(q,2.3,'#c8402f',{R:out?10:0,n:8});};
+part('찢는 끈 2가닥 (립코드)',{asm:b=>{rip(b,71,70,196,true);rip(b,253,200,284);},ex:b=>{rip(b,71,152,262,true);rip(b,253,262,304);}});
+
+/* ③ 물막이: 부직포 테이프 한 겹과 골을 메우는 실 아홉 가닥 */
+const tape=(b,z0,z1,cut)=>{(cut?[[z0,z1-11],[z1-11,z1]]:[[z0,z1]]).forEach(([a,c])=>b.tube('z',0,0,a,c,RT,RT+2.4,'#d3d8db',{thin:1,n:48,nl:1}));b.lines([RT+2.4,RT].map(r=>range(49,i=>[...at(r,i*7.5),z1+.6])),.6,.5);b.lines([[-45,1],[135,1]].map(([a])=>[[...at(RT+2.45,a),z0],[...at(RT+2.45,a),z1]]),.6,.45);const r=rng(11);[['#9aa2a8',.5],['#f4f6f7',.7]].forEach(([c,w])=>range(4).forEach(()=>range(5).forEach(()=>{const z=z0+3+r()*(z1-z0-6);b.field('ball',range(6,()=>at(RT+3.3,-33+r()*156)),{z0:z,r:w*.8,c});})));
+ const e=[24,27.4].map(a=>at(RT+2.9,a));b.lines(e.map(([x,y])=>[[x,y,z0],[x,y,z1]]),.6,.55,'#7d858b');};
+part('물막이 테이프',{asm:b=>{tape(b,249,318,true);b.solid(face=>range(15).forEach(i=>{const p=[15+i*7.5,22.5+i*7.5].map(a=>at(RT+2.4,a)),m=(18.75+i*7.5)*RD;face([[...p[0],64],[...p[1],64],[...p[1],249],[...p[0],249]],[Math.cos(m),Math.sin(m),0],'#d3d8db',{e:null,thin:1});}));},ex:b=>tape(b,310,420)});
+const swell=(b,z0,h)=>{const r=rng(9);SWELL.forEach(([x,y],i)=>{const t=h(i),m=range(4,k=>[x+(k?(r()-.5)*3.2:0),y+(k?(r()-.5)*3.2:0),z0+(t-z0)*k/3]);/* 두 색을 비스듬히 엇갈려 꼬인 실로 보이게 하고 끝은 풀어 준다. 나무 막대로 보이지 않게 한다 */
+ const N=Math.max(4,Math.round((t-z0)/8)),q=rng(31+i),c=s=>{const k=Math.min(2,Math.floor(s*3)),f=s*3-k;return m[k].map((v,j)=>v+(m[k+1][j]-v)*f);};
+ b.pipe(range(N+1,k=>c(k/N)),3.6,'#e6dec5',{n:8,thin:1,end:'#f4eedd',cf:(a,k)=>(a+k)%4<2?'#ece5d0':'#cbc0a0'});
+ b.lines(range(5,()=>{const a=q()*2*Math.PI,d=q()*2.6,x1=m[3][0]+d*Math.cos(a),y1=m[3][1]+d*Math.sin(a);return[[x1,y1,t],[x1+2.2*Math.cos(a),y1+2.2*Math.sin(a),t+5+q()*5]];}),.75,.95,'#b3a67d');});};
+part('부푸는 실 9가닥 (방수 얀)',{asm:b=>swell(b,286,i=>i<6?345+i%3*8:336),ex:b=>swell(b,314,i=>i<6?452+i%3*9:444)});
+
+/* ④ 관 여섯 개와 젤. 젤은 리본 묶음이 지나갈 네모 자리만 비운다 */
+const SW=15.5,SH=18.6,tubes=(b,z0,z1)=>TUBE.forEach(t=>b.tube('z',t.x,t.y,z0,z1,RI,RC,t.c,{smooth:30}));
+/* 조립한 그림에서는 젤 아래의 안쪽 벽이 보이지 않아 겉면과 윗단만 그린다 */
+const cup=(b,x,y,z0,zi,z1,r0,r1,c)=>b.solid(face=>range(36).forEach(k=>{const q=(r,i,z)=>{const[u,v]=at(r,i*10);return[x+u,y+v,z];},m=(k*10+5)*RD,N=[Math.cos(m),Math.sin(m),0];face([q(r1,k,z0),q(r1,k+1,z0),q(r1,k+1,z1),q(r1,k,z1)],N,c,{e:[false,k===13,true,k===31]});face([q(r0,k,zi),q(r0,k+1,zi),q(r0,k+1,z1),q(r0,k,z1)],mul(N,-1),c,{e:[false,false,true,false]});face([q(r0,k,z1),q(r0,k+1,z1),q(r1,k+1,z1),q(r1,k,z1)],[0,0,1],c,{e:[true,false,true,false]});}));
+part('색깔 관 6개 (버퍼 튜브)',{asm:b=>TUBE.forEach(t=>cup(b,t.x,t.y,276,392,398,RI,RC,t.c)),ex:b=>tubes(b,470,578)});
+const gel=(b,z,h)=>TUBE.forEach(t=>b.prism('z',ringUV(t.x,t.y,RI-.3,30),z-(h||5),z,'#ece6cd',{holes:[rc(t.x-SW-.4,t.x+SW+.4,t.y-SH-.4,t.y+SH+.4)],smooth:30,g:0}));
+part('채움 젤',{asm:b=>gel(b,394,2),ex:b=>gel(b,574)});
+
+/* ⑤ 중심 인장선: 유리섬유 막대에 검은 피복을 입혀 관과 같은 굵기로 만든다 */
+part('막대 피복',{asm:b=>b.tube('z',0,0,398,446,RB,RC,'#4a4e55'),ex:b=>b.tube('z',0,0,585,683,RB,RC,'#4a4e55')});
+const rod=(b,z0,z1)=>{b.cyl('z',0,0,z0,z1,RB,'#ebe4cd',{thin:1});const r=rng(3);b.lines(range(18,()=>{const[x,y]=at(RB+.05,-40+r()*170),z=z0+r()*(z1-z0)*.35;return[[x,y,z],[x,y,z+(z1-z)*(.5+r()*.45)]];}),.4,.45,'#a79f86');b.dots('z',z1,range(70,()=>at(Math.sqrt(r())*(RB-2),r()*360)),.9,'#b3ab92');};
+part('인장선 막대',{asm:b=>rod(b,446,524),ex:b=>rod(b,683,729)});
+
+/* ⑥ 리본 묶음: +y 쪽이 리본의 넓은 면(열두 색), +x 쪽이 리본의 옆면, 윗면이 144가닥의 끝. n 은 쌓은 장수 */
+const stack=(b,x,y,z0,z1,n)=>{const Y=y-SH+n*3.1,f=k=>x-SW+k*SW/6;b.solid(face=>{range(12).forEach(k=>face([[f(k),Y,z0],[f(k+1),Y,z0],[f(k+1),Y,z1],[f(k),Y,z1]],[0,1,0],F12[k],{e:[true,k===11,true,!k],thin:1}));
+  range(n).forEach(k=>{const u=y-SH+k*3.1;face([[x+SW,u,z0],[x+SW,u+3.1,z0],[x+SW,u+3.1,z1],[x+SW,u,z1]],[1,0,0],k%2?'#8fd0da':'#a3dbe3',{e:[true,true,true,true],eo:.42,ew:.35,thin:1});});face([[x-SW,y-SH,z1],[x+SW,y-SH,z1],[x+SW,Y,z1],[x-SW,Y,z1]],[0,0,1],'#dbe3e4',{});},true);
+ F12.forEach((c,k)=>b.dots('z',z1,range(n,j=>[f(k+.5),y-SH+(j+.5)*3.1]),2.5,c));b.dots('z',z1+.2,range(12*n,i=>[f(i%12+.5),y-SH+((i/12|0)+.5)*3.1]),1.05+(x+80)*1e-5,'#e9f4f8');};
+/* 주황 관(둘째)의 묶음은 11장. 나머지 한 장을 앞으로 빼냈다 */
+const TOP=[474,470,500,506,494,482];
+part('리본 묶음 6개',{asm:b=>TUBE.forEach((t,i)=>stack(b,t.x,t.y,394,TOP[i],i===1?11:12)),ex:b=>TUBE.forEach((t,i)=>stack(b,t.x,t.y,585,695,i===1?11:12))});
+/* 빼낸 리본: 조립한 그림에서는 꽃잎처럼 밖으로 휘고, 분해한 그림에서는 4배로 키워 세운다 */
+const O=TUBE[1],PX=k=>O.x-SW+k*SW/6,PY=O.y+SH-3.1,PATH=[[PY,394],[PY,438]].concat(range(9,i=>{const a=(180-i*21)*RD;return[PY+36+36*Math.cos(a),438+36*Math.sin(a)];}),[[PY+75,412],[PY+79,392]]);
+const slab=(q,t)=>{const N=q.map((p,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[-(b[1]-a[1])/l,(b[0]-a[0])/l];});return q.concat(q.map((p,i)=>[p[0]-N[i][0]*t,p[1]-N[i][1]*t]).reverse());};
+const END=PATH[PATH.length-1],TIP=k=>[[PX(k+.5),END[0]+1.4,END[1]],[PX(k+.5)+(k-5.5)*.9,END[0]+5+k%3,END[1]-14],[PX(k+.5)+(k-5.5)*2.1,END[0]+8+k%3*2,END[1]-30-k%4*3]];
+const QX=k=>-108+k*10.33,QY=46;
+part('빼낸 리본 한 장',{asm:b=>{range(12).forEach(k=>b.prism('x',slab(PATH,3),PX(k),PX(k+1),F12[k],{no:k<11?'t':'',smooth:40,thin:1}));range(12).forEach(k=>{if(k)b.wire(TIP(k),2.3,F12[k]);});},
+ ex:b=>range(12).forEach(k=>{const x=QX(k+.5),d=(k-5.5)*1.6,h=977+[14,4,20,9,16,2,12,22,6,18,8,15][k];b.pipe([[x,QY,941],[x+d*.4,QY,952],[x+d,QY,h-8],[x+d,QY,h]],4.8,F12[k],{n:12,end:mix(F12[k],'#ffffff',.18)});b.disc('z',h+.3,x+d,QY,2.5,'#e3f1f6',{e:true,eo:.35,ew:.4});})});
+part('리본 수지',{asm:b=>{const q=PATH.slice(-3).map(p=>[p[0]+.4,p[1]+.3]);b.solid(face=>range(2).forEach(i=>{const[u,v]=[q[i],q[i+1]];range(12).forEach(k=>face([[PX(k),...u],[PX(k+1),...u],[PX(k+1),...v],[PX(k),...v]],[0,1,.2],mix(F12[k],'#eef4f4',.5),{e:[!i,k===11,i===1,!k],thin:1}));}));},
+ ex:b=>b.solid(face=>{const z0=812,z1=941,t=6,X=[QX(0)-1.6,QX(12)+1.6];range(12).forEach(k=>{const u0=k?QX(k):X[0],u1=k===11?X[1]:QX(k+1),m=(u0+u1)/2;[[u0,u0+2,.62],[u0+2,m+1.6,.2],[m+1.6,u1-1.4,.34],[u1-1.4,u1,.62]].forEach(([p,q,w],i)=>face([[p,QY+t,z0],[q,QY+t,z0],[q,QY+t,z1],[p,QY+t,z1]],[0,1,0],mix(F12[k],'#eef4f4',w),{e:[true,k===11&&i===3,true,!k&&!i],thin:1}));});
+  face([[X[1],QY-t,z0],[X[1],QY+t,z0],[X[1],QY+t,z1],[X[1],QY-t,z1]],[1,0,0],'#b9dfe5',{thin:1});face([[X[0],QY-t,z1],[X[1],QY-t,z1],[X[1],QY+t,z1],[X[0],QY+t,z1]],[0,0,1],'#eef4f4',{});},true)});
+
+/* ⑦ 광섬유 한 가닥: 분해한 그림에서는 40배. 켜마다 물려 벗기고, 유리는 앞쪽을 잘라 코어를 드러낸다 */
+const FX=48,FY=-48,Z7=740,tipA=(i,j)=>{const[a,p,q]=TIP(0),d=[[q[0]-6,q[1]+5,q[2]-12],[q[0]-12,q[1]+9,q[2]-26],[q[0]-17,q[1]+11,q[2]-40],[q[0]-20,q[1]+12,q[2]-54],[q[0]-21.5,q[1]+12,q[2]-64]],L=[a,p,q,...d];return L.slice(i,j+1);};
+const ring=(b,z0,z1,r0,r1,c,o)=>b.tube('z',FX,FY,Z7+z0,Z7+z1,r0,r1,c,Object.assign({n:44},o));
+part('색 입힘층',{asm:b=>b.wire(tipA(0,3),2.5,F12[0]),ex:b=>ring(b,0,82,48,50,F12[0])});
+part('외부 코팅 (2차)',{asm:b=>b.wire(tipA(3,4),2.3,'#cdd6d9'),ex:b=>ring(b,82,124,38.4,48,'#d3dbde',{thin:1})});
+part('내부 코팅 (1차)',{asm:b=>b.wire(tipA(4,5),1.9,'#efe6cf'),ex:b=>ring(b,124,166,25,38.4,'#f2e9d3',{thin:1})});
+part('유리 클래딩',{asm:b=>b.wire(tipA(5,6),1.25,'#a9cbd8'),ex:b=>{ring(b,166,186,1.7,25,'#d3e7ee',{thin:1});ring(b,186,232,1.7,25,'#d3e7ee',{thin:1,arc:[90,360],cut:'#e9f4f8',ins:'#8cc4d8'});}});
+part('유리 코어',{asm:b=>b.wire(tipA(6,7),.7,'#4f9dbb'),ex:b=>b.cyl('z',FX,FY,Z7+166,Z7+246,1.7,'#5aa9c6',{n:12})});
+range(29,i=>(3+i*3)*RD).forEach(a=>{const u=145*Math.cos(a),v=145*Math.sin(a);ground(-u,u,-v,v,0);});
+
+/* ── 상세도 ── L면이 자른 면이다 */
+const PEK='#3a3d43',PEC='#50555c',YARN='#e9ebe5',TAPE='#cdd3d6',GEL='#ece6cd',GLASS='#d3e7ee',CORE='#5aa9c6',HARD='#d3dbde',SOFT='#f2e9d3',FRP='#e8e0c8';
+const NS0={stroke:'none'},HAIR={stroke:'rgba(0,0,0,.3)','stroke-width':.35};
+const circ=(A,u,z,r,c,o,n)=>LP(A,ringP(u,z,r,n||Math.max(10,Math.min(52,Math.round(9+r*1.1)))),c,o);
+const pathL=(A,l,c,w,op,o)=>el('path',Object.assign({d:l.map(q=>'M'+q.map(([u,z])=>A.F('L',u,z).map(v=>v.toFixed(1)).join(' ')).join('L')).join(''),fill:'none',stroke:c,'stroke-width':w,'stroke-opacity':op==null?1:op,'stroke-linecap':'round','stroke-linejoin':'round',class:'ln'},o||{}),A.g);
+const path3=(A,l,c,w,op)=>el('path',{d:l.map(q=>'M'+q.map(p=>A.Q(...p).map(v=>v.toFixed(1)).join(' ')).join('L')).join(''),fill:'none',stroke:c,'stroke-width':w,'stroke-opacity':op==null?1:op,'stroke-linecap':'round','stroke-linejoin':'round',class:'ln'},A.g);
+const dotL=(A,l,w,c,op)=>pathL(A,l.map(p=>[p,[p[0]+.01,p[1]]]),c,w,op);
+/* 화살표: 공간의 점을 잇는다 */
+const arr3=(A,q,c,w)=>{const p=q.map(a=>A.Q(...a)),a=p[p.length-2],b=p[p.length-1],t=Math.atan2(b[1]-a[1],b[0]-a[0]),r=(w||2.2)*2.4,e=[b[0]-r*.7*Math.cos(t),b[1]-r*.7*Math.sin(t)];el('polyline',{points:p.slice(0,-1).concat([e]).map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' '),fill:'none',stroke:c,'stroke-width':w||2.2,'stroke-linecap':'round','stroke-linejoin':'round'},A.g);A.poly([b,[b[0]-r*Math.cos(t-.5),b[1]-r*Math.sin(t-.5)],[b[0]-r*Math.cos(t+.5),b[1]-r*Math.sin(t+.5)]],c,NS0);};
+/* 깊이(y) 방향으로 누운 둥근 통. y1 이 앞쪽 끝이다 */
+const roundY=(A,u,z,r,y0,y1,c,o)=>{o=o||{};const n=o.n||48;for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,m=(a+b)/2,x=Math.cos(m),k=Math.sin(m);if(x+k<=0)continue;const f=lit(c,[x,0,k],o.gl==null?.25:o.gl,1);A.poly([A.Q(u+r*Math.cos(a),y1,z+r*Math.sin(a)),A.Q(u+r*Math.cos(b),y1,z+r*Math.sin(b)),A.Q(u+r*Math.cos(b),y0,z+r*Math.sin(b)),A.Q(u+r*Math.cos(a),y0,z+r*Math.sin(a))],f,{stroke:f,'stroke-width':.6});}
+ path3(A,[-45,135].map(d=>[[u+r*Math.cos(d*RD),y0,z+r*Math.sin(d*RD)],[u+r*Math.cos(d*RD),y1,z+r*Math.sin(d*RD)]]).concat([range(25,i=>{const d=(-45+i*7.5)*RD;return[u+r*Math.cos(d),y0,z+r*Math.sin(d)];})]),INKD,.5,.5);if(o.face!==0)A.poly(ringP(u,z,r,n).map(p=>A.Q(p[0],y1,p[1])),o.face||c,HAIR);};
+/* 가로(x)로 누운 둥근 통 */
+const roundX=(A,x0,x1,y,z,r,c,o)=>{o=o||{};const n=o.n||40;for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,m=(a+b)/2,q=Math.cos(m),k=Math.sin(m);if(q+k<=0)continue;const f=lit(c,[0,q,k],o.gl==null?.25:o.gl,1);A.poly([A.Q(x0,y+r*Math.cos(a),z+r*Math.sin(a)),A.Q(x0,y+r*Math.cos(b),z+r*Math.sin(b)),A.Q(x1,y+r*Math.cos(b),z+r*Math.sin(b)),A.Q(x1,y+r*Math.cos(a),z+r*Math.sin(a))],f,{stroke:f,'stroke-width':.5});}
+ path3(A,[-45,135].map(d=>[[x0,y+r*Math.cos(d*RD),z+r*Math.sin(d*RD)],[x1,y+r*Math.cos(d*RD),z+r*Math.sin(d*RD)]]),INKD,.45,.5);if(o.face!==0)A.poly(ringP(y,z,r,n).map(p=>A.Q(x1,p[0],p[1])),o.face||c,HAIR);};
+const INKD='#23262b';
+/* 리본 묶음의 끝: 열두 줄 × 열두 색. s 는 가닥 간격 */
+const ends=(A,u,z,s,o)=>{o=o||{};F12.forEach((c,k)=>dotL(A,range(12,j=>[u+(k-5.5)*s,z+(j-5.5)*s*1.2]),s*.98,c));if(o.g!==0)dotL(A,range(144,i=>[u+(i%12-5.5)*s,z+((i/12|0)-5.5)*s*1.2]),s*.42,'#eef7fa');};
+
+detail('cable',A=>{const u=105,z=104,k=.68,R=RO*k,D=60;roundY(A,u,z,R,0,D,PEK,{n:64,face:PEC});A.zmin=z-R;
+ const tx=A.Q(u+R*.52,D-52,z+R*.855);
+ circ(A,u,z,RJ*k,'#c9cdcf',HAIR,64);circ(A,u,z,(RT+2.6)*k,TAPE,HAIR,64);circ(A,u,z,RT*k,'#f3f3f0',HAIR,64);
+ range(17).forEach(i=>{const a=(70+i*360/17)*RD,c=Math.cos(a),s=Math.sin(a),p=(r,v)=>[u+(r*c-v*s)*k,z+(r*s+v*c)*k];LP(A,[p(RT+2.6,-21.4),p(RT+6.4,-21.4),p(RT+6.4,21.4),p(RT+2.6,21.4)],YARN,HAIR);});
+ [95,275].forEach(a=>{const[x,y]=at(RJ+1,a);circ(A,u+x*k,z+y*k,3,'#c8402f',HAIR,14);});
+ const T=range(6,i=>({c:F12[i],x:u+RP*k*Math.cos((90-60*i)*RD),z:z+RP*k*Math.sin((90-60*i)*RD)}));
+ circ(A,u,z,RC*k,'#4a4e55',HAIR);circ(A,u,z,RB*k,FRP,HAIR);{const r=rng(4);dotL(A,range(90,()=>{const[x,y]=at(Math.sqrt(r())*(RB-1.5)*k,r()*360);return[u+x,z+y];}),.8,'#a99f82');}
+ T.forEach(t=>{circ(A,t.x,t.z,RC*k,t.c,HAIR);circ(A,t.x,t.z,RI*k,GEL,HAIR);ends(A,t.x,t.z,2.58*k);});
+ SWELL.forEach((q,i)=>{const[x,y]=i<6?at(105.4,60+60*i):at(46.2,[120,0,240][i-6]);circ(A,u+x*k,z+y*k,2.7,'#ddd4bb',HAIR,12);});
+ const f=(r,a)=>{const[x,y]=at(r*k,a);return A.F('L',u+x,z+y);};
+ A.call(f(137,165),'외피','두께 약 2mm(계산)의 검은 고밀도 폴리에틸렌');A.call(f(RT+4.5,302.9),'보강 유리실','17가닥이 당기는 힘을 나눠 받음');A.call(f(RT+1.3,201),'물막이 테이프','관 여섯 개를 감싸고 물길을 막음');A.call(f(105.4,0),'부푸는 실','바깥 골마다 한 가닥, 안쪽 골에 셋');
+ A.call(f(RJ+1,95),'찢는 끈','마주 보는 두 곳. 당기면 외피가 갈라짐');A.call(A.F('L',T[1].x+RI*k+2.8,T[1].z),'색깔 관','144가닥씩 담은 관 여섯 개');A.call(A.F('L',T[2].x,T[2].z),'리본 묶음','12가닥 리본을 12장 쌓음');A.call(A.F('L',u+3,z-4),'중심 인장선','유리섬유 막대에 검은 피복을 입힘');});
+
+/* 휘어진 켜: 반지름이 큰 둥근 벽의 한 조각. 가운데가 높고 양 끝이 낮다 */
+const BOW=u=>-((u-100)**2)/1500,bow=(A,z0,z1,c,o)=>{o=o||{};const N=16,W=A.W,D=A.D,y0=o.y0||0,q=range(N+1,i=>W*i/N),f=o.f||c;LP(A,q.map(v=>[v,z1+BOW(v)]).concat(q.slice().reverse().map(v=>[v,z0+BOW(v)])),f,HAIR);A.poly([A.Q(W,y0,z0+BOW(W)),A.Q(W,D,z0+BOW(W)),A.Q(W,D,z1+BOW(W)),A.Q(W,y0,z1+BOW(W))],shade(c,.8),HAIR);
+ if(o.top!==0)q.slice(0,-1).forEach((v,i)=>{const w=q[i+1],c1=lit(c,unitN([-(BOW(w)-BOW(v)),0,w-v]),.2);A.poly([A.Q(v,y0,z1+BOW(v)),A.Q(w,y0,z1+BOW(w)),A.Q(w,D,z1+BOW(w)),A.Q(v,D,z1+BOW(v))],c1,{stroke:c1,'stroke-width':.5});});
+ if(o.top!==0)path3(A,[q.map(v=>[v,D,z1+BOW(v)])],'#fff',.8,.6);},unitN=v=>{const l=Math.hypot(...v)||1;return v.map(a=>a/l);};
+const topText=(A,x,y,z,s,size,c)=>{const p=A.Q(x,y,z),a=A.Q(x,y-1,z),b=A.Q(x+1,y,z);el('text',{transform:'matrix('+[a[0]-p[0],a[1]-p[1],b[0]-p[0],b[1]-p[1],p[0],p[1]].map(n=>n.toFixed(4)).join(' ')+')','font-size':size,'font-weight':600,fill:c,'font-family':'Pretendard Variable, Pretendard, sans-serif','letter-spacing':1},A.g).textContent=s;};
+detail('jacket',A=>{A.zmin=-7;bow(A,0,9,TAPE,{top:0});bow(A,9,22,'#d5d8d0',{top:0});
+ [[-10,27],[31,169],[173,210]].forEach(([a,b])=>{const p=Math.max(0,a),q=Math.min(200,b);LP(A,range(9,i=>{const v=p+(q-p)*i/8;return[v,21+BOW(v)];}).concat(range(9,i=>{const v=q-(q-p)*i/8;return[v,10+BOW(v)];})),YARN,HAIR);const r=rng(7+q|0);dotL(A,range(Math.round((q-p)*1.9),()=>{const v=p+2+r()*(q-p-4);return[v,11.5+BOW(v)+r()*8];}),1,'#a8ada2');});
+ bow(A,22,92,'#40444a',{f:PEC});const r=rng(21);dotL(A,range(260,()=>{const v=2+r()*196;return[v,24+BOW(v)+r()*65];}),.9,'#1d1f23');dotL(A,range(120,()=>{const v=2+r()*196;return[v,24+BOW(v)+r()*65];}),.7,'#8d949c');
+ circ(A,100,29,7.4,'#c8402f',HAIR);range(7,i=>i*51.4).forEach(a=>{const[x,y]=at(4.6,a);circ(A,100+x,29+y,2,'#d8604f',{stroke:'rgba(90,10,0,.5)','stroke-width':.3},9);});
+ topText(A,72,103,92.6+BOW(66),'864F 0327m',14,'#eef0f2');
+ [[30,14],[112,10],[158,22]].forEach(([x,y])=>{const z=92+BOW(x);arr3(A,[[x,y,z+46],[x,y,z+3]],'#e0a11b',2);});
+ A.call(A.Q(66.5,97,92+BOW(66)),'흰 글자','실제 높이는 약 3mm (미국 규격). 그림은 줄여 그림');A.call(A.Q(158,22,92+BOW(158)+30),'자외선','오래 쬐면 폴리에틸렌이 삭음');A.call(A.F('L',40,70+BOW(40)),'탄소 가루 (카본블랙)','2.35% 이상 섞어 자외선을 대신 받음 (미국 규격)');A.call(A.F('L',168,60+BOW(168)),'검은 폴리에틸렌','두께 약 2mm (계산). 관로에 쓸리는 면');A.call(A.Q(200,60,58+BOW(200)),'케이블 단면','이 벽이 둥글게 이어져 지름 29.4mm가 됨');
+ A.call(A.F('L',100,29),'찢는 끈','외피 바로 안쪽에 놓임');A.call(A.F('L',70,16+BOW(70)),'보강 유리실','외피 밑에 빙 둘러 깔림');A.call(A.F('L',24,4.5+BOW(24)),'물막이 테이프','외피가 뚫리면 여기서 물을 막음');});
+
+detail('rip',A=>{const W=200,D=110,z0=22,z1=72,m=100;A.strata(0,W,0,D,[[0,9,TAPE],[9,z0,'#dfe2da']]);
+ [[2,62],[66,132],[136,198]].forEach(([a,b])=>{A.trect(a,b,0,D,z0+.2,YARN,HAIR);path3(A,range(9,i=>[[a+4+i*(b-a-8)/8,2,z0+.4],[a+4+i*(b-a-8)/8,D-1,z0+.4]]),'#aab0a4',.5,.7);LF(A,a,b,10,z0,YARN,HAIR);const r=rng(a+3);dotL(A,range(70,()=>[a+2+r()*(b-a-4),11.5+r()*8]),1,'#a8ada2');});
+ const Y=48,c='#40444a',e=17;
+ A.box(0,W,0,Y,z0,z1,c);
+ /* 왼쪽 자락: 끈이 지나가며 갈라져 벌어진다 */
+ A.poly([A.Q(m,Y,z0),A.Q(m-e,D,z0),A.Q(m-e,D,z1),A.Q(m,Y,z1)],'#5d636b',HAIR);A.poly([A.Q(0,Y,z1),A.Q(m,Y,z1),A.Q(m-e,D,z1),A.Q(0,D,z1)],shade(c,1.08),HAIR);LF(A,0,m-e,z0,z1,PEC,HAIR);
+ const S=[[m,Y+5,z0+4],[m,Y+5,z0+20],[m,Y+5,z1-4],[m,Y+1,z1+14],[m,Y-12,z1+30],[m,Y-34,z1+44],[m,Y-60,z1+56]],cord=S=>{path3(A,[S],INKD,7,.55);path3(A,[S],'#c8402f',6);path3(A,[S.map(p=>[p[0]-.6,p[1],p[2]+1.3])],'#ea8a78',1.5,.85);const n=S.length*3;path3(A,range(n,i=>{const t=(i+.5)/n*(S.length-1),j=Math.min(S.length-2,t|0),f=t-j,p=S[j].map((v,q)=>v+(S[j+1][q]-v)*f);return[[p[0]-1.6,p[1],p[2]-1.6],[p[0]+1.4,p[1],p[2]+2]];}),'#8e2417',.7,.7);};
+ cord(S.slice(0,4));
+ A.poly([A.Q(m,Y,z1),A.Q(W,Y,z1),A.Q(W,D,z1),A.Q(m+e,D,z1)],shade(c,1.08),HAIR);LF(A,m+e,W,z0,z1,PEC,HAIR);RF(A,Y-.5,D,z0,z1,shade(c,.8),HAIR);A.poly([A.Q(0,Y-.6,z1),A.Q(m,Y-.6,z1),A.Q(m,Y+.6,z1),A.Q(0,Y+.6,z1)],shade(c,1.08),NS0);A.poly([A.Q(m,Y-.6,z1),A.Q(W,Y-.6,z1),A.Q(W,Y+.6,z1),A.Q(m,Y+.6,z1)],shade(c,1.08),NS0);
+ {const r=rng(31);[[2,m-e-2],[m+e+2,W-2]].forEach(([a,b])=>{dotL(A,range(70,()=>[a+r()*(b-a),z0+2+r()*(z1-z0-4)]),.9,'#1d1f23');dotL(A,range(34,()=>[a+r()*(b-a),z0+2+r()*(z1-z0-4)]),.7,'#8d949c');});
+  /* 뜯긴 가장자리 */
+  path3(A,range(11,i=>{const t=.08+i*.09,y=Y+(D-Y)*t,x=m-e*t;return[[x,y,z1-2-r()*8],[x-.4,y+3,z1-14-r()*20]];}),'#8a9199',.6,.7);}
+ path3(A,[[[0,D,z1],[m-e,D,z1],[m,Y,z1],[m+e,D,z1],[W,D,z1],[W,0,z1]]],'#fff',.8,.6);
+ /* 끈: 아직 붙은 자리에서 솟아 앞쪽으로 당겨진다 */
+ RF(A,0,D,z0,z1,shade(c,.8),HAIR);A.poly([A.Q(m,Y-1,z1+.1),A.Q(m+3.2,Y+11,z1+.1),A.Q(m-3.2,Y+11,z1+.1)],'#17191c',NS0);cord([[m,Y+5,z1-.5],...S.slice(3)]);
+ arr3(A,[[m,Y-66,z1+59],[m,Y-100,z1+75]],'#e0341b',2.8);
+ A.call(A.Q(...S[3]),'찢는 끈','끊어지지 않고 1m 이상 갈라야 함 (미국 규격)');A.call(A.Q(m,Y-80,z1+65.6),'당기는 방향','뒤로 젖혀 당기면 외피가 안에서부터 갈라짐');A.call(A.F('L',36,50),'갈라진 외피','칼을 대지 않아 속의 관을 벨 일이 없음');A.call(A.Q(40,20,z1),'아직 붙은 외피','필요한 길이만큼만 가름');A.call(A.Q(m,D-6,z0+.4),'보강 유리실','외피가 열리면 맨 먼저 드러나는 층');A.call(A.F('L',150,4.5),'물막이 테이프','유리실 아래에서 관 묶음을 감쌈');});
+
+detail('yarn',A=>{const W=200,D=110;A.strata(0,W,0,D,[[0,10,'#d9dcdc'],[10,22,TAPE]]);{const r=rng(8);dotL(A,range(90,()=>[2+r()*196,12+r()*8]),1.6,'#f7f9fa');dotL(A,range(60,()=>[2+r()*196,12+r()*8]),1.1,'#8f979d');}
+ /* 외피: 뒤쪽 절반만 남겨 띠의 윗면을 보인다 */
+ const y1=52,strip=(a,b,cut)=>{const z0=22,z1=62,q=cut<0?[[a,z0],[b-8,z0],[b,z0+9],[b,z1-9],[b-8,z1],[a,z1]]:cut>0?[[a+8,z0],[b,z0],[b,z1],[a+8,z1],[a,z1-9],[a,z0+9]]:[[a+8,z0],[b-8,z0],[b,z0+9],[b,z1-9],[b-8,z1],[a+8,z1],[a,z1-9],[a,z0+9]];ext(A,q,D,'#dde0d8',HAIR);
+  path3(A,range(Math.round((b-a)/4.2),i=>[[a+4+i*4.2,y1,z1+.2],[a+4+i*4.2,D-1,z1+.2]]),'#a4a99d',.6,.75);const r=rng(a+40),L=[];for(let j=0;j<8;j++)for(let i=0;i<40;i++){const u=a+5+i*4.55+(j%2)*2.3,z=z0+3.6+j*4.75;if(u<b-4&&!((u<a+8&&cut>=0||u>b-8&&cut<=0)&&(z<z0+8||z>z1-8)))L.push([u+(r()-.5)*.8,z+(r()-.5)*.8]);}
+  dotL(A,L,4.1,'#8d938a');dotL(A,L,3.4,'#f6f8f4');dotL(A,L.map(p=>[p[0]-.4,p[1]+.6]),1.1,'#fff');};
+ strip(-2,22,-1);strip(30,170,0);strip(178,202,1);
+ A.box(0,W,0,y1,62,104,'#40444a');
+ arr3(A,[[100,D+4,42],[100,D+44,42]],'#e0341b',2.8);
+ A.call(A.F('L',64,43),'유리 가닥','가는 유리섬유를 한 방향으로 모음. 수는 대표 배치');A.call(A.Q(60,84,62.2),'나란한 결','길이 방향으로 곧아 당겨도 거의 안 늘어남');A.call(A.F('L',26,40),'유리실 사이 틈','단면도에서 유리실마다 조금씩 떨어져 있음');A.call(A.Q(100,D+30,42),'당기는 힘','케이블을 끌 때 광섬유 대신 받음');A.call(A.Q(150,30,104),'외피','유리실을 바깥에서 눌러 제자리에 잡음');A.call(A.F('L',150,16),'물막이 테이프','유리실 바로 안쪽의 층');});
+
+/* 부직포: 짧은 섬유가 엉킨 켜 */
+const felt=(A,x0,x1,z0,z1,n,seed,c)=>{const r=rng(seed);pathL(A,range(n,()=>{let u=x0+r()*(x1-x0),z=z0+r()*(z1-z0),a=(r()-.5)*1.6;return range(5,()=>{const p=[Math.max(x0,Math.min(x1,u)),Math.max(z0,Math.min(z1,z))];u+=7*Math.cos(a);z+=3.4*Math.sin(a);a+=(r()-.5)*1.7;return p;});}),c,.7,.8);};
+detail('tape',A=>{const W=210,D=110,mid=108;A.zmin=0;const tz=u=>24-((u-105)**2)/620;
+ /* 아래: 관의 둥근 어깨 */
+ const top=range(22,i=>[i*10,tz(i*10)]);ext(A,[[0,0],[W,0]].concat(top.slice().reverse()),D,'#3a76b2',HAIR);LP(A,[[0,0],[W,0],[W,tz(W)-15],...range(20,i=>[W-10-i*10,tz(W-10-i*10)-15]),[0,tz(0)-15]].filter(p=>p[1]>=0),GEL,HAIR);
+ /* 틈: 왼쪽은 비었고 오른쪽은 부푼 가루가 채운다 */
+ LP(A,range(12,i=>[i*10,tz(i*10)]).concat([[110,40],[0,40]]),'#f3f4f3',HAIR);LP(A,range(12,i=>[100+i*10,tz(100+i*10)]).concat([[210,40],[100,40]]),'#b9d6ea',HAIR);RPf(A,[[0,tz(W)],[D,tz(W)],[D,40],[0,40]],'#a6c8e0',HAIR);
+ /* 테이프: 부직포 두 장 사이에 가루 */
+ A.strata(0,W,0,D,[[40,49,'#e6e9ea'],[49,63,'#dfe4e2'],[63,72,'#e6e9ea']]);A.zmin=0;LF(A,mid,W,40,72,'rgba(120,175,215,.28)',NS0);
+ felt(A,1,W-1,41,48.4,70,5,'#8f989e');felt(A,1,W-1,64,71.4,70,6,'#8f989e');
+ {const r=rng(17);const D1=range(110,()=>[3+r()*(mid-6),51+r()*10]);dotL(A,D1,3.6,'#7f8f8c');dotL(A,D1,2.9,'#fbfcfa');const B=[];for(let i=0;i<13;i++)for(let j=0;j<4;j++){const u=mid+6+i*8+(j%2)*4+(r()-.5)*2,z=tz(u)+4+j*9+(r()-.5)*2;if(u<W-3&&z<61)B.push([u,z]);}B.forEach(([u,z])=>circ(A,u,z,5.1,'rgba(205,230,244,.92)',{stroke:'#5f9cc4','stroke-width':.5},14));dotL(A,B.map(p=>[p[0]-1.4,p[1]+1.6]),1.6,'#fff',.9);}
+ {const r=rng(41);path3(A,range(90,()=>{let x=8+r()*190,y=6+r()*96,a=r()*6.28;return range(6,()=>{const p=[Math.max(2,Math.min(208,x)),Math.max(2,Math.min(108,y)),72.2];x+=3.6*Math.cos(a);y+=3.6*Math.sin(a);a+=(r()-.5)*1.1;return p;});}),'#9aa3a9',.6,.7);}
+ A.trect(mid,W,0,D,72.3,'rgba(120,175,215,.22)',NS0);path3(A,[[[mid,0,72.4],[mid,D,72.4],[mid,D,40]]],'#4f86c4',.8,.8);
+ arr3(A,[[W+34,D,30],[W-6,D,30]],'#4f86c4',2.6);arr3(A,[[160,D,61],[160,D,78]],'#4f86c4',1.4);
+ A.call(A.F('L',40,45),'부직포','짧은 섬유를 엉키게 눌러 붙인 얇은 천');A.call(A.F('L',62,56),'마른 흡수 가루','물을 빨아들이는 고분자 알갱이');A.call(A.F('L',24,33),'빈틈','테이프와 관 사이. 물이 지나는 길');A.call(A.F('L',160,46),'부푼 가루','물을 먹고 겔이 되어 틈을 메움');A.call(A.Q(W+18,D,30),'들어온 물','물 높이 1m로 24시간 눌러도 1m를 못 지나야 함 (GR-20)');A.call(A.F('L',70,tz(70)-7),'색깔 관','속은 젤이 따로 지킴');});
+
+detail('swell',A=>{const W=210,D=90,r=42,zc=44;A.zmin=2;const X=[-13+0,71+0,155,239].map(v=>v+8);
+ const gapC=['#f3f4f3','#b9d6ea'];
+ /* 뒤쪽부터: 골의 바닥, 관 셋, 테이프 */
+ A.strata(0,W,0,D,[[2,6,'#c9cdcf']]);
+ const TB=[[21,F12[1]],[105,F12[0]],[189,F12[5]]],in01=u=>Math.max(0,Math.min(W,u));
+ const half=(cx,rr,c,o)=>{const p=ringP(cx,zc+2,rr,56).map(([u,z])=>[in01(u),z]);LP(A,p,c,o||HAIR);};
+ LF(A,0,W,6,zc+2+r,'#eef0ef',HAIR);RF(A,0,D,6,zc+2+r,'#d9dcdb',HAIR);
+ LF(A,126,168,zc+8,zc+2+r,'#b9d6ea',NS0);LF(A,126,168,6,zc-6,'#eef0ef',NS0);
+ TB.forEach(([cx,c])=>{half(cx,r,c);half(cx,r*.79,GEL);});
+ ends(A,105,zc+2,3.1);{const s=3.1;[[21,0,12],[189,0,12]].forEach(([cx])=>{F12.forEach((c,k)=>{const u=cx+(k-5.5)*s;if(u>1&&u<W-1){dotL(A,range(12,j=>[u,zc+2+(j-5.5)*s*1.2]),s*.98,c);dotL(A,range(12,j=>[u,zc+2+(j-5.5)*s*1.2]),s*.42,'#eef7fa');}});});}
+ A.strata(0,W,0,D,[[zc+2+r,zc+r+9,TAPE],[zc+r+9,zc+r+21,'#dfe2da']]);A.zmin=2;felt(A,1,W-1,zc+r+3,zc+r+8.2,60,12,'#8f989e');{const q=rng(5);dotL(A,range(230,()=>[2+q()*(W-4),zc+r+10.5+q()*9]),1.2,'#a8ada2');}
+ /* 왼쪽 골: 마른 실 / 오른쪽 골: 부푼 실 */
+ const yn=(cx,cz,R,c,n,s)=>{circ(A,cx,cz,R,c,{stroke:'rgba(70,60,30,.6)','stroke-width':.5},26);const q=rng(s);dotL(A,range(n,()=>{const[a,b]=at(Math.sqrt(q())*(R-1.2),q()*360);return[cx+a,cz+b];}),1.3,'#a4966c');};
+ yn(63,zc+r-4,5,'#e6dcc0',26,3);yn(63,zc-r+7.5,4.6,'#e6dcc0',22,5);
+ LP(A,[[126.5,zc+r+2],[130,zc+r-6],[137,zc+r-15],[143,zc+13],[147,zc+7],[151,zc+13],[157,zc+r-15],[164,zc+r-6],[167.5,zc+r+2]],'#cfe3ee',{stroke:'#5f9cc4','stroke-width':.6});yn(147,zc+r-9,8.5,'#dfe3d2',60,9);
+ {const q=rng(23);const B=range(46,()=>[128+q()*38,zc+12+q()*30]).filter(([u,z])=>Math.hypot(u-105,z-zc-2)>r+2.6&&Math.hypot(u-189,z-zc-2)>r+2.6&&Math.hypot(u-147,z-(zc+r-9))>10.5);B.forEach(([u,z])=>circ(A,u,z,2.5,'rgba(255,255,255,.75)',{stroke:'#5f9cc4','stroke-width':.45},10));}
+ LP(A,[[137.6,zc+r-16.5],[143,zc+13],[147,zc+7],[151,zc+13],[156.4,zc+r-16.5]],'#6fa9d6',{stroke:'#3f78ab','stroke-width':.6});
+ A.call(A.F('L',63,zc+r-4),'부푸는 실 (마른 때)','바깥 골마다 한 가닥. 굵기는 대표 배치');A.call(A.F('L',52,zc+r-1),'물이 지나는 골','둥근 관 사이에 저절로 생기는 길');A.call(A.F('L',147,zc+r-9),'부푼 실 (젖은 때)','물을 먹고 부풀어 골을 꽉 채움');A.call(A.F('L',148,zc+21.5),'들어온 물','실이 부푼 자리에서 멈춤');A.call(A.F('L',100,zc+r+5.4),'물막이 테이프','관 묶음의 겉을 맡음');A.call(A.F('L',105,zc+2+r*.895),'색깔 관','관끼리 맞닿아 골의 옆벽이 됨');A.call(A.F('L',63,zc-r+7.5),'내부 골의 부푸는 실','중심 인장선 쪽 골에는 셋만 넣음');});
+
+/* 가닥 하나하나를 겹동그라미로 그린다 */
+const fib=(A,u,z,r,c,o)=>{circ(A,u,z,r,c,{stroke:'rgba(0,0,0,.35)','stroke-width':.3},16);circ(A,u,z,r*.76,'#f4ecd8',NS0,14);circ(A,u,z,r*.5,'#dff0f6',{stroke:'rgba(40,90,110,.5)','stroke-width':.25},12);if(o)circ(A,u,z,r*.1+.25,'#3f92b0',NS0,8);};
+detail('tube',A=>{const D=130,Y0=34,cx=86,cz=86,R=78,k=R/39.85,Ri=RI*k,s=2.58*k,h=3.1*k,X1=cx+6*s,X0=cx-6*s,Z1=cz+6*h;A.zmin=cz-R;
+ roundY(A,cx,cz,R,0,Y0,F12[0],{n:60});circ({...A,F:(f,u,z)=>A.Q(u,Y0,z)},cx,cz,Ri,GEL,HAIR,56);
+ /* 잘라 낸 자리 옆에 남은 겉면 */
+ range(36).forEach(i=>{const a=-45+i*5;if(a>=0&&a<90)return;const m=(a+2.5)*RD,x=Math.cos(m),z=Math.sin(m),f=lit(F12[0],[x,0,z],.25,1),q=(d,y)=>A.Q(cx+R*Math.cos(d*RD),y,cz+R*Math.sin(d*RD));A.poly([q(a,D),q(a+5,D),q(a+5,Y0),q(a,Y0)],f,{stroke:f,'stroke-width':.6});});
+ A.poly([A.Q(cx,Y0,cz+Ri),A.Q(cx,D,cz+Ri),A.Q(cx,D,cz+R),A.Q(cx,Y0,cz+R)],'#5f93c6',HAIR);A.poly([A.Q(cx,Y0,Z1),A.Q(cx,D,Z1),A.Q(cx,D,cz+Ri),A.Q(cx,Y0,cz+Ri)],'#d9d2b6',HAIR);
+ A.poly([A.Q(X1,Y0,cz),A.Q(cx+Ri,Y0,cz),A.Q(cx+Ri,D,cz),A.Q(X1,D,cz)],'#f3eed9',HAIR);A.poly([A.Q(cx+Ri,Y0,cz),A.Q(cx+R,Y0,cz),A.Q(cx+R,D,cz),A.Q(cx+Ri,D,cz)],'#82aedb',HAIR);
+ /* 묶음의 윗면(맨 위 리본의 열두 가닥)과 옆면(리본 여섯 장의 모서리) */
+ range(6).forEach(i=>A.poly([A.Q(cx+i*s,Y0,Z1),A.Q(cx+(i+1)*s,Y0,Z1),A.Q(cx+(i+1)*s,D,Z1),A.Q(cx+i*s,D,Z1)],mix(F12[6+i],'#ffffff',.12),HAIR));range(6).forEach(j=>A.poly([A.Q(X1,Y0,cz+j*h),A.Q(X1,D,cz+j*h),A.Q(X1,D,cz+(j+1)*h),A.Q(X1,Y0,cz+(j+1)*h)],j%2?'#6fb2be':'#84c4ce',HAIR));
+ /* 앞의 자른 면 */
+ const sec=(r0,r1)=>range(28,i=>{const a=(90+i*10)*RD;return[cx+r1*Math.cos(a),cz+r1*Math.sin(a)];}).concat(range(28,i=>{const a=(360-i*10)*RD;return[cx+r0*Math.cos(a),cz+r0*Math.sin(a)];}));
+ LP(A,sec(Ri,R),'#3a76b2',HAIR);LP(A,[[cx,cz],...range(28,i=>{const a=(90+i*10)*RD;return[cx+Ri*Math.cos(a),cz+Ri*Math.sin(a)];})],GEL,HAIR);{const r=rng(6);dotL(A,range(200,()=>{const[a,b]=at(Math.sqrt(r())*(Ri-3),90+r()*270);return[cx+a,cz+b];}),1.5,'#fbf7e8',.9);}
+ for(let j=0;j<12;j++){const z=cz+(j-5.5)*h;LP(A,[[X0-1,z-h*.46],[X1+1,z-h*.46],[X1+1,z+h*.46],[X0-1,z+h*.46]],'#e3ebeb',{stroke:'rgba(60,80,85,.55)','stroke-width':.35});for(let i=0;i<12;i++)fib(A,X0+(i+.5)*s,z,s*.47,F12[i]);}
+ pathL(A,[[[X0,cz-6*h],[X1,Z1]]],'#e0341b',1,.85,{'stroke-dasharray':'3 2.4'});arr3(A,[[X0-5,D,cz],[cx-Ri+3,D,cz]],'#6b7078',1.7);
+ A.call(A.F('L',cx-R*.895,cz+3),'관 벽','두께 약 0.8mm (계산). 잘 휘는 TPEE');A.call(A.F('L',cx-Ri*.5,cz+Ri*.7),'채움 젤','물을 막고 리본의 흔들림을 받아 줌');A.call(A.F('L',cx-2*s,cz+2*h),'리본 묶음','12장 × 12가닥, 144가닥');A.call(A.F('L',X0-16,cz),'여유','관 속의 약 63%, 젤이 채움 (계산). 묶음이 비켜날 곳');A.call(A.F('L',cx+1.5*s,cz+1.5*h),'묶음의 대각선','관 안지름의 77%라 벽에 닿지 않음 (계산)');A.call(A.Q(X1,D-58,Z1),'모서리 가닥','관이 휘면 벽에 맨 먼저 눌리는 자리');A.call(A.Q(cx+R*.866,14,cz+R*.5),'관의 색','파랑이 첫째. 색으로 144가닥씩 가려냄');});
+
+/* 가로로 누운 둥근 통을 길이 방향으로 자른 것: 앞면(y=y0)이 자른 면이고 둥근 등은 뒤쪽이다. off 는 통의 중심이 자른 면보다 뒤로 물러난 거리 */
+const half=(A,x0,x1,y0,cz,r,c,off)=>{off=off||0;const h=Math.acos(off/r)/RD,n=26,yc=y0-off,q=(x,a)=>A.Q(x,yc+r*Math.cos(a),cz+r*Math.sin(a));for(let i=0;i<n;i++){const a=(h+i*(360-2*h)/n)*RD,b=(h+(i+1)*(360-2*h)/n)*RD,m=(a+b)/2,y=Math.cos(m),z=Math.sin(m);if(y+z<=0)continue;const f=lit(c,[0,y,z],.25,1);A.poly([q(x0,a),q(x0,b),q(x1,b),q(x1,a)],f,{stroke:f,'stroke-width':.6});}path3(A,[135,h].map(d=>[x0,x1].map(x=>[x,yc+r*Math.cos(d*RD),cz+r*Math.sin(d*RD)])),INKD,.5,.5);};
+const halfEnd=(A,x,y0,cz,r,c,off)=>{off=off||0;const h=Math.acos(off/r)/RD;A.poly(range(31,i=>{const a=(h+i*(360-2*h)/30)*RD;return A.Q(x,y0-off+r*Math.cos(a),cz+r*Math.sin(a));}),c,HAIR);};
+/* 관 끝(x 면)에 보이는 리본 묶음: 열두 장 × 열두 색. 앞쪽 끝이 하늘색이다 */
+const endsX=(A,x,y,z,s)=>{F12.forEach((c,k)=>path3(A,range(12,j=>[[x,y+(k-5.5)*s,z+(j-5.5)*s*1.2],[x+.01,y+(k-5.5)*s,z+(j-5.5)*s*1.2]]),c,s*.98));path3(A,range(144,i=>[[x,y+(i%12-5.5)*s,z+((i/12|0)-5.5)*s*1.2],[x+.01,y+(i%12-5.5)*s,z+((i/12|0)-5.5)*s*1.2]]),'#eef7fa',s*.42);};
+/* 관을 길이 방향으로 자른 모습. 위는 가만히 있을 때, 아래는 당겨졌을 때 */
+detail('slack',A=>{const W=220,D=70,R=34,r1=26.9,k=R/39.85,off=SW*k,hO=Math.sqrt(R*R-off*off),hI=Math.sqrt(r1*r1-off*off),p=3.1*k;A.zmin=2;
+ const one=(m,amp,L)=>{half(A,0,L,D,m,R,F12[0],off);halfEnd(A,L,D,m,R,'#5f93c6',off);halfEnd(A,L,D,m,r1,GEL,off);const Y=u=>amp*Math.sin(u/L*Math.PI*4.5);endsX(A,L,D-off,m+Y(L),2.58*k);
+  LF(A,0,L,m-hO,m+hO,'#4a83bb',HAIR);LF(A,0,L,m-hI,m+hI,GEL,HAIR);{const r=rng(m+3|0);dotL(A,range(150,()=>[2+r()*(L-4),m-hI+2+r()*(2*hI-4)]),1.3,'#fbf7e8',.9);}
+  range(12).forEach(j=>{const o=(j-5.5)*p,P=range(45,i=>{const u=L*i/44;return[u,m+Y(u)+o];});pathL(A,[P],INKD,p,.5);pathL(A,[P],j%2?'#7cc4cf':'#a3dbe3',p*.82);});
+  path3(A,[[[0,D,m+hO],[L,D,m+hO]]],'#fff',.8,.6);return m;};
+ const b=one(36,.5,W);arr3(A,[[W+6,D-13,36],[W+42,D-13,36]],'#e0341b',2.8);arr3(A,[[-4,D,36],[-36,D,36]],'#e0341b',2.8);const t=one(126,7.6,W-26);
+ path3(A,[[[W-26,D+1,91],[W-26,D+1,72]],[[W,D+1,91],[W,D+1,72]]],'#ffffff',1.3,.95);arr3(A,[[W-25,D+1,81],[W-1,D+1,81]],'#ffffff',2);
+ A.call(A.F('L',43,t+7.6*Math.sin(43/(W-26)*Math.PI*4.5)),'리본 묶음','관보다 조금 길어 구불구불하게 누움');A.call(A.F('L',88,t-20),'채움 젤','리본이 천천히 움직일 틈을 줌');A.call(A.F('L',118,t+hO-3),'관 벽','케이블이 늘어나면 함께 늘어남');A.call(A.F('L',70,b+1),'펴진 리본','구불구불함이 펴질 뿐 유리는 늘어나지 않음');A.call(A.Q(W-14,D+1,81),'늘어난 길이','리본이 관을 따라 늘지 않아도 되는 몫');A.call(A.Q(W+25,D-13,36),'당기는 힘','케이블을 관로로 끌어 넣을 때 걸리는 힘');});
+
+/* 되돌려 꼬기: 관 여섯이 막대를 감다가 가운데에서 방향을 바꾼다 */
+detail('sz',A=>{const W=230,D=70,cy=38,cz=44,rr=14.6,Rr=29.2,N=30,n=12;A.zmin=cz-Rr-rr;const TH=u=>96*(1-((u-W/2)/(W/2))**2),pos=(t,u)=>{const a=(t*60+TH(u)-84)*RD;return[cy+Rr*Math.cos(a),cz+Rr*Math.sin(a),Math.cos(a)+Math.sin(a)];};
+ roundX(A,-10,0,cy,cz,rr,'#4a4e55');roundX(A,0,W,cy,cz,rr,'#3a3d43',{face:0});
+ const Q=[];for(let i=0;i<N;i++){const u=W*i/N,v=W*(i+1)/N;for(let t=0;t<6;t++){const a=pos(t,u),b=pos(t,v);if(a[2]<-.62&&b[2]<-.62)continue;for(let k=0;k<n;k++){const d=k/n*2*Math.PI,e=(k+1)/n*2*Math.PI,m=(d+e)/2,y=Math.cos(m),z=Math.sin(m);if(y+z<=.01)continue;const p=[[u,a[0]+rr*Math.cos(d),a[1]+rr*Math.sin(d)],[u,a[0]+rr*Math.cos(e),a[1]+rr*Math.sin(e)],[v,b[0]+rr*Math.cos(e),b[1]+rr*Math.sin(e)],[v,b[0]+rr*Math.cos(d),b[1]+rr*Math.sin(d)]];Q.push([p.reduce((s,q)=>s+q[0]+q[1]+q[2],0),p,lit(t===5?'#d3d7d9':F12[t],[0,y,z],.22,1),k===10||k===4?k:0]);}}}
+ Q.sort((a,b)=>a[0]-b[0]).forEach(([,p,f,k])=>{A.poly(p.map(q=>A.Q(...q)),f,{stroke:f,'stroke-width':.6});if(k)path3(A,[k===10?[p[0],p[3]]:[p[1],p[2]]],INKD,.7,.62);});
+ range(6).map(t=>[pos(t,W),t]).sort((a,b)=>a[0][2]-b[0][2]).forEach(([e,t])=>{A.poly(ringP(e[0],e[1],rr,26).map(([y,z])=>A.Q(W,y,z)),F12[t],HAIR);A.poly(ringP(e[0],e[1],rr*.79,24).map(([y,z])=>A.Q(W,y,z)),GEL,HAIR);endsX(A,W,e[0],e[1],.94);});
+ roundX(A,W,W+30,cy,cz,rr,'#4a4e55');roundX(A,W+30,W+48,cy,cz,8,FRP);{const r=rng(2);path3(A,range(30,()=>{const[y,z]=at(Math.sqrt(r())*7,r()*360);return[[W+48,cy+y,cz+z],[W+48.01,cy+y,cz+z]];}),'#a99f82',.8);}
+ const RR=Rr+rr+7,arcAt=(u,g)=>arr3(A,range(9,i=>{const a=(104-i*15)*RD;return[u+g*(i-4)*5.4,cy+RR*Math.cos(a),cz+RR*Math.sin(a)];}),'#4f86c4',2.2),on=(u,a)=>A.Q(u,cy+RR*Math.cos(a*RD),cz+RR*Math.sin(a*RD));arcAt(30,1);arcAt(W-34,-1);
+ path3(A,[range(15,i=>{const a=(-50+i*13.5)*RD;return[W/2,cy+RR*Math.cos(a),cz+RR*Math.sin(a)];})],'#e0341b',1.8,.95);
+ A.call(on(30,44),'정방향 꼬임','막대를 감고 돌아 관이 케이블보다 길어짐');A.call(on(W/2,58),'뒤집히는 자리','관이 느슨해 케이블을 안 자르고 꺼낼 수 있음');A.call(on(W-34,44),'역방향 꼬임','보통 6~8바퀴마다 (코닝 특허). 그림은 줄여 그림');A.call(A.Q(64,pos(0,64)[0]+rr*.7,pos(0,64)[1]+rr*.7),'색깔 관','여섯이 함께 돌아 색의 순서가 그대로임');A.call(A.Q(W+16,cy+rr*.7,cz+rr*.7),'중심 인장선','관이 기대어 감기는 곧은 막대');A.call(A.Q(128,pos(0,128)[0]+rr*.7,pos(0,128)[1]+rr*.7),'고르게 나뉜 휨','안쪽과 바깥쪽을 번갈아 지나 한쪽만 늘지 않음');});
+
+/* 막대를 길이 방향으로 반 자른 모습: 앞면이 세로 단면, 오른쪽 끝이 둥근 단면 */
+detail('csm',A=>{const W=200,D=100,cz=60,R=56,r0=31;A.zmin=cz-R;
+ const halfX=(x0,x1,r,c)=>half(A,x0,x1,D,cz,r,c),endX=(x,r,c)=>halfEnd(A,x,D,cz,r,c);
+ /* 위쪽 뒤에 기댄 관 하나 */
+ halfX(0,140,R,'#4a4e55');endX(140,R,'#5d626a');halfX(140,W,r0,FRP);endX(W,r0,'#f0e9d3');{const r=rng(12);path3(A,range(210,()=>{const[a,b]=at(Math.sqrt(r())*(r0-2),90+r()*180);return[[W+.1,D+a,cz+b],[W+.11,D+a,cz+b]];}),'#fffdf5',2);path3(A,range(150,()=>{const[a,b]=at(Math.sqrt(r())*(r0-2),90+r()*180);return[[W+.1,D+a,cz+b],[W+.11,D+a,cz+b]];}),'#a99f82',.9);}
+ LF(A,0,140,cz+r0,cz+R,'#4a4e55',HAIR);LF(A,0,140,cz-R,cz-r0,'#4a4e55',HAIR);LF(A,0,W,cz-r0,cz+r0,'#e9dfc2',HAIR);{const r=rng(33);dotL(A,range(110,()=>{const u=2+r()*136,g=r()<.5;return[u,g?cz+r0+2+r()*(R-r0-4):cz-R+2+r()*(R-r0-4)];}),.9,'#2b2e33',.8);
+  range(30).forEach(i=>{const z=cz-r0+1.4+i*2.06,u=r()*8;pathL(A,[[[u,z],[W-.5,z]]],'#fffdf4',1.15);if(i%2)pathL(A,[[[r()*60,z+1],[70+r()*120,z+1]]],'#b3a886',.5,.8);});}
+ path3(A,[[[0,D,cz+R],[140,D,cz+R],[140,D,cz+r0],[W,D,cz+r0]]],'#fff',.7,.6);
+ [[cz+R-9],[cz-R+9]].forEach(([z])=>{arr3(A,[[6,D,z],[40,D,z]],'#4f86c4',2.4);arr3(A,[[134,D,z],[100,D,z]],'#4f86c4',2.4);});arr3(A,[[78,D,cz],[34,D,cz]],'#e0341b',2.6);arr3(A,[[112,D,cz],[156,D,cz]],'#e0341b',2.6);
+ A.call(A.F('L',70,cz+R-9),'막대 피복','관과 같은 굵기로 키움. 소재는 확인 못 함');A.call(A.F('L',37,cz-R+9),'추위에 줄려는 힘','플라스틱은 유리보다 훨씬 많이 줄어듦');A.call(A.F('L',52,cz),'버티는 힘','막대가 안 줄어 광섬유가 접히지 않음');A.call(A.F('L',172,cz+12),'유리섬유','한 방향으로 곧게 놓여 당겨도 눌러도 버팀');A.call(A.Q(W,D-14,cz+2),'굳힌 수지','유리섬유 사이를 채워 한 막대로 만듦');A.call(A.Q(60,D+R*Math.cos(112*RD),cz+R*Math.sin(112*RD)),'관이 감기는 자리','관 여섯 개가 이 둥근 면에 기대어 돎');});
+
+detail('stack',A=>{const s=13.2,h=15.2,W=12*s+36,D=104,x0=10;A.zmin=0;const Z=j=>4+j*h,tint=['#e3ebeb','#dbe6e6'];
+ A.strata(0,W,0,D,[[0,4,GEL]]);A.box(x0+1,x0+12*s-1,1,D-1,4,Z(11),'#6d8a90');
+ range(12).forEach(j=>{const o=j===11?14:(j*7)%5*.35,z=Z(j),u=x0+o,c=tint[j%2],e=u+12*s;
+  /* 뒤로 이어진 리본의 윗면은 맨 위 두 장만 보인다 */
+  A.poly([A.Q(e,0,z),A.Q(e,D,z),A.Q(e,D,z+h-1.5),A.Q(e,0,z+h-1.5)],j%2?'#8fd0da':'#a3dbe3',HAIR);
+  if(j>9)range(12).forEach(i=>A.poly([A.Q(u+i*s,0,z+h-1.5),A.Q(u+(i+1)*s,0,z+h-1.5),A.Q(u+(i+1)*s,D,z+h-1.5),A.Q(u+i*s,D,z+h-1.5)],mix(F12[i],'#eef4f4',.3),{stroke:'rgba(0,0,0,.25)','stroke-width':.3}));
+  LP(A,[[u,z+2],[u+2,z],[e-2,z],[e,z+2],[e,z+h-3.5],[e-2,z+h-1.5],[u+2,z+h-1.5],[u,z+h-3.5]],c,{stroke:'rgba(40,60,65,.6)','stroke-width':.45});range(12).forEach(i=>fib(A,u+(i+.5)*s,z+h/2-.75,5.7,F12[i],1));});
+ arr3(A,[[x0+12*s+18,D+2,Z(11)+h/2],[x0+12*s+42,D+2,Z(11)+h/2]],'#6b7078',1.8);
+ A.call(A.F('L',x0+2.5*s,Z(9)+h/2-.75),'광섬유 한 가닥','바깥부터 색, 단단한 코팅, 무른 코팅, 유리');A.call(A.F('L',x0+5*s,Z(6)+1),'리본 한 장','12가닥을 얇은 수지로 붙인 띠');A.call(A.Q(x0+14+12*s,D-30,Z(11)+h/2),'미끄러지는 장','장끼리 붙이지 않아 휠 때 서로 밀림');A.call(A.F('L',x0+.5*s,Z(3)+h/2-.75),'첫째 가닥','늘 파랑. 뒤집힌 리본을 바로 알아챔');A.call(A.F('L',x0+11.5*s,Z(0)+h/2-.75),'모서리 가닥','묶음을 비틀면 가장 크게 휘는 자리');A.call(A.F('L',W-12,2),'채움 젤','네모난 묶음과 둥근 관 사이를 채움');});
+
+detail('ribbon',A=>{const s=17.2,W=12*s+14,D=90,x0=7,z0=0,zc=z0+11;A.zmin=0;
+ A.poly([A.Q(W-7,0,z0),A.Q(W-7,D,z0),A.Q(W-7,D,z0+22),A.Q(W-7,0,z0+22)],'#a3dbe3',HAIR);
+ range(12).forEach(i=>{const u=x0+i*s,c=F12[i];A.poly([A.Q(u,0,z0+22),A.Q(u+s,0,z0+22),A.Q(u+s,D,z0+22),A.Q(u,D,z0+22)],mix(c,'#eef4f4',.42),NS0);A.poly([A.Q(u+4,0,z0+22),A.Q(u+9,0,z0+22),A.Q(u+9,D,z0+22),A.Q(u+4,D,z0+22)],mix(c,'#eef4f4',.14),NS0);path3(A,[[[u+s,0,z0+22],[u+s,D,z0+22]]],'#7f9297',.5,.6);});
+ range(3).forEach(k=>range(k===1?2:3).forEach(m=>A.trect(x0+34+m*8+k*62,x0+38+m*8+k*62,30,46,z0+22.3,'#2b2e33',NS0)));
+ LP(A,[[4,z0+5],[9,z0],[W-9,z0],[W-4,z0+5],[W-4,z0+17],[W-9,z0+22],[9,z0+22],[4,z0+17]],'#dbe8ea',{stroke:'rgba(40,60,65,.7)','stroke-width':.6});
+ {const r=rng(14);dotL(A,range(160,()=>[8+r()*(W-16),z0+1.5+r()*19]),1,'#fff',.8);}
+ range(12).forEach(i=>{const u=x0+(i+.5)*s,q=(r,c,o)=>circ(A,u,zc,r,c,o||{stroke:'rgba(0,0,0,.3)','stroke-width':.3},30);q(8.2,F12[i]);q(7.7,HARD);q(6.2,SOFT);q(4.1,GLASS,{stroke:'rgba(40,90,110,.6)','stroke-width':.35});q(.75,'#3f92b0',NS0);});
+ pathL(A,[[[x0+.5*s,z0+29],[x0+11.5*s,z0+29]],[[x0+.5*s,z0+25],[x0+.5*s,z0+33]],[[x0+11.5*s,z0+25],[x0+11.5*s,z0+33]]],'#e0341b',.9,.9);
+ A.call(A.F('L',x0+3.5*s,zc+5),'광섬유 한 가닥','지름 0.25mm. 색으로 순서를 읽음');A.call(A.F('L',x0+6*s,z0+2.2),'리본 수지','12가닥을 납작하게 붙잡는 투명한 층');A.call(A.F('L',x0+8*s,z0+29),'열두 가닥의 폭','끝 가닥끼리 2.88mm를 넘지 않게 함 (IEC)');A.call(A.F('L',x0+.5*s,zc),'첫째 가닥 (파랑)','파랑, 주황, 초록, 갈색의 순서로 이어짐');A.call(A.Q(x0+36,38,z0+22.3),'번호 띠','몇째 장인지 알리는 표시. 무늬는 대표 배치');A.call(A.F('L',x0+11.5*s,zc),'한꺼번에 접속','간격이 고르니 기계가 12가닥을 함께 이음');A.call(A.Q(W-7,40,z0+12),'롤러블 리본과 견주기','띄엄띄엄 붙이면 둥글게 말려 들어감');});
+
+/* 리본 수지: 가닥 세 개를 크게. 오른쪽은 수지를 벗겨 올렸다 */
+detail('matrix',A=>{const W=200,D=90,R=31,cz=38,X=[20,86,152],zt=cz+R+5,zb=cz-R-5;A.zmin=zb;
+ /* 뒤에 남은 띠와 드러난 가닥 */
+ const top=u=>{let d=1e9;for(const x of X)d=Math.min(d,Math.abs(u-x));return zt-(d>20?Math.min(3.4,(d-20)*.26):0);},cutX=118;
+ X.forEach((x,i)=>{if(x>cutX)roundY(A,x,cz,R,0,D,F12[4+i],{n:44});});
+ const q=range(25,i=>cutX*i/24);LP(A,[[0,zb],...[0,20,53,86,cutX].map(u=>[u,zb]),[cutX,zb],...q.slice().reverse().map(u=>[u,top(u)])],'#dbe8ea',{stroke:'rgba(40,60,65,.7)','stroke-width':.6});q.slice(0,-1).forEach((u,i)=>{const v=q[i+1],k=[0,1,2].map(j=>Math.abs((u+v)/2-X[j])).reduce((a,b,j,l)=>b<l[a]?j:a,0),f=lit(mix(F12[4+k],'#eef4f4',.5),unitN([-(top(v)-top(u)),0,v-u]),.35);A.poly([A.Q(u,0,top(u)),A.Q(v,0,top(v)),A.Q(v,D,top(v)),A.Q(u,D,top(u))],f,{stroke:f,'stroke-width':.5});});
+ path3(A,[q.map(u=>[u,D,top(u)])],'#fff',.8,.7);A.poly([A.Q(cutX,0,zb),A.Q(cutX,D,zb),A.Q(cutX,D,top(cutX)),A.Q(cutX,0,top(cutX))],'#c2d3d6',HAIR);
+ {const r=rng(19);dotL(A,range(420,()=>[1+r()*(cutX-2),zb+1+r()*(zt-zb-2)]).filter(([u,z])=>X.every(x=>Math.hypot(u-x,z-cz)>R+1)),1.1,'#fff',.95);dotL(A,range(200,()=>[1+r()*(cutX-2),zb+1+r()*(zt-zb-2)]).filter(([u,z])=>X.every(x=>Math.hypot(u-x,z-cz)>R+1)),.7,'#7f989e',.8);}
+ X.forEach((x,i)=>{const c=(r,k,o)=>LP(A,ringP(x,cz,r,46).map(([u,z])=>[Math.max(0,u),z]),k,o||{stroke:'rgba(0,0,0,.32)','stroke-width':.35});c(R,F12[4+i]);c(R-1.3,HARD);c(R*.785,SOFT);c(R*.51,GLASS,{stroke:'rgba(40,90,110,.6)','stroke-width':.4});circ(A,x,cz,1.1,'#3f92b0',NS0,10);});
+ /* 벗겨 올린 수지: 왼쪽으로 젖혀져, 가닥이 눌렸던 자국이 보인다 */
+ const P=[[cutX,zt-3],[cutX+4,zt+9],[cutX+2,zt+22],[cutX-9,zt+34],[cutX-26,zt+41],[cutX-45,zt+41]],T=[[-4,1],[-4,2],[-3.6,-2],[-2.6,-3.4],[-1,-4],[0,-4]].map((d,i)=>[P[i][0]+d[0],P[i][1]+d[1]]);
+ LP(A,P.concat(T.slice().reverse()),'#cfdfe2',{stroke:'rgba(40,60,65,.7)','stroke-width':.5});P.slice(0,-1).forEach((a,i)=>{const b=P[i+1],c=lit('#dbe8ea',unitN([b[1]-a[1],0,-(b[0]-a[0])]),.3,1);A.poly([A.Q(a[0],4,a[1]),A.Q(b[0],4,b[1]),A.Q(b[0],D,b[1]),A.Q(a[0],D,a[1])],c,{stroke:c,'stroke-width':.6});});
+ path3(A,[.5,1.5,2.5,3.5,4.4].map(t=>{const i=t|0,f=t-i,u=P[i][0]+(P[i+1][0]-P[i][0])*f,z=P[i][1]+(P[i+1][1]-P[i][1])*f;return[[u,6,z],[u,D-1,z]];}),'#8fa6ab',.7,.55);path3(A,[P.map(([u,z])=>[u,D,z]),P.map(([u,z])=>[u,4,z]),[[P[5][0],4,P[5][1]],[P[5][0],D,P[5][1]]]],INKD,.55,.5);
+ arr3(A,[[cutX-50,D-30,zt+44],[cutX-82,D-30,zt+44]],'#e0341b',2.6);
+ A.call(A.F('L',53,cz+R-5),'리본 수지','자외선으로 굳힌 투명한 수지. 두께는 비공개');A.call(A.F('L',X[1]-R*.7,cz-R*.7),'가닥과 닿는 면','벗길 때 가닥이 다치지 않게 잘 떨어짐');A.call(A.F('L',X[0]+3,cz+12),'광섬유 한 가닥','수지는 가닥 바깥만 감싸고 속은 건드리지 않음');A.call(A.Q(16,82,top(16)),'수지 표면','수지가 얇아 가닥의 색이 비쳐 보임');A.call(A.Q(P[3][0]-4,46,P[3][1]+2),'벗겨 낸 껍질','뜨거운 집게로 물고 끝에서 밀어 냄');A.call(A.Q(X[2]+R*.6,30,cz+R*.8),'벗긴 뒤의 접속','낱낱이 드러난 가닥을 홈에 앉혀 이음');});
+
+/* 같은 144가닥을 납작하게 쌓은 것과 말아 넣은 것. 두 관의 크기는 프리즈미안 두 제품의 관 지름 비 7.9 : 6.6 */
+detail('roll',A=>{const W=230,D=80,k=11.2,R1=7.9/2*k,R2=6.6/2*k,z0=0,c1=[52,R1+4],c2=[176,R2+4];A.zmin=0;
+ [[c1,R1,F12[0]],[c2,R2,F12[0]]].forEach(([c,R,col])=>{roundY(A,c[0],c[1],R,0,D,col,{n:52});circ(A,c[0],c[1],R*.8,'#f3f3f0',HAIR,48);});
+ {const s=2.55,h=3.05;const S=s*k/10,H=h*k/10;circ(A,c1[0],c1[1],R1*.8,GEL,HAIR,48);for(let j=0;j<12;j++){const z=c1[1]+(j-5.5)*H;LP(A,[[c1[0]-6*S-.5,z-H*.45],[c1[0]+6*S+.5,z-H*.45],[c1[0]+6*S+.5,z+H*.45],[c1[0]-6*S-.5,z+H*.45]],'#e3ebeb',{stroke:'rgba(60,80,85,.5)','stroke-width':.3});}F12.forEach((c,i)=>dotL(A,range(12,j=>[c1[0]+(i-5.5)*S,c1[1]+(j-5.5)*H]),2.7,c));dotL(A,range(144,i=>[c1[0]+(i%12-5.5)*S,c1[1]+((i/12|0)-5.5)*H]),1.15,'#eef7fa');}
+ /* 말린 리본: 짧은 줄로 구부러진 열두 장을 동그란 관에 채운다 */
+ {const r=rng(77),Ri=R2*.8-1.8,pts=[];let t=0;while(pts.length<144&&t<60000){t++;const[a,b]=at(Math.sqrt(r())*Ri,r()*360);if(pts.every(p=>Math.hypot(p[0]-a,p[1]-b)>2.42*(t<30000?1.02:.97)))pts.push([a,b]);}
+  const left=pts.slice(),chain=[];while(left.length){let p=left.splice(0,1)[0];const c=[p];while(c.length<12&&left.length){let bi=0,bd=1e9;left.forEach((q,i)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<bd){bd=d;bi=i;}});if(bd>9)break;p=left.splice(bi,1)[0];c.push(p);}chain.push(c);}
+  chain.forEach(c=>pathL(A,[c.map(p=>[c2[0]+p[0],c2[1]+p[1]])],'#aebfc3',1.1,.9));const by=F12.map(()=>[]);chain.forEach(c=>c.forEach((p,i)=>by[i].push([c2[0]+p[0],c2[1]+p[1]])));by.forEach((l,i)=>dotL(A,l,2.7,F12[i]));dotL(A,by.flat(),1.15,'#eef7fa');}
+ /* 말리는 리본을 펼친 모습: 띄엄띄엄 붙인 점 */
+ const y0=D+26,sx=70,ss=7.4;range(12).forEach(i=>{const u=sx+i*ss;roundY(A,u,3.4,3.4,y0,y0+74,F12[i],{n:14});});path3(A,range(12*5).filter(i=>i%12<11).map(i=>{const c=i%12,j=i/12|0,u=sx+(c+.5)*ss,y=y0+5+j*14.4+(c%2)*7.2;return[[u,y,7],[u,y+5,7]];}),'#f6fbfb',2.6,.95);path3(A,range(12*5).filter(i=>i%12<11).map(i=>{const c=i%12,j=i/12|0,u=sx+(c+.5)*ss,y=y0+5+j*14.4+(c%2)*7.2;return[[u,y,7.2],[u,y+5,7.2]];}),'#7f989e',.5,.9);
+ A.call(A.F('L',c1[0]-3*2.8,c1[1]+12),'납작한 리본 12장','네모라 둘레가 빔. 관 지름 7.9mm (프리즈미안)');A.call(A.F('L',c1[0]+R1*.62,c1[1]-6),'남는 자리','네모와 동그라미가 맞지 않아 생김');A.call(A.F('L',c2[0]+6,c2[1]+R2*.42),'말아 넣은 144가닥','둥글게 채워 관이 6.6mm로 줄어듦 (프리즈미안)');A.call(A.Q(sx+4.5*ss,y0+40,7),'띄엄띄엄 붙인 자리','이웃과 군데군데만 붙어 말렸다 펴짐');A.call(A.Q(sx+11*ss+2,y0+58,5),'펴면 다시 납작','접속할 때는 평평하게 펴서 한꺼번에 이음');});
+
+/* 융착 접속기 속: 리본 두 장의 끝을 V자 홈에 앉히고 전극 사이에서 한꺼번에 녹인다. 가닥은 x 방향으로 눕는다 */
+detail('splice',A=>{const W=220,D=100,s=6.6,Y=k=>14+(11-k)*s,zf=40,mid=110;A.zmin=0;
+ A.strata(0,W,0,D,[[0,12,'#8e959c'],[12,18,'#b9bfc5']]);
+ /* 뒤 전극 */
+ const pole=(y0,y1,tip)=>{const n=14;const q=(y,r,i)=>{const a=i/n*2*Math.PI;return A.Q(mid+r*Math.cos(a),y,zf+r*Math.sin(a));};for(const [a,b,ra,rb] of [[y0,y1,5.4,5.4],[y1,tip,5.4,.4]])for(let i=0;i<n;i++){const m=(i+.5)/n*2*Math.PI;if(Math.cos(m)+Math.sin(m)<=0)continue;const f=lit('#9aa1a8',[Math.cos(m),0,Math.sin(m)],.5,1);A.poly([q(a,ra,i),q(a,ra,i+1),q(b,rb,i+1),q(b,rb,i)],f,{stroke:f,'stroke-width':.4});}};
+ pole(-30,-8,6);
+ /* 홈 벽돌 둘: 홈이 파인 옆면이 오른쪽(+x)에 보인다 */
+ const block=(x0,x1)=>{const zt=39.5,zb=18,prof=[[4,zb],[D-4,zb],[D-4,zt]].concat(range(12).flatMap(k=>{const y=Y(k);return[[y+2.9,zt],[y,zt-4.6],[y-2.9,zt]];}),[[4,zt]]);A.poly([A.Q(x0,D-4,zb),A.Q(x1,D-4,zb),A.Q(x1,D-4,zt),A.Q(x0,D-4,zt)],'#d6d0be',HAIR);const c='#ece7d8';A.poly([A.Q(x0,4,zt),A.Q(x1,4,zt),A.Q(x1,D-4,zt),A.Q(x0,D-4,zt)],c,HAIR);range(12).forEach(k=>{const y=Y(k);A.poly([A.Q(x0,y-2.9,zt),A.Q(x1,y-2.9,zt),A.Q(x1,y,zt-4.6),A.Q(x0,y,zt-4.6)],'#b9b29c',NS0);A.poly([A.Q(x0,y+2.9,zt),A.Q(x1,y+2.9,zt),A.Q(x1,y,zt-4.6),A.Q(x0,y,zt-4.6)],'#a39c86',NS0);});A.poly(prof.map(([y,z])=>A.Q(x1,y,z)),'#c4bda8',HAIR);};
+ const lay=(x0,x1,r,c,k)=>{const y=Y(k);path3(A,[[[x0,y,zf],[x1,y,zf]]],INKD,r*2+.9,.55);path3(A,[[[x0,y,zf],[x1,y,zf]]],c,r*2);path3(A,[[[x0,y,zf+r*.45],[x1,y,zf+r*.45]]],mix(c,'#ffffff',.55),r*.7,.9);};
+ const slabX=(x0,x1)=>{A.poly([A.Q(x0,Y(11)-3.8,zf-3.6),A.Q(x1,Y(11)-3.8,zf-3.6),A.Q(x1,Y(0)+3.8,zf-3.6),A.Q(x0,Y(0)+3.8,zf-3.6)],'#9fb4b9',NS0);range(12).forEach(q=>{const k=11-q,y=Y(k);A.poly([A.Q(x0,y-s/2,zf+3.2),A.Q(x1,y-s/2,zf+3.2),A.Q(x1,y+s/2,zf+3.2),A.Q(x0,y+s/2,zf+3.2)],mix(F12[k],'#eef4f4',.28),{stroke:'rgba(0,0,0,.25)','stroke-width':.3});});A.poly([A.Q(x0,Y(0)+s/2,zf-3.4),A.Q(x1,Y(0)+s/2,zf-3.4),A.Q(x1,Y(0)+s/2,zf+3.2),A.Q(x0,Y(0)+s/2,zf+3.2)],mix(F12[0],'#eef4f4',.4),HAIR);range(12).forEach(k=>A.poly(ringP(Y(k),zf-.1,2.6,14).map(([y,z])=>A.Q(x1,y,z)),F12[k],{stroke:'rgba(0,0,0,.35)','stroke-width':.3}));};
+ /* 왼쪽 */
+ slabX(-26,14);block(38,74);range(12).forEach(q=>{const k=11-q;lay(14,30,1.9,F12[k],k);lay(30,mid,1.25,'#cfe6ee',k);});
+ block(146,182);range(12).forEach(q=>{const k=11-q;lay(mid,192,1.25,'#cfe6ee',k);lay(192,206,1.9,F12[k],k);});slabX(206,246);
+ /* 불꽃과 앞 전극 */
+ const g=A.Q(mid,Y(5.5),zf),e=(rx,ry,c,o)=>el('ellipse',{cx:g[0].toFixed(1),cy:g[1].toFixed(1),rx,ry,transform:'rotate(-30 '+g[0].toFixed(1)+' '+g[1].toFixed(1)+')',fill:c,'fill-opacity':o},A.g);e(52,13,'#b9a4e6',.28);e(46,8.5,'#e9dcff',.45);e(42,4,'#ffffff',.75);range(12).forEach(k=>{const p=A.Q(mid,Y(k),zf);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:2.1,fill:'#ff8a3c','fill-opacity':.95},A.g);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:1,fill:'#fff2c9'},A.g);});
+ pole(D+34,D+12,D-2);A.poly(ringP(mid,zf,5.4,14).map(([u,z])=>A.Q(u,D+34,z)),'#7f868d',HAIR);
+ A.call(A.Q(-10,Y(3),zf+3.2),'리본 한 장','양쪽에서 한 장씩 마주 봄');A.call(A.Q(22,Y(2),zf+1),'수지를 벗긴 끝','색이 드러나 순서를 다시 확인함');A.call(A.Q(60,Y(0)+1.45,37.7),'V자 홈','12가닥이 저절로 한 줄로 맞음');A.call(A.Q(mid,Y(1),zf),'녹아 붙은 자리','표준형끼리 이으면 평균 약 1% 잃음 (0.05dB, 후지쿠라 90R)');A.call(A.Q(mid,-19,zf+3),'전극','불꽃으로 녹임. 한 번에 약 15초 (후지쿠라 90R)');A.call(A.Q(166,Y(9),zf+1),'벗긴 유리','코팅까지 벗겨 0.125mm 유리만 남김');});
+
+/* 광섬유 한 가닥: 앞면이 자른 면. 켜마다 뒤로 물려 겉면을 보인다 */
+detail('coat',A=>{const W=200,D=100,cx=92,cz=92,k=92/125,R=125*k,rs=[125,120,96,62.5,4.1].map(v=>v*k),Y=[56,72,88,100];A.zmin=cz-R;
+ roundY(A,cx,cz,rs[0],0,Y[0],F12[0],{n:64,face:HARD});circ({...A,F:(f,u,z)=>A.Q(u,Y[0],z)},cx,cz,rs[1],HARD,HAIR,60);
+ roundY(A,cx,cz,rs[1],Y[0],Y[1],HARD,{n:60,face:'#e3e9eb'});{const r=rng(3),q=(u,z)=>A.Q(u,Y[1],z);path3(A,range(150,()=>{const a=r()*6.283,m=rs[2]+2+r()*(rs[1]-rs[2]-4),b=a+(r()-.5)*.09,n=m+(r()-.5)*7;return[[cx+m*Math.cos(a),Y[1],cz+m*Math.sin(a)],[cx+n*Math.cos(b),Y[1],cz+n*Math.sin(b)]];}),'#8d9ba1',.8,.75);}
+ roundY(A,cx,cz,rs[2],Y[1],Y[2],SOFT,{n:56,face:'#f7efdc'});{const r=rng(5);path3(A,range(230,()=>{const a=r()*6.283,m=rs[3]+2+r()*(rs[2]-rs[3]-4),u=cx+m*Math.cos(a),z=cz+m*Math.sin(a);return[[u,Y[2],z],[u+.01,Y[2],z]];}),'#cdb98b',1.5,.7);}
+ roundY(A,cx,cz,rs[3],Y[2],Y[3],GLASS,{n:52,gl:.5,face:'#e2f1f6'});circ(A,cx,cz,rs[4]*1.25,CORE,NS0,20);circ(A,cx,cz,rs[4]*2.4,'none',{stroke:CORE,'stroke-width':.5,'stroke-opacity':.6},24);
+ /* 치수: 유리와 코팅까지 */
+ pathL(A,[[[cx-rs[3],cz-rs[3]-7],[cx+rs[3],cz-rs[3]-7]],[[cx-rs[3],cz-rs[3]-11],[cx-rs[3],cz-rs[3]-3]],[[cx+rs[3],cz-rs[3]-11],[cx+rs[3],cz-rs[3]-3]]],'#e0341b',.9,.9);
+ const f=(r,a,y)=>A.Q(cx+r*Math.cos(a*RD),y,cz+r*Math.sin(a*RD));
+ A.call(A.F('L',cx,cz),'유리 코어','지름 약 0.008mm (코닝). 빛이 지나는 길');A.call(A.F('L',cx-20,cz+18),'유리 클래딩','지름 0.125mm의 석영 유리. 빛을 되돌림');A.call(A.F('L',cx+14,cz-rs[3]-7),'유리 지름','0.125mm로 같아 다른 회사 광섬유와도 이어짐');A.call(f((rs[2]+rs[3])/2,150,Y[2]),'내부 코팅','두께 약 0.034mm (특허). 고무처럼 무름');A.call(f((rs[1]+rs[2])/2,112,Y[1]),'외부 코팅','두께 약 0.025mm (특허). 긁힘을 막음');A.call(f(rs[0],48,24),'색 입힘층','몇째 가닥인지 알려 줌. 두께는 대표 배치');});
+
+/* 가닥을 길이 방향으로 자른 단면: 왼쪽은 코팅이 두 겹일 때, 오른쪽은 단단한 한 겹뿐일 때 */
+detail('micro',A=>{const W=230,D=80,m=115,zc=44;A.zmin=0;const bump=(u,c,h,w)=>h*Math.exp(-(((u-c)/w)**2));
+ const U=range(47,i=>W*i/46),two=u=>u<m,out=u=>two(u)?zc+37-bump(u,56,9,9):zc+37-bump(u,172,9,9),inn=u=>zc+26.5-bump(u,56,7.6,12),gl=(u,g)=>two(u)?zc+g*17:zc+g*17-bump(u,172,8.6,15),
+  st=(f,g,c,o)=>LP(A,U.map(u=>[u,f(u)]).concat(U.slice().reverse().map(u=>[u,g(u)])),c,o||NS0);
+ /* 뒤로 이어진 겉면 */
+ range(46).forEach(i=>{const a=U[i],b=U[i+1],c=lit(HARD,unitN([-(out(b)-out(a)),0,b-a]),.2,1);A.poly([A.Q(a,0,out(a)),A.Q(b,0,out(b)),A.Q(b,D,out(b)),A.Q(a,D,out(a))],c,{stroke:c,'stroke-width':.5});});RF(A,0,D,zc-37,zc+37,shade(HARD,.86),HAIR);
+ st(out,()=>zc-37,HARD);const L=U.filter(u=>u<=m);LP(A,L.map(u=>[u,inn(u)]).concat(L.slice().reverse().map(u=>[u,zc-26.5])),SOFT,HAIR);st(u=>gl(u,1),u=>gl(u,-1),'#d9ebf2',NS0);st(u=>gl(u,.09),u=>gl(u,-.09),CORE,NS0);
+ pathL(A,[1,-1].map(g=>U.map(u=>[u,gl(u,g)])),'#4d7f93',.6,.8);pathL(A,[U.map(u=>[u,out(u)]),[[0,zc-37],[W,zc-37]]],INKD,.6,.6);
+ {const r=rng(8);dotL(A,range(170,()=>[2+r()*(m-4),zc+(r()<.5?-1:1)*(18.5+r()*7)]).filter(([u,z])=>z<inn(u)-1),1.3,'#cdb98b',.8);pathL(A,range(26,i=>{const u=24+i*2.6,h=inn(u);return[[u,zc+18],[u,h-1]];}),'#b99a5a',.5,.55);pathL(A,range(120,()=>{const u=r()*W,z=zc+(r()<.5?-1:1)*(two(u)?28+r()*7.5:19+r()*16);return[[u,z],[u+4+r()*4,z+(r()-.5)*2]];}).filter(q=>q[0][0]<W-10&&q[0][1]<out(q[0][0])-1.5&&(q[0][0]>m?Math.abs(q[0][1]-zc)>19||q[0][1]<zc:true)&&(q[0][0]<m?q[0][1]>inn(q[0][0])+1||q[0][1]<zc-27:q[0][1]>gl(q[0][0],1)+1||q[0][1]<gl(q[0][0],-1)-1)),'#94a2a8',.6,.8);}
+ pathL(A,[[[m,zc-37],[m,zc+37]]],INKD,1.1,.8);A.poly([A.Q(m,0,zc+37),A.Q(m,D,zc+37)],'none',{stroke:INKD,'stroke-width':1.1,'stroke-opacity':.7});
+ /* 누르는 알갱이 */
+ [56,172].forEach((u,i)=>{[[0,0,9.5],[-15,4,5],[16,5,6]].forEach(([d,e,r],j)=>{const z=out(u+d)+r-.6+e*.1;[[r,'#a7b4b1'],[r*.72,'#c5cfcc'],[r*.36,'#e6ecea']].forEach(([q,c],n)=>circ(A,u+d-n*r*.13,z+n*r*.15,q,c,n?NS0:{stroke:'rgba(20,30,30,.55)','stroke-width':.5},20));});arr3(A,[[u,D,zc+84],[u,D,zc+58]],'#e0341b',2.8);});
+ /* 빛 */
+ arr3(A,range(9,i=>[6+i*13,D+.2,zc]),'#e0a11b',2.2);const B=range(8,i=>{const u=122+i*5.4;return[u,D+.2,gl(u,0)];});arr3(A,B,'#e0a11b',2.2);[[164,18],[176,26],[188,30]].forEach(([u,h],i)=>arr3(A,[[u-4,D+.2,gl(u-4,.2)],[u+7,D+.2,zc+15+i*3],[u+15,D+.2,zc+27+i*3]],'#e8792b',1.5));arr3(A,range(6,i=>{const u=190+i*7;return[u,D+.2,gl(u,0)];}),'#ecc777',1.3);
+ A.call(A.F('L',172,out(172)+9),'누르는 알갱이','관 벽의 거친 자리나 이웃 리본의 모서리');A.call(A.F('L',30,zc+22),'무른 내부 코팅','뭉개지며 힘을 흩뜨림. 0.4MPa (특허)');A.call(A.F('L',84,zc+8),'곧은 유리','눌려도 휘지 않아 빛이 그대로 감');A.call(A.F('L',20,zc+32),'단단한 외부 코팅','누르는 힘에 버티는 정도 800MPa, 내부 코팅의 2,000배 (특허)');A.call(A.F('L',206,zc-28),'한 겹뿐일 때','단단한 코팅은 누르는 힘을 유리에 그대로 넘김');A.call(A.F('L',172,gl(172,-.55)),'휜 유리','눈에 안 보이게 휘어도 빛은 샘');A.call(A.F('L',195,zc+21),'새는 빛','코어의 벽을 넘어 밖으로 빠져나감');});
+
+/* 가닥을 길이 방향으로 자른 단면. 코어를 크게 키워 그린다. 각도도 과장했다 */
+detail('guide',A=>{const W=230,D=80,zc=52,R=46,rc1=15,off=0;A.zmin=zc-R;half(A,0,W,D,zc,R,GLASS);halfEnd(A,W,D,zc,R,'#dcedf3');halfEnd(A,W,D,zc,rc1,'#8cc4d8');
+ LF(A,0,W,zc-R,zc+R,'#d9ebf2',HAIR);LF(A,0,W,zc-rc1,zc+rc1,'#a9d5e4',NS0);pathL(A,[1,-1].map(g=>[[0,zc+g*rc1],[W,zc+g*rc1]]),'#3f7f97',.9,.9);path3(A,[[[0,D,zc+R],[W,D,zc+R]]],'#fff',.8,.7);
+ {const r=rng(26);dotL(A,range(150,()=>[2+r()*(W-4),zc+(r()<.5?-1:1)*(rc1+3+r()*(R-rc1-6))]),1,'#9cc0cd',.8);dotL(A,range(150,()=>[2+r()*(W-4),zc-rc1+1.5+r()*(2*rc1-3)]),1.3,'#2f7f9c',.75);}
+ /* 갇힌 빛: 벽에서 되돌아온다 */
+ const Z=[[-34,zc-14],[14,zc+rc1],[74,zc-rc1],[134,zc+rc1],[194,zc-rc1],[252,zc+rc1-1]];pathL(A,[Z],'#b06a00',3.2,.35);arr3(A,Z.map(([u,z])=>[u,D,z]),'#e0a11b',2.3);
+ [[74,-1],[134,1]].forEach(([u,g])=>pathL(A,[[[u,zc+g*(rc1-9)],[u,zc+g*(rc1+13)]]],'#23262b',.7,.6,{'stroke-dasharray':'2 2'}));
+ /* 너무 비스듬한 빛: 벽을 뚫고 나간다 */
+ arr3(A,[[-26,D,zc+8],[4,D,zc-rc1],[40,D,zc-R-12]],'#e8792b',2);
+ /* 오른쪽: 굴절률의 높낮이(파랑)와 빛의 세기(노랑) */
+ const gx=W+46,gy=D,G=u=>A.Q(...u);A.poly([[gx-6,zc-R-6],[gx+40,zc-R-6],[gx+40,zc+R+6],[gx-6,zc+R+6]].map(([u,z])=>G([u,gy,z])),'#ffffff',{stroke:'#6b7078','stroke-width':.5});
+ path3(A,range(5,i=>[[gx-6,gy,zc-R+i*R/2],[gx+40,gy,zc-R+i*R/2]]),'#c9d0d4',.45,.8);A.poly([[gx,zc-rc1],[gx+13,zc-rc1],[gx+13,zc+rc1],[gx,zc+rc1]].map(([u,z])=>G([u,gy,z])),'#a9d5e4',NS0);path3(A,[[[gx,gy,zc-R],[gx,gy,zc-rc1],[gx+13,gy,zc-rc1],[gx+13,gy,zc+rc1],[gx,gy,zc+rc1],[gx,gy,zc+R]]],'#2f7f9c',2);
+ const wm=rc1*1.085,bell=range(89,i=>{const z=-R+i*R/44;return[gx+34*Math.exp(-2*(z/wm)**2),gy,zc+z];});path3(A,[bell],'#e0a11b',2);path3(A,[[[gx+34*Math.exp(-2),gy,zc+wm],[gx+38,gy,zc+wm]],[[gx+34*Math.exp(-2),gy,zc-wm],[gx+38,gy,zc-wm]],[[gx+37,gy,zc-wm],[gx+37,gy,zc+wm]]],'#a36c00',.8,.9);
+ path3(A,[[[W+4,D-6,zc+rc1],[gx-7,D,zc+rc1]],[[W+4,D-6,zc-rc1],[gx-7,D,zc-rc1]]],'#6b7078',.5,.6);
+ A.call(A.F('L',108,zc-9),'코어','지름 0.0082mm (코닝). 굴절률을 조금 높인 유리');A.call(A.F('L',176,zc+30),'클래딩','코어보다 굴절률이 0.36% 낮은 석영 유리 (코닝)');A.call(A.F('L',74,zc-rc1),'되돌아온 빛','얕게 닿은 빛은 전부 반사됨. 그림의 각도는 과장함');A.call(A.F('L',22,14.05),'새어 나간 빛','축에서 약 5도 넘게 벗어나면 못 갇힘 (계산)');A.call(A.Q(gx+13,gy,zc-4),'굴절률의 턱','가운데만 0.36% 높음. 이 턱이 거울 구실');A.call(A.Q(gx+34*Math.exp(-2*(5/wm)**2),gy,zc+5),'빛이 퍼진 폭','0.0086~0.0092mm. 코어보다 조금 넓게 감 (G.652)');A.call(A.F('L',208,zc+7),'크게 휘면','경계에 닿는 각도가 커져 빛이 샘');A.call(A.Q(W,D-24,zc+20),'유리의 출발점','두 유리는 모재(프리폼)일 때부터 한 덩어리');});
+
+/* 가닥이 휘는 두 자리: 완만하면 갇혀 있고, 급하면 바깥쪽으로 샌다 */
+detail('bend',A=>{const W=220,D=80;A.zmin=6;
+ const arcP=(cx,cz,r,a0,a1,n)=>range(n+1,i=>{const a=(a0+(a1-a0)*i/n)*RD;return[cx+r*Math.cos(a),cz+r*Math.sin(a)];}),Rb=62,Rs=30;
+ /* 가닥의 가운데 선: 왼쪽 아래에서 올라와 크게 휘어 가로로 가다, 급하게 꺾여 내려온다 */
+ const mid=[[14,8],[14,64]].concat(arcP(14+Rb,64,Rb,180,90,16).slice(1),[[150,64+Rb]],arcP(150,64+Rb-Rs,Rs,90,0,12).slice(1),[[180,8]]),N=mid.map((p,i)=>{const a=mid[Math.max(0,i-1)],b=mid[Math.min(mid.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[-(b[1]-a[1])/l,(b[0]-a[0])/l];}),off=d=>mid.map((p,i)=>[p[0]+N[i][0]*d,p[1]+N[i][1]*d]);
+ const band=(d,c,dep)=>ext(A,off(d).concat(off(-d).reverse()),dep,c,HAIR);
+ band(15,'#e3ddc9',46);LP(A,off(12.5).concat(off(-12.5).reverse()),SOFT,NS0);LP(A,off(8.4).concat(off(-8.4).reverse()),'#d9ebf2',HAIR);LP(A,off(1.7).concat(off(-1.7).reverse()),'#8cc4d8',{stroke:'#3f7f97','stroke-width':.4});
+ {const r=rng(13),q=[];for(let i=0;i<mid.length-1;i++){const a=mid[i],b=mid[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/2.6));for(let k=0;k<n;k++){const t=r(),g=(r()<.5?-1:1);q.push([[a[0]+(b[0]-a[0])*t+N[i][0]*g*(9.4+r()*2.4),a[1]+(b[1]-a[1])*t+N[i][1]*g*(9.4+r()*2.4)],0]);}}dotL(A,q.map(p=>p[0]),1.2,'#cdb98b',.85);}
+ /* 빛: 급한 굽이에서 바깥쪽으로 쏠린다 */
+ const light=mid.map((p,i)=>{const s=i>17&&i<31?Math.sin((i-17)/14*Math.PI)*3.2:i>1&&i<18?.6:0;return[p[0]+N[i][0]*s,p[1]+N[i][1]*s];});pathL(A,[light.slice(0,19)],'#e0a11b',3,.95);pathL(A,[light.slice(18,25)],'#e0a11b',2.6,.95);pathL(A,[light.slice(24)],'#e0a11b',1.3,.9);
+ arr3(A,light.slice(0,3).map(p=>[p[0],D+.3,p[1]]).slice(0,2),'#e0a11b',3);arr3(A,light.slice(-2).map(p=>[p[0],D+.3,p[1]]),'#e0a11b',1.6);
+ [76,58,40,22].forEach((d,i)=>{const c=Math.cos(d*RD),z=Math.sin(d*RD),q=r=>[150+r*c,D+.4,64+Rb-Rs+r*z],t=[-z,c];arr3(A,[q(Rs+3),q(Rs+18),[q(Rs+36)[0],D+.4,q(Rs+36)[2]]],'#e8792b',2.1-i*.2);});
+ /* 굽은 반지름 표시 */
+ pathL(A,[[[14+Rb,64],[14+Rb-44*.72-6,64+44*.72+6]],[[150,64+Rb-Rs],[150+20*.72,64+Rb-Rs+20*.72]]],'#6b7078',.8,.9,{'stroke-dasharray':'3 2.5'});dotL(A,[[14+Rb,64],[150,64+Rb-Rs]],3,'#6b7078');
+ A.call(A.F('L',...arcP(14+Rb,64,Rb,136,136,1)[0]),'완만한 굽이','반지름 30mm로 100번 감아도 최대 약 2% 잃음 (0.1dB, G.652, 파장 1,625nm)');A.call(A.F('L',...[150+(Rs+2.4)*Math.cos(50*RD),64+Rb-Rs+(Rs+2.4)*Math.sin(50*RD)]),'급한 굽이','빛이 바깥쪽 벽으로 쏠림');A.call(A.Q(150+(Rs+27)*Math.cos(58*RD),D+.4,64+Rb-Rs+(Rs+27)*Math.sin(58*RD)),'새는 빛','표준형은 반지름 15mm로 10번 감으면 몇 dB를 잃을 수 있음. 3dB면 절반 (G.657 주석, 1,625nm)');A.call(A.F('L',14,30),'유리 코어','굽지 않은 곳에서는 빛이 가운데로 감');A.call(A.F('L',180+10.6,30),'코팅','유리 밖으로 나온 빛은 코어로 되돌아오지 못함');A.call(A.F('L',150+9,64+Rb-Rs+9),'작은 반지름','굽힘에 강한 규격(G.657.A1)은 같은 조건에서 최대 약 21% (1dB)');A.call(A.F('L',180,16),'어두워진 끝','샌 만큼 받는 쪽이 어두워짐');});
+
+/* 유리 막대를 녹여 실로 뽑는 탑. 앞면이 자른 면이다 */
+detail('draw',A=>{const W=200,D=90,cx=92,cy=D;A.zmin=0;const H=236,y=D-30;
+ const V=(x,yy,z0,z1,r,c,o)=>{o=o||{};const n=o.n||30,r1=o.r1==null?r:o.r1;for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,m=(a+b)/2,p=Math.cos(m),q=Math.sin(m);if(p+q<=0)continue;const f=lit(c,[p,q,.05],o.gl==null?.3:o.gl,1);A.poly([A.Q(x+r*Math.cos(a),yy+r*Math.sin(a),z0),A.Q(x+r*Math.cos(b),yy+r*Math.sin(b),z0),A.Q(x+r1*Math.cos(b),yy+r1*Math.sin(b),z1),A.Q(x+r1*Math.cos(a),yy+r1*Math.sin(a),z1)],f,{stroke:f,'stroke-width':.5});}if(o.top!==0)A.poly(ringP(x,yy,r1,n).map(([u,v])=>A.Q(u,v,z1)),o.top||shade(c,1.06),HAIR);};
+ /* 바닥의 감는 릴 */
+ A.strata(52,152,20,D+12,[[0,5,'#aeb5bb']]);
+ const rx=cx+10,ry=y;roundY(A,rx,30,23,ry-20,ry-16,'#7f868c',{n:40});roundY(A,rx,30,15,ry-16,ry+14,'#e6eef0',{n:36});range(9).forEach(i=>path3(A,[range(13,k=>{const a=(-45+k*15)*RD;return[rx+15.1*Math.cos(a),ry-14+i*3.2,30+15.1*Math.sin(a)];})],'#8fb3c0',.6,.8));roundY(A,rx,30,23,ry+14,ry+18,'#9aa1a8',{n:40});circ({...A,F:(f,u,z)=>A.Q(u,ry+18,z)},rx,30,5,'#3f444b',HAIR,18);
+ /* 코팅 컵과 굳히는 등 */
+ const fibre=(z0,z1,w,c)=>{path3(A,[[[cx,y,z0],[cx,y,z1]]],INKD,w+.8,.5);path3(A,[[[cx,y,z0],[cx,y,z1]]],c,w);};
+ fibre(45,112,2.6,F12[0]==='x'?'#fff':'#e9dfbf');
+ /* 자외선 등: 뒤 벽만 남긴 통 */
+ half({...A},cx,cx,y,70,1,GLASS);
+ A.box(cx-20,cx-6,y-10,y+8,58,78,'#6d747c');A.box(cx+6,cx+20,y-10,y+8,58,78,'#6d747c');[62,67,72].forEach(z=>arr3(A,[[cx+17,y+9,z],[cx+3,y+2,z]],'#8a6fd1',1.2));fibre(56,80,2.6,'#e9dfbf');
+ V(cx,y,88,106,13,'#b9c0c6',{r1:15,top:'#efe0b2'});A.poly(ringP(cx,y,11,24).map(([u,v])=>A.Q(u,v,106.2)),'#e9d08e',HAIR);fibre(106,118,1.5,GLASS);
+ /* 전기로: 앞 절반을 잘라 속을 보인다 */
+ const z0=124,z1=192,Rf=46,ri=25,bk=(r,c)=>range(20).forEach(i=>{const a=(135+i*9)*RD,b=(135+(i+1)*9)*RD,m=(a+b)/2,f=lit(c,[-Math.cos(m),-Math.sin(m),.1],0,1);A.poly([A.Q(cx+r*Math.cos(a),y+r*Math.sin(a),z0),A.Q(cx+r*Math.cos(b),y+r*Math.sin(b),z0),A.Q(cx+r*Math.cos(b),y+r*Math.sin(b),z1),A.Q(cx+r*Math.cos(a),y+r*Math.sin(a),z1)],f,{stroke:f,'stroke-width':.5});}),hr=(z,r0,r1,c)=>A.poly(range(21,i=>{const a=(135+i*9)*RD;return A.Q(cx+r1*Math.cos(a),y+r1*Math.sin(a),z);}).concat(range(21,i=>{const a=(315-i*9)*RD;return A.Q(cx+r0*Math.cos(a),y+r0*Math.sin(a),z);})),c,HAIR);
+ bk(ri,'#f0a35a');[[132,7],[142,7],[152,7],[162,7],[172,7]].forEach(([z,h])=>range(20).forEach(i=>{const a=(135+i*9)*RD,b=(135+(i+1)*9)*RD;A.poly([A.Q(cx+(ri-1)*Math.cos(a),y+(ri-1)*Math.sin(a),z),A.Q(cx+(ri-1)*Math.cos(b),y+(ri-1)*Math.sin(b),z),A.Q(cx+(ri-1)*Math.cos(b),y+(ri-1)*Math.sin(b),z+h),A.Q(cx+(ri-1)*Math.cos(a),y+(ri-1)*Math.sin(a),z+h)],'#e8692c',{stroke:'#e8692c','stroke-width':.4});}));hr(z1,ri,Rf,'#c9ced2');
+ [[135,1],[315,-1]].forEach(([d])=>{const c=Math.cos(d*RD),s=Math.sin(d*RD);A.poly([A.Q(cx+ri*c,y+ri*s,z0),A.Q(cx+Rf*c,y+Rf*s,z0),A.Q(cx+Rf*c,y+Rf*s,z1),A.Q(cx+ri*c,y+ri*s,z1)],'#e2e4e4',HAIR);A.poly([A.Q(cx+(ri+4)*c,y+(ri+4)*s,z0+4),A.Q(cx+(Rf-4)*c,y+(Rf-4)*s,z0+4),A.Q(cx+(Rf-4)*c,y+(Rf-4)*s,z1-4),A.Q(cx+(ri+4)*c,y+(ri+4)*s,z1-4)],'#efe9da',HAIR);const r=rng(d);path3(A,range(40,()=>{const q=ri+6+r()*(Rf-ri-12),z=z0+7+r()*(z1-z0-14);return[[cx+q*c,y+q*s,z],[cx+(q+3)*c,y+(q+3)*s,z+(r()-.5)*4]];}),'#b9ad90',.7,.8);});
+ /* 막대: 로 속에서 물러지며 목이 가늘어진다 */
+ const neck=[[118,.8],[128,1],[138,2],[146,4.4],[153,8.6],[160,13],[168,15.6],[176,16]];neck.slice(0,-1).forEach(([z,r],i)=>{const[z2,r2]=neck[i+1];V(cx,y,z,z2,r,mix('#ffb765',GLASS,Math.max(0,Math.min(1,(z-146)/34))),{r1:r2,top:0,n:28,gl:.45});});V(cx,y,176,H,16,GLASS,{n:32,gl:.5,top:'#e2f1f6'});A.poly(ringP(cx,y,1.4,12).map(([u,v])=>A.Q(u,v,H+.1)),CORE,NS0);path3(A,[[[cx+16*Math.cos(45*RD),y+16*Math.sin(45*RD),178],[cx+16*Math.cos(45*RD),y+16*Math.sin(45*RD),H-2]]],'#fff',1.6,.5);
+ arr3(A,[[cx+34,y,H-4],[cx+34,y,H-34]],'#6b7078',1.8);
+ A.call(A.Q(cx+7,y+14.4,H-16),'모재 (프리폼)','코어와 클래딩이 이미 든 굵은 유리 막대. 지름 125mm (특허)');A.call(A.Q(cx+(ri-1)*Math.cos(302*RD),y+(ri-1)*Math.sin(302*RD),156),'전기로','약 2,000℃로 유리를 무르게 함 (특허)');A.call(A.Q(cx+5,y+7,154),'가늘어지는 목','당겨 늘려도 두 유리의 비율은 그대로임');A.call(A.Q(cx,y,115),'광섬유가 된 유리','지름 0.125mm. 1분에 1,500m (특허)');A.call(A.Q(cx+9,y+9,97),'코팅 입히기','맨 유리는 곧 흠집이 나 바로 감쌈');A.call(A.Q(cx+20,y,68),'자외선 등','코팅을 그 자리에서 굳힘');A.call(A.Q(rx,ry-1,45),'감는 릴','모재 1m가 약 1,000km의 광섬유가 됨 (계산)');});
+};
+</script>
+<script src="assets/diagram.js"></script>
+<!-- explorer --><script src="assets/explorer/fiber.js"></script><script src="assets/explorer/explorer.js"></script><script>if(!window.__ic)document.getElementById("xcss").remove()</script><!-- /explorer -->
+</body></html>

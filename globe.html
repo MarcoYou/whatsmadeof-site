@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base target="_top">
+<script>
+// 이 화면은 explore.html 의 지구본 칸에 들어간다. 따로 열면 같은 메뉴가 있는 화면으로 보낸다. ?alone 은 점검용이다
+if(self===top&&!/[?&]alone/.test(location.search))location.replace("explore.html#globe"+(location.hash?"/"+location.hash.slice(1):""))
+;(t=>{try{t=localStorage.getItem("pxTheme")||t}catch{}document.documentElement.dataset.theme=t})(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>WhatsMadeOf · 세계 공급망 지구본</title>
+<meta name="description" content="품목별 교역 경로와 생산 거점을 지구본에서 살펴보세요. 도시와 공장을 둘러보고, 제조 공정과 제품의 내부 구조까지 따라갈 수 있습니다.">
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.55 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#192a40;--ink:#192a40;--line:#dfe5ed;--blue:#0561c3;--sub:#5a6c82}
+body{margin:0;background:#f6f8fb;word-break:keep-all}button,select,a{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:0}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #1595fa;outline-offset:2px}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.filters,.between,.tools,.legend,#links,#choices,.jumper{display:flex;align-items:center}
+.filters{background:white;gap:14px;padding:11px 26px;border-bottom:1px solid var(--line)}
+select{background:white;border:1px solid #cdd7e3;padding:7px 10px;border-radius:6px;font-size:13px;font-weight:600}
+#year{margin-left:auto}#choices{gap:4px;overflow:auto;scrollbar-width:thin}#choices button{padding:7px 13px;font-size:13px;white-space:nowrap;border-radius:5px;color:#40536c;font-weight:600}#choices button:hover{background:#edf4fa}#choices [aria-pressed=true]{background:#e7f2ff;color:#005fbf}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100svh - 59px);min-height:609px}
+#map{position:relative;min-width:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 53% 46%,#153859,#071629 73%);color:#eff8ff}
+canvas,#tags,#flight{width:100%;height:100%;position:absolute;inset:0}
+canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#tags,#flight{pointer-events:none}
+#tags button{position:absolute;pointer-events:auto;padding:4px 9px;white-space:nowrap;font-size:12px;line-height:18px;font-weight:600;background:#0b2139f5;border:1px solid #6686a3;border-radius:5px;color:#e1f1fc}
+#tags button.hot{background:#f2fbff;color:#082746;border-color:white}
+#tags button:hover{border-color:#5edfff;color:#014389;background:#fff}
+.legend{position:absolute;top:20px;left:23px;font-size:12px;gap:17px;flex-wrap:wrap;pointer-events:none}
+.legend span{display:flex;gap:7px;align-items:center;padding:2px 4px;background:#081b3199;border-radius:4px}
+.legend i{display:inline-block;width:20px;border-top:3px solid #64e3ff}.legend .post{border-top:3px dashed #ffc374}
+.tools{position:absolute;bottom:22px;right:22px;gap:6px}
+.tools button{background:#0b2039eb;border:1px solid #425d76;font-size:13px;padding:6px 12px;border-radius:6px;min-height:36px}
+.tools button:hover{background:#235077}
+#hint{position:absolute;bottom:24px;left:24px;color:#b6cee3;pointer-events:none;font-size:12px;line-height:1.8}
+#hint strong{color:white;font-size:15px}
+aside{background:white;overflow:auto;scrollbar-width:thin;min-width:0}
+section{padding:18px 22px;border-bottom:1px solid var(--line)}
+h2,h3,p{margin:0}h2{font-size:21px;letter-spacing:-.4px}h3{font-size:14px;font-weight:650}
+.between{justify-content:space-between;gap:10px}
+.sub,small{color:var(--sub);font-size:12px}
+#metric{font-size:25px;letter-spacing:-.6px;font-weight:650;color:#004f9e;line-height:1.35;margin-top:11px;font-variant-numeric:tabular-nums}
+#delta{font-size:12px;color:var(--sub);margin-top:4px}#desc{font-size:13px;margin-top:10px;color:#3e526d}
+.jumper{gap:9px;margin-top:7px}#links{gap:14px;flex-wrap:wrap}#links a,.jumper a{font-size:13px;font-weight:600}
+#list{margin-top:9px}
+#list button{display:grid;text-align:left;align-items:center;gap:3px;grid-template-columns:1fr auto;position:relative;width:100%;padding:9px 10px;margin:2px 0;border-radius:5px;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+#list button:hover{background:#f4f7fb}
+#list [aria-pressed=true]{background:#eaf4ff;color:#004f9e}
+#list i{width:7px;height:7px;display:inline-block;background:#0c8fbf;border-radius:50%;margin-right:8px;vertical-align:1px}
+#list .post{background:#c27310}
+#list b{font-weight:600}#list small{grid-column:1/-1;padding-left:15px;font-size:11px}
+#list button:focus-visible{outline-offset:-2px}
+.site{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:10px 0}
+.site button{text-align:left;font-weight:600;font-size:13px;color:var(--blue)}
+.site button:hover{text-decoration:underline}
+.site small{display:block;font-weight:400}
+.site a{font-size:12px}
+#mode{position:absolute;right:18px;top:14px;background:#091e35f0;border:1px solid #57748d;display:flex;border-radius:7px;overflow:hidden}
+#mode button{font-size:12px;font-weight:600;padding:7px 11px}
+#mode button[aria-pressed=true]{background:#eaf6ff;color:#063761}
+#flight [data-arc]{pointer-events:stroke;cursor:pointer}
+@media(max-width:840px){#mode{top:8px;right:8px}#mode button{font-size:11px;padding:5px 7px}}
+@media(max-width:520px){#map .legend{display:grid;gap:0;top:7px}}#sites p{margin-top:7px}
+details{font-size:12px;color:var(--sub);padding:14px 22px 22px}summary{cursor:pointer;font-weight:600;color:var(--ink)}details p{margin:8px 0}details a{display:inline-block;margin:4px 9px 0 0}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,1fr) 342px}#hint{bottom:63px;left:15px}#choices button{padding:7px 9px}.filters{padding-inline:14px;gap:7px}.tools{right:14px;bottom:14px}#hint span{display:none}}
+@media(max-width:840px){main{height:auto;display:block;min-height:0}#map{height:clamp(375px,60svh,580px)}aside{overflow:visible}.filters{flex-wrap:wrap;padding:8px 12px}#choices{order:3;width:100%;scrollbar-width:none}#choices button{padding:6px 10px}select{padding:5px 8px}section{padding:15px 18px}.legend{top:10px;left:10px;gap:6px;font-size:11px}#tags button{font-size:11px;padding:3px 6px}.tools button{padding:4px 9px;min-height:32px}#hint{bottom:16px;max-width:45%}#hint strong{font-size:12px}#metric{font-size:22px}.tools{right:10px;gap:4px}}
+@media(max-width:440px){#map{height:clamp(370px,49svh,485px)}#hint{display:none}.tools button{font-size:12px}.tools{bottom:10px}}
+#nearby{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;padding-top:12px}
+#nearby a{border:1px solid #d6e2ee;display:flex;align-items:center;gap:6px;border-radius:5px;font-size:12px;padding:5px 9px;font-weight:600;color:#254769}
+#nearby a:hover{background:#eef6ff;text-decoration:none;border-color:#9dc7ea}
+#nearby img{width:24px;height:21px;object-fit:contain}
+#nearby svg{width:20px;height:20px;color:#4077ad}
+#nearby:empty,.jumper:has(#links:empty){display:none}
+@media(max-width:645px){
+ .filters{gap:4px;padding-block:6px}
+ #choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 4px}
+ #choices button{padding:6px 0;font-size:clamp(10px,3vw,12px)}
+ #map{height:clamp(318px,45svh,485px)}
+}
+@media(min-width:646px) and (max-width:950px){#choices button{font-size:12px;padding:6px 5px}.filters{gap:6px}#choices{gap:2px}}
+#chain{background:#f7fbff;border-bottom:1px solid #cfdfef;font-size:13px;font-weight:600}
+#chain:not([hidden]),#chain div,#connection{display:flex;align-items:center;gap:6px}
+#chain:not([hidden]){padding:6px 24px;height:45px}
+#chain a{padding:5px 10px;border-radius:5px;white-space:nowrap;color:#40536c}
+#chain i{color:#7991aa;font-style:normal}
+#chain a.related,#chain a:hover{color:#0057af;background:#dfedfc;text-decoration:none}
+#chain [aria-current]{background:#075ba9;color:white}
+.battery main{height:calc(100svh - 104px)}
+#item{font-size:13px;color:#0561ad;font-weight:650;margin:6px 0 1px}
+#weight{font-size:13px;font-variant-numeric:tabular-nums;margin:4px 0}
+#connection{flex-wrap:wrap;font-size:12px;margin:10px 0 5px;gap:5px 10px}
+#selectors{display:grid;grid-template-columns:1.65fr 1fr;gap:6px;margin-top:10px}
+#selectors select{width:100%;min-width:0;font-size:12px;padding:6px}
+body:not(.material) :is(#item,#weight,#selectors,#connection,#extraSources),.material #nearby,.material.plant :is(#weight,#item){display:none}
+.material.plant #sites{background:#f6faff}
+.material .site [aria-pressed=true]{border-left:3px solid #0561ad;padding-left:7px}
+.material #tags button{padding-inline:4px}
+@media(max-width:1100px){#chain a{padding:5px 6px}#chain:not([hidden]){padding-inline:10px;gap:2px}}
+@media(max-width:840px){
+ .battery main{height:auto}
+ #chain:not([hidden]){height:auto;display:grid;padding:6px 10px;gap:3px}
+ #chain div{gap:2px;justify-content:space-between}
+ #chain div:nth-child(2) i{display:none}
+ #chain a{font-size:clamp(10px,3vw,13px);padding:6px 2px;flex:1;text-align:center}
+ .material #map{height:clamp(288px,40svh,480px)}
+}
+body:not(.material) #csv,.material #selection{display:none}
+#csv,#countryTrade{font-size:12px;font-weight:600;color:var(--blue);padding:4px 0}
+#countryTrade{font-size:13px;margin-top:4px}
+#csv:hover,#countryTrade:hover{text-decoration:underline}
+/* 어두운 화면. 위쪽 메뉴와 같은 색을 쓴다 */
+[data-theme=dark]{color-scheme:dark;--ink:#f5f5f5;--line:#444;--blue:#6cb6ff;--sub:#a8b0ba;color:var(--ink)}
+[data-theme=dark] body{background:#1e1e1e}
+[data-theme=dark] :is(.filters,aside,select){background:#2c2c2c}
+[data-theme=dark] select{border-color:#555;color:var(--ink)}
+[data-theme=dark] :is(#choices button,#chain a,#desc,#nearby a){color:#ccd3db}
+[data-theme=dark] :is(#choices button:hover,#list button:hover,#nearby a:hover){background:#383838}
+[data-theme=dark] :is(#choices [aria-pressed=true],#list [aria-pressed=true],#chain a.related,#chain a:hover){background:#1f3a52;color:#8cc8ff}
+[data-theme=dark] :is(#metric,#item){color:#8cc8ff}
+[data-theme=dark] :is(#nearby a){border-color:#555}
+[data-theme=dark] :is(#chain,.material.plant #sites){background:#262b31;border-color:#444}
+[data-theme=dark] #chain [aria-current]{background:#146ef0;color:#fff}
+[data-theme=dark] #nearby img{background:#fff;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="filters"><select id="sector" aria-label="업종"></select><div id="choices" role="group" aria-label="품목"></div><select id="year" aria-label="신고 연도"></select></div>
+<nav id="chain" aria-label="2차전지 소재와 원료" hidden></nav>
+<main>
+<div id="map">
+<canvas id="earth" aria-label="드래그로 회전하는 지구본. 오른쪽 또는 아래의 교역 목록에서도 경로를 선택할 수 있습니다."></canvas>
+<svg id="flight" aria-hidden="true"></svg><div id="tags"></div>
+<div class="legend" id="legend"></div>
+<div id="mode" role="group" aria-label="지도 표시"><button id="routes">교역 경로</button><button id="plants">생산 거점</button></div>
+<div id="hint"></div>
+<div class="tools"><button id="out" aria-label="축소">−</button><button id="in" aria-label="확대">＋</button><button id="focus">경로 확대</button><button id="reset">전체 보기</button></div>
+</div>
+<aside>
+<section aria-live="polite">
+<div class="between"><small id="category"></small><small id="code"></small></div>
+<div id="item"></div><h2 id="route"></h2>
+<div id="metric"></div><div id="weight"></div><div id="delta"></div>
+<p id="desc"></p>
+<div id="connection"></div>
+<nav id="nearby" aria-label="관련 장면과 제품"></nav>
+<div class="jumper"><div id="links"></div></div>
+</section>
+<section id="trade">
+<div class="between"><h3 id="table"></h3><small id="selection">선택한 교역 상대국</small><button id="csv">목록 CSV ↓</button></div>
+<div id="selectors"><select id="codePick" aria-label="세부 품목"></select><select id="partner" aria-label="교역 국가"></select></div>
+<div id="list"></div>
+</section>
+<section id="sites"></section>
+<details><summary>출처와 집계 방법</summary><p id="method"></p>
+<p>선은 신고된 출발지와 도착지를 연결합니다. 위치는 대표 지점이며 실제 항로나 개별 기업의 거래를 뜻하지 않습니다. 표시한 국가만으로 전체 시장 점유율을 계산할 수 없습니다.</p>
+<a href="https://comtradeplus.un.org/">UN Comtrade</a><a href="https://www.data.go.kr/data/15100475/openapi.do">한국 관세청</a><a href="https://openstat.psa.gov.ph/International-Merchandise-Trade-Statistics-IMTS">필리핀 PSA</a><a href="https://www.customs.go.jp/toukei/info/index_e.htm">일본 재무성</a><a href="https://www.naturalearthdata.com/">지도 · Natural Earth</a><span id="extraSources"></span></details>
+</aside>
+</main>
+<script src="vendor/atlas.js"></script>
+<script src="assets/globe-data.js"></script>
+<script src="assets/materials-data.js"></script>
+<script src="assets/materials.js"></script>
+<script src="assets/globe.js"></script>
+</body>
+</html>

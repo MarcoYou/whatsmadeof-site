@@ -1,0 +1,16 @@
+<svg viewBox="0 0 300 214" xmlns="http://www.w3.org/2000/svg"><title>모스형 화물창 횡단면 개념도</title>
+<defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#4fd6d4"/><stop offset="1" stop-color="#1477ac"/></linearGradient></defs>
+<rect width="300" height="214" rx="12" fill="#eff7fb"/>
+<path d="M0 121H300V214H0Z" fill="#b6e4ed"/>
+<path d="M31 81H269V148Q268 193 229 193H71Q32 193 31 148Z" fill="#607d97" stroke="#1a465e" stroke-width="5"/>
+<path d="M48 83H252V143L212 178H88L48 143Z" fill="#d4e1ed" stroke="#264a62" stroke-width="3"/>
+<path d="M33 111H47M33 135H47M254 111H268M254 135H268M94 178V192M122 178V192M150 178V192M178 178V192M206 178V192" stroke="#2c4f6a" stroke-width="3"/>
+<path d="M70 85C70 -23 230 -23 230 85Z" fill="#dfe9f3" stroke="#6885a1" stroke-width="3"/>
+<path d="M79 85V179H88V85M221 85V179H212V85" fill="#ed9641" stroke="#a9632f" stroke-width="1.5"/>
+<circle cx="150" cy="90" r="72" fill="#ffe4a1" stroke="#836f49" stroke-width="2"/>
+<circle cx="150" cy="90" r="66" fill="#ebfcff" stroke="#326880" stroke-width="4"/>
+<clipPath id="liquid"><circle cx="150" cy="90" r="64"/></clipPath>
+<path d="M70 87H97M203 87H230" stroke="#48627b" stroke-width="6"/>
+<path d="M141 20V6H159V20" stroke="#50779a" stroke-width="2" fill="#d1dee6"/>
+<g clip-path="url(#liquid)"><path d="M40 62H260V180H40Z" fill="url(#blue)"/><text x="150" y="113" font-family="sans-serif" font-weight="bold" font-size="24" fill="white" text-anchor="middle">LNG</text></g>
+</svg>

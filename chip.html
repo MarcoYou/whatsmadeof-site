@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>HBM3E · WhatsMadeOf</title>
+<link rel="stylesheet" href="assets/zoom.css">
+</head>
+<body>
+<header>
+ <a class="brand exit" aria-label="WhatsMadeOf 첫 화면" href="explore.html#scene/campus"><svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 9 16 17 1 9Z" fill="#348bff"/><path d="M1 12 14.5 19.3V31L1 23.5Z" fill="#1864df"/><path d="M31 12 17.5 19.3V31L31 23.5Z" fill="#53b3ff"/></svg>WhatsMadeOf</a>
+ <nav class="products" aria-label="제품 선택">
+  <button data-action="product" data-value="hbm">HBM3E</button>
+  <button data-action="product" data-value="cell">NCM 셀</button>
+ </nav>
+ <nav id="views" aria-label="보기 방식">
+  <button data-action="view" data-value="structure"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>구조도</button>
+  <button data-action="view" data-value="process"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h10a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10"/></svg>공정도</button>
+  <button data-action="view" data-value="supply"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>공급망</button>
+ </nav>
+ <select id="period" aria-label="월별 수출 기준월"></select>
+</header>
+<main>
+ <section id="stage" tabindex="0" aria-label="공급망 지도. 휠이나 위아래 방향키로 단계를 바꾸세요.">
+  <canvas id="map"></canvas>
+  <div id="city" class="layer"></div><div id="floor" class="layer"></div><div id="product" class="layer"></div><div id="crystal" class="layer"></div>
+  <div id="pins"></div>
+  <div id="road" hidden></div>
+  <div id="key"></div><button class="hud reset" id="reset" title="처음 위치로" aria-label="처음 위치로"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 0V6M12 18V24M0 12H6M18 12H24"/></svg></button>
+  <div id="hint"></div>
+  <div id="controls"><button class="hud" id="minus" aria-label="이전 단계">−</button><button id="go"></button><button class="hud" id="plus" aria-label="다음 단계">+</button></div>
+ </section>
+ <aside>
+  <label id="focus">선택 대상<select id="object"></select></label>
+  <button id="siteContext" hidden></button>
+  <nav id="layers" aria-label="공급망 범위" hidden></nav>
+  <div id="info" aria-live="polite"></div><div id="actions"></div><details id="trace"><summary>원장과 출처</summary><div id="records"></div></details></aside>
+</main>
+<script src="vendor/atlas.js"></script>
+<script src="assets/chip-data.js"></script>
+<script src="assets/zoom-map.js"></script>
+<script src="assets/scenery.js"></script>
+<script src="assets/solid.js"></script>
+<script src="assets/materials-data.js"></script>
+<script src="assets/materials.js"></script>
+<script src="assets/zoom-data.js"></script>
+<script src="assets/zoom.js"></script>
+<script src="assets/chip.js"></script>
+<script src="assets/workspace.js"></script>
+<script src="assets/zoom-core.js"></script>
+</body></html>

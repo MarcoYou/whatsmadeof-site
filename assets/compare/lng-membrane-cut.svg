@@ -1,0 +1,15 @@
+<svg viewBox="0 0 300 214" xmlns="http://www.w3.org/2000/svg"><title>멤브레인형 화물창 횡단면 개념도</title>
+<defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#4fd6d4"/><stop offset="1" stop-color="#1477ac"/></linearGradient></defs>
+<rect width="300" height="214" rx="12" fill="#eff7fb"/>
+<path d="M0 121H300V214H0Z" fill="#b6e4ed"/>
+<path d="M31 81H269V148Q268 193 229 193H71Q32 193 31 148Z" fill="#607d97" stroke="#1a465e" stroke-width="5"/>
+<path d="M48 83H252V143L212 178H88L48 143Z" fill="#d4e1ed" stroke="#264a62" stroke-width="3"/>
+<path d="M33 111H47M33 135H47M254 111H268M254 135H268M94 178V192M122 178V192M150 178V192M178 178V192M206 178V192" stroke="#2c4f6a" stroke-width="3"/>
+<path d="M53 81L93 44V36H207V44L247 81V145L209 179H91L53 145Z" fill="#879eac" stroke="#354f69" stroke-width="4"/>
+<path d="M61 84L99 47H201L239 84V141L205 171H95L61 141Z" fill="#ffe1a1" stroke="#e8aa55" stroke-width="6"/>
+<path d="M66 87L102 52H198L234 87V139L202 166H98L66 139Z" fill="none" stroke="#178b8a" stroke-width="4"/>
+<path id="liner" d="M73 90L105 59H195L227 90V136L199 159H101L73 136Z" fill="#ebfcff" stroke="#456879" stroke-width="4"/>
+<clipPath id="liquid"><use href="#liner"/></clipPath>
+<path d="M136 35V22H163V35M144 22V12H155V22" fill="#bcd0de" stroke="#486e87" stroke-width="3"/>
+<g clip-path="url(#liquid)"><path d="M40 91H260V180H40Z" fill="url(#blue)"/><text x="150" y="133" font-family="sans-serif" font-weight="bold" font-size="24" fill="white" text-anchor="middle">LNG</text></g>
+</svg>

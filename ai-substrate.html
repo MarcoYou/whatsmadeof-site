@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 서버용 FC-BGA 기판 분해 구조도 · AI 공급망 · WhatsMadeOf</title>
+<meta name="claude:search" content="AI 가속기 칩과 메인보드 사이를 잇는 FC-BGA 패키지 기판의 속 구조. 엔비디아 B200용 74.8 × 81.5mm 7-2-7 기판의 구리 16층, 절연 필름(ABF) 14장, 두꺼운 코어와 관통홀, 레이저 비아, 9µm 미세 배선, 범프와 솔더볼 자리, 보강 틀을 층별 분해도와 단면 상세도로 설명. 삼성전기와 LG이노텍, 대덕전자의 양산과 수출">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/diagram.css">
+<!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer-kit.css"><!-- /explorer -->
+</head>
+<body>
+<!-- data/pages/fcbga 에서 만든 페이지입니다. 직접 고치지 말고 node scripts/page/build.mjs fcbga 를 돌립니다 -->
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#ai" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#ai" style="color:var(--ink2);text-decoration:none">AI 공급망</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">첨단 패키징</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">AI 서버용 FC-BGA 기판 분해 구조도</b>
+    </div>
+    <div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 관통홀)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <!-- memory navigation --><nav aria-label="디램 탐색" style="display:flex;flex-wrap:wrap;gap:10px;padding:10px 16px;border-bottom:1px solid var(--bd);font-size:12px"><span style="color:var(--ink2)">디램 공정에서 보기</span><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#structure/ddr-2">구조도</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#ddr-2">공정도</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#supply/ddr-2">공급망</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#trade/ddr-2">무역 흐름</a></nav><!-- end memory navigation -->
+    <ul class="tree" id="tree"></ul>
+  </aside>
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">B200-SUBSTRATE · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="0 220 620 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="AI 서버용 FC-BGA 기판 층별 분해 등각 투영 그림">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>B200-SUBSTRATE</span><span>VIEW</span><span id="shV">등각 · 분해</span><span>SCALE</span><span id="shS">기판의 층 두께만 10배</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품의 단면 상세도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">AI 서버용 FC-BGA 기판 (B200용 7-2-7 16층)</b><span id="ts">마우스를 올리면 이름이 뜹니다. 누르면 그 층이, 한 번 더 누르면 단면 상세도가 열립니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid var(--sel);border-radius:8px;background:var(--selbg)">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>AI 서버용 FC-BGA 기판</b><span class="k">프레임 · 7개 층</span></div><!-- understand --><div class="sec" id="und"><div class="st">이것만 이해하면 됩니다</div><ol class="why" style="color:var(--ink)"><li style="margin:0 0 6px">FC-BGA(플립칩 볼 그리드 어레이, Flip Chip Ball Grid Array) 기판은 칩을 뒤집어 붙이고 바닥에 솔더볼을 격자로 까는 다층 배선판입니다. 칩의 촘촘한 단자를 메인보드의 넓은 단자까지 펴서 잇습니다. 칩 쪽 범프(땜납 돌기)는 0.18mm, 메인보드 쪽 솔더볼은 약 1mm 간격입니다. <b>왜 층을 여럿 쌓을까요?</b> 한 층에서는 바깥 네 줄의 신호만 빼낼 수 있기 때문입니다(계산). 나머지 신호는 레이저 비아(층을 잇는 구리 기둥)로 내려가 다음 층에서 바깥으로 나갑니다. 이렇게 되풀이하며 간격을 넓힙니다.<br><span style="color:var(--ink2)">단자 간격 (두 세대 앞 GPU A100에서 잰 값): 칩 쪽 범프 0.18mm, 메인보드 쪽 솔더볼 약 1.0mm</span></li><li style="margin:0 0 6px">FC-BGA 기판은 가운데 두꺼운 판(코어)의 위아래에 얇은 층(빌드업)을 7장씩 쌓습니다. 칩은 위에만 얹습니다. <b>왜 아래에도 똑같이 쌓을까요?</b> 구리와 절연 필름이 식을 때 코어보다 많이 줄어들어, 한쪽에만 쌓으면 그쪽으로 휘기 때문입니다. 양쪽을 같은 두께로 쌓으면 당기는 힘이 맞서 평평해집니다.<br><span style="color:var(--ink2)">기판의 두께 (A100에서 계산): 상부 빌드업 0.29mm, 하부 빌드업 0.29mm, 코어 1.4mm</span></li><li style="margin:0 0 6px">FC-BGA 기판은 두꺼운 코어와 네 변의 금속 틀(스티프너)로 평평함을 지킵니다. <b>왜 이렇게까지 붙잡을까요?</b> 칩을 붙일 때 약 250℃까지 올렸다 식히면, 재료마다 줄어드는 정도가 달라 기판이 휘기 때문입니다. 온도 1도에 메인보드는 실리콘의 네 배쯤 줄어듭니다. 기판이 휘면 모서리의 솔더볼이 떠서 메인보드에 붙지 않습니다.<br><span style="color:var(--ink2)">온도 1도에 줄어드는 정도 (100만분의): 실리콘 약 3, 기판 코어 4.5~6.5, 메인보드 12~13</span></li><li style="margin:0 0 6px">바꿔 보면: 유리섬유와 수지로 만든 코어를 유리판으로 바꾸면 기판이 덜 휘고, 코어를 뚫은 구멍(관통홀)을 두 배 촘촘히 놓을 수 있습니다. 삼성전기는 고객사 시험에서 10층 기판을 6층으로 줄여도 안정적으로 동작했다고 밝혔습니다. <b>왜 층을 줄일 수 있을까요?</b> 유리는 두 배 넘게 단단하고 겉이 평평해, 한 층에 가는 배선과 구멍을 더 많이 넣을 수 있기 때문입니다. 대신 유리는 잘 깨지고, 구멍 속 구리와 늘어나는 정도가 달라 금이 갈 수 있습니다. 삼성전기의 양산 목표는 2027년에서 2028년으로 늦춰졌습니다.<br><span style="color:var(--ink2)">단단한 정도 (탄성률): 유리섬유 코어 30GPa, 유리 코어 74GPa</span><br><span style="color:var(--ink2)">관통홀 간격: 유리섬유 코어 0.5mm 아래, 유리 코어 0.25mm 아래</span></li></ol><div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--selbg)"><p style="margin:0"><b>확인 질문</b><br>층수를 줄이거나, 코어 위에만 층을 쌓거나, 코어를 얇게 하고 틀을 빼면 각각 무엇이 곤란해질까요?</p><details><summary style="cursor:pointer;color:var(--sel)">답 보기</summary><p style="margin:0">층이 모자라면 안쪽 범프의 신호를 바깥으로 빼내지 못합니다. 위에만 쌓으면 식을 때 기판이 그쪽으로 휩니다. 코어가 얇고 틀이 없으면 재료마다 줄어드는 차이를 버티지 못해, 모서리의 솔더볼이 메인보드에 붙지 않습니다.</p></details></div></div><!-- /understand --><!-- AI links --><div class="sec"><div class="st">관련 설비 · 함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-cpu.html">칩렛 서버 CPU ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-asic.html">전용 AI 가속기 · ASIC ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-ccl.html">저손실 동박적층판 (CCL) ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-mlcc.html">AI 서버용 MLCC ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="electronics-processor.html">모바일 애플리케이션 프로세서 ↗</a></div>
+<!-- /AI links -->
+      <div class="sec"><div class="st">함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="semiconductor-cowos.html">이 기판에 얹는 AI 가속기 B200 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="semiconductor-glass-substrate.html">코어를 유리로 바꾼 유리기판 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-abf.html">층을 떼어 놓는 절연 필름 ABF ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-pcb.html">솔더볼이 붙는 고다층 서버 PCB ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-interposer.html">칩과 기판 사이의 인터포저 ↗</a></div>
+      <div class="sec"><div class="st">핵심 수치 (기준 모델: 엔비디아 B200(블랙웰) 패키지의 기판, 7-2-7)</div><div class="props"><div class="pf"><span>크기 (보도)</span><b>74.8 × 81.5 mm</b></div><div class="pf"><span>구리층 (위에서부터 L1~L16)</span><b>7 + 2 + 7 = 16층</b></div><div class="pf"><span>구리층 사이의 절연 필름 (ABF)</span><b>위 7장 · 아래 7장</b></div><div class="pf"><span>두께 (두 세대 앞 GPU A100에서 계산)</span><b>약 2.0 mm</b></div><div class="pf"><span>가운데 두꺼운 판 (코어, A100 값)</span><b>약 1.4 mm</b></div><div class="pf"><span>칩 쪽 땜납 돌기 (범프) 간격 (A100 값)</span><b>GPU 0.18 · HBM(메모리) 0.30 mm</b></div><div class="pf"><span>메인보드 쪽 솔더볼 간격 (A100 값)</span><b>약 1.0 mm</b></div><div class="pf"><span>미세 배선 (삼성전기 규격)</span><b>폭 9 · 간격 12 µm</b></div><div class="pf"><span>GPU끼리 잇는 신호 (NVLink)</span><b>72쌍</b></div><div class="pf"><span>코어를 뚫은 구멍 (관통홀, 일반값)</span><b>지름 0.25 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">AI 칩을 뒤집어 얹는 작은 다층 배선판으로, 칩의 촘촘한 단자를 메인보드의 넓은 단자까지 펴서 잇습니다.</p><ol class="why"><li>칩 쪽 단자인 범프는 0.18mm 간격이고, 메인보드 쪽 단자인 솔더볼은 약 1mm 간격입니다. 왜 칩을 메인보드에 바로 붙이지 못하나? 메인보드의 배선이 범프 사이의 0.08mm 틈보다 두 배 굵기 때문입니다(메타 스위치 기판 0.157mm). 기판은 0.009mm 배선으로 층마다 조금씩 간격을 벌립니다.</li><li>솔더볼 하나가 차지하는 넓이에 범프가 약 31개 들어갑니다. 왜 솔더볼은 그만큼 많지 않아도 되나? 범프의 대부분이 같은 전원과 접지(전류가 돌아가는 길)라서, 기판 속의 넓은 구리판에서 합쳐 솔더볼 하나로 내보내기 때문입니다.</li><li>칩은 윗면에만 얹는데 코어 아래에도 위와 같은 7층을 쌓습니다. 왜 아래에도 쌓나? 구리와 절연 필름은 식을 때 코어보다 많이 줄어들어, 한쪽에만 쌓으면 그쪽으로 휘기 때문입니다. 양쪽을 같은 두께로 쌓으면 당기는 힘이 맞섭니다.</li><li>AI 칩이 커지면서 기판도 넓어지고 층이 늘어납니다. 왜 만들 수 있는 회사가 적나? 넓을수록 열에 많이 휘고, 층을 하나씩 쌓는 동안 한 층만 어긋나도 기판 전체를 버리기 때문입니다.</li></ol></div>
+      <div class="sec"><div class="st">수출과 AI 수요</div><p class="easy"><b>삼성전기</b>는 2026년 10월 엔비디아에 연산 칩과 네트워크 스위치용 기판을 여러 해 동안 공급한다고 발표했습니다(금액 비공개). 다음 세대 GPU 루빈용은 12월에 견본 생산을 시작했고, 양산 목표는 2027년 하반기입니다. 서버용은 2024년 7월부터 AMD에 공급하고 있습니다.</p><p class="easy">삼성전기 패키지 기판의 2026년 3분기 매출은 9,390억원으로 1년 전보다 58% 늘었습니다(서버 CPU, AI 가속기, 네트워크, 자율주행용). 1~9월 해외 판매액은 2조 3,590억원으로 2025년 한 해(2조 2,668억원)를 넘었습니다. 베트남 공장의 몫과 스마트폰 · 메모리용 기판이 들어 있고, AI 서버용만 나눈 통계는 없습니다(공시).</p><p class="easy">삼성전기는 세종과 베트남에 약 6조 7,800억원을 투자합니다(세종 2028년 9월 양산, 베트남 2030년 6월 가동 목표, 고객사의 자금 지원과 물량 보장 포함). <b>LG이노텍</b>은 2029년까지 약 2조 3,000억원을 투자하고, AI 서버용 양산은 2027년, 대면적 고급 제품은 2028년까지가 목표입니다(12월 공시와 회사 발표). <b>대덕전자</b>는 대면적 기판의 양산을 시작했지만 AI 가속기용은 아직 준비하고 있습니다(증권사, 11월).</p><p class="easy">절연 필름(ABF)을 쓰는 기판 전체로 보면 2027년 21%, 2028년 40% 넘게 모자란다는 전망이 있습니다(톰스하드웨어, 2026년 9월). 다만 2020~2022년의 부족 뒤에는 증설이 겹쳐 2023년에 공급이 넘쳤습니다.</p></div>
+      <div class="sec"><div class="st">누가 만드나</div><p class="easy" style="margin:0">서버용 FC-BGA 기판은 일본 이비덴과 신코덴키, 대만 유니마이크론과 난야 PCB, 킨서스가 만듭니다. 오스트리아 AT&amp;S와 <b>삼성전기</b>도 만듭니다. <b>LG이노텍</b>과 <b>대덕전자</b>는 서버용으로 넓히는 중입니다. B200의 기판은 유안타증권의 표에 이비덴과 유니마이크론이 공급사로 적혀 있습니다(2026년 3월). 한국 회사가 B200의 기판을 만든다는 자료는 찾지 못했습니다. 절연 필름(ABF)은 일본 아지노모토가 약 95%를 만듭니다. 열에 덜 늘어나는 코어는 일본 레조낙 등이 만듭니다.</p></div>
+      <div class="sec"><div class="st">왜 이 모델인가</div><p class="easy" style="margin:0">AI 가속기용 기판 가운데 층 구성이 발표 자료로 확인되고, 위에서 찍은 실물 사진이 있는 것을 골랐습니다. 속의 두께와 구멍은 공개되지 않았습니다. 그래서 자른 면의 사진이 있는 두 세대 앞 GPU, A100에서 잰 값을 빌렸습니다. B200 패키지 페이지의 맨 아래에 놓인 기판과 같은 물건입니다.</p></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links"><li><span>보도</span><a href="https://www.mt.co.kr/industry/2026/08/14/2026081316031737196" target="_blank" rel="noopener">머니투데이: 블랙웰 기판의 크기 74.8 × 81.5mm (2026-08-14)</a></li><li><span>발표 자료</span><a href="https://imapsource.org/article/153867-trends-and-infrastructure-for-ai.pdf" target="_blank" rel="noopener">테크서치: AI 패키지의 추세 (기판의 층 구성과 다른 크기 값, 2025)</a></li><li><span>사진</span><a href="https://www.servethehome.com/this-is-the-nvidia-dgx-gb200-nvl72/nvidia-blackwell-gpu/" target="_blank" rel="noopener">서브더홈: 엔비디아 블랙웰 전시품 (2024-03)</a></li><li><span>사진</span><a href="https://www.servethehome.com/wp-content/uploads/2024/11/NVIDIA-GH200-NVL4-at-SC24-1.jpg" target="_blank" rel="noopener">서브더홈: 뚜껑을 덮은 블랙웰 양산품 (2024-11)</a></li><li><span>분해 보고서</span><a href="https://fr.slideshare.net/system_plus/spr21579-nvidia-a100-ampere-gpu-242584486" target="_blank" rel="noopener">시스템플러스: A100의 자른 면 (표본, 2021)</a></li><li><span>제품 자료</span><a href="https://www.samsungsem.com/global/product/substrate/package-substrate/fcbga.do" target="_blank" rel="noopener">삼성전기: FC-BGA 규격 (층수, 코어 두께, 배선 폭)</a></li><li><span>회사 자료</span><a href="https://m.samsungsem.com/kr/newsroom/news/view.do?id=8381" target="_blank" rel="noopener">삼성전기: 서버용 FC-BGA와 레이저 비아, 커패시터 내장 (2024-08-26)</a></li><li><span>제품 자료</span><a href="https://spain.kyocera.com/uploads/eu/DB_SC_FCBGA_organic_substrates_A4_2024_web.pdf" target="_blank" rel="noopener">교세라: FC-BGA 기술 안내서 (관통홀의 메움, 2024)</a></li><li><span>논문</span><a href="https://imapsource.org/article/147120.pdf" target="_blank" rel="noopener">레조낙: 저팽창 코어의 휨과 금 (2025)</a></li><li><span>논문</span><a href="https://www.jcetglobal.com/uploads/675bd98c/Large%20Flip%20Chip%20Assembly%20Challenges%20and%20Risk%20Mitigation%20Process.pdf" target="_blank" rel="noopener">JCET: 대형 플립칩 조립 (솔더볼과 패드의 치수, 2017)</a></li><li><span>발표 자료</span><a href="https://attend.ieee.org/buss/wp-content/uploads/sites/693/T05-Kuramochi.pdf" target="_blank" rel="noopener">DNP: 유리 코어와 유기 코어의 구멍 비교</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US6831233B2/en" target="_blank" rel="noopener">인텔: 구리판의 가스 배출 구멍 (US6831233, 2004)</a></li><li><span>분석</span><a href="https://newsletter.semianalysis.com/p/gb200-hardware-architecture-and-component" target="_blank" rel="noopener">세미애널리시스: GB200의 구성과 신호 수 (2024-07)</a></li><li><span>설계 자료</span><a href="https://www.opencompute.org/documents/meta-minipack3-design-package-v1-0-zip/" target="_blank" rel="noopener">메타: 미니팩3 설계 묶음 (스위치 칩의 솔더볼 이름, 메인보드 배선 폭)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001915" target="_blank" rel="noopener">삼성전기: 2026년 3분기보고서</a></li><li><span>회사 발표</span><a href="https://m.samsungsem.com/kr/newsroom/news/view.do?id=10613" target="_blank" rel="noopener">삼성전기: 엔비디아와 기판 공급 협력 (2026-10-21)</a></li><li><span>회사 발표</span><a href="https://m.samsungsem.com/kr/newsroom/news/view.do?id=10781" target="_blank" rel="noopener">삼성전기: 루빈용 기판 견본 투입 (2026-12-18)</a></li><li><span>회사 발표</span><a href="https://m.samsungsem.com/kr/newsroom/news/view.do?id=10627" target="_blank" rel="noopener">삼성전기: 2026년 3분기 경영실적 (2026-10-28)</a></li><li><span>회사 발표</span><a href="https://m.samsungsem.com/kr/newsroom/news/view.do?id=10561" target="_blank" rel="noopener">삼성전기: 세종과 베트남 증설 (2026-09-29)</a></li><li><span>보도</span><a href="https://zdnet.co.kr/view?no=20261209134655" target="_blank" rel="noopener">지디넷코리아: LG이노텍의 PC용 CPU 기판 양산과 AI 서버용 목표 (2026-12-09)</a></li><li><span>회사 발표</span><a href="https://lg.co.kr/media/release/30896" target="_blank" rel="noopener">LG이노텍: 반도체 기판에 3조원 투자 (2026-12-15)</a></li><li><span>보도</span><a href="https://newsfc.co.kr/news/articleView.html?idxno=82161" target="_blank" rel="noopener">금융소비자뉴스: 대덕전자 3분기 실적과 대면적 기판 양산 (2026-11-03)</a></li><li><span>보도</span><a href="https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-abf-substrates-in-data-center-silicon-in-2026-solving-the-supply-crunch-and-material-wall-beneath-every-ai-accelerator" target="_blank" rel="noopener">톰스하드웨어: 절연 필름 기판의 수급과 과거의 공급 과잉 (2026-09-10)</a></li><li><span>증권사 보고서</span><a href="https://stock.pstatic.net/stock-research/industry/18/20260331_industry_800758000.pdf" target="_blank" rel="noopener">유안타증권: 블랙웰 기판의 공급사 (2026-03-31)</a></li><li><span>보도</span><a href="https://www.ddaily.co.kr/page/view/2025090316254258167" target="_blank" rel="noopener">디지털데일리: 삼성전기의 유리 코어 시험 (2025-09-03)</a></li><li><span>보도</span><a href="https://news.bizwatch.co.kr/article/industry/2026/10/13/0044" target="_blank" rel="noopener">비즈워치: 유리기판 양산 시점 (2026-10-14)</a></li></ul></div>
+      <div class="sec"><p class="src">크기는 보도(머니투데이, 2026년 8월)의 값입니다. 테크서치 발표 자료(2025년)는 70 × 76mm로 적었지만, 전시품 사진에서 GPU 칩이 차지하는 비율로 계산하면 보도 쪽이 맞습니다. 엔비디아가 밝힌 값은 찾지 못했습니다. 층수는 발표 자료, 칩과 부품과 틀의 자리는 전시품 사진에서 잰 값입니다. 코어와 한 층의 두께, 범프와 솔더볼의 간격은 A100에서 쟀습니다. 층마다의 무늬와 비아, 솔더볼의 배치는 <b>대표 배치</b>입니다. 커패시터의 수와 틀의 두께도 대표값입니다. 층이 보이게 앞 귀퉁이를 층마다 벗겼습니다. 칩과 솔더볼은 기판 회사가 파는 판에 없어 자리만 보였습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 볼 자리</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>1 / 7</b></div><div class="pf"><span>솔더볼 간격 (A100 값)</span><b>약 1.0 mm</b></div><div class="pf"><span>볼 패드 지름 (대표값)</span><b>0.5 mm</b></div><div class="pf"><span>구리층</span><b>L16 (맨 아래 층)</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">메인보드에 납땜하는 솔더볼이 약 1mm 간격으로 붙는 아랫면입니다.</p><ol class="why"><li>솔더볼은 전기를 잇는 동시에 기판을 메인보드에 붙듭니다. 왜 모서리의 볼이 먼저 상하나? 식을 때 메인보드가 기판보다 많이 줄어드는데, 가운데에서 멀수록 어긋나는 폭이 커지기 때문입니다. 모서리에서는 약 0.07mm입니다(계산).</li><li>솔더볼은 대부분 신호가 아니라 전원과 접지에 씁니다. 왜 그렇게 많이 쓰나? 낮은 전압으로 큰 전류를 보내려면 길을 여럿으로 나눠 저항을 줄여야 하기 때문입니다. 설계가 공개된 스위치 칩 토마호크5에서는 볼의 58%가 접지, 16%가 전원입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>솔더볼 (조립 시 부착)</summary><p>메인보드에 붙는 땜납 구슬입니다. 기판 회사가 파는 판에는 없고, 칩을 얹은 뒤에 붙입니다.</p></details>
+        <details><summary>하부 솔더 레지스트</summary><p>볼 패드만 남기고 아랫면을 덮는 보호막입니다. 녹은 땜납이 옆 패드로 번지는 것을 막습니다.</p></details>
+        <details><summary>볼 패드 (BGA)</summary><p>솔더볼이 앉는 둥근 구리 자리입니다. 층을 잇는 구리 기둥(레이저 비아) 여러 개가 이 패드에 모여 전류를 위로 보냅니다.</p></details></div>
+      <div class="sec"><p class="src">그림은 위에서 비쳐 본 모습입니다. 출처: A100의 자른 면에서 잰 볼 간격, JCET 논문의 볼과 패드 치수, 미니팩3 설계 자료의 볼 이름. B200의 볼 수와 배치는 비공개라 1.0mm 간격으로 놓은 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 하부 빌드업</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>2 / 7</b></div><div class="pf"><span>절연 필름 (ABF)</span><b>7장</b></div><div class="pf"><span>한 층의 두께 (A100 값)</span><b>약 0.041 mm</b></div><div class="pf"><span>구리층</span><b>L10~L15</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">코어 아래에 얇은 층을 하나씩 쌓은 부분(빌드업)으로, 솔더볼의 전류를 모아 위로 보냅니다.</p><ol class="why"><li>칩이 없는 아래쪽에도 7층을 쌓습니다. 왜 필요하나? 절연 필름과 구리가 식을 때 코어보다 많이 줄어들어, 위에만 쌓으면 기판이 위로 말리기 때문입니다. 아래에도 같은 두께를 쌓으면 당기는 힘이 맞서 평평해집니다.</li><li>접지와 전원을 한 층씩 번갈아 놓습니다. 왜 붙여 놓나? 가는 전류와 오는 전류가 가까이서 반대로 흐르면 서로의 자기장을 지우기 때문입니다. 그래서 전류가 급히 바뀌어도 전압이 덜 출렁입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>하부 절연 필름 7장</summary><p>구리층을 떼어 놓는 얇은 수지 필름입니다. 위쪽과 같은 장수를 쌓아 기판이 한쪽으로 휘는 것을 막습니다.</p></details>
+        <details><summary>하부 접지판 L10 · L12 · L14</summary><p>쓰고 난 전류가 돌아가는 구리판입니다. 촘촘한 구멍은 필름을 굳힐 때 나오는 가스를 빼는 자리입니다.</p></details>
+        <details><summary>하부 전원판 L11 · L13 · L15</summary><p>여러 솔더볼로 들어온 전류를 모아 관통홀로 나눠 보내는 구리판입니다. 세 장을 나란히 써서 저항을 줄입니다.</p></details>
+        <details><summary>볼 접속 비아</summary><p>볼 패드 하나에 여러 개를 모아 전류가 지날 길을 넓힌 구리 기둥입니다. 여럿을 나란히 쓰면 저항이 줄어듭니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 테크서치 발표 자료의 7-2-7 구성, A100의 자른 면에서 잰 한 층의 두께, 인텔 특허의 구멍 치수. 층마다의 쓰임과 구리 무늬는 비공개라 흔한 순서로 그렸습니다(대표 배치).</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 코어</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>3 / 7</b></div><div class="pf"><span>두께 (A100 값)</span><b>약 1.4 mm</b></div><div class="pf"><span>관통홀 지름 (일반값)</span><b>약 0.25 mm</b></div><div class="pf"><span>구리층</span><b>L8 · L9</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">유리섬유와 수지로 굳힌 두꺼운 판으로, 기판이 열에 휘지 않게 버팁니다.</p><ol class="why"><li>코어는 빌드업 한 층보다 서른 배 넘게 두껍습니다. 왜 이렇게 두껍나? 칩을 붙일 때 약 250℃까지 올렸다 식히면 재료마다 줄어드는 정도가 달라 기판이 휘기 때문입니다. 두껍고 열에 덜 늘어나는 코어가 뼈대로 버팁니다.</li><li>관통홀은 벽에만 구리를 입히고 속은 수지로 메웁니다. 왜 속을 메우나? 비워 두면 그 위에 다음 층을 쌓을 수 없기 때문입니다. 깊이 1.4mm인 구멍은 구리로 다 채우기 어려워 수지를 씁니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>코어 판</summary><p>유리섬유 직물 여러 겹에 수지를 먹여 굳힌 판입니다. 1도에 100만분의 4.5~6.5만 늘어납니다(레조낙 값).</p></details>
+        <details><summary>관통홀 (PTH)</summary><p>드릴로 뚫고 벽에 구리를 입힌 구멍입니다. 전원과 접지를 이웃하게 세워 서로의 자기장을 지웁니다.</p></details>
+        <details><summary>코어 양면 구리 L8 · L9</summary><p>코어의 윗면과 아랫면에 깔린 구리입니다. 메운 구멍까지 평평하게 덮어 그 위에 비아를 바로 앉힙니다.</p></details></div>
+      <div class="sec"><p class="src">출처: A100의 자른 면에서 잰 코어 두께, DNP 발표의 유기 코어 구멍, 교세라 안내서의 메움 방식, 레조낙 논문의 열팽창 값. B200의 코어 두께와 구멍 수는 비공개입니다. 구멍은 1.0mm 간격으로 넓혀 그렸습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 상부 전원층</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>4 / 7</b></div><div class="pf"><span>구리층</span><b>L6 (전원) · L7 (접지)</b></div><div class="pf"><span>절연 필름 (ABF)</span><b>2장</b></div><div class="pf"><span>층의 쓰임</span><b>대표 배치</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">코어를 지나 올라온 전류를 칩 밑 전체로 고르게 펴는 층입니다.</p><ol class="why"><li>전류는 솔더볼에서 듬성듬성 들어와 범프로 촘촘히 나갑니다. 왜 한곳에 몰리지 않나? 넓은 구리판에서 먼저 옆으로 퍼진 다음, 범프마다 달린 비아로 나뉘어 올라가기 때문입니다.</li><li>전원판 한 장을 여러 조각으로 끊습니다. 왜 나누나? GPU의 계산 회로, 고대역폭 메모리(HBM), 통신 회로가 쓰는 전압이 서로 다르기 때문입니다. 전압마다 한 층씩 깔면 층수가 늘어 비싸고 두꺼워집니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>전원판 L6</summary><p>가운데 큰 조각이 GPU 계산 회로의 몫입니다. HBM과 통신 회로의 몫은 그 둘레에 따로 끊어 놓았습니다.</p></details>
+        <details><summary>접지판 L7</summary><p>절연 필름 한 장을 사이에 두고 전원판과 마주 보는 구리판입니다. 둘이 가까울수록 전압이 덜 흔들립니다.</p></details>
+        <details><summary>전원층 절연 필름 2장</summary><p>아지노모토가 만드는 빌드업용 절연 필름입니다. 유리섬유가 없어 얇고 고르며 레이저로 구멍을 내기 좋습니다.</p></details>
+        <details><summary>층간 비아</summary><p>층마다 레이저로 뚫고 구리로 채워 쌓은 기둥입니다. 전원, 접지, 신호가 저마다 다른 층에서 멈춥니다.</p></details></div>
+      <div class="sec"><p class="src">출처: A100의 자른 면, 전시품 사진에서 잰 칩의 자리. 조각의 모양과 전압의 나눔은 칩의 자리에 맞춘 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 상부 신호층</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>5 / 7</b></div><div class="pf"><span>GPU끼리 잇는 신호 (NVLink)</span><b>72쌍</b></div><div class="pf"><span>미세 배선 (삼성전기 규격)</span><b>폭 9 · 간격 12 µm</b></div><div class="pf"><span>구리층</span><b>L3 · L4 · L5</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">칩에서 나온 고속 신호를 바깥 솔더볼 쪽으로 부채꼴로 펴는 층입니다.</p><ol class="why"><li>GPU의 신호는 양옆의 두 변으로만 빠져나갑니다. 왜 네 변을 다 쓰지 않나? 나머지 두 변에는 고대역폭 메모리(HBM)가 붙어 있어 바깥으로 나갈 자리가 없기 때문입니다.</li><li>배선을 0.009mm까지 가늘게 만듭니다. 왜 그렇게 가늘어야 하나? 범프 패드 사이의 틈이 0.08mm밖에 안 되기 때문입니다. 이 틈에 배선 세 가닥이 들어가야 안쪽 세 줄의 신호까지 같은 층에서 빼냅니다(계산). 더 안쪽의 신호는 비아로 내려가 다음 신호층을 씁니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>수신 신호선 36쌍 L3</summary><p>다른 GPU가 스위치 칩을 거쳐 보낸 신호가 들어오는 길입니다. 한 쌍이 1초에 200기가비트를 나릅니다.</p></details>
+        <details><summary>송신 신호선 36쌍 L5</summary><p>이 GPU가 내보내는 신호의 길입니다. 받는 길과 층을 나눠, 약해진 신호가 센 신호에 묻히는 것을 막습니다.</p></details>
+        <details><summary>접지판 L4와 접지 채움</summary><p>두 신호층 사이를 가르는 구리판입니다. 신호가 없는 자리도 접지 구리로 메워 층마다 구리 양을 맞춥니다.</p></details>
+        <details><summary>신호층 절연 필름 3장</summary><p>배선을 하나하나 떼어 놓는 필름입니다. 겉을 거칠게 깎은 다음 그 위에 도금으로 배선을 세웁니다.</p></details>
+        <details><summary>칩 하부 전원·접지 비아</summary><p>GPU와 HBM 바로 밑에서 전원과 접지를 곧게 올리는 구리 기둥입니다. 신호 배선은 이 자리를 피해 지나갑니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 세미애널리시스의 신호 수, 삼성전기와 교세라의 배선 규격, A100의 범프 간격. 신호가 빠지는 방향은 엔비디아 그림의 배선을 따랐습니다. 배선의 자리와 층의 나눔은 대표 배치이고, 보이도록 굵게 그렸습니다. CPU와 잇는 신호(PCIe)는 그리지 않았습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 상면</b><span class="k">그룹 · 6</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>6 / 7</b></div><div class="pf"><span>범프 간격 (A100 값)</span><b>GPU 0.18 · HBM 0.30 mm</b></div><div class="pf"><span>커패시터 (MLCC)</span><b>66개 (대표 배치)</b></div><div class="pf"><span>구리층</span><b>L1 · L2</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">칩을 얹은 얇은 판(인터포저)과, 전기를 잠깐 담아 두는 커패시터가 붙는 면입니다.</p><ol class="why"><li>범프 자리를 실제 간격대로 찍으면 점이 아니라 회색 면처럼 보입니다. 왜 이렇게 촘촘하나? 칩은 낮은 전압으로 큰 전류를 쓰는데, 범프 하나가 견디는 전류는 작기 때문입니다. 그래서 수만 개로 나눠 받습니다(A100 간격으로 계산).</li><li>커패시터를 칩 바로 곁에 붙입니다. 왜 가까워야 하나? 칩의 전류가 갑자기 뛰면 메인보드의 전류는 늦게 도착하기 때문입니다. 그 사이를 곁의 커패시터가 메웁니다. 엔비디아용 기판에는 커패시터를 기판 속에 묻는 공정(EPS)도 쓰입니다(삼성전기 발표).</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>외층 구리 L1 · L2와 절연 필름 2장</summary><p>맨 바깥의 구리 두 층입니다. L1에는 범프와 커패시터의 패드가 있고, L2는 접지로 덮어 상부 신호층을 가립니다.</p></details>
+        <details><summary>상부 솔더 레지스트</summary><p>범프와 부품의 자리만 열고 윗면을 덮는 보호막입니다. 막이 없으면 녹은 땜납이 옆 패드까지 번집니다.</p></details>
+        <details><summary>범프 자리 (C4)</summary><p>인터포저의 땜납 돌기가 붙는 자리입니다. 그림의 점은 A100에서 잰 간격 그대로 찍었습니다.</p></details>
+        <details><summary>칩 실장 자리 (윤곽)</summary><p>조립할 때 칩이 놓이는 자리를 선으로 그렸습니다. 기판 회사가 파는 판에는 칩이 없습니다.</p></details>
+        <details><summary>커패시터 (MLCC) 66개</summary><p>전압의 출렁임을 메우는 부품입니다. 네 귀퉁이와 왼쪽 줄은 전시품 사진에 보이는 자리입니다.</p></details>
+        <details><summary>정렬 표시 (피듀셜) 4개</summary><p>조립 기계의 카메라가 읽는 점입니다. 기판의 자리와 각도를 계산해 칩과 부품을 놓는 기준이 됩니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 전시품 사진에서 잰 칩과 부품의 자리, A100의 범프 간격. 커패시터 수는 비공개라 사진에 보이는 자리에 66개를 놓았습니다. 정렬 표시는 사진의 밝은 점을 보고 짐작한 것입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="7">
+      <div class="ihead"><b>⑦ 외곽 틀</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>7 / 7</b></div><div class="pf"><span>틀 폭 (사진에서 잼)</span><b>좌우 7.7 · 위아래 4.1 mm</b></div><div class="pf"><span>두께 (대표값)</span><b>1.0 mm</b></div><div class="pf"><span>소재</span><b>확인 못 함</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">얇고 넓은 기판이 열에 휘지 않게 네 변을 붙잡는 금속 틀입니다.</p><ol class="why"><li>두꺼운 코어가 있는데도 틀을 더합니다. 왜 필요하나? 한 변이 70mm를 넘으면 조금만 휘어도 모서리의 솔더볼이 들려 메인보드에 붙지 않기 때문입니다. 틀은 칩이 없는 가장자리를 뻣뻣하게 만듭니다.</li><li>틀은 나사가 아니라 접착제로 붙입니다. 왜 나사를 쓰지 않나? 금속과 기판이 열에 늘어나는 정도가 달라, 단단히 묶으면 도리어 기판이 휘기 때문입니다(일반 구조).</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>보강 틀 (스티프너)</summary><p>가운데를 비운 금속 틀입니다. 엔비디아 발표 그림에서는 금빛에 네 변의 폭이 같습니다. 여기서는 전시된 실물 사진을 따랐습니다.</p></details>
+        <details><summary>접착제</summary><p>틀과 기판을 붙이는 얇은 층입니다. 굳은 뒤에도 조금 늘어나 두 재료가 줄어드는 차이를 흡수합니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 전시품 사진. 폭은 사진을 74.8 × 81.5mm로 펴서 쟀고 오차는 1mm 안팎입니다. 두께와 소재는 확인하지 못했습니다. B200 패키지 페이지는 엔비디아 발표 그림을 따라 금빛으로 그렸습니다. 서버에 들어간 양산품에서는 이 위를 금속 뚜껑이 덮습니다.</p></div>
+    </div>
+  </aside>
+</main>
+<script>
+const PAGE={"title":"AI 서버용 FC-BGA 기판","scale":["실제 비율","기판의 층 두께만 10배"],"layers":[{"name":"① 볼 자리","tip":"메인보드에 납땜하는 아랫면 (L16)","ex":[0,0,0],"lv":"m","parts":[{"name":"솔더볼 (조립 시 부착)","spec":"땜납, 지름 0.6 mm (대표값)","c":"#cdd1d6","lv":"s","d":"ball"},{"name":"하부 솔더 레지스트","spec":"청록색 수지, 두께는 확인 못 함","c":"#2b7478","lv":"mat","d":"ball"},{"name":"볼 패드 (BGA)","spec":"구리, 지름 0.5 mm (대표값)","c":"#c9804c","lv":"s","d":"ball"}]},{"name":"② 하부 빌드업","tip":"코어 아래에 하나씩 쌓은 얇은 층 (L10~L15)","ex":[0,0,34],"lv":"m","parts":[{"name":"하부 절연 필름 7장","spec":"ABF, 구리까지 한 층 약 0.041 mm (A100 값)","c":"#a89f90","lv":"mat","d":"warp"},{"name":"하부 접지판 L10 · L12 · L14","spec":"구리, 구멍 지름 0.25 · 간격 0.55 mm (인텔 특허 값)","c":"#c9b3a0","lv":"s","d":"plane"},{"name":"하부 전원판 L11 · L13 · L15","spec":"구리 세 장 (대표 배치)","c":"#c9804c","lv":"s","d":"pdn"},{"name":"볼 접속 비아","spec":"레이저 비아, 지름 약 0.05 mm (삼성전기 값)","c":"#e2b48c","lv":"s","d":"viadown"}]},{"name":"③ 코어","tip":"휨을 버티는 두꺼운 뼈대 (L8 · L9)","ex":[0,0,62],"lv":"m","parts":[{"name":"코어 판","spec":"유리섬유 직물 + 저팽창 수지, 약 1.4 mm (A100 값)","c":"#d6cba9","lv":"s","d":"core"},{"name":"관통홀 (PTH)","spec":"지름 약 0.25 mm (일반값), 벽은 구리, 속은 수지","c":"#b8662c","lv":"s","d":"pth"},{"name":"코어 양면 구리 L8 · L9","spec":"구리 두 층, 메운 구멍 위까지 덮음","c":"#c9b3a0","lv":"s","d":"corecu"}]},{"name":"④ 상부 전원층","tip":"칩 밑에서 전류를 고르게 펴는 구리판 (L6 · L7)","ex":[0,0,98],"lv":"m","parts":[{"name":"전원판 L6","spec":"구리, 일곱 조각 (대표 배치)","c":"#c9804c","lv":"s","d":"pdn"},{"name":"접지판 L7","spec":"구리, 전원판 바로 아래","c":"#c9b3a0","lv":"s","d":"plane"},{"name":"전원층 절연 필름 2장","spec":"ABF, 구리까지 한 층 약 0.041 mm (A100 값)","c":"#a89f90","lv":"mat","d":"abf"},{"name":"층간 비아","spec":"레이저 비아, 구멍 0.05 · 패드 0.08 mm (삼성전기 값)","c":"#e2b48c","lv":"s","d":"stackv"}]},{"name":"⑤ 상부 신호층","tip":"칩의 고속 신호를 양옆으로 펴는 층 (L3~L5)","ex":[0,0,142],"lv":"m","parts":[{"name":"수신 신호선 36쌍 L3","spec":"구리, 양옆으로 18쌍씩 (대표 배치)","c":"#b8662c","lv":"s","d":"escape"},{"name":"송신 신호선 36쌍 L5","spec":"구리, 양옆으로 18쌍씩 (대표 배치)","c":"#b8662c","lv":"s","d":"trace"},{"name":"접지판 L4와 접지 채움","spec":"구리","c":"#c9b3a0","lv":"s","d":"plane"},{"name":"신호층 절연 필름 3장","spec":"ABF, 구리까지 한 층 약 0.041 mm (A100 값)","c":"#a89f90","lv":"mat","d":"sap"},{"name":"칩 하부 전원·접지 비아","spec":"레이저 비아 (대표 배치)","c":"#e2b48c","lv":"s","d":"laser"}]},{"name":"⑥ 상면","tip":"칩을 얹은 인터포저가 앉는 면 (L1 · L2)","ex":[0,0,196],"lv":"m","parts":[{"name":"외층 구리 L1 · L2와 절연 필름 2장","spec":"L1은 패드와 접지, L2는 접지판","c":"#c9b3a0","lv":"s","d":"stackv"},{"name":"상부 솔더 레지스트","spec":"청록색 수지, 두께는 확인 못 함","c":"#2b7478","lv":"mat","d":"sr"},{"name":"범프 자리 (C4)","spec":"GPU 밑 0.18 · HBM 밑 0.30 mm 간격 (A100 값)","c":"#cdd1d6","lv":"s","d":"c4"},{"name":"칩 실장 자리 (윤곽)","spec":"인터포저, GPU 칩 2개, HBM 8개","c":"#dfe9ea","lv":"s","d":"chipon"},{"name":"커패시터 (MLCC) 66개","spec":"적층 세라믹, 1.0 × 0.5 · 0.6 × 0.3 mm (대표값)","c":"#d8b183","lv":"s","d":"cap"},{"name":"정렬 표시 (피듀셜) 4개","spec":"구리, 지름 약 0.8 mm (추정)","c":"#e2b48c","lv":"s","d":"fid"}]},{"name":"⑦ 외곽 틀","tip":"기판의 네 변을 눌러 휨을 막는 금속 틀","ex":[0,0,236],"lv":"m","parts":[{"name":"보강 틀 (스티프너)","spec":"옅은 은빛 무광 금속, 소재는 확인 못 함","c":"#cbc6ba","lv":"s","d":"stiff"},{"name":"접착제","spec":"소재는 확인 못 함, 두께 0.1 mm (대표값)","c":"#454a52","lv":"mat","d":"stiff"}]}],"detail":{"sec":{"name":"7-2-7 기판의 전체 단면","size":[210,60],"link":{"범프 자리":"c4","상부 빌드업 7층":"stackv","코어":"core","관통홀":"pth","하부 빌드업 7층":"warp","솔더볼 자리":"ball"}},"abf":{"name":"절연 필름(ABF)의 단면","size":[200,56],"link":{"도금 구리":"sap","필름 표면":"laser"}},"laser":{"name":"레이저 비아의 제작 순서","size":[229,50],"link":{"절연 필름":"abf","구리 충전 비아":"stackv"}},"sap":{"name":"미세 배선의 도금 순서 (SAP 공법)","size":[229,54],"link":{"완성 배선":"escape","배선 폭 9µm":"trace"}},"trace":{"name":"기판과 메인보드의 배선 굵기 비교","size":[216,50],"link":{"기판 미세 배선":"sap","빌드업 한 층":"abf","가스 배출 구멍":"plane"}},"escape":{"name":"범프 사이의 인출 배선","size":[230,103],"link":{"하향 비아":"laser","범프 패드":"c4","접지판 L4":"plane","범프 사이 배선":"sap"}},"plane":{"name":"가스 배출 구멍이 난 구리판","size":[220,110],"link":{"통과 비아":"stackv","잔류 기포":"abf"}},"pdn":{"name":"솔더볼에서 범프까지의 전류 경로","size":[216,62],"link":{"전원 솔더볼":"viadown","전원 관통홀":"pth","상향 비아":"stackv","칩 측 범프":"c4"}},"corecu":{"name":"관통홀 캡 도금의 단면","size":[206,76],"link":{"충전 수지":"pth","상부 레이저 비아":"laser","코어 판":"core"}},"pth":{"name":"코어 관통홀의 단면","size":[148,56],"link":{"구멍 간격":"vs","유리섬유 직물":"core","충전 수지":"corecu"}},"core":{"name":"코어의 적층 구조","size":[196,88],"link":{"동박":"corecu","열팽창률":"warp"}},"warp":{"name":"편면 적층과 양면 적층의 휨 비교","size":[220,60],"link":{"들뜬 가장자리":"stiff","코어":"core","상하 대칭 기판":"sec"}},"viadown":{"name":"코어에서 솔더볼까지의 비아 단면","size":[190,60],"link":{"관통홀":"pth","전원판 L11":"pdn","절연 이격 (안티패드)":"plane","솔더볼":"ball"}},"stackv":{"name":"전원·접지·신호 비아의 단면","size":[186,60],"link":{"범프 패드":"c4","전원판 L6":"pdn","층간 이음":"laser","신호 비아":"escape","절연 필름":"abf"}},"c4":{"name":"인터포저 접속 범프의 단면","size":[236,84],"link":{"인터포저":"chipon","솔더 레지스트":"sr","레이저 비아":"stackv"}},"sr":{"name":"솔더 레지스트 유무 비교","size":[222,44],"link":{"구리 패드":"c4","절연 필름":"abf"}},"cap":{"name":"커패시터에서 칩까지의 전류 경로","size":[212,78],"link":{"전원판 L6":"pdn","칩 측 범프":"c4","코어":"embed"}},"embed":{"name":"코어 내장 커패시터의 단면 (EPS)","size":[224,60],"link":{"표면 실장 커패시터":"cap","관통홀":"pth","코어 판":"core"}},"fid":{"name":"정렬 표시와 판독 카메라","size":[130,104],"link":{"솔더 레지스트":"sr"}},"stiff":{"name":"보강 틀 접착부의 단면","size":[208,64],"link":{"휨 응력":"warp","커패시터 자리":"cap","기판 단면":"sec"}},"chipon":{"name":"칩 실장 후 패키지의 단면","size":[212.8,98],"link":{"범프와 언더필 (틈을 메운 수지)":"c4","보강 틀":"stiff","커패시터":"cap","패키지 기판":"sec"}},"ball":{"name":"메인보드 접합 솔더볼의 단면","size":[246,46],"link":{"볼 패드 L16":"viadown"}},"vs":{"name":"유기 코어와 유리 코어의 구멍 비교","size":[232,40],"link":{"충전 수지":"pth","유리섬유와 수지":"core"}}}};
+PAGE.draw=({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground})=>{
+/* 판은 81.5 × 74.8mm(보도)이고 1mm 가 3.735칸이다. 자리 값은 전시품 사진을 76 × 70 눈금으로 펴서 잰 것이라 눈금 하나가 4칸이고, 위에서 볼 때 왼쪽 위가 (0,0)이다.
+   조립한 그림은 두께까지 실제 비율, 분해한 그림은 기판의 층 두께만 10배다.
+   앞 귀퉁이는 위층일수록 넓게 네모로 벗겨 열여섯 층이 하나씩 드러나게 한다 */
+const LX=304,LY=280,K=3.735,rc=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],mm=(...q)=>rc(...q.map(v=>v*4));
+/* 같은 물건은 분해, 조립, 상세도, 견본에서 같은 색을 쓴다 */
+const COL={sr:'#2b7478',abf:'#a89f90',core:'#d6cba9',gnd:'#c9b3a0',cu:'#c9804c',hbm:'#dcc0a4',io:'#b58f70',wire:'#b8662c',pad:'#e2b48c',sol:'#cdd1d6',frame:'#cbc6ba',glue:'#454a52',cap:'#d8b183',plug:'#ece7da',line:'#dfe9ea'};
+/* 층마다 [분해할 때 벗기는 폭, 조립할 때 벗기는 폭, 분해할 때의 바닥 높이]. S 는 위 빌드업, T 는 아래 빌드업. 번호는 그 장의 구리층 */
+const SH={SRb:[92,0,3.2],T15:[0,6,9],T14:[16,11,17.6],T13:[32,16,26.2],T12:[48,21,34.8],T11:[64,26,43.4],T10:[80,31,52],T9:[104,36,60.6],CORE:[60,41,66],L8:[78,48,122],S7:[0,54,128],S6:[44,62,138],S5:[0,74,146],S4:[30,81,155],S3:[58,97,164],S2:[0,104,172],S1:[66,111,182],SRt:[90,117,183.64]};
+/* 두께(mm)와 조립 높이를 아래부터 쌓는다 */
+const TH={SRb:.025,T15:.041,T14:.041,T13:.041,T12:.041,T11:.041,T10:.041,T9:.041,CORE:1.4,S7:.041,S6:.041,S5:.041,S4:.041,S3:.041,S2:.041,S1:.041,SRt:.025};
+{let z=0;for(const k in TH){SH[k][3]=z;z+=TH[k]*K;SH[k][4]=z;}}
+const ZT=SH.SRt[4],zt=(k,x)=>x?SH[k][2]+TH[k]*10*K:SH[k][4],zb=(k,x)=>x?SH[k][2]:SH[k][3],cut=(k,x)=>SH[k][x?0:1];
+/* 앞 귀퉁이를 c 만큼 벗긴 판. i 만큼 안으로 들인다(구리는 판 끝에서 물러나 있다) */
+const out=(c,i=0)=>c<.5?rc(i,LX-i,i,LY-i):[[i,i],[LX-i,i],[LX-i,LY-c-i],[LX-c-i,LY-c-i],[LX-c-i,LY-i],[i,LY-i]];
+/* 네모에서 벗긴 귀퉁이를 뺀 모양 */
+const less=(q,c)=>{const[x0,x1,y0,y1]=q,u=LX-c,v=LY-c;if(c<.5||x1<=u||y1<=v)return rc(x0,x1,y0,y1);if(x0>=u&&y0>=v)return null;if(x0>=u)return rc(x0,x1,y0,v);if(y0>=v)return rc(x0,u,y0,y1);return[[x0,y0],[x1,y0],[x1,v],[u,v],[u,y1],[x0,y1]];};
+const keep=(L,c,m=0)=>L.filter(p=>!(p[0]>LX-c-m&&p[1]>LY-c-m));
+/* 촘촘한 무늬는 실제 간격의 바탕 무늬로 칠한다: 이름, 간격, 반지름, 색, 어긋나게 놓기 */
+const PAT={};const pat=(id,p,r,c,z=1)=>{if(PAT[id])return PAT[id];const n=8,D=document.querySelector('#fig defs')||document.querySelector('#fig'),C=Math.cos(Math.PI/6),g=el('pattern',{id:'pt-'+id,width:p*n,height:p*n,patternUnits:'userSpaceOnUse',patternTransform:'matrix('+[C,.5,-C,.5,0,0].join(' ')+')'},D);let d='';for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=(i+.5+(z&&j%2?.5:0))*p,y=(j+.5)*p;d+='M'+x.toFixed(3)+' '+y.toFixed(3)+'h.001';if(x+r>p*n)d+='M'+(x-p*n).toFixed(3)+' '+y.toFixed(3)+'h.001';}el('path',{d,stroke:c,'stroke-width':2*r,'stroke-linecap':'round',fill:'none'},g);return PAT[id]='url(#pt-'+id+')';};
+const deco=(b,z,q,id)=>{if(!q)return;(q.length===6?[[q[0],q[1],q[2],[q[0][0],q[2][1]]],[[q[0][0],q[2][1]],q[3],q[4],q[5]]]:[q]).forEach(r=>b.flat('z',z,r,id,{raw:true,a:1}));};
+/* 구리 선: 마디마다 가는 네모를 만들어 한 덩어리로 묶는다. 좌표와 높이를 1/64 로 맞춰야 한 길로 합쳐진다 */
+const q64=v=>Math.round(v*64)/64,flush=z=>{let d=Math.ceil(z*16+.3)/16;while(d-.02+.02!==d)d+=1/64;return d-.02;};
+const trace=(b,z,L,w,c)=>{const o=[];L.forEach(q=>{for(let i=0;i<q.length-1;i++){const[a,e]=[q[i],q[i+1]],l=Math.hypot(e[0]-a[0],e[1]-a[1]);if(l<.05)continue;const u=(e[0]-a[0])/l*w/2,v=(e[1]-a[1])/l*w/2;o.push([[a[0]-u+v,a[1]-v-u],[e[0]+u+v,e[1]+v-u],[e[0]+u-v,e[1]+v+u],[a[0]-u-v,a[1]-v+u]].map(p=>p.map(q64)));}});if(o.length)b.flats('z',flush(z),o,c,{gl:0});};
+/* 꺾인 선을 옆으로 d 만큼 나란히 옮긴다 */
+const off=(q,d)=>q.map((p,i)=>{const n=[];[[q[i-1],p],[p,q[i+1]]].forEach(([a,b])=>{if(!a||!b)return;const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;n.push([-(b[1]-a[1])/l,(b[0]-a[0])/l]);});const m=n.length>1?[n[0][0]+n[1][0],n[0][1]+n[1][1]]:n[0],k=n.length>1?2/(m[0]*m[0]+m[1]*m[1]):1;return[p[0]+m[0]*k*d,p[1]+m[1]*k*d];});
+const round=(x0,x1,y0,y1,r,n=5)=>[[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180],[x1-r,y0+r,270]].map(([u,v,a])=>range(n+1,i=>{const t=(a+90*i/n)*RD;return[u+r*Math.cos(t),v+r*Math.sin(t)];}));
+
+/* ── 사진에서 잰 자리(mm) ── */
+const DIE=[[13.9,37.05],[37.25,60.4]],DY=[20.3,51.4],HBMX=[15.4,25.8,38.1,48.5],HBMY=[[9.8,20],[51.7,61.9]];
+const GPU=[13.9,60.4,20.3,51.4],MEM=HBMY.flatMap(([a,c])=>HBMX.map(x=>[x,x+10.2,a,c]));
+const q4=q=>q.map(v=>v*4);
+/* 볼 자리: 1.0mm 간격(A100 에서 빌림). 네 귀퉁이를 조금 비운 대표 배치 */
+const BALL=[],ODD=[],EVEN=[];range(80).forEach(i=>range(73,j=>{if(Math.min(i,79-i)+Math.min(j,72-j)<3)return;const p=[LX/2+(i-39.5)*K,LY/2+(j-36)*K];BALL.push(p);((i+j)%2?ODD:EVEN).push(p);}));
+/* 칩에서 좌우로 빠지는 신호: 한쪽에 18쌍씩. dy 만큼 비켜 45도로 퍼진다 */
+const fan=(s,e)=>range(18,i=>{const y=22+i*1.68+s,ye=10.2+i*3.03+e,d=Math.abs(ye-y),x=Math.min(73,Math.max(62+d+.8,65.6+(i*5%4)*2.4));return[[58.6,y],[62,y],[62+d,ye],[x,ye]];});
+const both=F=>F.concat(F.map(q=>q.map(p=>[74.3-p[0],p[1]])));
+const RXP=both(fan(0,0)),TXP=both(fan(.84,1.5)),pairs=(b,z,F,w,c)=>trace(b,z,F.flatMap(q=>{const r=q.map(q4);return[off(r,.72),off(r,-.72)];}),w,c),ends=F=>F.flatMap(q=>{const a=q[q.length-1],s=a[0]>37?1:-1;return[[a[0]*4+s*1.2,a[1]*4-1.7],[a[0]*4+s*1.2,a[1]*4+1.7]];}),starts=F=>F.flatMap(q=>[[q[0][0]*4,q[0][1]*4-.72],[q[0][0]*4,q[0][1]*4+.72]]),guard=F=>F.flatMap(q=>{const a=q[q.length-1],s=a[0]>37?1:-1;return[[a[0]*4+s*4.6,a[1]*4],[a[0]*4-s*2.4,a[1]*4-4.4],[a[0]*4-s*2.4,a[1]*4+4.4]];});
+/* ── 그리기 ── 장마다 절연 필름 한 겹과 그 위의 구리 한 겹 */
+const two=f=>({asm:b=>f(b,0),ex:b=>f(b,1)}),FK=.62;
+const film=(b,k,x,c=COL.abf)=>{const z0=zb(k,x),z1=zt(k,x);b.prism('z',out(cut(k,x)),z0,z0+(z1-z0)*FK,c,x?{g:0}:{e:false,g:0});};
+const bare=(b,k,x)=>b.prism('z',out(cut(k,x)),zb(k,x),zt(k,x),COL.abf,x?{}:{e:false});
+const metal=(b,k,x,c)=>{const z0=zb(k,x),z1=zt(k,x);b.prism('z',out(cut(k,x),1.6),z0+(z1-z0)*FK,z1,c,{e:false,g:0});};
+const hole=(b,k,x,c)=>deco(b,zt(k,x)+.03,out(cut(k,x),3),pat('gas'+c,.55*K,.125*K,c));
+/* 위 장에 덮여 보이지 않는 점은 찍지 않는다. 묶음의 맨 위 장은 골랐을 때 다 보이므로 모두 찍는다 */
+const ORD=Object.keys(TH),TOPS=['SRb','T9','S6','S3','SRt'];
+const shown=(k,x)=>{if(x&&TOPS.includes(k))return()=>true;const n=ORD[ORD.indexOf(k)+1];if(!n)return()=>true;const c=cut(n,x)+3,d=x?zt(n,x)-zt(k,x)+4:0;return p=>p[0]>LX-c-d&&p[1]>LY-c-d||d&&(p[0]>LX-d||p[1]>LY-d);};
+const spots=(b,k,x,L,w,c,m=1)=>{const q=keep(L,cut(k,x),m).filter(shown(k,x));if(q.length)b.dots('z',zt(k,x)+.03,q,w,c);};
+const GASG='#9c8a72',GASP='#93592f';
+/* 접지판: 가스 빼는 구멍 무늬, 전원 비아를 비켜 비운 원 */
+const ground2=(b,k,x)=>{metal(b,k,x,COL.gnd);hole(b,k,x,GASG);spots(b,k,x,ODD,2.5,COL.abf);spots(b,k,x,BALL,1.05,COL.pad);};
+const power2=(b,k,x)=>{metal(b,k,x,COL.cu);hole(b,k,x,GASP);spots(b,k,x,EVEN,2.5,COL.abf);spots(b,k,x,BALL,1.05,COL.pad);};
+
+/* ── 볼 자리 ── */
+part('솔더볼 (조립 시 부착)',{ex:b=>b.field('ball',BALL,{z0:1.4,r:.3*K,c:COL.sol})});
+part('하부 솔더 레지스트',two((b,x)=>b.prism('z',out(cut('SRb',x)),zb('SRb',x),zt('SRb',x),COL.sr,x?{}:{e:false})));
+part('볼 패드 (BGA)',two((b,x)=>{const z=zt('SRb',x),L=keep(BALL,cut('SRb',x),1.4);b.dots('z',z,x?L:L.filter(p=>p[0]>LX-10&&p[1]>LY-10),.56*K,COL.cu);}));
+/* ── 아래 빌드업 ── */
+part('하부 절연 필름 7장',two((b,x)=>{bare(b,'T9',x);['T10','T11','T12','T13','T14','T15'].forEach(k=>film(b,k,x));}));
+part('하부 접지판 L10 · L12 · L14',two((b,x)=>['T10','T12','T14'].forEach(k=>ground2(b,k,x))));
+part('하부 전원판 L11 · L13 · L15',two((b,x)=>['T11','T13','T15'].forEach(k=>power2(b,k,x))));
+part('볼 접속 비아',two((b,x)=>{spots(b,'T9',x,BALL,.95,COL.pad);}));
+/* ── 코어 ── */
+part('코어 판',two((b,x)=>{const c=cut('CORE',x),z0=zb('CORE',x),z1=zt('CORE',x),n=8,s=(z1-z0)/n;b.prism('z',out(c),z0,z1,COL.core,{});
+ const ply=(ax,a,u0,u1)=>b.flats(ax,a,range(n,i=>rc(u0,u1,z0+(i+.36)*s,z0+(i+.64)*s)),'#efe6cb',{gl:0});ply('x',LX,0,LY-c);ply('y',LY,0,LX-c);ply('x',LX-c,LY-c,LY);ply('y',LY-c,LX-c,LX);}));
+part('관통홀 (PTH)',two((b,x)=>{const c=cut('CORE',x),z0=zb('CORE',x),z1=zt('CORE',x),W=[['y',LY-c,range(80,i=>LX/2+(i-39.5)*K).filter(v=>v>LX-c+.7&&v<LX-.8)],['x',LX-c,range(73,j=>LY/2+(j-36)*K).filter(v=>v>LY-c+.7&&v<LY-.8)]];W.forEach(([ax,a,L])=>{b.flats(ax,a+.02,L.map(v=>rc(v-.125*K,v+.125*K,z0,z1)),COL.wire,{gl:0});b.flats(ax,a+.05,L.map(v=>rc(v-.07*K,v+.07*K,z0,z1)),COL.plug,{gl:0});});
+ const r=keep(BALL,cut('CORE',x),1.2).filter(p=>p[0]>LX-cut('L8',x)+.6&&p[1]>LY-cut('L8',x)+.6);if(r.length){b.dots('z',z1+.02,r,1.25,COL.wire);b.dots('z',z1+.04,r,.7,COL.plug);}}));
+part('코어 양면 구리 L8 · L9',two((b,x)=>{const z=zt('CORE',x),h=x?1.2:.12,c=cut('L8',x);b.prism('z',out(c,1.6),z,z+h,COL.gnd,x?{g:0}:{e:false,g:0});const zz=z+h+.02,on=p=>x||p[0]>LX-58&&p[1]>LY-58;deco(b,zz,out(c,3),pat('gas'+GASG,.55*K,.125*K,GASG));const o=keep(ODD,c,1.6).filter(on),a=keep(BALL,c,1.4).filter(on);b.dots('z',zz+.02,o,2.9,COL.core);b.dots('z',zz+.04,a,1.9,COL.wire);b.dots('z',zz+.06,a,1.4,COL.pad);
+ const zc=zb('CORE',x),C=cut('CORE',x),t=x?1.2:.12;[['x',LX-C,LY-C+.2,LY-1.6],['y',LY-C,LX-C+.2,LX-1.6]].forEach(([ax,p,u,v])=>b.rect(ax,p+.07,u,v,zc,zc+t,COL.gnd));}));
+/* ── 위 전원층 ── 전압마다 구리를 따로 끊는다(대표 배치) */
+const RAIL=[['cu',[12.6,61.7,19.2,52.5]],['hbm',[12.6,36.6,2,18.4]],['hbm',[37.6,61.7,2,18.4]],['hbm',[12.6,36.6,53.3,68]],['hbm',[37.6,61.7,53.3,68]],['io',[1,11.8,2,68]],['io',[62.5,75,2,68]]];
+part('전원판 L6',two((b,x)=>{const k='S6',c=cut(k,x),z=zt(k,x);RAIL.forEach(([n,q])=>{const p=less(q4(q),c+1.6);if(p){b.flat('z',z,p,COL[n],{ec:'#6b4a33',e:true,eo:.45,ew:.4});deco(b,z+.03,p,pat('gas'+(n==='cu'?GASP:GASG),.55*K,.125*K,n==='cu'?GASP:GASG));}});spots(b,k,x,EVEN,2.5,COL.abf);}));
+part('접지판 L7',two((b,x)=>ground2(b,'S7',x)));
+part('전원층 절연 필름 2장',two((b,x)=>{film(b,'S7',x);film(b,'S6',x);}));
+part('층간 비아',two((b,x)=>{spots(b,'S6',x,BALL,1.05,COL.pad);}));
+/* ── 위 신호층 ── */
+/* 벗긴 귀퉁이에 걸린 선은 거기서 끊는다 */
+const clipOut=(q,c)=>{const o=[];let cur=null;const u=LX-c,v=LY-c;for(let i=0;i<q.length-1;i++){const a=q[i],e=q[i+1],t=[0,1];[[u,0],[v,1]].forEach(([w,j])=>{const k=(w-a[j])/(e[j]-a[j]);if(k>0&&k<1)t.push(k);});t.sort((m,n)=>m-n);for(let j=0;j<t.length-1;j++){const f=k=>[a[0]+(e[0]-a[0])*k,a[1]+(e[1]-a[1])*k],m=f((t[j]+t[j+1])/2),r=f(t[j+1]);if(!(m[0]>u&&m[1]>v)){if(cur)cur.push(r);else o.push(cur=[f(t[j]),r]);}else cur=null;}}return o;};
+const VIAP=['via',2.2,.3,COL.pad,0];
+const sig=(b,k,x,F)=>{const z=zt(k,x),c=cut(k,x);trace(b,z-.03,F.flatMap(q=>{const r=q.map(q4);return[off(r,.72),off(r,-.72)];}).flatMap(q=>clipOut(q,c)),.5,COL.wire);spots(b,k,x,guard(F),1.1,COL.gnd);spots(b,k,x,ends(F).concat(starts(F)),1.7,COL.wire);spots(b,k,x,ends(F),.8,COL.pad);};
+/* 칩 밑은 전원과 접지가 곧게 오르는 비아 숲이다 */
+const forest=(b,k,x)=>[GPU].concat(MEM).forEach(q=>deco(b,zt(k,x)+.02,less([q[0]*4+(q===GPU?3:0),q[1]*4-(q===GPU?3:0),q[2]*4,q[3]*4],cut(k,x)),pat(...VIAP)));
+part('수신 신호선 36쌍 L3',two((b,x)=>{sig(b,'S3',x,RXP);}));
+part('송신 신호선 36쌍 L5',two((b,x)=>{sig(b,'S5',x,TXP);}));
+/* 신호가 지나지 않는 위아래 자리는 접지 구리로 메운다 */
+const fill=(b,k,x)=>[[1,75,.6,8.4],[1,75,61.9,69.4],[12.6,36.6,8.8,18.8],[37.6,61.7,8.8,18.8],[12.6,36.6,53.2,61.5],[37.6,61.7,53.2,61.5]].forEach(q=>{const p=less(q4(q),cut(k,x)+1.6);if(p){b.flat('z',zt(k,x)-.01,p,COL.gnd,{ec:'#6b4a33',e:true,eo:.35,ew:.35});deco(b,zt(k,x)+.01,p,pat('gas'+GASG,.55*K,.125*K,GASG));}});
+part('접지판 L4와 접지 채움',two((b,x)=>{ground2(b,'S4',x);fill(b,'S3',x);fill(b,'S5',x);}));
+part('신호층 절연 필름 3장',two((b,x)=>['S5','S4','S3'].forEach(k=>film(b,k,x))));
+part('칩 하부 전원·접지 비아',two((b,x)=>{forest(b,'S5',x);forest(b,'S3',x);}));
+/* ── 윗면 ── */
+part('외층 구리 L1 · L2와 절연 필름 2장',two((b,x)=>{film(b,'S2',x);ground2(b,'S2',x);film(b,'S1',x);metal(b,'S1',x,COL.gnd);hole(b,'S1',x,GASG);}));
+part('상부 솔더 레지스트',two((b,x)=>b.prism('z',out(cut('SRt',x)),zb('SRt',x),zt('SRt',x),COL.sr,x?{}:{e:false})));
+const TOP=x=>zt('SRt',x);
+part('범프 자리 (C4)',two((b,x)=>{const z=TOP(x),c=cut('SRt',x);DIE.forEach(([a,e])=>deco(b,z,less(q4([a+.25,e-.25,DY[0]+.25,DY[1]-.25]),c),pat('c4a',.18*K,.05*K,'#e6e9ec')));MEM.forEach(q=>deco(b,z,less(q4([q[0]+.2,q[1]-.2,q[2]+.2,q[3]-.2]),c),pat('c4b',.3*K,.08*K,'#e6e9ec')));}));
+part('칩 실장 자리 (윤곽)',two((b,x)=>{const z=TOP(x)+.03,c=cut('SRt',x),L=[[12.8,62.2,7.8,63.9]].concat(DIE.map(d=>[...d,...DY]),MEM).flatMap(q=>{const r=rc(...q4(q));return clipOut(r.concat([r[0]]),c);});trace(b,z,L,.42,COL.line);}));
+/* 커패시터 자리: 사진에서 보이는 네 귀퉁이와 왼쪽 줄 */
+const C05=[[8.8,7.5],[10.2,7.5],[8.8,60.1],[10.2,60.1]].flatMap(([x,y])=>range(6,i=>[x,y+i*1.02])).concat([[9.3,34.4],[9.3,36.9],[63.9,7.4],[63.9,8.5],[63.5,63.9],[64.9,63.9]]),C03=range(36,i=>[10.75,17.5+i]);
+part('커패시터 (MLCC) 66개',two((b,x)=>{const z=TOP(x),c=cut('SRt',x),k=(L,l,w,h)=>{const q=keep(L.map(p=>[p[0]*4,p[1]*4]),c,3);b.flats('z',z,q.map(p=>rc(p[0]-l/2-.7,p[0]+l/2+.7,p[1]-w/2-.25,p[1]+w/2+.25)),COL.pad,{gl:0});q.forEach(p=>b.cap(p[0],p[1],z+.05,l,w,h,{c:COL.cap}));};k(C05,K,K/2,K/2);k(C03,.6*K,.3*K,.3*K);}));
+/* 사진의 네 귀퉁이 가까이에 보이는 밝은 점 셋을 표시로 보았다. 끈에 가린 오른쪽 아래는 맞은편에 맞춘 자리(추정) */
+part('정렬 표시 (피듀셜) 4개',two((b,x)=>{const z=TOP(x),on=keep([[8.2,14.8],[64.6,11.4],[8.2,58.4],[64.6,58.4]].map(q4),cut('SRt',x),4);on.forEach(p=>{b.disc('z',z,p[0],p[1],2.7,COL.abf,{n:20});b.disc('z',z+.03,p[0],p[1],1.5,COL.pad,{n:16});});}));
+/* ── 보강 틀 ── 폭은 좌우 7.7, 위아래 4.1mm(사진 눈금으로 7.2, 3.8). 두께 1.0mm 는 대표 배치 */
+const FI=[28.8,275.2,15.2,264.8],ringP2=(c,i)=>{const O=round(i,LX-i,i,LY-i,8-i),I=round(FI[0]-i,FI[1]+i,FI[2]-i,FI[3]+i,12);if(c<.5)return[O.flat(),[I.flat()]];const u=LX-c,v=LY-c;return[[[LX-i,v],...O[3].slice().reverse(),...O[2].slice().reverse(),...O[1].slice().reverse(),[u,LY-i],[u,FI[3]+i],...I[1],...I[2],...I[3],[FI[1]+i,v]],null];};
+const frame=(b,c,i,z0,z1,col,o)=>{const[p,h]=ringP2(c,i);b.prism('z',p,z0,z1,col,Object.assign({},o,h?{holes:h}:{}));};
+part('보강 틀 (스티프너)',{ex:b=>frame(b,0,0,192.6,192.6+K,COL.frame,{m:1}),asm:b=>frame(b,123,0,ZT+.1*K,ZT+1.1*K,COL.frame,{m:1})});
+part('접착제',{ex:b=>frame(b,0,1.2,191.8,192.6,COL.glue,{e:false}),asm:b=>frame(b,123,1.2,ZT,ZT+.1*K,COL.glue,{e:false})});
+ground(0,LX,0,LY,0);
+/* ── 상세도 ── L 면(y=D)이 자른 면이다. 뒤에 있는 것부터 그린다 */
+const NS={stroke:'none'},HOT='#e0341b',COOL='#4f86c4',EC={stroke:'#7d4216','stroke-width':.4},CUS='#b9682c',AIR='#f4f2ec',GH='#e4e8eb';
+const strip=(q,t)=>{const L=q.length,N=q.map((p,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(L-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[-(b[1]-a[1])/l*t/2,(b[0]-a[0])/l*t/2];});return q.map((p,i)=>[p[0]+N[i][0],p[1]+N[i][1]]).concat(q.map((p,i)=>[p[0]-N[i][0],p[1]-N[i][1]]).reverse());};
+const curve=(q,n=8)=>{const o=[];for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],c=q[i+1],d=q[Math.min(q.length-1,i+2)];for(let k=0;k<n;k++){const t=k/n,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);o.push([f(0),f(1)]);}}o.push(q[q.length-1]);return o;};
+const FY=(A,y,u0,u1,z0,z1,f,o)=>A.poly([A.Q(u0,y,z0),A.Q(u1,y,z0),A.Q(u1,y,z1),A.Q(u0,y,z1)],f,o),FYP=(A,y,p,f,o)=>A.poly(p.map(q=>A.Q(q[0],y,q[1])),f,o),FX=(A,x,v0,v1,z0,z1,f,o)=>A.poly([A.Q(x,v0,z0),A.Q(x,v1,z0),A.Q(x,v1,z1),A.Q(x,v0,z1)],f,o);
+const line=(A,p,c,w,o)=>A.poly(p.concat(p.slice(1,-1).reverse()),'none',Object.assign({stroke:c,'stroke-width':w||1,'stroke-linejoin':'round','stroke-linecap':'round',fill:'none'},o||{}));
+/* A.wire 와 같은 둥근 선을 아무 방향으로나 긋는다 */
+const wire3=(A,q,w,c)=>[[w+1.1,'#23262b',.6,0],[w,c,1,0],[w*.36,shade(c,1.32),.85,w*.16]].forEach(([k,f,o,d])=>line(A,q.map(p=>{const v=A.Q(...p);return[v[0]-d,v[1]-d];}),f,k,{'stroke-opacity':o}));
+/* 윗면 위의 화살표 */
+const topArrow=(A,p,z,c,w)=>arrowP(A,p.map(a=>A.Q(a[0],a[1],z)),c,w||2);
+/* 위에서 본 도형(q)에 두께를 준 덩어리: 보는 쪽 옆면과 윗면 */
+const slab=(A,q,z0,z1,c,o)=>{let ar=0;q.forEach((a,i)=>{const b=q[(i+1)%q.length];ar+=a[0]*b[1]-b[0]*a[1];});const p=ar<0?q.slice().reverse():q;p.map((a,i)=>[a,p[(i+1)%p.length]]).filter(([a,b])=>(b[1]-a[1])-(b[0]-a[0])>.01).sort((m,n)=>m[0][0]+m[0][1]+m[1][0]+m[1][1]-n[0][0]-n[0][1]-n[1][0]-n[1][1]).forEach(([a,b])=>{const nx=b[1]-a[1],ny=-(b[0]-a[0]);A.poly([A.Q(...a,z0),A.Q(...b,z0),A.Q(...b,z1),A.Q(...a,z1)],shade(c,ny>nx?.92:.76),NS);});A.poly(p.map(a=>A.Q(...a,z1)),lit(c,[0,0,1],.35),Object.assign({stroke:'#5e3f27','stroke-width':.4},o||{}));};
+/* 유리 직물 한 겹: 자른 실 다발과 그 사이를 오르내리는 실. z 가운데, h 두께, p 실 간격 */
+const glass=(A,z,h,u0,u1,p0,y)=>{const Y=y==null?A.D:y,n=Math.max(1,Math.round((u1-u0)/p0)),p=(u1-u0)/n,q=[];for(let i=0;i<=n*2;i++)q.push([u0+i*p/2,z+(i%2?0:(i/2%2?1:-1)*h*.36)]);const F=(P0,f,o)=>A.poly(P0.map(a=>A.Q(a[0],Y,a[1])),f,o);
+ F(strip(curve(q,6),h*.24).map(p=>[Math.max(u0,Math.min(u1,p[0])),p[1]]),'#f4eed8',{stroke:'rgba(110,90,40,.45)','stroke-width':.4});for(let i=0;i<=n;i++){const cx=u0+i*p,cz=z-(i%2?1:-1)*h*.16,w=Math.min(p*.4,i&&i<n?1e9:p*.4),e=range(20,k=>{const a=k/20*2*Math.PI;return[Math.max(u0,Math.min(u1,cx+w*Math.cos(a))),cz+h*.17*Math.sin(a)];});F(e,'#efe6c6',{stroke:'rgba(110,90,40,.55)','stroke-width':.45});}};
+
+const shade2=(h,k)=>{const n=parseInt(h.slice(1),16),f=c=>Math.max(0,Math.min(255,Math.round(c*k))).toString(16).padStart(2,'0');return'#'+f(n>>16)+f(n>>8&255)+f(n&255);};
+/* 구멍 바닥에서 보이는 자리: 두께 t 만큼 내려간 원과 위쪽 테두리가 겹치는 데 */
+const clipDisk=(c,x,y,r,t=5)=>c.map(v=>{let a=v[0]+t-x,b=v[1]+t-y;const l=Math.hypot(a,b);if(l>r){a*=r/l;b*=r/l;}return[x+a,y+b];});
+/* 옆면(x 가 같은 면)에 보이는 유리 직물 */
+const glassR=(A,x,z,h,v0,v1,p0)=>{const n=Math.max(1,Math.round((v1-v0)/p0)),p=(v1-v0)/n,q=[],lim=a=>[Math.max(v0,Math.min(v1,a[0])),a[1]],F=(P0,f,o)=>A.poly(P0.map(a=>A.Q(x,a[0],a[1])),f,o);for(let i=0;i<=n*2;i++)q.push([v0+i*p/2,z+(i%2?0:(i/2%2?1:-1)*h*.36)]);F(strip(curve(q,6),h*.24).map(lim),'#ddd3b4',{stroke:'rgba(90,74,34,.5)','stroke-width':.4});for(let i=0;i<=n;i++)F(range(20,k=>{const a=k/20*2*Math.PI;return lim([v0+i*p+p*.4*Math.cos(a),z-(i%2?1:-1)*h*.16+h*.17*Math.sin(a)]);}),'#d3c8a4',{stroke:'rgba(90,74,34,.55)','stroke-width':.45});};
+/* 윗면: 바탕색에 빛의 결을 겹친다 */
+const topf=(A,q,z,c,o)=>{const P=q.map(p=>A.Q(p[0],p[1],z));A.poly(P,c,o||NS);A.poly(P,'url(#gT)',NS);};
+const RF2=(A,x,v0,v1,z0,z1)=>FX(A,x,v0,v1,z0,z1,'#a9afb6',{stroke:'#767d86','stroke-width':.4}),ballFill2=()=>'url(#gs)';
+/* 앞면에서 반으로 잘린 둥근 덩어리: 뒤쪽 반의 겉모습을 먼저 그리고 그 위에 자른 면을 얹는다. prof = [반지름, 높이]… */
+const halfRev=(A,x,y,prof,c,face)=>{const P=[];prof.forEach(([r,z])=>range(17,k=>{const t=Math.PI+k/16*Math.PI;P.push(A.Q(x+r*Math.cos(t),y+r*Math.sin(t),z));}));const h=hull(P);A.poly(h,shade2(c,.86),{stroke:'#767d86','stroke-width':.5});A.poly(h,'url(#gC)',NS);FYP(A,y,prof.map(([r,z])=>[x+r,z]).concat(prof.slice().reverse().map(([r,z])=>[x-r,z])),face||c,{stroke:'#767d86','stroke-width':.5});};
+const barP=(z0,z1,r,rm)=>range(15,k=>{const t=k/14;return[r+(rm-r)*Math.sin(Math.PI*t),z0+(z1-z0)*t];}),domeP=(r,h,z)=>range(12,k=>{const t=k/11*Math.PI/2;return[r*Math.cos(t),z+h*Math.sin(t)];});
+/* 앞면에서 반으로 잘린 빈 구멍: 뒤쪽 벽이 보인다. 왼쪽이 어둡고 오른쪽이 밝아야 오목하게 읽힌다 */
+const boreT=(A,x,r1,r0,z0,z1,c)=>{for(let i=0;i<12;i++){const u=-1+i/6,v=Math.min(1,-1+(i+1)/6+.03);LP(A,[[x+u*r0,z0],[x+v*r0,z0],[x+v*r1,z1],[x+u*r1,z1]],shade2(c,.56+.036*i),NS);}};
+/* 자주 쓰는 도형: 앞면의 네모(L), 옆면의 네모(R)를 같은 재질로. 양 끝을 다르게 자를 수 있다 */
+const band=(A,z0,z1,c,y0=0)=>{LF(A,0,A.W,z0,z1,c,NS);RF(A,y0,A.D,z0,z1,shade(c,.8),NS);};
+const barrel=(cx,z0,z1,r,rm)=>range(21,k=>{const t=k/20,z=z0+(z1-z0)*t;return[cx+r+(rm-r)*Math.sin(Math.PI*t),z];}).concat(range(21,k=>{const t=1-k/20,z=z0+(z1-z0)*t;return[cx-r-(rm-r)*Math.sin(Math.PI*t),z];}));
+const tap=(x,a,b,z0,z1)=>[[x-b,z0],[x+b,z0],[x+a,z1],[x-a,z1]];
+const dim=(A,p,q,c='#1e1e1e')=>{line(A,[p,q],c,.9);const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,n=[-(q[1]-p[1])/l*3.4,(q[0]-p[0])/l*3.4];[p,q].forEach(v=>line(A,[[v[0]-n[0],v[1]-n[1]],[v[0]+n[0],v[1]+n[1]]],c,.9));};
+
+/* 1mm = 56칸. 위아래가 거울 꼴인 열여섯 층 */
+detail('sec',A=>{const W=A.W,D=A.D,k=56,B0=1.4,C0=B0+7*.041*k,C1=C0+1.4*k,T1=C1+7*.041*k,H=T1+1.4,s=.041*k,X=[45,101,157];
+ [[17,1],[D-16,0]].forEach(([y])=>X.forEach(x=>A.ball(x,y,-11,16.5,GH)));
+ A.strata(0,W,0,D,[[0,B0,COL.sr],[B0,C0,COL.abf],[C0,C1,COL.core],[C1,T1,COL.abf],[T1,H,COL.sr]]);
+ range(6,i=>glass(A,C0+7+i*13.2,11,0,W,24));
+ const KD='GGSGSPG',KB='GPGPGP';range(7,i=>{const z=T1-i*s,c=KD[i];if(c==='S'){range(3,j=>[0,3.6].forEach(d=>{if(![0,1,2].some(q=>Math.abs(8+j*66+d-X[q])<9))LF(A,8+j*66+d,10+j*66+d,z-1,z,CUS,NS);}));RF(A,8,10,z-1,z,CUS,NS);RF(A,12,14,z-1,z,CUS,NS);RF(A,40,42,z-1,z,CUS,NS);}else band(A,z-.95,z,c==='P'?COL.cu:COL.gnd);});
+ range(6,i=>band(A,C0-(i+1)*s,C0-(i+1)*s+.95,KB[i]==='P'?COL.cu:COL.gnd));band(A,C1-.2,C1+1.6,COL.gnd);band(A,C0-1.6,C0+.2,COL.gnd);
+ X.forEach((x,i)=>{LF(A,x-11,x+11,C1-.3,C1+1.8,i===1?COL.gnd:COL.abf,NS);LF(A,x-7,x+7,C0-1.6,C1+1.6,CUS,EC);LF(A,x-5.3,x+5.3,C0,C1,COL.plug,NS);range(7,j=>{const z=C1+j*s;LP(A,tap(x,1.6,1.1,z,z+s),CUS,NS);LF(A,x-2.6,x+2.6,z+s-1,z+s,CUS,NS);LP(A,tap(x,1.1,1.6,C0-(j+1)*s,C0-j*s),CUS,NS);});LF(A,x-14,x+14,B0-.6,B0+1,CUS,NS);});
+ [16,40].forEach(y=>range(20,i=>A.ball(12+i*10,y,H+2.4,2.9,'#d3d7db')));range(20,i=>{LF(A,10+i*10,14+i*10,T1-.9,T1+.2,CUS,NS);A.ball(12+i*10,D-1,H+2.4,2.9,'#d3d7db');});
+ dim(A,A.Q(W+7,D,C0),A.Q(W+7,D,C1));
+ A.call(A.F('L',32,H+3.2),'범프 자리','칩 쪽 간격 0.18mm');A.call(A.F('L',14,T1-9),'상부 빌드업 7층','한 층이 약 0.041mm');A.call(A.F('L',73,C1-26),'코어','두께 약 1.4mm. 전체 약 2.0mm의 70%');A.call(A.F('L',X[0],C0+20),'관통홀','코어 위아래를 잇는 구리 관');
+ A.call(A.F('L',W-22,C1+.8),'코어 양면 구리','L8과 L9, 두 층');A.call(A.F('L',W-10,C0-9),'하부 빌드업 7층','위와 대칭이 되게 같은 수로 쌓음');A.call(A.Q(X[0]-3,D-16,-20),'솔더볼 자리','메인보드 쪽 간격 약 1.0mm');});
+
+/* 필름 속: 유리 직물이 없고 둥근 알갱이가 촘촘하다 */
+detail('abf',A=>{const W=A.W,D=A.D,z0=16,zc=42,H=92,cu=[[26,70],[112,176]],inCu=(u,z)=>z<zc+2&&(z<z0+1||cu.some(q=>u>q[0]-2.5&&u<q[1]+2.5));
+ A.strata(0,W,0,D,[[0,H,COL.abf]]);band(A,0,z0,shade2(COL.abf,.9));
+ A.dots('L',2,W-2,z0+3,H-3,620,1.7,'#f2ecdf',5,(u,z)=>!inCu(u,z));A.dots('R',2,D-2,z0+3,H-3,190,1.7,'#e2dccf',9);A.dots('L',2,W-2,1.5,z0-2,120,1.4,'#ece5d6',15);
+ cu.forEach(([a,b])=>LP(A,[[a,z0],[b,z0],[b-2,zc],[a+2,zc]],CUS,EC));RF(A,12,30,z0,zc,shade(CUS,.8),EC);
+ /* 앞쪽 절반만 구리를 입힌 윗면 */
+ const R=rng(17),pr=[];for(let x=0;x<=118;x+=3)pr.push([x,H+(R()-.5)*3.6]);
+ A.poly([A.Q(118,0,H),A.Q(118,D,H),A.Q(118,D,H+20),A.Q(118,0,H+20)],shade(CUS,.75),EC);topf(A,rc(0,118,0,D),H+20,COL.cu,EC);LP(A,[[0,H+20],[118,H+20]].concat(pr.slice().reverse()),CUS,NS);
+ range(150,i=>{const x=122+R()*(W-125),y=3+R()*(D-6),p=A.Q(x,y,H+.3);el('ellipse',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),rx:(1+R()*1.5).toFixed(1),ry:(.6+R()*.7).toFixed(1),fill:R()<.5?'#8c8475':'#cfc7b8'},A.g);});
+ A.call(A.F('L',107,76),'절연 수지','에폭시 계열. 열을 받으면 흘러 틈을 메우고 굳음');A.call(A.F('L',14,73),'무기 충전재','수지보다 열에 덜 늘어나 두께와 크기를 붙잡음');A.call(A.F('L',34,H+10),'도금 구리','다음 층의 배선이 되는 부분');A.call(A.F('L',60,H+.2),'거친 접착면','구리가 파고들어 붙는 미세한 요철');
+ A.call(A.F('L',146,30),'하부 배선','필름이 눌리며 옆까지 감쌈');A.call(A.Q(166,D-12,H),'필름 표면','유리섬유가 없어 레이저 구멍이 고르게 뚫림');A.call(A.F('R',12,74),'한 층 두께','구리까지 약 0.041mm');});
+
+/* 레이저 구멍: 왼쪽에서 오른쪽으로 네 단계 */
+detail('laser',A=>{const W=A.W,D=A.D,w=52,g=7,H=62,P=[16,25];
+ range(4,i=>{const a=i*(w+g),b=a+w,x=(a+b)/2;A.strata(a,b,0,D,[[0,H,COL.abf]]);A.dots('L',a+2,b-2,27,H-3,46,1,'#f2ecdf',30+i,(u,z)=>!(i&&Math.abs(u-x)<17));LF(A,x-20,x+20,P[0],P[1],CUS,EC);
+  if(i){const q=tap(x,15,11,P[1],H);if(i<3){if(i===1)A.disk(x,D,H+.2,15,'#6f685c',true,NS);if(i===1){boreT(A,x,15,11,P[1],H,'#c2b9a8');LP(A,q,'none',EC);}else{LP(A,q,CUS,EC);boreT(A,x,12.4,8.6,P[1]+2.6,H+.3,'#d58a55');}}}
+  if(i===1){const t=A.F('L',x,H+56),e=A.F('L',x,P[1]+1);A.poly([[e[0]-5,e[1]-3],[e[0]+5,e[1]+3],[t[0]+12,t[1]],[t[0]-12,t[1]]],'#e0341b',{'fill-opacity':.2,stroke:'none'});el('ellipse',{cx:t[0],cy:t[1],rx:12,ry:4,fill:'#f3b5a9',stroke:'#e0341b','stroke-width':.5},A.g);line(A,[t,e],HOT,1.6);}
+  if(i===2){const R=range(25,k=>{const t=k/24*Math.PI;return[x+15*Math.cos(t),D-15*Math.sin(t)];}),T=[[a,0],[b,0],[b,D]].concat(R,[[a,D]]);A.poly([A.Q(b,0,H),A.Q(b,D,H),A.Q(b,D,H+1.8),A.Q(b,0,H+1.8)],shade(CUS,.75),NS);A.poly(R.map(p=>A.Q(p[0],p[1],H+1.8)),shade2(CUS,.62),NS);A.poly(T.map(p=>A.Q(p[0],p[1],H+1.8)),COL.cu,NS);LF(A,a,x-15,H,H+1.8,CUS,NS);LF(A,x+15,b,H,H+1.8,CUS,NS);}
+  if(i===3){const r=21,z=H+13;const s=range(25,k=>{const t=k/24*Math.PI;return[x+r*Math.cos(t),D-r*Math.sin(t)];});LP(A,tap(x,15,11,P[1]-.3,H+.4),CUS,EC);LF(A,x-r,x+r,H,z,CUS,EC);A.poly(s.map(p=>A.Q(...p,z)),COL.cu,EC);}});
+ A.call(A.F('L',10,46),'절연 필름','첫째, 구리 패드 위에 덮어 굳힘');A.call(A.F('L',36,20.5),'하부 패드','지름 80µm. 레이저가 구리에서 멈춤');A.call(A.F('L',w+g+26,H+34),'레이저','둘째, 한 자리씩 태워 구멍을 냄');A.call(A.F('L',w+g+26,40),'레이저 구멍','지름 50µm. 아래로 갈수록 좁음');A.call(A.F('L',2*(w+g)+26-11.3,40),'씨앗 구리 (시드층)','셋째, 전기가 통하게 벽까지 입힘');A.call(A.F('L',3*(w+g)+26,42),'구리 충전 비아','넷째, 속을 채워 그 위에 또 쌓음');A.call(A.F('L',3*(w+g)+12,H+6),'상부 패드','비아와 한 번에 도금함');});
+
+/* 선을 도금으로 세우는 차례. 1µm = 1.2칸 */
+detail('sap',A=>{const W=A.W,D=A.D,w=52,g=7,H=30,RS='#8f97ad';
+ range(4,i=>{const a=i*(w+g),b=a+w,L=[a+9,a+34.2];A.strata(a,b,0,D,[[0,H,COL.abf]]);A.dots('L',a+2,b-2,2,H-2,36,1,'#f2ecdf',40+i);
+  const bar=(x0,x1,z0,z1,c,o)=>{A.poly([A.Q(x1,0,z0),A.Q(x1,D,z0),A.Q(x1,D,z1),A.Q(x1,0,z1)],shade(c,.76),o||NS);A.trect(x0,x1,0,D,z1,c===CUS?COL.cu:lit(c,[0,0,1],.3),o||NS);LF(A,x0,x1,z0,z1,c,o||NS);};
+  if(i<3)bar(a,b,H,H+1.6,CUS);if(i===3)L.forEach(x=>bar(x,x+10.8,H,H+1.6,CUS));
+  const gaps=[[a,L[0]],[L[0]+10.8,L[1]],[L[1]+10.8,b]],all=[];if(i===1||i===2)gaps.forEach(q=>all.push([q[0],q[1],H+1.6,H+31,RS]));if(i>=2)L.forEach(x=>all.push([x,x+10.8,H+1.6,H+19.6,CUS]));all.sort((p,q)=>p[0]-q[0]).forEach(q=>bar(q[0],q[1],q[2],q[3],q[4],{stroke:q[4]===CUS?'#7d4216':'#5d6478','stroke-width':.4}));});
+ const t=3*(w+g);dim(A,A.F('L',t+34.2,H+25),A.F('L',t+45,H+25));dim(A,A.F('L',t+19.8,H+33),A.F('L',t+34.2,H+33));
+ A.call(A.F('L',14,H+.8),'씨앗 구리 (시드층)','첫째, 도금 전류가 흐를 얇은 막을 입힘');A.call(A.F('L',w+g+27,H+20),'감광막','둘째, 빛으로 무늬를 내 배선 자리만 비움');A.call(A.F('L',2*(w+g)+14.4,H+10),'도금 구리','셋째, 비운 자리를 바닥부터 채움');A.call(A.F('L',t+39.6,H+12),'완성 배선','넷째, 막을 벗기고 남은 구리');A.call(A.F('L',t+39.6,H+25),'배선 폭 9µm','삼성전기의 양산 규격');A.call(A.F('L',t+27,H+33),'배선 간격 12µm','좁을수록 한 층에 더 많이 놓음');A.call(A.F('L',t+27,H-.6),'시드층 제거부','씨앗 구리를 녹여 이웃 배선과 끊음');});
+
+/* 1µm = 0.55칸으로 두 판을 나란히 */
+detail('trace',A=>{const W=A.W,D=A.D,k=.55,a=100,b=116,MB='#e4dfd0';
+ A.strata(0,a,0,D,[[0,8,COL.gnd],[8,22.4,COL.abf],[22.4,30.6,COL.abf],[30.6,45,COL.abf],[45,53,COL.gnd]]);A.dots('L',2,a-2,10,21,60,.8,'#f2ecdf',3);A.dots('L',2,a-2,33,43,60,.8,'#f2ecdf',4);
+ range(8,i=>LF(A,6+i*11.55,11+i*11.55,22.4,30.6,CUS,NS));range(4,i=>RF(A,7+i*11.55,12+i*11.55,22.4,30.6,shade(CUS,.8),NS));[24,62].forEach(x=>LF(A,x,x+14,45,53,COL.abf,NS));[43].forEach(x=>LF(A,x,x+14,0,8,COL.abf,NS));
+ A.strata(b,W,0,D,[[0,8,COL.gnd],[8,151,MB],[151,159,COL.gnd]]);[24,53,96,130].forEach(z=>glass(A,z,24,b,W,32));LP(A,[[b+8,71],[b+94,71],[b+92.4,79.4],[b+9.6,79.4]],CUS,EC);RF(A,-1,-1,0,0,CUS,NS);
+ dim(A,A.F('L',b+8,88),A.F('L',b+94,88));
+ A.call(A.F('L',31.6,26.5),'기판 미세 배선','폭 9µm, 간격 12µm');A.call(A.F('L',10,38),'빌드업 한 층','구리까지 약 0.041mm');A.call(A.F('L',85,4),'기판 접지판','신호 바로 위아래에 붙여 간섭을 막음');A.call(A.F('L',50,4),'가스 배출 구멍','구리판마다 뚫어 둠');
+ A.call(A.F('L',b+72,75),'메인보드 배선','폭 157µm (메타 스위치 기판 값)');A.call(A.F('L',b+20,112),'메인보드 절연판','두께 0.114mm. 유리섬유 직물이 들어 있음');A.call(A.F('L',b+70,4),'메인보드 접지판','배선의 위아래를 덮은 구리판');});
+
+/* 1mm = 150칸. 범프 간격 0.18, 지름 0.10 이면 틈 0.08 에 9/12µm 선이 셋 들어간다 */
+detail('escape',A=>{const W=A.W,D=A.D,p=27,X=range(6,i=>18+i*p),Y=range(4,j=>D-j*p),H=54,z4=33,z5=12;
+ A.strata(0,W,0,D,[[0,H,COL.abf]]);band(A,z4,z4+3,COL.gnd);X.forEach((x,i)=>{if(i<2)LF(A,x-12,x+12,z4-.2,z4+3.2,COL.abf,NS);});
+ const out1=[];Y.forEach((y,j)=>{X.forEach((x,i)=>{if(i<2)return;const q=5-i;if(!q){out1.push([[x,y],[W,y]]);return;}const u=y-p/2+[0,3.15,0,-3.15][q]*1;out1.push([[x,y],[x+p/2-1.5,u],[W,u]]);});});
+ const L=out1.sort((a,b)=>a[a.length-1][1]-b[b.length-1][1]);L.forEach((q,i)=>slab(A,strip(q,1.5),H,H+1.8,i===9?HOT:CUS,{stroke:'none'}));
+ X.forEach((x,i)=>Y.slice().reverse().forEach((y,j)=>{const f=j===3;A.disk(x,y,H+2,7.5,i<2?COL.gnd:COL.pad,f,{stroke:'#7d4216','stroke-width':.4});}));
+ X.forEach((x,i)=>{LF(A,x-7.5,x+7.5,H-1.2,H+2,i<2?COL.gnd:COL.pad,NS);if(i<2){LP(A,tap(x,3.8,3,z4+3,H-1),CUS,NS);LF(A,x-6,x+6,z4,z4+3,CUS,NS);LP(A,tap(x,3.8,3,z5+3,z4),CUS,NS);LF(A,x-6,x+6,z5,z5+3,CUS,NS);}});LF(A,X[1],W,z5+.4,z5+2.6,CUS,NS);LF(A,X[0],X[0]+7,z5+.4,z5+2.6,CUS,NS);
+ arrow(A,[[X[1]+20,z5+1.5],[W-14,z5+1.5]],HOT,1.6);
+ A.call(A.Q(X[5],Y[1],H+2),'최외곽 범프','막힌 것이 없어 바로 빠져나감');A.call(A.Q(X[5]+1,Y[2]-p/2+3,H+1.8),'범프 사이 배선','0.08mm 틈에 9µm 배선 세 가닥');A.call(A.Q(X[3],Y[3],H+2),'범프 패드','간격 0.18mm, 지름 0.10mm');A.call(A.F('L',X[0],44),'하향 비아','다섯째 줄부터는 길이 없어 아래층으로');A.call(A.F('L',60,z4+1.5),'접지판 L4','두 신호층이 섞이지 않게 가름');A.call(A.F('L',118,z5+1.5),'신호층 L5','안쪽 줄의 신호가 여기서 빠져나감');A.call(A.Q(W-8,Y[1]-p/2,H+1.8),'솔더볼 방향','바깥으로 갈수록 간격을 벌림');});
+/* 1mm = 80칸. 구멍 지름 0.25, 간격 0.55 */
+detail('plane',A=>{const W=A.W,D=A.D,p=44,r=10,za=14,zb1=44,H=49;
+ A.strata(0,W,0,D,[[0,za,COL.abf],[za,za+5,COL.gnd],[za+5,zb1,COL.abf],[zb1,H,COL.gnd]]);
+ A.dots('L',2,W-2,za+7,zb1-2,110,1,'#f2ecdf',6);A.dots('L',2,W-2,2,za-2,60,1,'#f2ecdf',7);
+ const X=range(5,i=>22+i*p),Y=range(3,j=>D-(2-j)*p);range(6,i=>{const x=i*p;LF(A,Math.max(0,x-r),Math.min(W,x+r),za-.2,za+5.2,COL.abf,NS);});
+ const hol=(x,y,f)=>{const q=range(33,k=>{const t=(f?Math.PI+k/32*Math.PI:k/32*2*Math.PI);return[x+r*Math.cos(t),y+r*Math.sin(t)];}),c=range(33,k=>{const t=k/32*2*Math.PI;return[x+r*Math.cos(t),y+r*Math.sin(t)];}),P=v=>A.Q(v[0],Math.min(D,v[1]),H+.2);A.poly(q.map(P),shade2(COL.gnd,.55),NS);A.poly(clipDisk(c,x,y,r).map(P),shade2(COL.abf,.86),NS);line(A,q.map(P),'#6b4a33',.5);};
+ Y.forEach((y,j)=>X.forEach((x,i)=>{if(j===1&&i===3)return;hol(x,y,j===2);}));X.forEach(x=>LF(A,x-r,x+r,zb1-.2,H+.2,COL.abf,NS));
+ /* 신호 비아 하나 */{const x=X[3],y=Y[1];A.disk(x,y,H+.2,13,COL.abf,false,EC);A.cyl(x,y,H,H+20,5,CUS);A.disk(x,y,H+20.1,3.4,shade2(CUS,1.2),false,NS);}
+ [[X[0],D,0],[X[2],D,0]].forEach(([x])=>{const q=[[x-14,za+13],[x-5,zb1-6],[x,H+4],[x,H+30]].map(v=>A.F('L',...v)),u=curve(q,6);line(A,u,COOL,1.5,{'stroke-dasharray':'4 2.5'});const e=u[u.length-1];A.poly([[e[0],e[1]-6],[e[0]-3.4,e[1]+1],[e[0]+3.4,e[1]+1]],COOL,NS);});
+ [[X[1]-6,30,3],[X[1]+5,24,2.2],[X[1]+1,36,2.6]].forEach(([u,z,q])=>LP(A,ringP(u,z,q,18),'#fbfaf6',{stroke:'#6d6556','stroke-width':.5}));
+ dim(A,A.Q(X[1],Y[0],H+.3),A.Q(X[2],Y[0],H+.3));
+ A.call(A.Q(X[1]+22,Y[1]+8,H),'구리판','접지판도 전원판도 같은 구멍을 냄');A.call(A.Q(X[4],Y[1],H),'가스 배출 구멍','지름 0.25mm (인텔 특허 값)');A.call(A.Q(X[1]+p*.5,Y[0],H),'구멍 간격','중심 사이 0.55mm (인텔 특허 값)');A.call(A.F('L',X[0],H+22),'배출 가스','필름을 굳힐 때 나옴');A.call(A.F('L',X[1]+5,24),'잔류 기포','나갈 길이 없으면 부풀어 층이 들뜸');A.call(A.F('L',110,za+2.5),'하부 구리판','구멍을 반 칸 엇갈려 뚫음');A.call(A.Q(X[3],Y[1],H+14),'통과 비아','전압이 다르면 둘레를 비워 닿지 않음');});
+
+/* 전류의 길. 코어의 높이는 줄여 그렸다 */
+detail('pdn',A=>{const W=A.W,D=A.D,z=[10,22,34,46],C0=50,C1=92,T=[98,110,122],H=134,PW=[34,58,82],GN2=[126,150,174];
+ [[52,HOT],[150,COOL]].forEach(([x])=>A.ball(x,D-18,-14,20,GH));
+ A.strata(0,W,0,D,[[0,3,COL.sr],[3,C0,COL.abf],[C0,C1,COL.core],[C1,H-3,COL.abf],[H-3,H,COL.sr]]);[60,75,86].forEach(q=>glass(A,q-2,11,0,W,28));
+ const pl=(q,c,skip)=>{band(A,q,q+4,c);skip.forEach(x=>LF(A,x-8,x+8,q-.2,q+4.2,COL.abf,NS));};pl(z[0],COL.gnd,[40,64]);pl(z[1],COL.cu,[138,162]);pl(C0-3,COL.gnd,PW);pl(C1-1,COL.gnd,PW);pl(T[1]-4,COL.cu,GN2.concat([198]));pl(T[2]-2,COL.gnd,[20,44,68,92,116]);
+ [[40,z[1]+4],[64,z[1]+4]].forEach(([x,q])=>LP(A,tap(x,3,3.6,3,q),CUS,NS));[[138,z[0]+4],[162,z[0]+4]].forEach(([x,q])=>LP(A,tap(x,3,3.6,3,q),CUS,NS));
+ PW.concat(GN2).forEach((x,i)=>{const b=i<3?z[1]+4:z[0]+4,t=i<3?T[1]-4:C1;LF(A,x-7,x+7,C0-3,C1+3,CUS,EC);LF(A,x-4.6,x+4.6,C0,C1,COL.plug,NS);LP(A,tap(x,3,3,b,C0-3),CUS,NS);if(i<3)LP(A,tap(x,3,3,C1+3,t),CUS,NS);else LP(A,tap(x,3,3,C1+3,T[2]-2),CUS,NS);});
+ const bp=range(9,i=>20+i*24);bp.forEach((x,i)=>{LP(A,tap(x,2.8,2.4,i<5?T[1]:T[2]+2,H-3),CUS,NS);LF(A,x-7,x+7,H-4,H+.2,COL.pad,NS);});[20,44].forEach(y=>bp.forEach(x=>A.ball(x,y,H+6,6,'#d3d7db')));bp.forEach(x=>A.ball(x,D-1,H+6,6,'#d3d7db'));LF(A,26,78,1.2,4,CUS,NS);LF(A,124,176,1.2,4,CUS,NS);
+ /* 전류는 구리로만 간다: 볼 패드, 비아, 전원판, 관통홀의 벽 */
+ [[[52,-24],[52,2.6],[40,2.6],[40,z[1]+2],[34,z[1]+2],[34,C0-1.5],[28.2,C0-1.5],[28.2,C1+1.5],[34,C1+1.5],[34,T[1]-2],[20,T[1]-2],[20,H+2]],[[52,2.6],[64,2.6],[64,z[1]+2],[82,z[1]+2],[82,C0-1.5],[87.8,C0-1.5],[87.8,C1+1.5],[82,C1+1.5],[82,T[1]-2],[92,T[1]-2],[92,H+2]],[[188,H+2],[188,T[2]],[150,T[2]],[150,C1+1.5],[155.8,C1+1.5],[155.8,C0-1.5],[150,C0-1.5],[150,z[0]+2],[162,z[0]+2],[162,2.6],[150,2.6],[150,-24]]].forEach((q,i)=>{line(A,q.map(p=>A.F('L',...p)),'#fff4e8',2.8);arrow(A,q,i<2?HOT:COOL,1.6);});
+ A.call(A.Q(46,D-18,-22),'전원 솔더볼','볼 하나의 넓이에 범프 약 31개가 들어감');A.call(A.F('L',14,z[1]+2),'하부 전원판','여러 볼의 전류를 모음. 층은 줄여 그림');A.call(A.F('L',34,72),'전원 관통홀','여럿을 나란히 써서 저항을 줄임');A.call(A.F('L',9,T[1]-2),'전원판 L6','칩 밑 전체로 고르게 폄');A.call(A.F('L',68,H-10),'상향 비아','범프마다 하나씩 곧게');A.call(A.F('L',188,H+6),'칩 측 범프','칩이 쓴 전류가 다시 내려오는 자리');A.call(A.F('L',126,72),'접지 관통홀','전원 옆에 붙여 돌아가는 길을 짧게 함');A.call(A.Q(156,D-18,-22),'접지 솔더볼','쓰고 난 전류가 메인보드로 나감');});
+
+/* 1mm = 180칸. 코어 윗면 */
+detail('corecu',A=>{const W=A.W,D=A.D,H=64,L=71,y1=36,X=[54,150],r=22.5,F=92,U=97;
+ A.strata(0,W,0,D,[[0,H,COL.core],[H,L,COL.gnd]]);glass(A,15,18,0,W,34);glass(A,36,18,0,W,34);glass(A,55,14,0,W,34);A.dots('L',3,W-3,4,H-4,50,.9,'#fbf6e6',8,(u)=>X.every(x=>Math.abs(u-x)>26));
+ X.forEach((x,i)=>{LF(A,x-r,x+r,0,H,CUS,EC);LF(A,x-r+4.4,x+r-4.4,0,H-.4,COL.plug,NS);A.dots('L',x-r+6,x+r-6,3,H-3,34,1.1,'#cfc7b2',12+i);LF(A,x-r,x+r,H-.4,L,CUS,NS);if(i){[[x-r-13,x-r-3],[x+r+3,x+r+13]].forEach(q=>LF(A,...q,H-.2,L+.2,COL.abf,NS));LF(A,x-r-3,x+r+3,H,L,CUS,NS);A.disk(x,D,L+.2,r+13,COL.abf,true,NS);A.disk(x,D,L+.4,r+3,COL.cu,true,EC);}else{LF(A,x-r-6,x+r+6,H,L,CUS,NS);A.disk(x,D,L+.3,r+4,COL.cu,true,NS);}});
+ /* 뒤쪽 절반은 다음 층까지 쌓인 모습 */
+ A.strata(0,W,0,y1,[[L,F,COL.abf],[F,U,COL.gnd]]);X.forEach((x,i)=>{FYP(A,y1,tap(x,9,7,L,F),CUS,EC);if(i){FY(A,y1,x-17,x-12,F-.2,U+.2,COL.abf,NS);FY(A,y1,x+12,x+17,F-.2,U+.2,COL.abf,NS);A.disk(x,y1,U+.2,17,COL.abf,true,NS);A.disk(x,y1,U+.4,12,COL.cu,true,EC);}FY(A,y1,x-12,x+12,F,U,CUS,NS);});
+ A.call(A.Q(X[0]-8,D-12,L),'캡 도금','메운 구멍 위를 덮어 평평하게 만듦');A.call(A.F('L',X[0],30),'충전 수지','빈 구멍을 채워 그 위에도 층을 쌓게 함');A.call(A.F('L',X[1]+r-2.2,14),'구멍 벽 도금','위아래 구리판을 잇는 관');A.call(A.Q(100,D-14,L),'코어 구리 L8','넓은 접지판이나 전원판으로 씀');A.call(A.F('L',X[1]-r-8,H+3.5),'절연 이격 (안티패드)','전압이 다른 구멍은 구리판과 떼어 놓음');A.call(A.Q(X[1],y1,84),'상부 레이저 비아','뚜껑 위에 바로 앉아 길을 줄임');A.call(A.F('L',W-12,44),'코어 판','유리섬유 직물이 든 단단한 판');});
+
+/* 1mm = 64칸. 코어를 뚫은 구멍 넷 */
+detail('pth',A=>{const W=A.W,D=A.D,k=64,b=11,C1=b+1.4*k,H=C1+11,X=[26,58,90,122],r=8;
+ A.strata(0,W,0,D,[[0,b,COL.abf],[b,C1,COL.core],[C1,H,COL.abf]]);range(6,i=>glass(A,b+8.5+i*14.7,13,0,W,24));
+ [b-3,C1-.4].forEach(z=>{band(A,z,z+3.4,COL.gnd);X.forEach((x,i)=>{if(!(i%2))LF(A,x-13,x+13,z-.2,z+3.6,COL.abf,NS);});});[3,H-4].forEach(z=>band(A,z,z+1.6,COL.cu));
+ X.forEach((x,i)=>{LF(A,x-r,x+r,b-3,C1+3,CUS,EC);LF(A,x-r+1.9,x+r-1.9,b,C1,COL.plug,NS);A.dots('L',x-4.6,x+4.6,b+3,C1-3,26,.8,'#cfc7b2',21+i);LF(A,x-r-2,x+r+2,C1,C1+3,CUS,NS);LF(A,x-r-2,x+r+2,b-3,b,CUS,NS);
+  [-1,1].forEach(s=>{const w=x+s*(r-.95),q=i%2?[[w,C1-8],[w,b+8]]:[[w,b+8],[w,C1-8]];line(A,q.map(p=>A.F('L',...p)),'#fff4e8',2.7);arrow(A,q,i%2?COOL:HOT,1.5);});});
+ dim(A,A.F('L',X[1],H+7),A.F('L',X[2],H+7));dim(A,A.Q(W+7,D,b),A.Q(W+7,D,C1));
+ A.call(A.F('L',X[0]-r+1,b+58),'구멍 벽 도금','드릴 구멍 안쪽에 도금한 관');A.call(A.F('L',X[0]+2.6,b+24),'충전 수지','폭 약 0.18mm (A100 값)');A.call(A.F('L',45,b+40),'유리섬유 직물','드릴이 실까지 함께 자름');A.call(A.F('L',74,H+7),'구멍 간격','유기 코어는 흔히 0.5mm 아래');A.call(A.Q(W+7,D,b+45),'구멍 깊이','약 1.4mm. 지름의 다섯 배 넘음');A.call(A.F('L',X[2],b+70),'전원 관통홀','볼에서 칩으로 오르는 전류');A.call(A.F('L',X[3],b+18),'접지 관통홀','바로 옆에서 거꾸로 흘러 자기장을 지움');});
+
+/* 겹마다 벗긴 코어 */
+detail('core',A=>{const W=A.W,D=A.D,S=[[W,0,30],[150,30,60],[104,60,90]],RZ='#d9cfae',cell=11;
+ const weave=(x0,x1,z,a)=>{for(let i=0;x0+i*cell<x1-.5;i++)for(let j=0;j*cell<D-.5;j++){const x=x0+i*cell,y=j*cell,h=(i+j)%2;A.trect(x+(h?.2:1.5),Math.min(x1,x+cell-(h?.2:1.5)),y+(h?1.5:.2),Math.min(D,y+cell-(h?1.5:.2)),z,h?'#f6f0dc':'#e6dcbc',{stroke:'rgba(110,90,40,.5)','stroke-width':.4,'fill-opacity':a});}};
+ S.forEach(([x1,a,b],i)=>{A.strata(0,x1,0,D,[[a,b,RZ]]);glass(A,(a+b)/2,24,0,x1,26);A.dots('L',2,x1-2,a+2,b-2,70,.8,'#fffaf0',50+i);glassR(A,x1,(a+b)/2,24,0,D,26);});
+ weave(150,W,30.2,1);weave(104,150,60.2,.55);A.strata(0,58,0,D,[[90,97,COL.gnd]]);
+ {const R=rng(77);range(90,()=>{const p=A.Q(60+R()*42,2+R()*(D-4),90.2);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:(.5+R()*.6).toFixed(1),fill:'#fffaf0'},A.g);});}
+ A.call(A.Q(168,D-30,30),'유리섬유 직물','가로세로로 짠 실이 늘어남을 붙잡음');A.call(A.Q(126,D-22,60),'수지 함침 직물','실 사이까지 수지를 채워 굳힘');A.call(A.Q(80,D-18,90),'수지와 충전재','열에 덜 늘어나도록 배합함');A.call(A.Q(28,D-24,97),'동박','양면에 붙여 L8과 L9가 됨');A.call(A.F('L',50,48.8),'실 다발 단면','잘린 다발과 오르내리는 실이 번갈아 놓임');A.call(A.F('L',30,60),'적층 경계','여러 겹을 눌러 약 1.4mm로 만듦');A.call(A.Q(W,D-16,9),'열팽창률','1도에 100만분의 4.5~6.5 (레조낙 값)');});
+
+/* 한쪽만 쌓은 판과 위아래를 맞춘 판 */
+detail('warp',A=>{const W=A.W,D=A.D,arc=(a,b,z,s,n=16)=>range(n+1,i=>{const t=i/n*2-1;return[a+(b-a)*i/n,z+s*t*t];}),bd=(a,b,z0,z1,s)=>arc(a,b,z0,s).concat(arc(a,b,z1,s).reverse());
+ const put=(a,b,z,s,two2)=>{const L=two2?[[0,3,COL.gnd],[3,6,COL.abf],[6,9,COL.gnd],[9,12,COL.abf]]:[];L.forEach(q=>ext(A,bd(a,b,z+q[0],z+q[1],s),D,q[2],NS));ext(A,bd(a,b,z+12,z+36,s),D,COL.core,NS);[[36,39,COL.abf],[39,42,COL.gnd],[42,45,COL.abf],[45,48,COL.gnd]].forEach(q=>ext(A,bd(a,b,z+q[0],z+q[1],s),D,q[2],NS));};
+ A.zmin=0;put(118,W,18,0,1);put(0,102,18,19,0);
+ [[24,1],[78,-1]].forEach(([x,d])=>{const t=(x-51)/51,z=18+42+19*t*t;arrow(A,[[x-d*12,z+d*0],[x+d*8,18+42+19*((x+d*8-51)/51)**2]],HOT,1.8);});[[140,1],[196,-1]].forEach(([x,d])=>{arrow(A,[[x-d*12,60],[x+d*8,60]],HOT,1.8);arrow(A,[[x-d*12,24],[x+d*8,24]],HOT,1.8);});
+ line(A,[A.F('L',0,29.6),A.F('L',102,29.6)],'#1e1e1e',.8,{'stroke-dasharray':'3 2'});dim(A,A.F('L',-5,29.6),A.F('L',-5,48));
+ A.call(A.F('L',44,61.5),'상부만 쌓은 빌드업','식을 때 코어보다 많이 줄어 안으로 당김');A.call(A.F('L',62,42),'코어','열에 덜 늘고 덜 줄어듦');A.call(A.F('L',-5,40),'들뜬 가장자리','볼이 떠서 붙지 않거나 옆 볼과 닿음');A.call(A.Q(166,D-20,66),'상하 대칭 기판','B200용은 위 7층, 아래 7층');A.call(A.F('L',199,60),'상부 수축력','빌드업이 줄어드는 힘');A.call(A.F('L',199,24),'하부 수축력','같은 두께로 맞서 휨을 지움');});
+/* 1층 = 13칸. 관통홀에서 볼까지 */
+detail('viadown',A=>{const W=A.W,D=A.D,s=13,S0=8,Z=i=>S0+(7-i)*s,C0=Z(0),H=C0+34,cx=56,LG=[40,76,112,148];
+ {const pts=[];range(13,i=>{const z=-42+(S0+40.6)*i/12,r=Math.sqrt(78*78-(z+58)**2);range(17,k=>{const t=Math.PI*(1+k/16);pts.push(A.Q(94+r*Math.cos(t),D+r*Math.sin(t),z));});});const h=hull(pts);A.poly(h,'#aeb4bc',{stroke:'#767d86','stroke-width':.5});A.poly(h,'url(#gC)',NS);}
+ A.strata(0,W,0,D,[[0,S0,COL.sr],[S0,C0,COL.abf],[C0,H,COL.core]]);A.dots('L',2,W-2,S0+2,C0-2,190,.9,'#f2ecdf',61);glass(A,C0+18,24,0,W,34);
+ band(A,C0-2,C0+4,COL.gnd);range(6,i=>{const z=Z(i+1),pw=i%2;band(A,z-.4,z+4,pw?COL.cu:COL.gnd);if(!pw)LG.forEach(x=>LF(A,x-13,x+13,z-.6,z+4.2,COL.abf,NS));});LF(A,cx-34,cx+34,C0-2.2,C0+4.2,COL.abf,NS);
+ LF(A,cx-20,cx+20,C0-2,H,CUS,EC);LF(A,cx-15,cx+15,C0+4,H,COL.plug,NS);A.dots('L',cx-13,cx+13,C0+6,H-2,26,1,'#cfc7b2',62);LF(A,cx-26,cx+26,C0-2,C0+4,CUS,NS);
+ /* 세 겹을 내려간 뒤 넓은 구리판에서 갈라져 다리 넷이 볼 패드에 모인다 */
+ [44,68].forEach(x=>range(2,i=>{LP(A,tap(x,5,7,Z(i+1)+4,Z(i)-(i?.4:2)),CUS,NS);LF(A,x-10,x+10,Z(i+1)-.4,Z(i+1)+4,CUS,NS);}));
+ LG.forEach(x=>range(5,j=>{const i=j+2;LP(A,tap(x,5,7,Z(i+1)+(i<6?4:3),Z(i)-.4),CUS,NS);if(i<6)LF(A,x-10,x+10,Z(i+1)-.4,Z(i+1)+4,CUS,NS);}));
+ {const q=range(49,k=>{const t=k/48*2*Math.PI;return[94+78*Math.cos(t),-58+78*Math.sin(t)];}).map(v=>[v[0],Math.max(-42,Math.min(S0-1.4,v[1]))]);LP(A,q,GH,{stroke:'#8a919a','stroke-width':.6});LP(A,range(33,k=>{const a=k/32*2*Math.PI;return[70+17*Math.cos(a),-19+10*Math.sin(a)];}),'#e9ecef',NS);}LF(A,16,172,S0-1.5,S0+3.4,CUS,EC);
+ arrow(A,[[94,-34],[94,S0+1]],HOT,1.6);A.zmin=-42;
+ A.call(A.F('L',cx+8,H-10),'관통홀','볼에서 온 전류가 코어로 올라가는 관');A.call(A.F('L',68,Z(1)-4),'적층 비아 (스택 비아)','코어 바로 밑의 두 층');A.call(A.F('L',168,Z(2)+2),'전원판 L11','전류를 옆으로 퍼뜨려 자리를 맞춤');A.call(A.F('L',148,Z(4)-5),'볼 접속 비아','여럿을 나란히 써서 저항을 줄임');A.call(A.F('L',87.5,Z(3)+2),'절연 이격 (안티패드)','전원 비아 둘레를 비움');A.call(A.F('L',22,S0+1),'볼 패드','지름 0.5mm (대표값)');A.call(A.F('L',120,-30),'솔더볼','조립할 때 붙음. 윗부분만 그림');A.call(A.F('L',9,S0-4),'솔더 레지스트','패드 가장자리를 덮음');});
+
+/* 세 기둥이 서로 다른 층에서 멈춘다 */
+detail('stackv',A=>{const W=A.W,D=A.D,s=14,C1=16,H=C1+7*s,X=[34,92,150],Z=n=>H-(n-1)*s,KD={2:'G',3:'S',4:'G',5:'S',6:'P',7:'G',8:'G'};
+ A.strata(0,W,0,D,[[0,C1,COL.core],[C1,H,COL.abf],[H,H+5,COL.sr]]);A.dots('L',2,W-2,C1+3,H-3,230,.9,'#f2ecdf',71);glass(A,6,11,0,W,30);
+ const T={0:6,1:8,2:3};for(let n=2;n<9;n++){const z=Z(n),k=KD[n];if(k==='S')continue;band(A,z-.2,z+4.4,k==='P'?COL.cu:COL.gnd);X.forEach((x,i)=>{const meet=i===0&&n===6||i===1&&k==='G';if(!meet&&n<=(i===2?2:i===0?6:8))LF(A,x-14,x+14,z-.4,z+4.6,COL.abf,NS);});}
+ X.forEach((x,i)=>{for(let n=1;n<T[i];n++){LP(A,tap(x,7.4,5.4,Z(n+1)+4.4,Z(n)),CUS,EC);LF(A,x-11,x+11,Z(n+1),Z(n+1)+4.4,CUS,NS);line(A,[A.F('L',x-5.4,Z(n+1)+4.4),A.F('L',x+5.4,Z(n+1)+4.4)],'#6f3a13',.7);}LF(A,x-13,x+13,H-.2,H+4,COL.pad,EC);LF(A,x-10,x+10,H+4,H+5.2,AIR,NS);A.disk(x,D,H+5.2,12,COL.pad,true,EC);A.disk(x,16,H+5.2,12,COL.pad,false,EC);});
+ LF(A,X[2],W,Z(3),Z(3)+4.4,CUS,NS);arrow(A,[[X[2],H+10],[X[2],Z(3)+2.4],[W-6,Z(3)+2.4]],HOT,1.6);
+ A.call(A.Q(X[0],D-5,H+5),'범프 패드','칩에서 내려온 땜납이 닿는 자리');A.call(A.F('L',X[0],Z(4)+9),'전원 비아','L6 전원판에 닿아 끝남');A.call(A.F('L',64,Z(6)+2),'전원판 L6','여러 비아가 여기서 만남');A.call(A.F('L',X[1],Z(7)+9),'접지 비아','L2, L4, L7에 모두 닿으며 코어까지');A.call(A.F('L',X[1]+4,Z(3)+4.4),'층간 이음','층마다 다시 도금해 잇는 자리');A.call(A.F('L',X[2],Z(2)+9),'신호 비아','L3에서 옆으로 빠져나감');A.call(A.F('L',X[2]+12,Z(2)+2),'절연 이격 (안티패드)','신호가 접지판에 닿지 않게 함');A.call(A.F('L',W-10,Z(5)),'절연 필름','한 층이 약 0.041mm');});
+
+/* 1mm = 260칸. GPU 밑과 HBM 밑의 범프 */
+detail('c4',A=>{const W=A.W,D=A.D,H=40,S=47,G=[24,71],M=[128,206],bm=(x,r,y,cut2)=>{};
+ A.strata(0,W,0,D,[[0,H,COL.abf],[H,S,COL.sr]]);A.dots('L',2,W-2,3,H-8,110,1,'#f2ecdf',81);band(A,4,8,COL.gnd);
+ G.concat(M).forEach((x,i)=>{const r=i<2?13:21;LF(A,x-r-5,x+r+5,H-5,H,CUS,EC);LP(A,tap(x,7,5,8,H-5),CUS,NS);LF(A,x-10,x+10,4,8,CUS,NS);LF(A,x-r,x+r,H-.2,S+.3,'#cdd1d6',NS);});
+ /* 뒤쪽 줄: 미리 얹은 땜납만 있는 모습 */
+ const dome=(x,y,r)=>{A.disk(x,y,S+.2,r+1.6,shade2(COL.sr,.7),false,NS);const p=A.Q(x,y,S);const n=24,q=range(n+1,k=>{const t=Math.PI+k/n*Math.PI;return[p[0]+r*1.2247*Math.cos(t),p[1]+r*.72*Math.sin(t)-r*.12];}).concat(range(n+1,k=>{const t=k/n*Math.PI;return[p[0]+r*1.2247*Math.cos(t),p[1]+r*.707*Math.sin(t)-r*.12];}));A.poly(q,ballFill2('#cdd1d6'),{stroke:'#767d86','stroke-width':.5});};
+ [18,65].forEach((y,j)=>{if(y<D-40)G.concat([118]).forEach(x=>dome(x,y,13));});dome(168,24,21);
+ /* 앞줄: 인터포저가 얹힌 자리를 자른 면 */
+ G.concat(M).forEach((x,i)=>{const r=i<2?13:21,h=i<2?22:26;halfRev(A,x,D,barP(S+.2,S+26,r*.86,r*1.18),'#c3c8ce');LP(A,range(33,k=>{const a=k/32*2*Math.PI;return[x-r*.25+r*.32*Math.cos(a),S+14+5.5*Math.sin(a)];}),'#e3e6ea',NS);LF(A,x-r*.86,x+r*.86,S+26,S+31,CUS,NS);});
+ const y1=D-22;A.poly([A.Q(0,y1,S+49),A.Q(W,y1,S+49),A.Q(W,D,S+49),A.Q(0,D,S+49)],'#dfe3ea',{'fill-opacity':.86,stroke:'#6d7480','stroke-width':.5});A.poly([A.Q(W,y1,S+31),A.Q(W,D,S+31),A.Q(W,D,S+49),A.Q(W,y1,S+49)],'#a9b0bd',{'fill-opacity':.86,stroke:'#6d7480','stroke-width':.5});LF(A,0,W,S+31,S+49,'#c3c9d4',{'fill-opacity':.86,stroke:'#6d7480','stroke-width':.5});
+ dim(A,A.F('L',G[0],S+58),A.F('L',G[1],S+58));dim(A,A.F('L',M[0],S+58),A.F('L',M[1],S+58));
+ A.call(A.F('L',47.5,S+58),'GPU 하부 범프 간격','0.18mm, 지름 약 0.10mm (A100 값)');A.call(A.F('L',167,S+58),'HBM 하부 범프 간격','0.30mm, 지름 약 0.16mm (A100 값)');A.call(A.F('L',10,S+40),'인터포저','조립할 때 얹는 칩 받침');A.call(A.F('L',G[1]+2,S+10),'범프 (C4)','인터포저와 기판을 잇는 땜납 기둥');A.call(A.Q(118,18,S+6),'예비 땜납','기판 회사가 패드마다 먼저 입힘(대표)');A.call(A.Q(215,30,S),'솔더 레지스트','패드 자리만 둥글게 엶');A.call(A.F('L',M[0]+15,H-2.5),'구리 패드 L1','범프가 앉는 자리');A.call(A.F('L',M[1],22),'레이저 비아','패드에서 아래층으로 곧게 내려감');});
+
+/* 왼쪽은 막이 있는 자리, 오른쪽은 막이 없다면 */
+detail('sr',A=>{const W=A.W,D=A.D,H=34,S=48,a=104,b=118,P=[28,74];
+ const base=(x0,x1,h)=>{A.strata(x0,x1,0,D,h?[[0,H,COL.abf],[H,S,COL.sr]]:[[0,H,COL.abf]]);A.dots('L',x0+2,x1-2,3,H-3,58,1,'#f2ecdf',90+x0);};
+ base(0,a,1);P.forEach(x=>{LF(A,x-18,x+18,H-.2,H+8,CUS,EC);LF(A,x-12,x+12,H+8,S+.4,'#cdd1d6',NS);});
+ const drop=(x,y,r,h,z)=>{halfRev(A,x,y,domeP(r,h,z),'#c3c8ce');FYP(A,y,domeP(r*.52,h*.6,z+h*.18).map(([a,b])=>[x-r*.18+a,b]).concat(domeP(r*.52,h*.6,z+h*.18).reverse().map(([a,b])=>[x-r*.18-a,b])),'#e6e9ec',NS);};
+ P.forEach(x=>{A.disk(x,22,S+.2,14,shade2(COL.sr,.7),false,NS);A.disk(x,22,S+.3,12,COL.pad,false,EC);});P.forEach(x=>drop(x,D,13.5,17,S+.2));
+ base(b,W,0);const X=P.map(x=>x+b);X.forEach(x=>{A.box(x-18,x+18,8,36,H,H+8,COL.cu);LF(A,x-18,x+18,H,H+8,CUS,EC);});
+ {const c=(X[0]+X[1])/2,q=curve([[X[0]-22,H],[X[0]-19,H+12],[X[0],H+20],[c,H+14],[X[1],H+20],[X[1]+19,H+12],[X[1]+22,H]],7);LP(A,q,'#c3c8ce',{stroke:'#767d86','stroke-width':.6});LP(A,curve([[X[0]-12,H+10],[X[0],H+16.5],[c,H+11],[X[1],H+16.5],[X[1]+8,H+11],[c,H+8.6]],6),'#e6e9ec',NS);X.forEach(x=>LF(A,x-18,x+18,H,H+8,CUS,EC));LF(A,X[0]+18,X[1]-18,H,H+8,'#c3c8ce',NS);line(A,range(25,k=>{const t=k/24*2*Math.PI;return A.F('L',c+12*Math.cos(t),H+7+11*Math.sin(t));}),HOT,1.4);}
+ A.call(A.F('L',P[0],S+9),'개구부 땜납','열린 구멍 안에서 둥글게 굳음');A.call(A.F('L',97,H+7),'솔더 레지스트','청록색 수지. 땜납이 붙지 않음');A.call(A.F('L',P[0]-15,H+4),'패드 피복부','패드 가장자리를 물어 들뜨지 않게 함');A.call(A.F('L',P[1],H+4),'구리 패드','범프나 부품이 붙을 자리');A.call(A.Q(P[1],22,S),'개구부','땜납이 닿을 자리만 비움');A.call(A.F('L',(X[0]+X[1])/2,H+4),'땜납 단락 (브리지)','막이 없으면 옆 패드와 합선됨');A.call(A.F('L',W-8,16),'절연 필름','솔더 레지스트 아래의 마지막 층');});
+
+/* 1mm = 100칸. 커패시터와 칩 사이의 길 */
+const mlccCut=(A,x0,x1,z0,z1,y,n,E)=>{const e=(x1-x0)*.13,t='#c9ced3';FY(A,y,x0,x1,z0,z1,E||COL.cap,EC);range(n,i=>{const z=z0+(z1-z0)*(i+1)/(n+1);FY(A,y,i%2?x0+e*.4:x0+e*1.7,i%2?x1-e*1.7:x1-e*.4,z-.7,z+.7,'#8d939b',NS);});[[x0,x0+e*.62],[x1-e*.62,x1]].forEach(q=>FY(A,y,...q,z0,z1,t,{stroke:'#767d86','stroke-width':.4}));};
+detail('cap',A=>{const W=A.W,D=A.D,s=6.5,C=14,H=C+7*s,S=H+4,zp=H-5*s,zg=H-6*s,x0=22,x1=122,CH=[158,177,196];
+ A.strata(0,W,0,D,[[0,C,COL.core],[C,H,COL.abf],[H,S,COL.sr]]);glass(A,6,10,0,W,30);
+ band(A,zp,zp+2.4,COL.cu);band(A,zg,zg+2.4,COL.gnd);const L=[[34,zp,1],[46,zp,1],[98,zg,0],[110,zg,0]];[98,110].forEach(x=>LF(A,x-5,x+5,zp-.2,zp+2.6,COL.abf,NS));CH.forEach((x,i)=>{if(i===1)LF(A,x-5,x+5,zp-.2,zp+2.6,COL.abf,NS);});
+ L.forEach(([x,z])=>{LP(A,tap(x,2.6,2.6,z+2.4,H),CUS,NS);});CH.forEach((x,i)=>LP(A,tap(x,2.4,2.4,(i===1?zg:zp)+2.4,H),CUS,NS));
+ [[24,56],[88,120]].forEach(q=>LF(A,...q,H-.2,S+.6,CUS,NS));CH.forEach(x=>{LF(A,x-7,x+7,H-.2,S+.6,CUS,NS);});
+ /* 커패시터 1.0 × 0.5 × 0.5: 보는 쪽을 잘라 전극이 보인다 */
+ A.box(x0,x1,D-50,D,S+1,S+51,COL.cap);[[x0,x0+13],[x1-13,x1]].forEach(([a,b])=>{A.trect(a,b,D-50,D,S+51.2,'#d6d9dc',{stroke:'#767d86','stroke-width':.4});});A.poly([A.Q(x1,D-50,S+1),A.Q(x1,D,S+1),A.Q(x1,D,S+51),A.Q(x1,D-50,S+51)],'#a9afb6',{stroke:'#767d86','stroke-width':.4});mlccCut(A,x0,x1,S+1,S+51,D,15);
+ [[x0-9,x0+2],[x1+9,x1-2]].forEach(([a,b])=>LP(A,[[a,S+.4],[b,S+.4],[b,S+24],[b-(b-a)*.35,S+9]],'#c3c8ce',{stroke:'#767d86','stroke-width':.4}));
+ [D-34].forEach(y=>CH.forEach(x=>A.ball(x,y,S+6,6.5,'#d3d7db')));CH.forEach(x=>A.ball(x,D-1,S+6,6.5,'#d3d7db'));
+ arrow(A,[[34,S+3],[34,zp+1.2],[158,zp+1.2],[158,S+3]],HOT,1.6);arrow(A,[[177,S+3],[177,zg+1.2],[110,zg+1.2],[110,S+3]],COOL,1.6);
+ A.call(A.F('L',72,S+27),'세라믹과 전극','번갈아 겹쳐 전하를 담음(대표 단면)');A.call(A.F('L',x0+4,S+42),'외부 단자','한 장 걸러 전극을 묶음');A.call(A.F('L',x0-4,S+6),'땜납','단자를 기판 패드에 붙임');A.call(A.F('L',46,H-13),'전원 비아','짧을수록 빨리 메움');A.call(A.F('L',136,zp+1.2),'전원판 L6','칩으로 흘러 나가는 길. 층은 줄여 그림');A.call(A.F('L',142,zg+1.2),'접지판 L7','쓰고 난 전류가 돌아오는 길');A.call(A.F('L',196,S+6),'칩 측 범프','전류가 갑자기 뛰는 자리');A.call(A.F('L',W-8,6),'코어','커패시터를 이 속에 묻으면 더 가까움');});
+
+/* 코어 속에 묻은 커패시터 */
+detail('embed',A=>{const W=A.W,D=A.D,C0=14,C1=82,H=C1+30,S=H+4,cav=[78,150],k0=88,k1=140,z0=26,z1=70;
+ A.strata(0,W,0,D,[[0,C0,COL.abf],[C0,C1,COL.core],[C1,H,COL.abf],[H,S,COL.sr]]);[0,1,2].forEach(i=>{glass(A,C0+12+i*22,18,0,cav[0],26);glass(A,C0+12+i*22,18,cav[1],W,26);});
+ LF(A,...cav,C0,C1,'#c8c1b2',EC);A.dots('L',cav[0]+2,cav[1]-2,C0+2,C1-2,110,1,'#f2ecdf',101,(u,z)=>u<k0-1||u>k1+1||z<z0-1||z>z1+1);mlccCut(A,k0,k1,z0,z1,D,13);
+ band(A,C1+9,C1+12,COL.cu);band(A,C1+19,C1+22,COL.gnd);[C0-6].forEach(z=>band(A,z,z+3,COL.gnd));LF(A,129,143,C1+8.8,C1+12.2,COL.abf,NS);LF(A,86,98,C1+18.8,C1+22.2,COL.abf,NS);
+ [[92,0],[136,1]].forEach(([x])=>{LP(A,tap(x,4,3,z1,H),CUS,EC);LF(A,x-7,x+7,H-.2,S+.5,CUS,NS);A.ball(x,D-1,S+6,6.5,'#d3d7db');});[114].forEach(x=>{LF(A,x-7,x+7,H-.2,S+.5,CUS,NS);A.ball(x,D-1,S+6,6.5,'#d3d7db');});
+ [34].forEach(x=>{LF(A,x-7,x+7,C0-3,C1+2,CUS,EC);LF(A,x-4.8,x+4.8,C0,C1,COL.plug,NS);});LP(A,tap(34,3.4,3,C1+2,C1+9),CUS,NS);
+ {const a=180,b=214;A.box(a,b,D-20,D,S+.6,S+18,COL.cap);[[a,a+5],[b-5,b]].forEach(q=>{A.trect(...q,D-20,D,S+18.2,'#d6d9dc',NS);LF(A,...q,S+.6,S+18,'#c9ced3',NS);});RF2(A,b,D-20,D,S+.6,S+18);LP(A,tap(185,3,3,C1+12,H),CUS,NS);LF(A,179,192,H-.2,S+.6,CUS,NS);LF(A,202,215,H-.2,S+.6,CUS,NS);LP(A,tap(208,3,3,C1+22,H),CUS,NS);}
+ arrow(A,[[92,z1+3],[92,S+3]],HOT,1.8);arrow(A,[[185,S+1],[185,C1+10.5],[97,C1+10.5]],HOT,1.3);
+ A.call(A.F('L',114,48),'내장 커패시터','칩 바로 밑에서 전압을 메움');A.call(A.F('L',82,20),'매립 공간 (캐비티)','코어를 도려내고 수지로 메움');A.call(A.F('L',92,C1+4),'수직 경로','단자 위에 비아가 바로 앉음');A.call(A.F('L',34,60),'관통홀','커패시터를 묻은 자리는 비켜 뚫음');A.call(A.F('L',198,S+10),'표면 실장 커패시터','칩 옆으로 돌아 들어가 길이 긺');A.call(A.F('L',166,C1+10.5),'우회 경로','길수록 전압이 더 출렁임');A.call(A.F('L',W-14,40),'코어 판','속을 파도 버틸 만큼 두꺼워야 함');});
+
+/* 자리 맞춤 표시 */
+detail('fid',A=>{const W=A.W,D=A.D,H=20,S=30,cx=W/2,cy=D/2+4,r=17,R=33;
+ A.strata(0,W,0,D,[[0,H,COL.abf],[H,S,COL.sr]]);A.dots('L',2,W-2,3,H-3,70,1,'#f2ecdf',111);
+ const ring2=q=>range(41,k=>{const t=k/40*2*Math.PI;return[cx+q*Math.cos(t),cy+q*Math.sin(t)];});
+ A.poly(ring2(R).map(p=>A.Q(...p,S+.2)),shade2(COL.sr,.62),NS);A.poly(clipDisk(ring2(R),cx,cy,R,8).map(p=>A.Q(...p,S+.2)),COL.abf,NS);
+ A.cyl(cx+1.5,cy+1.5,S-7.5,S-3.4,r,CUS);A.disk(cx+1.5,cy+1.5,S-3.2,r,COL.pad,false,EC);line(A,ring2(R).map(p=>A.Q(...p,S+.2)),'#17484b',.6);
+ /* 위에서 비추는 빛과 카메라 */
+ const t=A.Q(cx,cy,S+118),b=A.Q(cx,cy,S);A.poly([[t[0]-15,t[1]],[t[0]+15,t[1]],[b[0]+52,b[1]],[b[0]-52,b[1]]],'#f1c40f',{'fill-opacity':.13,stroke:'none'});el('ellipse',{cx:b[0],cy:b[1],rx:52,ry:26,fill:'#f1c40f','fill-opacity':.1},A.g);
+ [[27,30,'#4a5058'],[21,22,'#2f343a']].forEach(([w,h,c],i)=>{const y=t[1]-(i?0:20);A.poly([[t[0]-w,y-h+8],[t[0]+w,y-h+8],[t[0]+w,y],[t[0]-w,y]],c,{stroke:'#23262b','stroke-width':.5});el('ellipse',{cx:t[0],cy:y,rx:w,ry:w*.4,fill:c,stroke:'#23262b','stroke-width':.5},A.g);el('ellipse',{cx:t[0],cy:y-h+8,rx:w,ry:w*.4,fill:i?c:'#6b727b',stroke:'#23262b','stroke-width':.5},A.g);});el('ellipse',{cx:t[0],cy:t[1]+1,rx:14,ry:5.6,fill:'#9fc3dd',stroke:'#23262b','stroke-width':.5},A.g);
+ arrow2(A,[A.Q(cx-7,cy-2,S-3),[t[0]-8,t[1]+11]],COOL,1.3);
+ const at=(x,y)=>[t[0]+x,t[1]+y];
+ A.call(at(-20,-20),'조립기 카메라','표시를 찍어 판의 자리와 각도를 읽음');A.call(at(14,48),'조명','구리만 밝게 되비쳐 바탕과 갈림');A.call(A.Q(cx+8,cy-4,S-3),'구리 정렬 표시','배선과 한 번에 만들어 자리가 정확함');A.call(A.Q(cx-24,cy+6,S-6),'주변 개구부','막을 걷어 낸 어두운 바탕');A.call(A.Q(20,D-18,S),'솔더 레지스트','표시 둘레만 비우고 덮음');A.call(A.F('L',W-22,10),'절연 필름','구리 표시가 올라앉은 바닥층');});
+const arrow2=(A,q,c,w)=>arrowP(A,q,c,w);
+
+/* 1mm = 21칸. 판의 왼쪽 가장자리 */
+detail('stiff',A=>{const W=A.W,D=A.D,k=21,z=[0,1,7,36.4,42.4,43.6],G=45.2,F=G+k,x1=162;
+ A.strata(0,W,0,D,[[z[0],z[1],COL.sr],[z[1],z[2],COL.abf],[z[2],z[3],COL.core],[z[3],z[4],COL.abf],[z[4],z[5],COL.sr]]);glass(A,14,12,0,W,24);glass(A,29,12,0,W,24);range(3,i=>{band(A,1.8+i*1.8,2.5+i*1.8,i%2?COL.cu:COL.gnd);band(A,37+i*1.8,37.7+i*1.8,i%2?COL.gnd:COL.cu);});range(7,i=>{LF(A,14+i*30,19.2+i*30,z[2]-.8,z[3]+.8,CUS,NS);LF(A,15.4+i*30,17.8+i*30,z[2],z[3],COL.plug,NS);});
+ /* 안쪽의 커패시터 둘과 몰딩 끝 */
+ [[176,14],[176,34],[176,54]].forEach(([x,y])=>{A.box(x-10,x+10,y-5,y+5,z[5],z[5]+10,COL.cap);[[x-10,x-6],[x+6,x+10]].forEach(q=>{A.trect(...q,y-5,y+5,z[5]+10.2,'#d6d9dc',NS);LFy(A,y+5,...q,z[5],z[5]+10,'#c9ced3');});FX(A,x+10,y-5,y+5,z[5],z[5]+10,'#a9afb6',NS);});
+ A.strata(3,x1-2,0,D,[[z[5],G,COL.glue]]);
+ A.strata(0,x1,0,D,[[G,F,COL.frame]]);A.poly([A.Q(x1,0,G),A.Q(x1,D,G),A.Q(x1,D,F),A.Q(x1,0,F)],shade(COL.frame,.8),NS);A.dots('L',0,0,0,0,0,0,'#fff',1);
+ LP(A,[[0,F],[5,F],[1.5,F-1.5],[0,F-5]],'#e7eaec',NS);LP(A,[[x1,F],[x1-5,F],[x1-1.5,F-1.5],[x1,F-5]],'#e7eaec',NS);
+ dim(A,A.Q(0,D-10,F+.4),A.Q(x1,D-10,F+.4));
+ arrow(A,[[10,z[2]+5],[10,z[3]-4]],HOT,2);arrow(A,[[38,F+20],[38,F+2]],COOL,2);
+ A.call(A.F('L',96,G+11),'보강 틀 (스티프너)','옅은 은빛 금속. 소재는 확인 못 함');A.call(A.Q(x1*.5,D-10,F),'틀 폭','좌우 7.7mm, 위아래 4.1mm (사진에서 잼)');A.call(A.F('L',60,G-.8),'접착제','금속과 기판이 늘어나는 차이를 흡수함');A.call(A.F('L',10,20),'휨 응력','빌드업과 칩이 식으며 판을 휘게 함');A.call(A.F('L',38,F+13),'구속력','뻣뻣한 틀이 네 변을 붙잡음');A.call(A.Q(x1,D-26,G+9),'틀 두께','확인 못 함. 1.0mm로 그림');A.call(A.Q(178,54,z[5]+10),'커패시터 자리','틀 안쪽의 좁은 띠');A.call(A.F('L',198,24),'기판 단면','두께 약 2.0mm (A100에서 계산)');});
+const LFy=(A,y,x0,x1,z0,z1,c)=>FY(A,y,x0,x1,z0,z1,c,NS);
+
+/* 사진 눈금 하나 = 2.8칸. 가운데를 잘라 뒤쪽 절반을 본 모습. 높이는 6배 */
+detail('chipon',A=>{const k=2.8,W=A.W,D=A.D,z=v=>v*17,B=z(2),X=v=>v*k,Y=v=>v*k;
+ A.strata(0,W,0,D,[[0,z(.29),COL.abf],[z(.29),z(1.71),COL.core],[z(1.71),B,COL.abf],[B,B+1,COL.sr]]);range(38,i=>{LF(A,3+i*5.6,4.4+i*5.6,z(.29),z(1.71),CUS,NS);});[.08,.2,1.8,1.92].forEach((v,i)=>band(A,z(v),z(v)+.8,i%2?COL.gnd:COL.cu));
+ const S0=B+1,it=S0+2.2,GT='#c9cfd9',box2=(x0,x1,y0,y1,a,b,c)=>{A.box(X(x0),X(x1),Y(y0),y1>=35?D:Y(y1),a,b,c);};
+ /* 뒤쪽 틀 */A.box(0,W,0,Y(3.8),S0,S0+17,COL.frame);A.box(0,X(7.2),Y(3.8),D,S0,S0+17,COL.frame);
+ [7.5,8.6,9.7,10.8,11.9].forEach(y=>box2(8.3,9.5,y,y+.6,S0,S0+6,COL.cap));range(14,i=>box2(10.5,11.1,18+i*1.2,18.5+i*1.2,S0,S0+4,COL.cap));
+ box2(12.8,62.2,7.8,35,S0,it,'#c9963e');box2(12.8,62.2,7.8,35,it,it+3,'#b9c0cc');const T=it+3;
+ box2(12.8,62.2,7.8,9.6,T,T+13,'#5a5e66');box2(12.8,15.2,9.6,20.1,T,T+13,'#5a5e66');HBMX.forEach((x,i)=>{box2(x,x+10.2,9.8,20,T,T+13,'#8f97a6');if(i===3)box2(58.9,62.2,9.6,20.1,T,T+13,'#5a5e66');});box2(12.8,13.8,20.1,35,T,T+13,'#5a5e66');
+ box2(13.9,37.05,20.3,35,T,T+13,GT);box2(37.25,60.4,20.3,35,T,T+13,GT);box2(60.4,62.2,20.1,35,T,T+13,'#5a5e66');
+ LF(A,X(12.8),X(62.2),S0,it,'#c9963e',NS);range(46,i=>LF(A,X(13.4+i*1.06),X(13.9+i*1.06),S0,it,'#dfe3e7',NS));
+ A.box(X(68.8),W,Y(3.8),D,S0,S0+17,COL.frame);
+ A.call(A.Q(X(26),Y(27),T+13),'GPU 칩 2개','나란히 붙어 하나처럼 일함');A.call(A.Q(X(53),Y(15),T+13),'HBM 8개 중 4개','GPU의 뒤와 앞에 넷씩 놓임');A.call(A.F('L',X(60),it+1.5),'인터포저','칩끼리 주고받는 신호를 잇는 얇은 판');A.call(A.F('L',X(20),S0+1.1),'범프와 언더필 (틈을 메운 수지)','칩 묶음을 기판에 붙임');A.call(A.F('L',X(3.6),S0+9),'보강 틀','칩을 피해 가장자리만 두름');A.call(A.F('L',X(66),z(1)),'패키지 기판','이 페이지에서 다루는 판. 높이만 6배로 그림');A.call(A.Q(X(10.9),Y(33.9),S0+3.4),'커패시터','칩과 틀 사이의 좁은 띠에 놓임');});
+
+/* 1mm = 130칸. 메인보드에 붙은 볼 */
+detail('ball',A=>{const W=A.W,D=A.D,M=22,p0=30,p1=98,B=108,H=150,X=[56,186],sh=9;
+ A.strata(0,W,0,D,[[0,M-5,'#e4dfd0'],[M-5,M,'#2f7550']]);glass(A,8,13,0,W,30);
+ X.forEach(x=>{LF(A,x-33,x+33,M-5.2,M+3,CUS,EC);});
+ X.forEach((x,i)=>{const s=i?sh:0,pr=barP(M+3,B-6,27,39);const P=pr.map(([r,z])=>[r,z,s*(z-M-3)/(B-6-M-3)]);const pts=[];P.forEach(([r,z,d])=>range(17,k=>{const t=Math.PI+k/16*Math.PI;pts.push(A.Q(x+d+r*Math.cos(t),D+r*Math.sin(t),z));}));const h=hull(pts);A.poly(h,'#aeb4bc',{stroke:'#767d86','stroke-width':.5});A.poly(h,'url(#gC)',NS);const f=P.map(([r,z,d])=>[x+d+r,z]).concat(P.slice().reverse().map(([r,z,d])=>[x+d-r,z]));LP(A,f,'#c9ced4',{stroke:'#767d86','stroke-width':.6});LP(A,range(33,k=>{const a=k/32*2*Math.PI;return[x-13+11*Math.cos(a),M+52+9*Math.sin(a)];}),'#e2e5e9',NS);});
+ A.strata(0,W,0,D,[[B-6,B,COL.sr],[B,H-8,COL.abf],[H-8,H,COL.gnd]]);A.dots('L',2,W-2,B+12,H-11,120,1,'#f2ecdf',121);
+ X.forEach((x,i)=>{const c=x+(i?sh:0);LF(A,c-27,c+27,B-6.2,B-.2,'#c9ced4',NS);LF(A,c-34,c+34,B-.2,B+7,CUS,EC);[-18,0,18].forEach(d=>{LP(A,tap(c+d,5,7,B+7,H-8),CUS,NS);});});
+ dim(A,A.F('L',X[0],10),A.F('L',X[1],10));
+ arrow(A,[[W-12,B+24],[W-28,B+24]],HOT,1.6);arrow(A,[[W-4,9],[W-36,9]],HOT,1.6);line(A,range(25,k=>{const t=k/24*2*Math.PI;return A.F('L',X[1]+sh+26+7*Math.cos(t),B-9+7*Math.sin(t));}),HOT,1.3);
+ A.call(A.F('L',X[0]-22,B+3),'볼 패드 L16','지름 0.5mm (대표값)');A.call(A.F('L',112,B-3),'솔더 레지스트','패드 가장자리를 물고 있음');A.call(A.F('L',X[0]-14,62),'솔더볼','칩을 얹은 뒤에 붙임. 지름 0.6mm (대표값)');A.call(A.F('L',X[0]-20,M-1),'메인보드 패드','고다층 기판의 구리 자리');A.call(A.F('L',(X[0]+X[1])/2,10),'솔더볼 간격','약 1.0mm (A100 값)');A.call(A.F('L',W-18,9),'열변형 어긋남','모서리 볼에서 약 0.07mm (계산)');A.call(A.F('L',X[1]+sh+26,B-2.5),'응력 집중부','식을 때마다 여기부터 금이 가기 쉬움');});
+
+/* 1mm = 70칸. 같은 자로 견준 두 코어 */
+detail('vs',A=>{const W=A.W,D=A.D,k=70,a=108,b=122,C=1.4*k,G=1*k,g='#cfe3ea';
+ A.strata(0,a,0,D,[[0,C,COL.core],[C,C+4,COL.gnd]]);range(6,i=>glass(A,9+i*16,14,0,a,22));
+ [20,55,90].forEach(x=>{LF(A,x-8.75,x+8.75,0,C+4,CUS,EC);LF(A,x-6.6,x+6.6,0,C,COL.plug,NS);A.dots('L',x-5,x+5,3,C-3,16,.8,'#cfc7b2',130+x);[[x,18]].forEach(([u,v])=>A.disk(u,v,C+4.2,10,COL.pad,false,EC));A.disk(x,D,C+4.2,10,COL.pad,true,EC);});
+ A.strata(b,W,0,D,[[0,G,g],[G,G+4,COL.gnd]]);const X=range(6,i=>b+10+i*17.5);X.forEach(x=>{LP(A,[[x-3.5,0],[x+3.5,0],[x+2.4,G/2],[x+3.5,G],[x-3.5,G],[x-2.4,G/2]],CUS,EC);A.disk(x,18,G+4.2,5,COL.pad,false,EC);A.disk(x,D,G+4.2,5,COL.pad,true,EC);});
+ LP(A,[[b+2,G-4],[b+7,G-4],[b+3,8],[b+2,8]],'#ffffff',{'fill-opacity':.45,stroke:'none'});line(A,[[D,18],[D-7,23],[D-10,20],[D-17,29],[D-21,27],[D-27,36]].map(p=>A.F('R',...p)),'#4d6d79',1);line(A,[[D-10,20],[D-15,14],[D-19,15]].map(p=>A.F('R',...p)),'#4d6d79',.8);
+ dim(A,A.F('L',20,C+16),A.F('L',55,C+16));dim(A,A.F('L',X[2],G+14),A.F('L',X[3],G+14));
+ A.call(A.F('L',37.5,C+16),'유기 코어 구멍','지름 0.25mm, 간격 0.5mm 아래');A.call(A.F('L',20,50),'충전 수지','구멍이 굵어 구리로 다 채우지 못함');A.call(A.F('L',72,34),'유리섬유와 수지','크게 만들수록 열에 휘기 쉬움');A.call(A.F('L',(X[2]+X[3])/2,G+14),'유리 코어 구멍','지름 약 0.1mm, 간격 0.25mm 아래');A.call(A.F('L',X[4],G*.6),'구리 충전 구멍','가늘어서 속까지 채움');A.call(A.F('R',10,G*.74),'유리 판','유기 코어보다 두 배 넘게 단단하고 평평함');A.call(A.F('R',D-4,20.9),'가장자리 균열','잘 깨져 다루기 어려움');});
+};
+</script>
+<script src="assets/diagram.js"></script>
+<!-- explorer --><script src="assets/explorer/fcbga.js"></script><script src="assets/explorer/explorer.js"></script><script>if(!window.__ic)document.getElementById("xcss").remove()</script><!-- /explorer -->
+</body></html>

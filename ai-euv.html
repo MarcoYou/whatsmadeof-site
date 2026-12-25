@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>EUV 노광기 분해 구조도 · AI 공급망 · WhatsMadeOf</title>
+<meta name="description" content="주석 플라즈마에서 나온 파장 13.5 nm의 극자외선(EUV)으로 마스크의 회로 패턴을 웨이퍼 위 감광막에 옮깁니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+
+
+
+<link rel="stylesheet" href="assets/ai.css">
+</head>
+<body>
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#ai" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#ai" style="color:var(--ink2)">AI 공급망</a><span class="bc-g">/ 웨이퍼 · 전공정 /</span><b>EUV 노광기 분해 구조도</b>
+    </div>
+<div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+
+
+
+
+
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <!-- memory navigation --><nav aria-label="디램 탐색" style="display:flex;flex-wrap:wrap;gap:10px;padding:10px 16px;border-bottom:1px solid var(--bd);font-size:12px"><span style="color:var(--ink2)">디램 공정에서 보기</span><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#structure/fab-2">구조도</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#fab-2">공정도</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#supply/fab-2">공급망</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#trade/fab-2">무역 흐름</a></nav><!-- end memory navigation -->
+    <ul class="tree" id="tree"></ul>
+  </aside>
+
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">EUV 노광기 · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="80 230 560 710" preserveAspectRatio="xMidYMid meet" role="img" aria-label="EUV 노광기 분해도">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>AI-EUV</span><span>VIEW</span><span>등각 · 분해</span><span>SCALE</span><span>개념도 · 비례 아님</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호를 누르면 설명이 열립니다</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품 확대 등각도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">EUV 노광기</b><span id="ts">마우스를 올리면 부품 이름이, 누르면 하위 소재가 펼쳐집니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+
+  <aside class="side right">
+    <div class="ph"><span class="tab on">구조와 공급망</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid #bfe3ff;border-radius:8px;background:#f2f9ff">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+
+ <div class="panel on" data-p="0">
+ <div class="ihead"><b>EUV 노광기</b><span class="k">웨이퍼 · 전공정 · 일반 구조</span></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">주석 플라즈마에서 나온 파장 13.5 nm의 극자외선(EUV)으로 마스크의 회로 패턴을 웨이퍼 위 감광막에 옮깁니다.</p></div>
+
+ <div class="sec"><div class="st">왜 필요할까?</div><p class="easy">극자외선은 공기와 유리에 쉽게 흡수돼 진공에서 반사경을 씁니다. 0.33 NA 장비는 마스크 패턴을 가로·세로 각각 ¼로 축소합니다. 최대 노광 영역은 약 26 × 33 mm로 웨이퍼 전체를 한 번에 찍지 않습니다.</p></div>
+
+ <div class="sec"><div class="st">관련 기업 예시</div><p class="easy">노광 시스템 · ASML / 광원 · ASML Cymer / 반사 광학계 · ZEISS / 구동 레이저 · TRUMPF</p><div class="scope">제품군 예시이며 특정 고객사와의 납품 관계를 뜻하지 않습니다.</div></div>
+
+ </div>
+ 
+ <div class="panel" data-p="1">
+ <div class="ihead"><b>① 웨이퍼와 이송부</b></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">웨이퍼를 스테이지에 고정하고 마스크와 동기화해 스캔합니다.</p></div>
+
+ <div class="sec"><div class="st">구성 요소</div><details><summary>이동 정반과 정밀 스테이지</summary><p>노광 위치를 맞추며 기계 진동의 영향을 줄입니다.</p></details><details><summary>웨이퍼 척</summary><p>정전기력으로 웨이퍼를 고정합니다.</p></details><details><summary>감광막을 바른 웨이퍼</summary><p>노광하면 감광막의 화학적 성질이 바뀌어 잠상이 생깁니다. 격자는 노광 영역을 표시한 예입니다.</p></details><details><summary>웨이퍼 반입구</summary><p>FOUP이라는 밀폐 용기에서 웨이퍼를 꺼내 장비 안으로 보냅니다.</p></details></div>
+
+ <div class="sec"><div class="st">단면 보기</div><div class="fills"></div></div>
+
+ </div>
+
+ <div class="panel" data-p="2">
+ <div class="ihead"><b>② EUV 광원과 조명계</b></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">레이저가 주석 방울에 닿아 플라즈마를 만들면 여기서 나온 EUV를 모아 마스크로 보냅니다.</p></div>
+
+ <div class="sec"><div class="st">구성 요소</div><details><summary>주석 플라즈마 광원</summary><p>CO₂ 레이저는 주석을 가열하는 역할을 합니다. 노광에 쓰는 13.5 nm EUV는 플라즈마에서 발생합니다.</p></details><details><summary>집광경 · 컬렉터</summary><p>주석 플라즈마에서 여러 방향으로 퍼지는 EUV 중 일부를 중간 초점으로 모읍니다.</p></details><details><summary>조명계 반사경</summary><p>여러 조각으로 나뉜 거울 등을 이용해 마스크에 비추는 각도와 밝기 분포를 조절합니다.</p></details></div>
+
+ <div class="sec"><div class="st">단면 보기</div><div class="fills"></div></div>
+
+ </div>
+
+ <div class="panel" data-p="3">
+ <div class="ihead"><b>③ 투영 광학계</b></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">마스크에서 반사된 빛이 곡면 거울 여섯 개를 거쳐 웨이퍼에 상을 맺습니다. 분해도의 위치는 부품 구분용입니다.</p></div>
+
+ <div class="sec"><div class="st">구성 요소</div><details><summary>광학계 지지 프레임</summary><p>진공 안에서 반사경의 위치를 안정적으로 유지합니다. 외함과 배관은 생략했습니다.</p></details><details><summary>투영 반사경 M1~M6</summary><p>극자외선을 반사하는 다층막을 입힌 정밀 거울입니다. 빛의 경로 화면에서 반사 순서를 볼 수 있습니다.</p></details></div>
+
+ <div class="sec"><div class="st">단면 보기</div><div class="fills"></div></div>
+
+ </div>
+
+ <div class="panel" data-p="4">
+ <div class="ihead"><b>④ 반사형 마스크</b></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">반사되는 영역과 반사를 억제하는 영역의 차이로 회로 패턴을 만듭니다.</p></div>
+
+ <div class="sec"><div class="st">구성 요소</div><details><summary>패턴 마스크 · 레티클</summary><p>흡수체 패턴이 아래쪽 반사면에 있습니다. 투과형 필름처럼 빛이 뒤로 통과하지 않습니다.</p></details><details><summary>마스크 스테이지</summary><p>웨이퍼와 동기화해 마스크를 이동시킵니다.</p></details></div>
+
+ <div class="sec"><div class="st">단면 보기</div><div class="fills"></div></div>
+
+ </div>
+ <div class="sec"><div class="st">연결 장비 · 관련 구조도</div><div class="related"><a href="ai-wafer.html">실리콘 웨이퍼 ↗</a><a href="ai-resist.html">화학증폭형 포토레지스트 ↗</a><a href="semiconductor-cleanroom.html">반도체 클린룸 ↗</a><a href="semiconductor-oht.html">천장 이송 장치 · OHT ↗</a></div></div>
+
+ <div class="sec"><div class="st">도면 범위</div><p class="scope">기능별 대표 구성을 그린 개념도입니다. 반복 부품과 배선은 일부만 표시하며 수량·위치·두께는 모델마다 다릅니다. 단면은 대표 재료와 접합 구조를 보여 줍니다.</p></div>
+
+ <div class="sec"><div class="st">참고 문헌과 자료</div><div class="scope">학술·특허 자료는 초록 기준입니다. 기업·업계 자료는 기존 구조도에서 인용한 참고 링크입니다.</div><div class="refs"><a href="https://scispace.com/papers/fundamentals-of-euvl-scanners-52zo18wggs" target="_blank" rel="noopener">[도서 · 2018] Fundamentals of EUVL Scanners ↗</a><a href="https://scispace.com/papers/enabling-sub-10nm-node-lithography-presenting-the-nxe-3400b-ptpblx2ljj" target="_blank" rel="noopener">[2017] Enabling sub-10nm node lithography: presenting the NXE:3400B EUV scanner ↗</a><a href="https://scispace.com/papers/status-and-outlook-of-euv-optics-at-zeiss-2smdon97nb" target="_blank" rel="noopener">[2023] Status and outlook of EUV optics at ZEISS ↗</a><a href="https://scispace.com/papers/euv-sources-for-high-volume-manufacturing-u2q3nudgdm" target="_blank" rel="noopener">[2018] EUV Sources for High-Volume Manufacturing ↗</a><a href="https://scispace.com/papers/from-performance-validation-to-volume-introduction-of-asml-s-1nl3t702gz" target="_blank" rel="noopener">[2012] From performance validation to volume introduction of ASML's NXE platform ↗</a><a href="https://scispace.com/papers/reflection-type-projection-optical-system-exposure-device-43opkwv35s" target="_blank" rel="noopener">[2002] Reflection type projection optical system, exposure device, and method for manufacturing device ↗</a><a href="https://scispace.com/papers/opc-and-modeling-solution-towards-0-55na-euv-stitching-jllo4vpnlk" target="_blank" rel="noopener">[2024] OPC and modeling solution towards 0.55NA EUV stitching ↗</a></div></div>
+
+ </aside></main>
+<script>const MODEL={"title":"EUV 노광기","layers":[{"name":"① 웨이퍼와 이송부","tip":"웨이퍼를 스테이지에 고정하고 마스크와 동기화해 스캔합니다.","parts":[{"name":"이동 정반과 정밀 스테이지","spec":"노광 위치를 맞추며 기계 진동의 영향을 줄입니다.","cut":"metal","shapes":[{"type":"stage","x":0,"y":0,"z":0,"w":460,"d":264,"h":34}],"level":"m"},{"name":"웨이퍼 척","spec":"정전기력으로 웨이퍼를 고정합니다.","cut":"ceramic","shapes":[{"type":"disk","x":216,"y":39,"z":37,"w":182,"d":182,"h":12}],"level":"m"},{"name":"감광막을 바른 웨이퍼","spec":"노광하면 감광막의 화학적 성질이 바뀌어 잠상이 생깁니다. 격자는 노광 영역을 표시한 예입니다.","cut":"euvResist","shapes":[{"type":"wafer","x":222,"y":45,"z":49,"w":170,"d":170,"h":4}],"level":"m"},{"name":"웨이퍼 반입구","spec":"FOUP이라는 밀폐 용기에서 웨이퍼를 꺼내 장비 안으로 보냅니다.","cut":"metal","shapes":[{"type":"waferDock","x":65,"y":264,"z":0,"w":75,"d":52,"h":78},{"type":"waferDock","x":150,"y":264,"z":0,"w":75,"d":52,"h":78},{"type":"waferDock","x":235,"y":264,"z":0,"w":75,"d":52,"h":78},{"type":"waferDock","x":320,"y":264,"z":0,"w":75,"d":52,"h":78}],"level":"m"}]},{"name":"② EUV 광원과 조명계","tip":"레이저가 주석 방울에 닿아 플라즈마를 만들면 여기서 나온 EUV를 모아 마스크로 보냅니다.","parts":[{"name":"주석 플라즈마 광원","spec":"CO₂ 레이저는 주석을 가열하는 역할을 합니다. 노광에 쓰는 13.5 nm EUV는 플라즈마에서 발생합니다.","cut":"metal","shapes":[{"type":"lightSource","x":11,"y":66,"z":37,"w":116,"d":116,"h":118}],"level":"m"},{"name":"집광경 · 컬렉터","spec":"주석 플라즈마에서 여러 방향으로 퍼지는 EUV 중 일부를 중간 초점으로 모읍니다.","cut":"mirror","shapes":[{"type":"mirror","x":18,"y":73,"z":164,"w":102,"d":102,"h":12}],"level":"m"},{"name":"조명계 반사경","spec":"여러 조각으로 나뉜 거울 등을 이용해 마스크에 비추는 각도와 밝기 분포를 조절합니다.","cut":"mirror","shapes":[{"type":"mirror","x":109,"y":83,"z":199,"w":68,"d":68,"h":10},{"type":"mirror","x":31,"y":83,"z":245,"w":68,"d":68,"h":10},{"type":"mirror","x":109,"y":83,"z":291,"w":68,"d":68,"h":10}],"level":"m"}]},{"name":"③ 투영 광학계","tip":"마스크에서 반사된 빛이 곡면 거울 여섯 개를 거쳐 웨이퍼에 상을 맺습니다. 분해도의 위치는 부품 구분용입니다.","parts":[{"name":"광학계 지지 프레임","spec":"진공 안에서 반사경의 위치를 안정적으로 유지합니다. 외함과 배관은 생략했습니다.","cut":"metal","shapes":[{"type":"opticalFrame","x":197,"y":24,"z":37,"w":229,"d":208,"h":287}],"level":"m"},{"name":"투영 반사경 M1~M6","spec":"극자외선을 반사하는 다층막을 입힌 정밀 거울입니다. 빛의 경로 화면에서 반사 순서를 볼 수 있습니다.","cut":"mirror","shapes":[{"type":"mirrorRight","x":314,"y":80,"z":86,"w":78,"d":78,"h":14},{"type":"mirrorLeft","x":230,"y":80,"z":124,"w":78,"d":78,"h":14},{"type":"mirrorRight","x":314,"y":80,"z":162,"w":78,"d":78,"h":14},{"type":"mirrorLeft","x":230,"y":80,"z":200,"w":78,"d":78,"h":14},{"type":"mirrorRight","x":314,"y":80,"z":238,"w":78,"d":78,"h":14},{"type":"mirrorLeft","x":230,"y":80,"z":276,"w":78,"d":78,"h":14}],"level":"m"}]},{"name":"④ 반사형 마스크","tip":"반사되는 영역과 반사를 억제하는 영역의 차이로 회로 패턴을 만듭니다.","parts":[{"name":"패턴 마스크 · 레티클","spec":"흡수체 패턴이 아래쪽 반사면에 있습니다. 투과형 필름처럼 빛이 뒤로 통과하지 않습니다.","cut":"euvMask","shapes":[{"type":"die","x":231,"y":46,"z":324,"w":160,"d":158,"h":8}],"level":"m"},{"name":"마스크 스테이지","spec":"웨이퍼와 동기화해 마스크를 이동시킵니다.","cut":"metal","shapes":[{"type":"maskStage","x":208,"y":35,"z":332,"w":205,"d":187,"h":24}],"level":"m"}]}]}</script>
+<script src="assets/ai.js"></script>
+<script>(function(){var d=document.documentElement,b=document.createElement('button');b.type='button';b.id='thm';
+function cur(){var t=d.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function paint(){var dk=cur()==='dark';b.textContent=dk?'☀ 라이트':'☾ 다크';b.setAttribute('aria-label',dk?'라이트 테마로 바꾸기':'다크 테마로 바꾸기');}
+b.onclick=function(){var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('pxTheme',n);}catch(e){}paint();};
+var h=document.querySelector('header>div[style*="height:48px"]')||document.querySelector('header');h.appendChild(b);paint();})();</script>
+<style>#euvNav{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;padding:4px;gap:4px;background:var(--ui);box-shadow:0 1px 7px #16375f20;border:1px solid var(--bd);border-radius:12px;z-index:3}
+#euvNav button,.euvCard button{font:600 14px/1.35 system-ui,sans-serif;font-family:inherit;color:var(--ink);border-radius:7px;border:0;background:var(--hover);padding:9px 14px;white-space:nowrap;cursor:pointer;min-width:max-content}
+#euvNav button{background:transparent}
+#euvNav button[aria-pressed=true],.euvCard button.euPrimary,.euvCard .euSteps button[aria-pressed=true]{background:#1165b8;color:#fff}
+#euvNav button:hover,.euvCard button:hover{box-shadow:inset 0 0 0 1px #439ae4}
+.cv[data-euv]:not([data-euv="2"]) .frame,.cv[data-euv]:not([data-euv="2"]) .tip,.cv[data-euv]:not([data-euv="2"]) .tb{visibility:hidden;pointer-events:none}
+.cv[data-euv="2"] #frame{top:95px}
+.cv[data-euv="2"].split #frame2{top:95px}
+.euvCard{position:absolute;inset:67px 14px 14px;display:flex;flex-direction:column;max-width:1080px;margin:auto;gap:10px;padding:17px 20px;background:var(--ui);border:1px solid var(--bd);border-radius:14px;box-shadow:0 3px 15px #173f6410;overflow:auto}
+.euvCard[hidden]{display:none}
+.euTitle{display:flex;flex-direction:column;gap:2px}
+.euTitle span{font-size:12px;color:var(--ink2)}
+.euTitle strong{font-size:clamp(17px,2.6cqw,24px);letter-spacing:-.04em}
+.euArt{flex:1;min-height:240px;position:relative;border-radius:10px;background:#f6f9fc;overflow:hidden}
+.euArt svg{position:absolute;width:100%;height:100%;inset:0;display:block}
+#euvOptics .euArt{background:#0c1b32}
+.euCaption{border-top:1px solid var(--bd);padding-top:12px}
+.euCaption b{font-size:16px;letter-spacing:-.025em}
+.euCaption p{font-size:14px;line-height:1.6;margin:5px 0;word-break:keep-all}
+.euCaption small{font-size:12px;display:block;color:var(--ink2);word-break:keep-all}
+.euControls,.euSteps{display:flex;gap:6px;align-items:center}
+.euSteps{display:grid;grid-template-columns:repeat(6,1fr)}
+.euSteps button{padding:9px 3px;min-width:0}
+.euSteps button span{display:inline-block;margin-right:4px;opacity:.76}
+.euControls,#seePath{margin-top:12px}
+#euPart{margin-left:auto}
+#euvOptics .muted{opacity:.28}
+@container cv (max-width:780px){
+ .cv[data-euv="2"] .tip{top:62px}
+ .cv[data-euv="2"] #frame{top:139px}
+ .euvCard{padding:12px;gap:8px;inset:64px 8px 8px}
+ .euCaption p{font-size:13px}
+}
+@container cv (max-width:580px){
+ .euSteps{grid-template-columns:repeat(3,1fr);gap:4px}
+ .euSteps button,.euControls button,#euvNav button{font-size:12px;padding:9px 7px}
+ .euArt{min-height:210px}
+ #euvOptics .euArt{min-height:245px}
+ .euCaption b{font-size:14px}
+ .euCaption small{font-size:11px}
+ .euControls{gap:4px}
+}
+@media(max-width:960px){
+ .cv[data-euv="1"]{height:max(735px,88svh)}
+ .cv[data-euv="0"]{height:max(610px,75svh)}
+ .cv[data-euv="2"].split #frame2{top:calc(50% + 50px)}
+}
+@media(min-width:961px) and (max-height:740px){
+ .euvCard{padding:10px;gap:6px}
+ .euCaption{padding-top:6px}
+ .euTitle{flex-direction:row-reverse;align-items:center;justify-content:space-between}
+ .euTitle strong{font-size:16px}
+ .euControls,#seePath{margin-top:5px}
+}
+</style><script>// Loaded only on the EUV page. The exterior and ray diagram use different
+// projections. Optical order is meaningful, metric distances are illustrative.
+;(()=>{
+const cv=document.querySelector('#cv')
+const $=sel=>cv.querySelector(sel)
+const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const group=(x,y,body,more='')=>`<g transform="translate(${x} ${y}) ${more}">${body}</g>`
+const label=(x,y,txt,size=18,fill='#233e5b',anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="650" fill="${fill}">${txt}</text>`
+const path=(d,stroke,width=1,fill='none',extra='')=>`<path d="${d}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" fill="${fill}" ${extra}/>`
+const rect=(x,y,w,h,fill,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+function equipment(){
+ const white=['#fff','#edF3f8','#b1c7d9'],blue=['#7cbbf3','#2169aa','#184972'],grey=['#c6d8e4','#90a9bc','#59758d'],ink=['#5c738d','#344e67','#1c3651']
+ const pt=(x,y,z)=>[+(68+x+.56*y).toFixed(2),+(400+x*.127-y*.34-z).toFixed(2)]
+ const shape=(c,...p)=>path('M'+p.map(v=>pt(...v)).join('L')+'Z','#48678250',.8,c)
+ const front=(x,y,z,w,h,c)=>shape(c,[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h])
+ const side=(x,y,z,d,h,c)=>shape(c,[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h])
+ const top=(x,y,z,w,d,c)=>shape(c,[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z])
+ const box=(x,y,z,w,d,h,[a,b,c])=>front(x,y,z,w,h,b)+side(x+w,y,z,d,h,c)+top(x,y,z+h,w,d,a)
+ const line=(c,w,...ps)=>path('M'+ps.map(v=>pt(...v)).join('L'),c,w)
+ const panel=(x,y,z,w,h)=>front(x,y,z,w,h,'#e8f0f6')+front(x+1,y,z+1,w-2,h-2,'#f7fbfd')+
+   front(x+5,y,z+h*.44,3,18,'#415974')+times(4,i=>front(x+10,y,z+7+i*4,w-18,1.4,'#a3b6c6'))
+ const grille=(x,y,z,w,d)=>top(x,y,z,w,d,'#93a9bc')+times(10,i=>top(x+2+i*(w-3)/10,y+2,z,2,d-4,'#425b73'))
+ let s=`<defs><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#f7fafc"/><stop offset="1" stop-color="#d9e6ee"/></linearGradient></defs>`
+ s+=top(-40,-99,0,653,459,'url(#floor)')+times(10,i=>line('#c4d4df',1,[-40,-97+i*50,0],[613,-97+i*50,0]))+times(14,i=>line('#c4d4df',1,[-40+i*50,-99,0],[-40+i*50,360,0]))
+ s+=top(18,-9,1,563,323,'#9db5c875')+box(0,0,4,551,283,19,ink)
+ // Rear service cabinets and cable trays.
+ for(let j=0;j<5;j++){
+   const x=7+105*j
+   s+=box(x,199,23,103,81,203,white)+grille(x+10,212,226,79,53)
+ }
+ s+=box(92,53,23,346,161,210,white)+box(125,76,233,238,111,30,grey)
+ for(let i=0;i<3;i++){
+   const a=147+i*68
+   s+=box(a,94,263,53,74,7,white)+grille(a+5,98,270,44,64)
+ }
+ for(let i=0;i<4;i++){
+   const x=385+i*12
+   s+=line('#587890',8,[x,218,226],[x,218,248],[x,93,248],[x,93,232])+line('#cee6ed',3,[x,218,249],[x,93,249])
+ }
+ s+=box(4,2,23,101,191,167,white)+box(109,2,23,323,56,185,white)+box(438,5,23,108,193,159,white)
+ s+=box(107,0,184,327,60,21,blue)+box(8,2,166,97,78,7,blue)+box(438,4,158,108,48,7,blue)
+ s+=group(...pt(125,-1,190),label(0,0,'EUV    /    0.33 NA',12,'white','start'),'skewY(7.23)')
+ for(const x of [6,55,441,492])s+=panel(x,0,27,47,126)
+ for(let i=0;i<5;i++){
+   const y=6+54*i
+   s+=side(551,y,25,51,150,'#b5cadb')+side(551,y+6,89,3,20,'#435d76')+times(7,j=>side(551,y+7,36+j*4,36,1.6,'#617d92'))
+ }
+ for(let i=0;i<6;i++)s+=panel(111+i*53,1,122,52,57)
+ s+=box(112,-9,25,318,9,93,ink)+box(111,-56,22,321,56,31,white)
+ for(let j=0;j<4;j++){
+   const x=117+79*j
+   s+=front(x,-10,54,72,61,'#526f89')+front(x+5,-10,58,62,55,'#0d253c')
+   s+=box(x+1,-63,49,71,52,6,grey)+box(x+7,-59,55,59,42,39,blue)
+   s+=box(x+5,-60,94,63,44,5,grey)+box(x+22,-47,99,31,14,4,ink)
+   s+=times(6,k=>front(x+11,-59,59+k*5,51,2,'#5898c8'))+front(x+23,-59,69,26,10,'#d0edf8')
+   s+=front(x+6,-56,31,52,8,'#9fb8ce')+front(x+59,-56,31,6,6,'#36bd97')
+ }
+ s+=box(466,-8,103,50,12,38,ink)+front(470,-8,107,42,29,'#163459')+times(4,j=>front(475,-8,111+j*6,16+j*5,2,j%2?'#5ce2cd':'#9cbdda'))
+ s+=box(459,-24,92,58,26,4,grey)+box(503,27,182,5,5,32,ink)
+ for(const [i,c] of ['#41d49e','#ffd063','#ef806c'].entries())s+=front(501,27,203+i*9,10,8,c)
+ // A standing cleanroom operator, not part of the scanner.
+ s+=group(800,433,`<ellipse rx="29" ry="8" fill="#65839c38"/>`+
+   path('M-10 -40L-11 -6 -17 -3M8 -40L11 -6 16 -3','#476683',15)+
+   path('M-10 -40L-11 -9M8 -40L11 -9','#c8e3f0',13)+
+   path('M-12 -78Q-24 -75 -25 -42M12 -78Q22 -74 24 -45','#6395b1',10)+
+   path('M-13 -81L12 -81 17 -38 -17 -38Z','#6995af',1.5,'#d9eef7')+
+   path('M0 -76V-40','#6692ad',2)+rect(3,-66,10,8,'#5294cf')+
+   dot(0,-90,15,'#7e9fb7')+dot(0,-90,14,'#e0f1f9')+rect(-14,-95,26,10,'#264564',5)+rect(-10,-92,14,3,'#93daf2',1.5))
+ s+=label(800,465,'성인 1.7 m',17)
+ const call=(a,x,y,title)=>path('M'+a+'V'+(y+10)+'H'+x,'#537594',1.6)+dot(...a,5,'#1266ad')+label(x,y,title)
+ s+=call(pt(21,99,190),142,94,'제어 설비')+call(pt(252,115,271),377,33,'투영 광학계 · 진공부')+call(pt(502,220,226),704,102,'전원 · 냉각 설비')
+ s+=path('M288 406V522H234','#537594',1.6)+dot(288,406,5,'#1266ad')+label(230,546,'웨이퍼 반입구 · FOUP')
+ return `<svg viewBox="0 0 890 564" role="img" aria-label="방진복을 입은 작업자와 여러 개의 웨이퍼 반입구가 있는 대형 노광 시스템">${s}</svg>`
+}
+const stages=[
+ ['광원','주석 방울에서 13.5 nm 빛이 생겨요','CO₂ 레이저의 적외선 펄스가 주석 방울에 닿아 고온의 플라즈마를 만듭니다. 여기에서 새로 생긴 극자외선이 여러 방향으로 퍼집니다.'],
+ ['집광','집광경이 EUV를 한곳에 모아요','오목한 집광경이 퍼져 나오는 극자외선 일부를 모아 중간 초점을 만듭니다. 주황색 레이저와 보라색 EUV는 서로 다른 빛입니다.'],
+ ['조명','조명계가 마스크에 빛을 비춰요','여러 조각으로 나눈 거울이 빛의 세기와 입사 방향을 조절해 마스크의 좁은 영역을 고르게 비춥니다. 그림에는 대표 경로만 표시했습니다.'],
+ ['마스크','회로 패턴이 빛에 실려요','반사형 마스크의 다층막은 EUV를 반사하고 흡수체가 있는 부분은 반사를 줄입니다. 반사된 빛에 회로 패턴 정보가 담깁니다.'],
+ ['투영','여섯 반사경이 패턴을 축소해요','M1부터 M6까지 곡면 거울로 패턴을 투영합니다. 일반 0.33 NA 장비에서는 마스크 패턴의 가로와 세로가 각각 ¼ 크기로 맺힙니다.'],
+ ['노광','감광막에 회로의 잠상이 남아요','지름 300 mm 웨이퍼의 감광막이 빛에 반응합니다. 마스크와 웨이퍼를 동기화해 스캔하고 다음 영역으로 이동합니다. 현상과 식각은 뒤따르는 별도 공정입니다.']
+]
+function optics(){
+ const pale='#e3efff',cold='#84d7e6',violet='#ddacff',laser='#ffab54'
+ const img=(n,body)=>`<g data-phase="${n}">${body}</g>`
+ const line=(points,c=violet,width=3)=>path('M'+points.join('L'),c,width)
+ const segment=(points,c=violet)=>{
+   const trace=points.slice(1).map((b,i)=>{
+     const a=points[i],x=b[0]-a[0],y=b[1]-a[1]
+     return group(a[0]+x*.6,a[1]+y*.6,path('M-7 -5L4 0 -7 5Z',c,1,c),'rotate('+Math.atan2(y,x)*180/Math.PI+')')
+   }).join('')
+   return line(points,c+'26',12)+line(points,c,3)+trace
+ }
+ // At each reflection the normal bisects the directions to the previous and
+ // next points. Positions and curvature are diagrammatic, not a lens prescription.
+ const chain=[[246,392],[312,392],[168,201],[351,248],[402,86],[453,248],[533,154],[574,334],[687,163],[734,388],[787,281],[802,465]]
+ // Split the two mask arms and the final ray across phases so the moving
+ // point traces one continuous path, including reflection and exposure.
+ const routes=[
+   [[50,392],[151,392]], [[151,392],[95,338],chain[0]],
+   [...chain.slice(0,4),[385,140]], [[385,140],chain[4],[419,140]],
+   [[419,140],...chain.slice(5,11),[797,403]], [[797,403],chain[11]]
+ ]
+ const reflector=i=>{
+   const [x,y]=chain[i]
+   const angle=([a,b])=>Math.atan2(b-y,a-x)
+   let normal=(angle(chain[i-1])+angle(chain[i+1]))/2
+   if(Math.cos(normal-angle(chain[i+1]))<0)normal+=Math.PI
+   const r=i<4?31:25
+   return group(x,y,path(`M-${r} -4Q0 4 ${r} -4`,'#446280',15)+
+     path(`M-${r} -4Q0 4 ${r} -4`,'#abbfd1',10)+path(`M-${r} -9Q0 -1 ${r} -9`,cold,3)+
+     (i<4?times(7,k=>rect(-28+8*k,-5,2,8,'#345071')):''),
+     'rotate('+(normal*180/Math.PI+90)+') translate(0 5)')
+ }
+ let s=`<defs><pattern id="ray-grid" width="31" height="31" patternUnits="userSpaceOnUse"><path d="M31 0H0V31" fill="none" stroke="#294360" stroke-width=".8"/></pattern>
+ <radialGradient id="plasma"><stop stop-color="white"/><stop offset=".18" stop-color="#ffeede"/><stop offset=".43" stop-color="#ff819a"/><stop offset="1" stop-color="#b74bff" stop-opacity="0"/></radialGradient></defs>`+
+   rect(0,0,870,536,'#0c1b32',16)+rect(0,0,870,536,'url(#ray-grid)',16)+
+   path('M27 132H361L392 182V304L353 490H28Z','#354f6c',1,'#12334b4d')+
+   path('M428 117H835V431H506L419 300Z','#374c72',1,'#28356055')+
+   label(34,42,'CO₂ 레이저',19,laser,'start')+label(34,72,'극자외선  13.5 nm',19,violet,'start')+
+   rect(15,30,10,11,laser,2)+rect(15,60,10,11,violet,2)+label(832,46,'진공 광학계',19,cold,'end')
+ s+=img(0,rect(16,375,44,34,'#55657e',6)+rect(46,382,18,20,'#a4bfd4',2)+
+   segment(routes[0],laser)+rect(135,288,32,14,'#8aa2bc',3)+rect(144,301,14,10,'#c4d8ec')+
+   times(3,i=>dot(151,323+19*i,4,'#dbecff'))+dot(151,392,31,'url(#plasma)')+dot(151,392,6,'white')+
+   label(151,276,'주석 방울',19,pale)+label(161,449,'플라즈마',18,pale))
+ const arc='M80 379Q82 347 110 317M80 405Q82 437 110 467'
+ s+=img(1,path(arc,'#677f9b',12)+path(arc,cold,4)+
+   segment(routes[1])+segment([[151,392],[95,446],[246,392]])+
+   line([[151,392],[83,365],[246,392]],'#ddb1ff88',1.6)+line([[151,392],[83,419],[246,392]],'#ddb1ff88',1.6)+
+   dot(246,392,5,'white')+label(65,312,'집광경',18,cold)+label(255,435,'중간 초점',18,pale))
+ s+=img(2,segment(routes[2])+reflector(1)+reflector(2)+reflector(3)+label(90,173,'조명계',21,cold))
+ s+=img(3,rect(315,37,174,24,'#40587b',5)+rect(331,61,142,11,'#9fb6ce')+rect(337,72,130,11,cold)+
+   times(13,i=>rect(340+i*10,83,i%3?5:8,5,'#547698'))+segment(routes[3])+dot(402,86,5,'white')+label(402,26,'반사형 마스크',19,pale))
+ const tags=[[449,290],[525,126],[568,374],[694,135],[729,427],[814,258]]
+ s+=img(4,segment(routes[4])+times(6,i=>reflector(5+i)+label(...tags[i],'M'+(i+1),17,cold))+
+    label(632,85,'축소 투영계',21,cold))
+ s+=img(5,segment(routes[5])+rect(700,474,157,16,'#66809c',3)+rect(720,490,121,9,'#425a73',3)+rect(706,466,143,8,'#a8c4df')+
+    rect(706,462,143,4,'#56e5d8')+rect(788,460,28,6,'#fff3c2',2)+dot(802,463,10,'#ebacff63')+
+    label(778,522,'웨이퍼 · 감광막',19,pale)+label(687,473,'¼ 배율',18,cold,'end'))
+ // An illuminated point follows the beam at a deliberately slowed pace.
+ s+=routes.map((pts,i)=>`<path id="travel-${i}" d="M${pts.join('L')}" fill="none"/>`).join('')+
+   '<g id="rayPoint" visibility="hidden">'+dot(0,0,14,'#ffd5ff55')+dot(0,0,6,'#fff')+'</g>'
+ return `<svg viewBox="0 0 870 536" role="img" aria-label="주석 플라즈마의 빛이 집광경과 조명계를 거쳐 반사형 마스크에 닿고, 여섯 투영 거울을 거쳐 웨이퍼에 도달하는 개념도">${s}</svg>`
+}
+const modes=['장비 전체','빛의 경로','부품 구조']
+cv.insertAdjacentHTML('afterbegin',`
+ <nav id="euvNav" aria-label="EUV 보기">${modes.map((m,i)=>`<button type="button" data-view="${i}">${m}</button>`).join('')}</nav>
+ <section class="euvCard" id="euvExterior">
+  <div class="euTitle"><span>ASML NXE 계열 · 0.33 NA</span><strong>사람과 비교한 EUV 노광기</strong></div>
+  <div class="euArt">${equipment()}</div>
+  <div class="euCaption"><b>지름 30 cm 웨이퍼에 회로를 그리는 대형 장비</b>
+   <p>앞쪽 파란 용기에서 웨이퍼를 꺼내 진공실 안으로 옮깁니다. 그 위에 마스크와 정밀 반사경이 자리합니다. 레이저와 펌프 등 일부 설비는 클린룸 아래층에도 설치합니다.</p>
+   <small>규모 비교용 개념도입니다. 실측 비율과 모델별 배치는 다릅니다.</small>
+   <button type="button" class="euPrimary" id="seePath">빛의 경로 보기 →</button>
+  </div>
+ </section>
+ <section class="euvCard" id="euvOptics" hidden>
+  <div class="euTitle"><span>0.33 NA · 광로 개념도</span><strong>주석 방울에서 웨이퍼까지</strong></div>
+  <div class="euArt">${optics()}</div>
+  <div class="euSteps" role="group" aria-label="광로 단계">${stages.map(([n],i)=>`<button type="button" data-step="${i}"><span>${i+1}</span>${n}</button>`).join('')}</div>
+  <div class="euCaption">
+   <div aria-live="polite" aria-atomic="true"><b id="euName"></b><p id="euText"></p></div>
+   <small>색은 구분용입니다. 대표 광선으로 반사 순서를 나타냈으며 거리와 각도는 실제 설계와 다릅니다.</small>
+   <div class="euControls"><button type="button" class="euPrimary" id="playRay">▶ 경로 재생</button><button type="button" id="allRays">전체 경로</button><button type="button" id="euPart">해당 부품 ↗</button></div>
+  </div>
+ </section>`)
+const byId=id=>document.getElementById(id)
+const art=$('#euvOptics svg'), point=$('#rayPoint')
+const camera=['0 215 298 298','34 258 335 259','85 57 374 363','280 4 261 185','380 42 477 480','567 281 303 255']
+let phase=-1,playing=false,startTime=0,raf=0,elapsed=0
+const duration=[3500,3700,4200,3200,6000,3500]
+const noMotion=matchMedia('(prefers-reduced-motion: reduce)')
+function renderPhase(n){
+ phase=n
+ for(const elem of art.querySelectorAll('[data-phase]'))elem.classList.toggle('muted',n>=0&&+elem.dataset.phase!==n)
+ for(const btn of cv.querySelectorAll('[data-step]'))btn.setAttribute('aria-pressed',+btn.dataset.step===n)
+ const row=stages[n]||['','광원 → 집광경 → 조명계 → 마스크 → 투영계 → 웨이퍼','주황색은 주석을 가열하는 레이저, 보라색은 새로 생긴 극자외선입니다. 각 단계를 누르면 빛이 어디서 방향을 바꾸는지 볼 수 있습니다.']
+ $('#euName').textContent=row[1]
+ $('#euText').textContent=row[2]
+ $('#euPart').hidden=n<0
+ $('#allRays').setAttribute('aria-pressed',n<0?'true':'false')
+ point.setAttribute('visibility','hidden')
+ fitOptics()
+}
+function fitOptics(){
+ art.setAttribute('viewBox',phase>=0&&cv.clientWidth<575?camera[phase]:'0 0 870 536')
+}
+new ResizeObserver(fitOptics).observe(cv)
+function stop(){
+ cancelAnimationFrame(raf)
+ playing=false
+ $('#playRay').textContent=elapsed?'▶ 이어 보기':'▶ 경로 재생'
+}
+function tick(time){
+ if(!playing)return
+ if(!startTime)startTime=time-elapsed
+ elapsed=time-startTime
+ if(elapsed>=duration[phase]){
+   elapsed=startTime=0
+   if(phase===5){stop();renderPhase(-1);return}
+   renderPhase(phase+1)
+ }
+ if(!noMotion.matches){
+   const trace=$('#travel-'+phase)
+   const at=trace.getPointAtLength(trace.getTotalLength()*Math.min(1,elapsed/duration[phase]*1.14))
+   point.setAttribute('transform','translate('+at.x+' '+at.y+')')
+   point.setAttribute('visibility','visible')
+ }
+ raf=requestAnimationFrame(tick)
+}
+function jump(i){
+ elapsed=startTime=0
+ stop()
+ renderPhase(i)
+}
+$('#playRay').onclick=()=>{
+ if(playing){stop();return}
+ if(phase===-1)renderPhase(0)
+ playing=true
+ startTime=0
+ $('#playRay').textContent='Ⅱ 일시정지'
+ raf=requestAnimationFrame(tick)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()})
+for(const btn of cv.querySelectorAll('[data-step]'))btn.onclick=()=>jump(+btn.dataset.step)
+$('#allRays').onclick=()=>jump(-1)
+function view(n){
+ if(n!==1)jump(-1)
+ cv.dataset.euv=n
+ $('#euvExterior').hidden=n!==0
+ $('#euvOptics').hidden=n!==1
+ for(const btn of cv.querySelectorAll('[data-view]'))btn.setAttribute('aria-pressed',+btn.dataset.view===n)
+ if(n!==2){
+   if(cv.classList.contains('split')||byId('tree').querySelector('.row.on[data-n]:not([data-n="0"])'))byId('bAll').click()
+   cv.dataset.euv=n
+   byId('tEx').textContent='부품 분해'
+ }else byId('tEx').textContent=byId('bEx').classList.contains('on')?'조립하기':'분해하기'
+}
+$('#seePath').onclick=()=>{view(1);$('#playRay').focus({preventScroll:true})}
+for(const btn of cv.querySelectorAll('[data-view]'))btn.onclick=()=>view(+btn.dataset.view)
+$('#euPart').onclick=e=>{
+ e.stopPropagation()
+ const [layer,part]=[[2,0],[2,1],[2,2],[4,0],[3,1],[1,2]][phase]
+ view(2)
+ const row=byId('tree').querySelector('[data-n="'+layer+'"]')
+ row.click()
+ byId('tree').querySelector('[data-s="'+part+'"]').click()
+}
+document.addEventListener('click',e=>{
+ if(cv.dataset.euv==='2')return
+ if(e.target.closest('#tEx')){
+   e.preventDefault()
+   e.stopPropagation()
+   view(2)
+   byId('bEx').click()
+ }else if(e.target.closest('#tree .row, #sr [data-i], .panel summary, #bEx, #bCo'))view(2)
+},true)
+byId('sq').addEventListener('keydown',e=>{if(e.key==='Enter')view(2)},true)
+jump(-1)
+view(location.hash==='#light'?1:location.hash==='#parts'?2:0)
+window.addEventListener('hashchange',()=>view(location.hash==='#light'?1:location.hash==='#parts'?2:0))
+})()
+</script></body></html>

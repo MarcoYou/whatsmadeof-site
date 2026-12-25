@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDR5 메모리 모듈 (RDIMM) 분해 구조도 · 반도체 · WhatsMadeOf</title>
+<meta name="claude:search" content="서버 CPU 옆 슬롯에 세워 꽂는 표준 메모리 모듈 DDR5 RDIMM 64GB의 속 구조. 소켓과 걸쇠, 금 접점 288개, 다층 기판, D램 40개와 다이, 오류 정정 칩, 명령 중계 칩 RCD, 전원 관리 칩 PMIC와 인덕터, SPD 허브까지 7개 층과 단면 상세도">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/diagram.css">
+<!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer-kit.css"><!-- /explorer -->
+</head>
+<body>
+<!-- data/pages/rdimm 에서 만든 페이지입니다. 직접 고치지 말고 node scripts/page/build.mjs rdimm 를 돌립니다 -->
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#semiconductor" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#semiconductor" style="color:var(--ink2);text-decoration:none">반도체</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">메모리</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">DDR5 메모리 모듈 (RDIMM) 분해 구조도</b>
+    </div>
+    <div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: RCD)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <!-- memory navigation --><nav aria-label="디램 탐색" style="display:flex;flex-wrap:wrap;gap:10px;padding:10px 16px;border-bottom:1px solid var(--bd);font-size:12px"><span style="color:var(--ink2)">디램 공정에서 보기</span><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#structure/ddr-4">구조도</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#ddr-4">공정도</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#supply/ddr-4">공급망</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#trade/ddr-4">무역 흐름</a></nav><!-- end memory navigation -->
+    <ul class="tree" id="tree"></ul>
+  </aside>
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">DDR5-RDIMM-64G · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="0 220 620 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="DDR5 메모리 모듈 (RDIMM) 층별 분해 등각 투영 그림">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>DDR5-RDIMM-64G</span><span>VIEW</span><span id="shV">등각 · 분해</span><span>SCALE</span><span id="shS">1칸 = 0.4mm · 두께 과장</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품의 단면 상세도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">DDR5 메모리 모듈 (RDIMM) (SK하이닉스 64GB)</b><span id="ts">마우스를 올리면 이름이 뜹니다. 누르면 그 층이, 한 번 더 누르면 단면 상세도가 열립니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid var(--sel);border-radius:8px;background:var(--selbg)">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>DDR5 메모리 모듈 (RDIMM)</b><span class="k">프레임 · 7개 층</span></div><!-- understand --><div class="sec" id="und"><div class="st">이것만 이해하면 됩니다</div><ol class="why" style="color:var(--ink)"><li style="margin:0 0 6px">RDIMM은 서버 CPU 옆 슬롯에 세워 꽂는 메모리 모듈입니다. AI 서버에는 GPU에 붙은 메모리(HBM)가 이미 있습니다. <b>왜 CPU 옆에 또 둘까요?</b> HBM에는 GPU가 지금 계산할 데이터를 둡니다. 다음에 넘길 데이터는 CPU가 골라 RDIMM에 모아 둡니다. HBM은 GPU와 한 몸이라 나중에 늘릴 수 없지만, RDIMM은 더 꽂거나 큰 모듈로 갈아 끼워 늘립니다.<br><span style="color:var(--ink2)">AI 서버 한 대의 메모리 (엔비디아 DGX B200): GPU에 붙은 HBM 1.44TB, CPU 옆 RDIMM 기본 2TB</span></li><li style="margin:0 0 6px">많이 담으려고 모듈 하나에 D램 칩(하나에 2GB) 40개를 싣습니다. 그런데 용량 64GB는 32개로만 셉니다. <b>왜 8개를 빼놓을까요?</b> 서버는 쉬지 않고 계산해서, 비트 하나가 뒤집혀도 결과가 틀어질 수 있습니다. 그래서 8개에는 검산용 값을 담습니다. 칩 하나가 통째로 고장 나도 이 값으로 되살립니다.<br><span style="color:var(--ink2)">칩 40개의 쓰임: 오류 정정 8개, 데이터 32개</span></li><li style="margin:0 0 6px">RDIMM은 CPU가 보낸 명령을 D램 칩에 바로 잇지 않고, 중앙의 중계 칩(RCD)을 거치게 합니다. <b>왜 한 번 거칠까요?</b> CPU의 명령선은 좌우 둘이라, 바로 이으면 선 하나에 칩 20개가 매달려 신호가 흐려지기 때문입니다. 중계 칩은 선마다 두 갈래씩, 모두 네 갈래로 다시 보냅니다. 그러면 한 갈래에 칩이 10개만 남아 빠른 신호도 또렷하게 닿습니다.<br><span style="color:var(--ink2)">명령선 하나에 매달린 칩: 바로 이으면 20개, 중계 칩을 거치면 10개</span></li><li style="margin:0 0 6px">바꿔 보면: CPU의 메모리 통로(채널)마다 모듈을 하나 대신 둘씩 꽂으면 CPU 하나에 붙는 메모리가 512GB(통로 8개에 64GB씩)에서 1TB로 두 배가 됩니다. 대신 1초에 주고받는 양(대역폭)은 최대 409.6GB에서 332.8GB로 줄어듭니다. <b>왜 느려질까요?</b> 통로 하나에 모듈 둘이 매달리면 신호가 흐려져, 데이터 한 가닥의 속도를 낮춰야 하기 때문입니다. 레노버 서버는 6.4Gbps를 5.2Gbps로 낮춥니다. 대역폭을 지키며 더 담으려면 칩이 크거나(96GB, 128GB) 칩을 쌓은(256GB) 모듈을 하나씩 꽂아야 합니다.<br><span style="color:var(--ink2)">CPU 하나에 붙는 메모리 (계산): 모듈 8개 512GB, 모듈 16개 1TB</span><br><span style="color:var(--ink2)">CPU 하나의 대역폭 (계산): 모듈 8개 최대 409.6GB/s, 모듈 16개 최대 332.8GB/s</span></li></ol><div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--selbg)"><p style="margin:0"><b>확인 질문</b><br>중계 칩(RCD) 없이 CPU의 명령선을 칩에 바로 이으면 무엇이 곤란해질까요?</p><details><summary style="cursor:pointer;color:var(--sel)">답 보기</summary><p style="margin:0">명령선 하나에 칩 20개가 매달려 신호가 흐려집니다. 그래서 칩을 줄이거나 속도를 낮춰야 합니다. PC용 모듈은 칩이 적어 이 중계 칩 없이도 작동합니다.</p></details></div></div><!-- /understand --><!-- AI links --><div class="sec"><div class="st">AI 공급망 · 함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-server.html">랙마운트 GPU 서버 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-motherboard.html">서버 메인보드 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-cpu.html">칩렛 서버 CPU ↗</a></div>
+<!-- /AI links -->
+      <div class="sec"><div class="st">함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="semiconductor-socamm.html">같은 서버 메모리지만 눕혀서 나사로 누르는 SOCAMM2 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="semiconductor-hbm.html">D램 칩을 위로 쌓아 GPU 옆에 붙이는 HBM ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-enterprise-ssd.html">저장을 맡는 기업용 SSD ↗</a></div>
+      <div class="sec"><div class="st">핵심 수치 (기준 모델: SK하이닉스 64GB DDR5-6400 RDIMM, HMCG94AHBRA)</div><div class="props"><div class="pf"><span>용량</span><b>64 GB</b></div><div class="pf"><span>D램 칩</span><b>16Gb 40개</b></div><div class="pf"><span>데이터 한 가닥의 속도</span><b>최대 6.4 Gbps (6,400급)</b></div><div class="pf"><span>1초에 주고받는 양 (계산)</span><b>최대 51.2 GB</b></div><div class="pf"><span>오류 정정용 칩 (ECC)</span><b>40개 가운데 8개</b></div><div class="pf"><span>따로 움직이는 통로 (서브채널)</span><b>2개, 데이터 32가닥씩 (검산용 8가닥 별도)</b></div><div class="pf"><span>크기</span><b>133.35 × 31.25 mm</b></div><div class="pf"><span>접점</span><b>288개 (앞뒤 144개씩)</b></div><div class="pf"><span>받는 전압 → D램 전압</span><b>12 V → 1.1 V</b></div><div class="pf"><span>CPU 하나에 (레노버 서버)</span><b>최대 16개</b></div><div class="pf w"><span>AI 서버 한 대에 (엔비디아 DGX B200 기본 구성, CPU는 5,600급까지 받음)</span><b>32개, 2 TB</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">서버 CPU 옆 슬롯에 세워 꽂아, CPU가 쓸 데이터를 담아 두는 표준 메모리 모듈입니다.</p><ol class="why"><li>AI 서버에서 CPU는 GPU에 넘길 데이터를 고르고 순서를 정합니다. 왜 CPU 옆에 큰 메모리가 따로 필요한가? 고르려면 데이터를 먼저 펼쳐 둘 자리가 있어야 합니다. GPU에 붙은 HBM은 나중에 늘릴 수 없지만, RDIMM은 더 꽂거나 갈아 끼워 늘립니다. 엔비디아 DGX B200은 모듈 32개를 모두 갈아 끼우면 2TB가 4TB로 늘어납니다.</li><li>모듈 하나에 D램 칩이 40개입니다. 왜 이렇게 많이 싣나? 칩 하나는 한 번에 4비트만 내보내서, 데이터 칩 8개와 오류 정정 칩 2개가 한 묶음으로 움직입니다. 이런 묶음이 좌우로 둘(서브채널), 앞뒤로 두 벌(랭크) 있어 모두 40개입니다. 좌우는 따로 일하고, 앞뒤는 같은 데이터 선을 번갈아 씁니다.</li><li>칩이 늘수록 CPU가 보낸 명령 신호가 흐려집니다. 왜 그런가? 선 하나에 매달린 칩이 많을수록 전기 부하가 커지기 때문입니다. 그래서 중앙의 중계 칩(레지스터 클록 드라이버, RCD)이 명령을 받아 네 갈래로 다시 보냅니다. 신호를 잠깐 붙들었다 박자에 맞춰 내보내는 회로가 레지스터이고, RDIMM의 R이 그 머리글자입니다.</li><li>눕혀서 나사로 누르는 SOCAMM2와는 쓰는 서버가 다릅니다. 왜 둘 다 쓰나? SOCAMM2는 전기를 덜 먹고 빠르지만, 그에 맞춰 설계한 서버에만 꽂힙니다. 용량도 CPU 하나에 1.5TB까지입니다(엔비디아 베라). RDIMM은 CPU 하나에 4TB까지 늘립니다(레노버 서버, 256GB 16개). AMD는 앞으로 몇 년 동안 일반 서버의 표준이 RDIMM일 것으로 봅니다.</li></ol></div>
+      <div class="sec"><div class="st">수출과 AI 수요</div><p class="easy">SK하이닉스는 주요 고객 14곳과 메모리 장기공급계약을 맺었다고 2026년 10월 28일 발표했습니다. 2027년과 2028년 생산능력의 50% 이상이며, RDIMM의 몫은 밝히지 않았습니다. 가격은 합의한 범위 안에서 시장을 따르고, 총액과 기간은 바뀔 수 있습니다(실적 발표, 공시).</p><p class="easy">SK하이닉스의 서버용 DDR5 판매는 3분기에 크게 늘었고, 삼성전자는 4분기 공급 증가를 내다봤습니다. 트렌드포스는 북미 클라우드 회사들이 <b>RDIMM</b>을 더 주문해 3분기 계약가격이 올랐다고 풀이합니다. 기판 수출은 1~9월에 이미 2025년 한 해를 넘었습니다(심텍 모듈용 3,438억 원, 티엘비 전 품목 2,341억 원, 간접수출 포함).</p><p class="easy">RDIMM만 센 수출 통계는 없고, AI 서버용이 얼마인지도 찾지 못했습니다. 2026년 11월 메모리 반도체 수출은 569.6억 달러로 1년 전보다 345.6% 늘었습니다. DDR5 16Gb 고정가격이 51달러로 161.6% 올라, 값이 오른 몫이 큽니다.</p><p class="easy">D램 계약가격은 4분기에도 10~15% 오를 전망입니다(HBM 제외, 트렌드포스 2026년 12월 1일). 가격은 2027년에 덜 오르다가 2028년 1분기부터(서버 구매가 더 줄면 2027년 4분기부터) 내릴 것으로 봅니다. 32GB RDIMM(5,600급 이하) 현물은 먼저 내려, 12월 14일 1,320달러로 가을 고점보다 40% 낮습니다(계산).</p></div>
+      <div class="sec"><div class="st">누가 만드나</div><p class="easy" style="margin:0">모듈은 <b>SK하이닉스</b>, <b>삼성전자</b>, <b>마이크론</b>이 만듭니다. 3분기 D램 매출은 HBM을 포함해 삼성전자 728억 달러, SK하이닉스 553억 달러입니다(트렌드포스). 명령 중계 칩(RCD)은 <b>몽타주테크놀로지</b>, <b>르네사스</b>, <b>램버스</b>가 만듭니다. 전원 관리 칩(PMIC)은 <b>르네사스</b>, <b>MPS</b>, <b>텍사스 인스트루먼트</b>, <b>삼성전자</b>가 만듭니다. 모듈 기판은 한국의 <b>심텍</b>과 <b>티엘비</b>, 소켓은 <b>TE 커넥티비티</b>와 <b>몰렉스</b>가 만듭니다.</p></div>
+      <div class="sec"><div class="st">왜 이 모델인가</div><p class="easy" style="margin:0">한국 회사가 만드는 서버용 표준 구성입니다. 부품 번호까지 찍힌 실물 사진이 있어 앞면의 자리를 잴 수 있습니다. 레노버의 AI 서버도 같은 구성(64GB, 랭크 둘, 네 가닥짜리 칩, 6,400급)을 씁니다. 삼성전자의 같은 급 제품은 규격표와 정면 사진을 찾지 못했습니다. 회로도와 전류 표는 같은 회사의 4,800급 사양서와 마이크론의 6,400급 사양서로 확인했습니다.</p></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links"><li><span>실물 사진</span><a href="https://www.scan.co.uk/products/64gb-1-x-64gb-sk-hynix-ddr5-server-memory-pc5-51200-6400-ecc-rdimm-cas-52-2rx4-11v" target="_blank" rel="noopener">스캔: SK하이닉스 64GB DDR5-6400 RDIMM (라벨과 앞면 부품의 자리)</a></li><li><span>실물 사진</span><a href="https://www.itcreations.com/images/products/large/HMCG94AHBRA.jpg" target="_blank" rel="noopener">IT크리에이션스: 같은 모델의 고해상 앞면 사진 (D램과 중계 칩의 부품 번호)</a></li><li><span>발표와 사진</span><a href="https://www.prnewswire.com/news-releases/sk-hynix-enters-industrys-first-compatibility-validation-process-for-1bnm-ddr5-server-dram-301836754.html" target="_blank" rel="noopener">SK하이닉스: 다음 세대(1b) DDR5 RDIMM (뒷면 부품의 자리, 2023-05-30)</a></li><li><span>칩 사양</span><a href="https://datasheet.lcsc.com/datasheet/pdf/9c14790d5c3eb2d02a0056671ca47f26.pdf?productCode=C46552763" target="_blank" rel="noopener">SK하이닉스: 16Gb A다이 DDR5 사양서 (볼 82개의 배열, 패키지 크기, 뱅크, 85℃ 기준, 2022-07)</a></li><li><span>모듈 사양</span><a href="https://mis-prod-koce-producthomepage-cdn-01-blob-ep.azureedge.net/web/TR-20210526195932644.pdf" target="_blank" rel="noopener">SK하이닉스: 64GB RDIMM 4,800급 사양서 (회로도, 앞뒤 그림, 전원 접점, 2021-05)</a></li><li><span>부품 번호 표</span><a href="https://mis-prod-koce-producthomepage-cdn-01-blob-ep.azureedge.net/web/TR-20230620152301412.pdf" target="_blank" rel="noopener">SK하이닉스: DDR5 D램 (부호 018은 볼 82개, 2021-08)</a></li><li><span>부품 번호 표</span><a href="https://mis-prod-koce-producthomepage-cdn-01-blob-ep.azureedge.net/web/TR-20230620152301091.pdf" target="_blank" rel="noopener">SK하이닉스: DDR5 모듈 (중계 칩과 전원 칩의 회사, 접점 288개, 2023-05)</a></li><li><span>제품 페이지</span><a href="https://product.skhynix.com/products/dram/module/rdimm.go" target="_blank" rel="noopener">SK하이닉스: RDIMM (용량, 서브채널, 명령 가닥 수)</a></li><li><span>카탈로그</span><a href="https://mis-prod-koce-producthomepage-cdn-01-blob-ep.azureedge.net/web/SK-20230504101812082.pdf" target="_blank" rel="noopener">SK하이닉스: DDR5 RDIMM (패키지 방식 FCBGA, 2023-04)</a></li><li><span>제품 사양서</span><a href="https://www.kingston.com/datasheets/KSM64R52BD4-64HA.pdf" target="_blank" rel="noopener">킹스턴: KSM64R52BD4-64HA (같은 SK하이닉스 칩을 쓴 64GB, 외형 치수)</a></li><li><span>제품 사양서</span><a href="https://www.kingston.com/datasheets/KSM64R52BD8-32MD.pdf" target="_blank" rel="noopener">킹스턴: KSM64R52BD8-32MD (32GB, 접점 288개)</a></li><li><span>외형 도면</span><a href="https://advdownload.advantech.com/productfile/Downloadfile4/1-2BIYHUB/Advantech%20SQR-RD5N32G4K8SZZB.pdf" target="_blank" rel="noopener">어드밴텍: SQR-RD5N32G4K8SZZB (접점, 홈, 옆 홈의 치수)</a></li><li><span>모듈 규격</span><a href="https://www.mouser.com/datasheet/2/671/ddr5_rdimm_core-3310292.pdf" target="_blank" rel="noopener">마이크론: DDR5 RDIMM 공통 사양서 (접점 287개라고 적은 2023-05 판)</a></li><li><span>논문집</span><a href="https://fliphtml5.com/mddwo/gtfh/DesignCon_2024_Compiled_Papers_Tr_1-7_Updated_3-28-2024/598/" target="_blank" rel="noopener">디자인콘 2024: DDR5 모듈의 접점 변경을 늦춘 결정 (598쪽)</a></li><li><span>모듈 사양</span><a href="https://4donline.ihs.com/images/VipMasterIC/IC/MICT/MICT-S-A0024964146/MICT-S-A0024965050-1.pdf?hkey=6D3A4C79FDBF58556ACFDE234799DDF0" target="_blank" rel="noopener">마이크론: MTC40F2046S1RC 64GB 6,400급 (12V 전류, 2024-06)</a></li><li><span>칩 사양</span><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7969/16gb-ddr5-sdram-dierevd.pdf" target="_blank" rel="noopener">마이크론: 16Gb DDR5 사양서 (솔더볼의 성분)</a></li><li><span>백서</span><a href="https://assets.micron.com/adobe/assets/urn:aaid:aem:f1706cdb-4b55-4568-84bc-b7ee42f46236/original/as/ddr5-more-than-a-generational-update-wp.pdf" target="_blank" rel="noopener">마이크론: DDR5의 두 서브채널과 64바이트</a></li><li><span>논문</span><a href="https://arxiv.org/pdf/2301.07271" target="_blank" rel="noopener">Chip Guard ECC: 칩 10개로 고장 난 칩을 찾아 고치는 방법 (2023-01)</a></li><li><span>칩 분석</span><a href="https://www.techinsights.com/blog/sk-hynix-d1a-euv-16-gb-ddr5-dram-transistor-characteristics" target="_blank" rel="noopener">테크인사이츠: SK하이닉스 1a 16Gb DDR5 (다이 크기, 금속 6층)</a></li><li><span>칩 분석</span><a href="https://www.techinsights.com/blog/sk-hynix-h5cgd8mhbd-x021-d1a-euv-24gb-ddr5-dram-memory-floorplan-analysis" target="_blank" rel="noopener">테크인사이츠: SK하이닉스 1a 24Gb DDR5 (비트라인과 워드라인 간격)</a></li><li><span>칩 분석</span><a href="https://www.techinsights.com/blog/nanya-1b-nm-16gb-ddr5-dram-full-process-essentials" target="_blank" rel="noopener">테크인사이츠: 난야 16Gb DDR5 (금속선으로 이은 패키지)</a></li><li><span>기술 글</span><a href="https://news.skhynix.co.kr/rtc-ultra-thin-layer-dielectric/" target="_blank" rel="noopener">SK하이닉스: D램 커패시터의 기둥 구조와 고유전막 (2023-07-25)</a></li><li><span>보도</span><a href="https://www.ddaily.co.kr/page/view/2022062001350382225" target="_blank" rel="noopener">디지털데일리: DDR5에 쓰는 플립칩 기판 (2022-06-20)</a></li><li><span>소켓 도면</span><a href="https://www.farnell.com/cad/3794293.pdf" target="_blank" rel="noopener">TE 커넥티비티: DDR5 DIMM 소켓 C-2355626</a></li><li><span>소켓 사양</span><a href="https://docs.rs-online.com/7782/A700000015419880.pdf" target="_blank" rel="noopener">몰렉스: DDR5 RDIMM 소켓 2044731134</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US12315587B2/en" target="_blank" rel="noopener">인텔: 양 끝 접점을 짧게 하는 까닭 (US12315587B2)</a></li><li><span>제품 페이지</span><a href="https://www.renesas.com/en/products/rg5r364" target="_blank" rel="noopener">르네사스: 명령 중계 칩 RG5R364 (기준 제품에 실린 칩)</a></li><li><span>제품 페이지</span><a href="https://www.renesas.com/en/products/rrg5321" target="_blank" rel="noopener">르네사스: 전원 관리 칩 RRG5321</a></li><li><span>제품 페이지</span><a href="https://www.renesas.com/en/products/spd5118" target="_blank" rel="noopener">르네사스: SPD 허브 SPD5118</a></li><li><span>제품 페이지</span><a href="https://www.renesas.com/en/products/ts5111" target="_blank" rel="noopener">르네사스: 온도 센서 TS5111</a></li><li><span>제품 페이지</span><a href="https://www.ti.com/product/TPS53830A" target="_blank" rel="noopener">텍사스 인스트루먼트: 전원 관리 칩 TPS53830A</a></li><li><span>기술 글</span><a href="https://www.rambus.com/blogs/complete-guide-to-ddr5-chipsets/" target="_blank" rel="noopener">램버스: DDR5 모듈에 실리는 중계, 전원, 온도 부품</a></li><li><span>연차보고서</span><a href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042404088.pdf" target="_blank" rel="noopener">몽타주테크놀로지: 2025년 (메모리 연결 칩 매출 세계 1위, 2026-04-24)</a></li><li><span>기술 글</span><a href="https://semiconductor.samsung.com/news-events/tech-blog/optimized-ddr5-dimm-solutions-powering-leading-edge-server-memory-modules/" target="_blank" rel="noopener">삼성전자: 전원 칩을 모듈로 옮긴 까닭</a></li><li><span>서버 안내서</span><a href="https://lenovopress.lenovo.com/lp2128-thinksystem-sr650a-v4-server" target="_blank" rel="noopener">레노버: SR650a V4 (모듈 하나와 둘의 속도, 최대 용량, 칩 고장 정정)</a></li><li><span>서버 안내서</span><a href="https://lenovopress.lenovo.com/lp1601-thinksystem-sr650-v3-server" target="_blank" rel="noopener">레노버: SR650 V3 (DGX B200과 같은 CPU가 받는 메모리 속도)</a></li><li><span>서버 안내서</span><a href="https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html" target="_blank" rel="noopener">엔비디아: DGX B200 (모듈 32개, 2TB, 최대 4TB)</a></li><li><span>서비스 설명서</span><a href="https://docs.nvidia.com/dgx/dgxb200-service-manual/dimm-replacement.html" target="_blank" rel="noopener">엔비디아: DGX B200의 메모리 교체 (모듈을 모두 갈아 끼움)</a></li><li><span>안내</span><a href="https://www.amd.com/ko/products/processors/server/epyc/memory.html" target="_blank" rel="noopener">AMD: 서버 메모리 (RDIMM과 SOCAMM2의 앞날)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001715" target="_blank" rel="noopener">SK하이닉스: 2026년 3분기 보고서 (장기공급계약, 금액과 기간은 영업비밀)</a></li><li><span>실적 발표</span><a href="https://news.skhynix.co.kr/q3-2026-business-results/" target="_blank" rel="noopener">SK하이닉스: 2026년 3분기 (고객 14곳과 장기공급계약, 서버용 DDR5 판매 증가)</a></li><li><span>실적 발표</span><a href="https://images.samsung.com/kdp/ir/events/2026/2026_3Q_conference_kor.pdf" target="_blank" rel="noopener">삼성전자: 2026년 3분기 (고속 DDR5 서버 모듈)</a></li><li><span>시장 자료</span><a href="https://www.trendforce.com/presscenter/news/20261201-13333.html" target="_blank" rel="noopener">트렌드포스: 3분기 D램 매출, RDIMM 추가 주문, 4분기 계약가격 전망 (2026-12-01)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000045" target="_blank" rel="noopener">티엘비: 2026년 3분기 보고서 (수출, 간접수출 포함)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000938" target="_blank" rel="noopener">심텍: 2026년 3분기 보고서 (모듈 기판 수출, 간접수출 포함)</a></li><li><span>증권사 자료</span><a href="https://stock.pstatic.net/stock-research/company/40/20260826_company_910413000.pdf" target="_blank" rel="noopener">IBK투자증권: 티엘비 (6,400급 기판의 매립 비아, 2026-08-26)</a></li><li><span>통계</span><a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view" target="_blank" rel="noopener">산업통상부: 2026년 11월 수출입 동향 (메모리 수출, DDR5 고정가격)</a></li><li><span>시장 전망</span><a href="https://www.trendforce.com/presscenter/news/20261127-13327.html" target="_blank" rel="noopener">트렌드포스: D램 계약가격의 두 갈래 전망 (2026-11-27)</a></li><li><span>시세</span><a href="https://www.trendforce.com/price/dram/module_spot" target="_blank" rel="noopener">트렌드포스: 모듈 현물가격 (32GB RDIMM, 2026-12-14)</a></li><li><span>시장 자료</span><a href="https://www.tweaktown.com/news/115344/32gb-ddr5-rdimm-spot-prices-fall-38-percent-from-their-peak-but-dram-contract-prices-remain-elevated/index.html" target="_blank" rel="noopener">트위크타운: 32GB RDIMM 현물가격의 가을 고점 (2026-12-18)</a></li></ul></div>
+      <div class="sec"><p class="src">겉 치수와 접점은 킹스턴과 어드밴텍의 공개 도면, 앞면 부품의 자리는 실물 사진에서 잰 값입니다. 패키지의 크기와 볼은 SK하이닉스 D램 사양서를 따랐습니다. 이 모델의 뒷면 사진은 찾지 못해 같은 회사의 다음 세대 모듈 사진에서 자리를 옮겼습니다. 소켓은 TE 커넥티비티 제품입니다. 다이 크기는 테크인사이츠가 잰 같은 세대 D램의 값입니다. 기판의 층 수, 범프의 수, 뱅크의 자리는 공개되지 않아 <b>대표 배치</b>로 그렸습니다. 조립한 그림은 앞면 오른쪽 끝의 칩 둘과 소켓의 전면 벽 일부를 벗겨 속을 보였습니다. 모듈의 색은 사진을 따랐고, 소켓은 도면의 선택지 가운데 밝은 자연색으로 그렸습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 메인보드 · 소켓</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>1 / 7</b></div><div class="pf"><span>슬롯 접점</span><b>288개</b></div><div class="pf"><span>접점 간격</span><b>0.85 mm</b></div><div class="pf"><span>탈착 (TE 제품)</span><b>25회까지</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">모듈의 금 접점을 양쪽에서 물어, CPU로 가는 배선에 잇는 자리입니다.</p><ol class="why"><li>접점이 기판을 앞뒤에서 함께 뭅니다. 왜? 한쪽에서만 밀면 기판이 기울어 반대쪽 접점이 떨어집니다. 양쪽에서 같은 힘으로 눌러야 288개가 고르게 닿습니다.</li><li>모듈을 눕히지 않고 세웁니다. 왜? 세우면 모듈 하나가 차지하는 폭이 소켓의 6.1mm뿐이라, CPU 하나 옆에 16개까지 나란히 꽂습니다. 대신 신호가 모두 아랫변까지 내려와야 해서 길이 깁니다.</li><li>양 끝에 걸쇠를 답니다. 왜? 접점이 세게 물어, 꽂는 데 최대 107N(11kg짜리를 올려놓은 만큼)의 힘이 듭니다. 뺄 때도 적어도 20N이 들어서, 걸쇠를 눕히면 발끝이 모듈을 밀어 올립니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>메인보드 (일부)</summary><p>유리섬유 판에 구리 배선을 여러 겹 넣은 기판입니다. 배선은 모두 CPU로 모입니다. 배선의 모양과 보드의 색은 대표 배치입니다.</p></details>
+        <details><summary>소켓 하우징</summary><p>열에 강한 나일론으로 만듭니다. 폭 1.45mm의 홈에 두께 1.27mm인 기판이 들어갑니다. 중앙의 키가 거꾸로 꽂히는 것을 막습니다.</p></details>
+        <details><summary>소켓 접점 288개</summary><p>구리 합금 스프링에 금을 입혔습니다. 금의 두께는 0.38µm와 0.76µm 두 가지입니다. 하나가 1A까지 흘립니다(TE 제품 값).</p></details>
+        <details><summary>걸쇠 2개 (이젝터)</summary><p>모듈을 누르면 저절로 서서 옆 홈에 걸립니다. 바깥으로 눕히면 발끝이 모듈을 밀어 올립니다. 열에 강한 나일론입니다.</p></details>
+        <details><summary>고정핀 3개 (보드락)</summary><p>스테인리스강 핀을 양 끝과 중앙에 둡니다. 꽂고 뺄 때의 힘을 접점의 납땜 대신 받아 냅니다. 길이는 3.7mm입니다(TE 제품 값).</p></details></div>
+      <div class="sec"><p class="src">출처: TE 커넥티비티 도면(길이와 높이, 접점, 꽂고 빼는 힘, 소재). 슬롯 수는 레노버 안내서에서 가져왔습니다. 옆의 빈 슬롯은 오른쪽을 잘라 속을 보였습니다. 메인보드의 배선과 슬롯 사이의 간격은 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 후면 전원 · 관리 부품</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>2 / 7</b></div><div class="pf"><span>받는 전압</span><b>12 V</b></div><div class="pf"><span>D램 전압</span><b>1.1 V, 1.8 V</b></div><div class="pf"><span>인덕터</span><b>4개</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">메인보드에서 받은 12V를 D램이 쓰는 1.1V로 낮추고, 모듈의 정보와 온도를 알립니다.</p><ol class="why"><li>전압을 모듈 위에서 낮춥니다. 왜? 전압이 낮을수록 같은 전력에 전류가 더 듭니다. 마이크론의 같은 급 모듈은 데이터를 써넣는 동안 12V로 약 1A를 받습니다. 1.1V로 받으면 약 11A입니다(계산). 접점 하나는 1A까지 흘리니, 지금 셋인 전원 접점이 열한 개는 있어야 합니다.</li><li>칩 바로 곁에서 전압을 만듭니다. 왜? 전기가 오는 길이 짧아, D램이 갑자기 많이 써도 전압이 덜 흔들립니다. 앞 세대 DDR4까지는 이 일을 메인보드가 맡았습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>전원 관리 칩 (PMIC)</summary><p>실리콘 스위치를 1초에 50만 번 넘게 켜고 끄며 전압을 낮춥니다(TI 제품 값). 전압과 전류, 칩 자신의 온도도 잽니다.</p></details>
+        <details><summary>전력 인덕터 4개</summary><p>쇳가루 몸체에 구리 코일을 묻은 흔한 구조로 그렸습니다(대표 배치). 한 변은 약 4.4mm입니다(사진에서 잼). 전원 네 갈래에 하나씩 붙습니다.</p></details>
+        <details><summary>SPD 허브</summary><p>켜지는 순간 CPU가 이 칩에서 용량과 속도를 읽습니다. 온도 센서도 든 실리콘 칩입니다. 모듈의 온도는 이 칩과 온도 센서 둘, 모두 세 곳에서 잽니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 마이크론 6,400급 사양서(12V 전류), SK하이닉스 4,800급 사양서(전원 접점). 전원 관리 칩은 르네사스와 텍사스 인스트루먼트, DDR4와의 차이는 삼성전자의 글입니다. 자리는 SK하이닉스의 다음 세대 모듈 사진에서 쟀습니다. 같은 회사의 4,800급과 킹스턴의 6,400급 뒷면 그림도 배치가 같습니다. 인덕터의 속은 대표 배치입니다. 기준 제품에 실린 전원 칩의 제조사는 확인하지 못했습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 후면 D램 (랭크 1)</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>3 / 7</b></div><div class="pf"><span>칩</span><b>20개</b></div><div class="pf"><span>볼</span><b>칩마다 82개</b></div><div class="pf"><span>볼 간격</span><b>0.8 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">앞면 칩과 등을 맞대고, 같은 데이터 선을 번갈아 쓰는 D램 칩 20개입니다.</p><ol class="why"><li>앞뒤 칩이 데이터 선을 나눠 씁니다. 왜? 접점을 늘리지 않고 용량을 두 배로 키울 수 있습니다. 대신 앞면 20개(랭크 0)와 뒷면 20개(랭크 1)는 번갈아 답합니다. 함께 답하는 한 벌을 랭크라고 합니다.</li><li>칩을 쌓지 않고 옆으로 늘어놓습니다. 왜? HBM처럼 쌓으려면 칩마다 구멍을 뚫어 이어야 합니다. 이 모듈은 칩 하나씩 포장한 D램을 그대로 붙이므로, 만들기 쉽고 여러 회사 제품이 같은 자리에 맞습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>후면 데이터 칩 16개</summary><p>앞면 칩과 기판을 사이에 두고 마주 봅니다. 두 칩은 데이터 네 가닥을 함께 씁니다. 겉은 에폭시 봉지재(EMC)입니다.</p></details>
+        <details><summary>후면 오류 정정 칩 4개</summary><p>랭크 1의 데이터가 나갈 때 함께 움직입니다. 앞면의 4개와 합치면 모듈 전체에 8개입니다. 겉은 에폭시 봉지재(EMC)입니다.</p></details>
+        <details><summary>솔더볼</summary><p>주석에 은과 비스무트를 조금 섞은 땜납 구슬입니다(마이크론 제품 값). 양쪽에 세 줄씩 놓이고, 네 모서리에 받침 볼이 하나씩 더 있습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: SK하이닉스 4,800급 모듈 사양서(앞뒤 칩의 짝)와 D램 사양서(볼의 수와 배열). 볼의 성분은 마이크론 사양서입니다. 뒷면의 자리는 SK하이닉스의 다음 세대 모듈 사진에서 쟀습니다. 분해한 그림에서는 기판에 붙는 바닥면이 보입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 모듈 기판</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>4 / 7</b></div><div class="pf"><span>크기</span><b>133.35 × 31.25 mm</b></div><div class="pf"><span>두께</span><b>1.27 mm</b></div><div class="pf"><span>키 홈</span><b>중앙에서 3.9 mm 비낌</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">칩 40개와 접점 288개를 이어 신호와 전원을 나르는 다층 배선판입니다.</p><ol class="why"><li>홈을 중앙에서 비껴 팝니다. 왜? 모듈을 거꾸로 꽂으면 홈이 소켓의 키와 어긋나 들어가지 않습니다.</li><li>양 끝의 접점을 중앙보다 0.5mm 짧게 합니다. 왜? 긴 접점이 많을수록 꽂는 데 힘이 더 듭니다.</li><li>구리층을 여러 겹 쌓습니다. 왜? 데이터 80가닥과 명령, 전원이 한 면에서는 서로 엇갈려 지나갈 수 없습니다. 신호층 사이에는 전류가 돌아가는 접지층을 끼워 신호끼리 섞이지 않게 합니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>다층 기판</summary><p>층 사이는 구리로 도금한 구멍(비아)이 잇습니다. 겉의 초록은 배선을 덮는 막(솔더 레지스트)입니다. 층 수는 공개되지 않아 상세도의 12층은 대표 배치입니다.</p></details>
+        <details><summary>금 접점 288개</summary><p>구리 위에 니켈과 금을 입혀 녹슬지 않습니다. 1번부터 144번이 앞면, 145번부터 288번이 뒷면입니다. 간격은 0.85mm입니다.</p></details>
+        <details><summary>커패시터 · 저항</summary><p>세라믹 커패시터가 칩 곁에서 모자란 전기를 메웁니다. 접점 바로 위의 저항은 앞뒤 60개씩, 데이터와 박자 신호 120가닥에 하나씩 들어갑니다.</p></details></div>
+      <div class="sec"><p class="src">출처: SK하이닉스 4,800급과 킹스턴, 어드밴텍의 도면(크기, 두께, 접점, 홈). 접점을 짧게 하는 까닭은 인텔 특허, 매립 비아는 IBK투자증권 자료입니다. 데이터 선의 저항은 사진에서 앞뒤로 60개씩 세었습니다. 마이크론의 2023년 공통 사양서는 6,400급부터 220번 접점을 없애 287개라고 적었습니다. 규격 기구(JEDEC)는 이 변경을 7,200급을 넘는 제품으로 늦췄습니다(디자인콘 2024 논문). 그래서 6,400급은 288개입니다(SK하이닉스 부품 번호 표).</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 명령 중계 · 온도 감지 부품</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>5 / 7</b></div><div class="pf"><span>명령 (서브채널마다)</span><b>7가닥 → 14가닥</b></div><div class="pf"><span>내보내는 갈래</span><b>4개</b></div><div class="pf"><span>온도 센서</span><b>2개</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">CPU가 보낸 명령을 받아 칩 40개에 나눠 보내고, 칩 둘레의 온도를 재는 부품들입니다.</p><ol class="why"><li>중계 칩은 통로마다 명령을 7가닥으로 받아 14가닥씩 두 벌로 내보냅니다. 왜? 가닥이 두 배면 한 가닥의 속도를 절반으로 낮춰도 같은 양을 보냅니다. 두 벌로 나누면 한 벌에 매달리는 칩도 20개에서 10개로 줄어듭니다.</li><li>D램 곁에서 온도를 잽니다. 왜? D램의 셀은 전하가 저절로 새서 계속 다시 채워야 하고, 뜨거우면 더 빨리 샙니다. 85℃를 넘으면 채우는 간격을 32ms에서 16ms로 줄입니다. 서버는 이 온도를 보고 팬의 세기도 바꿉니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>명령 중계 칩 (RCD)</summary><p>르네사스의 3세대 실리콘 칩입니다. 크기는 8.7 × 13.5mm, 볼은 240개입니다. 명령만 지나고 데이터는 지나지 않습니다.</p></details>
+        <details><summary>온도 센서 2개</summary><p>0.8 × 1.3mm인 실리콘 칩입니다(르네사스 제품 값). 0.25℃ 단위로 재어 SPD 허브에 알립니다. 왼쪽 것은 라벨 밑에 있습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 르네사스(중계 칩의 크기와 가닥 수, 온도 센서), SK하이닉스 모듈 사양서(네 갈래 회로), D램 사양서(85℃ 기준). 자리와 중계 칩의 부품 번호(5R364B0C0)는 실물 사진에서 확인했습니다. 칩 속 회로의 자리는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ D램 패키지 내부</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>6 / 7</b></div><div class="pf"><span>다이 (테크인사이츠)</span><b>7.40 × 7.11 mm</b></div><div class="pf"><span>뱅크</span><b>32개</b></div><div class="pf"><span>금속 배선 (테크인사이츠)</span><b>6층</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">검은 수지를 벗기면 나오는 실리콘 칩과, 그 칩을 뒤집어 붙인 작은 기판입니다.</p><ol class="why"><li>칩을 뒤집어 작은 금속 기둥(범프)으로 붙입니다. 왜? 가는 금속선으로 이으면 길이가 길어 빠른 신호가 흐려집니다. 범프는 칩과 기판을 곧장 잇습니다.</li><li>칩 안을 따로 여닫는 구역(뱅크) 32개로 나눕니다. 왜? 한 번 읽은 셀은 값을 되돌려 놓을 시간이 필요합니다. 그동안 다른 뱅크가 일하면 데이터가 끊기지 않습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>D램 다이</summary><p>10나노급 4세대(1a) 실리콘 칩입니다. 셀 하나는 트랜지스터와 커패시터 하나씩(1T1C)이고, 커패시터에는 얇은 고유전막이 들어갑니다.</p></details>
+        <details><summary>범프 (플립칩 접합)</summary><p>구리 기둥 끝에 땜납을 얹은 모양으로 그렸습니다. 회사는 플립칩이라고만 밝혔고, 모양과 수, 자리는 대표 배치입니다.</p></details>
+        <details><summary>패키지 기판</summary><p>유리섬유 판에 구리 배선을 넣었습니다. 중앙의 범프에서 양쪽 볼로 배선이 퍼집니다. 배선의 모양은 대표 배치입니다.</p></details></div>
+      <div class="sec"><p class="src">출처: SK하이닉스 카탈로그(패키지 방식 FCBGA)와 D램 사양서(뱅크), 디지털데일리(DDR5용 플립칩 기판). 다이 크기는 테크인사이츠가 같은 세대의 여덟 가닥짜리 제품에서 잰 값입니다. 셀의 커패시터는 SK하이닉스 기술 글을 따랐습니다. 난야처럼 금속선으로 잇는 회사도 있습니다. 범프의 수와 자리, 기판의 배선은 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="7">
+      <div class="ihead"><b>⑦ 전면 D램 (랭크 0)</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>7 / 7</b></div><div class="pf"><span>칩</span><b>20개</b></div><div class="pf"><span>칩 하나</span><b>16Gb, 4가닥</b></div><div class="pf"><span>패키지</span><b>9.5 × 11.0 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">데이터를 담는 D램 칩 20개입니다. 좌우로 나뉘어 10개씩 함께 움직입니다.</p><ol class="why"><li>한 번 읽을 때 칩 10개가 함께 움직입니다. 왜? 칩 하나는 4비트씩만 내보냅니다. 데이터 칩 8개가 열여섯 번 이어 보내야 CPU가 달라는 64바이트가 찹니다. 나머지 2개는 검산용 값을 보냅니다.</li><li>왼쪽 10개와 오른쪽 10개를 서브채널 A와 B로 나눕니다. 왜? 통로가 둘이면 한쪽이 답을 기다리는 동안 다른 쪽이 다음 일을 합니다. 앞 세대 DDR4는 64가닥이 한 덩어리로 움직였습니다.</li><li>서브채널마다 2개를 오류 정정에 씁니다. 왜? 네 가닥짜리 칩 하나가 고장 나면 한 번에 4비트가 함께 틀립니다. 그래서 칩 2개 몫의 검산용 값을 두어, 어느 칩이 틀렸는지 찾고 값을 되돌립니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>전면 데이터 칩 16개</summary><p>칩 하나가 16Gb, 곧 2GB를 담습니다. 겉은 에폭시 봉지재(EMC)입니다. 등에는 부품 번호와 네모난 관리 부호가 새겨져 있습니다.</p></details>
+        <details><summary>전면 오류 정정 칩 4개</summary><p>데이터 칩과 똑같은 D램입니다. 검산용 값을 담아 두었다가 틀린 비트를 찾아 고칩니다. 겉도 같은 에폭시 봉지재(EMC)입니다.</p></details>
+        <details><summary>제품 라벨</summary><p>왼쪽 칩 10개에 걸쳐 붙입니다. 「2Rx4」는 랭크 둘에 칩마다 4가닥, 「6400」은 속도를 뜻합니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 실물 사진(자리, 부품 번호 H5CG44AHBD), SK하이닉스 D램 사양서(패키지 크기). 오류 정정 칩의 자리는 같은 회사의 4,800급 모듈 사양서, 64바이트는 마이크론 백서입니다. 고장 난 칩을 고치는 기능은 레노버 안내서, 찾는 방법은 논문(Chip Guard ECC)에 있습니다.</p></div>
+    </div>
+  </aside>
+</main>
+<script>
+const PAGE={"title":"DDR5 메모리 모듈 (RDIMM)","scale":["실제 비율 · 1칸 = 0.4mm","1칸 = 0.4mm · 두께 과장"],"layers":[{"name":"① 메인보드 · 소켓","tip":"모듈을 세워 꽂아 CPU와 잇는 자리","ex":[0,62,-222],"lv":"l","parts":[{"name":"메인보드 (일부)","spec":"한 채널의 슬롯 둘이 놓이는 자리만 잘라 그린 서버 보드","c":"#5d6a77","lv":"l","d":"cpu"},{"name":"소켓 하우징","spec":"접점을 붙드는 긴 수지 틀. 길이 141mm (TE 제품 값)","c":"#e6e0cf","lv":"m","d":"slot"},{"name":"소켓 접점 288개","spec":"기판을 앞뒤에서 무는 금도금 스프링","c":"#e0b84f","lv":"s","d":"spring"},{"name":"걸쇠 2개 (이젝터)","spec":"모듈의 옆 홈에 걸리는 손잡이","c":"#3f4349","lv":"s","d":"latch"},{"name":"고정핀 3개 (보드락)","spec":"소켓을 보드의 구멍에 붙드는 핀","c":"#c9ced3","lv":"s","d":"mount"}]},{"name":"② 후면 전원 · 관리 부품","tip":"전압을 낮추고 모듈의 상태를 알리는 부품","ex":[0,-53,66],"lv":"m","parts":[{"name":"전원 관리 칩 (PMIC)","spec":"12V를 1.1V와 1.8V로 나눠 만드는 칩. 5 × 5mm","c":"#33353a","lv":"s","d":"pmic"},{"name":"전력 인덕터 4개","spec":"끊어 보낸 전류를 고르게 펴는 코일","c":"#5b5e63","lv":"s","d":"coil"},{"name":"SPD 허브","spec":"모듈의 정보를 담고 관리 신호를 모으는 칩","c":"#2f3136","lv":"s","d":"spd"}]},{"name":"③ 후면 D램 (랭크 1)","tip":"뒷면에 등을 맞댄 칩 20개","ex":[0,-33,42],"lv":"m","parts":[{"name":"후면 데이터 칩 16개","spec":"전면 데이터 칩과 같은 선에 매달린 짝","c":"#3a3c42","lv":"s","d":"rank"},{"name":"후면 오류 정정 칩 4개","spec":"서브채널마다 2개. 전면 칩과 같은 열","c":"#4b4f58","lv":"s","d":"ecc"},{"name":"솔더볼","spec":"칩마다 82개, 지름 0.48mm","c":"#c4c8cd","lv":"s","d":"ball"}]},{"name":"④ 모듈 기판","tip":"칩과 접점을 잇는 다층 기판과 작은 부품","ex":[0,0,0],"lv":"l","parts":[{"name":"다층 기판","spec":"유리섬유 판 사이에 구리 배선을 여러 겹 넣은 판","c":"#2f7550","lv":"l","d":"pcb"},{"name":"금 접점 288개","spec":"아랫변 앞뒤에 늘어선 금도금 접점. 폭 0.6mm","c":"#dcb24a","lv":"m","d":"gold"},{"name":"커패시터 · 저항","spec":"칩 곁의 전기 저장 부품과 데이터 선의 저항","c":"#c8a67a","lv":"s","d":"mlcc"}]},{"name":"⑤ 명령 중계 · 온도 감지 부품","tip":"명령을 나눠 보내는 칩과 온도를 재는 칩","ex":[0,38,-16],"lv":"m","parts":[{"name":"명령 중계 칩 (RCD)","spec":"레지스터 클록 드라이버. 명령과 박자 신호(클록)를 다시 보냄","c":"#474b55","lv":"s","d":"rcd"},{"name":"온도 센서 2개","spec":"좌우 D램 사이에서 온도를 재는 작은 칩","c":"#2b2d31","lv":"s","d":"ts"}]},{"name":"⑥ D램 패키지 내부","tip":"봉지재를 벗기면 나오는 다이와 기판","ex":[0,40,-53],"lv":"s","parts":[{"name":"D램 다이","spec":"셀 약 172억 개를 새긴 실리콘 칩 (계산)","c":"#9aa1ae","lv":"s","d":"die"},{"name":"범프 (플립칩 접합)","spec":"다이와 패키지 기판을 곧장 잇는 작은 금속 기둥","c":"#c9804c","lv":"s","d":"bump"},{"name":"패키지 기판","spec":"촘촘한 범프를 볼 간격으로 넓히는 얇은 판","c":"#2f7550","lv":"s","d":"sub"}]},{"name":"⑦ 전면 D램 (랭크 0)","tip":"앞면에 실린 칩 20개와 이름표","ex":[0,99,-127],"lv":"m","parts":[{"name":"전면 데이터 칩 16개","spec":"서브채널마다 8개. 검은 봉지재로 감싼 D램","c":"#3a3c42","lv":"s","d":"pkg"},{"name":"전면 오류 정정 칩 4개","spec":"서브채널마다 2개. 중앙에 가장 가까운 열","c":"#4b4f58","lv":"s","d":"ecc"},{"name":"제품 라벨","spec":"용량, 랭크, 속도를 적은 흰 이름표","c":"#eceded","lv":"s","d":"label"}]}],"detail":{"cpu":{"name":"CPU 옆 슬롯 배치","size":[250,150],"link":{"DIMM 슬롯":"slot","꽂힌 모듈":"rank"}},"slot":{"name":"소켓 삽입부 단면","size":[190,120],"link":{"소켓 접점":"spring","금 접점":"plating","모듈 기판":"pcb","납땜 다리":"mount"}},"spring":{"name":"소켓 접점의 삽입 전후","size":[230,60],"link":{"금 접점":"plating"}},"latch":{"name":"걸쇠의 해제와 잠금","size":[286,58],"link":{"금 접점":"gold"}},"mount":{"name":"소켓 고정부 단면","size":[200,110],"link":{"소켓 접점":"spring"}},"label":{"name":"라벨의 표기와 부착면","size":[240,120],"link":{"D램 칩":"pkg"}},"pkg":{"name":"D램 패키지 단면","size":[220,140],"link":{"D램 다이":"die","범프":"bump","솔더볼":"ball","패키지 기판":"sub"}},"ecc":{"name":"서브채널의 칩 10개와 오류 정정","size":[250,125],"link":{"데이터 칩":"pkg","모듈 기판":"pcb"}},"die":{"name":"D램 다이","size":[178,185],"link":{"뱅크":"cell","중앙 단자 줄":"bump"}},"bump":{"name":"플립칩 범프 단면","size":[212,104],"link":{"D램 다이":"die","패키지 기판":"sub"}},"sub":{"name":"패키지 기판 단면","size":[220,126],"link":{"솔더볼":"ball","범프":"bump"}},"cell":{"name":"DRAM 셀 (1T1C)","size":[200,104]},"rcd":{"name":"RCD 패키지 단면","size":[236,160],"link":{"나가는 명령":"fan","모듈 기판":"pcb"}},"fan":{"name":"명령의 네 갈래 분배","size":[280.035,65.625],"link":{"RCD":"rcd","한 갈래의 칩":"rank"}},"ts":{"name":"온도 센서 단면","size":[200,110]},"mlcc":{"name":"커패시터와 저항 단면","size":[244,104]},"pcb":{"name":"모듈 기판 단면","size":[216,126],"link":{"볼 패드":"ball"}},"gold":{"name":"금 접점 배열과 키 홈","size":[230,126],"link":{"금 접점":"plating"}},"plating":{"name":"금 접점 단면","size":[200,104]},"rank":{"name":"전면 · 후면 칩의 데이터 선 공유","size":[230,120],"link":{"전면 칩":"pkg","데이터 선 저항":"mlcc","금 접점":"plating"}},"ball":{"name":"솔더볼 배열","size":[178,206],"link":{"패키지 기판":"sub"}},"power":{"name":"후면 전원부 배치","size":[222,168],"link":{"전원 관리 칩":"pmic","전력 인덕터":"coil","SPD 허브":"spd","커패시터":"mlcc"}},"pmic":{"name":"전원 관리 칩 단면","size":[214,128],"link":{"인덕터로":"coil","12V 입력":"power"}},"coil":{"name":"전력 인덕터 단면","size":[190,126]},"spd":{"name":"SPD 허브 내부 배치","size":[144,228],"link":{"모듈 내부 관리선":"ts"}}}};
+PAGE.draw=({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground})=>{
+/* 1칸 = 0.4mm. 모듈을 소켓에 꽂힌 대로 세워 그린다: x 길이, z 높이, y 두께이고 앞면이 +y 쪽이다.
+   자리는 실물 사진을 도면 치수에 맞춰 편 뒤 잰 mm 이고 K 를 곱해 쓴다. 앞면은 왼쪽 위가 (0,0), 뒷면은 뒤에서 본 왼쪽 위가 (0,0) */
+const K=2.5,LX=133.35*K,H=31.25*K,T=1.27*K,MB=-5,X=m=>m*K,Z=m=>H-m*K,XR=m=>LX-m*K,rc=(a,b,c,d)=>[[a,c],[b,c],[b,d],[a,d]];
+/* 분해 그림은 층마다 보는 방향으로 멀리 떼어 놓고 그린다. 화면은 같고, 층끼리 서로 잘라 도형이 불어나지 않는다 */
+const far=(li,f)=>b=>b.move([li*900,li*900,li*900],f);
+
+/* ── 자리 ── */
+const CW=9.5,CH=11,F1=[3.7,14.95,26.15,37.35,48.55,75.2,86.4,97.6,108.9,120.1],F2=[4.05,15.35,26.7,37.95,49.35,74.7,85.85,97.05,108.25,119.65];
+const R1=[7.9,19.05,30.35,41.5,52.8,80.2,91.4,102.7,113.9,125.2],R2=[8.2,19.5,30.8,42,53.3,79.6,90.9,102.15,113.45,124.9];
+const FRONT=F1.map((x,i)=>[x,.8,i,0]).concat(F2.map((x,i)=>[x,13.1,i,1])),REAR=R1.map((c,i)=>[c-CW/2,6.9-CH/2,i,0]).concat(R2.map((c,i)=>[c-CW/2,18.3-CH/2,i,1]));
+const ecc=c=>c[2]===4||c[2]===5,fb=([x,y])=>[X(x),X(x+CW),Z(y+CH),Z(y)],rb=([x,y])=>[XR(x+CW),XR(x),Z(y+CH),Z(y)];
+/* 볼 82개: 0.8mm 간격 13줄, 중앙 3칸을 비우고 좌우 세 줄(BALL 78개). 네 모서리의 바깥 칸에 받침 볼(PROP 4개) */
+const BALL=q=>{const cx=(q[0]+q[1])/2,cz=(q[2]+q[3])/2;return range(13).flatMap(j=>[-4,-3,-2,2,3,4].map(i=>[cx+i*2,cz+(j-6)*2]));};
+const PROP=q=>{const cx=(q[0]+q[1])/2,cz=(q[2]+q[3])/2;return[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>[cx+a*10,cz+b*12]);};
+/* 접점: 1~75번과 76~144번. 간격 0.85mm. 아랫변은 양 끝이 0.5mm 짧다 */
+const PINX=range(75,i=>3.35+i*.85).concat(range(69,i=>72.2+i*.85)),edge=x=>31.25-.5*Math.min(1,Math.max(0,x<66?(45.85-x)/10.2:(x-101.1)/10.2));
+const outline=(()=>{const W=133.35,side=(f,rev)=>{const L=[[0,1],[0,6.4],[1.25,6.4],[1.25,9.5],[0,9.5],[0,13.65],[1.6,13.65],[2.1,14.15],[2.1,16.15],[1.6,16.65],[0,16.65],[0,20.25],[1.6,20.25],[2.1,20.75],[2.1,22.75],[1.6,23.25],[0,23.25],[0,30.75]].map(([d,y])=>[f?W-d:d,y]);return rev?L.reverse():L;};
+ return [[1,0],[W-1,0],[W-.3,.3]].concat(side(1),[[111.3,30.75],[101.1,31.25],[71.3,31.25],[71.3,28.15]],range(7,i=>{const a=i/6*Math.PI;return[70.55+.75*Math.cos(a),28.15-.75*Math.sin(a)];}),[[69.8,31.25],[45.85,31.25],[35.65,30.75]],side(0,1),[[.3,.3]]).map(([x,y])=>[X(x),Z(y)]);})();
+
+/* ── ① 메인보드 · 소켓 ── 치수는 TE 도면. 소켓의 중심은 모듈의 중심과 같다 */
+const SX=X(66.675-70.5),EX=X(66.675+70.5),TW=5.4*K,CY=T/2,SH=5.4*K,TH=14.7*K,GAP=22.5;
+const BX0=-34,BX1=LX+34,BY0=-26,BY1=46;
+const PEG=[X(70.55-72.85),X(70.55),X(70.55+65.1)];
+const board=(b,z1,t,ex)=>{const c='#6b7884';b.box(BX0,BX1,BY0,BY1,z1-t,z1,c,{t:'#5d6a77'});
+ for(let k=1;k<5;k++){const z=z1-t*k/5;b.lines([[[BX0,BY1,z],[BX1,BY1,z]],[[BX1,BY0,z],[BX1,BY1,z]]],.7,.7,'#b87a45');}
+ /* 빈 슬롯에서 잘라 낸 쪽의 납땜 자리와 구멍 */
+ const foot=(cy,xs)=>xs.flatMap(x=>[-1,1].map(s=>rc(x-.65,x+.65,cy+s*5.1-1.9,cy+s*5.1+1.9))),px=PINX.map(X);b.flats('z',z1,ex?foot(CY,px).concat(foot(CY+GAP,px)):foot(CY+GAP,px.filter(x=>x>X(98))),'#d8b25a',{eo:.15});
+ (ex?[CY,CY+GAP]:[CY+GAP]).forEach(cy=>(ex?PEG:PEG.slice(2)).forEach(x=>b.disc('z',z1,x,cy,3,'#2c3138',{ec:'#d8b25a',ew:1})));
+ /* 접점에서 나와 묶음으로 CPU 쪽(왼쪽)으로 도는 배선. 대표 배치 */
+ const W=[[30,7,52],[86,6,31],[136,7,28],[196,6,35],[246,7,28],[300,5,29]].flatMap(([x,n,l])=>range(n,k=>[[x+k*3,CY+GAP+6,z1],[x+k*3,31+k*1.9,z1],[x+k*3-1.6,32.6+k*1.9,z1],[x-l+k*1.2,32.6+k*1.9,z1]]));
+ b.lines(W,.6,.55,'#a9b6c2');b.dots('z',z1,W.map(q=>[q[3][0],q[3][1]]),1.4,'#c6d0d9');
+ const V=[[20,6,44],[92,7,50],[160,6,46],[230,7,46],[292,6,38]].flatMap(([x,n,l])=>range(n,k=>{const j=n-1-k;return[[x+k*3,CY-6,z1],[x+k*3,-10-j*1.9,z1],[x+k*3+1.6,-11.6-j*1.9,z1],[x+l+j*1.2,-11.6-j*1.9,z1]];}));
+ b.lines(V,.6,.45,'#a9b6c2');b.dots('z',z1,V.map(q=>[q[3][0],q[3][1]]),1.4,'#c6d0d9');};
+const HOUS='#e6e0cf';
+/* 레일의 단면 [y,z]: 가운데에 기판이 들어가는 홈 */
+const rail=(cy,z0)=>[[cy-7.4,z0],[cy+7.4,z0],[cy+7.4,z0+SH],[cy+2.8,z0+SH],[cy+1.8,z0+SH-1.2],[cy+1.8,z0+5],[cy-1.8,z0+5],[cy-1.8,z0+SH-1.2],[cy-2.8,z0+SH],[cy-7.4,z0+SH]];
+const tower=(b,x0,x1,cy,z0,c)=>{const h=z0+TH*.62,t=z0+TH;b.prism('x',[[cy-7.6,z0],[cy+7.6,z0],[cy+7.6,t],[cy+2,t],[cy+2,h],[cy-2,h],[cy-2,t],[cy-7.6,t]],x0,x1,c);};
+const WIN=[X(92),X(119)];
+/* 뒷벽은 한 덩어리로 두고, 전면 벽만 창(WIN)에서 끊는다. 토막마다 뒷벽을 그리면 이음선이 생긴다 */
+const housing=(b,cy,z0,x0,x1,cut)=>{const xa=x0+TW,xe=x1-TW,sh=z0+SH;
+ tower(b,x0,xa,cy,z0,HOUS);
+ if(cut){b.prism('x',rail(cy,z0),xa,x1,HOUS,{t:CUT});}
+ else{tower(b,xe,x1,cy,z0,HOUS);b.prism('x',[[cy-7.4,z0],[cy-1.8,z0],[cy-1.8,sh-1.2],[cy-2.8,sh],[cy-7.4,sh]],xa,xe,HOUS);
+  const front=[[cy-1.8,z0],[cy+7.4,z0],[cy+7.4,sh],[cy+2.8,sh],[cy+1.8,sh-1.2],[cy+1.8,z0+5],[cy-1.8,z0+5]];
+  b.prism('x',front,xa,WIN[0],HOUS,{t:CUT});b.box(WIN[0],WIN[1],cy-1.8,cy+1.8,z0,z0+5,HOUS,{e:true});b.box(WIN[0],WIN[1],cy+1.8,cy+7.4,z0,z0+3,HOUS,{e:true});b.prism('x',front,WIN[1],xe,HOUS);}
+ b.box(X(69.85),X(71.25),cy-1.8,cy+1.8,z0+5,sh-1.4,'#d9d2bd');};
+part('메인보드 (일부)',{asm:b=>board(b,MB,6),ex:far(0,b=>board(b,MB-30,9,1))});
+const EC=X(94);
+part('소켓 하우징',{asm:b=>{housing(b,CY,MB,SX,EX);housing(b,CY+GAP,MB,SX,EC,1);},ex:far(0,b=>{housing(b,CY,MB,SX,EX);housing(b,CY+GAP,MB,SX,EC,1);})});
+/* 접점: 홈의 양쪽 벽에서 안으로 배가 나온 스프링. 위에서는 창으로 보인다 */
+const spring=(b,x,cy,s,z0,lean,up)=>b.wire([...(up?[[x,cy+s*3.5,z0+3.1]]:[[x,cy+s*6.6,z0+.8],[x,cy+s*3.6,z0+1.2]]),[x,cy+s*3.4,z0+5],[x,cy+s*lean,z0+9.4],[x,cy+s*(lean+1.4),z0+12.2]],.95,'#d9ab43');
+const windows=(b,cy,z0,xs,sd=[-1,1])=>{b.flats('z',z0+SH,xs.flatMap(x=>sd.map(s=>rc(x-.62,x+.62,cy+s*4.6-1.4,cy+s*4.6+1.4))),'#6d5a2a',{eo:.2,ew:.25});b.flats('z',z0+SH+.02,xs.flatMap(x=>sd.map(s=>rc(x-.4,x+.4,cy+s*3.6-.6,cy+s*3.6+.8))),'#e6bb57',{e:null});};
+const PX=PINX.map(X),inWin=x=>x>WIN[0]+.5&&x<WIN[1]-.5;
+part('소켓 접점 288개',{asm:b=>{windows(b,CY,MB,PX.filter(x=>!inWin(x)));PX.filter(inWin).forEach(x=>spring(b,x,CY,1,MB,1.9,1));const q=PX.filter(x=>x<EC-1);windows(b,CY+GAP,MB,q);[-1,1].forEach(s=>spring(b,EC+.2,CY+GAP,s,MB,1));},
+ ex:far(0,b=>{windows(b,CY,MB,PX.filter(x=>!inWin(x)));windows(b,CY,MB,PX.filter(inWin),[-1]);PX.filter(inWin).forEach(x=>{spring(b,x,CY,1,MB,1,1);});windows(b,CY+GAP,MB,PX.filter(x=>x<EC-1));[-1,1].forEach(s=>spring(b,EC+.2,CY+GAP,s,MB,1));})});
+/* 걸쇠: 손잡이, 기둥, 옆 홈에 들어가는 갈고리. 왼쪽 것을 그리고 오른쪽은 뒤집는다 */
+const latch=(b,x0,dir,cy,z0,open)=>{const q=(p)=>p.map(([x,z])=>[x0+dir*x*K,z0+z*K]),draw=()=>{b.prism('y',q([[.5,3],[2.6,3],[2.8,10.4],[5.3,11.2],[5.3,12.6],[2.8,14],[2.8,15.3],[.5,15.3]]),cy-1.7,cy+1.7,'#3f4349');b.prism('y',q([[-2.2,15.2],[5.4,15.2],[5.4,18.9],[2.2,18.9],[1.7,19.3],[1,19.3],[.6,19.7],[-.1,19.7],[-.5,20.1],[-1.2,20.1],[-1.6,20.55],[-2.2,20.55]]),cy-7.3,cy+7.3,'#3f4349',{t:'#4a4e55'});};if(open)b.turn('y',dir*open,[x0+dir*1.6*K,cy,z0+4*K],draw);else draw();};
+const latches=b=>{latch(b,SX,1,CY,MB);latch(b,EX,-1,CY,MB);latch(b,SX,1,CY+GAP,MB,-30);};
+part('걸쇠 2개 (이젝터)',{asm:latches,ex:far(0,latches)});
+const pegs=(b,z)=>PEG.forEach(x=>{[-1,1].forEach(s=>b.prism('x',[[CY+s*1,z],[CY+s*3,z],[CY+s*2.6,z-3.4],[CY+s*3.4,z-5],[CY+s*1.9,z-9.2],[CY+s*1,z-9.2]],x-.8,x+.8,MAT.stainless));b.box(x-1,x+1,CY-3,CY+3,z-.6,z+.4,MAT.stainless);});
+part('고정핀 3개 (보드락)',{asm:b=>pegs(b,MB),ex:far(0,b=>pegs(b,MB-10))});
+
+/* ── 기판 부품을 세워 붙이는 도우미 ── 길이 방향의 양 끝이 은빛이다. y0 바닥, h 튀어나온 높이(뒷면은 음수) */
+const SZ={L:[2,1.15,1.2],M:[1.2,.62,.62],S:[1,.5,.5],R:[.9,.42,.36],T:[.6,.32,.3]};
+const comp=(b,x,z,s,v,y0,k,o={})=>{const[l,w,h]=SZ[s].map(q=>q*K),e=l*.25,c=o.c||'#c8a67a',t=o.t||'#d6d9dc',ya=Math.min(y0,y0+h*k),yb=Math.max(y0,y0+h*k);b.solid(f=>[[-l/2,e-l/2,t],[e-l/2,l/2-e,c],[l/2-e,l/2,t]].forEach(([p,q,col],i)=>{const[x0,x1,z0,z1]=v?[x-w/2,x+w/2,z+p,z+q]:[x+p,x+q,z-w/2,z+w/2],g={eo:.28,ew:.32,g:null};
+  f([[x0,yb,z0],[x1,yb,z0],[x1,yb,z1],[x0,yb,z1]],[0,1,0],col,g);if(!v||i===2)f([[x0,ya,z1],[x1,ya,z1],[x1,yb,z1],[x0,yb,z1]],[0,0,1],col,g);if(v||i===2)f([[x1,ya,z0],[x1,yb,z0],[x1,yb,z1],[x1,ya,z1]],[1,0,0],col,g);}),true);};
+/* [가로, 세로, 방향(1 세로), 크기] 앞면 */
+const U7=[1.4,3.1,4.75,6.3,8,9.6,11.1],D7=[13.7,15.25,16.95,18.55,20.15,21.75,23.4];
+const CAPF=[2.95,14.1,25.4,36.6,47.75,85.5,96.75,108,119.2,130.4].flatMap(x=>U7.map(y=>[x,y,1,'S'])).concat([3.4,14.6,25.9,37.2,48.4,59.7,73.7,84.95,96.2,107.4,118.65,129.9].flatMap(x=>D7.slice(x<4||x>129?3:x===14.6||x===118.65?1:0).map(y=>[x,y,1,'S'])),
+ [60,73.5].flatMap(x=>[3.3,4.6,5.9,7.7,9,10.35].map(y=>[x,y,0,'L'])),[[62.4,5.2],[64.45,5.5],[68.8,5.5],[70.9,5.2],[62.4,8.3],[64.45,8.1],[68.8,8.1],[70.9,8.3]].map(([x,y])=>[x,y,1,'L']),
+ [[64.4,11.1],[59.1,6.8],[74.2,6.8],[63.4,1.4],[63.4,2.4],[66.7,6.1],[66.7,7.6]].map(([x,y])=>[x,y,0,'T']),[[4,25.25,0,'S'],[6.75,25.3,1,'S'],[7.8,25.3,1,'S'],[9.5,25.1,0,'S'],[17.25,26.2,1,'S'],[26.5,25.55,1,'S'],[36,25.55,1,'S'],[111.05,25.5,1,'S'],[120.3,26.25,1,'S'],[128.8,25.3,1,'S'],[129.7,25.3,1,'S']]);
+const CRES=[[58.5,26.3,1],[59.8,26.3,1],[60.8,26.3,1],[62.4,26.75,0],[64,26.75,0],[65.9,26.75,0],[72.8,26.7,0],[74.4,26.7,0],[76.35,26.7,0],[78.05,26.7,0]].map(q=>q.concat('R'));
+const landF=([x,y,v,s])=>{const[l,w]=SZ[s],a=l/2+.12,e=l*.26,h=w/2+.05;return v?[rc(X(x-h),X(x+h),Z(y+a),Z(y+e)),rc(X(x-h),X(x+h),Z(y-e),Z(y-a))]:[rc(X(x-a),X(x-e),Z(y+h),Z(y-h)),rc(X(x+e),X(x+a),Z(y+h),Z(y-h))];};
+
+/* ── ④ 모듈 기판 ── */
+const RCDB=[62.4,71.05,12.3,26.05];
+const DR=[8.93,10,11.8,12.4,14.25,15.3,18.3,19.4,21.2,21.8,23.6,24.65,27.65,28.7,30.55,31.15,33,34,37,38.1,39.95,40.5,42.35,43.4,46.4,47.5,49.3,49.9,51.75,52.8,84,85.1,86.9,87.5,89.3,90.4,93.35,94.4,96.25,96.8,98.7,99.7,102.7,103.8,105.6,106.2,108,109.1,112.1,113.15,115,115.6,117.4,118.4,121.4,122.5,124.3,124.9,126.7,127.75];
+const pinAt=x=>PINX.reduce((a,p)=>Math.abs(p-x)<Math.abs(a-x)?p:a,PINX[0]);
+const HOLE=i=>ringUV(X([1.7,131.6][i]),Z([27.8,27.75][i]),1.95,10,[114,177][i],[474,537][i]);
+const art=(b,y,ex)=>{const L=m=>[m[0],m[1]];
+ b.flats('y',y,[[[.4,24.9],[60.4,24.9],[60.4,28.25],[3,28.25],[3,30.4],[.4,30.4]],[[72.9,24.9],[132.9,24.9],[132.9,30.4],[130.4,30.4],[130.4,28.25],[72.9,28.25]]].map(p=>p.map(([u,v])=>[X(u),Z(v)])).map((p,i)=>p.concat([p[0]],HOLE(i))),'#28603f',{e:null});
+ b.flats('y',y,[rc(X(66.9),X(69.7),Z(31),Z(28.4))],'#5a3a2c',{e:null});
+ b.lines(DR.map(x=>[[X(x),y,Z(27.1)],[X(pinAt(x)),y,Z(28.3)]]).concat(DR.map((x,i)=>[[X(x),y,Z(26)],[X(x+(i%2?.35:-.35)),y,Z(25.4)]])),.55,.75,'#8fc0a4');
+ b.lines([12.45,12.75,24.45,24.75].flatMap(v=>[[[X(2.8),y,Z(v)],[X(61.6),y,Z(v)]],[[X(71.9),y,Z(v)],[X(130.5),y,Z(v)]]]),.5,.55,'#8fc0a4');
+ b.dots('y',y,range(58,i=>[X(4+i*2.2),Z(25.3)]).concat(range(52,i=>[X(5+i*2.45),Z(27.75)])),1.3,'#7fb596');
+ b.disc('y',y,X(1.7),Z(2.2),1.1,'#c98f4e',{ec:'#1d3a2b',ew:.8});b.disc('y',y,X(131.7),Z(2.2),1.1,'#c98f4e',{ec:'#1d3a2b',ew:.8});
+ if(ex){FRONT.forEach(c=>{b.dots('y',y,BALL(fb(c)),1.05,'#c9a862');b.dots('y',y,PROP(fb(c)),1.05,'#8a9a72');});b.dots('y',y,range(12).flatMap(i=>range(20,j=>[X(66.725)+(i-5.5)*1.625,Z(19.175)+(j-9.5)*1.625])),1,'#d9b25c');
+  b.flats('y',y,CAPF.concat(DR.map(x=>[x,26.55,1,'R'])).flatMap(landF),'#c9ccd0',{e:null});}};
+part('다층 기판',{asm:b=>pcb(b,T,0),ex:far(3,b=>pcb(b,T+1.6,1))});
+function pcb(b,t,ex){b.prism('y',outline,0,t,'#2f7550',{holes:[[1.7,27.8],[131.6,27.75]].map(([u,v])=>ringUV(X(u),Z(v),.75*K,10)),s:'#a7a56b',t:'#2f7550'});art(b,t,ex);}
+const fing=(b,y,h)=>b.flats('y',y,PINX.map(x=>rc(X(x-.3),X(x+.3),Z(edge(x)-.25),Z(28.4))),'#dcb24a',{ec:'#7a5a17',eo:.55,ew:.3});
+part('금 접점 288개',{asm:b=>fing(b,T),ex:far(3,b=>fing(b,T+1.6))});
+
+/* ── ⑤ 명령 중계 · 온도 감지 부품 ── */
+const rcdBox=(b,y0,k)=>{const[u0,u1,v0,v1]=RCDB,q=[X(u0),X(u1)],w=[Z(v1),Z(v0)];b.box(q[0],q[1],y0,y0+.5*k,w[0],w[1],'#3a7a58');b.box(q[0]+.4,q[1]-.4,y0+.5*k,y0+2.1*k,w[0]+.4,w[1]-.4,'#474b55');b.disc('y',y0+2.1*k,q[0]+3,w[1]-3,.8,'#9aa0ab',{raw:true});b.flats('y',y0+2.1*k,[[7,11],[13,19],[21,25]].map(([p,r])=>rc(q[0]+p*.8,q[0]+p*.8+1.5,w[0]+7,w[1]-7)),'#7d828e',{raw:true});b.flats('y',y0+2.1*k,[rc(q[0]+4,q[0]+7.6,w[0]+3,w[0]+6.4)],'#6d727d',{raw:true});};
+part('명령 중계 칩 (RCD)',{asm:b=>rcdBox(b,T+.3,1),ex:far(4,b=>rcdBox(b,T+.3,2.6))});
+const TSP=[[14.6,13.75],[118.65,13.7]],tsens=(b,k,m=1)=>TSP.forEach(([x,y])=>{b.box(X(x)-1.1*m,X(x)+1.1*m,T+.2,T+.2+1.2*k,Z(y)-1.7*m,Z(y)+1.7*m,'#2b2d31');b.disc('y',T+.2+1.2*k,X(x)-.5*m,Z(y)+.9*m,.35*m,'#8a8f99',{raw:true});});
+part('온도 센서 2개',{asm:b=>tsens(b,1),ex:far(4,b=>b.move([0,-2,3],b=>tsens(b,3.4)))});
+const passF=(b,y,k)=>{CAPF.forEach(([x,y1,v,q])=>comp(b,X(x),Z(y1),q,v,y,k));DR.forEach(x=>comp(b,X(x),Z(26.55),'R',1,y,k,{c:'#eeede8'}));CRES.forEach(([x,y1,v,q])=>comp(b,X(x),Z(y1),q,v,y,k,{c:'#eeede8'}));};
+
+/* ── ⑦ 전면 D램과 라벨 ── 겉은 봉지재다. 조립한 그림에서는 오른쪽 끝의 칩 둘을 벗긴다 */
+const mark=(b,q,y)=>b.flats('y',y,[rc(q[0]+3,q[0]+7.4,q[3]-7.6,q[3]-3.2),rc(q[0]+10,q[0]+11.6,q[2]+4,q[3]-5),rc(q[0]+13.4,q[0]+15,q[2]+4,q[3]-3),rc(q[0]+16.8,q[0]+18.4,q[2]+4,q[3]-9)],'#5e626b',{raw:true});
+const YB=T+.75,YS=T+1.3,YT=T+2.5;
+const molds=(f,ex)=>b=>FRONT.filter(f).forEach(c=>{const q=fb(c),peel=!ex&&c[2]===9;if(ex){b.box(q[0],q[1],T,T+6,q[2],q[3],'#3a3c42');mark(b,q,T+6);return;}
+ b.box(q[0],q[1]-(peel?16.5:0),YS,YT,q[2],q[3],'#3a3c42');if(!peel)mark(b,q,YT);else b.flats('y',YT,[rc(q[0]+3,q[0]+6,q[3]-7.6,q[3]-3.2)],'#5e626b',{raw:true});});
+part('전면 데이터 칩 16개',{asm:molds(c=>!ecc(c)),ex:far(6,molds(c=>!ecc(c),1))});
+part('전면 오류 정정 칩 4개',{asm:molds(ecc),ex:far(6,molds(ecc,1))});
+const label=(b,y)=>{const[x0,x1,z0,z1]=[X(5.1),X(57.4),Z(18.5),Z(6.35)],r=2.6,p=[[x1-r,z1-r,0],[x0+r,z1-r,90],[x0+r,z0+r,180],[x1-r,z0+r,270]].flatMap(([u,v,a])=>range(5,i=>[u+r*Math.cos((a+22.5*i)*RD),v+r*Math.sin((a+22.5*i)*RD)]));
+ b.prism('y',p,y,y+.35,'#e4e5e6',{t:'#f1f2f2'});const Y=y+.35;b.text('y',Y,x0+22,z1-9.4,'DDR5 RDIMM',7,'#2b2d31');b.text('y',Y,x0+22,z1-17.6,'64GB 2Rx4 PC5-6400B-R',6.2,'#2b2d31');
+ b.flats('y',Y,range(46,i=>rc(x0+22+i*1.5,x0+22+i*1.5+(i*7%5>2?.95:.5),z0+2.4,z0+8)),'#33363b',{raw:true,e:null});b.flats('y',Y,range(81).filter(i=>{const u=i%9,v=i/9|0;return u===0||v===0||(u*7+v*5+u*v*3)%5<2;}).map(i=>rc(x0+106+(i%9)*1.5,x0+107.5+(i%9)*1.5,z0+9+(i/9|0)*1.5,z0+10.5+(i/9|0)*1.5)),'#33363b',{raw:true,e:null});
+ b.flats('y',Y,[rc(x0+4,x0+17,z1-5,z1-3.6),rc(x0+4,x0+17,z1-9,z1-7.6),rc(x0+4,x0+10,z0+4,z0+10),rc(x0+12,x0+17,z0+4,z0+10)],'#55585f',{raw:true,e:null});};
+part('제품 라벨',{asm:b=>label(b,YT+.1),ex:far(6,b=>b.move([0,9,-7],b=>label(b,T+6)))});
+
+/* ── ⑥ D램 패키지 내부 ── 다이 7.4 × 7.11mm */
+const DW=7.11*K,DHH=7.4*K,dieBox=(q)=>{const cx=(q[0]+q[1])/2,cz=(q[2]+q[3])/2;return[cx-DW/2,cx+DW/2,cz-DHH/2,cz+DHH/2];};
+const BUMP=q=>{const cx=(q[0]+q[1])/2,cz=(q[2]+q[3])/2;return range(12).flatMap(j=>[-1,0,1].map(i=>[cx+i*1.5,cz+(j-5.5)*1.45]));};
+part('D램 다이',{asm:b=>FRONT.forEach(c=>{const d=dieBox(fb(c));if(c[2]!==9)return b.box(d[0],d[1],YS+.25,YS+.85,d[2],d[3],'#9aa1ae');if(c[3])return;b.box(d[0],d[1],YS+.25,YS+.85,d[2],d[3],'#a3aab7');}),
+ ex:far(5,b=>b.move([0,29,-37],b=>FRONT.forEach(c=>{const d=dieBox(fb(c));b.box(d[0],d[1],T,T+4,d[2],d[3],'#a3aab7');b.lines([[[d[0]+2,T+4,d[3]-2.4],[d[0]+5,T+4,d[3]-2.4]]],.6,.35,'#5a606c');})))});
+part('범프 (플립칩 접합)',{asm:b=>FRONT.filter(c=>c[2]===9).forEach(c=>b.dots('y',YS+.05,BUMP(fb(c)),1.1,'#d08a55')),ex:far(5,b=>FRONT.forEach(c=>{const L=BUMP(fb(c));b.dots('y',T+2.6,L,1.5,'#8a5530');b.dots('y',T+3.4,L,1.15,'#e2a36c');}))});
+const subs=(b,q,y0,y1,pads=[-1,1])=>{b.box(q[0],q[1],y0,y1,q[2],q[3],'#3a7a58');const cx=(q[0]+q[1])/2,cz=(q[2]+q[3])/2;b.lines(range(9).flatMap(j=>[-1,1].map(s=>[[cx+s*2.6,y1,cz+(j-4)*1.9],[cx+s*5.2,y1,cz+(j-4)*2.7],[cx+s*8,y1,cz+(j-4)*2.7]])),.45,.6,'#b9dcc8');b.dots('y',y1,range(9).flatMap(j=>pads.map(s=>[cx+s*8,cz+(j-4)*2.7])),1.1,'#d9b25c');};
+part('패키지 기판',{asm:b=>FRONT.forEach(c=>{const q=fb(c);if(c[2]===9)subs(b,q,YB,YS,[1]);else b.box(q[0],q[1],YB,YS,q[2],q[3],'#3a7a58');}),ex:far(5,b=>FRONT.forEach(c=>subs(b,fb(c),T,T+2.4)))});
+
+/* ── ③ 후면 D램 ── 분해하면 기판에 붙던 바닥면과 볼이 보인다 */
+const rear=(f,ex)=>b=>REAR.filter(f).forEach(c=>{const q=rb(c);if(ex){b.box(q[0],q[1],-7,-2.4,q[2],q[3],'#3a3c42');b.box(q[0],q[1],-2.4,-1,q[2],q[3],'#3a7a58');const m=(q[0]+q[1])/2;b.flats('y',-.98,[rc(m-.9,m+.9,q[2]+.1,q[3]-.1)],'#33353a',{e:null});}else{b.box(q[0],q[1],-2.5,-.75,q[2],q[3],'#3a3c42');}});
+part('후면 데이터 칩 16개',{asm:rear(c=>!ecc(c)),ex:far(2,rear(c=>!ecc(c),1))});
+part('후면 오류 정정 칩 4개',{asm:rear(ecc),ex:far(2,rear(ecc,1))});
+part('솔더볼',{asm:b=>REAR.forEach(c=>b.dots('y',-.4,BALL(rb(c)).concat(PROP(rb(c))),1.1,'#c4c8cd')),ex:far(2,b=>REAR.forEach(c=>{const L=BALL(rb(c)),S=PROP(rb(c));b.dots('y',-.95,L,1.75,'#6f757d');b.dots('y',-.95,S,1.75,'#1f4d36');b.dots('y',-.5,L,1.35,'#c4c8cd');b.dots('y',-.5,S,1.35,'#a9b0b7');b.dots('y',-.2,L.map(([u,v])=>[u-.15,v+.25]),.5,'#ffffff');}))});
+
+/* ── ② 후면 전원 · 관리 부품 ── */
+const rq=(u0,u1,v0,v1)=>[XR(u1),XR(u0),Z(v1),Z(v0)],PM=rq(63.95,69.2,3.85,9.1),IND=[[58.6,63,1.75,6.15],[58.6,63,6.75,11.15],[70.1,74.5,1.75,6.15],[70.1,74.5,6.75,11.15]].map(q=>rq(...q)),SP=rq(64.9,68.3,.45,2.5);
+part('전원 관리 칩 (PMIC)',{asm:b=>b.box(PM[0],PM[1],-2.2,-.1,PM[2],PM[3],'#33353a'),ex:far(1,b=>{b.box(PM[0],PM[1],-6,-.6,PM[2],PM[3],'#33353a');const y=-.6,[a,c,d,e]=PM;b.flats('y',y,range(4).map(i=>rc(a+2.85+i*2.05,a+4.1+i*2.05,d+2.8,e-2.8)),'#c98a55',{eo:.4});b.flats('y',y,range(9).flatMap(i=>{const p=a+1.65+i*1.16;return[rc(p,p+.55,d+.3,d+1.4),rc(p,p+.55,e-1.4,e-.3)];}).concat([-4.4,-3.05,-1.7,0,1.7,3.05,4.4].flatMap(q=>{const h=q?.28:.7,m=(d+e)/2+q;return[rc(a+.3,a+1.4,m-h,m+h),rc(c-1.4,c-.3,m-h,m+h)];}),[a+.3,c-.95].flatMap(x=>[d+.3,e-.95].map(z=>rc(x,x+.65,z,z+.65)))),'#d6d9dc',{eo:.3,ew:.2});})});
+part('전력 인덕터 4개',{asm:b=>IND.forEach(q=>b.box(q[0],q[1],-4.6,-.1,q[2],q[3],'#5b5e63')),ex:far(1,b=>IND.forEach(q=>{b.box(q[0],q[1],-8.4,-.6,q[2],q[3],'#5b5e63');b.flats('y',-.6,[rc(q[0]+.8,q[0]+3.2,q[2]+1,q[3]-1),rc(q[1]-3.2,q[1]-.8,q[2]+1,q[3]-1)],'#d6d9dc',{eo:.4});}))});
+part('SPD 허브',{asm:b=>b.box(SP[0],SP[1],-1.9,-.1,SP[2],SP[3],'#2f3136'),ex:far(1,b=>{b.box(SP[0],SP[1],-5,-.6,SP[2],SP[3],'#2f3136');b.flats('y',-.6,[rc(SP[0]+2.2,SP[1]-2.2,SP[2]+.9,SP[3]-.9)],'#c98a55',{eo:.4});b.flats('y',-.6,range(4).flatMap(i=>{const z=SP[2]+.42+i*1.22;return[rc(SP[0]+.2,SP[0]+1.5,z,z+.62),rc(SP[1]-1.5,SP[1]-.2,z,z+.62)];}),'#d6d9dc',{eo:.3,ew:.2});})});
+const UR=[2.1,3.7,5.35,6.9,8.6,10.2,11.7],LR=[13.6,15.2,16.85,18.45,20.1,21.7,23.3];
+const CAPR=[13.6,24.75,36,47.2,85.9,97.1,108.3,119.55].flatMap(x=>UR.map(y=>[x,y,1,'S'])).concat([2.6,130.6].flatMap(x=>UR.map(y=>[x,y,1,'T'])),[13.95,25.3,36.5,47.75,59.05,74.05,85.35,96.55,107.8,119.15].flatMap(x=>LR.map(y=>[x,y,1,'S'])),
+ [64.25,65.8,67.4,69].map(x=>[x,11,0,'M']),[[66.75,13.9],[63.8,16.7],[69.35,16.7],[65.55,18.15],[67.6,18.15],[63.3,22.4],[69.75,22.4]].map(([x,y])=>[x,y,0,'M']),[12.85,22.2,31.55,41,87.9,97.3,106.65,116,125.5].map(x=>[x,25.9,1,'M']),[[128.85,26.6,0,'L']]);
+const RRX=[4.55,13.9,23.25,32.6,42,79.6,88.95,98.3,107.7,117.1].flatMap(s=>[0,1.07,2.9,3.5,5.3,6.35].map(d=>s+d));
+const passR=(b,k)=>{CAPR.forEach(([x,y,v,q])=>comp(b,XR(x),Z(y),q,v,-.1,-k));RRX.forEach(x=>comp(b,XR(x),Z(26.6),'R',1,-.1,-k,{c:'#eeede8'}));};
+part('커패시터 · 저항',{asm:b=>{passF(b,T+.1,1);passR(b,1);},ex:far(3,b=>{passF(b,T+1.7,1.7);passR(b,1.7);})});
+ground(BX0,BX1,BY0,BY1,MB-6);
+
+/* ── 상세도 ── */
+const FR4='#c3ad72',FRD='#b9a368',CU=DC.cu,AU=DC.au,NI='#a7a9a4',MSK='#2f6a45',IV='#e6e0cf',IVD='#cfc8b4',HB='#5d6a77',SO='#c3c7cd',EM='#3a3c42',SI=DC.si,FLOW='#4f86c4',HOT='#e0341b';
+/* 두께가 있는 띠와 매끈한 곡선 */
+const strip=(q,t)=>{const N=q.map((p,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[-(b[1]-a[1])/l,(b[0]-a[0])/l];});return q.map((p,i)=>[p[0]+N[i][0]*t/2,p[1]+N[i][1]*t/2]).concat(q.map((p,i)=>[p[0]-N[i][0]*t/2,p[1]-N[i][1]*t/2]).reverse());};
+const curve=(q,n=8)=>{const o=[];for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],c=q[i+1],d=q[Math.min(q.length-1,i+2)];for(let k=0;k<n;k++){const t=k/n,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);o.push([f(0),f(1)]);}}o.push(q[q.length-1]);return o;};
+/* 층층이 쌓은 기판: 절연층 n 겹과 그 사이의 구리층 */
+const plies=(z,n,d,cu,top,bot)=>{const L=[];if(bot){L.push([z,z+bot[0],bot[1]]);z+=bot[0];}for(let i=0;i<n;i++){L.push([z,z+d,i%2?FRD:FR4]);z+=d;if(i<n-1){L.push([z,z+cu,CU]);z+=cu;}}if(top)L.push([z,z+top[0],top[1]]);return L;};
+/* 면에 새긴 글자: 윗면(T)과 왼쪽 앞면(L) */
+const word=(A,f,p,s,size,c,w)=>{const m=f==='T'?[C3,.5,-C3,.5]:f==='Y'?[C3,-.5,C3,.5]:[C3,.5,0,1];const e=el('text',{transform:'matrix('+m.concat(p).map(v=>(+v).toFixed(3)).join(' ')+')','font-size':size,'font-weight':w||700,fill:c,'font-family':'Pretendard Variable, Pretendard, sans-serif'},A.g);e.textContent=s;},C3=Math.cos(Math.PI/6);
+/* 세워진 판의 오른쪽 면(+x)에 그리는 네모 */
+const XF=(A,x,y0,y1,z0,z1,c,o)=>A.poly([A.Q(x,y0,z0),A.Q(x,y1,z0),A.Q(x,y1,z1),A.Q(x,y0,z1)],c,o);
+/* 앞면이 아닌 깊이 y 에 그리는 도구: ext, LF, LP 가 그 자리의 면을 앞면으로 삼는다 */
+const at=(A,y)=>{const B=Object.create(A);B.D=y;B.F=(f,u,z)=>f==='L'?A.Q(u,y,z):A.F(f,u,z);B.rect=(f,u0,u1,z0,z1,c,o)=>A.poly([B.F(f,u0,z0),B.F(f,u1,z0),B.F(f,u1,z1),B.F(f,u0,z1)],c,o);return B;};
+/* 잘린 볼과 앞면의 원 */
+const cutBall=(A,u,z,r,c,rz)=>{const o=(k,dx,dz)=>range(28,i=>{const a=i/28*2*Math.PI;return[u+dx+r*k*Math.cos(a),z+dz+(rz||r)*k*Math.sin(a)];});LP(A,o(1,0,0),c||SO);LP(A,o(.5,-r*.18,r*.22),'rgba(255,255,255,.35)',{stroke:'none'});};
+/* 두 면만 보이는 얇은 막대(칩 부품): 양 끝이 은빛 */
+const chipCap=(A,x,y,z,l,w,h,c,dir)=>{const e=l*.24,S='#d6d9dc',B=(a,b,col)=>dir?A.box(x,x+w,y+a,y+b,z,z+h,col):A.box(x+a,x+b,y,y+w,z,z+h,col);B(0,e,S);B(e,l-e,c||'#c8a67a');B(l-e,l,S);};
+const NO={stroke:'none'};
+
+detail('cpu',A=>{const W=250,D=150,Z0=28,WI='#a9b6c2';A.strata(0,W,0,D,[[0,7,FR4],[7,9,CU],[9,16,FRD],[16,18,CU],[18,25,FR4],[25,28,HB]]);
+ const slot=i=>i<8?8+i*9.4:168+(i-8)*9.4;
+ /* CPU 밑에서 슬롯으로 퍼지는 배선 */
+ range(8,k=>range(4,i=>{const y=20+k*14+i*2.6,v=38+k*9.6+i*2;A.top([[78,y],[85,y],[93,v],[104,v],[104,v+1],[93,v+1],[85,y+1.1],[78,y+1.1]],Z0+.1,WI,NO);A.top([[170,y],[163,y],[155,v],[146,v],[146,v+1],[155,v+1],[163,y+1.1],[170,y+1.1]],Z0+.1,WI,NO);}));
+ const mod=(i,on)=>{const x=slot(i);A.box(x,x+6,10,D-12,Z0,Z0+7,IV);A.trect(x+2,x+4,13,D-15,Z0+7.1,'#6d675a',NO);A.trect(x+1.1,x+1.7,13,D-15,Z0+7.1,'#d9ab43',NO);A.trect(x+4.3,x+4.9,13,D-15,Z0+7.1,'#d9ab43',NO);A.box(x,x+6,4,11,Z0,Z0+17,IV);A.box(x,x+6,D-13,D-6,Z0,Z0+17,IV);
+  if(!on)return;A.box(x+2.2,x+3.8,11,D-13,Z0+5,Z0+42,'#2f7550');XF(A,x+3.9,11,D-13,Z0+7.2,Z0+11,'#28603f',NO);
+  range(10,k=>{const y=D-25-(k<5?k*11:k*11+11);[14,27.5].forEach(z=>XF(A,x+4.2,y,y+9.4,Z0+z,Z0+z+12,EM));});XF(A,x+4.2,68,77,Z0+12,Z0+27,'#474b55');A.box(x+.6,x+5.4,3,12,Z0+17,Z0+24,'#3f4349');A.box(x+.6,x+5.4,D-14,D-5,Z0+17,Z0+24,'#3f4349');};
+ range(8,i=>mod(i,i%2===0));
+ A.box(98,152,30,120,Z0,Z0+5,'#565c65');A.box(101,149,34,116,Z0+5,Z0+9,'#2f7550');A.box(105,145,42,108,Z0+9,Z0+18,'#c3c8cd');A.trect(109,141,47,103,Z0+18.1,'#d3d7db',{stroke:'rgba(0,0,0,.12)'});
+ range(16,i=>i>7&&mod(i,i%2===1));
+ [20,58,186,224].forEach(x=>arrowP(A,[A.Q(x,-36,Z0+34),A.Q(x,-6,Z0+34)],FLOW,1.8));
+ A.call(A.Q(125,75,Z0+18),'CPU','메모리 통로(채널) 8개를 가진 서버용');A.call(A.Q(slot(15)+4.2,100,Z0+34),'꽂힌 모듈','채널마다 하나면 6,400급으로 동작');A.call(A.Q(slot(7)+3,96,Z0+7),'DIMM 슬롯','CPU마다 16개. 채널에 둘씩 나란함');A.call(A.Q(slot(14)+3,D-6,Z0+10),'빈 슬롯','둘째 모듈도 꽂으면 5,200급으로 느려짐');A.call(A.Q(82,50.6,Z0),'채널 배선','채널마다 데이터 80가닥이 CPU로 이어짐');A.call(A.Q(20,-30,Z0+34),'냉각 바람','모듈 사이의 틈을 지나며 열을 실어 감');});
+
+detail('slot',A=>{const W=190,D=120,c=95;A.strata(0,W,0,D,[[0,8,FR4],[8,11,CU],[11,21,FRD],[21,24,CU],[24,31,FR4],[31,34,HB]]);
+ const m=(L,s)=>L.map(([u,z])=>[c+s*u,z]);
+ [-1,1].forEach(s=>{range(9,i=>{const y=6+i*12;A.top([[c+s*18,y],[c+s*41,y],[c+s*41,y+7],[c+s*18,y+7]],34.2,AU);});});
+ const foot=s=>{LP(A,m([[13,40],[37,40],[37,100],[19,100],[13,88]],s),'#8f886f',{stroke:'rgba(0,0,0,.3)'});
+  LP(A,m([[28,34.2],[41,34.2],[36.6,39.2],[36.6,35.4],[28,35.4]],s),SO);LP(A,strip(curve([[36.4,37.4],[30.4,37.4],[26.8,40.4]],8),4.2).map(([u,z])=>[c+s*u,z]),'#e0b352');ext(A,strip(curve([[26.4,40],[26.2,52],[24.6,66],[13.4,77],[21,96]],10),4.2).map(([u,z])=>[c+s*u,z]),9,'#e0b352');};
+ /* 소켓: 왼쪽 벽과 바닥, 모듈, 오른쪽 벽의 순서로 뒤에서 앞으로 */
+ ext(A,[[52,40],[138,40],[138,52],[84.8,52],[84.8,104],[81,108],[52,108]],D,IV);
+ foot(-1);
+ ext(A,[[86.1,54],[103.9,54],[103.9,196],[86.1,196]],D,FR4);
+ {const x=103.9;XF(A,x,0,D,108,196,'#2f7550');XF(A,x,0,D,108,112,'#28603f',{stroke:'none'});range(9,i=>{const y=7+i*12;XF(A,x,y+2.6,y+4,108,140,'#8fc0a4',{stroke:'none'});XF(A,x,y+.6,y+6,140,152,i%3?'#d6d9dc':'#c9ccd0');XF(A,x,y+.6,y+6,143.5,148.5,'#eeede8',{stroke:'none'});XF(A,x,y+2.6,y+4,152,168,'#8fc0a4',{stroke:'none'});});XF(A,x,10,108,176,196,EM);}
+ LF(A,86.1,88,110,196,'#2f7550',{stroke:'none'});LF(A,102,103.9,110,196,'#2f7550',{stroke:'none'});[91.2,95,98.8].forEach(u=>LF(A,u-.55,u+.55,58,196,CU,{stroke:'none'}));LF(A,88,102,150,151.4,CU,{stroke:'none'});LF(A,88,102,124,125.4,CU,{stroke:'none'});
+ LF(A,86.1,88.6,57,93,CU,{stroke:'none'});LF(A,101.4,103.9,57,93,CU,{stroke:'none'});
+ ext(A,[[105.2,52],[138,52],[138,108],[109,108],[105.2,104]],D,IV);
+ LF(A,84.6,86.1,57,93,AU);LF(A,103.9,105.4,57,93,AU);
+ XF(A,138,.4,D-.4,40.4,107.6,shade(IV,.76),NO);LF(A,105.6,137.6,51.2,52.8,IV,NO);foot(1);
+ arrow(A,[[44,77],[78,77]],HOT,2);arrow(A,[[146,77],[112,77]],HOT,2);
+ A.call(A.F('L',68.7,54),'소켓 접점','양쪽에서 볼록하게 나와 기판을 누름');A.call(A.F('L',104.6,88),'금 접점','길이 2.6mm. 스프링이 닿는 자리');A.call(A.F('L',93,176),'모듈 기판','두께 1.27mm. 앞뒤 면에 접점이 따로 있음');A.call(A.F('L',55,98),'소켓 하우징','폭 1.45mm의 홈을 가진 나일론 틀');A.call(A.F('L',95,47),'받침 바닥','모듈이 내려앉아 멈추는 자리');A.call(A.F('L',128,37.4),'납땜 다리','바깥으로 눕혀 보드 패드에 납땜함');A.call(A.F('L',14,14),'메인보드','신호가 CPU로 이어지는 쪽');});
+
+detail('spring',A=>{const W=230,D=60;A.strata(0,W,0,D,[[0,9,FR4],[9,12,HB]]);A.zmin=0;
+ const scene=(c,on)=>{const m=(L,s)=>L.map(([u,z])=>[c+s*u,z]),card=(z0,z1)=>{ext(at(A,D-10),[[c-9,z0],[c+9,z0],[c+9,z1],[c-9,z1]],D-10,FR4);const F=at(A,D-10);LF(F,c-9,c-7.8,z0+44,z1,'#2f7550',NO);LF(F,c+7.8,c+9,z0+44,z1,'#2f7550',NO);[-1,1].forEach(s=>{const a=c+s*9,b=c+s*10.6;LF(F,Math.min(a,b),Math.max(a,b),z0+4,z0+40,AU);});XF(A,c+9.1,0,D-10,z0+42,z1,'#2f7550',NO);[[14,24],[32,42]].forEach(([p,q])=>XF(A,c+9.4,p,q,z0+4,z0+40,AU,NO));[c-4.6,c,c+4.6].forEach(u=>LF(F,u-.6,u+.6,z0+2,z1,CU,NO));};
+  ext(A,[[c-46,12],[c+46,12],[c+46,24],[c-46,24]],D-6,IV);ext(A,[[c-46,24],[c-34,24],[c-34,86],[c-46,86]],D-6,IV);
+  const lean=on?12.8:4.6,q=curve([[28.6,18],[28,34],[26,47],[lean,62],[lean+7.5,82]],10);const sp=s=>ext(A,strip(q,4).map(([u,z])=>[c+s*u,z]),26,'#e0b352');sp(-1);if(on)card(26,150);sp(1);
+  ext(A,[[c+34,24],[c+46,24],[c+46,86],[c+34,86]],D-6,IV);XF(A,c+46,6.4,D-.4,12.4,85.6,shade(IV,.76),NO);LF(A,c+34.4,c+45.6,23,25,IV,NO);LF(A,c-45.6,c-34.4,23,25,IV,NO);if(!on)card(112,168);};
+ scene(58,0);scene(172,1);
+ arrowP(A,[A.Q(58,25,200),A.Q(58,25,176)],HOT,2.2);arrow(A,[[136,62],[156,62]],HOT,1.8);arrow(A,[[208,62],[188,62]],HOT,1.8);
+ A.call(A.F('L',59,59.6),'좁은 틈','기판 두께 1.27mm보다 좁게 오므려 둠');A.call(A.F('L',30.2,36),'구리 합금 스프링','휘었다 되돌아오는 힘으로 누름');A.call(A.Q(58,D-10,146),'내려오는 모듈','기판이 두 스프링을 밀어 벌림');A.call(A.Q(181.8,D-10,34),'금 접점','미끄러지며 겉의 때가 벗겨짐');A.call(A.F('L',161,60),'맞물린 자리','앞뒤에서 같은 힘으로 물어 기울지 않음');A.call(A.F('L',212,74),'하우징 벽','스프링이 넘어지지 않게 등을 받침');});
+
+detail('latch',A=>{const W=286,D=58,k=5.4,Z0=20;A.strata(0,W,0,D,[[0,8,FR4],[8,10,CU],[10,17,FRD],[17,20,HB]]);A.zmin=0;
+ const scene=(x0,on)=>{const q=([x,z])=>[x0+x*k,Z0+z*k],P=L=>L.map(q),lift=on?0:2.05,m=(x,z)=>q([3.825+x,2+lift+z]),t=on?0:35*RD,rot=([x,z])=>{const a=x-1.6,b=z-3.6;return[1.6+a*Math.cos(t)-b*Math.sin(t),3.6+a*Math.sin(t)+b*Math.cos(t)];};
+  /* 소켓의 뒤쪽 벽. 앞쪽 벽은 잘라 냈다 */
+  const R=at(A,18);ext(R,P([[0,0],[18.8,0],[18.8,5.4],[5.4,5.4],[5.4,14.7],[0,14.7]]),14,IV);LP(R,P([[5.4,2],[18.8,2],[18.8,4.6],[5.4,4.6]]),IVD,NO);
+  range(13,i=>{const u=3.825+3.35+i*.85;if(u<18.2)LP(R,P([[u-.2,1],[u+.2,1],[u+.2,4.4],[u-.2,4.4]]),'#d9ab43',NO);});
+  /* 걸쇠: 몸통과 손잡이 */
+  ext(at(A,44),P([[.5,1],[4.8,1],[4.8,1.9],[2.9,3.5],[2.9,9.7],[5.4,10.5],[5.4,12.4],[2.9,13.6],[2.9,15.2],[.5,15.2]].map(rot)),24,'#4b5058');
+  /* 모듈 */
+  const M=at(A,36),X1=18.8-3.825,o=(L)=>L.map(p=>m(...p));
+  ext(M,o([[0,.5],[X1,.5],[X1,22],[0,22],[0,17.6],[1.6,17.6],[2.1,17.1],[2.1,15.1],[1.6,14.6],[0,14.6],[0,11],[1.6,11],[2.1,10.5],[2.1,8.5],[1.6,8],[0,8]]),7,'#2f7550');
+  {const e=m(X1,.5),h=m(X1,22);XF(A,e[0]+.05,29,36,e[1],h[1],FR4);[30.4,31.8,33.2,34.6].forEach(y=>XF(A,e[0]+.1,y-.25,y+.25,e[1],h[1],CU,NO));}
+  LP(M,o([[.2,.6],[X1,.6],[X1,3.3],[.2,3.3]]),'#28603f',NO);
+  range(14,i=>{const u=3.35+i*.85;if(u<X1-.3)LP(M,o([[u-.3,.75],[u+.3,.75],[u+.3,2.85],[u-.3,2.85]]),AU,{'stroke-width':.3});});
+  [8.93,10,11.8,12.4,14.25].forEach(u=>{LP(M,o([[u-.21,4.2],[u+.21,4.2],[u+.21,5.1],[u-.21,5.1]]),'#d6d9dc');LP(M,o([[u-.21,4.4],[u+.21,4.4],[u+.21,4.9],[u-.21,4.9]]),'#eeede8',NO);LP(M,o([[u-.05,2.9],[u+.05,2.9],[u+.05,4.2],[u-.05,4.2]]),'#8fc0a4',NO);});
+  LP(M,range(18,i=>{const a=i/18*2*Math.PI;return m(1.7+.75*Math.cos(a),3.45+.75*Math.sin(a));}),'#f3f3f0');
+  const C=at(A,40);ext(C,o([[4.1,7.15],[13.5,7.15],[13.5,18.15],[4.1,18.15]]),4,EM);ext(C,o([[3.75,19.45],[13.15,19.45],[13.15,22],[3.75,22]]),4,EM);[[5.3,15.1,1.8,1.8],[8,8.7,.6,7.4],[9.4,8.7,.6,8.2],[10.8,8.7,.6,5.8]].forEach(([u,v,w,h])=>LP(C,o([[u,v],[u+w,v],[u+w,v+h],[u,v+h]]),'#5e626b',NO));
+  [7.85,9.55,11.1,12.7].forEach(v=>[[0,.25,'#d6d9dc'],[.25,.75,'#c8a67a'],[.75,1,'#d6d9dc']].forEach(([p,r,c])=>LP(M,o([[2.75,v+p-.5],[3.25,v+p-.5],[3.25,v+r-.5],[2.75,v+r-.5]]),c,{'stroke-width':.25})));
+  /* 앞쪽 접점과 잘린 앞벽의 밑동 */
+  range(13,i=>{const u=3.825+3.35+i*.85;if(u<18.2)LP(at(A,42),P([[u-.2,1.2],[u+.2,1.2],[u+.2,4.2],[u-.2,4.2]]),'#e6bb57',{'stroke-width':.3});});
+  ext(at(A,56),P([[0,0],[18.8,0],[18.8,1.5],[0,1.5]]),12,IV);{const[a,z]=q([0,1.5]),[b]=q([18.8,1.5]);A.poly([A.Q(a,56,z),A.Q(b,56,z),A.Q(b,44,z),A.Q(a,44,z)],CUT);}
+  ext(at(A,50),P([[-2.2,15.2],[3.5,15.2],[3.5,18.9],[2.2,18.9],[1.7,19.3],[1,19.3],[.6,19.7],[-.1,19.7],[-.5,20.1],[-1.2,20.1],[-1.6,20.55],[-2.2,20.55]].map(rot)),34,'#4b5058');
+  return{r:(p,y)=>A.Q(...(([x,z])=>[x,y,z])(q(rot(p)))),p:(p,y)=>A.Q(...(([x,z])=>[x,y,z])(q(p))),m:(x,z,y)=>A.Q(...(([a,b])=>[a,y,b])(m(x,z)))};};
+ const a=scene(48,0),b=scene(180,1);
+ arrowP(A,[a.p([13,29],36),a.p([13,34],36)],HOT,2.2);arrowP(A,[b.p([13,33],36),b.p([13,28],36)],HOT,2.2);
+ A.call(a.r([.4,17],50),'눕힌 손잡이','바깥으로 젖히면 모듈이 풀림');A.call(a.r([4.2,1.5],44),'걸쇠 발끝','손잡이를 눕힐 때 모듈 밑을 밀어 올림');A.call(a.m(9,12,40),'들린 모듈','접점에서 빠져나와 손으로 뽑을 수 있음');A.call(b.p([1.2,17.4],50),'세워진 손잡이','모듈을 끝까지 누르면 저절로 섬');A.call(b.p([4.5,11.4],44),'걸린 갈고리','옆 홈에 들어가 진동에도 빠지지 않음');A.call(b.m(12.7,2.2,36),'금 접점','소켓 속으로 들어가 접점에 물림');A.call(b.p([10,.8],56),'잘라 낸 전면 벽','속을 보이려고 밑동만 남겨 그림');});
+
+detail('mount',A=>{const W=200,D=110,c=100;A.strata(0,W,0,D,plies(14,5,8,2.4,[3,HB],[3,HB]));A.zmin=14;const T0=14+3+40+9.6,TP=T0+3;
+ LF(A,c-15,c+15,14,TP,'#1d2025',{stroke:'none'});LF(A,c-17,c-14,14,TP,CU);LF(A,c+14,c+17,14,TP,CU);LF(A,c-25,c-14,TP-3,TP+1.4,CU);LF(A,c+14,c+25,TP-3,TP+1.4,CU);
+ [-1,1].forEach(s=>{range(7,i=>{const y=2+i*15;A.top([[c+s*30,y],[c+s*57,y],[c+s*57,y+9],[c+s*30,y+9]],TP+.2,AU);});LF(A,c+s*43.5-13.5,c+s*43.5+13.5,TP,TP+2.4,CU);LF(A,c+s*43.5-13.5,c+s*43.5+13.5,TP+2.4,TP+3.4,AU);});
+ ext(A,[[c-62,TP+16],[c+62,TP+16],[c+62,TP+58],[c+12,TP+58],[c+12,TP+34],[c-12,TP+34],[c-12,TP+58],[c-62,TP+58]],D,IV);
+ [-1,1].forEach(s=>{const m=q=>q.map(([u,z])=>[c+s*u,z]);LP(A,m([[24,TP+20],[46,TP+20],[46,TP+58],[24,TP+58]]),'#8f886f');LP(A,m([[24,TP+16],[46,TP+16],[46,TP+21],[24,TP+21]]),'#8f886f',NO);ext(A,strip(curve([[53,TP+6.6],[44,TP+6.6],[37.6,TP+10.6],[36.6,TP+16.4]],8),5).map(([u,z])=>[c+s*u,z]),6,'#e0b352');ext(A,strip(curve([[36.6,TP+16],[36.2,TP+30],[34,TP+46],[29,TP+58]],10),5).map(([u,z])=>[c+s*u,z]),12,'#e0b352');LP(A,m([[38,TP+3.4],[58,TP+3.4],[53.4,TP+9],[53.4,TP+4.2],[38,TP+4.2]]),SO);});
+ /* 구멍을 지나 밑에서 벌어지는 고정핀 */
+ [[c-62,c-12],[c+12,c+62]].forEach(([a,b])=>A.trect(a,b,0,D,TP+58.05,CUT,NO));LP(A,[[c-13,TP+10],[c+13,TP+10],[c+13,TP+22],[c+9,TP+28],[c-9,TP+28],[c-13,TP+22]],MAT.stainless);[-1,1].forEach(s=>LP(A,strip(curve([[6.6,TP+12],[6.6,TP-8],[9.4,TP-28],[10.6,20],[16.6,9.6],[9,-5]],8),5.4).map(([u,z])=>[c+s*u,z]),MAT.stainless));
+ A.call(A.F('L',c+8.7,34),'고정핀','끝이 벌어져 구멍 밑에 걸리는 스테인리스강');A.call(A.F('L',c-15.5,46),'도금 구멍','구리를 입혀 핀을 납땜으로도 붙듦');A.call(A.F('L',c-36.3,TP+30),'소켓 접점','다리를 밖으로 눕혀 패드에 앉힘');A.call(A.F('L',c-54.8,TP+5),'땜납','주석을 입힌 다리와 패드를 붙임');A.call(A.F('L',c-56,TP+46),'소켓 하우징','핀과 접점을 한 몸으로 붙듦');A.call(A.F('L',22,37.6),'구리층','신호층과 접지층을 번갈아 쌓음');A.call(A.F('L',178,22),'유리섬유 층','에폭시를 먹인 유리 천. 두께는 대표 배치');});
+
+detail('label',A=>{const W=240,D=120;A.strata(0,W,0,D,[[0,6,'#2f7550']]);const chip2=([a,b])=>{A.box(a,b,6,D,8,12,'#3a7a58');A.box(a,b,6,D,12,34,EM);A.dots('L',a+2,b-2,14,32,30,.9,'rgba(255,255,255,.28)',a+3);A.dots('L',a+3,b-3,9,11,8,.5,'rgba(255,255,255,.3)',a+5);};chip2([6,112]);
+ [20,40,60,80,100].forEach(y=>chipCap(A,116.5,y,6,13,7,5,null,1));chip2([128,234]);
+ /* 라벨: 왼쪽 앞 귀퉁이가 들려 접착면이 보인다 */
+ const z=36,t=(x,y)=>A.Q(x,y,z+.3),IK='#2b2d31';A.poly([A.Q(14,22,z),A.Q(230,22,z),A.Q(230,110,z),A.Q(46,110,z),A.Q(14,86,z)],'#f1f2f2');A.poly([A.Q(14,86,z),A.Q(46,110,z),A.Q(48,100,z+15),A.Q(26,84,z+15)],'#d9cfae');A.poly([A.Q(14,86,z),A.Q(14.4,83,z+2),A.Q(26.6,82,z+16),A.Q(26,84,z+15)],'#c9ccd0');
+ word(A,'T',t(42,50),'64GB 2Rx4 PC5-6400B-R',14,IK);word(A,'T',t(42,67),'HMCG94AHBRA',10.5,IK,600);range(58,i=>A.trect(52+i*2,52+i*2+(i*7%5>2?1.3:.7),78,98,z+.2,'#33363b',NO));
+ range(81,i=>{const u=i%9,v=i/9|0;if(u===0||v===8||(u*7+v*5+u*v*3)%5<2)A.trect(194+u*2.8,196.8+u*2.8,74+v*2.8,76.8+v*2.8,z+.2,'#33363b',NO);});[[20,30],[20,36]].forEach(([x,y])=>A.trect(x,x+14,y,y+3,z+.2,'#55585f',NO));
+ A.call(t(56,37),'64GB','용량. 오류 정정용 칩의 몫은 빼고 셈');A.call(t(89,53),'2R','랭크 둘. 앞뒤 묶음이 번갈아 답함');A.call(t(105,53),'x4','칩 하나가 데이터 네 가닥을 맡음');A.call(t(150,53),'PC5-6400','한 가닥이 1초에 64억 비트를 보냄');A.call(t(200,53),'R','명령 중계 칩(레지스터)이 있는 모듈');A.call(A.Q(35,97,z+8),'접착면','칩의 등에 바로 붙음. 소재는 확인 못 함');A.call(A.F('L',30,23),'D램 칩','라벨 밑에 앞면 칩 10개가 가려짐');});
+
+detail('pkg',A=>{const W=220,D=140,z0=17,sb=36,st=48,mt=104,CX=110;A.strata(0,W,0,D,[[0,3,CU],[3,13,FR4],[13,15,CU],[15,z0,MSK]]);A.zmin=0;
+ /* 볼: 0.8mm 간격, 좌우 세 줄. 앞줄은 볼의 중앙을 자른다 */
+ const BX=[-4,-3,-2,2,3,4].map(i=>CX+i*18.7),BY=range(7,k=>D-112.2+k*18.7);
+ BY.slice(0,-1).forEach(y=>BX.forEach(x=>A.ball(x,y,z0+9.5,9.4,SO)));
+ BX.forEach(x=>{LF(A,x-9,x+9,z0-2,z0,CU);LF(A,x-9,x+9,sb-.5,sb+2,CU);cutBall(A,x,z0+9.3,9.6,SO,10);});
+ /* 패키지 기판. 바닥 중앙에 도면의 낮은 띠(폭 0.7mm)가 있다 */
+ A.box(CX-7.8,CX+7.8,4,D,sb-2.3,sb,EM);
+ A.box(4,216,4,D,sb,st,'#2f7550');LF(A,4,216,sb+2,st-2,FR4,NO);[sb+2,st-3.4].forEach(z=>range(9,i=>LF(A,8+i*23.4,8+i*23.4+17,z,z+1.4,CU,NO)));RF(A,0,0,0,0,'none');XF(A,216.05,4,D,sb+2,st-2,FRD,NO);[sb+2,st-3.4].forEach(z=>range(6,i=>XF(A,216.1,8+i*22,24+i*22,z,z+1.4,CU,NO)));
+ [48,172].forEach(x=>LF(A,x-2.4,x+2.4,sb+2,st-2,CU));
+ /* 오른쪽은 봉지재를 벗겨 기판의 배선과 다이의 등을 드러낸다 */
+ range(9,i=>{const y=16+i*14;A.top([[193,y],[204,y+1.5],[204,y+2.7],[193,y+1.2]],st+.1,CU,NO);A.disk(207,y+2.1,st+.1,3.4,AU);});
+ const cut=146,dz=[60,84];
+ A.box(4,cut,4,D,st,mt,EM);
+ A.box(cut,193,16,D,st,dz[0],EM);
+ A.box(cut,193,16,D,dz[0],dz[1],SI);
+ LF(A,4,193,st,dz[0],EM);LF(A,27,193,dz[0],dz[1],'#a3aab7');LF(A,27,193,dz[0],dz[0]+3.2,'#6f7a92',NO);range(28,i=>LF(A,30+i*5.8,33.4+i*5.8,dz[0]+1,dz[0]+2.2,CU,NO));
+ A.dots('L',6,cut-2,dz[1]+2,mt-2,46,1,'rgba(255,255,255,.32)',5);A.dots('L',5,26,st+2,dz[1],16,.9,'rgba(255,255,255,.32)',9);A.dots('L',28,190,st+1.5,dz[0]-1,40,.7,'rgba(255,255,255,.3)',3,u=>Math.abs(u-CX)>26);
+ [-1,0,1].forEach(i=>{const x=CX+i*15;LF(A,x-4.4,x+4.4,st-2,st+1.6,CU);LP(A,[[x-4.6,st+1.6],[x+4.6,st+1.6],[x+4,st+5.6],[x-4,st+5.6]],SO);LF(A,x-3.8,x+3.8,st+5.6,dz[0],'#c9804c');});
+ /* 등에 새긴 표시 */
+ word(A,'Y',A.Q(84,128,mt+.2),'H5CG44AHBD',15,'#8b9099',600);range(100,i=>{const u=i%10,v=i/10|0;if(u===0||v===9||(u*7+v*11+u*v*3+(u*u*v)%5)%7<3)A.trect(20+u*2.7,22.7+u*2.7,14+v*2.7,16.7+v*2.7,mt+.2,'#7c818a',NO);});
+ A.call(A.Q(118,72,mt),'봉지재','칩을 감싸 습기와 충격을 막는 수지');A.call(A.Q(172,112,84),'D램 다이','뒤집혀 회로를 새긴 면이 기판을 봄');A.call(A.F('L',CX+15,st+9),'범프','중앙에 모여 기판으로 곧장 이어짐');A.call(A.F('L',18,42),'패키지 기판','범프의 신호를 양쪽 볼로 펼침');A.call(A.F('L',BX[1],z0+9),'솔더볼','양쪽에 세 줄씩 놓여 모듈에 붙음');A.call(A.Q(79,74,mt),'부품 번호','레이저로 새김. 16Gb에 네 가닥짜리');A.call(A.F('R',70,8),'모듈 기판','앞뒤 면에 칩을 20개씩 싣는 판');});
+
+detail('ecc',A=>{const W=250,D=125,T0=10,k=4,B1='#6f9bd1',B2='#e2a93a';A.strata(0,W,0,D,[[0,1.6,CU],[1.6,4.4,FR4],[4.4,5.6,CU],[5.6,8.4,FRD],[8.4,T0,'#2f7550']]);
+ const FX=[F1,F2],col=(r,i)=>i===4?B2:(r===1&&i===2?HOT:B1),bad=(r,i)=>r===1&&i===2;
+ /* 칩마다 네 가닥: 윗줄은 칩 사이로, 아랫줄은 곧장 접점으로 내려간다 */
+ const pin=[];range(5,i=>range(2,r=>{const x=FX[r][i]*k,h=(r?24.1:11.8)*k;range(4,j=>{const xe=8+(i*8+(r?0:4)+j)*6,c=col(r,i),w=.75;const q=r?[[x+8+j*5,h],[x+8+j*5,104+j],[xe,109+j],[xe,116]]:[[x+30+j*2,h],[x+30+j*2,48.6+j*.7],[x+CW*k+1.2+j*1.5,50.6+j*.7],[x+CW*k+1.2+j*1.5,102-j],[xe,109-j],[xe,116]];for(let n=0;n<q.length-1;n++){const[a,b]=[q[n],q[n+1]];A.top(a[0]===b[0]?[[a[0]-w,a[1]],[a[0]+w,a[1]],[b[0]+w,b[1]],[b[0]-w,b[1]]]:[[a[0]-w,a[1]-w],[a[0]+w,a[1]+w],[b[0]+w,b[1]+w],[b[0]-w,b[1]-w]],T0+.1,c,NO);}pin.push([xe,c]);});}));
+ A.trect(0,W,113,D,T0+.05,'#28603f',NO);pin.forEach(([x])=>A.trect(x-1.5,x+1.5,114.5,124,T0+.2,AU,{'stroke-width':.25}));
+ range(5,i=>range(2,r=>{const x=FX[r][i]*k,y=(r?13.1:.8)*k,c=i===4?'#4b4f58':EM;A.box(x,x+CW*k,y,y+CH*k,T0+1,T0+3,'#3a7a58');A.box(x,x+CW*k,y,y+CH*k,T0+3,T0+12,c);A.trect(x+3,x+CW*k-3,y+CH*k-8,y+CH*k-4,T0+12.1,col(r,i),NO);if(bad(r,i)){[[19,7,19,29],[8,18,30,18]].forEach(([a,b,c,d])=>{A.poly([A.Q(x+a,y+b,T0+12.2),A.Q(x+c,y+d,T0+12.2)],'none',{stroke:HOT,'stroke-width':3,'stroke-linecap':'round',style:'vector-effect:none'});});}else word(A,'T',A.Q(x+7,y+24,T0+12.2),i===4?'검산':'4비트',12,'#c3c8d0',600);}));
+ /* 접점 밖으로 나가는 비트: 40가닥이 16번 이어진다 */
+ const y0=D+12,ch=3.6,cw=5.3;pin.forEach(([x,c])=>A.trect(x-cw/2,x+cw/2,y0,y0+16*ch,T0-6,c==='#6f9bd1'?'#a9c4e6':c===B2?'#f0cf86':'#f0a08f',{'stroke-width':.25}));range(15,i=>{const y=y0+(i+1)*ch;A.poly([A.Q(5.4,y,T0-6),A.Q(8+39*6+2.6,y,T0-6)],'none',{stroke:'rgba(0,0,0,.28)','stroke-width':.4});});
+ const pj=(i,r,j)=>8+(i*8+(r?0:4)+j)*6;
+ {const a=A.Q(pj(4,1,1.5),y0+16*ch+4,T0-6),b=A.Q(pj(2,1,1.5),y0+16*ch+4,T0-6),m=[(a[0]+b[0])/2-15,(a[1]+b[1])/2+26];arrowP(A,range(15,i=>{const t=i/14;return[0,1].map(j=>(1-t)*(1-t)*a[j]+2*t*(1-t)*m[j]+t*t*b[j]);}),HOT,2);}
+ A.call(A.Q(F1[1]*k+22,20,T0+12),'데이터 칩','여덟 개가 4비트씩 함께 내보냄');A.call(A.Q(F1[4]*k+26,34,T0+12),'오류 정정 칩','두 개가 검산용 8비트를 덧붙임');A.call(A.Q(F2[2]*k+19,70,T0+12),'고장 난 칩','네 가닥이 통째로 틀려도 되살림');A.call(A.Q(pj(0,1,1.5),y0+4*ch,T0-6),'한 번에 40비트','데이터 32비트와 검산용 8비트');A.call(A.Q(pj(1,1,1.5),y0+14*ch,T0-6),'열여섯 번 전송','이어 보내면 데이터가 64바이트');A.call((()=>{const a=A.Q(pj(4,1,1.5),y0+16*ch+4,T0-6),b=A.Q(pj(2,1,1.5),y0+16*ch+4,T0-6);return[(a[0]+b[0])/2-7.5,(a[1]+b[1])/2+13];})(),'CPU의 검산','틀린 자리를 찾아 값을 되돌림');A.call(A.Q(243,72,T0),'모듈 기판','왼쪽 절반만 그린 서브채널 하나');});
+
+detail('die',A=>{const W=178,D=185,BL='#8f9dbe',BL2='#a9b5d0',L=[[0,20,SI],[20,22,'#8a8e96']];let z=22;range(4,i=>{L.push([z,z+2,'#d7dce6']);L.push([z+2,z+4.2,CU]);z+=4.2;});L.push([z,z+2,'#d7dce6']);L.push([z+2,z+4.6,'#b9bdc4']);z+=4.6;L.push([z,z+1.8,'#c9d2e2']);const T=z+1.8;A.strata(0,W,0,D,L);
+ /* 좌우 절반에 뱅크 두 열 × 여덟 줄. 두 줄이 한 뱅크 그룹 */
+ const X0=[5,42.5,100.5,138],bw=34.5,bh=19,Y=j=>5+j*22+(j>>1)*1.2,H=T+3;
+ A.trect(80,98,3,D-3,T+.05,'#b7c0d2',NO);
+ range(8,j=>X0.forEach((x,i)=>{const y=Y(j),open=j===6&&i===1,c=open?'#e6b25a':(((j>>1)+(i>1?1:0))%2?BL:BL2);A.box(x,x+bw,y,y+bh,T,H,c);A.trect(x+(i%2?0:bw-4),x+(i%2?4:bw),y,y+bh,H+.05,open?'#b97a24':'#5f6c8f',NO);A.trect(x+(i%2?5:1),x+(i%2?bw-1:bw-5),y+bh-3.2,y+bh-.6,H+.05,open?'#8a5a1a':'#48536f',NO);[6.4,11.2].forEach(v=>A.trect(x+(i%2?5:1),x+(i%2?bw-1:bw-5),y+v,y+v+.7,H+.05,'rgba(30,36,54,.35)',NO));range(3,m=>A.trect(x+(i%2?11:7)+m*7,x+(i%2?11.6:7.6)+m*7,y+.8,y+bh-3.8,H+.05,'rgba(30,36,54,.22)',NO));if(open)A.trect(x+5,x+bw-1,y+2.6,y+4,H+.1,HOT,NO);}));
+ /* 중앙 단자 */
+ range(12,j=>[84.4,89,93.6].forEach(x=>{A.disk(x,10+j*15,T+.2,2.5,'#8a5530');A.disk(x,10+j*15,T+.9,2.1,'#e2a36c');}));
+ /* 뱅크 그룹 하나를 테두리로 묶는다 */
+ {const y0=Y(2)-1.6,y1=Y(3)+bh+1.6,p=[[X0[2]-1.6,y0],[X0[3]+bw+1.6,y0],[X0[3]+bw+1.6,y1],[X0[2]-1.6,y1]].map(q=>A.Q(q[0],q[1],H+.2));A.poly(p,'none',{stroke:HOT,'stroke-width':1.8});}
+ const c=(i,j,u,v)=>A.Q(X0[i]+u,Y(j)+v,H);
+ A.call(c(1,6,20,9),'열린 뱅크','한 줄을 여는 동안 나머지는 따로 일함');A.call(c(0,3,12,9),'뱅크','32개. 저마다 6만 5,536줄');A.call(c(3,2,18,2),'뱅크 그룹','네 뱅크씩 여덟 묶음. 돌아가며 답함');A.call(A.Q(89,55,T+.9),'중앙 단자 줄','범프가 놓여 기판으로 나가는 자리');A.call(c(0,5,bw-2,12),'행 해독기','주소를 받아 6만 5천여 줄에서 하나를 고름');A.call(c(0,7,14,bh-2),'감지 증폭기','셀의 약한 전하를 읽어 크게 키움');A.call(A.F('L',150,31),'금속 배선','6층. 구리 4층에 알루미늄과 텅스텐');A.call(A.F('L',92,8),'실리콘','가로세로 7.40 × 7.11mm (테크인사이츠 값)');});
+
+detail('bump',A=>{const W=212,D=104,GR='#2f7550';A.strata(0,W,0,D,[[0,4,GR],[4,9,CU],[9,30,FR4],[30,35,CU],[35,39,GR]]);A.zmin=0;const T=39,PX=[30,82,134,186],PY=[22,56],pad='#d08a55',z1=54,z2=84;
+ [8,60,112,164].forEach(u=>LF(A,u+18,u+40,30,35,FRD,NO));[56,160].forEach(u=>{LP(A,[[u-6,9],[u+6,9],[u+8,30],[u-8,30]],CU);});range(3,k=>RF(A,20+k*32,34+k*32,30,35,FRD,NO));
+ /* 솔더 레지스트의 창과 패드 */
+ PY.concat([D]).forEach(y=>PX.forEach(x=>{const half=y===D;A.disk(x,y,T+.1,17,'#25593c',half);A.disk(x,y,T-1.6,14,pad,half);}));
+ /* 왼쪽은 봉지재가 채우고, 오른쪽은 비워 기둥을 드러낸다 */
+ const full=(x,y)=>{A.cyl(x,y,T,z1,13.4,SO);A.cyl(x,y,z1,z2,11.4,'#cc7d43');A.disk(x,y,z2-.1,11.4,'#cc7d43');};
+ PY.forEach(y=>PX.slice(2).forEach(x=>full(x,y)));
+ A.box(0,108,0,D,T,z2,EM);A.dots('L',2,106,T+2,z2-2,70,1.3,'rgba(255,255,255,.32)',5,u=>PX.every(x=>Math.abs(u-x)>17));
+ PX.forEach(x=>{LF(A,x-15,x+15,30,35.6,CU);LP(A,[[x-14,35.6],[x+14,35.6],[x+15.4,41],[x+14.6,48],[x+11.6,z1],[x-11.6,z1],[x-14.6,48],[x-15.4,41]],SO);LP(A,[[x-9,38],[x-5,38],[x-4,50],[x-8,50]],'rgba(255,255,255,.35)',NO);LF(A,x-11.4,x+11.4,z1,z2-2.4,'#cc7d43');LF(A,x-8.6,x-5.2,z1+1,z2-3.4,'rgba(255,255,255,.28)',NO);LF(A,x-12.4,x+12.4,z2-2.4,z2,NI);});
+ /* 다이: 회로 면이 아래. 배선 6층과 실리콘 */
+ const L=[[z2,z2+3,'#e3e7ee']];let z=z2+3;const M=[['#b9bdc4',3.4],[CU,2.8],[CU,2.8],[CU,2.8],[CU,2.8],['#8a8e96',2.2]];M.forEach(([c,h],i)=>{L.push([z,z+h,c]);z+=h;L.push([z,z+2.2,'#e3e7ee']);z+=2.2;});L.push([z,z+34,SI]);A.strata(0,W,0,D,L);
+ {let y=z2+3;M.forEach(([c,h],i)=>{const st=[26,20,17,14,12,9][i],w=[14,8,7,6,5,4][i];for(let u=4+i*3;u<W-w-2;u+=st)LF(A,u+w,Math.min(u+st,W-5),y,y+h,'#e3e7ee',NO);for(let v=4+i*2;v<D-w-2;v+=st)RF(A,v+w,Math.min(v+st,D-5),y,y+h,shade('#e3e7ee',.86),NO);y+=h+2.2;});PX.forEach(x=>LF(A,x-7,x+7,z2,z2+3.2,'#b9bdc4',NO));}
+ range(24,i=>LF(A,6+i*8.6,10+i*8.6,z+.2,z+4.4,'#7d88a6',NO));
+ A.call(A.F('L',60,z+20),'D램 다이','뒤집어 회로 면을 아래로 향하게 붙임');A.call(A.F('L',20,z2+14),'금속 배선층','셀의 신호가 모여 내려오는 6층');A.call(A.F('L',PX[2],70),'구리 기둥','다이와 기판 사이를 짧게 이음');A.call(A.F('L',PX[2],45),'땜납','녹아 붙으며 높이 차이를 메움');A.call(A.F('L',PX[3]+8,32.5),'기판 패드','범프가 앉는 구리 자리');A.call(A.F('L',57,64),'봉지재','범프 사이까지 스며들어 굳은 수지');A.call(A.F('L',104,37),'솔더 레지스트','땜납이 옆으로 번지지 않게 막음');A.call(A.F('R',42,20),'패키지 기판','신호를 볼 자리로 펼치는 얇은 판');});
+
+detail('sub',A=>{const W=220,D=126,z0=22,CX=110,GR='#2f7550';A.zmin=0;
+ const BX=[-4,-3,-2,2,3,4].map(i=>CX+i*22),BY=[14,39,64,89];
+ BY.forEach(y=>BX.forEach(x=>A.ball(x,y,z0/2,10.4,SO)));
+ BX.forEach(x=>cutBall(A,x,z0/2,11,SO));
+ const L=[[z0,z0+4,GR],[z0+4,z0+9,CU],[z0+9,z0+35,FR4],[z0+35,z0+40,CU],[z0+40,z0+44,GR]],T=z0+44;A.box(CX-9.6,CX+9.6,0,D,z0-2.8,z0,EM);A.strata(0,W,0,D,L.slice(0,-1));A.box(0,CX+15,0,D,T-4,T,GR);A.trect(0,CX+15,0,D,T+.02,'url(#gT)',NO);
+ /* 잘린 면: 구리층에서 배선이 없는 자리, 유리 천의 결 */
+ [[0,8],[36,44],[58,64],[82,140],[156,162],[176,184],[212,220]].forEach(([a,b])=>LF(A,a,b,z0+4,z0+9,GR,NO));[[0,10],[54,60],[76,86],[134,144],[160,166],[210,220]].forEach(([a,b])=>LF(A,a,b,z0+35,z0+40,GR,NO));
+ range(3,k=>range(17,i=>LF(A,4+i*12+(k%2)*5,11+i*12+(k%2)*5,z0+14+k*7,z0+15.6+k*7,'#e6d9ab',NO)));range(3,k=>range(9,i=>RF(A,4+i*12+(k%2)*5,11+i*12+(k%2)*5,z0+14+k*7,z0+15.6+k*7,'#c9bb88',NO)));
+ const VX=[33,57,163,187];VX.forEach(u=>{LF(A,u-4.5,u+4.5,z0+4,z0+40,CU);LF(A,u-1.8,u+1.8,z0+7,z0+37,FRD,NO);});
+ BX.forEach(x=>LF(A,x-10,x+10,z0-.6,z0+4.6,CU));
+ /* 윗면: 오른쪽은 보호막을 벗겨 배선이 드러난다 */
+ A.trect(CX+15,W,0,D,T-3.95,FR4,NO);
+ range(7,j=>{const y=12+j*17;[-1,0,1].forEach(i=>{const x=CX+i*12;A.disk(x,y,T+.1,4.8,'#25593c');A.cyl(x,y,T,T+3.2,4.3,SO);A.cyl(x,y,T+3.2,T+7.6,3.6,'#cc7d43');});
+  const way=(s,c,o)=>{const T0=s>0?T-4:T,e=[163,187][j%2],q=s>0?[[CX+16,y],[CX+26,y],[CX+34,y+(j-3)*1.2],[e,y+(j-3)*1.2]]:[[CX-16,y],[CX-26,y],[CX-34,y+(j-3)*1.2],[W-e,y+(j-3)*1.2]];for(let n=0;n<3;n++){const[a,b]=[q[n],q[n+1]];A.top([[a[0],a[1]-1.5],[b[0],b[1]-1.5],[b[0],b[1]+1.5],[a[0],a[1]+1.5]],T0+.1,c,NO);}A.disk(q[3][0],q[3][1],T0+.15,5,c,false,NO);if(o)A.disk(q[3][0],q[3][1],T0+.2,2,o,false,NO);};
+  way(1,CU,'#7a4a22');way(-1,'#3f8a62');});
+ A.call(A.Q(CX-12,80,T+7.6),'범프','중앙에 모인 다이의 단자');A.call(A.Q(CX+48,63,T-4),'구리 배선','중앙에서 양쪽 볼 자리로 퍼짐');A.call(A.F('L',57,z0+30),'비아','위아래 배선을 잇는 구리 구멍');A.call(A.F('L',116,z0+22),'코어','유리 천에 에폭시를 먹여 굳힌 판');A.call(A.F('L',BX[4],z0+2),'볼 패드','볼을 받는 구리 자리. 간격 0.8mm');A.call(A.F('L',BX[1],z0/2),'솔더볼','모듈 기판으로 내려가는 땜납 구슬');A.call(A.F('L',CX+2,z0-1.5),'중앙 띠','볼 쪽으로 낮게 솟음. 폭 0.7mm');A.call(A.Q(28,104,T),'솔더 레지스트','배선을 덮어 녹과 합선을 막음');});
+
+detail('cell',A=>{const W=200,D=104,PL='#cdb878',SN='#8f96a6',DI='#fbf5de',TI='#e2b04a',OX='#d5dbe6',WL='#5b6172',z1=34,z2=58,z3=142,cut=104;
+ A.strata(0,W,0,D,[[0,z1,SI],[z1,z2,OX]]);
+ /* 앞면: 활성 영역 셋, 그 사이의 분리막, 홈 속 워드라인 둘씩 */
+ [6,70,134].forEach(u=>{LP(A,[[u-6,z1],[u+0,z1],[u+0,8],[u-6,8]],OX,NO);LP(A,[[u,z1],[u+58,z1],[u+58,10],[u,10]],'#a7afc6');[u+13,u+37].forEach(v=>{LP(A,[[v,z1],[v+8,z1],[v+8,13],[v+6.4,11],[v+1.6,11],[v,13]],DI);LP(A,[[v+1.2,24],[v+6.8,24],[v+6.8,13.4],[v+5.8,12.2],[v+2.2,12.2],[v+1.2,13.4]],WL);LF(A,v+1.2,v+6.8,24,z1,'#eef0f4',NO);});
+  LF(A,u+24,u+34,z1,z1+8,'#c9cfdc');LF(A,u+2,u+11,z1,z2,'#7a8296');LF(A,u+47,u+56,z1,z2,'#7a8296');});
+ LF(A,W-2,W,8,z1,OX,NO);
+ /* 비트라인: 축전기 밑을 가로로 지난다 */
+ range(5,k=>RF(A,9+k*20,17+k*20,z1+8,z1+16,TI));LF(A,0,W,z1+8,z1+15,'#dcb25c');[6,70,134].forEach(u=>[[u+2,u+11],[u+47,u+56]].forEach(([a,b])=>{LF(A,a-1.2,b+1.2,z1+7,z1+16,OX,NO);LF(A,a,b,z1+7,z1+16,'#7a8296');}));
+ range(5,k=>RF(A,10+k*20,16+k*20,11,24,WL));
+ const PX=[12.5,57.5,76.5,121.5,140.5,185.5];
+ /* 왼쪽은 상부 전극이 메우고, 오른쪽은 걷어 내 기둥과 지지막이 보인다 */
+ A.box(0,cut,0,D,z2,z3+14,PL);
+ PX.filter(x=>x<cut).forEach(x=>{LF(A,x-8.6,x+8.6,z2,z3,DI);LF(A,x-5.6,x+5.6,z2,z3-3,SN);LF(A,x-4.4,x-2.6,z2+4,z3-7,'rgba(255,255,255,.3)',NO);});[z2+35,z3-11].forEach(z=>[[0,3.9],[21.1,48.9],[66.1,67.9],[85.1,cut]].forEach(([a,b])=>LF(A,a,b,z,z+3,'#a9c6d6',NO)));
+ [0,2].forEach(i=>range(9,k=>{const p=A.F('L',PX[i]+(k%2?2.6:-2.2),z2+8+k*8);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:1.7,fill:'#ffd76a',stroke:'#8a5a10','stroke-width':.4},A.g);}));
+ range(4,i=>range(3,j=>A.disk(16+i*24,20+j*32,z3+14.1,4,'#b9a262',false,NO)));
+ const ZS=[z2,z2+38,z3-8,z3],rows=[14,40,66,92];
+ ZS.slice(0,3).forEach((za,n)=>{const zb=ZS[n+1];if(n){A.poly([A.Q(cut,0,za),A.Q(W,0,za),A.Q(W,D,za),A.Q(cut,D,za)],'rgba(150,190,210,.42)',{stroke:'rgba(40,80,110,.45)','stroke-width':.4});A.poly([A.Q(cut,D,za-3),A.Q(W,D,za-3),A.Q(W,D,za),A.Q(cut,D,za)],'#a9c6d6',{'stroke-width':.4});A.poly([A.Q(W,0,za-3),A.Q(W,D,za-3),A.Q(W,D,za),A.Q(W,0,za)],'#8fb0c2',{'stroke-width':.4});}
+  rows.forEach(y=>PX.filter(x=>x>cut).forEach(x=>{if(!n)A.disk(x,y,z2+.1,9.6,'rgba(0,0,0,.14)',false,NO);A.cyl(x,y,za,zb,8,DI);if(n===2)A.disk(x,y,z3+.1,5.6,SN);}));});
+ A.call(A.F('L',PX[0],z2+40),'저장 전극','가늘고 긴 기둥. 전하가 차면 1, 비면 0');A.call(A.F('L',PX[1]+7,z2+58),'고유전막','얇을수록 전하를 많이 담음');A.call(A.F('L',93,z3+4),'상부 전극','기둥 사이를 메워 함께 쓰는 전극');A.call(A.F('L',PX[2],z1+20),'저장 접점','기둥과 스위치를 위아래로 이음');A.call(A.F('L',36,z1+11),'비트라인','커패시터 밑을 지나며 값을 읽어 냄');A.call(A.F('L',111,18),'매립 워드라인','한 줄의 스위치를 한꺼번에 엶');A.call(A.Q(W,56,z3-9.5),'지지막','가늘고 높은 기둥이 쓰러지지 않게 잡음');A.call(A.F('L',160,5),'실리콘','스위치를 새긴 바탕');});
+
+detail('rcd',A=>{const W=236,D=160,T=15,P0=48,P1=188,YP=100,IN='#4f86c4',OUT='#e2933a',CK='#7a5fc0',s=16.09,GR='#2f7550';A.strata(0,W,0,D,[[0,2.4,CU],[2.4,6.4,FR4],[6.4,8.4,CU],[8.4,12.6,FRD],[12.6,T,GR]]);
+ const px=i=>P0+13+i*10.37,py=j=>YP-5-j*10.37,sb=26,st=37,d0=43,d1=62,mt=80,bar=(q,w,c)=>{for(let n=0;n<q.length-1;n++){const[a,b]=[q[n],q[n+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=-(b[1]-a[1])/l*w,v=(b[0]-a[0])/l*w;A.top([[a[0]+u,a[1]+v],[b[0]+u,b[1]+v],[b[0]-u,b[1]-v],[a[0]-u,a[1]-v]],T+.1,c,NO);}};
+ /* 기판 위 배선: 앞에서 명령 7가닥 두 벌이 들어오고, 좌우로 14가닥씩 나간다 */
+ range(14,i=>{const y=8+i*5.6;bar([[0,y],[P0+8,y]],.85,OUT);bar([[P1-20,y],[W,y]],.85,OUT);});
+ [[0,1],[1,-1]].forEach(([k,sg])=>range(2,i=>{const y=90+i*4.6;bar([[k?W:0,y],[k?P1-20:P0+8,y]],1,CK);}));
+ range(12,i=>range(4,j=>{const y=YP+5.4+j*10.37;A.disk(px(i),y,T+.1,3.6,AU);}));
+ range(7,i=>{bar([[px(0)+i*3.3+2,D],[px(0)+i*3.3+2,150],[px(0)+i*8.2-3,143],[px(0)+i*8.2-3,YP]],.85,IN);bar([[px(11)-i*3.3-2,D],[px(11)-i*3.3-2,150],[px(11)-i*8.2+3,143],[px(11)-i*8.2+3,YP]],.85,IN);});
+ [-1,1].forEach(k=>bar([[P0+70+k*2.4,D],[P0+70+k*2.4,YP]],1,CK));
+ /* 볼, 패키지 기판, 칩, 봉지재 */
+ range(4,j=>range(12,i=>A.ball(px(i),py(4-j),T+5.4,4.6,SO)));range(12,i=>cutBall(A.D===YP?A:at(A,YP),px(i),T+5.5,4.7,SO,5.4));
+ const C=at(A,YP);A.box(P0,P1,0,YP,sb,st,GR);LF(C,P0,P1,sb+2,st-2,FR4,NO);[sb+2,st-3.4].forEach(z=>range(10,i=>LF(C,P0+3+i*14,P0+13+i*14,z,z+1.4,CU,NO)));range(7,i=>LF(C,P0+12+i*19,P0+15+i*19,sb+2,st-2,CU,NO));
+ A.box(P0,P1,0,YP,st,mt,'#474b55');{const f=(u0,u1,z0,z1,n,sd)=>{const r=rng(sd);range(n,()=>{const p=C.F('L',u0+r()*(u1-u0),z0+r()*(z1-z0));el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:(.5+r()*.7).toFixed(2),fill:'rgba(255,255,255,.32)'},A.g);});};f(P0+2,P1-2,d1+2,mt-2,34,5);f(P0+2,P0+22,st+2,d1,12,9);f(P1-22,P1-2,st+2,d1,12,3);}
+ const X0=P0+26,X1=P1-26;range(15,i=>LF(C,X0+3+i*6,X0+6.4+i*6,st,d0,'#cc7d43',{'stroke-width':.3}));LF(C,X0,X1,d0,d1,'#a3aab7');LF(C,X0,X1,d0,d0+2,'#6f7a92',NO);
+ [[X0+2,X0+24,OUT],[X0+27,X0+40,IN],[X0+43,X1-X0-43+X0,CK],[X1-40,X1-27,IN],[X1-24,X1-2,OUT]].forEach(([a,b,c])=>LF(C,a,b,d0+3.2,d1-4,c,{stroke:'rgba(0,0,0,.35)'}));
+ A.disk(P0+13,13,mt+.1,3.4,'#9aa0ab');[[P0+36,30],[P0+66,30],[P0+100,30]].forEach(([x,y])=>A.trect(x,x+9,y,YP-8,mt+.1,'#7d828e',NO));
+ arrowP(A,[A.Q(22,80,T+5),A.Q(-14,80,T+5)],OUT,2.4);arrowP(A,[A.Q(P1+14,42,T+9),A.Q(W+16,42,T+9)],OUT,2.4);[25,115].forEach(x=>arrowP(A,[A.Q(P0+x,D+26,T+4),A.Q(P0+x,D-2,T+4)],IN,2.4));
+ A.call(C.F('L',X0+13,d0+10),'출력 회로','명령을 또렷한 신호로 다시 만들어 보냄');A.call(C.F('L',X0+33,d0+10),'입력 회로','흐려진 명령을 받아 박자에 맞춰 붙듦');A.call(A.Q(163.2,154,T),'들어오는 명령','서브채널마다 7가닥. 박자마다 두 번');A.call(A.Q(W-12,36,T),'나가는 명령','14가닥씩 두 벌. 박자마다 한 번');A.call(A.Q(W-10,92,T),'클록','박자를 다듬어 네 쌍으로 내보냄');A.call(C.F('L',px(2),T+6),'중계 칩의 볼','240개. 간격 0.65mm');A.call(A.Q(P0+110,40,mt),'봉지재','칩을 감싼 검은 수지');A.call(A.F('L',200,4.4),'모듈 기판','명령만 이 칩을 지나고 데이터는 비켜 감');});
+
+detail('fan',A=>{const k=2.1,W=133.35*k,D=31.25*k,T=8,GR='#2f7550',COL=['#e8923c','#5fb59a','#e8c23c','#d9698b'],zr=-74;A.zmin=zr-8;
+ const chip=(x,y,z,c,h)=>{A.box(x*k,(x+CW)*k,y*k,(y+CH)*k,z,z+h,EM);A.trect(x*k+2,(x+CW)*k-2,(y+CH)*k-6,(y+CH)*k-3,z+h+.1,c,NO);};
+ const lane=(y,z,xs,c)=>{const[a,b]=[xs[0]*k,xs[xs.length-1]*k];A.top([[a,y*k-1.1],[b,y*k-1.1],[b,y*k+1.1],[a,y*k+1.1]],z,c,NO);};
+ const R=[62.4*k,71.05*k,12.3*k,26.05*k],FT=[[0,1,F1,.8,6.3],[1,0,F2,13.1,18.6]];
+ /* 뒤에서 앞으로: 아래에 뒷면 칩, 위에 기판과 앞면 칩 */
+ A.poly([A.Q(0,0,zr),A.Q(W,0,zr),A.Q(W,D,zr),A.Q(0,D,zr)],'rgba(47,117,80,.2)',{stroke:'#2f7550','stroke-width':.7,'stroke-dasharray':'4 3'});
+ FT.forEach(([r,q,F,y,yc])=>{lane(yc,zr+.2,[F[0]+4,62.4],COL[q]);lane(yc,zr+.2,[71.05,F[9]+5],COL[q+2]);F.forEach((x,i)=>chip(x,y,zr+1,COL[q+(i>4?2:0)],7));});
+ const link=(x,y,c)=>{A.poly([A.Q(x*k,y*k,zr+.3),A.Q(x*k,y*k,0)],'none',{stroke:c,'stroke-width':1.6,'stroke-dasharray':'5 3'});};
+ [[60.2,18.6,COL[0]],[62.2,6.3,COL[1]],[71.2,18.6,COL[2]],[72.4,6.3,COL[3]]].forEach(q=>link(...q));
+ A.strata(0,W,0,D,[[0,1.6,CU],[1.6,6.4,FR4],[6.4,T,GR]]);A.zmin=zr-8;
+ PINX.forEach(x=>A.trect((x-.3)*k,(x+.3)*k,28.4*k,(edge(x)-.25)*k,T+.1,AU,NO));A.top([[69.8*k,D],[69.8*k,28*k],[71.3*k,28*k],[71.3*k,D]],T+.15,'#f6f6f4');
+ FT.forEach(([r,q,F,y,yc])=>{lane(yc,T+.2,[F[0]+4,60.6],COL[q]);lane(yc,T+.2,[72.8,F[9]+5],COL[q+2]);
+  const bar=(p,c)=>{for(let n=0;n<p.length-1;n++){const[a,b]=[p[n],p[n+1]];A.top(a[0]===b[0]?[[a[0]*k-1.1,a[1]*k],[a[0]*k+1.1,a[1]*k],[b[0]*k+1.1,b[1]*k],[b[0]*k-1.1,b[1]*k]]:[[a[0]*k,a[1]*k-1.1],[b[0]*k,b[1]*k-1.1],[b[0]*k,b[1]*k+1.1],[a[0]*k,a[1]*k+1.1]],T+.2,c,NO);}};
+  bar([[60.6,yc],[60.6,r?17:15.6],[63,r?17:15.6]],COL[q]);bar([[72.8,yc],[72.8,r?17:15.6],[70.5,r?17:15.6]],COL[q+2]);});
+ [1,10.2].forEach(o=>range(7,i=>A.trect(R[0]+o+i*1.15,R[0]+o+i*1.15+.6,26*k,28*k,T+.2,'#4f86c4',NO)));
+ F1.forEach((x,i)=>chip(x,.8,T+.6,COL[i>4?3:1],7));A.box(R[0],R[1],R[2],R[3],T+.6,T+8,'#474b55');word(A,'T',A.Q(R[0]+2.4,R[2]+18,T+8.1),'RCD',7,'#fff');F2.forEach((x,i)=>chip(x,13.1,T+.6,COL[i>4?2:0],7));
+ [4.5,13.7].forEach(o=>arrowP(A,[A.Q(R[0]+o,D+30,T),A.Q(R[0]+o,D+3,T)],'#4f86c4',2.4));
+ A.call(A.Q(R[1]-5,R[2]+9,T+8),'RCD','명령을 받아 네 갈래로 다시 보냄');A.call(A.Q(R[0]+4.5,D+20,T),'CPU의 명령','칩에 닿지 않고 RCD에서 멈춤');A.call(A.Q((F1[4]+CW+.9)*k,6.3*k,T),'상부 줄 갈래','앞뒤 윗줄의 칩 10개를 맡음');A.call(A.Q(F2[8]*k+10,(13.1+CH)*k-4.5,T+7.7),'하부 줄 갈래','앞뒤 아랫줄의 칩 10개를 맡음');A.call(A.Q((F2[0]+4)*k,20*k,zr+8),'한 갈래의 칩','앞 5개와 뒤 5개. 같은 명령을 받음');A.call(A.Q((F2[0]+4)*k,16*k,T+8),'끝에 놓인 칩','칩 안의 저항이 신호의 되튐을 막음');A.call(A.Q((F1[8]+3)*k,(1.6+6)*k,zr+8),'후면 칩','기판 뒤에 있는 것을 아래로 내려 그림');});
+
+detail('ts',A=>{const W=200,D=110,GR='#2f7550',T=30;A.strata(0,W,0,D,[[0,3,CU],[3,10,FR4],[10,13.4,CU],[13.4,23,FRD],[23,27,CU],[27,T,GR]]);
+ [[0,16],[58,66],[134,142],[186,200]].forEach(([a,b])=>LF(A,a,b,10,13.4,FRD,NO));[[52,60],[142,150]].forEach(([a,b])=>LF(A,a,b,23,27,GR,NO));[24,38,162,176].forEach(u=>{LF(A,u-3,u+3,10,27,CU);LF(A,u-1.2,u+1.2,11,26,FRD,NO);});
+ /* 좌우의 D램 끝부분 */
+ const chip=(a,b)=>{[14,38,62,86].forEach(y=>[0,1].forEach(i=>A.ball(a+10+i*17,y,T+5,5.2,SO)));[0,1].forEach(i=>cutBall(A,a+10+i*17,T+5.4,5.4,SO));A.box(a,b,0,D,T+10.6,T+16,GR);A.box(a,b,0,D,T+16,T+48,EM);LF(A,a+(a?6:0),b-(a?0:6),T+20,T+30,'#a3aab7');LF(A,a+(a?6:0),b-(a?0:6),T+20,T+21.6,'#6f7a92',NO);A.dots('L',a+2,b-2,T+31,T+46,14,.9,'rgba(255,255,255,.32)',a+3);};
+ const u0=70,u1=130,Y=[24,54,84];
+ chip(0,40);
+ /* 센서: 실리콘 밑에 볼 여섯 개 */
+ [84,116].forEach(x=>Y.forEach(y=>{A.disk(x,y,T+.1,7.4,AU);A.ball(x,y,T+9.4,9.4,SO);}));
+ const C=at(A,100);A.box(u0,u1,10,100,T+18,T+46,SI);LF(C,u0,u1,T+18,T+21,'#d7dce6');[74,92,112].forEach((u,i)=>LF(C,u,u+[14,16,14][i],T+18.8,T+20.2,CU,NO));[84,116].forEach(x=>LF(C,x-6,x+6,T+17,T+18.6,CU));
+ [[76,88],[94,106],[112,124]].forEach(([a,b],i)=>LF(C,a,b,T+22.4,T+29,['#7f8db4','#e2a93a','#7f8db4'][i],{stroke:'rgba(0,0,0,.35)'}));LF(C,97,103,T+24,T+27.4,HOT,NO);
+ A.trect(u0,u1,10,100,T+46.05,'#2b2d31');LF(C,u0,u1,T+43.4,T+46,'#2b2d31');XF(A,u1,10,100,T+43.4,T+46,'#2b2d31');A.trect(u0+6,u0+10,16,20,T+46.1,'#8a8f99',NO);word(A,'T',A.Q(u0+14,52,T+46.1),'TS',13,'#8a8f99',600);
+ chip(160,200);
+ arrow(A,[[43,T+38],[63,T+38]],HOT,2);arrow(A,[[157,T+38],[137,T+38]],HOT,2);arrow(A,[[31,25],[80,25]],HOT,1.6);arrow(A,[[169,25],[120,25]],HOT,1.6);
+ A.call(A.Q(112,40,T+46),'실리콘 칩','포장 없이 0.8 × 1.3mm 칩에 볼을 붙임');A.call(C.F('L',100,T+25.6),'감지 회로','온도에 따라 바뀌는 전압을 숫자로 바꿈');A.call(A.Q(119.4,86,T+6),'센서의 볼','6개. 전원과 관리 신호가 드나듦');A.call(A.F('L',15,T+36),'왼쪽 D램','뜨거워질수록 셀의 전하가 빨리 샘');A.call(A.F('L',185,T+36),'오른쪽 D램','85℃를 넘으면 두 배 자주 채움');A.call(A.F('L',66,25),'구리층','D램의 열을 센서 밑까지 끌어 옴');A.call(A.F('L',100,6.5),'모듈 기판','센서를 앞면 좌우 두 곳에 실음');});
+
+detail('mlcc',A=>{const W=244,D=104,T=16,GR='#2f7550',CE='#d8b98a',EL='#8b8f98',S1='#c9ccd0';A.strata(0,W,0,D,[[0,3,CU],[3,11,FR4],[11,14,CU],[14,T,GR]]);
+ const pad=(a,b,y0)=>{A.box(a,b,y0,D,T,T+3,CU);};
+ /* 커패시터 */
+ pad(6,38,14);pad(104,136,14);
+ const Z=T+6,H=62;
+ [[10,34],[108,132]].forEach(([a,b])=>A.box(a,b,18,D,T+3,Z,SO));
+ A.box(12,34,18,D,Z,Z+H,'#d3d6da');A.box(33,109,19,D,Z+.6,Z+H-.6,CE);A.box(108,130,18,D,Z,Z+H,'#d3d6da');
+ LF(A,12,130,Z,Z+H,CE,NO);[[12,34,18],[108,130,-1]].forEach(([a,b,k])=>{LP(A,k>0?[[12,Z],[36,Z],[36,Z+5],[19,Z+5],[19,Z+H-5],[36,Z+H-5],[36,Z+H],[12,Z+H]]:[[130,Z],[106,Z],[106,Z+5],[123,Z+5],[123,Z+H-5],[106,Z+H-5],[106,Z+H],[130,Z+H]],'#d3d6da');LP(A,k>0?[[14.4,Z+2],[19,Z+5],[19,Z+H-5],[14.4,Z+H-2]]:[[127.6,Z+2],[123,Z+5],[123,Z+H-5],[127.6,Z+H-2]],NI,NO);LP(A,k>0?[[16.6,Z+4],[20.6,Z+5],[20.6,Z+H-5],[16.6,Z+H-4]]:[[125.4,Z+4],[121.4,Z+5],[121.4,Z+H-5],[125.4,Z+H-4]],CU,NO);});
+ range(13,i=>{const z=Z+7+i*3.9;LF(A,i%2?20.6:32,i%2?110:121.4,z,z+1.5,EL,NO);});
+ LP(A,[[4,T+3],[12,T+3],[12,Z+18],[9,Z+6]],SO);LP(A,[[138,T+3],[130,T+3],[130,Z+18],[133,Z+6]],SO);
+ /* 저항 */
+ const a0=160,b0=232,R=T+6,h=30;pad(154,180,30);pad(212,238,30);[[158,178],[214,234]].forEach(([a,b])=>A.box(a,b,34,D,T+3,R,SO));
+ A.box(a0,a0+15,34,D,R,R+h+2.4,'#d3d6da');A.box(a0+14,b0-14,34,D,R,R+h,'#eceae2');A.box(a0+13,b0-13,36,D,R+h,R+h+5,'#dcdcd6');A.box(b0-15,b0,34,D,R,R+h+2.4,'#d3d6da');
+ LF(A,a0+3,b0-3,R+2,R+h,'#eceae2');LF(A,a0+9,b0-9,R+h-.4,R+h+1.8,'#6b4a3a',NO);[[a0,a0+3],[b0-3,b0]].forEach(([a,b])=>LF(A,a,b,R,R+h+2.4,'#d3d6da'));[[a0+3,a0+15],[b0-15,b0-3]].forEach(([a,b])=>{LF(A,a,b,R+h,R+h+2.4,'#d3d6da');LF(A,a,b,R,R+2,'#d3d6da');});
+ LP(A,[[152,T+3],[a0,T+3],[a0,R+13],[156,R+3]],SO);LP(A,[[240,T+3],[b0,T+3],[b0,R+13],[236,R+3]],SO);
+ A.call(A.F('L',62,Z+7+3*3.9+.7),'내부 전극','니켈 판. 한 장 걸러 반대쪽 단자에 이음');A.call(A.F('L',78,Z+57),'세라믹층','티탄산바륨이 전하를 붙잡아 둠');A.call(A.Q(23,62,Z+H),'외부 단자','구리 위에 니켈과 주석을 입힘');A.call(A.F('L',9,T+7),'땜납','단자를 타고 올라 굳으며 붙듦');A.call(A.F('L',196,R+h+.8),'저항막','전류를 조금 막아 신호의 되튐을 줄임');A.call(A.F('L',196,R+14),'알루미나판','저항막을 받치고 열을 옮기는 판');A.call(A.Q(206,52,R+h+5),'보호막','저항막을 덮은 유리와 수지');A.call(A.F('L',146,12.5),'기판 배선','칩의 전원 볼과 데이터 볼로 이어짐');});
+
+detail('pcb',A=>{const W=216,D=126,GR='#2f7550',n=11,d=5.6,cu=2.2,z0=3,Z=[],L=[[0,z0,GR]];let z=z0;L.push([z,z+cu,CU]);Z.push(z);z+=cu;range(n,i=>{L.push([z,z+d,i%2?FRD:FR4]);z+=d;Z.push(z);L.push([z,z+cu,CU]);z+=cu;});L.push([z,z+3,GR]);const T=z+3;A.strata(0,W,0,D,L);
+ /* 신호층은 끊긴 배선, 접지층은 이어진 판 */
+ const sig=[0,2,4,7,9,11];Z.forEach((zz,i)=>{if(!sig.includes(i))return;range(13,k=>{const u=9+k*17+(i*5)%9;if(u+7<W-3)LF(A,u,u+7.5,zz,zz+cu,i%2?FRD:FR4,NO);});range(8,k=>{const v=6+k*16+(i*3)%7;if(v+7<D-3)RF(A,v,v+7,zz,zz+cu,shade(FR4,.82),NO);});});
+ range(n,i=>range(i%2?8:9,k=>LF(A,6+k*24+(i%2)*11,Math.min(W-4,17+k*24+(i%2)*11),Z[i]+cu+2.3,Z[i]+cu+3.3,'#e6d9ab',NO)));
+ const bar=(u,a,b,w)=>{LF(A,u-w,u+w,a,b,CU);LF(A,u-w*.45,u+w*.45,a+1,b-1,'#e7dcc0',NO);};
+ [30,150].forEach(u=>{[1,3,5,6,8,10].forEach(i=>LF(A,u-7.5,u+7.5,Z[i],Z[i]+cu,FR4,NO));bar(u,z0,T-3,4);});[82,196].forEach(u=>{[Z[5]].forEach(q=>LF(A,u-7,u+7,q,q+cu,FR4,NO));bar(u,Z[2],Z[8]+cu,3.4);LF(A,u-6.4,u+6.4,Z[2],Z[2]+cu,CU,NO);LF(A,u-6.4,u+6.4,Z[8],Z[8]+cu,CU,NO);});
+ {const v=54;RF(A,v-4,v+4,z0,T-3,shade(CU,.86));RF(A,v-1.8,v+1.8,z0+1,T-4,'#cfc3a2',NO);}
+ /* 윗면: 볼 패드와 비아. 0.8mm 간격 */
+ range(4,j=>range(3,i=>[0,1].forEach(s=>{const x=22+i*24+s*124,y=20+j*28;if(x>W-8)return;A.top([[x+3,y+5],[x+5,y+3],[x+13,y+11],[x+11,y+13]],T+.05,'#3f8a62',NO);A.disk(x+12,y+12,T+.1,3.4,'#3f8a62',false,NO);A.disk(x+12,y+12,T+.15,1.5,'#24503a',false,NO);A.disk(x,y,T+.1,8,'#24503a',false,NO);A.disk(x,y,T+.2,6.6,'#d6a04e');})));
+ range(6,i=>A.top([[92+i*7,0],[93.6+i*7,0],[93.6+i*7,D],[92+i*7,D]],T+.05,'#3f8a62',NO));
+ A.call(A.Q(46,48,T),'볼 패드','D램 볼이 앉는 자리. 칩마다 82곳');A.call(A.F('L',30,Z[6]+6),'관통 비아','앞면에서 뒷면까지 뚫어 구리를 입힘');A.call(A.F('L',82,Z[4]+4),'매립 비아','안쪽 층끼리만 이어 신호를 깨끗하게 함');A.call(A.F('L',116,Z[9]+1.1),'신호층','데이터와 명령이 지나는 가는 배선');A.call(A.F('L',130,Z[3]+1.1),'접지층','신호층 사이에 끼워 서로 섞이지 않게 함');A.call(A.F('L',54,Z[0]+5),'유리섬유 층','에폭시를 먹인 유리 천. 배선 사이를 띄움');A.call(A.Q(108,96,T),'솔더 레지스트','배선을 덮는 초록 막. 땜납이 번지지 않음');});
+
+detail('gold',A=>{const k=10.5,W=230,x0=59.05,yT=31.25,D=126,T=14,GR='#2f7550',X=x=>(x-x0)*k,Y=y=>D-(yT-y)*k,n0=X(69.8),n1=X(71.3),yn=Y(28.15),LAY=[[0,1.2,CU],[1.2,3.4,FR4],[3.4,4.4,CU],[4.4,6.6,FRD],[6.6,7.6,CU],[7.6,9.8,FR4],[9.8,10.8,CU],[10.8,12.6,FRD],[12.6,T,GR]];A.zmin=0;
+ /* 홈이 파인 기판: 옆면을 층층이 그린 뒤 윗면을 한 장으로 덮는다 */
+ const arc=range(9,i=>{const a=Math.PI*i/8;return[X(70.55)+.75*k*Math.cos(Math.PI-a),yn-.75*k*Math.sin(a)];});
+ LAY.forEach(([a,b,c])=>{arc.slice(0,-1).forEach((p,i)=>{const q=arc[i+1],f=.62+.22*Math.sin(Math.PI*(i+.5)/8);A.poly([A.Q(p[0],p[1],a),A.Q(q[0],q[1],a),A.Q(q[0],q[1],b),A.Q(p[0],p[1],b)],shade(c,f),{stroke:shade(c,f),'stroke-width':.3});});A.poly([A.Q(n0,yn,a),A.Q(n0,D,a),A.Q(n0,D,b),A.Q(n0,yn,b)],shade(c,.78),{'stroke-width':.2});});
+ LAY.forEach(([a,b,c])=>[[0,n0],[n1,W]].forEach(([u,v])=>LF(A,u,v,a,b,shade(c,.94),{'stroke-width':.25})));LAY.forEach(([a,b,c])=>RF(A,0,D,a,b,shade(c,.82),{'stroke-width':.25}));
+ A.poly([[0,0],[W,0],[W,D],[n1,D]].concat(arc.slice().reverse(),[[n0,D],[0,D]]).map(p=>A.Q(p[0],p[1],T)),shade(GR,1.06));A.poly([[0,D],[n0,D]].map(p=>A.Q(p[0],p[1],T)).concat([A.Q(0,D,T)]),'none',{stroke:'#fff','stroke-width':.9,'stroke-opacity':.8});A.poly([[n1,D],[W,D],[W,0]].map(p=>A.Q(p[0],p[1],T)).concat([A.Q(W,D,T)]),'none',{stroke:'#fff','stroke-width':.9,'stroke-opacity':.8});
+ /* 접점을 드러낸 창과 접점 */
+ [[0,X(66.9)],[X(71.9),W]].forEach(([a,b])=>A.trect(a,b,Y(28.3),D,T+.05,'#28603f',NO));
+ A.trect(X(66.9),X(69.7),Y(28.4),Y(31),T+.06,'#5a3a2c',NO);
+ const P=PINX.filter(x=>x>x0+.4&&x<x0+W/k-.4),pw=.3*k;
+ P.forEach((x,i)=>{const a=X(x)-pw,b=X(x)+pw,y0=Y(28.4),y1=Y(31);A.trect(a,b,y0,y1,T+.1,'#8a6420',NO);A.box(a,b,y0,y1,T,T+1.8,AU);A.trect(a+1,a+2.4,y0+2,y1-2,T+1.9,'rgba(255,255,255,.4)',NO);});
+ /* 접점에서 위로 올라가는 배선, 저항, 비아 */
+ const G='#3f8a62';P.forEach((x,i)=>{if(x>60.6&&x<72.6)return A.trect(X(x)-1,X(x)+1,Y(27.3),Y(28.4),T+.1,G,NO);A.trect(X(x)-1,X(x)+1,Y(i%3===1?26.4:27.3),Y(28.4),T+.1,G,NO);A.disk(X(x),Y(i%3===1?26.4:27.3),T+.15,3.4,G,false,NO);A.disk(X(x),Y(i%3===1?26.4:27.3),T+.2,1.5,'#1d4a33',false,NO);});
+ range(9,i=>A.trect(X(62.8+i*.95),X(62.8+i*.95)+1.6,Y(25.6),Y(27.3),T+.1,G,NO));
+ [59.9,60.9].forEach(x=>chipCap(A,X(x)-2.2,Y(26.3)-4.7,T,9.4,4.4,3.8,'#eeede8',1));[[62.4],[64],[65.9],[72.8],[74.4],[76.35],[78.05]].forEach(([x])=>chipCap(A,X(x)-4.6,Y(26.75)-2.2,T,9.4,4.4,3.8,'#eeede8'));
+ /* 뒤쪽에 걸친 중계 칩의 아랫부분 */
+ {const a=X(62.4),b=X(71.05),y=Y(26.05);A.box(a,b,0,y,T+4,T+8,'#3a7a58');A.box(a,b,0,y,T+8,T+20,'#474b55');[[.2,.26],[.4,.46],[.6,.66]].forEach(([p,q])=>A.trect(a+(b-a)*p,a+(b-a)*q,8,y-14,T+20.1,'#7d828e',NO));}
+ const F=(i,v)=>A.Q(X(PINX[i]),Y(v),T+1.9);
+ word(A,'T',A.Q(X(66.25)-7,Y(27.95),T+.2),'75',10,'#d5e6db',600);word(A,'T',A.Q(X(72.2)-7,Y(27.95),T+.2),'76',10,'#d5e6db',600);
+ A.call(F(70,29.6),'금 접점','폭 0.6mm, 길이 2.6mm인 금도금 패드');A.call(A.Q(X(70.55),Y(28.6),T-3),'키 홈','중앙에서 3.9mm 비껴 거꾸로 꽂힘을 막음');A.call(A.Q(X(80.7),Y(30),T),'솔더 레지스트의 창','접점 둘레만 막을 걷어 금을 드러냄');A.call(A.Q(X(67.6),Y(30),T),'빈자리','75번과 76번 사이 5.95mm를 비움');A.call(A.Q(X(66),12,T+20),'중계 칩 (RCD)','접점 바로 위에 두어 길을 짧게 함');A.call(A.F('L',40,6.6),'기판 두께','1.27mm. 뒷면에도 접점 144개가 있음');});
+
+detail('plating',A=>{const W=200,D=104,T=34;A.strata(0,W,0,D,[[0,9,FR4],[9,12,CU],[12,28,FRD],[28,T,'#cdb877']]);A.zmin=0;
+ range(3,k=>range(12,i=>LF(A,5+i*16+(k%2)*7,Math.min(W-4,14+i*16+(k%2)*7),14.6+k*4.2,16+k*4.2,'#e6d9ab',NO)));
+ [[0,14],[186,W]].forEach(([a,b])=>A.box(a,b,0,D,T,T+9,'#2f7550'));
+ /* 구리, 니켈, 금을 앞으로 올수록 한 겹씩 걷어 보인다 */
+ A.box(22,178,8,D,T,T+26,CU);A.box(22,178,8,78,T+26,T+37,NI);A.box(22,178,8,52,T+37,T+42,AU);
+ A.dots('L',24,176,T+2,T+24,60,.8,'rgba(90,40,10,.35)',7);A.poly([A.Q(22,8,T+42),A.Q(178,8,T+42),A.Q(178,52,T+42),A.Q(22,52,T+42)],'url(#gT)',NO);
+ /* 스프링의 배가 금 위를 누르며 미끄러진 자국 */
+ A.top([[62,24],[128,24],[128,36],[62,36]],T+42.1,'#c7962a',NO);range(4,i=>A.top([[64+i*3,26+i*2.6],[124-i*4,26+i*2.6],[124-i*4,26.8+i*2.6],[64+i*3,26.8+i*2.6]],T+42.2,'#a87a1c',NO));
+ {const q=curve([[178,96],[150,88],[128,T+46],[112,T+45.2],[96,T+52],[84,T+66]],10).map(([u,z])=>[u,Math.max(z,T+45)]);ext(at(A,38),strip(q,5),16,'#e0b352');}
+ arrowP(A,[A.Q(120,30,T+92),A.Q(120,30,T+58)],HOT,2.2);
+ A.call(A.F('L',100,T+13),'구리','전기가 흐르는 접점의 본체');A.call(A.Q(152,66,T+37),'니켈','구리가 금 속으로 번지지 않게 막음');A.call(A.Q(44,44,T+42),'금','녹슬지 않아 눌러 닿기만 해도 통함');A.call(A.Q(76,30,T+42.2),'미끄러진 자국','꽂을 때 겉의 때가 벗겨지는 자리');A.call(A.Q(160,30,93),'소켓 접점','스프링의 볼록한 곳이 금 위를 누름');A.call(A.F('L',30,20),'모듈 기판','유리섬유에 에폭시를 먹인 판');A.call(A.Q(193,60,T+9),'솔더 레지스트','접점 둘레를 덮은 초록 막');});
+
+detail('rank',A=>{const W=230,D=120,k=12.6,X=y=>(y-13)*k,GR='#2f7550',b0=34,b1=62,DL='#3f7fc4',DY=[27,51,75,111];
+ A.zmin=0;
+ const bx=range(13,i=>12+i*9.95),chipL=(z0,z1,die,act)=>{A.box(1.5,140,0,D,z0,z1,EM);LF(A,24,118,die,die+8,'#a3aab7');LF(A,24,118,act,act+1.6,'#6f7a92',NO);A.dots('L',3,138,z0+1,z1-1,20,.8,'rgba(255,255,255,.3)',z0+3,(u,z)=>u<22||u>120);};
+ /* 뒷면 칩 */
+ chipL(0,17,5,11.6);A.box(1.5,140,0,D,17,22,'#3a7a58');bx.forEach(x=>cutBall(A,x,b0-6,4.6,SO,6));
+ /* 모듈 기판 */
+ A.strata(0,W,0,D,[[b0,b0+2.4,GR],[b0+2.4,b0+5,CU],[b0+5,b0+12,FR4],[b0+12,b0+14.4,CU],[b0+14.4,b1-5,FRD],[b1-5,b1-2.4,CU],[b1-2.4,b1,GR]]);
+ [[4,96],[150,196]].forEach(([a,b])=>LF(A,a,b,b0+2.4,b0+5,FR4,NO));[[16,106]].forEach(([a,b])=>LF(A,a,b,b1-5,b1-2.4,FR4,NO));
+ const vx=bx[10];LF(A,vx-6,vx+6,b0+12,b0+14.4,FRD,NO);LF(A,vx-3.4,vx+3.4,b0+.4,b1-.4,DL);LF(A,vx-1.2,vx+1.2,b0+3,b1-3,'#d9e6f5',NO);[30,60].forEach(u=>{LF(A,u-3,u+3,b0+2.4,b1-2.4,CU);LF(A,u-1.1,u+1.1,b0+4,b1-4,FRD,NO);});
+ A.trect(X(27.9),W,0,D,b1+.05,'#28603f',NO);
+ /* 접점 11개: 데이터 사이마다 접지를 끼운다 */
+ const fy=i=>6+i*10.71,DF=[2,4,6,9];range(11,i=>{const d=DF.includes(i);A.box(X(28.4),X(31),fy(i)-3.8,fy(i)+3.8,b1,b1+2,d?'#e9c04c':AU);});
+ const seg=(q,c)=>{for(let n=0;n<q.length-1;n++){const[a,b]=[q[n],q[n+1]];A.top([[a[0],a[1]-1.3],[b[0],b[1]-1.3],[b[0],b[1]+1.3],[a[0],a[1]+1.3]],b1+.1,c,NO);}};
+ DF.forEach((f,i)=>{const y=DY[i];seg([[128,y],[X(26.1),y]],DL);seg([[X(27),y],[X(27.4),y],[X(28.1),fy(f)],[X(28.4),fy(f)]],DL);chipCap(A,X(26.1),y-2.8,b1,X(27)-X(26.1),5.6,4.6,'#eeede8');});
+ /* 앞면 칩 */
+ bx.forEach(x=>cutBall(A,x,b1+6,4.6,SO,6));[14,34,54,74,94].forEach(y=>A.ball(136,y,b1+6,4.4,SO));A.box(1.5,140,0,D,b1+12,b1+17,'#3a7a58');chipL(b1+17,b1+35,b1+22,b1+22);
+ word(A,'T',A.Q(26,74,b1+35.1),'랭크 0',18,'#c3c8d0',600);
+ DF.forEach(f=>arrowP(A,[A.Q(X(31)+7,fy(f),b1+1),A.Q(X(31)+27,fy(f),b1+1)],FLOW,2));arrow(A,[[vx,b0+8],[vx,b1-12]],'#fff',1.4);
+ A.call(A.Q(70,40,b1+35),'전면 칩','랭크 0. 차례가 된 쪽만 답함');A.call(A.F('L',70,8),'후면 칩','랭크 1. 같은 선을 번갈아 씀');A.call(A.F('L',vx,b0+15),'비아','마주 보는 두 칩의 볼을 한 선으로 이음');A.call(A.Q((140+X(26.1))/2+3,DY[1],b1),'데이터 선','칩 하나에 네 가닥. 앞뒤 칩이 함께 씀');A.call(A.Q(X(26.55),DY[2],b1+4.6),'데이터 선 저항','신호가 되튀어 흐려지는 것을 줄임');A.call(A.Q(X(29.8),fy(9),b1+2),'금 접점','가닥마다 하나씩 소켓으로 나감');A.call(A.F('L',52,b0+17),'모듈 기판','앞뒤 칩 사이의 두께 1.27mm');});
+
+detail('ball',A=>{const W=178,D=206,p=15,T=30;A.strata(0,W,0,D,[[0,18,EM],[18,21,'#2f7550'],[21,23,CU],[23,27,FR4],[27,T,'#2f7550']]);A.dots('L',4,W-4,2,16,40,.9,'rgba(255,255,255,.3)',5);A.dots('R',4,D-4,2,16,40,.9,'rgba(255,255,255,.22)',9);
+ /* 볼의 쓰임: p 전원·접지, d 데이터, c 명령·클록, o 그 밖. SK하이닉스 16Gb A다이 배열표를 볼 쪽에서 본 순서(9 8 7 · 3 2 1) */
+ const M=['opoppo','ppddpp','pdoddp','ppodpp','poooop','pppppp','opcpoo','ppccpo','pccccp','pccccp','ppccpp','occcco','pppppp'],C={p:'#aeb4bc',d:'#4f8fd8',c:'#e8923c',o:'#4a4f57'};
+ const X=i=>W/2+[-4,-3,-2,2,3,4][i]*p,Y=j=>D/2+(j-6)*p;
+ A.trect(X(2)+9,X(3)-9,6,D-6,T+.05,'#2b6a48',NO);range(13,j=>[-1,1].forEach(s=>A.trect(Math.min(W/2+s*3,X(s<0?2:3)-s*8),Math.max(W/2+s*3,X(s<0?2:3)-s*8),Y(j)-.7,Y(j)+.7,T+.1,'#4f9a72',NO)));
+ /* 중앙의 낮은 띠: 도면에 폭 0.7mm, 높이 0.1mm 로 적혀 있다 */
+ A.box(W/2-6.6,W/2+6.6,0,D,T,T+2,EM);
+ /* 받침 볼 넷: 신호가 없어 테두리를 점선으로 그린다 */
+ const prop=(s,j)=>{const x=W/2+s*5*p,y=Y(j);A.disk(x,y,T+.1,7,'#25593c',false,{stroke:'#e6efe9','stroke-width':.9,'stroke-dasharray':'2.4 1.8'});A.ball(x,y,T+4.6,5,'#8f979f');};
+ range(13,j=>{if(j===0||j===12)prop(-1,j);[...M[j]].forEach((t,i)=>{A.disk(X(i),Y(j),T+.1,7,C[t],false,{stroke:'rgba(0,0,0,.35)','stroke-width':.4});A.ball(X(i),Y(j),T+4.6,5,SO);});if(j===0||j===12)prop(1,j);});
+ 'ABCDEFGHJKLMN'.split('').forEach((c,j)=>j%3===0&&j&&j<12&&word(A,'T',A.Q(4,Y(j)+4,T+.1),c,9,'#d5e6db',600));
+ const c=(i,j)=>A.Q(X(i),Y(j),T+5);
+ A.call(c(3,1),'데이터 볼','네 가닥과 박자 신호 한 쌍. 파란 테두리');A.call(c(2,8),'명령 볼','명령 14가닥과 칩 선택, 클록. 주황 테두리');A.call(c(0,5),'전원 · 접지 볼','82개 가운데 40개. 신호 사이를 둘러쌈');A.call(c(5,11),'그 밖의 볼','초기화와 시험, 저항 맞춤에 씀');A.call(A.Q(W/2,Y(9),T+2),'중앙 띠','폭 0.7mm로 낮게 솟음. 소재는 미공개');A.call(c(1,12),'솔더볼','지름 0.48mm, 간격 0.8mm');A.call(A.Q(W/2+5*p,Y(0),T+5),'받침 볼','네 모서리에 하나씩. 신호 없이 힘만 받침');A.call(A.F('L',60,25),'패키지 기판','볼이 위로 오게 뒤집어 그림');});
+detail('power',A=>{const k=12.4,x0=57.6,W=222,D=168,T=15,GR='#2f7550',CUP='#c98a4a',X=x=>(x-x0)*k,Y=y=>y*k,V12='#4f86c4',V11='#e0803a',V18='#8a6fd1';A.strata(0,W,0,D,[[0,1.6,GR],[1.6,3.8,CU],[3.8,8,FR4],[8,9.8,CU],[9.8,13.2,FRD],[13.2,T,GR]]);
+ const pour=(q,c)=>A.top(q.map(([u,v])=>[X(u),Y(v)]),T+.05,c,{stroke:'rgba(0,0,0,.18)','stroke-width':.4});
+ /* 구리 판 자리: 12V 가 들어와 인덕터를 지나 양옆으로 나간다. 모양은 대표 배치 */
+ pour([[65.2,13.55],[65.2,10.2],[64.4,10.2],[64.4,9.4],[68.8,9.4],[68.8,10.2],[68,10.2],[68,13.55]],'#3f8f66');pour([[63.2,1.9],[64.4,1.9],[64.4,5.8],[63.2,5.8]],'#3f8f66');pour([[63.2,6.9],[64.4,6.9],[64.4,11],[63.2,11]],'#3f8f66');pour([[68.8,1.9],[70,1.9],[70,5.8],[68.8,5.8]],'#3f8f66');pour([[68.8,6.9],[70,6.9],[70,11],[68.8,11]],'#3f8f66');
+ [[57.6,59.4,1.9,6],[57.6,59.4,6.9,11],[73.7,75.5,1.9,6],[73.7,75.5,6.9,11]].forEach(([a,b,c,d])=>pour([[a,c],[b,c],[b,d],[a,d]],'#3f8f66'));
+ range(5,i=>A.disk(X(65.55+i*.52),Y(13.1),T+.1,2.1,'#1d4a33',false,NO));range(4,j=>[58,75.1].forEach(x=>[2.5,7.5].forEach(y=>A.disk(X(x),Y(y+j*.95),T+.1,2,'#1d4a33',false,NO))));
+ /* 뒤에서 앞으로: SPD 허브, 위쪽 인덕터, 전원 칩, 아래쪽 인덕터, 커패시터 */
+ const qfn=(x,y,w,d,h,c,n,m2)=>{A.box(X(x),X(x+w),Y(y),Y(y+d),T+1.5,T+h,c);range(m2?0:n,i=>{const u=X(x)+(w*k-4)/n*i+4;A.poly([A.Q(u,Y(y+d),T+1.5),A.Q(u+(w*k-4)/n*.55,Y(y+d),T+1.5),A.Q(u+(w*k-4)/n*.55,Y(y+d),T+4),A.Q(u,Y(y+d),T+4)],'#d6d9dc',NO);});range(m2||Math.round(n*d/w),i=>{const m=m2||Math.round(n*d/w),v=Y(y)+(d*k-4)/m*i+3;A.poly([A.Q(X(x+w),v,T+1.5),A.Q(X(x+w),v+(d*k-4)/m*.55,T+1.5),A.Q(X(x+w),v+(d*k-4)/m*.55,T+4),A.Q(X(x+w),v,T+4)],'#b9bdc4',NO);});};
+ const ind=(x,y,c)=>{A.box(X(x),X(x+4.4),Y(y),Y(y+4.4),T+1,T+25,'#5b5e63');const yf=Y(y+4.4),xf=X(x+4.4);[[.3,1.5],[2.9,4.1]].forEach(([p,q])=>A.poly([A.Q(X(x+p),yf,T+1),A.Q(X(x+q),yf,T+1),A.Q(X(x+q),yf,T+7),A.Q(X(x+p),yf,T+7)],'#d6d9dc'));A.poly([A.Q(xf,Y(y+.5),T+1),A.Q(xf,Y(y+3.9),T+1),A.Q(xf,Y(y+3.9),T+7),A.Q(xf,Y(y+.5),T+7)],'#b4b8be');A.top([[X(x+.5),Y(y+.5)],[X(x+3.9),Y(y+.5)],[X(x+3.9),Y(y+3.9)],[X(x+.5),Y(y+3.9)]],T+25.1,'#64676d',{stroke:'rgba(0,0,0,.12)'});A.trect(X(x+1.4),X(x+3),Y(y+1.6),Y(y+2.8),T+25.2,c,NO);};
+ const go=(p,q,c)=>arrowP(A,[A.Q(X(p[0]),Y(p[1]),T+2),A.Q(X(q[0]),Y(q[1]),T+2)],c,2.6);go([57.9,4],[55.6,4],V11);go([57.9,9],[55.6,9],V11);
+ qfn(64.9,.45,3.4,2.05,9,'#2f3136',4,4);ind(58.6,1.75,V11);qfn(63.95,3.85,5.25,5.25,12,'#33353a',9);A.disk(X(64.6),Y(4.6),T+12.1,2.4,'#7d828e',false,NO);[[65.2,5.6,2.8],[65.2,6.5,2.8],[65.2,7.4,1.9]].forEach(([x,y,w])=>A.trect(X(x),X(x+w),Y(y),Y(y)+4,T+12.1,'#6d727d',NO));
+ ind(70.1,1.75,V11);ind(58.6,6.75,V11);
+ [64.25,65.8,67.4,69].forEach(x=>chipCap(A,X(x)-7.4,Y(11)-3.8,T,14.8,7.6,7));ind(70.1,6.75,V18);
+ [61.2,62.8,71.2,72.8].forEach(x=>chipCap(A,X(x)-6.2,Y(12.4)-3.1,T,12.4,6.2,6));
+ go([66.6,15.3],[66.6,12.2],V12);go([75.4,4],[77.4,4],V11);go([75.4,9],[77.4,9],V18);
+ A.call(A.Q(X(66.6),Y(7),T+12),'전원 관리 칩','12V를 끊어 네 갈래로 나눠 보냄');A.call(A.Q(X(61.6),Y(3),T+25),'전력 인덕터','끊어진 전류를 고르게 이어 붙임');A.call(A.Q(X(66.6),Y(1.4),T+9),'SPD 허브','전압과 온도를 CPU에 알리는 길목');A.call(A.Q(X(65.8),Y(11),T+7),'커패시터','칩이 갑자기 쓰는 전기를 곧바로 메움');A.call(A.Q(X(66.6),Y(14.2),T+2),'12V 입력','메인보드에서 금 접점으로 들어옴');A.call(A.Q(X(56.3),Y(9),T+2),'1.1V 출력','D램의 셀과 데이터 회로로 감');A.call(A.Q(X(76.8),Y(9),T+2),'1.8V 출력','셀의 스위치를 세게 여는 데 씀');});
+
+detail('pmic',A=>{const W=214,D=128,T=16,GR='#2f7550',LF0=T+4,LF1=LF0+9,d0=LF1+7,d1=d0+17,m1=d1+11,V12='#4f86c4',VO='#e0803a';A.strata(0,W,0,D,[[0,3,CU],[3,10,FR4],[10,13.4,CU],[13.4,T,GR]]);
+ [[0,10],[60,68],[146,154],[204,W]].forEach(([a,b])=>LF(A,a,b,10,13.4,FR4,NO));
+ /* 밑면의 넓은 구리 단자 넷: 12V, 스위치 점, 접지 */
+ const PADS=[[21,58],[64,104],[110,152],[158,200]];PADS.forEach(([a,b])=>{A.box(a-1,b+1,8,D,T,T+2,CU);A.box(a,b,9,D,T+2,LF0,SO);});
+ A.box(10,204,6,D,LF0,LF1,EM);
+ /* 봉지재는 뒤쪽과 왼쪽만 남기고 앞쪽을 잘라 리드프레임과 칩을 드러낸다 */
+ const dx=[34,180];
+ A.trect(10,204,6,D,LF1+.05,'#45484f',NO);range(7,i=>{A.box(10,16,44+i*12,51+i*12,LF0,LF1,'#c98a55');});PADS.forEach(([a,b])=>{A.box(a,b,40,D,LF0,LF1,'#c98a55');});
+ PADS.forEach(([a,b])=>[60,82,104].forEach(y=>range(2,i=>{const x=a+13+i*16;if(x>dx[0]+4&&x<dx[1]-4)A.cyl(x,y,LF1,d0,5,'#cc7d43');})));
+ A.box(dx[0],dx[1],46,D,d0,d1,SI);PADS.forEach(([a,b])=>range(2,i=>{const x=a+13+i*16;if(x>dx[0]+4&&x<dx[1]-4){LF(A,x-5,x+5,LF1,LF1+2,SO);LF(A,x-5,x+5,LF1+2,d0,'#cc7d43');}}));
+ LF(A,dx[0],dx[1],d0,d0+2.6,'#d7dce6',NO);
+ /* 칩 속 스위치 둘과 제어 회로. 자리는 대표 배치 */
+ const S=[[40,74,V12],[82,116,'#6fae8c'],[128,174,'#8f97ab']];S.forEach(([a,b,c],n)=>{LF(A,a,b,d0+3.6,d1-3,c,{stroke:'rgba(0,0,0,.4)'});range(Math.floor((b-a)/5),i=>LF(A,a+2+i*5,a+3.6+i*5,d0+4.6,d1-4,'rgba(20,24,36,.3)',NO));});
+ A.trect(dx[0],dx[1],46,D,d1+.05,'#adb4c1',NO);S.forEach(([a,b,c])=>A.trect(a,b,56,D-10,d1+.1,c,{stroke:'rgba(0,0,0,.3)','fill-opacity':.55}));
+ A.box(10,204,6,46,LF1,m1,EM);
+ [[30,14,60,6],[30,24,84,6]].forEach(([x,y,w,h])=>A.trect(x,x+w,y,y+h,m1+.1,'#7d828e',NO));A.disk(20,14,m1+.1,3,'#8b9099',false,NO);
+ LF(A,10,14,LF0,LF1,'#c98a55');
+ arrow(A,[[35,-6],[35,T-1]],V12,2.4);arrow(A,[[35,LF1+1],[57,d0+9]],'#fff',1.6);arrow(A,[[83,LF0+4],[83,-8]],VO,2.4);arrow(A,[[99,d0+9],[92,LF1+1]],'#fff',1.6);
+ A.zmin=-2;
+ A.call(A.F('L',62,d0+10),'상부 스위치','켜진 동안 12V를 인덕터로 보냄');A.call(A.F('L',108,d0+10),'하부 스위치','위가 꺼진 동안 전류가 돌 길을 냄');A.call(A.F('L',150,d0+10),'제어 회로','전압을 재며 켜 두는 시간을 맞춤');A.call(A.Q(182,86,LF1),'구리 단자판','전류와 열을 기판으로 곧장 흘림');A.call(A.F('L',83,-4),'인덕터로','끊긴 12V가 토막토막 나감');A.call(A.F('L',35,2),'12V 입력','메인보드에서 들어온 전원');A.call(A.Q(140,26,m1),'봉지재','앞쪽을 잘라 속을 드러냄');A.call(A.F('L',182,T+3),'땜납','단자를 기판에 붙임');});
+
+detail('coil',A=>{const W=190,D=126,T=14,GR='#2f7550',BO='#63666c',yc=62,cx=95,z0=T+4,za=z0+20,zb=za+40,z1=zb+16,ro=56,ri=27,CO='#cc7d43';A.strata(0,W,0,D,[[0,3,CU],[3,9,FR4],[9,12,CU],[12,T,GR]]);
+ [[16,46],[144,174]].forEach(([a,b])=>{A.box(a-2,b+2,8,116,T,T+1.6,CU);A.box(a,b,10,114,T+1.6,z0,'#d6d9dc');});
+ /* 뒤쪽 절반은 온전한 몸체, 앞쪽 절반은 위를 걷어 코일을 드러낸다 */
+ A.box(14,176,6,yc,z0,z1,BO);
+ const B=at(A,yc),n=4,t=(zb-za)/n;
+ {const r=rng(11);range(150,()=>{const u=16+r()*158,z=za+r()*(z1-za-2),q=Math.abs(u-cx);if(z<zb&&q>ri-1&&q<ro+1)return;const p=B.F('L',u,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:(.5+r()*.9).toFixed(2),fill:r()>.5?'#969aa2':'#46494f'},A.g);});}
+ A.box(14,176,yc,118,z0,za,BO);A.trect(14,176,yc,118,za+.05,'#6d7077',NO);
+ /* 뒤 절반의 잘린 면에 보이는 도선 */
+ [-1,1].forEach(s=>range(n,i=>range(2,j=>{const w=(ro-ri)/2,u=cx+s*(ri+w*j+w/2);LF(B,u-w/2+1,u+w/2-1,za+i*t+1,za+(i+1)*t-1,CO,{stroke:'#5a3214','stroke-width':.8});})));
+ /* 앞으로 나온 코일: 왼쪽 앞 4분의 1만 남겨 잘린 면을 두 방향에서 보인다 */
+ const H=Math.PI/2,arc=(r,z,p,q)=>range(17,i=>{const a=p+(q-p)*i/16;return A.Q(cx+r*Math.cos(a),yc+r*Math.sin(a),z);}),wall=(r,a,b,c,p,q)=>range(16,i=>{const u=p+(q-p)*i/16,v=p+(q-p)*(i+1)/16,m=(u+v)/2,f=.72+.34*Math.max(0,Math.sin(m)*.55+Math.cos(m)*.2+.25);A.poly([A.Q(cx+r*Math.cos(u),yc+r*Math.sin(u),a),A.Q(cx+r*Math.cos(v),yc+r*Math.sin(v),a),A.Q(cx+r*Math.cos(v),yc+r*Math.sin(v),b),A.Q(cx+r*Math.cos(u),yc+r*Math.sin(u),b)],shade(c,f),{stroke:shade(c,f),'stroke-width':.4});});
+ A.trect(14,176,yc,yc+4,za+.06,'rgba(0,0,0,.12)',NO);[[14,44],[146,176]].forEach(([a,b])=>LF(at(A,118),a,b,z0,z0+9,'#d6d9dc'));XF(A,176,8,118,z0,z0+9,'#b4b8be');
+ wall(ri-2,za,zb+3,BO,0,H*2);A.poly(arc(ri-2,zb+3,0,H*2),shade(BO,1.1));
+ range(n,i=>{wall(ro,za+i*t+.4,za+(i+1)*t-1.2,CO,H,H*2);A.poly(arc(ro,za+(i+1)*t-1.2,H,H*2),'none',{stroke:'#5a3214','stroke-width':1});});
+ A.poly(arc(ro,zb,H,H*2).concat(arc(ri,zb,H,H*2).reverse()),shade(CO,1.12));A.poly(arc((ro+ri)/2,zb+.05,H,H*2).concat(arc((ro+ri)/2,zb+.05,H,H*2).slice(1,-1).reverse()),'none',{stroke:'#5a3214','stroke-width':1});
+ XF(A,cx,yc+ri,yc+ro,za,zb,'#6b4a34');range(n,i=>range(2,j=>{const w=(ro-ri)/2,v=yc+ri+w*j;XF(A,cx+.1,v+1,v+w-1,za+i*t+1,za+(i+1)*t-1,shade(CO,1.02),{stroke:'#5a3214','stroke-width':.8});}));
+ /* 들어오는 토막 난 전류와 나가는 고른 전류 */
+ const wave=(x,q)=>A.poly(q.map(([u,z])=>A.F('L',x+u,z)).concat(q.slice(1,-1).reverse().map(([u,z])=>A.F('L',x+u,z))),'none',{stroke:'#e0803a','stroke-width':2,style:'vector-effect:none'});
+ arrow(A,[[31,-18],[31,T-2]],'#e0803a',2);arrow(A,[[159,T-2],[159,-18]],'#e0803a',2);
+ wave(-2,[[0,-22],[6,-22],[6,-10],[14,-10],[14,-22],[22,-22],[22,-10]]);wave(166,[[0,-15],[6,-13.6],[12,-15],[18,-13.6],[24,-15]]);
+ A.zmin=0;
+ A.call(A.Q(cx+(ri+7)*Math.cos(2.4),yc+(ri+7)*Math.sin(2.4),zb),'구리 코일','납작한 도선을 여러 층으로 감음');A.call(A.Q(150,30,z1),'쇳가루 몸체','자기장을 가둠. 속의 모양은 대표 배치');A.call(A.Q(cx+4,yc+11,zb+3),'중앙 기둥','코일 속을 지나는 자기장의 길');A.call(B.F('L',cx+ro-7,za+t*1.5),'도선의 단면','굵을수록 열로 새는 전기가 적음');A.call(A.F('L',31,-10),'토막 난 전류','스위치가 켜질 때만 밀려 들어옴');A.call(A.F('L',159,-10),'고른 전류','끊긴 틈을 메워 이어 내보냄');A.call(A.Q(176,72,z0+4.5),'바닥 단자','도선의 두 끝을 기판에 붙이는 자리');});
+
+detail('spd',A=>{const Q0=A.Q;A.Q=(x,y,z)=>Q0(12+(x-12)*.67,8+(y-8)*1.72,z);const W=208,D=136,T=14,GR='#2f7550',p0=T+4,p1=p0+7,d1=p1+13,m1=d1+11;A.strata(0,W,0,D,[[0,3,CU],[3,9,FR4],[9,12,CU],[12,T,GR]]);
+ const LX=[30,72,114,156];LX.forEach(x=>{A.box(x-9,x+9,2,18,T,T+1.8,CU);A.box(x-9,x+9,112,130,T,T+1.8,CU);A.trect(x-1.6,x+1.6,130,D,T+.1,'#3f8a62',NO);});
+ A.box(18,190,10,120,p0-2.2,p0,SO);A.box(12,196,8,122,p0,p1,'#2b2d31');
+ /* 앞쪽 봉지재를 걷은 자리: 다이 받침, 리드, 칩, 금선 */
+ A.box(42,166,34,100,p1-3,p1,'#c98a55');LX.forEach(x=>{A.box(x-8,x+8,8,22,p1-3,p1,'#c98a55');A.box(x-8,x+8,108,122,p0,p1,'#c98a55');});
+ const cx0=52,cx1=156;A.box(cx0,cx1,40,96,p1,d1,SI);A.trect(cx0+2,cx1-2,42,94,d1+.05,'#8f9ab8',NO);
+ /* 저장 영역 16칸, 온도 센서, 신호 중계 */
+ range(16,i=>{const x=cx0+6+(i%4)*12,y=45+(i>>2)*11.6;A.box(x,x+10.4,y,y+10,d1,d1+2,i===0?'#e6b25a':'#6f7fae');range(3,j=>A.trect(x+1.2,x+9.2,y+2+j*2.6,y+2.9+j*2.6,d1+2.05,'rgba(20,24,40,.35)',NO));});
+ A.box(cx0+58,cx0+74,46,62,d1,d1+2,'#d9698b');A.trect(cx0+62,cx0+70,50,58,d1+2.05,'#f3c3d2',NO);A.box(cx0+58,cx0+98,68,90,d1,d1+2,'#6fae8c');range(4,i=>A.trect(cx0+62+i*9,cx0+66+i*9,71,87,d1+2.05,'rgba(20,50,36,.4)',NO));A.box(cx0+78,cx0+98,46,62,d1,d1+2,'#b6bed2');
+ LX.forEach((x,i)=>{const bx=cx0+14+i*25;A.trect(bx-2.4,bx+2.4,91,95.4,d1+.1,AU,NO);const a=[bx,93,d1],b=[x,114,p1],q=range(13,k=>{const t=k/12;return A.Q(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t+16*Math.sin(Math.PI*Math.min(1,t*1.15)*.87));});A.poly(q.concat(q.slice(1,-1).reverse()),'none',{stroke:'#8a5a10','stroke-width':2.4,style:'vector-effect:none'});A.poly(q.concat(q.slice(1,-1).reverse()),'none',{stroke:'#e6b84a','stroke-width':1.5,style:'vector-effect:none'});});
+ A.box(12,196,8,32,p1,m1,EM);A.trect(24,84,13,18,m1+.1,'#7d828e',NO);A.trect(24,62,22,27,m1+.1,'#7d828e',NO);A.disk(186,16,m1+.1,2.8,'#8b9099',false,NO);
+ const ar=(x,a,b,c)=>arrowP(A,[A.Q(x,a,T+4),A.Q(x,b,T+4)],c,2.2);ar(72,D+20,D-1,FLOW);ar(156,D-1,D+20,'#3f9a6c');
+ A.call(A.Q(cx0+30,80,d1+2),'저장 영역','1,024바이트. 64바이트씩 16칸');A.call(A.Q(cx0+11,50,d1+2),'모듈 정보','용량과 속도, 만든 곳을 적어 둔 칸');A.call(A.Q(cx0+66,54,d1+2),'내장 온도 센서','0.25℃ 단위로 칩 둘레의 온도를 잼');A.call(A.Q(cx0+90,79,d1+2),'신호 중계 회로','모듈 안의 관리선을 바깥과 떼어 놓음');A.call(A.Q(72,D+12,T+4),'CPU 쪽 관리선','켜질 때 이 길로 모듈 정보를 읽어 감');A.call(A.Q(156,D+12,T+4),'모듈 내부 관리선','전원 칩, 중계 칩, 온도 센서로 이어짐');const pe=A.Q(140,20,m1);A.Q=Q0;A.call(pe,'봉지재','앞쪽을 걷어 속을 보임. 회로 자리는 대표 배치');});
+};
+</script>
+<script src="assets/diagram.js"></script>
+<!-- explorer --><script src="assets/explorer/rdimm.js"></script><script src="assets/explorer/explorer.js"></script><script>if(!window.__ic)document.getElementById("xcss").remove()</script><!-- /explorer -->
+</body></html>

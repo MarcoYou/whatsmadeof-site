@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>디램 구조·공정·공급망·무역 · WhatsMadeOf</title>
+<style>
+:root{--bg:#f5f5f5;--panel:#fff;--bd:#e6e6e6;--ink:#1e1e1e;--ink2:#707070;--sel:#0d99ff;--selbg:#e5f4ff;--blue:#0566aa}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1e1e1e;--panel:#2c2c2c;--bd:#444;--ink:#f5f5f5;--ink2:#b5b5b5;--selbg:#1f3a52;--blue:#72c7ff}}
+:root[data-theme=dark]{--bg:#1e1e1e;--panel:#2c2c2c;--bd:#444;--ink:#f5f5f5;--ink2:#b5b5b5;--selbg:#1f3a52;--blue:#72c7ff}
+*{box-sizing:border-box}body{margin:0;font:13px/1.6 "Pretendard Variable",-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all}
+a{color:var(--blue);text-underline-offset:3px}button,a{font:inherit}button{background:var(--panel);border:1px solid var(--bd);border-radius:5px;cursor:pointer;color:inherit;padding:2px 10px;min-height:28px}
+button:disabled{opacity:.4;cursor:default}button:hover,button[aria-pressed=true]{border-color:var(--sel)}button:focus-visible,a:focus-visible{outline:2px solid var(--sel);outline-offset:2px}button[aria-pressed=true]{background:var(--selbg)}
+header,nav,.between{display:flex;align-items:center;gap:10px}header{background:var(--panel);padding:10px 22px;border-bottom:1px solid var(--bd)}header span,small,.sub{color:var(--ink2);font-size:12px}header b{font-weight:600}header button{margin-left:auto}header a{text-decoration:none;color:inherit}
+main{max-width:1240px;padding:0 24px 40px;margin:auto}h1,h2,h3,b{font-weight:600}h1{margin:0;font-size:22px;letter-spacing:-.6px}h2{font-size:16px;margin:0}h3{font-size:13px;margin:0}p{margin:5px 0}
+.intro{margin:26px 0 18px}.plan{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:12px 18px}
+.plan>*{min-width:0}
+#plan>.sub{margin:12px 0 0}
+@media(width > 760px){
+ #plan{display:contents}
+ #roadmap{display:grid;align-content:space-between;min-width:0}
+ #detail{grid-area:1/2;display:flex;flex-direction:column}
+ #art{flex:1 0 110px;min-height:110px}
+ #plan>.sub{grid-column:1/-1;grid-row:2;margin:0}
+}
+aside,.sources,.evidence{border:1px solid var(--bd);background:var(--panel);border-radius:2px}
+aside{padding:17px}.between{justify-content:space-between}aside img{display:block;width:100%;object-fit:contain;margin:12px auto 16px}
+aside h2{font-size:19px;letter-spacing:-.4px}aside p{margin:8px 0 12px}aside a{display:inline-block;margin:4px 10px 4px 0}
+dl{margin:10px 0 6px;display:grid;grid-template-columns:48px auto;gap:5px}dt{color:var(--ink2)}dd{margin:0}
+.line{border-top:1px solid var(--bd);margin-top:14px;padding-top:12px}
+.evidence,.sources{margin-top:18px;padding:18px 20px}.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;gap:20px}.facts div{border-left:2px solid var(--bd);padding-left:14px}.facts div:last-child{border-color:var(--sel)}.facts b{display:block;font-size:18px;margin:5px 0}summary{cursor:pointer;font-weight:600}.sources a{display:inline-block;margin:8px 16px 0 0}
+#jump{display:none}.back{display:none}
+@media(max-width:960px){.plan{grid-template-columns:1fr 262px;gap:14px}main{padding:0 14px 30px}}
+@media(max-width:760px){header{padding:9px 12px}header span,header b{display:none}.plan,.facts{grid-template-columns:1fr}aside{scroll-margin-top:10px}aside img{float:right;width:34%;height:106px;margin:14px 0 4px 12px}dl{clear:both}.intro{margin:16px 0}h1{font-size:19px}.back{display:inline-block}.facts{gap:12px}.evidence{padding:14px}}
+[hidden]{display:none!important}
+#tabs{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--bd);margin:0 0 20px}
+#tabs a{padding:12px 0 10px;border-bottom:2px solid transparent;color:var(--ink2);text-decoration:none;font-weight:600;font-size:14px}
+#tabs a[aria-current]{border-color:var(--sel);color:var(--ink)}
+#tabs small{margin-left:auto;align-self:center}
+.intro{margin:20px 0 4px}.shelf,.market,.product{border:1px solid var(--bd);background:var(--panel);padding:18px;border-radius:2px}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.product img{width:100%;height:148px;object-fit:contain;display:block;margin:8px auto 18px}
+.product h3{font-size:16px}.product p{min-height:43px}.product div,.pathlinks,.switches,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.product div{margin-top:12px}.pathlinks{margin-top:15px}.pathlinks a,.switches a{border:1px solid var(--bd);padding:4px 10px;text-decoration:none;color:var(--ink);border-radius:5px;background:var(--panel)}
+.pathlinks a:hover,.switches a:hover{border-color:var(--sel)}
+.switches a[aria-current]{border-color:var(--sel);background:var(--selbg);color:var(--blue)}
+.switches{margin-bottom:14px;gap:6px}.switches small{margin-left:auto}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:12px 0}
+.flow .product{position:relative}.flow .product:not(:last-child):after{content:'→';position:absolute;left:100%;width:24px;top:46%;font-size:16px;text-align:center;color:var(--ink2)}
+.flow .product img{height:116px}.flow small,.marker{font-size:12px;color:var(--blue);font-weight:600}
+.shelf p{max-width:850px}.note{margin:14px 0 0;border-left:2px solid var(--sel);padding-left:12px}
+.tools select{background:var(--panel);color:var(--ink);border:1px solid var(--bd);border-radius:5px;padding:6px 8px;font:inherit}
+.tools{justify-content:space-between;margin-bottom:10px}.market{min-width:0}.market .facts{border-bottom:1px solid var(--bd);padding-bottom:15px}
+.market .facts div:last-child{border-left-color:var(--bd)}
+.stats{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:24px}
+.chart svg{display:block;width:100%;min-width:0}.scroll{overflow:auto}.chart text{font:12px sans-serif;fill:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}.legend i{display:inline-block;width:15px;height:3px;margin-right:5px;vertical-align:middle}
+.bar{display:grid;grid-template-columns:64px 1fr 56px;align-items:center;margin:10px 0}.bar strong{text-align:right;font-weight:600}.bar span{display:block;height:8px;background:var(--sel)}
+.stats>div+div{border-left:1px solid var(--bd);padding-left:22px}.stats p{margin:10px 0}
+table{border-collapse:collapse;min-width:100%;white-space:nowrap}td,th{padding:7px 10px;text-align:right;border-bottom:1px solid var(--bd)}th{font-weight:600}th:first-child{text-align:left}
+.market details{margin-top:15px}.market summary{padding:8px 0}button:disabled{opacity:.45}
+@media(max-width:850px){.parts,.flow,.stats{grid-template-columns:minmax(0,1fr)}.tools label{max-width:100%}.tools select{max-width:100%}.shelf.between{flex-wrap:wrap}.flow{gap:20px}.flow .product:not(:last-child):after{content:'↓';left:48%;top:100%;line-height:19px}.parts img,.flow .product img{float:right;width:28%;height:92px;margin:0 0 6px 10px}.product div{clear:both}.product,.shelf,.market{padding:14px}.stats>div+div{border:0;border-top:1px solid var(--bd);padding:14px 0 0}.switches small,#tabs small{display:none}.switches a{padding:5px 8px}#tabs{margin-bottom:14px}.stats{gap:6px}}
+@media(max-width:600px){.chart text{font-size:22px}.tools label:first-child{display:grid;gap:4px;width:100%}.facts{gap:6px}.facts div{display:flex;align-items:center;justify-content:space-between;padding-left:8px}.facts b{font-size:15px}}
+</style>
+<link rel="stylesheet" href="assets/memory-road.css">
+</head><body>
+<header><a href="explore.html#scene/fab">← 반도체 공장</a><span>/</span><b>메모리 탐색</b><a id="globeLink" href="index.html#dram">지구본 ↗</a><button id="theme">테마 전환</button></header>
+<main>
+<div class="intro"><h1>디램은 어떻게 메모리 모듈과 HBM이 될까?</h1><p class="sub">공정을 선택하면 무엇이 들어와서 어떤 형태로 나가는지 확인할 수 있습니다.</p></div>
+<nav id="tabs" aria-label="메모리 보기"><a data-view="structure">구조도</a><a data-view="process">공정도</a><a data-view="supply">공급망</a><a data-view="trade">무역 흐름</a><small id="crumb"></small></nav>
+<div class="plan" id="process">
+<div id="plan">
+<div id="roadmap" role="group" aria-label="웨이퍼 검사에서 DDR5와 HBM으로 갈라지는 공정 경로">
+<svg id="roads" aria-hidden="true"></svg>
+<section>
+<div class="road-head"><h2>전공정 · 웨이퍼 검사</h2><a href="explore.html#scene/fab">반도체 공장 ↗</a></div>
+<div class="branch" id="fab"></div>
+</section>
+<div id="junction" aria-hidden="true"></div>
+<section>
+<div class="road-head"><h2>DDR5 <span>서버 메모리</span></h2><nav aria-label="DDR5 바로가기" data-exit="ddr"></nav></div>
+<div class="branch" id="ddr"></div>
+</section>
+<section>
+<div class="road-head"><h2>HBM <span>고대역폭 메모리</span></h2><nav aria-label="HBM 바로가기" data-exit="hbm"></nav></div>
+<div class="branch" id="hbm"></div>
+</section>
+</div>
+<p class="sub">길은 대표적인 제조 순서를 나타냅니다. 웨이퍼 설계와 검사 시점은 제품마다 다릅니다. 실제 운송 경로는 통계에서 확인할 수 없습니다.</p>
+</div>
+<aside id="detail" aria-live="polite"><div class="between"><small id="pos"></small><nav><button id="prev" aria-label="이전 공정">←</button><button id="next" aria-label="다음 공정">→</button></nav></div>
+<img id="art" alt=""><h2 id="title"></h2><p id="desc"></p><dl id="io"></dl><div class="line"><h3>이 단계가 중요한 이유</h3><p id="why"></p></div><div class="line" id="more"></div>
+<button class="back" id="back">공정도로 돌아가기 ↑</button></aside>
+</div>
+<section id="structure" hidden></section>
+<section id="supply" hidden></section>
+<section id="trade" hidden></section>
+<div class="pathlinks" id="pathlinks"></div>
+<p><a href="battery-process.html#coat">2차전지 공정도 ↗</a></p>
+<details class="sources"><summary>공정 설명과 수출입 통계의 근거</summary>
+<a href="https://semiconductor.samsung.com/kr/support/tools-resources/fabrication-process/eight-essential-semiconductor-fabrication-processes-part-8-eds-electrical-die-sorting-for-the-perfect-chips/">삼성전자 · 웨이퍼 검사</a>
+<a href="https://news.skhynix.co.kr/seominsuk-column-wafer-level-package-2/">SK하이닉스 · TSV와 패키징</a>
+<a href="https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos">TSMC · CoWoS</a>
+<a href="https://www.data.go.kr/data/15100475/openapi.do">관세청 · 국가별 HSK</a><a href="https://openstat.psa.gov.ph/International-Merchandise-Trade-Statistics-IMTS">PSA OpenSTAT · 월별 수출입</a><a href="https://psa.gov.ph/classification/pscc/chapter/98">PSA · 위탁 수입 및 가공 수출</a><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013000104">SFA반도체 · 반기보고서 정정</a><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000221">SFA반도체 · 분기보고서</a><a href="https://edge.pse.com.ph/downloadHtml.do?file_id=1529818">필리핀 거래소 · 클락 사업장과 삼성 제품 관련 계약</a>
+<p class="sub">자료 기준 2026-12-17 · 관세청 HSK 8542321010 수출, 필리핀 PSCC 98022900009 수입과 98032020000 수출을 각각 합산했습니다. 공급 관계는 회사 공시에서 확인했습니다.</p>
+<a href="https://psa.gov.ph/classification/pscc/heading/98.02">필리핀 · 위탁가공 투입재</a>
+<a href="https://psa.gov.ph/classification/pscc/heading/98.03">필리핀 · 위탁가공 수출</a>
+<a href="https://www.e-stat.go.jp/en/stat-search/files?toukei=00350300&amp;tstat=000001013144">일본 재무성 · 세관별 수출</a>
+<p class="sub">대만·싱가포르행은 한국 HSK 8542323000과 일본 구레 세관 854232100을 별도로 집계했습니다. 특정 제조사나 HBM만을 분리할 수 없습니다.</p>
+</details></main>
+<script src="assets/memory-data.js"></script>
+<script>
+const steps={
+ fab:[
+ ['wafer','웨이퍼','실리콘 웨이퍼','실리콘 단결정을 얇게 자르고 표면을 평평하게 다듬습니다. 이 원판 위에 수많은 칩의 회로를 만듭니다.','실리콘 결정','연마한 원판','웨이퍼는 회로를 만드는 바탕입니다. 원판을 만드는 일은 팹에 들어가기 전의 소재 공정입니다.','ai-wafer'],
+ ['euv','노광','빛으로 패턴 전사','웨이퍼에 얇은 막과 감광액을 입힙니다. 노광기로 빛을 쏘고 현상하면 필요한 모양만 남습니다.','막을 입힌 웨이퍼','감광액 패턴','전자 회로의 작은 모양을 정밀하게 정합니다. 그림은 극자외선 노광기 예시입니다.','ai-euv','ai-resist'],
+ ['etch','식각·증착','회로와 배선 형성','필요한 부분을 깎고 얇은 물질을 쌓는 일을 반복합니다. 전하를 저장하는 셀과 이를 읽고 쓰는 회로를 만듭니다.','패턴을 만든 웨이퍼','회로가 형성된 웨이퍼','HBM용 디램은 수직 연결 통로인 TSV를 만들기 위한 과정도 웨이퍼 단계에 포함합니다.','ai-etch','ai-ald','ai-cmp'],
+ ['probe','전기 검사','웨이퍼 전기 검사 · EDS','절단하기 전 각 칩의 접점에 탐침을 대고 전기 신호를 보냅니다. 검사 결과를 위치별로 기록합니다.','회로가 완성된 원판','칩별 검사 결과','전공정과 후공정을 잇는 선별 단계입니다. 불량 칩을 걸러내면 조립한 제품 전체가 불량이 될 위험이 줄어듭니다.','ai-probe']
+ ],
+ ddr:[
+ ['dicing','절단','개별 다이 분리','웨이퍼를 칩 경계에 따라 자릅니다. 분리된 작은 실리콘 조각 하나를 다이라고 부릅니다.','검사한 웨이퍼','개별 디램 다이','다이의 모서리가 깨지거나 손상되지 않도록 보호해야 합니다.','ai-dicing'],
+ ['bonder','패키징','기판에 다이 부착','다이를 패키지 기판에 붙여 전기적으로 연결하고 외부 충격과 습기로부터 보호합니다.','디램 다이·패키지 기판','패키지 형태의 칩','작은 다이를 기판에 실장하고 검사할 수 있는 형태로 바꿉니다. 그림은 접합 장비의 한 예입니다.','ai-bonder','ai-substrate'],
+ ['socket','최종 검사','패키지 최종 검사','칩을 검사 소켓에 꽂고 데이터를 쓰고 읽습니다. 정해진 전압과 속도에서 정상적으로 동작하는지 확인합니다.','패키지 형태의 칩','검사를 통과한 칩','웨이퍼 검사 후에도 조립 중 결함이 생길 수 있습니다. 이 과정은 외부 조립·검사 전문업체가 맡기도 합니다.','ai-socket'],
+ ['rdimm','모듈 조립','서버용 DDR5 모듈','검사를 통과한 디램 칩 여러 개를 인쇄회로기판에 실장하고 모듈을 검사합니다.','디램 칩·기판·제어 부품','서버에 꽂는 RDIMM','하나의 패키지와 여러 패키지를 실장한 모듈은 수출 통계에서 서로 다른 품목으로 잡힐 수 있습니다.','semiconductor-ddr5-rdimm','ai-motherboard']
+ ],
+ hbm:[
+ ['bump','박막화·범프','수직 연결을 위한 준비','웨이퍼 뒷면을 얇게 갈아 실리콘 관통 전극(TSV)을 드러냅니다. 다이끼리 신호를 주고받을 미세 접점도 준비합니다.','TSV가 있는 웨이퍼','얇아진 웨이퍼와 접점','얇아야 여러 장을 정해진 높이 안에 쌓을 수 있습니다. 범프는 작은 금속 접점입니다.','ai-bump'],
+ ['dicing','다이 분리','적층용 다이 선별','얇은 웨이퍼를 자르고, 검사 결과에 따라 적층할 다이를 선별합니다.','얇아진 웨이퍼','선별한 다이','여러 다이가 한 제품을 이루므로 개별 다이의 상태와 정렬이 중요합니다.','ai-dicing','ai-probe'],
+ ['stack','적층·검사','베이스 다이 위에 적층','여러 디램 다이를 베이스 다이 위에 정렬하고 접합합니다. 수직 연결과 메모리 동작을 검사합니다.','디램 다이·베이스 다이','HBM 스택','여러 층을 잇는 넓은 데이터 경로가 높은 대역폭을 제공합니다. 그림은 HBM3E 8단의 예입니다.','semiconductor-hbm','semiconductor-hbm4','compare.html#hbm'],
+ ['interposer','GPU 결합','가속기 패키지 조립','검사를 마친 HBM과 연산 칩을 인터포저 위에 나란히 놓고 연결합니다. 그림은 신호를 중계하는 인터포저입니다.','HBM 스택·GPU·인터포저','AI 가속기 패키지','메모리 업체가 HBM을 출하한 뒤 다른 업체가 가속기 패키지를 완성할 수 있습니다. 두 단계를 구분해야 합니다.','semiconductor-cowos','ai-interposer']
+ ]};
+const el=id=>document.getElementById(id), ids=[], stages={fab:'전공정·웨이퍼 검사',ddr:'DDR5 후공정',hbm:'HBM 후공정'};
+const images={stack:'assets/compare/semiconductor-hbm.svg',rdimm:'assets/compare/rdimm-flow.svg'};
+const image=id=>images[id]||'assets/ai/'+id+'.svg';
+const names={'ai-euv':'EUV 노광기','ai-resist':'감광액','ai-etch':'식각 장비','ai-ald':'원자층 증착','ai-cmp':'연마 장비','ai-substrate':'패키지 기판','ai-bonder':'접합 장비','semiconductor-hbm':'HBM3E','semiconductor-hbm4':'HBM4','compare.html#hbm':'HBM 비교','ai-motherboard':'서버 메인보드','semiconductor-ddr5-rdimm':'DDR5 RDIMM','semiconductor-cowos':'CoWoS','ai-interposer':'인터포저'};
+for(const [type,row] of Object.entries(steps)){
+ row.forEach(([pic,title],i)=>{
+  let id=type+'-'+(i+1),button=document.createElement('button');ids.push(id);
+  button.className='stage';button.id='tile-'+id;button.setAttribute('aria-label',stages[type]+' '+(i+1)+'단계 '+title);
+  button.innerHTML='<img alt="" src="'+image(pic)+'"><span class="pin">'+(i+1)+'</span><b>'+title+'</b>';
+  button.onclick=()=>{select(id);if(matchMedia('(max-width:760px)').matches)el('detail').scrollIntoView({block:'start'})};
+  el(type).appendChild(button);
+ });
+}
+function displayStage(id){
+ if(!ids.includes(id))id='hbm-3';
+ const [type,i]=id.split('-'),[pic,label,title,desc,input,output,why,...links]=steps[type][i-1];
+ for(const k of ids)el('tile-'+k).setAttribute('aria-pressed',String(k===id));
+ el('pos').textContent=stages[type]+'  /  '+i+'단계';el('art').src=image(pic);el('art').alt=title+' 개념도';
+ el('title').textContent=title;el('desc').textContent=desc;el('why').textContent=why;
+ el('io').innerHTML='<dt>투입</dt><dd>'+input+'</dd><dt>결과</dt><dd>'+output+'</dd>';
+ el('more').innerHTML=links.map(k=>'<a href="'+(k.includes('.html')?k:k+'.html')+'">'+(names[k]||label+' 구조도')+' ↗</a>').join(' ');
+ const chain=type==='fab'?ids.slice(0,4):ids.filter(k=>k.startsWith('fab')||k.startsWith(type));
+ const idx=chain.indexOf(id);
+ el('prev').disabled=idx===0;el('prev').onclick=()=>select(chain[idx-1]);
+ el('next').disabled=idx===chain.length-1;el('next').onclick=()=>select(chain[idx+1]);
+ if(id==='fab-4')el('more').innerHTML+='<div class="line"><button data-go="ddr-1">DDR5로 →</button> <button data-go="hbm-1">HBM으로 →</button></div>';
+ for(const b of el('more').querySelectorAll('[data-go]'))b.onclick=()=>select(b.dataset.go);
+
+}
+el('back').onclick=()=>el('plan').scrollIntoView();
+const root=document.documentElement;
+try{if(localStorage.pxTheme)root.dataset.theme=localStorage.pxTheme}catch{}
+el('theme').onclick=()=>{root.dataset.theme=(root.dataset.theme|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';try{localStorage.pxTheme=root.dataset.theme}catch{}};
+</script>
+<script src="assets/memory-road.js"></script>
+<script src="assets/memory.js">
+</script></body></html>

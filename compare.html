@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>종류 비교 · WhatsMadeOf</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta name="claude:search" content="같은 품목군 안 종류 비교표. 배터리 셀 NCM·LFP, 연료전지 PEMFC·알칼라인·SOFC·PAFC, 수전해 알칼라인·PEM·SOEC·AEM, 변압기 대형·중대형·소형, HBM3E·HBM4, LNG선과 화물창 Mark III·NO96을 항목별로 나란히 비교하고 출처를 답니다.">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style>
+:root{--bg:#f5f5f5;--panel:#fff;--bd:#e6e6e6;--ink:#1e1e1e;--ink2:#757575;--hover:#f5f5f5;--sel:#0d99ff;--selbg:#e5f4ff;--same:#9aa0a8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1e1e1e;--panel:#2c2c2c;--bd:#444;--ink:#f5f5f5;--ink2:#a0a0a0;--hover:#383838;--selbg:#1f3a52;--same:#7a7f87}}
+:root[data-theme="dark"]{--bg:#1e1e1e;--panel:#2c2c2c;--bd:#444;--ink:#f5f5f5;--ink2:#a0a0a0;--hover:#383838;--selbg:#1f3a52;--same:#7a7f87}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:13px "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--sel)}
+.top{height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--bd)}
+.logo{width:24px;height:24px;border-radius:6px;background:var(--sel);display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;text-decoration:none}
+.back{display:flex;align-items:center;height:28px;padding:0 10px;border:1px solid var(--bd);border-radius:6px;color:var(--ink);text-decoration:none;font-size:12.5px;flex:none}
+#thm{margin-left:auto;flex:none;height:28px;padding:0 10px;border:1px solid var(--bd);border-radius:6px;background:var(--panel);color:var(--ink);font:12.5px "Pretendard Variable","Pretendard",sans-serif;cursor:pointer}
+main{max-width:1080px;margin:0 auto;padding:20px 24px 48px}
+.grp{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.grp button,.ctl button{height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--bd);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.grp button.on{background:var(--sel);border-color:var(--sel);color:#fff;font-weight:600}
+h1{font-size:18px;margin:0 0 6px}
+.lead{margin:0 0 16px;color:var(--ink2);line-height:1.6;font-size:13px}
+.ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ctl .lab{font-size:11.5px;color:var(--ink2);margin-right:2px}
+.ctl button.on{border-color:var(--sel);color:var(--sel);background:var(--selbg);font-weight:600}
+.ctl .sp{flex:1}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--bd);border-radius:6px}
+table{table-layout:fixed;overflow-wrap:anywhere;word-break:keep-all;border-collapse:separate;border-spacing:0;width:100%;min-width:var(--mw,560px)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--bd);vertical-align:top;text-align:left;line-height:1.5}
+thead th{position:sticky;top:0;background:var(--panel);z-index:2;font-weight:600}
+thead th .pr{display:block;font-weight:400;font-size:11.5px;color:var(--ink2);margin-top:2px}
+thead th a.go{display:block;margin-top:6px;font-size:11.5px;font-weight:500;text-decoration:none}
+th.k,td.k{position:sticky;left:0;background:var(--panel);z-index:1;width:200px;min-width:150px;max-width:220px}
+thead th.k{z-index:3}
+td.k b{font-weight:600}
+td.k .h{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px;font-weight:400}
+td.v{min-width:120px}
+td.v.best{color:var(--sel);font-weight:600}
+tr.same td.v{color:var(--same)}
+tr.same td.k::after{content:"같음";display:inline-block;margin-left:6px;padding:0 5px;border-radius:3px;background:var(--hover);color:var(--ink2);font-size:10.5px;vertical-align:1px}
+td.nt{padding-top:0;font-size:11.5px;color:var(--ink2)}
+tr.hasnote td{border-bottom:0}
+sup a{text-decoration:none;display:inline-block;font-size:11px;padding:0 3px;margin:0 1px;background:var(--selbg);border-radius:3px}
+.src li{overflow-wrap:anywhere}
+.scroll-tip{display:none}
+@media(max-width:700px){.scroll-tip{display:block;margin:8px 0;color:var(--ink2);font-size:12px}td.k sup:first-of-type:before{content:"";display:block}}
+.src{margin:20px 0 0;padding:0 0 0 20px;font-size:12px;color:var(--ink2);line-height:1.7}
+.src li:target{background:var(--selbg)}
+.foot{margin-top:14px;font-size:12px;color:var(--ink2);line-height:1.6}
+.st{font-size:12px;font-weight:600;margin:24px 0 6px}
+@media (max-width:640px){main{padding:14px 12px 40px}.top>span{display:none}th.k,td.k{width:86px;min-width:84px}th,td{padding:8px 9px}td.v{min-width:104px}h1{font-size:16px}}
+main.wide{max-width:1400px}
+#preset:empty{display:none}
+#preset{padding:10px;background:var(--hover);border-radius:9px}
+#preset button.on{color:white;background:#1766bc;border-color:#1766bc}
+th .sample{display:block;width:100%;height:116px;object-fit:contain;margin-bottom:8px}
+thead th:not(.k){text-align:center}
+@media(min-width:900px){main:not(.wide) th .sample{height:144px}}
+th .preview{display:block;border-radius:6px}
+th .preview:hover{background:var(--hover)}
+.lead{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:640px){table{min-width:var(--compact)}.ctl button{padding:0 8px}th .sample{height:96px}}
+#license{background:var(--selbg);border-radius:10px;padding:13px 16px;margin:0 0 16px;line-height:1.65;word-break:keep-all}
+#license strong{display:block;font-size:14px;margin-bottom:2px}
+#license a{font-weight:600;color:inherit}
+#ctl button[data-drawing][aria-pressed=true]{background:#1566bb;border-color:#1566bb;color:white}
+#tbl.tanks .sample{height:clamp(132px,17vw,180px)}
+@media(max-width:640px){
+ #license{font-size:12px;padding:10px 12px}
+ #tbl.tanks thead tr{display:grid;grid-template-columns:1fr 1fr}
+ #tbl.tanks thead{display:table-caption;caption-side:top;background:var(--panel)}
+ #tbl.tanks thead th.k{display:none}
+ #tbl.tanks .sample{height:clamp(84px,31vw,152px)}
+ #tbl.tanks tbody tr:first-child td.k{width:86px}
+ #ctl:has([data-drawing]){gap:4px}
+ #ctl:has([data-drawing]) button{font-size:12px;padding-inline:7px}
+}
+#cooling{background:var(--panel);border:1px solid var(--bd);border-radius:12px;margin:0 0 16px;line-height:1.6;word-break:keep-all}
+.cold-control,.metals h2,.strain div{display:flex;align-items:center;gap:12px}
+.cold-control{background:var(--selbg);padding:12px 20px;border-radius:12px 12px 0 0}
+.cold-control button{cursor:pointer;background:var(--panel);border:1px solid var(--bd);color:var(--ink);padding:6px 12px;border-radius:7px;font:inherit;white-space:nowrap}
+.cold-control button[aria-pressed=true]{background:#1566bb;color:#fff;border-color:#1566bb}
+#chill{min-width:42px;flex:1;accent-color:#1566bb;margin:0;cursor:ew-resize;height:26px}
+#degrees{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;min-width:72px;text-align:right}
+.metals{display:grid;grid-template-columns:1fr 1fr}
+.metals article{min-width:0;padding:14px 22px}
+.metals article+article{border-left:1px solid var(--bd)}
+.metals h2{margin:0 0 10px;font-size:19px;justify-content:space-between}
+.metals h2 a{font-size:13px;font-weight:600;text-decoration:none}
+.metals img,.metals svg{display:block;width:100%;height:auto;object-fit:contain;background:#f0f6fa;border-radius:9px}
+.metals img{max-height:175px}
+.metals svg{padding:7px 0;max-height:161px}
+.cut-title{margin:12px 0 6px;font-weight:600}
+.metals p,.strain p{margin:10px 0 0}
+.strain{padding:14px 22px;border-top:1px solid var(--bd)}
+.strain b{min-width:58px;font-size:12px}
+.strain div{margin-top:7px}
+.strain span{flex:1;display:block;border:1px dashed var(--ink2);border-left:0}
+.strain i{display:block;background:#236caa;height:9px;transform-origin:left}
+#free-invar{background:#138375}
+.strain p{color:var(--ink2);font-size:12px}
+#license .more{display:block;margin-top:5px}
+@media(max-width:710px){
+ .metals{grid-template-columns:1fr}
+ .metals article+article{border-left:none;border-top:1px solid var(--bd)}
+ .metals article,.strain{padding:12px}
+ .cold-control{padding:9px;gap:6px;position:sticky;top:0;z-index:5}
+ .cold-control b{display:none}
+ .cold-control button{padding:5px 7px;font-size:12px}
+ #degrees{font-size:14px;min-width:62px}
+ .metals h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="explore.html#scene/campus" aria-label="첫 화면">◇</a><b style="font-weight:600">WhatsMadeOf</b><a class="back" href="explore.html#ai" id="bk">← 목록</a><span style="color:var(--ink2)">같은 품목군 안에서 종류를 나란히 비교해요</span></header>
+<main>
+<div class="grp" id="grp" role="tablist" aria-label="품목군"></div>
+<h1 id="ttl"></h1>
+<p class="lead" id="lead"></p>
+<aside id="license" hidden></aside>
+<section id="cooling" hidden aria-label="두 금속판의 열수축 비교">
+ <div class="cold-control">
+  <b>냉각 전후 비교</b>
+  <button type="button" data-cold="0">상온</button>
+  <input id="chill" type="range" min="0" max="100" value="100" aria-label="상온에서 LNG 온도까지 냉각">
+  <button type="button" data-cold="100">LNG 온도</button>
+  <output for="chill" id="degrees"></output>
+ </div>
+ <div class="metals">
+  <article>
+   <h2>Mark III <a href="lng-sus304l.html">304L 스테인리스강 ↗</a></h2>
+   <span data-plate aria-label="스테인리스강을 두 방향으로 성형한 격자형 주름판"></span>
+   <div class="cut-title">주름을 가로지른 단면 · 변형 확대</div>
+   <svg viewBox="0 0 360 136" role="img" aria-label="양 끝을 고정하고 냉각하면 주름이 조금 펴지며 구속에 따른 인장 응력을 줄입니다. 파선은 상온 형상입니다.">
+    <path d="M12 93H348V114H12Z" fill="#d8b37f"/>
+    <path d="M12 98H348M12 108H348" stroke="#a47845"/>
+    <path id="fold-warm" stroke="#c37425" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+    <path id="fold" stroke="#235573" stroke-width="8" fill="none"/>
+    <path id="shine" stroke="#a6e3ff" stroke-width="3" fill="none"/>
+    <path d="M13 79V102M347 79V102" stroke="#52657b" stroke-width="4"/>
+    <g id="drop" fill="#087b83"><path d="M178 0h4v13h5l-7 8-7-8h5z"/></g>
+    <g fill="#264157" font-size="12" font-weight="600">
+     <text x="21" y="24" fill="#9c5215">상온 윤곽</text><path d="M80 20H122L153 30" fill="none" stroke="#c37425" stroke-dasharray="4 3"/>
+     <text x="338" y="57" text-anchor="end" id="fold-caption">냉각 후</text>
+     <path id="leader" stroke="#276080" fill="none"/>
+     <text x="180" y="130" text-anchor="middle">합판 받침</text>
+    </g>
+   </svg>
+   <p>판 양끝이 고정되면 금속이 줄어들 때 당기는 힘이 생겨요. 볼록한 주름이 조금 펴지면서 이 힘을 줄여요. 격자 모양이라 두 방향의 변형을 받아 줄 수 있어요.</p>
+  </article>
+  <article>
+   <h2>NO96 <a href="lng-invar.html">인바 36 합금 ↗</a></h2>
+   <span data-plate aria-label="나란히 놓인 인바 띠판과 평행하게 이어진 세움 용접선"></span>
+   <div class="cut-title">용접선을 가로지른 단면</div>
+   <svg viewBox="0 0 360 136" role="img" aria-label="평평한 인바 띠판 두 장의 가장자리를 위로 세우고 맞대어 이은 용접부입니다.">
+    <path d="M12 93H348V114H12Z" fill="#d8b37f"/>
+    <path d="M12 98H348M12 108H348" stroke="#a47845"/>
+    <path d="M180 92V31" stroke="#8e9daa" stroke-width="4"/>
+    <path d="M12 89H158Q174 89 174 73V29" stroke="#235573" stroke-width="8" fill="none"/>
+    <path d="M12 89H158Q174 89 174 73V29" stroke="#a6e3ff" stroke-width="3" fill="none"/>
+    <path d="M348 89H202Q186 89 186 73V29" stroke="#246d73" stroke-width="8" fill="none"/>
+    <path d="M348 89H202Q186 89 186 73V29" stroke="#8cedd7" stroke-width="3" fill="none"/>
+    <path d="M169 32Q165 17 180 17T191 32L180 40Z" fill="#de8930" stroke="#ad591b" stroke-width="1.5"/>
+    <path d="M173 25Q180 19 186 25" stroke="#ffe4bc" stroke-width="3" fill="none"/>
+    <g fill="#264157" font-size="12" font-weight="600">
+     <text x="21" y="24" fill="#965323">용접 금속</text><path d="M82 20H141L166 25" stroke="#b05c20" fill="none"/>
+     <text x="338" y="54" text-anchor="end">세운 가장자리</text>
+     <path d="M192 57L229 50H252" stroke="#246d73" fill="none"/>
+     <text x="18" y="78">인바 띠판</text><text x="180" y="130" text-anchor="middle">합판 상판</text>
+    </g>
+   </svg>
+   <p>철에 니켈을 약 36% 넣은 인바는 냉각해도 길이 변화가 작아요. 솟은 선은 이웃한 판의 가장자리를 세워 용접한 자리예요. 판 중앙은 평평하게 유지돼요.</p>
+  </article>
+ </div>
+ <div class="strain">
+  <strong>같은 길이의 판을 고정하지 않고 냉각하면?</strong>
+  <div><b>304L</b><span><i id="free-steel"></i></span></div>
+  <div><b>인바 36</b><span><i id="free-invar"></i></span></div>
+  <p>점선은 상온 길이예요. 슬라이더를 움직여 보세요. 길이 변화와 주름 변형을 확대한 개념도이며 실제 수축량이나 비율을 나타내지 않아요. 용접부 고정구는 생략했어요.</p>
+ </div>
+</section>
+
+<div class="ctl" id="preset" aria-label="빠른 비교"></div>
+<div class="ctl" id="ctl"></div>
+<p class="scroll-tip">표를 좌우로 밀어 다른 열을 볼 수 있어요.</p>
+<div class="tw"><table id="tbl"></table></div>
+<p class="foot">파란 굵은 글씨는 그 항목에서 객관적으로 앞선 쪽(높은 효율 등)이에요. 회색은 종류끼리 값이 같은 항목이에요. (계산)은 출처 숫자로 계산한 값, (추정)은 추정이에요. 기준이 다른 값은 항목 아래에 적었어요.</p>
+<div class="st">출처</div>
+<ol class="src" id="src"></ol>
+</main>
+<script>
+/* 비교 데이터: 품목군마다 cols(종류) × rows(항목). 값은 각 페이지와 출처에서 옮김, 지어낸 숫자 없음. 새 종류 페이지를 만들면 여기에 열을 더하고 index.html 카드에 cmp 슬러그를 단다 */
+const CMP=[{"slug": "battery-cell", "title": "배터리 셀 (파우치)", "lead": "파우치·음극·분리막·전해액 구조는 같고 양극재만 달라, NCM은 같은 무게에 전기를 더 담고 LFP는 양극재 원가 몫이 작고 열에 강합니다.", "cols": [{"n": "NCM", "url": "battery-ncm-pouch.html", "product": "일반 구조 (특정 모델 없음)", "thumb": "assets/compare/battery-ncm-pouch.webp"}, {"n": "LFP", "url": "battery-lfp-pouch.html", "product": "일반 구조 (특정 모델 없음)", "thumb": "assets/compare/battery-lfp-pouch.webp"}], "rows": [{"k": "원가 비중 양극재", "hint": "셀 재료비에서 양극재가 차지하는 몫. 클수록 양극재 값에 셀 원가가 크게 흔들림", "v": ["약 57% (계산)", "약 38% (계산)"], "note": "Argonne BatPaC 모델 파우치 셀(흑연 음극)의 셀 재료비 기준, 공장·인건비 제외. NCM은 NCM955(니켈 90%) 2025년 값, LFP는 2026년 값", "src": [0]}, {"k": "양극재 핵심 금속", "hint": "비싼 니켈·코발트가 들어가는지가 원가를 가름", "v": ["리튬 · 니켈 · 코발트 · 망간", "리튬 · 철 · 인"], "src": [2]}, {"k": "셀 에너지 밀도", "hint": "셀 1kg에 담는 전기. 높을수록 같은 무게로 더 멀리 감", "v": ["320 Wh/kg", "234 Wh/kg"], "best": 0, "note": "Argonne BatPaC 모델 파우치 셀 기준. 널리 쓰이는 흑연 음극끼리 견줌(NCM 2025년 값, LFP 2026년 값). NCM 음극에 실리콘을 5% 섞은 2026년 값은 348Wh/kg. 유안타증권·LG엔솔 자료의 LFP 90~170Wh/kg는 셀·팩 기준이 밝혀져 있지 않아 다름", "src": [0]}, {"k": "주 용도", "hint": "주로 어디에 팔리는지", "v": ["전기차", "ESS · 보급형 전기차"], "src": [2]}, {"k": "열 분해 시작 온도", "hint": "이 온도부터 속 물질이 분해되기 시작. 높을수록 불에 강함", "v": ["약 300℃", "약 500~600℃"], "best": 1, "note": "배터리 온도 기준(유안타증권). LFP 값은 LG에너지솔루션 블로그도 같음", "src": [1, 2]}, {"k": "수명 (충전 횟수)", "hint": "몇 번 충전·방전해도 쓸 만한지", "v": ["1,000~2,000회", "약 2,000회"], "note": "유안타증권 비교표 기준(같은 표). LG에너지솔루션은 자사 LFP를 1만 번 넘게 충전할 수 있다고 밝힘(2026.5)", "src": [1, 2]}, {"k": "공칭 전압 (셀)", "hint": "셀 하나의 기본 전압. 높을수록 같은 용량에 에너지가 많음", "v": ["3.6~3.7 V", "3.2~3.3 V"], "src": [1]}, {"k": "양극재 용량", "hint": "양극재 1g이 담는 전기의 양", "v": ["210 mAh/g", "157 mAh/g"], "best": 0, "note": "Argonne BatPaC 모델 입력값(2025·2026년 같음)", "src": [0]}, {"k": "양극 집전체", "hint": "양극재를 바르는 얇은 금속판", "v": ["알루미늄박", "알루미늄박"], "note": "두 종류 같음", "src": [3]}, {"k": "음극", "hint": "충전된 리튬을 보관하는 판", "v": ["흑연 · 구리박", "흑연 · 구리박"], "note": "두 종류 같음", "src": [3]}, {"k": "파우치 필름", "hint": "셀을 싸는 알루미늄 겹 필름", "v": ["7개 층", "7개 층"], "note": "두 종류 같음", "src": [3]}], "sources": [{"t": "Argonne 국립연구소: Estimated Cost of EV Batteries 2019-2026, BatPaC 모델 (2026.8)", "url": "https://www.anl.gov/sites/www/files/2026-09/GPRA2026%202026-08-19.pdf"}, {"t": "유안타증권: 파고들다 I. LFP Battery (2024.2)", "url": "https://file.myasset.com/sitemanager/upload/2024/0220/194325/20240220194325247_0_ko.pdf"}, {"t": "LG에너지솔루션 블로그: LFP Batteries Reshaping the Market with Cost Competitiveness and Safety (2026.5)", "url": "https://inside.lgensol.com/en/2026/05/lfp-batteries-reshaping-the-market-with-cost-competitiveness-and-safety/"}, {"t": "LG에너지솔루션: 한눈에 보는 배터리 제조공정", "url": "https://files-scs.pstatic.net/2023/07/06/F0pbCne821/한눈에 보는 배터리 제조공정_LG엔솔_13쪽.pdf"}]}, {"slug": "fuel-cell", "title": "연료전지", "lead": "전해질 종류에 따라 작동 온도·촉매·연료가 갈리고, 그래서 수소차(PEMFC)·우주선(알칼라인)·발전(SOFC·PAFC)으로 쓰임새가 나뉩니다.", "cols": [{"n": "PEMFC", "url": "fuel-cell-pem.html", "product": "토요타 미라이 2세대", "thumb": "assets/compare/fuel-cell-pem.webp"}, {"n": "알칼라인", "url": "fuel-cell-alkaline.html", "product": "NASA 우주왕복선 오비터 연료전지", "thumb": "assets/compare/fuel-cell-alkaline.webp"}, {"n": "SOFC", "url": "fuel-cell-solid-oxide.html", "product": "Bloom Energy Server 6.5", "thumb": "assets/compare/fuel-cell-solid-oxide.webp"}, {"n": "PAFC", "url": "fuel-cell-phosphoric-acid.html", "product": "두산퓨얼셀 PureCell M400 NG", "thumb": "assets/compare/fuel-cell-phosphoric-acid.webp", "detail": "block"}], "rows": [{"k": "주 용도", "hint": "어디에 팔리는지", "v": ["수소차", "우주선 전원", "분산 발전 (데이터센터 등)", "건물 · 데이터센터의 전기와 온수"], "src": [0, 3, 6, 8, 10]}, {"k": "대표 회사", "hint": "각 페이지 '관련 회사' 기준", "v": ["토요타 · 현대차 · Ballard", "UTC Power(옛) · AFC Energy", "Bloom · 블룸SK퓨얼셀 · 미코파워", "두산퓨얼셀 · 후지전기"], "note": "SOFC는 두산퓨얼셀도 개발 · 생산 중 (페이지 기준)."}, {"k": "예시 제품 출력", "hint": "그림의 예시 제품 1대가 내는 전력", "v": ["128 kW (스택)", "12 kW (1대, 최대 16 kW)", "325 kW (서버, 교류 순출력)", "440 kW (정격)"], "note": "기준이 다름: PEMFC는 스택, 알칼라인은 연료전지 1대(오비터당 3대), SOFC·PAFC는 발전 설비 전체.", "src": [1, 3, 6, 8]}, {"k": "발전 효율 (전기)", "hint": "연료 에너지 중 전기로 바뀌는 비율", "v": ["약 60% (DOE 일반값)", "70% 넘음", "65~53% (수명 누적)", "43%"], "note": "기준이 달라 단순 비교 주의. PEMFC는 미라이 값이 페이지에 없어 미국 에너지부 일반값(수소 직접 사용, LHV). 알칼라인은 NASA 오비터, SOFC는 Bloom 데이터시트(LHV, 교류 순출력, 수명 기간 누적 범위), PAFC는 두산 사양.", "src": [10, 3, 6, 8]}, {"k": "열 포함 총효율", "hint": "남는 열까지 온수·난방으로 팔 때의 효율", "v": ["해당 없음 (차량용)", "해당 없음 (우주선용)", "90% 넘음", "90%"], "note": "SOFC는 350℃ 넘는 배기열 회수 기준, PAFC는 120℃ 열 · 60℃ 온수 공급 기준.", "src": [6, 8]}, {"k": "연료", "hint": "무엇을 넣어 전기를 만드는지", "v": ["순수 수소 (70MPa 탱크)", "순수 수소 + 순수 산소", "천연가스 (셀 안에서 수소로)", "천연가스 → 개질기 → 수소"], "note": "PAFC는 수소 전용 모델도 있음. 알칼라인은 공기 속 이산화탄소에 전해질이 망가져 순수 산소를 씀.", "src": [1, 3, 6, 7, 8]}, {"k": "촉매 (귀금속 여부)", "hint": "반응을 돕는 물질. 백금이면 원가 부담", "v": ["백금", "백금 계열 (산소극 은·니켈 가능)", "니켈 (귀금속 없음)", "백금"], "note": "알칼라인 촉매는 일반적인 알칼라인 셀 기준(오비터 생산형 세부 소재는 비공개).", "src": [7, 9]}, {"k": "작동 온도", "hint": "높을수록 시동은 느리지만 백금 없이 천연가스를 바로 쓸 수 있음", "v": ["약 80℃", "약 80℃", "약 700~1,000℃", "160~200℃"], "note": "미국 에너지부 일반 범위: PEMFC 120℃ 미만, 알칼라인 100℃ 미만, PAFC 150~200℃, SOFC 500~1,000℃. 표의 PAFC 는 두산퓨얼셀이 밝힌 값.", "src": [3, 7, 8, 10, 12]}, {"k": "전해질", "hint": "이온만 통과시키는 가운데 층. 이것으로 종류를 나눔", "v": ["불소계 고분자 막 (고체)", "수산화칼륨 약 30% (액체)", "지르코니아 세라믹 (고체)", "진한 인산 (액체)"], "note": "액체 전해질은 시트에 적셔 씀: 알칼라인은 석면 매트릭스, PAFC는 탄화규소 시트. SOFC는 스칸디아 안정화 지르코니아(Bloom 특허 기준).", "src": [4, 9, 10]}, {"k": "이동하는 이온 · 방향", "hint": "전해질을 지나가는 것과 그 방향", "v": ["수소 이온 H⁺: 연료극→공기극", "수산화 이온 OH⁻: 산소극→수소극", "산소 이온 O²⁻: 공기극→연료극", "수소 이온 H⁺: 연료극→공기극"], "src": [7, 10]}, {"k": "셀 수 (예시 제품)", "hint": "얇은 셀을 몇 장 쌓았는지", "v": ["330장 (1세대 370장)", "96장 (32장 × 3묶음)", "약 2,000장/모듈 (계산)", "376장 × 4묶음 (특허의 예)"], "note": "SOFC는 50kW 모듈 ÷ 셀 25W로 계산, 스택당 장 수는 비공개. PAFC는 두산퓨얼셀 냉각판 특허에 적힌 예이며, 제품의 셀 수로 밝힌 값은 아님. 알칼라인 32장×3묶음은 2차 자료 기준.", "src": [0, 3, 5, 11]}, {"k": "셀 1장 출력", "hint": "셀 한 장이 내는 전력", "v": ["약 0.39 kW (계산)", "약 0.13 kW (계산)", "약 25 W", "약 0.29 kW (계산)"], "note": "PEMFC 128kW ÷ 330장, 알칼라인 12kW ÷ 96장, PAFC 440kW ÷ 1,504장으로 계산. SOFC는 Bloom SEC 자료 값.", "src": [1, 3, 5, 8, 11]}, {"k": "분리판 소재", "hint": "셀 사이에 끼우는 판. 가스 길을 내고 전기를 넘김", "v": ["티타늄 (1세대 분석)", "확인 못 함", "크롬 기반 합금", "흑연 + 수지"], "note": "PEMFC 2세대 분리판 소재는 공개 자료로 확인 못 함. SOFC 판은 '인터커넥트'라고 부름. PAFC는 NASA 1984 보고서 기준(흑연 + 페놀 수지).", "src": [2, 5]}], "sources": [{"t": "Toyota Europe: Introducing the all-new Toyota Mirai (2020)", "url": "https://newsroom.toyota.eu/introducing-the-all-new-toyota-mirai/"}, {"t": "Toyota Pressroom: 2세대 미라이 발표 (2020)", "url": "https://pressroom.toyota.com/toyota-introduces-second-generation-mirai-fuel-cell-electric-vehicle-as-design-and-technology-flagship-sedan/"}, {"t": "Argonne: 미라이 1세대 분석 (2018)", "url": "https://publications.anl.gov/anlpubs/2018/06/144774.pdf"}, {"t": "NASA Burke: Fuel Cells for Space Science Applications (2003)", "url": "https://ntrs.nasa.gov/api/citations/20040010319/downloads/20040010319.pdf"}, {"t": "NASA CR-165417: 알칼라인 연료전지 셀 구성 (1981)", "url": "https://ntrs.nasa.gov/api/citations/19810021971/downloads/19810021971.pdf"}, {"t": "Bloom Energy SEC 제출 자료: Fuel Cell Power Module Life (2019)", "url": "https://www.sec.gov/Archives/edgar/data/1664703/000166470319000037/ex991_fuelcelllife.htm"}, {"t": "Bloom Energy Server 6.5 데이터시트 (2026.2)", "url": "https://www.bloomenergy.com/wp-content/uploads/bloom-energy-server-datasheet-feb-2026.pdf"}, {"t": "Bloom: Everything You Need to Know About SOFC (블로그)", "url": "https://www.bloomenergy.com/blog/everything-you-need-to-know-about-solid-oxide-fuel-cells/"}, {"t": "두산퓨얼셀: PureCell Model 400 NG", "url": "https://www.doosanfuelcell.com/en/prod/prod-0101/"}, {"t": "UTC 특허 US4017664A: 인산 연료전지용 탄화규소 매트릭스", "url": "https://patents.google.com/patent/US4017664A/en"}, {"t": "미국 에너지부: Fuel Cells Fact Sheet (2015.11)", "url": "https://www.energy.gov/sites/prod/files/2015/11/f27/fcto_fuel_cells_fact_sheet.pdf"}, {"t": "두산퓨얼셀 아메리카 특허 US9685666B2: 냉각판 (스택 하나에 셀 376장의 예)", "url": "https://patents.google.com/patent/US9685666B2/en"}, {"t": "두산퓨얼셀: 2026년 3분기 경영실적 (작동 온도)", "url": "https://www.doosanfuelcell.com/file/down/0907af7f-99f1-4afe-a79f-aab76c830c8c"}]}, {"slug": "electrolyzer", "title": "수전해", "lead": "네 종류 모두 전기로 물을 수소와 산소로 쪼개지만, 이온이 지나가는 물질(액체·고분자 막·세라믹·음이온 막)이 달라서 귀금속 사용, 전기 소모, 가격, 상용화 정도가 갈립니다.", "cols": [{"n": "알칼라인", "url": "electrolyzer-alkaline.html", "product": "티센크루프 누세라 scalum 20MW", "thumb": "assets/compare/electrolyzer-alkaline.webp"}, {"n": "PEM", "url": "electrolyzer-pem.html", "product": "지멘스 에너지 Elyzer P-300", "thumb": "assets/compare/electrolyzer-pem.webp"}, {"n": "SOEC", "url": "electrolyzer-solid-oxide.html", "product": "탑소 SOEC (헤르닝 공장)", "thumb": "assets/compare/electrolyzer-solid-oxide.webp"}, {"n": "AEM", "url": "electrolyzer-aem.html", "product": "엔에이프터 EL 4.1", "thumb": "assets/compare/electrolyzer-aem.webp"}], "rows": [{"k": "귀금속 사용", "hint": "이리듐·백금처럼 비싸고 귀한 금속이 들어가는지. 원가와 공급 위험을 가릅니다", "v": ["없음 (니켈)", "이리듐·백금, 금 코팅", "없음 (니켈·세라믹)", "없음 (니켈·철)"], "note": "IRENA 2020 표 1의 전극·촉매·양극판 소재 기준. PEM은 산소 쪽 이리듐, 수소 쪽 백금, 티타늄 판에 백금·금 코팅.", "src": [0]}, {"k": "전력 소모 (수소 1kg당)", "hint": "수소 1kg을 만드는 데 드는 전기. 낮을수록 좋습니다. 수소 원가의 대부분이 전기 요금", "v": ["50~78 kWh", "50~83 kWh", "40~50 kWh", "57~69 kWh"], "best": 2, "note": "IRENA 2020 표 6, 시스템 기준(주변 설비 포함, 2020년 범위). SOEC는 열을 따로 넣어 전기가 덜 듦. 같은 보고서 요약표(ES1)는 SOEC를 45~55 kWh로 적음. 탑소 실증은 36 kWh 미만(SOEC 페이지).", "src": [0, 4]}, {"k": "설비 가격 (시스템)", "hint": "10MW 이상 설비 전체를 사는 값. 전기 1kW 용량당 달러", "v": ["500~1,000 $/kW", "700~1,400 $/kW", "알 수 없음 (IRENA)", "알 수 없음 (IRENA)"], "best": 0, "note": "IRENA 2020 표 6·ES1, 10MW 이상 시스템. 2020년 값이라 지금 시세와 다를 수 있음.", "src": [0]}, {"k": "스택 가격 (스택만)", "hint": "핵심 부품인 스택만의 값. 1MW 이상 대형 스택, 1kW당 달러", "v": ["270 $/kW", "400 $/kW", "2,000 $/kW 초과", "알 수 없음 (IRENA)"], "best": 0, "note": "IRENA 2020 표 6·ES1. 2020년 값.", "src": [0]}, {"k": "상용화 단계", "hint": "얼마나 널리 팔리고 쓰이는지", "v": ["상용", "상용", "kW급, 실증 1MW (2020)", "소수 회사 판매 (2020)"], "note": "IRENA 2020 본문·ES1 기준(ES1은 SOEC·AEM을 실험실 수준으로 분류). 이후 탑소 헤르닝 SOEC 공장(연 500MW), 엔에이프터 MW급 묶음(Multicore) 등 상용화 초기에 들어섬(각 페이지 회사 자료).", "src": [0, 4, 5]}, {"k": "세계 설치 비중 (2024년 말)", "hint": "전 세계에 깔린 수전해 설비 가운데 차지하는 몫", "v": ["약 60% (1위)", "약 22% (계산)", "기타에 포함", "기타에 포함"], "note": "IEA 세계 수소 보고서 2025, 그림 3.11. 2024년 말 전체 약 2GW. IEA는 알칼라인·PEM만 따로 집계하고 SOEC·AEM은 '기타·미상'(약 0.37GW, 약 18%)에 묶음. PEM 22%는 그림 수치 0.45GW÷2GW로 계산.", "src": [1]}, {"k": "스택 수명", "hint": "스택을 바꾸기 전까지 돌릴 수 있는 시간", "v": ["6만 시간", "5만~8만 시간", "2만 시간 미만", "5천 시간 초과"], "note": "IRENA 2020 표 6·ES1, 스택 기준. 알칼라인 전통 설계는 30년 넘게 쓰기도 함(IRENA 본문). AEM은 막 내구성이 과제.", "src": [0]}, {"k": "전류 밀도", "hint": "같은 면적에서 수소를 얼마나 많이 만드는지. 높을수록 장치를 작게 만들 수 있습니다", "v": ["0.2~0.8 A/cm²", "1~2 A/cm²", "0.3~1 A/cm²", "0.2~2 A/cm²"], "best": 1, "note": "IRENA 2020 표 6, 정격 기준.", "src": [0]}, {"k": "출력 변동 대응 (부하 범위)", "hint": "정격 대비 얼마나 낮게·높게 돌릴 수 있는지. 넓을수록 태양광·풍력처럼 들쭉날쭉한 전기와 잘 맞습니다", "v": ["15~100%", "5~120%", "30~125%", "5~100%"], "best": 1, "note": "IRENA 2020 표 6 일반값. 제품마다 다름(예: 누세라 scalum 최소 부하 10%, 알칼라인 페이지).", "src": [0, 2]}, {"k": "작동 온도", "hint": "돌아갈 때 스택 온도", "v": ["70~90℃", "50~80℃", "700~850℃", "40~60℃"], "note": "IRENA 2020 표 1. 엔에이프터 제품은 55℃(AEM 페이지).", "src": [0, 5]}, {"k": "전해질 · 격막", "hint": "이온이 지나가는 물질과, 수소·산소가 섞이지 않게 막는 칸막이", "v": ["진한 KOH 액체 + 다공질 격막", "고체 고분자 막 (PFSA)", "고체 세라믹 (YSZ)", "고체 음이온 막 + 묽은 알칼리액"], "note": "알칼라인만 액체 전해액(KOH 5~7mol/L)과 따로 된 격막(ZrO₂+PPS)을 씀. 나머지는 고체 막이 격막을 겸함(IRENA 2020 표 1). 엔에이프터는 1% KOH 용액 사용(AEM 페이지).", "src": [0, 5]}, {"k": "셀 모양 · 전극 면적", "hint": "셀 한 장의 생김새와 크기", "v": ["큰 원형 · 1~3 m²", "사각 평판 · 약 1,500 cm²", "평판 세라믹 · 약 200 cm²", "작은 사각 · 면적 확인 못 함"], "note": "모양은 각 페이지 그림, 면적은 IRENA 2020 표 6. IRENA 본문은 PEM 셀 면적이 2,000cm²에 다가가는 중이라고 적음. AEM 면적은 표에서 확인하지 못함.", "src": [0]}, {"k": "스택 1개 크기", "hint": "스택 한 덩어리가 받는 전력", "v": ["1 MW", "1 MW", "5 kW", "2.5 kW"], "note": "IRENA 2020 표 6 일반값. 예시 제품: 누세라 모듈 20MW, 지멘스 어레이 17.5MW = 스택 24개, 엔에이프터 1MW 묶음 = 스택 420개(각 페이지).", "src": [0, 2, 3, 5]}, {"k": "대표 회사", "hint": "이 방식 장치를 만드는 주요 회사", "v": ["누세라, LONGi, PERIC", "지멘스 에너지, ITM, Nel", "탑소, 블룸에너지, 선파이어", "엔에이프터"], "note": "각 페이지 '관련 회사' 기준. Nel은 알칼라인도 만듦, PEM에는 Plug Power도 있음.", "src": [2, 3, 4, 5]}], "sources": [{"t": "IRENA: Green hydrogen cost reduction, 표 1·표 6·표 ES1 (2020.12)", "url": "https://www.irena.org/Publications/2020/Dec/Green-hydrogen-cost-reduction"}, {"t": "IEA: Global Hydrogen Review 2025, 그림 3.11 (2025)", "url": "https://www.iea.org/reports/global-hydrogen-review-2025"}, {"t": "thyssenkrupp nucera: Alkaline Water Electrolysis", "url": "https://www.thyssenkrupp-nucera.com/technologies/alkaline-water-electrolysis"}, {"t": "Siemens Energy: Hydrogen and Power-to-X solutions (브로슈어)", "url": "https://assets.siemens-energy.com/dam/973beb1b-97e0-4150-9c2e-b29800761a8c/Electrolyzer_Brochure_Hydrogen_PowertoX-pdf_Original%20file.pdf"}, {"t": "Topsoe: Five pivotal years in the history of Topsoe's SOEC", "url": "https://www.topsoe.com/blog/from-vision-to-reality-five-pivotal-years-in-the-history-of-topsoes-soec"}, {"t": "Enapter Handbook: AEM Technology", "url": "https://handbook.enapter.com/knowledge_base/aem_technology.html"}]}, {"slug": "transformer", "title": "변압기", "lead": "넷 다 기름에 담근 「전압 계단」이지만, 송전, 변전, 건물 앞, 전봇대 가운데 어디에 쓰이느냐에 따라 크기가 수천 배 다르고 냉각, 탭 절환, 철심의 모양이 달라집니다.", "cols": [{"n": "대형", "url": "power-transformer-large.html", "product": "HD현대일렉트릭 345kV·450MVA (미국 로스루나스 변전소, 2025)", "thumb": "assets/compare/power-transformer-large.webp"}, {"n": "중대형", "url": "power-transformer-medium.html", "product": "HD현대일렉트릭 33/44/55MVA (69kV/34.5kV, 2025년 8월 제작)", "thumb": "assets/compare/power-transformer-medium.webp"}, {"n": "패드", "url": "power-transformer-pad.html", "product": "3상 패드 변압기 2,500kVA (34.5kV/480V, 겉 치수는 프롤렉 GE)", "thumb": "assets/compare/power-transformer-pad.webp"}, {"n": "주상", "url": "power-transformer-small.html", "product": "제룡전기 고효율 아몰퍼스 주상변압기 50kVA", "thumb": "assets/compare/power-transformer-small.webp"}], "rows": [{"k": "쓰이는 곳", "hint": "전력망의 어느 단계에서 전압을 바꾸나", "v": ["송전 (345kV 변전소)", "변전 (공장과 데이터센터 가까운 변전소)", "배전 (건물 바로 앞의 콘크리트 받침)", "배전 (전봇대 위)"], "src": [13, 4, 14, 5]}, {"k": "수치 기준", "hint": "표의 숫자가 무엇을 기준으로 한 값인가", "v": ["미국 실제 납품 1대", "미국에서 파는 실물 1대", "프롤렉 GE의 2,500kVA (속은 대표 배치)", "제룡전기 실제 모델"], "note": "네 칸은 서로 다른 제품입니다. 대형은 제조사가 올린 미국 345kV 납품 글, 중대형은 판매사가 낸 HD현대일렉트릭 제품 자료, 패드는 프롤렉 GE 카탈로그, 주상은 제룡전기 공개 사양 기준입니다.", "src": [13, 4, 14, 5]}, {"k": "전압 (1차 / 2차)", "hint": "들어오는 전압 → 나가는 전압", "v": ["345 kV / 비공개 (115kV로 설명)", "69 / 34.5 kV", "34.5 kV / 480 V", "13,200 / 230 V"], "note": "패드의 480V는 카탈로그에서 고를 수 있는 저압 가운데 건물에서 흔히 쓰는 예입니다. 주상은 22.9kV 배전선의 한 상(약 13.2kV)만 받습니다.", "src": [13, 4, 14, 5]}, {"k": "용량", "hint": "한 번에 보낼 수 있는 전력의 크기", "v": ["450 MVA", "33 / 44 / 55 MVA", "2,500 kVA", "50 kVA"], "note": "중대형의 세 숫자는 팬을 끔, 1단, 2단일 때입니다. 1MVA는 1,000kVA라, 패드는 중대형의 22분의 1, 주상은 1천분의 1쯤입니다.", "src": [13, 4, 14, 5]}, {"k": "상 (단상 / 3상)", "hint": "전선 3가닥을 한꺼번에 받나, 1가닥만 받나", "v": ["3상 (부싱 7개로 그림)", "3상 (한 탱크)", "3상 (한 탱크)", "단상 · 60Hz"], "src": [13, 4, 14, 5]}, {"k": "무게", "v": ["약 276톤 (운송 때로 보임)", "약 84.6톤", "약 6.3톤", "340 kg"], "src": [13, 4, 14, 5]}, {"k": "절연유 양", "hint": "절연과 냉각을 맡는 기름의 양", "v": ["비공개 (500kV 예 약 12만 L)", "약 22,700 L", "약 1,840 L", "약 90 L (동급 태영 제품)"], "note": "대형과 주상은 다른 제품의 값입니다. 대형은 PSE 500/115kV 3상(약 32,000갤런), 주상은 태영일렉트릭 50kVA 아몰퍼스형입니다.", "src": [3, 4, 14, 6]}, {"k": "철심 소재 · 형태", "hint": "자기장이 지나가는 쇠 뭉치. 전기를 안 써도 나는 손실을 좌우", "v": ["방향성 전기강판 · 3다리(추정)", "방향성 전기강판 · 3다리", "방향성 전기강판 · 감은 고리 4개, 5다리", "아몰퍼스 메탈 · 고리 2개(추정)"], "note": "대형의 다리 수는 비공개입니다(5다리도 쓰임). 중대형의 다리 수는 제품 자료의 값이고 강판의 종류는 일반 구성입니다. 패드는 미국 에너지부 문서의 1,500kVA 예를 따랐습니다. 주상은 외철형(고리 2개 + 코일 1개)으로 그렸지만 실제 배치는 비공개입니다. 주상 아몰퍼스형 무부하손 35W, 같은 용량 규소강판형 89W.", "src": [0, 4, 16, 5, 10, 11]}, {"k": "냉각 방식", "hint": "기름의 열을 어떻게 버리나", "v": ["방열기 + 팬 2단 (ONAN/ONAF)", "방열기 14개 + 팬 2단", "방열기 (팬 없음)", "외함 겉면 자연 냉각"], "note": "주상은 방열기와 팬 없이 둥근 통 겉면으로 식힙니다(방열판 없는 모양은 추정).", "src": [0, 4, 14]}, {"k": "탭 절환기", "hint": "감은 수를 바꿔 전압을 맞추는 장치. 부하 시 = 전기를 끊지 않고 바꿈", "v": ["비공개 (부하 시 방식으로 그림)", "부하 시 (단 수 비공개)", "무전압 · 5단 · 한 칸 2.5%", "무부하 · 3단"], "note": "대형은 이 제품의 탭 절환기 유무와 종류가 비공개라 미국 변전용의 흔한 구성(부하 시, 미국 관례 ±10%·33단)으로 그렸습니다. 무전압과 무부하는 모두 전기를 끊고 바꾸는 방식입니다.", "src": [0, 4, 14, 7]}, {"k": "부싱 수", "hint": "탱크 밖으로 전선을 꺼내는 절연 단자의 개수", "v": ["7 (고압3·저압3·중성점1)", "10 (고압3·저압3·중성점과 안정 권선4)", "10 (고압6·저압4)", "3 (고압1·저압2, 저압 추정)"], "note": "중대형은 도면에서 센 수이고, 작은 부싱의 이름은 표와 맞춰 정했습니다. 패드의 고압 여섯은 받는 쪽 셋과 넘기는 쪽 셋입니다. 주상의 저압 2개는 230V 한 쌍 기준 추정입니다.", "src": [0, 4, 15, 9]}, {"k": "납기 · 공급 상황 (미국)", "hint": "주문 뒤 받기까지 걸리는 시간과 공급 부족 정도", "v": ["80~210주 · 부족 약 30%", "약 128주 · 부족 약 30%", "16~26개월 · 부족이 더 심해질 전망", "납기 확인 못 함 · 부족 약 10%"], "note": "80~210주는 대형 변전용(우드맥킨지, 2024년), 128주는 전력용 변압기 전체(POWER, 2026년 1월), 16~26개월은 2026년 패드 변압기(쿠시먼앤드웨이크필드 값을 인용한 글)입니다. 부족 비율은 2025년 우드맥킨지의 전력용과 배전용 값입니다.", "src": [1, 2, 18, 19]}, {"k": "한국 주요 회사", "v": ["HD현대일렉트릭·효성중공업·LS일렉트릭", "HD현대일렉트릭·효성중공업·LS일렉트릭·일진전기", "산일전기·HD현대일렉트릭·제룡전기", "제룡전기·태영일렉트릭·협화전기"], "note": "산일전기는 2026년 1~3분기 매출의 97.4%, 제룡전기는 2024년 상반기 매출의 91.6%가 수출입니다.", "src": [8, 4, 12, 17, 5, 6, 7]}], "sources": [{"t": "IEEE PES: 변압기 설계와 설계 변수", "url": "https://site.ieee.org/gms-pes/files/2014/11/Transformer-Design-and-Design-Parameters.pdf"}, {"t": "우드맥킨지: 변압기 납기 (2024.4)", "url": "https://www.woodmac.com/ja/news/opinion/supply-shortages-and-an-inflexible-market-give-rise-to-high-power-transformer-lead-times/"}, {"t": "우드맥킨지: 2025년 미국 변압기 공급 부족 30% · 10% (2025.8)", "url": "https://www.woodmac.com/press-releases/power-transformers-and-distribution-transformers-will-face-supply-deficits-of-30-and-10-in-2025"}, {"t": "T&D World: PSE 500/115kV 3상 변압기 (기름 약 32,000갤런)", "url": "https://www.tdworld.com/substations/article/21273190/puget-sound-energy-installs-high-voltage-transformer"}, {"t": "현대일렉트릭: 33/44/55MVA 변압기 시험·사양 자료 (2025)", "url": "https://prismecs.com/assets/downloadfiles/hyundai-electric-tm1337-transformer-package.pdf"}, {"t": "제룡전기: 유입변압기 · 주상변압기 사양", "url": "https://www.cheryongelec.com/?act=info.page&pcode=kr_oil"}, {"t": "태영일렉트릭: 고효율 아몰퍼스 주상변압기", "url": "https://taeyoungelectric.com/blog/portfolio/high-efficiency-amorhpous-pole-transformers/"}, {"t": "협화전기: 변압기 (고효율 주상, 3탭)", "url": "https://www.hyuphwa.co.kr/TRANSFORMER"}, {"t": "CEO스코어데일리: 전력기기 수출 5년 새 2배 (2026.12)", "url": "https://ceoscoredaily.com/page/view/2026120216514673945"}, {"t": "특허 KR101642765B1: 고압 복합부싱 주상변압기", "url": "https://patents.google.com/patent/KR101642765B1/ko"}, {"t": "Metglas: 배전 변압기 철심용 2605HB1M 기술 자료 (2020.5)", "url": "https://metglas.com/wp-content/uploads/2020/05/DT-Core-TechBulletin-21-May-2020-Final.pdf"}, {"t": "특허 US6411188B1: 단상 아몰퍼스 변압기 외철형·내철형", "url": "https://patents.google.com/patent/US6411188B1/en"}, {"t": "효성중공업: 변압기", "url": "https://hyosungheavyindustries.com/en/business/power-products/P010101"}, {"t": "HD현대일렉트릭: 미국 로스루나스 변전소용 345kV·450MVA 변압기 (2025.5)", "url": "https://www.linkedin.com/posts/hd-hyundaielectric_hd-hyundai-electric-supplied-a-345kv-450mva-activity-7324007244155469824-Kc4U"}, {"t": "프롤렉 GE: 3상 패드 변압기 카탈로그 (치수, 무게, 기름)", "url": "https://www.gevernova.com/grid-solutions/products/brochures/CommercialThreePhasePadMounted.pdf"}, {"t": "게인즈빌 전력회사: 3상 패드 변압기 규격 (단자 배치, 효율)", "url": "https://www.gru.com/Portals/0/Legacy/Pdf/StandPage/Electric/T-95.11.pdf"}, {"t": "미국 에너지부: 배전 변압기 기술 문서 (2021)", "url": "https://downloads.regulations.gov/EERE-2019-BT-STD-0018-0022/content.pdf"}, {"t": "산일전기: 2026년 3분기 보고서", "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001322"}, {"t": "POWER: 미국 변압기 부족과 납기 (2026.1)", "url": "https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/"}, {"t": "American Compute: 변압기 납기 (2026.12)", "url": "https://www.amcompute.com/insights/transformer-shortage"}]}, {"slug": "hbm", "title": "HBM", "lead": "HBM4는 HBM3E보다 데이터 통로를 두 배(1,024→2,048개)로 늘리고 맨 아래 베이스 다이를 파운드리 로직 공정으로 바꿔, 스택 하나의 대역폭과 용량을 키운 세대입니다.", "cols": [{"n": "HBM3E", "url": "semiconductor-hbm.html", "product": "HBM3E 8단 (B200 탑재분, SK하이닉스)", "thumb": "assets/compare/semiconductor-hbm.webp"}, {"n": "HBM4", "url": "semiconductor-hbm4.html", "product": "SK하이닉스 HBM4 12단 (Rubin 탑재)", "thumb": "assets/compare/semiconductor-hbm4.webp"}], "rows": [{"k": "예시 제품", "hint": "표의 숫자가 기준으로 삼은 제품", "v": ["SK하이닉스 HBM3E 8단", "SK하이닉스 HBM4 12단"], "src": [0, 10]}, {"k": "단수 (쌓은 D램 수)", "hint": "D램 칩을 몇 장 위로 쌓았나", "v": ["8단 (8·12·16단 제품 있음)", "12단 (16단도 공개)"], "note": "HBM4 JEDEC 표준은 4·8·12·16단을 허용합니다.", "src": [3, 0]}, {"k": "용량 (스택당)", "hint": "HBM 하나(쌓은 탑 하나)에 담기는 데이터 양", "v": ["24 GB (계산)", "36 GB"], "best": 1, "note": "HBM3E는 B200의 192GB ÷ 8개로 계산한 값입니다. 엔비디아 DGX B200 공식 사양은 GPU당 사용 가능 180GB(1,440GB ÷ 8)입니다. 단수가 달라(8단 vs 12단) 세대 차이만의 결과는 아닙니다.", "src": [11, 10, 0]}, {"k": "데이터 통로 (I/O 폭)", "hint": "한 번에 오가는 데이터 선의 수. 많을수록 넓은 도로", "v": ["1,024 개", "2,048 개"], "best": 1, "src": [1]}, {"k": "핀당 속도 (메모리 회사 발표)", "hint": "데이터 선 한 가닥이 1초에 나르는 양", "v": ["9.2 Gbps (계산)", "10 Gbps 이상"], "best": 1, "note": "HBM3E 값은 SK하이닉스 발표 1.18TB/s × 8 ÷ 1,024로 계산했습니다. 둘 다 메모리 회사가 밝힌 제품 성능이며, GPU에서 실제로 돌리는 속도는 더 낮을 수 있습니다.", "src": [9, 1]}, {"k": "스택당 대역폭 (메모리 회사 발표)", "hint": "HBM 하나가 1초에 주고받는 데이터 양", "v": ["1.18 TB/s", "2 TB/s 이상"], "best": 1, "note": "HBM3E 1.18TB/s는 SK하이닉스가 36GB(12단) HBM3E를 소개하며 밝힌 값입니다. 8단 제품의 값은 따로 확인하지 못했습니다.", "src": [9, 0]}, {"k": "GPU 안 스택당 대역폭", "hint": "실제 GPU에 달려 쓰일 때의 값", "v": ["1 TB/s (B200, 계산)", "2.4 TB/s (Rubin, 계산)"], "best": 1, "note": "B200은 엔비디아 DGX B200 사양 64TB/s ÷ GPU 8개 ÷ HBM 8개, Rubin은 19.2TB/s ÷ HBM 8개로 계산했습니다.", "src": [10, 12]}, {"k": "베이스 다이 공정", "hint": "D램 탑 맨 아래 관리용 칩을 어디서, 어떤 공정으로 만드나", "v": ["D램 공정 (메모리 회사 직접)", "파운드리 로직 공정"], "note": "HBM4: SK하이닉스는 TSMC 12nm급(보도), 삼성전자는 자사 4나노. 마이크론은 HBM4까지 D램 공정을 유지한다고 알려졌습니다.", "src": [7, 6, 2]}, {"k": "패키지 높이 한도", "hint": "규격이 정한 탑 전체 높이의 상한. 낮을수록 더 얇게 갈아야 함", "v": ["720 ㎛", "775 ㎛"], "note": "높이는 55㎛만 늘었는데 단수는 늘어, 칩을 더 얇게 갈아야 합니다.", "src": [4, 5]}, {"k": "접합 방식", "hint": "쌓은 칩끼리 붙이는 방법. 회사 간 경쟁의 핵심", "v": ["MR-MUF(SK)·TC-NCF(삼성 등)", "어드밴스드 MR-MUF (SK)"], "note": "HBM4 삼성전자의 접합 방식 세부는 공개되지 않았습니다. 하이브리드 본딩은 HBM4E·HBM5의 18~20단 이상에서 필요해질 것으로 봅니다.", "src": [14, 15, 8, 5]}, {"k": "탑재 GPU 예", "v": ["엔비디아 B200", "엔비디아 Rubin"], "src": [10, 12, 13]}, {"k": "GPU당 개수 · 합계", "hint": "GPU 하나에 붙는 HBM 수와 총 용량", "v": ["8개 · 192GB (사용 180GB)", "8개 · 288GB"], "best": 1, "note": "두 GPU 모두 연산 다이 2개 둘레에 HBM 8개를 놓습니다. Rubin의 HBM 위치(앞뒤 4개씩)는 사진을 보고 정한 추정입니다.", "src": [11, 10, 12]}, {"k": "공급사", "v": ["SK하이닉스·삼성전자·마이크론", "SK하이닉스·삼성전자·마이크론"], "note": "B200 예시는 SK하이닉스 제품으로 그렸습니다. HBM4는 삼성전자가 2026년 2월 양산 출하를 발표했습니다. 회사별 점유율은 페이지에 없습니다.", "src": [14, 15, 0, 2]}], "sources": [{"t": "SK하이닉스 뉴스룸: 12단 HBM4 샘플 공급, 36GB · 2TB/s 이상 (2025.3)", "url": "https://news.skhynix.com/sk-hynix-ships-world-first-12-layer-hbm4-samples-to-customers/"}, {"t": "SK하이닉스 뉴스룸: HBM4 개발 완료, 2,048 I/O · 10Gbps 이상 (2025.9)", "url": "https://news.skhynix.com/sk-hynix-completes-worlds-first-hbm4-development-and-readies-mass-production/"}, {"t": "삼성전자 뉴스룸: HBM4 양산 출하, 4나노 베이스 다이 (2026.2)", "url": "https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4"}, {"t": "JEDEC: JESD270-4 HBM4 표준 발표 (2025.4)", "url": "https://www.businesswire.com/news/home/20250416843598/en"}, {"t": "TrendForce: HBM4 패키지 두께 775㎛ 확정 (2025.4)", "url": "https://www.trendforce.com/news/2025/04/21/news-jedec-finalizes-hbm4-standard-potentially-easing-pressure-on-hybrid-bonding-adoption/"}, {"t": "Semiconductor Engineering: HBM4는 마이크로범프 유지, 높이 한도 720→775㎛", "url": "https://semiengineering.com/hbm4-sticks-with-microbumps-postponing-hybrid-bonding/"}, {"t": "TrendForce: SK하이닉스 HBM4 로직 다이는 TSMC 12nm (2026.3)", "url": "https://www.trendforce.com/news/2026-03-20/news-sk-hynix-reportedly-weighs-tsmc-3nm-for-hbm4e-logic-dies-to-gain-edge-over-samsung/"}, {"t": "디지털데일리: HBM의 숨은 열쇠 베이스 다이 (2025.8)", "url": "https://www.ddaily.co.kr/page/view/2025082910521843998"}, {"t": "TrendForce: SK하이닉스 16단 HBM4도 MR-MUF (2026.1)", "url": "https://www.trendforce.com/news/2026/01/13/news-sk-hynix-may-stick-with-mr-muf-for-hbm4-16-high-despite-asmpt-tc-bonder-orders/"}, {"t": "SK하이닉스 뉴스룸: GTC 2024 참가, HBM3E 36GB · 초당 1.18TB (2024.3)", "url": "https://news.skhynix.co.kr/gtc2024-review/"}, {"t": "엔비디아: DGX B200 사양 (GPU 8개, 1,440GB · 64TB/s)", "url": "https://www.nvidia.com/en-us/data-center/dgx-b200/"}, {"t": "NADDOD: 엔비디아 B200, HBM3E 192GB = 스택당 24GB (2024)", "url": "https://www.naddod.com/de/blog/nvidia-unveils-most-powerful-gpu-blackwell-b200-unleashes-ai-performance-speed"}, {"t": "ServeTheHome: Rubin GPU HBM4 8 × 36GB = 288GB, 19.2TB/s", "url": "https://servethehome.com/nvidia-updates-rubin-gpu-specs-as-first-production-hardware-arrives"}, {"t": "Tom's Hardware: Vera Rubin 심층 분석 (연산 다이 2개, CoWoS-L)", "url": "https://tomshardware.com/pc-components/gpus/nvidias-vera-rubin-platform-in-depth-inside-nvidias-most-complex-ai-and-hpc-platform-to-date"}, {"t": "SK하이닉스: HBM 방열 개선 적층 연구, IEEE ECTC 2023", "url": "https://conferences.computer.org/ectc/pdfs/ECTC2023-1NkkviSxgDnmPjptC1ysqm/349800a878/349800a878.pdf"}, {"t": "삼성전자 뉴스룸: 36GB HBM3E 12H 개발 (2024.2)", "url": "https://news.samsung.com/global/samsung-develops-industry-first-36gb-hbm3e-12h-dram"}]}, {"slug": "display", "title": "디스플레이", "lead": "LCD는 뒤에서 비춘 빛을 조절하고, OLED와 직시형 LED는 화소가 직접 빛을 냅니다. 탠덤은 발광 유닛을 쌓는 방식이고, 퀀텀닷은 빛의 색을 바꾸는 방식이라 한 화면에 함께 쓸 수도 있습니다.", "cols": [{"n": "LCD", "url": "display-lcd.html", "product": "백색 LED 백라이트", "thumb": "assets/ai/lcd.svg"}, {"n": "미니 LED LCD", "url": "display-mini-led.html", "product": "퀀텀닷 필름 적용 예", "thumb": "assets/ai/mini-led.svg"}, {"n": "OLED", "url": "display-oled.html", "product": "단일 RGB 발광 유닛", "thumb": "assets/ai/oled.svg"}, {"n": "탠덤 OLED", "url": "display-oled-tandem.html", "product": "발광 유닛 2개", "thumb": "assets/ai/oled-tandem.svg"}, {"n": "QD-OLED", "url": "display-qd-oled.html", "product": "퀀텀닷 색변환", "thumb": "assets/ai/qd-oled.svg"}, {"n": "직시형 LED", "url": "display-led.html", "product": "전광판용 패키지", "thumb": "assets/ai/led.svg"}, {"n": "마이크로 LED", "url": "display-micro-led.html", "product": "RGB 칩 전사형", "thumb": "assets/ai/micro-led.svg"}], "presets": [{"name": "전체 7종", "cols": [0, 1, 2, 3, 4, 5, 6]}, {"name": "LCD와 OLED", "cols": [0, 2]}, {"name": "OLED 3종", "cols": [2, 3, 4]}, {"name": "LED 3종", "cols": [1, 5, 6]}, {"name": "퀀텀닷 2종", "cols": [1, 4]}], "rows": [{"k": "빛이 나오는 곳", "v": ["뒤쪽 백색 LED", "뒤쪽 청색 미니 LED", "유기 발광층", "위아래 유기 발광층", "청색 OLED", "패키지 속 무기 LED", "미세한 무기 LED 칩"], "src": [0, 1, 2, 3], "note": "제품에 적힌 LED가 백라이트인지 화소인지 살펴보세요. 흔히 LED TV라고 부르는 제품은 LED를 광원으로 쓰는 LCD인 경우가 많습니다."}, {"k": "별도 백라이트", "v": ["필요", "필요", "없음", "없음", "없음", "없음", "없음"], "src": [0]}, {"k": "밝기 조절", "v": ["액정으로 빛의 양 조절", "백라이트 구역과 액정을 함께 제어", "서브픽셀 전류", "직렬로 쌓은 두 유닛의 전류", "청색 OLED의 전류", "패키지 안 각 칩의 전류", "서브픽셀 칩의 전류"], "src": [0, 1, 2]}, {"k": "색을 내는 방식", "v": ["RGB 컬러 필터", "퀀텀닷 필름으로 백색광을 만든 뒤 RGB 필터 통과", "RGB 유기 재료", "같은 색 유닛 두 개를 겹친 예", "빨강·초록은 퀀텀닷으로 변환하고 파랑은 통과", "패키지 하나에 RGB 칩 3개", "RGB 칩을 각각 기판에 접합"], "src": [0, 2, 3, 4]}, {"k": "핵심 부품·소재", "v": ["편광판, 액정, 컬러 필터", "디밍 구동 IC, 광학 필름, 액정", "유기 발광 재료, 박막 봉지", "발광 유닛 사이 전하 생성층", "청색 발광 재료, 퀀텀닷 잉크", "3색 LED 패키지, 회로 기판", "LED 칩, 접합 패드, 구동 기판"], "src": [1, 2, 4, 5, 7, 8]}, {"k": "제조 시 중요한 점", "v": ["액정 간격과 광원 균일도", "구역 경계의 빛 번짐 억제", "발광층의 수분 차단", "유닛별 발광 균형과 구동 전압", "청색광 누설과 색 혼합 억제", "실장 정밀도와 모듈 간 색 차이", "칩 전사·접합 수율과 결함 수리"], "src": [0, 1, 5, 6]}, {"k": "적용 예", "v": ["모니터, TV", "고급 LCD TV, 노트북", "스마트폰", "태블릿, 노트북", "TV, 모니터", "옥외 광고판, 경기장", "대형 모듈형 디스플레이"], "src": []}], "sources": [{"t": "[논문 · 2020] Mini-LED, Micro-LED and OLED displays: present status and future perspectives", "url": "https://scispace.com/papers/mini-led-micro-led-and-oled-displays-present-status-and-1231h0pbyk"}, {"t": "[논문 · 2016] Tandem Organic Light-Emitting Diodes", "url": "https://scispace.com/papers/tandem-organic-light-emitting-diodes-3krm8dycsm"}, {"t": "[논문 · 2020] Inkjet printed uniform quantum dots as color conversion layers for full-color OLED displays", "url": "https://scispace.com/papers/inkjet-printed-uniform-quantum-dots-as-color-conversion-32bro1wgub"}, {"t": "[특허 · 2010] Novel surface-mount three-in-one LED lamp used for outdoor LED display", "url": "https://scispace.com/papers/novel-surface-mount-three-in-one-led-lamp-used-for-outdoor-398n7v5vtm"}, {"t": "[논문 · 2024] Local Light Field Control Enables Efficient Quantum Dot Color Conversion Films for Mini‐LED Backlit Displays", "url": "https://scispace.com/papers/local-light-field-control-enables-efficient-quantum-dot-2i7ykbt9eb"}, {"t": "[논문 · 2020] High-brightness displays made with micro-transfer printed flip-chip microLEDs", "url": "https://scispace.com/papers/high-brightness-displays-made-with-micro-transfer-printed-14w91uhfkx"}, {"t": "[논문 · 2026] Polydimethylsiloxane-Based Quantum Dot Color Conversion Layers for QD-OLED Applications", "url": "https://scispace.com/papers/polydimethylsiloxane-based-quantum-dot-color-conversion-1h08zt9gz7z9"}, {"t": "[특허 · 2019] Backlight module structure for LED liquid crystal display", "url": "https://scispace.com/papers/backlight-module-structure-for-led-liquid-crystal-display-31yngy8kko"}, {"t": "[학술 자료 · 2023] Toward a Foldable Organic Light‐emitting Diode Display", "url": "https://scispace.com/papers/toward-a-foldable-organic-light-emitting-diode-display-3d94mcjy"}]}, {"slug": "lng", "title": "LNG 운반선", "lead": "모스형은 구형 탱크가 액체를 담고, 멤브레인형은 선체 안쪽 벽을 따라 얇은 금속막을 붙여 LNG를 담습니다.", "license": "프랑스 GTT(Gaztransport & Technigaz)는 Mark III와 NO96 등 멤브레인 화물창 기술을 개발합니다. 이 기술을 채택한 조선소는 계약에 따라 설계와 시공 기술을 사용하고 기술료를 지급합니다.", "cols": [{"n": "모스형", "url": "lng-carrier.html", "thumb": "assets/compare/lng-moss.svg", "cut": "assets/compare/lng-moss-cut.svg", "parts": "assets/ai/carrier.svg", "product": "구형 독립 탱크", "cutLabel": "주황색 스커트가 탱크를 지지"}, {"n": "멤브레인형", "url": "lng-membrane.html", "thumb": "assets/compare/lng-membrane.svg", "cut": "assets/compare/lng-membrane-cut.svg", "parts": "assets/ai/membrane.svg", "product": "선체 지지형 · Mark III 예시", "cutLabel": "선체를 따라 방벽과 단열층을 설치"}], "rows": [{"k": "갑판에서 보이는 모습", "v": ["대개 커다란 반구형 보호 덮개가 줄지어 보입니다.", "큰 구형 덮개 없이 낮고 길게 솟은 갑판 구조와 배관이 보입니다."], "src": [0, 3], "note": "그림은 대표적인 외형과 구조를 단순화했습니다. 덮개 형태는 선박에 따라 달라 외관만으로 확정하기 어렵습니다."}, {"k": "화물의 무게와 압력", "v": ["구형 탱크 자체가 압력을 견딥니다. 탱크의 적도 부근에 연결된 원통형 지지대가 무게를 선체에 전달합니다.", "금속막 뒤의 단열 패널이 액체의 압력을 받아 안쪽 선체로 전달합니다."], "src": [0, 1, 4]}, {"k": "공간을 쓰는 방식", "v": ["구와 선체 사이에 빈 공간이 생깁니다.", "모서리를 깎은 각기둥 모양으로 선체 안쪽 공간을 활용합니다."], "src": [0, 3]}, {"k": "저온 수축 대응", "v": ["알루미늄 합금 구형 탱크와 이를 받치는 스커트가 온도에 따라 변형될 수 있게 설계합니다.", "Mark III는 스테인리스강 막의 주름으로, NO96은 열팽창이 작은 인바 합금으로 수축에 대응합니다."], "src": [1, 2, 7]}, {"k": "방벽과 단열재", "v": ["독립된 탱크 벽이 LNG와 맞닿고 바깥을 단열재로 감쌉니다.", "Mark III는 주름 금속막·강화 폴리우레탄폼·복합재 2차 방벽을 씁니다. 기존 NO96은 인바 이중 방벽과 펄라이트 충전 합판 상자를 씁니다."], "src": [0, 4, 5, 6, 7]}, {"k": "GTT 라이선스", "v": ["모스형 구형 탱크에는 GTT의 Mark III·NO96 라이선스가 적용되지 않습니다.", "조선소가 GTT의 화물창 기술을 채택하면 라이선스 계약에 따라 기술료를 냅니다."], "src": [2, 3, 8], "note": "멤브레인 방식에도 한국형 KC-1 등 다른 기술이 있습니다. GTT의 권리는 해당 기술에 적용되며 모든 LNG선을 포괄하지 않습니다."}, {"k": "공급망에서 볼 부분", "v": ["구형 탱크용 알루미늄 합금, 대형 용접 구조, 스커트와 단열재", "화물창 설계 라이선스, 금속막과 단열 패널 생산, 조선소의 조립과 품질관리"], "src": [0, 1, 2, 4]}, {"k": "운송 화물", "v": ["약 −162 °C로 냉각한 액화천연가스", "약 −162 °C로 냉각한 액화천연가스"], "src": [5], "note": "선박의 추진 엔진과 화물창 형식은 서로 다른 선택입니다. 그림의 액면과 벽 두께는 설명용입니다."}], "sources": [{"t": "[2008] Structural design of ship's hull and demand for improvement of materials and welding", "url": "https://scispace.com/papers/structural-design-of-ship-s-hull-and-demand-for-improvement-2wli4uyldo"}, {"t": "[특허 · 1997] Supporting skirt structure for lng ship mos spherical tank", "url": "https://scispace.com/papers/supporting-skirt-structure-for-lng-ship-mos-spherical-tank-4tf8l7zpbr"}, {"t": "[2022] Optimization of Sheet Arrangement of Membrane Panel in Korean LNG Cargo Containment System", "url": "https://scispace.com/papers/optimization-of-sheet-arrangement-of-membrane-panel-in-2d2szhhh"}, {"t": "[1996] Membrane Tank Lng Carriers", "url": "https://scispace.com/papers/membrane-tank-lng-carriers-39i7f7e1gwl1"}, {"t": "[2015] Strength Analysis of Mark III Cargo Containment System using Anisotropic Failure Criteria", "url": "https://scispace.com/papers/strength-analysis-of-mark-iii-cargo-containment-system-using-4foq7q2n54"}, {"t": "[2017] Estimation of Fatigue Characteristics Using Weibull Statistical Analysis with Aramid Fiber on LNGC Secondary Barrier", "url": "https://scispace.com/papers/estimation-of-fatigue-characteristics-using-weibull-gwq6ge5roo"}, {"t": "[2010] Comparative Study of FE Models of LNG Containment System NO.96", "url": "https://scispace.com/papers/comparative-study-of-fe-models-of-lng-containment-system-no-jy7nwzajaa"}, {"t": "[특허 · 2020] LNG Insulation System of Liquefied Natural Gas Storage Tank", "url": "https://scispace.com/papers/lng-insulation-system-of-liquefied-natural-gas-storage-tank-1yw3a6rixa"}, {"t": "[2009] Comparative Wet Drop Experiments of Mark III and KC-1 for Membrane Type LNG Carriers", "url": "https://scispace.com/papers/comparative-wet-drop-experiments-of-mark-iii-and-kc-1-for-1am35szqvi"}]}, {"slug": "membrane", "title": "멤브레인 화물창", "lead": "Mark III는 주름이 휘면서 열응력을 줄이고, NO96은 냉각할 때 길이가 적게 변하는 인바를 씁니다. 상온과 LNG 온도를 오가며 두 금속판의 단면을 비교해 보세요.", "cols": [{"n": "Mark III", "url": "lng-membrane.html", "thumb": "assets/ai/membrane.svg", "product": "주름판과 강화 폼 패널", "plate": "assets/compare/mark-iii.svg"}, {"n": "NO96", "url": "lng-no96.html", "thumb": "assets/ai/no96.svg", "product": "인바 띠판과 단열 상자", "plate": "assets/compare/no96.svg"}], "sources": [{"t": "[2022] Optimization of Sheet Arrangement of Membrane Panel in Korean LNG Cargo Containment System", "url": "https://scispace.com/papers/optimization-of-sheet-arrangement-of-membrane-panel-in-2d2szhhh"}, {"t": "[2024] Condition assessment of primary barriers in LNG cargo containment systems under multifaceted loadings: tension, compression, shear and pressure", "url": "https://scispace.com/papers/condition-assessment-of-primary-barriers-in-lng-cargo-4qee6fodkn5n"}, {"t": "[2013] A Structural Capacity Evaluation for Corrugated Membrane Structure of LNG Cargo Containment System", "url": "https://scispace.com/papers/a-structural-capacity-evaluation-for-corrugated-membrane-10gts6il3q"}, {"t": "[2009] A Study on Application of Corrugated Invar Strake Edge in the Membrane Cargo Containment of LNG Carriers", "url": "https://scispace.com/papers/a-study-on-application-of-corrugated-invar-strake-edge-in-555xekzloo"}, {"t": "[2011] Influence of Raised Invar Edges On Sloshing Impact Pressures Numerical Investigations", "url": "https://scispace.com/papers/influence-of-raised-invar-edges-on-sloshing-impact-pressures-3yylvjcv4h"}, {"t": "[특허 · 2020] LNG Insulation System of Liquefied Natural Gas Storage Tank", "url": "https://scispace.com/papers/lng-insulation-system-of-liquefied-natural-gas-storage-tank-1yw3a6rixa"}, {"t": "[2015] Strength Analysis of Mark III Cargo Containment System using Anisotropic Failure Criteria", "url": "https://scispace.com/papers/strength-analysis-of-mark-iii-cargo-containment-system-using-4foq7q2n54"}, {"t": "[2017] Estimation of Fatigue Characteristics Using Weibull Statistical Analysis with Aramid Fiber on LNGC Secondary Barrier", "url": "https://scispace.com/papers/estimation-of-fatigue-characteristics-using-weibull-gwq6ge5roo"}, {"t": "[2010] Comparative Study of FE Models of LNG Containment System NO.96", "url": "https://scispace.com/papers/comparative-study-of-fe-models-of-lng-containment-system-no-jy7nwzajaa"}], "rows": [{"k": "1차 방벽 소재", "v": ["304L 스테인리스강 박판을 사용합니다. 대표 두께는 1.2 mm입니다.", "철과 니켈의 합금인 인바 36을 사용합니다. 니켈 함량은 약 36%입니다."], "src": [1, 3, 4, 5]}, {"k": "판 위로 솟은 선", "v": ["한 장의 판에 두 방향으로 성형한 주름입니다. 주름이 만나는 교차부도 함께 성형합니다.", "길쭉한 띠판의 가장자리를 위로 접어 이웃한 판과 용접한 이음부입니다."], "src": [2, 3, 4]}, {"k": "열수축 대응", "v": ["금속은 수축하지만 곡면이 휘면서 구속에 따른 응력을 줄입니다.", "열팽창계수가 작은 합금을 써서 판 자체의 길이 변화를 줄입니다."], "src": [2, 5], "note": "위 단면은 온도 변화에 따른 한 가지 변형 예시입니다. 실제 거동은 고정 조건, 액압, 선체 변형에 따라 달라집니다."}, {"k": "2차 방벽", "v": ["유리섬유 직물과 알루미늄박을 결합한 복합재를 씁니다.", "1차 방벽처럼 인바 막을 한 겹 더 둡니다."], "src": [5, 6, 7]}, {"k": "단열 구조", "v": ["강화 폴리우레탄폼 패널 사이에 2차 방벽을 넣습니다.", "합판 상자에 팽창 펄라이트를 채우고 위아래 두 층으로 쌓습니다."], "src": [6, 8], "note": "기존 NO96을 예로 들었습니다. 개량형은 단열재와 조합이 달라집니다."}, {"k": "기술 라이선스", "v": ["프랑스 GTT의 멤브레인 화물창 기술", "프랑스 GTT의 멤브레인 화물창 기술"], "src": [0]}]}, {"slug": "solar", "title": "태양전지", "lead": "단일접합은 한 종류의 흡수층이 빛을 받습니다. 탠덤은 두 셀이 빛을 나눠 받습니다. 구조도에서 실리콘은 모듈 전체를, 나머지 두 종류는 셀 내부를 볼 수 있습니다.", "cols": [{"n": "결정질 실리콘", "url": "renewable-solar.html", "product": "단일접합", "thumb": "assets/ai/solar.svg"}, {"n": "페로브스카이트", "url": "renewable-perovskite.html", "product": "단일접합 · p–i–n", "thumb": "assets/ai/perovskite.svg"}, {"n": "페로브스카이트·실리콘", "url": "renewable-tandem.html", "product": "탠덤 · 2단자", "thumb": "assets/ai/tandem.svg"}], "rows": [{"k": "빛을 받는 층", "v": ["결정질 실리콘", "페로브스카이트 박막", "위는 페로브스카이트, 아래는 실리콘"], "src": [0, 1, 2]}, {"k": "접합 수", "v": ["1개", "1개", "2개를 직렬로 연결"], "src": [0, 1, 3]}, {"k": "빛을 나누는 방식", "v": ["실리콘 셀이 흡수할 수 있는 빛을 이용", "박막 조성에 따라 흡수하는 파장 범위가 달라짐", "윗셀이 짧은 파장을 주로 흡수하고 아랫셀이 남은 빛 중 긴 파장까지 활용"], "src": [1, 2, 3]}, {"k": "핵심 소재", "v": ["실리콘 웨이퍼, 금속 리본, 봉지재", "납 할라이드 전구체, 수송층 소재, 투명 전극", "실리콘 셀, 넓은 밴드갭의 페로브스카이트, 투명 재결합층"], "src": [0, 1, 4, 5]}, {"k": "설계할 때 살필 점", "v": ["얇은 셀의 균열과 연결부 손실", "넓은 면적에서 막의 품질과 균일성 유지", "두 셀의 전류 균형과 중간층이 흡수하는 빛의 양"], "src": [0, 3, 4, 6]}, {"k": "납 함유 흡수층", "v": ["사용하지 않음", "사용함", "윗셀에 사용함"], "src": [1, 2, 7], "note": "여기서 비교하는 납 할라이드 조성 기준입니다. 모듈이 파손될 때 납 유출을 줄이는 밀봉 설계와 사용 후 회수가 중요합니다."}, {"k": "모듈 출력", "v": ["직류", "직류", "직류"], "src": [0, 1, 2]}], "sources": [{"t": "[특허 · 2012] Crystalline silicon photovoltaic module", "url": "https://scispace.com/papers/crystalline-silicon-photovoltaic-module-4mf1whpw5z"}, {"t": "[논문 · 2021] Crystal Engineering Approach for Fabrication of Inverted Perovskite Solar Cell in Ambient Conditions", "url": "https://scispace.com/papers/crystal-engineering-approach-for-fabrication-of-inverted-1o7psshcwy"}, {"t": "[논문 · 2020] Recent Progress in Developing Monolithic Perovskite/Si Tandem Solar Cells", "url": "https://scispace.com/papers/recent-progress-in-developing-monolithic-perovskite-si-wwpiuyknb0"}, {"t": "[학회 · 2018] Current-matching in two-terminal perovskite/silicon tandems employing wide-bandgap perovskites and varying light-management schemes", "url": "https://scispace.com/papers/current-matching-in-two-terminal-perovskite-silicon-tandems-4s7f7ie2aj"}, {"t": "[논문 · 2024] Thickness Optimization of Front and Recombination ITO in Monolithic Perovskite/Silicon Tandem Solar Cells", "url": "https://scispace.com/papers/thickness-optimization-of-front-and-recombination-ito-in-3xtmiar9l5sd"}, {"t": "[학회 · 2021] Life Cycle Environmental Impacts of Precursors Used in the Supply Chain of Emerging Perovskite Solar Cells", "url": "https://scispace.com/papers/life-cycle-environmental-impacts-of-precursors-used-in-the-12klus0vic"}, {"t": "[논문 · 2018] Largest highly efficient 203 × 203 mm2 CH3NH3PbI3 perovskite solar modules", "url": "https://scispace.com/papers/largest-highly-efficient-203-203-mm2-ch3nh3pbi3-perovskite-eg7zk4ivm9"}, {"t": "[논문 · 2019] Reduction of lead leakage from damaged lead halide perovskite solar modules using self-healing polymer-based encapsulation", "url": "https://scispace.com/papers/reduction-of-lead-leakage-from-damaged-lead-halide-1aj1ee34f1"}]}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let G=0,show=[],diffOnly=false,drawing='thumb';
+const drawings={thumb:'외형',cut:'화물창 단면',parts:'분해도'}
+function coolMetal(){
+ const el=id=>document.getElementById(id)
+ const f=Number(el('chill').value)/100
+ const temp=Math.round(20-182*f)+' °C'
+ el('degrees').textContent=temp
+ el('chill').setAttribute('aria-valuetext',temp)
+ for(const b of document.querySelectorAll('[data-cold]'))b.setAttribute('aria-pressed',b.dataset.cold===el('chill').value)
+ // Endpoints are fixed. Changing the crown shortens the arc as the sheet cools.
+ // Schematic interpolation only. The bars illustrate separate unconstrained coupons.
+ const profile=y=>`M12 89H96C144 89 127 ${y} 180 ${y}S216 89 264 89H348`
+ const y=20+37*f
+ el('fold-warm').setAttribute('d',profile(20))
+ for(const id of ['fold','shine'])el(id).setAttribute('d',profile(y))
+ el('drop').setAttribute('transform',`translate(0 ${y-27}) scale(1 ${f})`)
+ el('fold-caption').textContent=f===0?'냉각 전':f===1?'냉각 후':'냉각 중'
+ el('leader').setAttribute('d',`M287 53H255L197 ${y+2}`)
+ el('free-steel').style.transform='scaleX('+(1-.22*f)+')'
+ el('free-invar').style.transform='scaleX('+(1-.042*f)+')'
+}
+document.getElementById('chill').oninput=coolMetal
+for(const b of document.querySelectorAll('[data-cold]'))b.onclick=()=>{
+ document.getElementById('chill').value=b.dataset.cold
+ coolMetal()
+}
+function pick(){const h=decodeURIComponent(location.hash.slice(1)).split("/")[0];const i=CMP.findIndex(g=>g.slug===h);G=i>=0?i:0;show=CMP[G].cols.map(()=>true);diffOnly=false;}
+function draw(){const g=CMP[G];
+ document.getElementById('grp').innerHTML=CMP.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===G}" class="${i===G?'on':''}" data-g="${i}">${esc(x.title)}</button>`).join('');
+ document.getElementById('ttl').textContent=g.title+' 종류 비교';document.title=g.title+' 종류 비교 · WhatsMadeOf';
+ document.getElementById('lead').textContent=g.lead;
+ const lng=g.slug==='lng'
+ const license=document.getElementById('license')
+ license.hidden=!lng
+ license.innerHTML=lng?`<strong>GTT는 어떤 기술을 제공할까?</strong>${esc(g.license)} <a href="#lng/s2">근거 자료 ↗</a><a class="more" href="#membrane">Mark III · NO96 금속판과 열수축 비교 →</a>`:''
+ const metal=g.slug==='membrane'
+ document.getElementById('bk').href=lng||metal?'explore.html#lng':'explore.html#ai'
+ const cooling=document.getElementById('cooling')
+ cooling.hidden=!metal
+ if(metal){
+   for(const slot of cooling.querySelectorAll('[data-plate]:not(img)')){
+     const img=new Image(420,194)
+     img.alt=slot.getAttribute('aria-label')
+     slot.replaceWith(img)
+   }
+   cooling.querySelectorAll('img').forEach((img,i)=>{if(!img.hasAttribute('src'))img.src=g.cols[i].plate})
+   coolMetal()
+ }
+ document.getElementById('tbl').classList.toggle('tanks',lng||metal)
+ document.querySelector('.foot').hidden=['solar','display','lng','membrane'].includes(g.slug);
+ document.querySelector('main').classList.toggle('wide',!!g.presets);
+ document.getElementById('preset').innerHTML=(g.presets||[]).map((p,i)=>{
+   const on=show.every((v,j)=>v===p.cols.includes(j))
+   return `<button type="button" class="${on?'on':''}" data-preset="${i}" aria-pressed="${on}">${esc(p.name)}</button>`
+ }).join('');
+ document.querySelector('.tw').scrollLeft=0;
+ const viewButtons=lng?Object.entries(drawings).map(([k,title])=>`<button type="button" data-drawing="${k}" aria-pressed="${drawing===k}">${title}</button>`).join(''):''
+ document.getElementById('ctl').innerHTML=viewButtons+(g.cols.length>2?`<span class="lab">보는 종류</span>`+g.cols.map((c,i)=>`<button type="button" data-c="${i}" class="${show[i]?'on':''}" aria-pressed="${show[i]}">${esc(c.n)}</button>`).join(''):'')+`<span class="sp"></span><button type="button" id="df" class="${diffOnly?'on':''}" aria-pressed="${diffOnly}">다른 항목만</button>`;
+ const ci=g.cols.map((c,i)=>i).filter(i=>show[i]);const n=ci.length;
+ const table=document.getElementById('tbl')
+ table.style.setProperty('--mw',(200+n*150)+'px')
+ table.style.setProperty('--compact',(86+n*104)+'px')
+ const sup=r=>(r.src||[]).filter(k=>g.sources[k]).map(k=>`<sup><a href="#${g.slug}/s${k}">${k+1}</a></sup>`).join('');
+ let h=`<thead><tr><th class="k" scope="col">항목</th>${ci.map(i=>{const c=g.cols[i];const thumb=`<a class="preview" href="${esc(c.url)}"><img class="sample" src="${esc(lng?c[drawing]:c.thumb)}" alt="${esc(c.n)} ${lng?drawings[drawing]:'구조도'} 보기"></a>`
+ return `<th scope="col">${thumb}${esc(c.n)}${c.product?`<span class="pr">${esc(lng&&drawing==="cut"?c.cutLabel:c.product)}</span>`:''}<a class="go" href="${esc(c.url)}">구조도 보기 →</a></th>`}).join('')}</tr></thead><tbody>`;
+ g.rows.forEach(r=>{const vals=ci.map(i=>r.v[i]);const same=n>1&&vals.every(v=>v===vals[0]);if(diffOnly&&same)return;
+  h+=`<tr class="${same?'same':''}${r.note?' hasnote':''}"><td class="k"><b>${esc(r.k)}</b>${sup(r)}${r.hint?`<span class="h">${esc(r.hint)}</span>`:''}</td>${ci.map(i=>`<td class="v${r.best===i&&!same?' best':''}">${esc(r.v[i])}</td>`).join('')}</tr>`;
+  if(r.note)h+=`<tr><td class="k"></td><td class="nt" colspan="${n}">${esc(r.note)}</td></tr>`;});
+ document.getElementById('tbl').innerHTML=h+'</tbody>';
+ document.getElementById('src').innerHTML=g.sources.map((s,k)=>`<li id="${g.slug}/s${k}">${s.url?`<a href="${esc(s.url)}" rel="noopener">${esc(s.t)}</a>`:esc(s.t)}</li>`).join('');}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.drawing){
+   drawing=b.dataset.drawing
+   draw()
+   document.querySelector('[data-drawing="'+drawing+'"]').focus({preventScroll:true})
+ }else if(b.dataset.preset!==undefined){
+   const selected=CMP[G].presets[+b.dataset.preset].cols
+   show=show.map((_,i)=>selected.includes(i))
+   draw()
+ }else if(b.dataset.g!==undefined){G=+b.dataset.g;drawing='thumb';show=CMP[G].cols.map(()=>true);diffOnly=false;history.replaceState(null,'','#'+CMP[G].slug);draw();window.scrollTo(0,0);}
+ else if(b.dataset.c!==undefined){const i=+b.dataset.c;if(show[i]&&show.filter(Boolean).length<=2)return;show[i]=!show[i];draw();}
+ else if(b.id==='df'){diffOnly=!diffOnly;draw();}});
+function openGroup(){
+ const [slug,ref]=location.hash.slice(1).split('/')
+ if(!show.length||slug!==CMP[G].slug){if(!ref)window.scrollTo(0,0);diffOnly=false;drawing='thumb';pick();draw()}
+ if(ref)document.getElementById(slug+'/'+ref)?.scrollIntoView()
+}
+const scroller=document.querySelector('.tw')
+ const hint=document.querySelector('.scroll-tip')
+ function updateHint(){hint.style.display=scroller.scrollWidth>scroller.clientWidth?'block':'none'}
+ const observer=new ResizeObserver(updateHint)
+ observer.observe(scroller)
+ observer.observe(document.getElementById('tbl'))
+window.addEventListener('hashchange',openGroup)
+openGroup()
+</script>
+<script>(function(){var d=document.documentElement,b=document.createElement('button');b.type='button';b.id='thm';
+function cur(){var t=d.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function paint(){var dk=cur()==='dark';b.textContent=dk?'☀ 라이트':'☾ 다크';b.setAttribute('aria-label',dk?'라이트 테마로 바꾸기':'다크 테마로 바꾸기');}
+b.onclick=function(){var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('pxTheme',n);}catch(e){}paint();};
+document.querySelector('header').appendChild(b);paint();})();</script>
+</body>
+</html>

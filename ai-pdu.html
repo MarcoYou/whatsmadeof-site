@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>랙 배전 장치 · PDU 분해 구조도 · AI 공급망 · WhatsMadeOf</title>
+<meta name="description" content="랙에 도착한 전력을 여러 서버 전원 코드로 나눕니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+
+
+
+<link rel="stylesheet" href="assets/ai.css">
+</head>
+<body>
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#ai" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#ai" style="color:var(--ink2)">AI 공급망</a><span class="bc-g">/ 랙 전원 /</span><b>랙 배전 장치 · PDU 분해 구조도</b>
+    </div>
+<div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+
+
+
+
+
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">랙 배전 장치 · PDU · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="80 230 560 710" preserveAspectRatio="xMidYMid meet" role="img" aria-label="랙 배전 장치 · PDU 분해도">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>AI-PDU</span><span>VIEW</span><span>등각 · 분해</span><span>SCALE</span><span>개념도 · 비례 아님</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호를 누르면 설명이 열립니다</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품 확대 등각도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">랙 배전 장치 · PDU</b><span id="ts">마우스를 올리면 부품 이름이, 누르면 하위 소재가 펼쳐집니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+
+  <aside class="side right">
+    <div class="ph"><span class="tab on">구조와 공급망</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid #bfe3ff;border-radius:8px;background:#f2f9ff">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+
+ <div class="panel on" data-p="0">
+ <div class="ihead"><b>랙 배전 장치 · PDU</b><span class="k">랙 전원 · 일반 구조</span></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">랙에 도착한 전력을 여러 서버 전원 코드로 나눕니다.</p></div>
+
+ <div class="sec"><div class="st">왜 필요할까?</div><p class="easy">콘센트를 랙 높이에 따라 배치하면 케이블을 짧게 유지할 수 있습니다. 전력 사용량을 계측하는 모델도 있습니다.</p></div>
+
+ <div class="sec"><div class="st">관련 기업 예시</div><p class="easy">랙 PDU · APC, 버티브</p><div class="scope">제품군 예시이며 특정 고객사와의 납품 관계를 뜻하지 않습니다.</div></div>
+
+ </div>
+ 
+ <div class="panel" data-p="1">
+ <div class="ihead"><b>① 전원 입력부</b></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">랙 옆의 긴 배전 장치를 눕혀 보았습니다.</p></div>
+
+ <div class="sec"><div class="st">구성 요소</div><details><summary>배전 외함</summary><p>콘센트를 고정합니다.</p></details><details><summary>내부 도체</summary><p>입력 전류를 콘센트 쪽에 나눕니다.</p></details></div>
+
+ <div class="sec"><div class="st">단면 보기</div><div class="fills"></div></div>
+
+ </div>
+
+ <div class="panel" data-p="2">
+ <div class="ihead"><b>② 분배와 계측</b></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">각 출력 포트에서 서버로 전기를 보냅니다.</p></div>
+
+ <div class="sec"><div class="st">구성 요소</div><details><summary>계측 모듈</summary><p>전류와 전력 사용량을 읽습니다.</p></details><details><summary>출력 소켓</summary><p>장비 전원 코드를 연결합니다.</p></details></div>
+
+ <div class="sec"><div class="st">단면 보기</div><div class="fills"></div></div>
+
+ </div>
+ <div class="sec"><div class="st">상위 제품</div><div class="related"><a href="ai-rack.html">수랭식 AI 랙 ↗</a></div></div>
+<div class="sec"><div class="st">연결 장비 · 관련 구조도</div><div class="related"><a href="ai-busway.html">데이터센터 버스덕트 ↗</a><a href="ai-psu.html">서버 전원공급장치 · PSU ↗</a></div></div>
+
+ <div class="sec"><div class="st">도면 범위</div><p class="scope">기능별 대표 구성을 그린 개념도입니다. 반복 부품과 배선은 일부만 표시하며 수량·위치·두께는 모델마다 다릅니다. 단면은 대표 재료와 접합 구조를 보여 줍니다.</p></div>
+
+ <div class="sec"><div class="st">참고 문헌과 자료</div><div class="scope">학술·특허 자료는 초록 기준입니다. 기업·업계 자료는 기존 구조도에서 인용한 참고 링크입니다.</div><div class="refs"><a href="https://scispace.com/papers/state-of-the-art-power-electronics-in-ai-data-centers-jpcfrlkam98h" target="_blank" rel="noopener">[저널 · 2026] State-of-the-Art Power Electronics in AI Data Centers ↗</a><a href="https://scispace.com/papers/toward-next-generation-ai-data-centers-power-delivery-oubmcjfj3492" target="_blank" rel="noopener">[저널 · 2026] Toward Next-Generation AI Data Centers: Power Delivery Architecture Shifts, Emerging Technologies, and Challenges ↗</a></div></div>
+
+ </aside></main>
+<script>const MODEL={"title":"랙 배전 장치 · PDU","layers":[{"name":"① 전원 입력부","tip":"랙 옆의 긴 배전 장치를 눕혀 보았습니다.","parts":[{"name":"배전 외함","spec":"콘센트를 고정합니다.","cut":"metal","shapes":[{"type":"steel","x":0,"y":0,"z":0,"w":371,"d":73,"h":6},{"type":"rail","x":0,"y":0,"z":6,"w":371,"d":5,"h":26},{"type":"steel","x":0,"y":5,"z":6,"w":5,"d":68,"h":26}],"level":"m"},{"name":"내부 도체","spec":"입력 전류를 콘센트 쪽에 나눕니다.","cut":"copper","shapes":[{"type":"copper","x":8,"y":15,"z":6,"w":355,"d":7,"h":12},{"type":"copper","x":8,"y":34,"z":6,"w":355,"d":7,"h":12},{"type":"copper","x":8,"y":53,"z":6,"w":355,"d":7,"h":12}],"level":"m"}]},{"name":"② 분배와 계측","tip":"각 출력 포트에서 서버로 전기를 보냅니다.","parts":[{"name":"계측 모듈","spec":"전류와 전력 사용량을 읽습니다.","cut":"board","shapes":[{"type":"board","x":8,"y":10,"z":18,"w":58,"d":57,"h":25}],"level":"m"},{"name":"출력 소켓","spec":"장비 전원 코드를 연결합니다.","cut":"port","shapes":[{"type":"port","x":71,"y":10,"z":18,"w":29,"d":57,"h":25},{"type":"port","x":104,"y":10,"z":18,"w":29,"d":57,"h":25},{"type":"port","x":137,"y":10,"z":18,"w":29,"d":57,"h":25},{"type":"port","x":170,"y":10,"z":18,"w":29,"d":57,"h":25},{"type":"port","x":203,"y":10,"z":18,"w":29,"d":57,"h":25},{"type":"port","x":236,"y":10,"z":18,"w":29,"d":57,"h":25},{"type":"port","x":269,"y":10,"z":18,"w":29,"d":57,"h":25},{"type":"port","x":302,"y":10,"z":18,"w":29,"d":57,"h":25},{"type":"port","x":335,"y":10,"z":18,"w":29,"d":57,"h":25}],"level":"m"}]}]}</script>
+<script src="assets/ai.js"></script>
+<script>(function(){var d=document.documentElement,b=document.createElement('button');b.type='button';b.id='thm';
+function cur(){var t=d.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function paint(){var dk=cur()==='dark';b.textContent=dk?'☀ 라이트':'☾ 다크';b.setAttribute('aria-label',dk?'라이트 테마로 바꾸기':'다크 테마로 바꾸기');}
+b.onclick=function(){var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('pxTheme',n);}catch(e){}paint();};
+var h=document.querySelector('header>div[style*="height:48px"]')||document.querySelector('header');h.appendChild(b);paint();})();</script>
+</body></html>

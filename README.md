@@ -1,1 +1,7 @@
-# whatsmadeof-site
+# WhatsMadeOf
+
+제품을 층과 부품, 소재로 나눠 보여 주는 구조도 사이트입니다.
+
+이 저장소에는 GitHub Pages로 내보낸 사이트 파일만 있습니다. 파일은 다른 곳에서 만들어 옮기므로, 여기서 직접 고치면 다음에 옮길 때 사라집니다.
+
+three.js(MIT)를 `vendor/`에 담아 씁니다.

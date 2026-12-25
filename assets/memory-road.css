@@ -1,0 +1,51 @@
+/* The four views share a route. The map below shows physical process steps. */
+#tabs a{display:flex;align-items:center;gap:7px}
+#tabs a:before{content:'';width:8px;height:8px;border:2px solid var(--ink2);border-radius:50%}
+#tabs a[aria-current]:before{background:var(--sel);border-color:var(--sel)}
+#tabs a+a{margin-left:42px;position:relative}
+#tabs a+a:after{content:'';position:absolute;width:26px;left:-34px;height:2px;background:var(--bd)}
+#roadmap{
+ --road:color-mix(in srgb,var(--ink2) 64%,var(--panel));
+ --gutter:clamp(21px,2.8vw,40px);
+ position:relative;isolation:isolate;
+ background:radial-gradient(circle,var(--bd) .7px,transparent 1px) 0 0 / 16px 16px var(--panel);
+ border:1px solid var(--bd);border-radius:2px;
+ padding:14px var(--gutter) 18px
+}
+#roads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#roads .lane{fill:none;stroke:var(--road);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+#roads .lane.active{stroke:var(--sel)}
+#roads .stripe{fill:none;stroke:white;stroke-width:1.2;stroke-dasharray:6 5}
+#roads .direction{fill:none;stroke:white;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.road-head,.road-head nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.road-head{min-height:32px;margin-bottom:5px}
+.road-head h2{font-size:15px}
+.road-head a{font-size:12px;background:var(--panel);text-decoration:none}
+.road-head a:hover{text-decoration:underline}
+#junction{height:43px}
+#roadmap section+section{margin-top:20px}
+.branch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.branch .stage{display:flex;flex-direction:column;align-items:center;gap:7px;background:transparent;border:0;padding:0}
+.stage img{height:78px;max-width:88%;object-fit:contain;padding:4px;border-radius:5px}
+.stage .pin{font-size:12px;font-weight:600;line-height:20px;width:24px;height:24px;border:2px solid var(--road);border-radius:50%;background:var(--panel)}
+.stage b{line-height:20px;background:var(--panel);font-size:13px}
+.stage[data-visited] .pin{border-color:var(--sel);color:var(--blue)}
+.stage[aria-pressed=true] .pin{color:white;background:#0566aa;border-color:#0566aa;outline:2px solid var(--sel);outline-offset:2px}
+.stage[aria-pressed=true] b,.stage:hover b{color:var(--blue)}
+.stage[aria-pressed=true] img,.stage:hover img{background:var(--selbg);outline:1px solid var(--sel)}
+@media(max-width:620px){
+ #tabs{justify-content:space-between}
+ #tabs a{gap:4px;font-size:13px}
+ #tabs a+a{margin-left:0}
+ #tabs a+a:after{width:calc((100vw - 292px)/3);left:calc((292px - 100vw)/3 - 5px)}
+ .road-head h2 span{display:none}
+ .road-head h2{font-size:13px}
+ .road-head nav{gap:10px}
+ #roadmap{padding-top:8px;padding-bottom:12px}
+ #roadmap section+section{margin-top:12px}
+ #junction{height:36px}
+ .branch .stage{gap:6px}
+ .stage img{height:56px;padding:2px}
+ .stage b{font-size:clamp(10px,3.1vw,12px);white-space:nowrap}
+ .stage .pin{font-size:11px;line-height:17px;width:21px;height:21px}
+}

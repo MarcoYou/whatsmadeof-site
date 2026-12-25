@@ -1,0 +1,35 @@
+<svg viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg">
+<title>모스형 LNG 운반선 측면 개념도</title>
+<defs>
+<radialGradient id="sphere" cx=".3" cy=".18" r=".86"><stop stop-color="white"/><stop offset=".55" stop-color="#e0edf5"/><stop offset="1" stop-color="#8da6bb"/></radialGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#9ee1ec"/><stop offset="1" stop-color="#effaff"/></linearGradient>
+<pattern id="window" width="7" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#306183"/></pattern>
+<pattern id="rail" width="8" height="9" patternUnits="userSpaceOnUse"><path d="M1 0V9" stroke="#547181"/></pattern>
+<g id="tank"><path d="M0 102a31 31 0 0 1 62 0Z" fill="url(#sphere)" stroke="#7796ae"/>
+<path d="M5 102Q6 80 31 71Q54 80 57 102M16 102Q17 83 31 71Q45 82 46 102M31 71V102" fill="none" stroke="#7e99b0" stroke-width=".7"/>
+<path d="M0 99H62" stroke="#859eb0" stroke-width="3"/><path d="M27 72V68H35V72" fill="#216873"/><path d="M30 68V65H36" stroke="#37546b" fill="none"/></g>
+</defs>
+<rect width="420" height="180" rx="12" fill="#eef7fc"/>
+<path d="M0 134H420V180H0Z" fill="url(#sea)"/>
+<ellipse cx="211" cy="137" rx="191" ry="6" fill="#6cbccf"/>
+<path d="M21 102H357L366 91H408L386 124L383 136H38L17 117Z" fill="#13495c"/>
+<path d="M19 106H364L374 95H405" fill="none" stroke="#189991" stroke-width="6"/>
+<path d="M28 127H385L383 136H38Z" fill="#df644c"/>
+<path d="M315 113H334V115H315ZM34 114H48V116H34Z" fill="#83bfc6"/>
+<circle cx="384" cy="104" r="3" fill="#0d3543" stroke="#dbf6fc"/>
+<path d="M380 91V65M372 74H388M379 69L387 91" stroke="#527387" stroke-width="2"/>
+<path d="M32 102V63H49V99" fill="#1d7580"/><path d="M32 68H49" stroke="#23394d" stroke-width="7"/>
+<rect x="46" y="59" width="39" height="43" fill="#fff" stroke="#9eb6c8"/>
+<rect x="49" y="62" width="34" height="37" fill="url(#window)"/>
+<path d="M42 60L39 49H91L88 60Z" fill="#36708c" stroke="#86aabe" stroke-width="2"/>
+<path d="M39 48H91M63 47V25M54 35H73M58 29H68" fill="none" stroke="#506b83" stroke-width="2"/>
+<path d="M48 50V60M56 50V60M65 50V60M74 50V60M83 50V60" stroke="white"/>
+<circle cx="79" cy="45" r="4" fill="#fff" stroke="#98b1c5"/>
+<use href="#tank" x="92"/><use href="#tank" x="158"/><use href="#tank" x="224"/><use href="#tank" x="290"/>
+<path d="M90 97H356M90 101H356" stroke="#365a73" stroke-width="2"/>
+<rect x="90" y="93" width="268" height="9" fill="url(#rail)"/>
+<path d="M90 93H358" stroke="#647f92" stroke-width="1.5"/>
+<path d="M210 97V76H218V89L225 98" stroke="#ef9d38" stroke-width="3" fill="none"/>
+<g stroke="white" stroke-width="2"><path d="M5 137H37M58 141H94M95 149H147M187 141H202M301 144H372M370 138H405"/></g>
+<text x="212" y="123" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="13" letter-spacing="3" fill="#fff">LNG</text>
+</svg>

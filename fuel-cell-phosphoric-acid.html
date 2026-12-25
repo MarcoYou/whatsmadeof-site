@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인산형 연료전지 (PAFC) 분해 구조도 · 에너지 · 수소 · WhatsMadeOf</title>
+<meta name="claude:search" content="두산퓨얼셀이 만들어 미국 데이터센터로 내보내는 440kW 인산형 연료전지 PureCell Model 400의 속 구조. 바닥틀, 개질기와 촉매관, 탈황 · 전환 통, 암모니아 세정탑, 셀 스택 4개와 흑연 냉각판, 증기 드럼, 인버터, 송풍기와 배기 응축기, 지붕, 냉각 모듈까지 8개 층과 인산 매트릭스, 백금 촉매층 같은 단면 상세도">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/diagram.css">
+<!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer-kit.css"><!-- /explorer -->
+</head>
+<body>
+<!-- data/pages/pafc 에서 만든 페이지입니다. 직접 고치지 말고 node scripts/page/build.mjs pafc 를 돌립니다 -->
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#energy" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#energy" style="color:var(--ink2);text-decoration:none">에너지 · 수소</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">연료전지</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">인산형 연료전지 (PAFC) 분해 구조도</b>
+    </div>
+    <div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 흑연 냉각판)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">PAFC-440 · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="0 220 620 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="인산형 연료전지 (PAFC) 층별 분해 등각 투영 그림">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>PAFC-440</span><span>VIEW</span><span id="shV">등각 · 분해</span><span>SCALE</span><span id="shS">실제 비율 · 1칸 = 25mm · 층만 벌림</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품의 단면 상세도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">인산형 연료전지 (PAFC) (PureCell Model 400)</b><span id="ts">마우스를 올리면 이름이 뜹니다. 누르면 그 층이, 한 번 더 누르면 단면 상세도가 열립니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span><a class="chem" href="fuel-cell-pem.html">PEMFC</a><a class="chem" href="fuel-cell-alkaline.html">알칼라인</a><a class="chem" href="fuel-cell-solid-oxide.html">SOFC</a><a class="chem on" aria-current="page" href="fuel-cell-phosphoric-acid.html">PAFC</a><a class="chem" href="compare.html#fuel-cell" title="종류끼리 항목별 비교">⇄ 비교</a><span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid var(--sel);border-radius:8px;background:var(--selbg)">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>인산형 연료전지 (PAFC)</b><span class="k">프레임 · 8개 층</span></div><!-- understand --><div class="sec" id="und"><div class="st">이것만 이해하면 됩니다</div><ol class="why" style="color:var(--ink)"><li style="margin:0 0 6px">인산형 연료전지는 천연가스에서 뽑은 수소를 공기 속 산소와 반응시켜 전기와 열을 만드는 발전 장치입니다. 이렇게 뽑은 수소에는 일산화탄소가 섞여 있습니다. <b>왜 약 200℃에서 돌릴까요?</b> 온도가 낮으면 일산화탄소가 촉매인 백금에 달라붙어 반응을 막기 때문입니다. 200℃에서는 1% 안팎이 섞여도 견딥니다.<br><span style="color:var(--ink2)">견디는 일산화탄소의 농도 (미국 에너지부 핸드북): 80℃ 고분자형 0.005% 아래, 200℃ 인산형 1% 이하</span></li><li style="margin:0 0 6px">그 수소는 본체 안의 개질기가 천연가스와 수증기로 만듭니다. <b>왜 증기를 만드는 보일러가 따로 없을까요?</b> 전기를 만드는 셀 묶음(스택)을 식힌 물이 증기가 되어 개질기로 들어가기 때문입니다. 그 물도 셀에서 수소와 산소가 만나 생긴 것을 배기에서 되찾아 씁니다. 개질기를 데우는 열은 스택이 쓰고 남은 수소를 태워 얻습니다.</li><li style="margin:0 0 6px">스택은 얇은 셀을 8장 쌓을 때마다 냉각판을 끼워 식힙니다. <b>왜 식히는 일이 수명을 좌우할까요?</b> 셀이 뜨거울수록 수소 이온이 지나는 인산이 증기로 날아가고, 백금 알갱이도 빨리 뭉치기 때문입니다. 그래서 공기가 나가는 끝을 140℃ 아래로 식혀 날아가던 인산을 되돌립니다. 회사는 스택 수명을 10년으로 잡습니다.</li><li style="margin:0 0 6px">바꿔 보면: 천연가스 대신 순수한 수소를 넣으면 전기효율이 43%에서 50%로 오르고, 무게는 27.2t에서 22.4t으로 줄어듭니다. <b>왜 전기가 더 나올까요?</b> 개질기를 데우려고 태우던 수소까지 스택이 전기로 바꾸기 때문입니다. 대신 한 시간에 수소 26.4kg을 사 와야 합니다. 온수로 팔 열도 줄어, 연료에서 열로 쓰는 몫이 47%에서 35~40%로 내려갑니다.<br><span style="color:var(--ink2)">연료의 열이 전기가 되는 비율 (전기효율): 천연가스 43%, 수소 50%</span><br><span style="color:var(--ink2)">연료의 열을 온수로 쓰는 비율 (가장 많이 쓸 때): 천연가스 47%, 수소 35~40%</span></li></ol><div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--selbg)"><p style="margin:0"><b>확인 질문</b><br>이 발전소는 물을 사 오지 않고 어떻게 개질기에 넣을 증기를 얻을까요?</p><details><summary style="cursor:pointer;color:var(--sel)">답 보기</summary><p style="margin:0">셀에서 수소와 산소가 만나 생긴 물을 배기에서 되찾습니다. 그 물이 스택을 식히며 증기가 되어 개질기로 갑니다. 그래서 외기 30℃까지는 바깥 물이 필요 없습니다.</p></details></div></div><!-- /understand -->
+      <div class="sec"><div class="st">함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="fuel-cell-solid-oxide.html">더 뜨거운 온도에서 세라믹으로 만드는 고체산화물형 (SOFC) ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="fuel-cell-pem.html">자동차에 쓰는 고분자형 (PEMFC) ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="fuel-cell-alkaline.html">알칼리 용액을 쓰는 알칼라인형 (AFC) ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="compare.html#fuel-cell">연료전지 네 종류를 한 표에서 비교 ↗</a></div>
+      <div class="sec"><div class="st">핵심 수치 (기준 모델: 두산퓨얼셀 · 하이엑시엄 PureCell Model 400)</div><div class="props"><div class="pf"><span>전기 출력 (운전 방식별)</span><b>440 ~ 460 kW</b></div><div class="pf"><span>전기효율</span><b>약 43% (천연가스)</b></div><div class="pf"><span>종합효율 (전기 + 열)</span><b>최대 90%</b></div><div class="pf"><span>작동 온도</span><b>160 ~ 200℃</b></div><div class="pf"><span>크기 (m)</span><b>8.95 × 2.62 × 3.02</b></div><div class="pf"><span>무게</span><b>27.2 t</b></div><div class="pf"><span>셀 스택 (전기를 만드는 얇은 판, 셀을 쌓은 묶음)</span><b>4개, 하나에 110 kW</b></div><div class="pf"><span>셀 (특허의 예)</span><b>모두 1,504장</b></div><div class="pf"><span>냉각판 (특허의 예)</span><b>셀 8장마다 1장</b></div><div class="pf"><span>스택 설계 수명 (회사 값)</span><b>10년</b></div><div class="pf w"><span>2026년 9월 미국 계약</span><b>두 건, 8,236억 원 (공시. 상대는 계열회사, 10월 기준 수주 인식 전)</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">천연가스에서 수소를 뽑아 태우지 않고 전기와 열로 바꾸는, 컨테이너만 한 발전소입니다.</p><ol class="why"><li>셀 속에서 수소와 산소가 만나 전기와 열이 납니다. 왜 그 사이를 액체 인산(전해질)으로 채우나? 약 200℃에서도 거의 마르지 않기 때문입니다. 이 온도에서는 촉매인 백금이 연료 속 일산화탄소를 1% 안팎까지 견딥니다. 그래서 천연가스로 만든 수소를 그대로 씁니다.</li><li>본체 길이의 절반 가까이가 연료를 수소로 바꾸는 장치(개질기 등)입니다. 왜 이렇게 큰가? 현장에 오는 연료가 수소가 아니라 천연가스이기 때문입니다. 수증기를 섞어 650~700℃로 데워야 수소가 나옵니다.</li><li>셀 1,504장(특허의 예)을 한 줄로(직렬) 잇습니다. 왜 이렇게 많이 잇나? 셀 하나의 전압이 0.6~0.8V뿐이기 때문입니다. 모두 이어야 850V가 넘는 직류가 나옵니다.</li><li>스택을 식힌 물의 증기를 개질기로 보냅니다. 왜 보일러를 두지 않나? 연료를 더 태우지 않고도 증기를 얻기 때문입니다. 남는 열까지 온수로 팔면 연료의 최대 90%를 씁니다.</li></ol></div>
+      <div class="sec"><div class="st">수출과 AI 수요</div><p class="easy"><b>두산퓨얼셀</b>은 2026년 9월 미국 계열회사 <b>하이엑시엄</b>과 공급계약 두 건, <b>8,236억 원</b>을 맺었습니다(공시). 데이터센터용이 5,014억 원, 데이터센터와 상업·산업용이 3,222억 원입니다. 12월에는 셀 스택 428억 원을 더했는데, 한국지사 몫이 섞여 있습니다.</p><p class="easy">대금은 발주서가 나올 때 나눠 받고, 금액과 기간은 바뀔 수 있습니다(공시). 10월에는 9월 계약 두 건이 아직 수주로 잡히지 않았습니다. 최종 고객과 대수는 공개되지 않았고, 증권사 한 곳은 첫 계약을 약 140MW로 추정했습니다.</p><p class="easy">2026년 3분기는 매출 1,452억 원에 영업손실 170억 원입니다(연결 기준). 2018~2022년에 설치한 스택을 앞당겨 바꾸는 비용은 2025년 적자를 키웠습니다. 회사는 새 계약분을 2027년 1분기부터 공급할 계획입니다.</p><p class="easy">회사가 밝힌 생산능력은 연 약 275MW, 440kW짜리 약 625대 분량입니다(계산). 2026년 1~9월에 실제로 만든 양은 고체산화물형까지 150.2MW입니다(분기보고서). 최대 390MW까지 늘릴 계획이며, 주문 뒤 14개월 안에 전기를 댈 수 있다고 내세웁니다(10월).</p><p class="easy">인산형 연료전지만 따로 센 수출 통계는 찾지 못했습니다.</p></div>
+      <div class="sec"><div class="st">누가 만드나</div><p class="easy" style="margin:0"><b>두산퓨얼셀</b>이 전북 익산에서 만들고, 북미와 유럽의 영업은 미국 계열회사 <b>하이엑시엄</b>(옛 UTC 파워)이 맡습니다. 일본 <b>후지전기</b>도 인산형을 만들어 왔습니다. 두산퓨얼셀 분기보고서는 주요 매입처로 <b>하이에어코리아</b>, <b>데스틴파워</b>, <b>제이앤엘테크</b>를 듭니다. 어느 회사가 무엇을 대는지는 적지 않았습니다.</p></div>
+      <div class="sec"><div class="st">왜 이 모델인가</div><p class="easy" style="margin:0">한국에서 만들어 미국 데이터센터로 내보내기로 계약한 바로 그 제품입니다. 미국 에너지부 발표자료와 인허가 문서, 적용 특허의 목록이 공개돼 있습니다. 그래서 장치의 자리와 셀의 치수까지 확인할 수 있습니다. 수소를 바로 넣는 형제 모델도 있어 연료를 바꾸면 무엇이 달라지는지 비교할 수 있습니다.</p></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links"><li><span>데이터시트</span><a href="https://portal.ct.gov/-/media/csc/3_petitions-medialibrary/petitions_medialibrary/mediapetitionnos1601-1700/pe1630/petitionersubmissions/2-460kw-datasheet.pdf" target="_blank" rel="noopener">하이엑시엄: PureCell Model 400, 460kW (크기, 무게, 효율, 도면, 2023)</a></li><li><span>제품 페이지</span><a href="https://www.doosanfuelcell.com/en/prod/prod-0101/" target="_blank" rel="noopener">두산퓨얼셀: PureCell Model 400 천연가스 모델 (440kW, 효율)</a></li><li><span>제품 페이지</span><a href="https://www.doosanfuelcell.com/en/prod/prod-0102/" target="_blank" rel="noopener">두산퓨얼셀: PureCell Model 400 수소 모델 (전기 50%, 열 35%)</a></li><li><span>데이터시트</span><a href="https://www.doosan.com/images/media-center/ces2024/(Data%20Sheet)%20HyAxiom%20PureCell%20Model%20400%20Hydrogen.pdf" target="_blank" rel="noopener">하이엑시엄: 수소 모델 (전기효율 50%, 종합 90%, 22.4t, 2024-01)</a></li><li><span>백서</span><a href="https://hyaxiom-staging.netlify.app/assets/images/hyaxiom-purecell-model-400-line-of-products-a-road-map-for-transitioning-to-hydrogen-economy.pdf" target="_blank" rel="noopener">하이엑시엄: 수소로 넘어가는 길 (황 제거, 연료처리장치를 뗀 효과)</a></li><li><span>인허가 문서</span><a href="https://portal.ct.gov/-/media/csc/3_petitions-medialibrary/petitions_medialibrary/mediapetitionnos1601-1700/pe1633/petitionersubmissions/4---stratford-scef-5-emergency-response-plan.pdf" target="_blank" rel="noopener">두산: 화재 예방과 비상대응 지침 (장치의 자리, 전압, 온도, 2024)</a></li><li><span>발표자료</span><a href="https://www1.eere.energy.gov/hydrogenandfuelcells/pdfs/mfg2011_plenary_kanuri.pdf" target="_blank" rel="noopener">UTC 파워: 인산형 연료전지의 제조 (속 배치, 스택의 부품, 2011)</a></li><li><span>발표자료</span><a href="https://www.energy.gov/sites/prod/files/2014/03/f10/mcfc_pafc_workshop_kanuri.pdf" target="_blank" rel="noopener">UTC 파워: 인산형의 원가 과제 (암모니아 한도, 세정탑, 2010)</a></li><li><span>발표자료</span><a href="https://www.energy.gov/sites/prod/files/2014/03/f11/mcfc_pafc_workshop_ferro.pdf" target="_blank" rel="noopener">UTC 파워: 인산형의 역사 (백금 알갱이가 커지는 정도, 2010)</a></li><li><span>발표자료</span><a href="https://www.nist.gov/document/singh-utcpowerpdf" target="_blank" rel="noopener">UTC 파워: 연료전지의 전력 변환 (직류 전압, 변환 효율)</a></li><li><span>특허 목록</span><a href="https://www.doosanfuelcell.com/download/patent/M400-FC78923.pdf" target="_blank" rel="noopener">두산퓨얼셀: Model 400에 적용되는 특허 (2018-07판)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US9685666B2/en" target="_blank" rel="noopener">두산퓨얼셀 아메리카: 냉각판 (셀 376장, 8장마다 한 장, 치수)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US7763390B2/en" target="_blank" rel="noopener">UTC 파워: 오래가는 셀 (매트릭스, 탄소 기판, 인산 저장)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US7150929B2/en" target="_blank" rel="noopener">UTC 퓨얼셀: 냉각수의 길과 응축 구역 (온도, 가스의 길)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US8318362B2/en" target="_blank" rel="noopener">UTC 파워: 응축 구역과 가장자리 실 (폭, 촉매의 끝)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US9812724B2/en" target="_blank" rel="noopener">두산퓨얼셀 아메리카: 인산이 옮겨 가는 것을 막는 막 (조임 압력)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US6296814B1/en" target="_blank" rel="noopener">인터내셔널 퓨얼셀스: 개질기 (촉매관 19개)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US8197792B2/en" target="_blank" rel="noopener">UTC 파워: 개질 촉매와 암모니아 (개질 온도, 로듐)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US9444110B2/en" target="_blank" rel="noopener">두산퓨얼셀 아메리카: 두 구역의 환기 (칸막이, 공기의 길)</a></li><li><span>보고서</span><a href="https://www.energy.gov/sites/prod/files/2014/03/f11/49072.pdf" target="_blank" rel="noopener">미국 국립재생에너지연구소: 인산형의 소재와 과제 (분리판 제법, 2010)</a></li><li><span>핸드북</span><a href="https://www.netl.doe.gov/File%20Library/research/coal/energy%20systems/fuel%20cells/FCHandbook7.pdf" target="_blank" rel="noopener">미국 에너지부: 연료전지 핸드북 7판 (종류별 작동 온도, 셀 전압, 일산화탄소, 2004)</a></li><li><span>보고서</span><a href="https://www.osti.gov/servlets/purl/670180" target="_blank" rel="noopener">인터내셔널 퓨얼셀스: 200kW 제품을 수소로 바꾼 설계 (1997)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260902800020" target="_blank" rel="noopener">두산퓨얼셀: 데이터센터용 공급계약 5,014억 원 (2026-09-02)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915800271" target="_blank" rel="noopener">두산퓨얼셀: 추가 공급계약 3,222억 원 (2026-09-15)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800107" target="_blank" rel="noopener">두산퓨얼셀: 셀 스택 공급계약 428억 원 (2026-12-14)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000446" target="_blank" rel="noopener">두산퓨얼셀: 2026년 3분기 보고서 (스택 110kW, 매입처, 생산 실적)</a></li><li><span>실적 자료</span><a href="https://www.doosanfuelcell.com/file/down/0907af7f-99f1-4afe-a79f-aab76c830c8c" target="_blank" rel="noopener">두산퓨얼셀: 2026년 3분기 (매출과 손실, 수주 인식, 스택 교체, 공급 일정, 390MW)</a></li><li><span>보도자료</span><a href="https://www.doosanfuelcell.com/kr/media-center/medi-0101_view/?id=194" target="_blank" rel="noopener">두산퓨얼셀: 미국 데이터센터 첫 계약 (275MW, 영업 분담, 2026-09-02)</a></li><li><span>보도</span><a href="https://en.fnnews.com/news/202609110215540936" target="_blank" rel="noopener">파이낸셜뉴스: 첫 계약 약 140MW 추정 (NH투자증권, 2026-09-11)</a></li></ul></div>
+      <div class="sec"><p class="src">겉 치수는 2023년 데이터시트의 값이고, 속의 자리와 크기는 회사가 공개한 그림의 비율에서 쟀습니다. 속 그림은 두산이 인수하기 전인 2010~2011년 자료입니다. 겉 치수와 장치의 차례가 지금 회사 자료와 같아 이어 썼습니다. 셀과 냉각판의 치수는 회사가 이 제품에 적용된다고 밝힌 <b>특허의 예</b>입니다. 스택의 키, 통 속, 배관의 길, 인버터 속은 공개되지 않아 <b>대표 배치</b>로 그렸습니다. 화살표는 빨강이 뜨거운 것과 힘, 파랑이 찬 것, 노랑이 연료, 검정이 전기입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 바닥틀과 벽</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>1 / 8</b></div><div class="pf"><span>길이 × 폭</span><b>8.95 × 2.62 m</b></div><div class="pf"><span>본체 무게</span><b>27.2 t</b></div><div class="pf"><span>고정 고리</span><b>4개</b></div><div class="pf"><span>구역</span><b>둘 (연료 · 모터)</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">장치를 모두 얹어 한 덩어리로 옮기는 바닥과, 안을 두 구역으로 나누는 벽입니다.</p><ol class="why"><li>장치를 한 틀 위에 모두 얹습니다. 왜? 장치 사이의 배관을 공장에서 미리 이어 두기 위해서입니다. 현장에서는 바닥에 앉혀 가스와 전기만 이으면 됩니다.</li><li>가운데에 벽을 세웁니다. 왜? 연료가 새더라도 불꽃이 튈 수 있는 모터와 전기 부품에 닿지 않게 하기 위해서입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>바닥틀</summary><p>무거운 통과 스택의 무게를 받아 콘크리트 바닥에 넘깁니다. 높이 약 0.23m는 그림에서 쟀습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>고정 고리 4개</summary><p>바닥틀을 네 곳에서 콘크리트에 붙들어 바람과 지진에 밀리지 않게 합니다. 모양은 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>구역 칸막이</summary><p>가스가 흐르는 쪽과 전기가 흐르는 쪽을 가릅니다. 뒤가 보이게 높이를 낮춰 그렸습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>개질기 측 외벽</summary><p>연료 처리 장치를 둘러싸 비바람을 막습니다. 앞쪽 판은 속이 보이게 떼고 그렸습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>계통 차단 스위치</summary><p>불이 나거나 고칠 때 480V 전력망과 끊습니다. 바깥에서 바로 손이 닿게 끝벽에 붙입니다. 함의 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 데이터시트(겉 치수, 무게), 비상대응 지침(고정 고리 넷, 계통 차단 스위치의 자리), 환기 특허(구역을 나누는 벽). 바닥틀의 높이와 보의 자리는 회사 그림에서 쟀고, 벽판의 이음과 칸막이의 구멍은 대표 배치입니다. 앞 벽은 떼고 칸막이는 낮춰 그렸습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 연료 처리</b><span class="k">그룹 · 6</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>2 / 8</b></div><div class="pf"><span>원료</span><b>천연가스와 수증기</b></div><div class="pf"><span>개질 온도 (특허)</span><b>650 ~ 700℃</b></div><div class="pf"><span>일산화탄소</span><b>1% 안팎으로 낮춤</b></div><div class="pf"><span>암모니아</span><b>10억분의 250 미만</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">천연가스에 수증기를 섞어 데워 수소를 뽑고, 셀을 망치는 불순물을 걸러 냅니다.</p><ol class="why"><li>먼저 황을 뗍니다. 왜? 황이 뒤따르는 촉매의 겉에 달라붙어 못 쓰게 만들기 때문입니다. 천연가스에는 새는 것을 냄새로 알도록 황 성분을 섞습니다.</li><li>개질한 가스를 한 번 더 바꿉니다(전환 반응). 왜? 백금에 달라붙는 일산화탄소를 1% 안팎까지 줄여야 하기 때문입니다. 줄인 만큼 수소도 더 나옵니다.</li><li>마지막에 물로 씻습니다. 왜? 개질기에서 생긴 암모니아가 스택의 인산과 반응해 셀의 성능을 떨어뜨리기 때문입니다. 암모니아는 천연가스 속 질소에서 나옵니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>개질기</summary><p>위의 버너가 촉매관을 데웁니다. 지름 약 1.5m, 높이 약 2.7m는 그림에서 쟀습니다. 겉 통의 소재는 확인 못 함.</p></details>
+        <details><summary>촉매관 19개</summary><p>관 속의 니켈 촉매가 메탄과 수증기를 수소로 바꿉니다. 19개는 특허의 예이고, 실제 개수는 확인하지 못했습니다.</p></details>
+        <details><summary>탈황 · 전환 통</summary><p>한 통이 두 일을 합니다. 산화아연이 황을 붙잡고, 전환 촉매가 일산화탄소를 수소로 바꿉니다. 속은 대표 배치입니다.</p></details>
+        <details><summary>암모니아 세정탑</summary><p>노즐로 물을 뿌려 암모니아를 녹입니다. 스택에는 250ppb(10억분의 250) 미만만 들여보냅니다. 소재는 확인 못 함.</p></details>
+        <details><summary>정화 통 4개</summary><p>세정탑에서 쓴 물의 암모니아를 걸러 다시 쓰게 합니다. 쓰임과 속에 든 수지는 도면의 자리로 짐작한 것입니다.</p></details>
+        <details><summary>뼈대와 가스관</summary><p>검은 틀이 키 큰 통을 붙들고, 관이 통 사이로 가스를 나릅니다. 관의 길은 대표 배치입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: UTC 파워 발표(장치의 이름과 자리, 암모니아 한도), 개질기 특허(촉매관 19개, 온도), 하이엑시엄 백서(황을 산화아연에 붙잡음). 통의 지름과 높이는 회사 그림에서 쟀고, 통 속의 배치와 배관의 길은 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 셀 스택</b><span class="k">그룹 · 8</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>3 / 8</b></div><div class="pf"><span>스택</span><b>4개, 하나에 110 kW</b></div><div class="pf"><span>셀 한 장</span><b>0.6 ~ 0.8 V</b></div><div class="pf"><span>스택 하나의 직류 (계산)</span><b>약 210 ~ 290 V</b></div><div class="pf"><span>누르는 힘 (특허)</span><b>대기압의 3배 남짓</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">얇은 셀 수백 장을 쌓아 누른 기둥 넷입니다. 수소와 산소가 만나 전기, 물, 열이 됩니다.</p><ol class="why"><li>셀 8장마다 냉각판을 끼웁니다. 왜? 전기를 만드는 만큼 열도 나기 때문입니다. 제때 빼지 않으면 가운데 셀이 달아오르고 인산이 더 빨리 날아갑니다.</li><li>위아래에서 봉으로 조입니다. 왜? 셀을 겹쳐 놓기만 하면 판 사이가 떠서 전기가 잘 흐르지 않고 가스가 새기 때문입니다.</li><li>공기가 나가는 끝을 140℃ 아래로 식힙니다. 왜? 증기로 날아오른 인산을 다시 맺히게 하기 위해서입니다. 인산이 줄어드는 속도는 백금의 노화와 함께 스택의 수명을 좌우합니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>셀 묶음</summary><p>인산을 머금은 탄화규소 막 양쪽에 백금 촉매와 탄소 섬유 판을 댑니다. 셀 사이는 흑연과 페놀 수지를 구운 판이 가릅니다.</p></details>
+        <details><summary>흑연 냉각판 48장</summary><p>흑연과 불소수지를 눌러 굳힌 판에 스테인리스 관을 묻었습니다. 관 속의 물이 끓으며 열을 가져갑니다.</p></details>
+        <details><summary>압력판 · 조임봉</summary><p>벌집 모양 판이 봉의 힘을 셀 넓이에 고르게 폅니다. 빈 칸을 두어 가볍고 덜 휩니다. 소재는 확인 못 함.</p></details>
+        <details><summary>가스 매니폴드</summary><p>네 옆면에 붙어 연료와 공기를 모든 셀에 나눠 보냅니다. 연료는 셀을 세 번 오가며 지납니다. 소재는 확인 못 함.</p></details>
+        <details><summary>냉각수 헤더 · 호스</summary><p>굵은 관에서 냉각판마다 불소수지 호스 두 가닥이 이어집니다. 모두 384가닥입니다(계산). 굵은 관의 소재는 확인 못 함.</p></details>
+        <details><summary>전력 인출 막대</summary><p>압력판 가운데에서 직류를 뽑습니다. 반대 극은 스택의 아래 끝에 있습니다. 구리라는 것은 회사 그림의 색으로 봤습니다.</p></details>
+        <details><summary>단열 덮개</summary><p>스택을 통째로 감싸 약 200℃를 지킵니다. 앞의 둘은 덮개를 그대로 두고 그렸습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>뼈대와 가스 주관</summary><p>위의 굵은 관이 가스를 스택 넷에 나누고 남은 수소를 버너로 돌려보냅니다. 앞쪽은 잘라 그렸습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 냉각판 특허(셀 376장, 8장마다 한 장, 판의 치수), UTC 파워 발표(부품의 이름과 모양), 분기보고서(스택 하나 110kW), 국립재생에너지연구소 보고서(분리판의 일반 제법). 스택 하나의 전압은 전체 직류 850~1,150V를 넷으로 나눈 값입니다. 스택의 키와 셀의 두께는 공개되지 않아 상자 높이에 맞춘 대표 배치입니다. 앞의 둘은 덮개를 두고, 셋째는 매니폴드까지, 넷째는 덮개만 벗겼습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 물과 열</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>4 / 8</b></div><div class="pf"><span>고온 온수</span><b>최대 121℃</b></div><div class="pf"><span>저온 온수</span><b>최대 60℃</b></div><div class="pf"><span>증기관 (안전 문서)</span><b>약 177℃</b></div><div class="pf"><span>바깥 물</span><b>외기 30℃까지 안 씀</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">스택을 식힌 뜨거운 물에서 증기를 뽑아 개질기에 보내고, 남는 열로 온수를 만듭니다.</p><ol class="why"><li>물을 스택 안에서 끓입니다. 왜? 물은 끓는 동안 온도가 그대로인 채 많은 열을 가져가기 때문입니다. 그래서 셀 전체가 비슷한 온도를 지킵니다.</li><li>증기를 만드는 보일러를 따로 두지 않습니다. 왜? 스택을 식힌 물이 이미 증기로 나오기 때문입니다. 이 증기가 개질기의 원료가 됩니다.</li><li>물을 이온교환 수지로 거릅니다. 왜? 이온이 녹은 물은 전기가 통해, 전압이 걸린 셀의 전기가 냉각수로 새기 때문입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>증기 드럼</summary><p>스택에서 온 물과 증기를 가릅니다. 지름 약 0.5m, 길이 약 1.1m는 그림에서 쟀습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>냉각수 펌프와 배관</summary><p>드럼에 가라앉은 물을 다시 냉각판 192장으로 밀어 보냅니다. 펌프의 수와 모양은 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>열교환기 2개</summary><p>하나는 최대 121℃, 하나는 최대 60℃ 온수를 만듭니다. 얇은 판을 겹친 모양은 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>물 정화 수지통</summary><p>냉각수의 이온을 수지 알갱이가 붙잡습니다. 수지는 다 쓰면 바꾸는 소모품입니다. 통의 수는 대표 배치입니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 데이터시트(온수의 온도, 물 소비), 비상대응 지침(증기관 350℉, 수지와 글리콜), UTC 파워 발표(드럼과 배관의 모양). 펌프, 열교환기, 수지통의 수와 자리는 그림에서 어림한 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 전력 변환</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>5 / 8</b></div><div class="pf"><span>들어오는 직류</span><b>850 ~ 1,150 V</b></div><div class="pf"><span>나가는 교류</span><b>480 V, 60 Hz</b></div><div class="pf"><span>변환 효율</span><b>약 97% (UTC 발표)</b></div><div class="pf"><span>절연변압기</span><b>없음 (그만큼 덜 잃음)</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">스택이 만든 직류를 건물과 전력망이 쓰는 480V 교류로 바꿉니다.</p><ol class="why"><li>스택 넷을 직렬로 잇습니다. 왜? 전압이 낮으면 전압을 올리는 장치와 변압기를 더 거쳐야 하기 때문입니다. 165~200V를 내던 옛 제품의 변환 효율은 약 93%, 850V를 넘긴 이 제품은 약 97%입니다.</li><li>커패시터를 나란히 둡니다. 왜? 스위치가 켜고 꺼질 때마다 전류가 출렁이기 때문입니다. 커패시터가 전기를 잠깐 담았다 내보내, 그 출렁임이 셀까지 가지 않습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>인버터 3상 모듈</summary><p>스위치를 빠르게 켜고 꺼 세 갈래 교류를 만들고, 방열판이 그 열을 빼냅니다. 스위치 소자의 종류와 소재는 확인 못 함.</p></details>
+        <details><summary>직류 모선과 커패시터</summary><p>막대 두 줄이 직류를 모듈 셋에 나눠 보내고, 커패시터가 전압을 고르게 붙듭니다. 모양과 개수는 대표 배치입니다.</p></details>
+        <details><summary>제어반과 함</summary><p>스위치를 켜고 끄는 때를 정하고 장치 전체의 상태를 지켜봅니다. 자리와 모양은 대표 배치입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: UTC 파워의 전력 변환 발표(직류 전압, 효율, 변압기 없음, 400kW · 470kVA), 데이터시트(480V, 60Hz). 지금 제품의 인버터가 같은지, 어떤 소자를 쓰는지는 확인하지 못했습니다. 함 속은 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 공기와 배기</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>6 / 8</b></div><div class="pf"><span>흡기 후드</span><b>2개 (2023년 도면)</b></div><div class="pf"><span>배기구</span><b>1개</b></div><div class="pf"><span>후드까지 폭</span><b>3.22 m</b></div><div class="pf"><span>소음</span><b>65 dBA 미만 (10 m)</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">셀에 산소를 보내고, 나가는 배기를 식혀 그 속의 물을 되찾습니다.</p><ol class="why"><li>스택 둘레의 공기를 빨아 셀과 개질기 버너로 보냅니다. 왜? 연료가 조금 새더라도 밖으로 흩어지지 않고 셀과 버너에서 쓰이게 하기 위해서입니다.</li><li>모터 구역에는 공기를 밀어 넣습니다. 왜? 압력이 높은 쪽으로는 연료 구역의 가스가 넘어오지 못하기 때문입니다.</li><li>배기를 식혀 물을 모읍니다. 왜? 셀에서 수소와 산소가 만나 생긴 물이 배기에 섞여 나가기 때문입니다. 이 물을 되찾아 쓰면 외기 30℃까지는 바깥 물이 필요 없습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>공정 공기 송풍기</summary><p>날개는 연료 구역에서 스택 둘레의 공기를 빨고, 불꽃이 튈 수 있는 모터는 벽 너머에 둡니다(특허). 소재는 확인 못 함.</p></details>
+        <details><summary>환기 팬 2대</summary><p>바깥 공기를 밀어 넣어 전기 부품을 식히고 구역의 압력을 높입니다. 대수는 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>흡기 후드 2개</summary><p>아래로 열린 갓이 빗물은 막고 공기만 들입니다. 본체의 폭이 후드까지 재면 3.22m입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>배기 응축기와 배기구</summary><p>부동액(글리콜)이 흐르는 찬 관에 배기를 스쳐 물을 맺히게 합니다. 남은 배기는 배기구로 나갑니다. 소재는 확인 못 함.</p></details>
+        <details><summary>후드 측 외벽</summary><p>흡기 후드와 배기구가 달린 뒤쪽 벽입니다. 전기 부품을 손볼 문의 자리는 대표 배치입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 데이터시트의 도면(후드 둘, 배기구, 폭, 소음), UTC 파워 발표(송풍기와 배기 응축기의 자리), 환기 특허(공기의 길, 벽 너머에 둔 모터). 2024년 비상대응 지침의 그림에는 개질기 쪽에 후드가 하나 더 있습니다. 연료 구역의 공기 입구 자리, 환기 팬의 수와 크기, 배기 응축기의 속과 글리콜로 식히는 길은 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="7">
+      <div class="ihead"><b>⑦ 지붕</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>7 / 8</b></div><div class="pf"><span>전체 높이</span><b>3.02 m</b></div><div class="pf"><span>인양 고리</span><b>4곳</b></div><div class="pf"><span>외기 온도</span><b>-29 ~ 40℃</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">비와 눈을 막는 덮개입니다. 크레인이 본체를 통째로 들어 올릴 고리도 여기 있습니다.</p><ol class="why"><li>판의 이음마다 띠를 덧댑니다. 왜? 판과 판 사이의 틈으로 빗물이 가장 새기 쉽기 때문입니다. 이 장치는 바깥에서 20년을 쓰도록 만들었습니다.</li><li>고리를 네 곳에 답니다. 왜? 27.2t을 한 점에 매달면 그 자리가 견디지 못하기 때문입니다. 네 곳에 나눠 걸린 힘을 기둥이 바닥틀까지 내립니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>지붕판</summary><p>본체 전체를 덮습니다. 개질기 쪽 한 장만 통째로 그리고 나머지는 뒤쪽만 남겼습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>인양 고리</summary><p>크레인의 줄을 네 곳에 겁니다. 앞쪽 둘은 잘라 낸 지붕과 함께 빠져 뒤쪽 둘만 보입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 데이터시트의 도면(높이, 지붕의 이음, 외기 온도), 비상대응 지침(인양 고리 넷), 하이엑시엄 백서(수명 20년). 인양 고리의 모양과 지붕판의 두께는 대표 배치입니다. 속이 보이게 지붕의 앞쪽은 잘라 냈습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="8">
+      <div class="ihead"><b>⑧ 냉각 모듈</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>8 / 8</b></div><div class="pf"><span>크기 (m)</span><b>4.85 × 2.39 × 1.83</b></div><div class="pf"><span>무게</span><b>1,447 kg</b></div><div class="pf"><span>팬</span><b>6개</b></div><div class="pf"><span>속을 도는 것</span><b>프로필렌글리콜 (부동액)</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">본체 옆에 따로 놓고, 온수로 다 쓰지 못한 열을 바람으로 날려 보냅니다.</p><ol class="why"><li>온수를 쓰는 곳에도 이 장치를 둡니다. 왜? 온수를 쓰지 않는 때에도 스택에서는 열이 나기 때문입니다.</li><li>본체에서 떨어뜨려 놓습니다. 왜? 더운 바람이 본체의 흡기 후드로 되돌아가면 안 되기 때문입니다.</li><li>물 대신 글리콜(부동액)을 돌립니다. 왜? 바깥에 놓여 물이 얼면 관이 터지기 때문입니다. 이 제품은 외기 영하 29℃까지 돌아갑니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>방열 코일과 틀</summary><p>뜨거운 글리콜이 관을 지나는 동안 핀이 열을 바람에 넘깁니다. 핀과 관의 수는 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>냉각 팬 6개</summary><p>세 개씩 두 줄로 놓여 아래의 찬 공기를 코일 사이로 빨아들입니다. 날개의 모양은 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>글리콜 배관</summary><p>본체에서 데워진 글리콜을 받고 식은 글리콜을 돌려보냅니다. 펌프의 자리는 대표 배치입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 데이터시트(크기, 무게, 팬 6개, 외기 온도), 비상대응 지침(프로필렌글리콜). 코일, 펌프, 배관의 배치는 대표 배치입니다. 본체와 떨어진 거리는 줄였고, 둘을 잇는 관은 그리지 않았습니다.</p></div>
+    </div>
+  </aside>
+</main>
+<script>
+const PAGE={"title":"인산형 연료전지 (PAFC)","scale":["실제 비율 · 1칸 = 25mm · 앞 벽과 지붕 앞쪽은 뗌","실제 비율 · 1칸 = 25mm · 층만 벌림"],"layers":[{"name":"① 바닥틀과 벽","tip":"장치를 모두 얹는 틀과 두 구역을 나누는 벽","ex":[0,0,0],"lv":"l","parts":[{"name":"바닥틀","spec":"길이 8.95m, 폭 2.62m의 틀 (스키드)","c":"#555b62","lv":"l","d":"base"},{"name":"고정 고리 4개","spec":"바닥에 볼트로 묶는 받침 (타이다운)","c":"#c3c8cd","lv":"s","d":"base"},{"name":"구역 칸막이","spec":"연료 구역과 모터 구역을 나누는 벽","c":"#c6cbce","lv":"m","d":"zone"},{"name":"개질기 측 외벽","spec":"볼트로 붙인 바깥 판","c":"#d3d7d9","lv":"m","d":"base"},{"name":"계통 차단 스위치","spec":"480V 전력망과 끊는 개폐기","c":"#c4cace","lv":"m","d":"inv"}]},{"name":"② 연료 처리","tip":"천연가스를 수소가 많은 가스로 바꾸는 장치","ex":[-20,0,125],"lv":"l","parts":[{"name":"개질기","spec":"천연가스와 수증기를 수소로 바꾸는 통 (리포머)","c":"#cdd2d5","lv":"l","d":"reform"},{"name":"촉매관 19개","spec":"니켈 촉매를 채운 관","c":"#c9ced3","lv":"s","d":"tube"},{"name":"탈황 · 전환 통","spec":"황을 떼고 일산화탄소를 줄이는 통 (회사 표기 ILS)","c":"#eceded","lv":"l","d":"ils"},{"name":"암모니아 세정탑","spec":"가스를 물로 씻는 탑과 물통 (스크러버)","c":"#b4bbc0","lv":"m","d":"scrub"},{"name":"정화 통 4개","spec":"씻은 물을 맑게 하는 통","c":"#cbbf9d","lv":"m","d":"resin"},{"name":"뼈대와 가스관","spec":"통을 붙드는 틀과 통을 잇는 관","c":"#b9a58d","lv":"m","d":"gas"}]},{"name":"③ 셀 스택","tip":"수소와 공기로 전기를 만드는 자리 (셀 스택 조립체, CSA)","ex":[24,0,125],"lv":"l","parts":[{"name":"셀 묶음","spec":"스택마다 셀 376장 (특허의 예)","c":"#383c41","lv":"l","d":"block"},{"name":"흑연 냉각판 48장","spec":"셀 8장마다 끼운 흑연 판 (특허의 예)","c":"#7b8389","lv":"m","d":"cooler"},{"name":"압력판 · 조임봉","spec":"위아래에서 셀을 누르는 판과 봉 (엔드플레이트)","c":"#c0c7c4","lv":"m","d":"tie"},{"name":"가스 매니폴드","spec":"옆면에서 가스를 나누는 통","c":"#aab2b8","lv":"m","d":"mani"},{"name":"냉각수 헤더 · 호스","spec":"냉각판마다 물을 넣고 빼는 관","c":"#76909a","lv":"m","d":"hose"},{"name":"전력 인출 막대","spec":"직류를 뽑아내는 구리 막대 (버스바)","c":"#c9804c","lv":"s","d":"tie"},{"name":"단열 덮개","spec":"스택을 감싸 열을 지키는 상자","c":"#bcc1c4","lv":"m","d":"csa"},{"name":"뼈대와 가스 주관","spec":"스택을 붙드는 틀과 굵은 가스관","c":"#4b5158","lv":"m","d":"gas"}]},{"name":"④ 물과 열","tip":"스택을 식히고 증기와 온수를 만드는 장치","ex":[34,-20,236],"lv":"m","parts":[{"name":"증기 드럼","spec":"증기와 물을 가르는 누운 통 (스팀 드럼)","c":"#8fa6ae","lv":"m","d":"drum"},{"name":"냉각수 펌프와 배관","spec":"물을 스택으로 되돌리는 펌프","c":"#76909a","lv":"m","d":"drum"},{"name":"열교환기 2개","spec":"남는 열을 온수로 넘기는 판 묶음","c":"#b8bfc4","lv":"m","d":"drum"},{"name":"물 정화 수지통","spec":"물에 녹은 이온을 붙잡는 통","c":"#d9d0b4","lv":"m","d":"resin"}]},{"name":"⑤ 전력 변환","tip":"직류를 480V 교류로 바꾸는 장치","ex":[56,-20,236],"lv":"m","parts":[{"name":"인버터 3상 모듈","spec":"직류를 잘라 교류로 만드는 묶음 셋 (전력 변환 장치, PCS)","c":"#8e979e","lv":"m","d":"inv"},{"name":"직류 모선과 커패시터","spec":"직류를 나르는 구리 막대와 전기를 담는 통","c":"#5f7284","lv":"m","d":"inv"},{"name":"제어반과 함","spec":"운전을 다스리는 기판과 상자","c":"#c9ced1","lv":"m","d":"inv"}]},{"name":"⑥ 공기와 배기","tip":"공기를 들이고 배기에서 물을 되찾는 장치","ex":[76,-60,302],"lv":"m","parts":[{"name":"공정 공기 송풍기","spec":"셀과 버너에 공기를 보내는 송풍기 (블로어)","c":"#a4acb2","lv":"m","d":"zone"},{"name":"환기 팬 2대","spec":"모터 구역에 공기를 미는 팬","c":"#c9a552","lv":"m","d":"zone"},{"name":"흡기 후드 2개","spec":"빗물을 막는 공기 입구","c":"#eceded","lv":"m","d":"zone"},{"name":"배기 응축기와 배기구","spec":"배기의 물을 되찾는 상자와 굴뚝","c":"#aebac1","lv":"l","d":"condx"},{"name":"후드 측 외벽","spec":"후드와 문이 달린 바깥 벽","c":"#d3d7d9","lv":"m","d":"zone"}]},{"name":"⑦ 지붕","tip":"비바람을 막는 판과 들어 올리는 자리","ex":[82,-80,356],"lv":"m","parts":[{"name":"지붕판","spec":"이음을 띠로 덮은 바깥 지붕","c":"#e7e9e9","lv":"l","d":"base"},{"name":"인양 고리","spec":"크레인의 줄을 거는 고리 (리프팅 러그)","c":"#949ba2","lv":"s","d":"base"}]},{"name":"⑧ 냉각 모듈","tip":"안 쓰는 열을 공기로 버리는 별도 장치 (드라이 쿨러)","ex":[-68,100,298],"lv":"m","parts":[{"name":"방열 코일과 틀","spec":"글리콜이 지나는 관과 얇은 핀","c":"#b3bac0","lv":"l","d":"fan"},{"name":"냉각 팬 6개","spec":"바람을 위로 뽑아 올리는 팬","c":"#4b5259","lv":"m","d":"fan"},{"name":"글리콜 배관","spec":"프로필렌글리콜(부동액)이 오가는 관과 펌프","c":"#c3c8cd","lv":"s","d":"fan"}]}],"detail":{"csa":{"name":"셀 스택 하나의 단면","size":[176,62],"link":{"셀 묶음":"block","흑연 냉각판":"cooler","압력판":"tie","공기 매니폴드":"mani","전력 인출 막대":"tie"}},"block":{"name":"냉각판 사이의 셀 8장","size":[220,90],"link":{"셀 한 장":"cell","상부 냉각판":"cooler","연료 홈":"sep"}},"cell":{"name":"셀 한 장의 층 구조 (얇은 층은 두껍게 그림)","size":[224,100],"link":{"분리판":"sep","인산 매트릭스":"matrix","연료극 촉매층":"cat","공기극 촉매층":"cat","가장자리 실":"cond"}},"matrix":{"name":"인산을 머금은 탄화규소 매트릭스","size":[200,110],"link":{"연료극 촉매층":"cat","공기극 촉매층":"cat"}},"cat":{"name":"백금 촉매층의 미세 구조","size":[204,108],"link":{"인산 매트릭스":"matrix"}},"sep":{"name":"분리판과 가스 유로","size":[220,110],"link":{"공기 홈":"mani"}},"cooler":{"name":"흑연 냉각판 내부 배관","size":[224,112],"link":{"물과 증기":"drum","공기 홈":"sep"}},"cond":{"name":"인산 응축 구역 단면","size":[236,84],"link":{"공기극 촉매층":"cat","저온 냉각수":"cooler"}},"mani":{"name":"가스 유로 평면도","size":[206,206],"link":{"셀":"cell","응축 구역":"cond","조임봉":"tie","단열 덮개":"csa"}},"hose":{"name":"냉각수 헤더와 절연 호스","size":[214,80],"link":{"흑연 냉각판":"cooler","셀 8장":"block"}},"tie":{"name":"압력판과 조임봉","size":[212,104],"link":{"최상부 냉각판":"cooler","셀 묶음":"block"}},"reform":{"name":"개질기(리포머)의 단면","size":[188,94],"link":{"촉매관":"tube","개질 가스":"ils","버너 공기":"zone","연소 가스":"condx"}},"tube":{"name":"개질 촉매관의 단면","size":[122,66],"link":{"유입 가스":"gas"}},"ils":{"name":"탈황 · 전환 통의 단면","size":[180,90],"link":{"개질 가스":"reform","스택 공급 가스":"scrub"}},"scrub":{"name":"암모니아 세정탑의 단면","size":[190,84],"link":{"정화된 세정수":"resin","정제 가스":"gas"}},"resin":{"name":"이온교환 수지통의 단면","size":[136,70],"link":{"유입수":"condx","정제수":"drum"}},"drum":{"name":"증기 드럼과 냉각수 순환","size":[236,80],"link":{"스택 환수 (물과 증기)":"cooler","개질기 공급 증기":"reform","스택 공급수":"hose"}},"inv":{"name":"인버터의 단면, 직류에서 교류로","size":[204,86],"link":{"직류 입구":"csa"}},"condx":{"name":"배기 응축기의 단면","size":[216,86],"link":{"글리콜 관":"fan","회수된 물":"resin"}},"zone":{"name":"두 구역의 환기 흐름","size":[246,70],"link":{"셀 스택":"csa","모터 구역":"inv","버너 공기 분기관":"reform"}},"fan":{"name":"냉각 모듈(드라이 쿨러)의 단면","size":[240,88],"link":{"글리콜 관":"condx"}},"base":{"name":"바닥틀 체결부 단면","size":[206,92]},"gas":{"name":"연료 처리 공정도","size":[270,62],"link":{"개질기":"reform","탈황 · 전환 통":"ils","암모니아 세정탑":"scrub","셀 스택":"csa","가스 주관":"mani","수증기":"drum"}}}};
+PAGE.draw=({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground})=>{
+/* 1칸 = 25mm. x 는 개질기 쪽 끝(0)에서 전기 쪽 끝(358), y 는 후드 쪽(0)에서 스택 쪽(105), z 는 바닥에서 위로.
+   겉 치수는 데이터시트, 속 자리는 회사 그림의 비율로 쟀다. 조립과 분해가 같은 그림을 쓴다 */
+const INKC='#23262b',rc=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],W={wall:'#d3d7d9',roof:'#e7e9e9',base:'#555b62',brace:'#4b5158',ins:'#bcc1c4',insD:'#a8aeb2',gr:'#383c41',cool:'#7b8389',jac:'#cdd2d5',lin:'#e4d9b4',bed:'#8a7466',zno:'#e3e1d6',tan:'#cbbf9d',wat:'#8fa6ae',watD:'#76909a',white:'#eceded',cond:'#aebac1',duct:'#b9a58d'};
+const QC=[90,360]; /* 보는 쪽 4분의 1을 자르고 남길 각도 */
+/* 기울어진 막대: y 면에 나란한 버팀대 */
+const bar=(b,x0,z0,x1,z1,w,y0,y1,c)=>{const l=Math.hypot(x1-x0,z1-z0),nx=-(z1-z0)/l*w/2,nz=(x1-x0)/l*w/2;b.prism('y',[[x0+nx,z0+nz],[x1+nx,z1+nz],[x1-nx,z1-nz],[x0-nx,z0-nz]],y0,y1,c);};
+const bolts=(b,ax,a,L,r,c)=>b.pins(ax,L,a,a+.9,r||.9,c||MAT.steelD,{hex:true}),circ=(x,y,r,n,o,keep)=>range(n,i=>i*360/n+(o||0)).filter(a=>!keep||keep(a)).map(a=>[x+r*Math.cos(a*RD),y+r*Math.sin(a*RD)]),BACK=a=>a>93&&a<357;
+/* 굽은 관: 둥근 굵은 선으로 잇는다. r 은 관의 반지름, R 은 꺾이는 곳을 둥글리는 반지름 */
+const pipe=(b,q,r,c,R)=>b.wire(q,r*2.3,c,R?{R}:{});
+/* +x 면에 바르게 읽히는 글자 */
+const textX=(b,x,y,z,s,size,c)=>b.turn('z',-90,[x,y,0],()=>b.text('y',y,x,z,s,size,c));
+
+/* ① 바닥틀과 벽 */
+part('바닥틀',b=>{const c=W.base,d='#5a6067';
+ b.box(0,358,0,4,0,9,c);b.box(0,358,101,105,0,9,c);b.box(0,4,4,101,0,9,c);b.box(354,358,4,101,0,9,c);b.box(4,354,51,55,1,8.6,d);
+ [40,76,122,172,216,262,308].forEach(x=>{b.box(x,x+3.4,4,51,1.5,8.6,d);b.box(x,x+3.4,55,101,1.5,8.6,d);});
+ b.box(175.4,354,4,51,8,9,'#aeb4b9');[180,224,268,312].forEach(x=>b.box(x+2,x+30,57,100,8.2,9,'#9aa1a7'));
+ [30,110,190,250,330].forEach(x=>b.disc('y',105,x,4.6,1.7,'#2a2d31'));[24,80].forEach(y=>b.disc('x',358,y,4.6,1.7,'#2a2d31'));b.lines([[[172,105,.6],[172,105,8.6]]],.7,.6);});
+part('고정 고리 4개',b=>[[66,1],[263,1],[72,0],[272,0]].forEach(([x,f])=>{const y=f?105:-7;b.box(x-6,x+6,y,y+7,0,1.6,MAT.steel);if(f)b.box(x-6,x+6,y,y+1.6,1.6,8,MAT.steel);else b.box(x-6,x+6,y+5.4,y+7,1.6,8,MAT.steel);b.disc('z',1.6,x,y+4.2,1.7,'#2a2d31');if(f)b.pins('y',[[x-3.6,5],[x+3.6,5]],106.6,107.6,1,MAT.steelD,{hex:true});}));
+part('구역 칸막이',b=>{const c='#c6cbce',z=48;b.box(172,354,52,54,9,z,c,{t:CUT});b.box(170,172,4,54,9,z,c,{t:CUT});range(7,i=>184+i*25).forEach(x=>b.box(x,x+1.6,54,55.4,9,z-1,'#b4babe',{t:CUT}));[197.3,247.3,297.3,347.3].forEach(x=>{b.disc('y',54,x,31,5.4,'#8c949a');b.disc('y',54.1,x,31,4.2,'#33373c');});});
+part('개질기 측 외벽',b=>{const c=W.wall,r='#c0c5c8';b.box(-2,0,-2,105,9,116,c);b.box(0,3,102,105,9,116,c);b.box(0,1.4,51,54,9,115,r);b.box(0,1.4,1,102,84,86,r);b.dots('x',0,range(9,i=>[[48.6,14+i*12],[56.4,14+i*12]]).flat(),1.2,'#7a8187');b.box(0,134,-2,0,9,116,c);[44,89].forEach(x=>b.box(x-1.2,x+1.2,0,1.4,9,115,r));});
+part('계통 차단 스위치',b=>{b.box(355.8,358,54,102,9,112,W.wall);b.dots('x',358,range(9,i=>[[56.6,14+i*12],[99.4,14+i*12]]).flat(),1.3,'#7a8187');
+ b.box(358,370,60,96,20,86,'#c4cace');b.box(370,371.2,61.4,94.6,21.4,84.6,'#d4d9dc');b.lines([[[371.2,78,22],[371.2,78,84]]],.7,.6);[72,84].forEach(y=>b.box(371.2,372.6,y-.8,y+.8,48,58,MAT.dark));b.rect('x',371.2,62,76.4,65,77,'#eef0f0',{ec:INKC,eo:.4});textX(b,371.2,75,69.2,'480V',4.2,'#3a4046');b.box(361,367,64,92,14,20,'#aeb5ba');});
+
+/* ② 연료 처리 */
+const RX=38,RY=46;
+part('개질기',b=>{const n=30,jacket=(z0,z1,o)=>b.rev('z',RX,RY,[[z0,28.6],[z0,30],[z1,30],[z1,28.6]],W.jac,Object.assign({n,cut:MAT.steelD},o));
+ b.tube('z',RX,RY,9,14,26,29,MAT.steelD,{n});b.rev('z',RX,RY,[[14,0],[14,30],[44,30],[44,24.5],[18,24.5],[18,0]],W.jac,{n,ins:W.lin});jacket(44,101,{arc:QC});
+ b.rev('z',RX,RY,[[44,24.5],[44,28.5],[99,28.5],[99,24.5]],W.lin,{n,arc:QC,cut:'#eadfba',ins:'#d8cca6'});b.rev('z',RX,RY,[[18,0],[18,24.4],[62,24.4],[62,0]],'#cfc6b2',{n,arc:QC,cut:'#d9d0bb'});
+ {const q=rng(11),A=o=>range(56,()=>[o+1+q()*22,45+q()*16]);b.dots('y',RY,A(RX),1.5,'#a99f88');b.dots('x',RX,A(RY),1.5,'#9b917b');}
+ b.rev('z',RX,RY,[[95,0],[95,24.4],[98,24.4],[98,0]],'#8c939a',{n,arc:QC,cut:'#6d747b'});b.rev('z',RX,RY,[[101,0],[101,32],[104.5,32],[104.5,0]],MAT.steel,{n,arc:QC,cut:CUT});bolts(b,'z',104.5,circ(RX,RY,30.2,24,7.5,BACK),.95);
+ b.rev('z',RX,RY,[[104.5,0],[104.5,15],[112,15],[114,12.6],[114,0]],'#b7bdc2',{n:22,arc:QC,cut:'#6d747b'});
+ [60,84].forEach(z=>b.rev('z',RX,RY,[[z,30],[z+1.4,30.7],[z+2.8,30]],MAT.steelD,{n,arc:QC,open:true}));[24,36].forEach(z=>b.rev('z',RX,RY,[[z,30],[z+1.2,30.6],[z+2.4,30]],MAT.steelD,{n,open:true}));
+ b.pins('z',[[-9,-3],[-3,-9],[9,-9],[-9,9],[-12,-12],[0,-14],[-14,0]].map(([x,y])=>[RX+x,RY+y]),90,95,1.3,MAT.copper);});
+const T19=[[0,0]].concat(range(6,i=>[9.7,15+60*i]),range(6,i=>[19.4,15+60*i]),range(6,i=>[16.8,45+60*i]));
+part('촉매관 19개',b=>T19.forEach(([r,a])=>{const x=RX+r*Math.cos(a*RD),y=RY+r*Math.sin(a*RD),z=r>0&&a>2&&a<88?44.2:62.2;b.cyl('z',x,y,z,84.6,2.3,MAT.stainless,{n:11});b.cyl('z',x,y,84.6,87.6,2.3,'#d8dcdf',{n:11,r1:1.1});}));
+const IX=121,IY=33;
+part('탈황 · 전환 통',b=>{const n=28;b.tube('z',IX,IY,9,14,24,27,MAT.steelD,{n});b.rev('z',IX,IY,[[14,0],[14,29],[40,29],[40,25],[18,25],[18,0]],W.white,{n,ins:W.lin});
+ b.rev('z',IX,IY,[[40,27.8],[40,29],[86,29],[86,27.8]],W.white,{n,arc:QC,cut:MAT.steelD});b.rev('z',IX,IY,[[40,25],[40,27.7],[84,27.7],[84,25]],W.lin,{n,arc:QC,cut:'#eadfba',ins:'#d8cca6'});
+ b.rev('z',IX,IY,[[18,15.6],[18,24.9],[72,24.9],[72,15.6]],W.bed,{n,arc:QC,cut:'#8d7767'});b.rev('z',IX,IY,[[18,14],[18,15.5],[80,15.5],[80,14]],MAT.steelD,{n:22,arc:QC,cut:'#6d747b'});
+ b.rev('z',IX,IY,[[18,0],[18,13.9],[50,13.9],[50,0]],W.zno,{n:20,arc:QC,cut:'#dedccf'});b.rev('z',IX,IY,[[50.5,0],[50.5,13.9],[72,13.9],[72,0]],'#7f8a8f',{n:20,arc:QC,cut:'#879297'});
+ {const q=rng(5),d=(o,u0,u1,z0,z1,m)=>range(m,()=>[o+u0+q()*(u1-u0),z0+q()*(z1-z0)]);b.dots('y',IY,d(IX,16.6,24,42,70,40),1.3,'#5f4d40');b.dots('x',IX,d(IY,16.6,24,42,70,40),1.3,'#54443a');b.dots('y',IY,d(IX,1,13,53,70,30),1.3,'#5d676c');b.dots('x',IX,d(IY,1,13,53,70,30),1.3,'#535c61');b.dots('y',IY,d(IX,1,13,41,49,16),1.3,'#b5b2a2');b.dots('x',IX,d(IY,1,13,41,49,16),1.3,'#a8a596');}
+ b.rev('z',IX,IY,[[86,0],[86,30],[88.5,30],[88.5,0]],MAT.steel,{n,arc:QC,cut:CUT});bolts(b,'z',88.5,circ(IX,IY,28.4,20,9,BACK),.8);[22,34].forEach(z=>b.rev('z',IX,IY,[[z,29],[z+1,29.6],[z+2,29]],MAT.steelD,{n,open:true}));});
+part('암모니아 세정탑',b=>{b.box(100,162,77,99,11,36,'#c3c9cd');b.box(99,163,76,100,35,36.6,MAT.steel);b.lines([[[121,99,13],[121,99,34]],[[142,99,13],[142,99,34]],[[162,84,13],[162,84,34]]],.6,.45);
+ b.cyl('z',152,88,36.6,82,6.6,'#b4bbc0',{n:18});[37,58,80].forEach(z=>b.cyl('z',152,88,z,z+1.8,8,MAT.steelD,{n:18}));b.cyl('z',152,88,81.8,87,6.4,'#5c6f86',{n:18});pipe(b,[[152,88,87],[152,88,109],[160,84,109],[172.4,84,109]],3.6,MAT.steel,7,12);
+ b.box(108,127,79,97,36.6,60,'#cfd4d7');b.lines([[[114.3,97,38],[114.3,97,59]],[[120.6,97,38],[120.6,97,59]]],.6,.45);pipe(b,[[117,88,60],[117,88,72],[117,60.5,72]],3,MAT.steel,6,12);
+ b.cyl('z',93,93,11,15,4,MAT.steelD,{n:14});b.cyl('z',93,93,15,30,3,MAT.paintY,{n:14});b.cyl('z',93,93,30,33,2,MAT.steelD,{n:12});b.wire([[93,93,13],[100,93,13]],3,MAT.steel);b.wire([[93,93,33],[93,93,50],[108,93,50]],2.6,MAT.steel,{R:4});b.wire([[127,91,50],[139,91,50],[139,91,74],[146,89,74]],2.6,MAT.steel,{R:4});});
+part('정화 통 4개',b=>range(4,i=>14+i*14.2).forEach((x,i)=>{b.cyl('z',x,90.5,9.2,12,6.9,'#4d5a6b',{n:18});b.rev('z',x,90.5,[[12,0],[12,6.2],[52,6.2],[56,5],[58.4,2.6],[59,0]],W.tan,{n:18});b.cyl('z',x,90.5,58.6,62,1.5,MAT.steelD,{n:10});b.wire([[x,90.5,62],[x,90.5,66],[x,83,66]],2,MAT.steel,{R:3});if(i<3)b.wire([[x,83,66],[x+14.2,83,66]],2,MAT.steel);else b.wire([[x,83,66],[62,83,66],[62,93,66],[93,93,66],[93,93,48]],2,MAT.steel,{R:3});b.rev('z',x,90.5,[[28,6.3],[38,6.3]],'#e9e9e6',{n:40,arc:[36,72],open:true});}));
+part('뼈대와 가스관',b=>{const c=W.brace;b.box(74,78,98,102,9,112,c);b.box(74,78,4,8,9,112,c);b.box(74,78,8,98,108,112,c);b.box(78,172,98,102,108,112,c);bar(b,74,108,8,10.4,2.6,100.2,101.8,c);bar(b,78,106,166,10.4,2.6,100.2,101.8,c);
+ pipe(b,[[60,68,28],[73,80,28],[73,84,28],[73,84,101],[92,84,101],[92,66,101]],4.6,W.duct,8,12);b.cyl('y',92,101,66,67.8,6.4,MAT.steelD,{n:16});pipe(b,[[64,54,20],[84,44,20],[95,40,20]],4,W.duct,6,12);pipe(b,[[141,51,30],[146,62,30],[146,72,30],[146,72,48],[149,82,48]],3.4,W.duct,5,12);});
+
+/* ③ 셀 스택: 왼쪽부터 덮개 그대로 둘, 매니폴드까지 뗀 것, 덮개만 벗긴 것 */
+const SX=[195.6,240,284.5,329],SY=78,CZ0=17,CZ1=97,NC=48,TC=.68,TB=(CZ1-CZ0-NC*TC)/(NC-1),cz=i=>CZ0+i*(TC+TB),HW=10.2,BARE=2,MANI=3;
+part('셀 묶음',b=>{const x=SX[BARE];b.box(x-HW,x+HW,SY-HW,SY+HW,CZ0,CZ1,W.gr,{g:0});});
+part('흑연 냉각판 48장',b=>{const x=SX[BARE];b.flats('y',SY+HW,range(NC,i=>rc(x-HW,x+HW,cz(i),cz(i)+TC)),W.cool);b.flats('x',x+HW,range(NC,i=>rc(SY-HW,SY+HW,cz(i),cz(i)+TC)),W.cool);});
+const ear=(x,r,e)=>{const p=[];[[1,1],[-1,1],[-1,-1],[1,-1]].forEach(([a,c])=>{const q=a*c>0?[[r*a,(r-5)*c],[(r+e)*a,(r+e-1.6)*c],[(r+e-1.6)*a,(r+e)*c],[(r-5)*a,r*c]]:[[(r-5)*a,r*c],[(r+e-1.6)*a,(r+e)*c],[(r+e)*a,(r+e-1.6)*c],[r*a,(r-5)*c]];q.forEach(u=>p.push([x+u[0],SY+u[1]]));});return p;};
+/* 벌집 칸의 자리 [열, 줄]. 홀수 열은 반 칸 어긋난다 */
+const HEXC=range(5,i=>i-2).flatMap(i=>(i%2?[-1.5,-.5,.5,1.5]:[-1,0,1]).map(j=>[i,j])).filter(([i,j])=>i||j);
+part('압력판 · 조임봉',b=>[2,3].forEach(k=>{const x=SX[k],o=ear(x,11.5,3.6);b.prism('z',o,13,CZ0,MAT.cast);b.prism('z',o,CZ1,CZ1+4.2,'#c0c7c4',{t:'#d3d9d6'});
+ b.flats('z',CZ1+4.2,HEXC.map(([i,j])=>ringUV(x+i*4.3,SY+j*4.97,2.35,6)),'#7d868a',{ec:INKC,eo:.45});
+ [[1,1],[-1,1],[-1,-1],[1,-1]].forEach(([a,c])=>{const u=x+a*13.2,v=SY+c*13.2;b.pin('z',u,v,CZ0,CZ1,.85,MAT.steel);b.pin('z',u,v,CZ1+4.2,CZ1+5.8,1.7,MAT.steelD,{hex:true});b.pin('z',u,v,CZ1+5.8,CZ1+7.2,.8,MAT.steel);b.pin('z',u,v,11,13,1.7,MAT.steelD,{hex:true});});}));
+part('가스 매니폴드',b=>{const c='#aab2b8',d='#98a1a7',x=SX[MANI],Z=range(6,i=>25+i*12.6),H=[33,58,83];b.box(x-10.4,x+10.4,SY+HW,SY+11.4,17.6,96.4,d);b.box(x-9.2,x+9.2,SY+11.4,SY+15.2,18,96,c);b.box(x+HW,x+11.4,SY-10.4,SY+10.2,17.6,96.4,d);b.box(x+11.4,x+15.2,SY-9.2,SY+9.2,18,96,c);
+ Z.forEach(z=>b.prism('z',[[-9.2,15.2],[12.4,15.2],[15.2,12.4],[15.2,-9.2],[16,-9.2],[16,12.7],[12.7,16],[-9.2,16]].map(([u,v])=>[x+u,SY+v]),z,z+2.4,'#c49a6a'));H.forEach(z=>{b.rect('y',SY+15.2,x-6,x+6,z-3.6,z+3.6,'#c9b48c',{ec:INKC,eo:.35});b.rect('x',x+15.2,SY-6,SY+6,z-3.6,z+3.6,'#c9b48c',{ec:INKC,eo:.35});});
+ {const u=SX[BARE];b.box(u-15.2,u-HW-.6,SY-9.2,SY+9.2,18,96,c);}});
+part('냉각수 헤더 · 호스',b=>[2,3].forEach(k=>{const x=SX[k],y=SY+14.6;[[-17,0],[-14,1]].forEach(([d,s])=>{b.cyl('z',x+d,y+s*2.6,14,99,1.25,s?W.wat:'#a9b4ba',{n:10});b.cyl('z',x+d,y+s*2.6,99,100.4,1.8,MAT.steelD,{n:10});
+  b.flats('y',y+s*2.6+.2,range(NC,i=>{const z=cz(i)+TC/2,u=x-HW+.8+s*1.6;return[[x+d+1,z-.24],[u,z-.24],[u,z+.24],[x+d+1,z+.24]];}),s?'#5f7e8b':'#8fa3ac');});}));
+part('전력 인출 막대',b=>[2,3].forEach(k=>{const x=SX[k];b.cyl('z',x,SY,CZ1+4.2,CZ1+6,2.4,MAT.copper,{n:12});b.box(x-1.9,x+1.9,SY-19,SY+1.9,CZ1+6,CZ1+7.4,MAT.copper);b.box(x-1.9,x+1.9,SY-20.4,SY-19,CZ1-9,CZ1+7.4,MAT.copper);}));
+part('단열 덮개',b=>{const c=W.ins,z0=11,z1=104,y0=57,y1=99,h=19;
+ SX.slice(0,2).forEach(x=>{b.rbox(x-h,x+h,y0,y1,z0,z1,3,c,{n:3});b.lines([[[x-6,y1,z0+2],[x-6,y1,z1-1]],[[x+h,y0+14,z0+2],[x+h,y0+14,z1-1]],[[x-h+3,y1,34],[x-6,y1,34]],[[x-h+3,y1,72],[x-6,y1,72]]],.6,.4);[26,44,62,80].forEach((z,i)=>{const u=x+4+(i%2)*4;b.prism('y',[[u,z],[u+7,z+2.4],[u+5.6,z+8.4],[u-1.4,z+6]],y1,y1+1.1,'#cfd4d6');});});
+ [2,3].forEach(k=>{const x=SX[k];b.box(x-h,x+h,y0,y0+3.2,z0,z1,c,{t:CUT});b.box(x-h,x-h+3.2,y0+3.2,SY+4,z0,z1,c,{t:CUT,l:CUT});b.box(x-h,x+h,y0,y1,9,z0,W.insD);});});
+part('뼈대와 가스 주관',b=>{const c=W.brace;[174,350].forEach(x=>{b.box(x-2,x+2,100,103.6,9,115.8,c);b.box(x-2,x+2,53,56,9,115.8,c);b.box(x-2,x+2,56,100,114.2,115.8,c);});b.box(260,264,100,103.6,9,112,c);b.box(176,260,100,103.6,109,112,c);b.box(264,348,100,103.6,109,112,c);
+ bar(b,260,107,180,12,2.4,101,102.8,c);
+ [[66,350],[84,262]].forEach(([y,e])=>{const z=109;b.cyl('x',y,z,172,e,5,W.white,{n:16});[172,218].concat(e>300?[262,306,350]:[258]).forEach(x=>b.cyl('x',y,z,x-1,x+1,5.8,MAT.steel,{n:16}));});b.cyl('x',84,109,262,262.3,4.2,'#6d747b',{n:16});
+ SX.slice(0,2).forEach(x=>{b.cyl('z',x+11,93.4,104,105.4,4.2,MAT.steel,{n:14});pipe(b,[[x+11,84,109],[x+11,93.4,109],[x+11,93.4,104.6]],2.8,W.white,3,12);});});
+
+/* ④ 물과 열 */
+part('증기 드럼',b=>{const y=26,z=90,c=W.wat;b.rev('x',y,z,[[196,0],[196.6,5],[199,8.6],[203,10.4],[241,10.4],[245,8.6],[247.4,5],[248,0]],c,{n:22});[204,222,240].forEach(x=>b.cyl('x',y,z,x-.7,x+.7,11,MAT.steelD,{n:22}));
+ [208,236].forEach(x=>b.box(x-2,x+2,y-9,y+9,72,81.5,'#7b8a91'));b.box(198,246,y-9,y+9,69,72,W.brace);
+ [212,232].forEach(x=>{b.cyl('z',x,y,100,105,2,MAT.steel,{n:12});b.cyl('z',x,y,105,106.4,3.2,MAT.steelD,{n:12});});b.cyl('z',222,y,100,103,2.6,MAT.steel,{n:12});b.cyl('z',222,y,103,107,1.4,MAT.brass,{n:10});
+ b.cyl('y',206,84,y+10,y+13,1.4,MAT.steel,{n:8});b.cyl('y',206,97,y+9,y+13,1.4,MAT.steel,{n:8});b.cyl('z',206,y+13,82,99,1.3,'#dfe8ea',{n:8});});
+part('냉각수 펌프와 배관',b=>{const c=W.watD;b.box(254,284,14,40,9,12,W.brace);b.rev('x',26,23,[[258,0],[258,9],[260,10.4],[265,10.4],[267,9],[267,0]],c,{n:22});b.cyl('x',26,23,267,270,4,MAT.steelD,{n:12});b.cyl('x',26,23,270,284,7,'#6b757d',{n:18});[272,275,278,281].forEach(x=>b.cyl('x',26,23,x,x+.8,7.7,'#5b646b',{n:18}));b.cyl('x',26,23,284,285.4,6,'#565e65',{n:18});
+ pipe(b,[[222,26,80],[222,26,64],[250,26,64],[250,26,23],[258,26,23]],3.2,c,7,12);b.cyl('x',26,23,254.6,256.2,5,MAT.steelD,{n:14});pipe(b,[[262,26,33],[262,26,48],[262,51,48]],2.8,c,6,12);b.cyl('y',262,48,49.6,51,4.4,MAT.steelD,{n:14});
+ pipe(b,[[236,51,86],[236,36,86]],2.8,'#a9b4ba',0,12);b.wire([[212,26,106],[212,26,112.4],[176,26,112.4]],4,'#c3cbce',{R:4});b.cyl('x',26,112.4,175,176.4,3.2,MAT.steelD,{n:12});
+ const g='#6a7178';[[180,4],[280,4],[180,48],[280,48]].forEach(([x,y])=>b.box(x-1.4,x+1.4,y-1.4,y+1.4,9,110,g));b.box(181.4,278.6,2.8,5.2,107.6,110,g);b.box(181.4,278.6,46.8,49.2,107.6,110,g);b.box(178.8,181.2,5.4,46.6,107.6,110,g);b.box(278.8,281.2,5.4,46.6,107.6,110,g);
+ [[224.4,19],[224.4,44],[243.4,19],[243.4,44]].forEach(([x,z])=>{b.wire([[x-3,37.4,z],[x,37.4,z],[x,-3,z]],3.4,MAT.steel,{R:2.4});b.cyl('y',x,z,-4,-2.6,3,MAT.steelD,{n:10});});
+ [[19],[44]].forEach(([z])=>b.wire([[221.4,43.6,z],[224.4,43.6,z],[224.4,50,z],[243.4,50,z],[243.4,43.6,z],[240.4,43.6,z]],3.2,c,{R:2}));b.wire([[224.4,50,44],[224.4,50,90],[224.4,36,90]],3.2,c,{R:4});b.wire([[243.4,50,19],[250,50,19],[250,26,19]],3.2,c,{R:3});});
+part('열교환기 2개',b=>[208,227].forEach(x=>{b.box(x,x+2.4,33,48,11,52,MAT.steel);b.box(x+11,x+13.4,33,48,11,52,MAT.steel);b.box(x+2.6,x+10.8,34,47,13,50,'#b4bcc2');b.lines(range(9,i=>[[x+3.4+i*.85,47,13],[x+3.4+i*.85,47,50],[x+3.4+i*.85,34,50]]),.5,.55,'#4d565d');
+ b.pins('x',[[34.6,14],[34.6,49],[46.4,14],[46.4,49]],x+13.4,x+15,1.3,MAT.steelD,{hex:true});[[37.4,19],[43.6,19],[37.4,44],[43.6,44]].forEach(([y,z])=>b.cyl('x',y,z,x+13.4,x+17,1.5,MAT.steel,{n:10}));}));
+part('물 정화 수지통',b=>{[[189,16],[203,16]].forEach(([x,y])=>{b.cyl('z',x,y,9,12,6.6,W.brace,{n:16});b.rev('z',x,y,[[12,0],[12,6.2],[50,6.2],[54,5],[56.4,2.4],[57,0]],W.tan,{n:18});b.cyl('z',x,y,56.6,60,1.5,MAT.steelD,{n:10});b.cyl('z',x,y,30,31,6.6,MAT.steelD,{n:18});});[[189,34],[199,34]].forEach(([x,y])=>{b.cyl('z',x,y,9,11,3.6,W.brace,{n:12});b.cyl('z',x,y,11,62,3,'#d9d0b4',{n:12});b.cyl('z',x,y,62,64,3.6,MAT.steelD,{n:12});});b.wire([[189,16,60],[189,16,64],[203,16,64],[203,16,60]],2,MAT.steel,{R:3});b.wire([[189,34,64],[189,34,67],[199,34,67],[199,34,64]],2,MAT.steel,{R:2.4});});
+
+/* ⑤ 전력 변환 */
+const PX=range(3,i=>292+i*20.6);
+part('인버터 3상 모듈',b=>PX.forEach(x=>{b.box(x,x+17,24,46,15,66,'#8e979e');b.rect('y',46,x+1.4,x+15.6,17,64,'#707981',{ec:INKC,eo:.4});range(3,k=>20+k*15).forEach(z=>{b.box(x+2.4,x+14.6,46,48,z,z+10.6,'#3f454b');b.flats('y',48,[[x+3.4,x+7.4],[x+9.4,x+13.4]].map(([u,v])=>rc(u,v,z+2,z+8.6)),MAT.copper,{ec:INKC,eo:.4});});b.lines(range(9,k=>[[x+2+k*1.7,46,66],[x+2+k*1.7,26,66]]),.6,.4);}));
+part('직류 모선과 커패시터',b=>{PX.forEach(x=>b.pins('z',range(4).flatMap(k=>[29,42].map(y=>[x+2.6+k*4,y])),66.4,74,1.8,'#5f7284',{t:'#aeb6bc'}));b.box(290,352,33,35,75.4,77.4,MAT.copper);b.box(290,352,36.6,38.6,75.4,77.4,'#b98a63');});
+part('제어반과 함',b=>{const c='#c9ced1';[[288,5],[354,5],[288,49],[354,49]].forEach(([x,y])=>b.box(x-1.8,x+1.8,y-1.8,y+1.8,9,80,c));b.box(286,356,3,51,9,12,W.brace);b.box(286,356,3,24,80,82,c,{l:CUT});b.box(286,356,47.2,51,80,82,c);b.box(289.8,352.2,3.2,5,12,80,'#b9bfc3');
+ b.box(350,353.4,8,21,16,76,'#dfe2e3');b.box(353.4,355,10,19,54,70,'#2f3439');b.rect('x',355,11.2,17.8,57,67,'#9fc3d6');b.pins('x',[[12,49],[15,49],[18,49]],353.4,354.6,1,MAT.red);b.rect('x',353.4,10,19,20,44,'#c5cacd',{ec:INKC,eo:.4});
+ b.box(350,353.4,23,46,16,76,'#aab1b6');b.rect('x',353.4,25,44,44,72,'#2f7550',{ec:INKC,eo:.4});b.flats('x',353.44,range(4).flatMap(i=>range(3,j=>rc(27+i*4.4,30+i*4.4,47+j*8,52+j*8))),'#23282d',{eo:.3});
+ [30,40].forEach(y=>{b.cyl('x',y,30,353.4,355.4,5,'#3b4148',{n:16});b.lines([0,60,120].map(a=>[[355.5,y-4.4*Math.cos(a*RD),30-4.4*Math.sin(a*RD)],[355.5,y+4.4*Math.cos(a*RD),30+4.4*Math.sin(a*RD)]]),.8,.8,'#a4acb2');});});
+
+/* ⑥ 공기와 배기 */
+part('공정 공기 송풍기',b=>{const y=30,z=99,WZ=95,sp=range(24,i=>{const a=(-90+i*15)*RD,r=9.4+i*.2;return[y+r*Math.cos(a),z+r*Math.sin(a)];}).concat([[y+3,z-14.2]]);b.box(302,356,8,50,82,84.4,W.brace);b.prism('x',sp,326,337,'#a4acb2',{smooth:40});b.box(337.4,338.8,8,50,84.4,WZ,'#c6cbce',{t:CUT});b.cyl('x',y,z,337,339.4,6.4,MAT.steelD,{n:16});[343,350].forEach(x=>b.box(x-1,x+1,25.6,34.4,84.4,94,W.brace));b.cyl('x',y,z,339,354,6.2,'#7d868d',{n:18});[341,344,347,350].forEach(x=>b.cyl('x',y,z,x,x+.8,6.9,'#69727a',{n:18}));b.cyl('x',y,z,354,355.6,5.4,'#5c656c',{n:18});
+ pipe(b,[[331,38,110],[331,61.6,110]],4,'#a4acb2',0,14);b.cyl('y',331,110,50.4,52,5.2,MAT.steelD,{n:14});b.cyl('y',331,110,59.6,61.2,5.2,MAT.steelD,{n:14});b.box(303,324,8,42,84.4,110,'#b1b8bd');b.flats('y',42,[rc(305,322,87.4,107.4)],'#7f878d');b.flats('y',42.06,range(5,k=>rc(305,322,88.3+k*3.9,90.8+k*3.9)),'#c3c9cc',{ec:INKC,eo:.4});b.lines([[[324,25,85],[324,25,109.6]]],.6,.45);b.box(324,326,20,40,89,109,'#959da3');});
+part('환기 팬 2대',b=>[[291.6,9.6,98],[267,9.6,98]].forEach(([x,s,z])=>{b.box(x-s,x+s,.1,24,z-s,z+s,'#bcc3c7');b.cyl('y',x,z,24,26,s-1.2,MAT.brass,{n:22});b.disc('y',26,x,z,s-2.4,'#4a5057');range(6).forEach(i=>{const a=i*60*RD,g=(r,t)=>[x+r*Math.cos(a+t),z+r*Math.sin(a+t)];b.flat('y',26.1,[g(2,-.5),g(s-3,-.12),g(s-3,.42),g(2,.6)],'#8b949b',{e:true,eo:.4});});b.disc('y',26.2,x,z,2.2,'#c3cacf');}));
+part('흡기 후드 2개',b=>[[168,250],[253,337]].forEach(([x0,x1])=>{b.prism('x',[[-.2,84],[-.2,121],[-19,121],[-24,115],[-24,99],[-16,84]],x0,x1,W.white);b.lines([[[(x0+x1)/2,-1,121],[(x0+x1)/2,-19,121]]],.6,.4);}));
+part('배기 응축기와 배기구',b=>{const c=W.cond;b.box(84,160,4,66,90,111,c);[103,122,141].forEach(x=>b.box(x-.8,x+.8,4,66,112.2,113.2,'#9aa7af'));b.box(83,161,3,67,111,112.2,'#9aa7af');
+ b.lines(range(29,i=>[[87+i*2.5,66,93],[87+i*2.5,66,109]]),.55,.5,'#4d5a63');b.lines(range(23,i=>[[160,6+i*2.5,93],[160,6+i*2.5,109]]),.55,.45,'#4d5a63');b.cyl('y',150,97,66,71,4,MAT.steel,{n:14});b.cyl('y',150,97,71,72.4,5.2,MAT.steelD,{n:14});
+ b.prism('x',[[-.2,84],[-.2,121],[-22,121],[-22,104],[-8,84]],143,166,W.white);b.rbox(142,167,-24,1,124,134,4,W.white,{n:3});b.box(145,164,-20,-3,121,124,'#8c949a');b.disc('z',134,154.5,-11.5,1.2,'#8c949a');});
+part('후드 측 외벽',b=>{const c=W.wall,o={e:null,g:0},x0=134;b.box(x0,358,-2,0,9,88,c,{g:0});b.box(x0,358,-2,0,112,116,c,o);[[x0,146],[163,172],[246,257],[333,358]].forEach(([a,d])=>b.box(a,d,-2,0,87.6,112.4,c,o));b.lines([[[x0,0,116],[358,0,116]],[[x0,0,9],[x0,0,116]],[[358,0,88],[358,0,116]],[[358,-2,88],[358,-2,116]]].concat([[146,163],[172,246],[257,333]].map(([a,d])=>[[a,0,88],[d,0,88],[d,0,112],[a,0,112],[a,0,88]])),.6,.55);
+ [180,235,280,313].forEach(x=>b.box(x-1.2,x+1.2,0,1.4,9,84,'#c0c5c8'));[[172,246],[257,333],[146,163]].forEach(([a,d])=>{b.flats('y',-.16,[rc(a,d,88,112)],'#7f878d');b.flats('y',-.1,range(5,k=>rc(a,d,89.4+k*4.6,92+k*4.6)),'#c3c9cc',{ec:INKC,eo:.4});});b.flats('y',0,[rc(315,346,14,82)],'#c7ccce',{ec:INKC,eo:.5});b.box(341,343,0,1.6,46,52,MAT.dark);b.dots('y',0,[[224.4,19],[224.4,44],[243.4,19],[243.4,44]],8,'#4a5057');});
+
+/* ⑦ 지붕: 개질기 쪽 한 장만 통째로 두고 나머지는 뒤쪽만 남겼다 */
+const roofP=y1=>y1>100?[[-2,116],[-2,121.4],[-1,122],[98,122],[102,121.2],[105,118.6],[106.4,115],[106.4,112],[104.6,112],[104.4,115],[102,118.4],[98,119.4],[0,119.4],[0,116]]:[[-2,116],[-2,121.4],[-1,122],[y1,122],[y1,119.4],[0,119.4],[0,116]];
+part('지붕판',b=>{const X=[-2,20,65,110,155,200,245,290,335,360];X.slice(0,-1).forEach((x,i)=>{const f=i===0,y1=f?105:36;b.prism('x',roofP(y1),x+.1,X[i+1]-.1,W.roof,{t:W.roof,smooth:26});if(!f)b.flats('y',y1,[rc(x+.2,X[i+1]-.2,119.4,122)],CUT,{ec:INKC,eo:.5});});X.slice(1,-1).forEach(x=>{b.box(x-1,x+1,-1,36,122,122.7,'#d5d8d9',{g:0});b.dots('z',122,range(5,j=>[[x-3,3+j*8],[x+3,3+j*8]]).flat(),1,'#8b9196');});});
+part('인양 고리',b=>[88,268].forEach(x=>{const y=10;b.box(x-6,x+6,y-6,y+6,122.7,123.6,'#c3c8cb');b.box(x-1,x+1,y-3.4,y+3.4,123.6,128,MAT.steelD);b.disc('x',x+1,y,126,1.3,'#2a2d31');bolts(b,'z',123.6,[[x-4.4,y-4.4],[x+4.4,y-4.4],[x-4.4,y+4.4],[x+4.4,y+4.4]],.7);}));
+
+/* ⑧ 냉각 모듈: 본체와 떨어져 놓이는 별도 장치 */
+const KX=-62,KY=-190,KL=194,KD=95.6,FC=range(3).flatMap(i=>[0,1].map(j=>[KX+KL/6+i*KL/3,KY+24.4+j*46.8]));
+part('방열 코일과 틀',b=>{const x0=KX,x1=KX+KL,y0=KY,y1=KY+KD,c='#c2c8cc';b.box(x0+8,x1+30,y0-6,y1+6,-3,0,MAT.concrete);[x0+18,x0+97,x0+176].forEach(x=>[y0+6,y1-6].forEach(y=>{const s=y>y0+50?1:-1;b.prism('x',[[y,30],[y+3.4*s,30],[y+8*s,2],[y+4*s,2]],x-2,x+2,MAT.steel);b.box(x-4,x+4,y+(s>0?2:-10),y+(s>0?10:-2),0,2,MAT.steelD);}));
+ b.box(x0,x1,y0,y1,32,66,'#b3bac0',{t:c});b.box(x0-1,x1+1,y0-1,y1+1,66,70,c);b.box(x0-1,x1+1,y0-1,y1+1,29,32,c);b.box(x0-.8,x1+.8,y1,y1+.8,47,49,c);
+ b.lines(range(63,i=>[[x0+4+i*3,y1,33],[x0+4+i*3,y1,46]]),.5,.45,'#59636b');b.lines(range(30,i=>[[x1,y0+4+i*3,33],[x1,y0+4+i*3,46]]),.5,.4,'#59636b');b.lines(range(5,i=>[[x0+(i+1)*KL/6,y1,49],[x0+(i+1)*KL/6,y1,66]]).concat([[[x1,y0+KD/2,49],[x1,y0+KD/2,66]]]),.6,.5);b.box(x1,x1+.8,y0-.8,y1+.8,47,49,c);[51,64].forEach(z=>b.dots('y',y1,range(24,i=>[x0+5+i*8,z]),.9,'#7a8187'));
+ [1,2].forEach(i=>b.box(x0+i*KL/3-1,x0+i*KL/3+1,y0,y1,70,71,'#aeb5ba'));b.box(x0,x1,y0+KD/2-1,y0+KD/2+1,70,71,'#aeb5ba',{g:0});});
+part('냉각 팬 6개',b=>FC.forEach(([x,y])=>{b.tube('z',x,y,70,74,18.6,20,'#b7bec3',{n:26});b.disc('z',70.4,x,y,18.6,'#4b5259',{n:26});range(7).forEach(i=>{const a=i*360/7*RD,g=(r,t)=>[x+r*Math.cos(a+t),y+r*Math.sin(a+t)];b.flat('z',71,[g(4,-.4),g(17,-.05),g(17.4,.42),g(4,.5)],'#9aa3a9',{e:true,eo:.35});});b.cyl('z',x,y,71.2,73.4,4,'#7d868d',{n:14});
+ b.lines([9,14].map(r=>range(17,i=>[x+r*Math.cos(i*22.5*RD),y+r*Math.sin(i*22.5*RD),74.2])).concat([0,45,90,135].map(a=>[[x-18.8*Math.cos(a*RD),y-18.8*Math.sin(a*RD),74.2],[x+18.8*Math.cos(a*RD),y+18.8*Math.sin(a*RD),74.2]])),.6,.6,'#5c656c');}));
+part('글리콜 배관',b=>{const x=KX+KL,y=KY+KD/2;[[y-14,58],[y+14,42]].forEach(([v,z])=>{b.cyl('y',x+5,z,KY+6,KY+KD-6,2.4,MAT.steel,{n:12});pipe(b,[[x+5,v,z],[x+16,v,z],[x+16,v,16]],2.4,MAT.steel,5,10);b.cyl('z',x+16,v,14,17,3.6,MAT.steelD,{n:12});});b.box(x+10,x+26,y-22,y+22,0,14,'#8b9299');b.cyl('y',x+20,20,y-8,y+10,5,'#7d868d',{n:14});b.cyl('y',x+20,20,y+10,y+13,6.4,W.watD,{n:14});});
+ground(KX+8,KX+KL+30,KY-6,KY+KD+6,-3);ground(0,358,0,105,0);
+
+/* ── 상세도 ── 큰 그림과 같은 재질은 같은 색으로. 스택을 자른 그림은 모두 방향이 같다: 공기는 왼쪽에서 오른쪽(x), 연료와 냉각수 관은 앞뒤(y) */
+const W0=W,CO=DC.cool,HO=DC.hot,CP=W.cool,GLY='#9ccbb8',FU='#d6a93a',GP='#5a6067',GPD='#3a3e44',STL='#b9c0c6',STD='#8c949b',WA='#8fc0dd',ACID='#e6c95e',CREAM='#e9dfbd',NO={stroke:'none'};
+/* 세 축 어디로나 가는 화살표. p 는 [x,y,z] */
+const arr3=(A,p,col,w)=>arrowP(A,p.map(a=>A.Q(a[0],a[1],a[2])),col,w);
+const cir=(A,u,z,r,c,o)=>A.circ('L',u,z,r,r,c,null,null,o),cirR=(A,u,z,r,c,o)=>A.circ('R',u,z,r,r,c,null,null,o),pipeC=(A,u,z,r,c,i)=>{cir(A,u,z,r,c||STL);cir(A,u,z,r*.7,i||WA);};
+/* 자른 면(y=D)이 아니라 y 자리의 세로 면에 그린다 */
+const atY=(A,y,fn)=>{const F0=A.F;A.F=(f,u,z)=>f==='L'?A.Q(u,y,z):F0(f,u,z);fn();A.F=F0;};
+/* 세워 놓은 통을 앞에서 반으로 가른 모습: 오른쪽 겉면, 윗면의 뒤쪽 반, 자른 면 */
+const half=(A,cx,r,z0,z1,c,o)=>{o=o||{};const D=A.D,S=range(7,i=>-i*7.5*RD),f=z=>S.map(a=>A.Q(cx+r*Math.cos(a),D+r*Math.sin(a),z)),q=f(z0).concat(f(z1).reverse());if(!o.no){A.poly(q,shade(c,.78));}A.disk(cx,D,z1,r,o.top||shade(c,1.08),true);LF(A,cx-r,cx+r,z0,z1,o.face||c);A.zmin=Math.min(A.zmin==null?1e9:A.zmin,z0);};
+/* 자른 통의 안쪽: 뒤로 우묵하게 보인다 */
+const hollow=(A,u0,u1,z0,z1,c)=>{const R=(u1-u0)/2,m=(u0+u1)/2,S=Math.min(R,z1-z0);LF(A,u0,u1,z0,z1,c);LP(A,[[u0,z0],[u1,z0],[u1,z1],[u0,z1]],'url(#gC)',NO);/* 바닥: 자른 면을 거쳐 보이는 만큼만 */if(R>14)LP(A,range(13,i=>{const t=S*i/12;return[m-Math.sqrt(Math.max(0,R*R-t*t))+t,z0+t];}).concat([[u1,z0+S],[u1,z0]]),shade(c,.88),NO);};
+/* 네모난 통의 속: 왼쪽 안벽과 바닥이 보인다 */
+const bin=(A,u0,u1,z0,z1,d,c)=>{LF(A,u0,u1,z0,z1,c);LP(A,[[u0,z0],[u0+d,z0+d],[u0+d,z1],[u0,z1]],shade(c,.86),NO);LP(A,[[u0,z0],[u1,z0],[u1,z0+d],[u0+d,z0+d]],shade(c,.93),NO);};
+/* 누운 통을 길이로 가른 모습: 뒤로 둥근 겉면과 오른쪽 끝. e 는 양 끝이 볼록한 깊이. 자른 면은 부르는 쪽에서 덧그린다 */
+const halfX=(A,u0,u1,zc,r,c,e)=>{const D=A.D,F=[],cs=t=>Math.cos(t*RD),sn=t=>Math.sin(t*RD),add=(p,n)=>{if(n[0]+n[1]+n[2]>.001)F.push([p,n,p.reduce((s,q)=>s+q[0]+q[1]+q[2],0)/p.length]);},E=e||0;
+ for(let f=0;f<180;f+=9){const m=f+4.5,B=(x,k,g)=>[x,D-r*k*sn(g),zc+r*k*cs(g)];add([B(u0+E,1,f),B(u1-E,1,f),B(u1-E,1,f+9),B(u0+E,1,f+9)],[0,-sn(m),cs(m)]);if(!E){add([[u1,D,zc],B(u1,1,f),B(u1,1,f+9)],[1,0,0]);continue;}
+  for(let t=0;t<90;t+=15){const w=t+7.5,g=[cs(w)*-sn(m),cs(w)*cs(m)];[[1,u1-E],[-1,u0+E]].forEach(([s,x])=>add([B(x+s*E*sn(t),cs(t),f),B(x+s*E*sn(t+15),cs(t+15),f),B(x+s*E*sn(t+15),cs(t+15),f+9),B(x+s*E*sn(t),cs(t),f+9)],[s*sn(w)*r/E*.8,g[0],g[1]]));}}
+ A.poly(hull(F.flatMap(q=>q[0].map(p=>A.Q(p[0],p[1],p[2])))),shade(c,.8),{stroke:'rgba(0,0,0,.4)','stroke-width':.7});F.sort((a,b)=>a[2]-b[2]).forEach(([p,n])=>{const l=Math.hypot(...n),k=shade(c,.72+.4*Math.max(0,(n[0]*.05+n[1]*.42+n[2]*.9)/l));A.poly(p.map(q=>A.Q(q[0],q[1],q[2])),k,{stroke:k,'stroke-width':.5});});};
+/* 알갱이 무늬: 테두리가 있는 작은 원 */
+const beads=(A,u0,u1,z0,z1,r,c,seed,o)=>{const q=rng(seed||3),dx=r*2.05,dz=r*1.8;let k=0;for(let z=z0+r;z<=z1-r+.2;z+=dz,k++)for(let u=u0+r+(k%2)*r;u<=u1-r+.2;u+=dx){const j=.84+q()*.18;cir(A,u+(q()-.5)*r*.3,z+(q()-.5)*r*.3,r*j,Array.isArray(c)?c[Math.floor(q()*c.length)]:c,Object.assign({'stroke-width':.3},o));}};
+
+/* 흑연 조각이 누운 결 */
+const flake=(A,f,u0,u1,z0,z1,n,seed,c)=>{const q=rng(seed);range(n).forEach(()=>{const l=Math.min(5+q()*9,(u1-u0)*.7),u=u0+q()*(u1-u0-l),z=z0+1.4+q()*(z1-z0-2.8),t=(q()-.5)*1.6;A.poly([A.F(f,u,z),A.F(f,u+l,z+t)],'none',{stroke:c||'#9aa1a8','stroke-width':.7,'stroke-opacity':.5});});};
+
+detail('csa',A=>{const W=176,D=62,H=236;A.strata(0,W,0,D,[[0,H,'#bcc1c4']]);const c0=48,c1=128,z0=34,z1=200,n=48,p=(z1-z0)/(n-.55);
+ LF(A,12,164,10,226,'#e6eaec');bin(A,14,44,16,220,9,'#dfeaf2');bin(A,132,162,16,220,9,'#e9dcd8');[[12,14],[44,46],[130,132],[162,164]].forEach(([a,b])=>LF(A,a,b,14,222,STD));
+ LF(A,c0,c1,z0,z1,GPD);range(n).forEach(i=>LF(A,c0,c1,z0+i*p,z0+i*p+p*.42,CP,NO));
+ [[20,z0],[z1,214]].forEach(([a,b],k)=>{LF(A,46,130,a,b,'#c0c7c4');range(5).forEach(i=>LF(A,51+i*15.4,63+i*15.4,k?a+4:a+2.4,k?b-1:b-5,'#7d868a'));});
+ LF(A,84,92,-14,z0+1.4,MAT.copper);A.zmin=-14;LF(A,84,92,200,H+12,MAT.copper);A.poly([A.Q(84,D-16,H+12),A.Q(92,D-16,H+12),A.Q(92,D,H+12),A.Q(84,D,H+12)],'#e09b66');
+ [60,104,148,190].forEach(z=>arrow(A,[[20,z],[40,z]],CO,2));[60,104,148,190].forEach(z=>arrow(A,[[137,z],[157,z]],HO,2));
+ [30,92,154,206].forEach(z=>{A.poly([A.F('R',12,z),A.F('R',24,z+3),A.F('R',22,z+14),A.F('R',10,z+11)],'#d3d8da');});RF(A,40,40.6,4,H-2,'#7f878c',NO);
+ A.call(A.F('L',88,H+6),'전력 인출 막대','스택 하나에 직류 약 210~290V (계산)');A.call(A.F('L',88,-7),'하부 단자','전류가 도는 반대 극. 모양은 대표 배치');A.call(A.F('L',123,207),'압력판','위아래에서 셀을 고르게 누름');A.call(A.F('L',88,150.6),'셀 묶음','8장씩 47묶음, 모두 376장');A.call(A.F('L',124,z0+18*p+.8),'흑연 냉각판','묶음 사이와 양 끝에 48장');A.call(A.F('L',29,126),'공기 매니폴드','한쪽 옆면에서 모든 셀로 공기를 보냄');A.call(A.F('L',147,78),'배출 공기','셀에서 생긴 수증기를 싣고 나감');A.call(A.F('R',24,140),'단열 덮개','약 200℃를 지킴. 소재는 확인 못 함');});
+
+detail('block',A=>{const W=220,D=90,T=11,z0=26;A.strata(0,W,0,D,[[0,z0,CP],[z0,z0+8*T,GPD],[z0+8*T,z0+8*T+26,CP]]);[[2,z0-2],[z0+8*T+2,z0+8*T+24]].forEach(([a,b],i)=>{flake(A,'L',0,W,a,b,70,90+i,'#a9b0b6');flake(A,'R',0,D,a,b,34,94+i,'#959ca3');});
+ [13,z0+8*T+13].forEach(z=>{range(14).forEach(i=>pipeC(A,11+i*15.2,z,4.4,STL,WA));LF(A,0,W,z-.4,z+.4,'rgba(255,255,255,.16)',NO);RF(A,0,D,z-.4,z+.4,'rgba(255,255,255,.16)',NO);});
+ range(8).forEach(k=>{const z=z0+k*T,h=1-Math.abs(k-3.5)/4;LF(A,0,W,z,z+3.2,'#565c63',NO);LF(A,0,W,z+5,z+7.8,'#77706a',NO);LF(A,0,W,z+6,z+6.7,ACID,NO);LF(A,0,W,z+7.8,z+T,'#565c63',NO);range(27).forEach(i=>LF(A,3+i*8.1,7.6+i*8.1,z+7.8,z+9.8,'#eadcae',NO));LF(A,0,W,z+3.2,z+5,'#565c63',NO);RF(A,0,D,z+3.2,z+5,'#474c52',NO);
+  RF(A,0,D,z,z+3.2,'#474c52',NO);RF(A,0,D,z+5,z+7.8,'#625c57',NO);RF(A,0,D,z+6,z+6.7,'#c9ad48',NO);range(10).forEach(i=>RF(A,3+i*8.8,7.6+i*8.8,z+3.2,z+5,'#c6d8e6',NO));LF(A,0,W,z+T-.35,z+T,'#1f2226',NO);LF(A,0,W,z,z+T,'rgba(224,52,27,'+(.02+.15*h).toFixed(3)+')',NO);});
+ arrow(A,[[176,z0+4*T+6],[176,z0+8*T+6]],HO,2.2);arrow(A,[[176,z0+4*T-6],[176,20]],HO,2.2);
+ A.call(A.F('L',40,z0+8*T+22),'상부 냉각판','셀 8장마다 한 장');A.call(A.F('L',72,13),'냉각수 관','물로 들어와 증기와 섞여 나감');A.call(A.F('L',110,z0+4*T+1.6),'중앙 셀','냉각판에서 가장 멀어 가장 뜨거움');A.call(A.F('L',20,z0+T*1+6.4),'셀 한 장','0.6~0.8V. 여덟 장이 직렬로 겹침');A.call(A.F('L',176,z0+7*T),'방출 열','위아래 냉각판으로 나뉘어 나감');A.call(A.F('L',200.1,z0+T*1+8.8),'연료 홈','앞뒤로 뚫린 길. 공기와 직각');A.call(A.F('R',49.3,z0+T*5+4.1),'공기 홈','왼쪽에서 오른쪽으로 지나는 길');});
+
+/* 탄소 섬유 기판의 결 */
+const felt=(A,f,u0,u1,z0,z1,c,n,seed,k)=>{A.rect(f,u0,u1,z0,z1,c);const q=rng(seed);range(n).forEach(()=>{const u=u0+q()*(u1-u0),z=z0+1+q()*(z1-z0-2),l=9+q()*15,t=(q()-.5)*(z1-z0)*.7,a=Math.max(u0,u-l),b=Math.min(u1,u+l),y0=Math.max(z0+.6,Math.min(z1-.6,z-t/2)),y1=Math.max(z0+.6,Math.min(z1-.6,z+t/2));A.poly([A.F(f,a,y0),A.F(f,b,y1)],'none',{stroke:k||'#24272b','stroke-width':.8,'stroke-opacity':.55});});};
+detail('cell',A=>{const W=224,D=100,L=[[0,16,GPD],[16,38,GP],[38,62,'#6b6660'],[62,70,'#26282c'],[70,79,'#efe6c4'],[79,85,'#26282c'],[85,109,'#6b6660'],[109,133,GP],[133,149,GPD]];A.strata(0,W,0,D,L);
+ range(12).forEach(i=>LF(A,8+i*18,18+i*18,109,126,'#eadcae'));range(6).forEach(i=>RF(A,8+i*15.6,17+i*15.6,24,38,'#c6d8e6'));
+ felt(A,'L',0,W,38,62,'#77716a',90,5);felt(A,'R',0,D,38,62,'#625d57',34,8);felt(A,'L',0,W,85,109,'#77716a',90,11);felt(A,'R',0,D,85,109,'#625d57',34,13);
+ A.dots('L',4,206,40,60,60,1.9,ACID,21);A.dots('L',4,206,87,107,60,1.9,ACID,23);LF(A,0,W,70,79,'#efe6c4');A.dots('L',2,222,71,78,150,.9,'#9aa79a',31);RF(A,0,D,70,79,'#d8cfae');A.dots('R',2,98,71,78,60,.9,'#8b988b',33);
+ A.dots('L',2,206,63,69,60,.8,'#dfe3e8',41);A.dots('L',2,206,80,84.4,40,.8,'#dfe3e8',43);
+ LF(A,208,W,38,70,'#c9c2b0');LF(A,208,W,79,109,'#c9c2b0');RF(A,0,D,62,70,'#1d1f22');RF(A,0,D,79,85,'#1d1f22');
+ range(3).forEach(i=>arrow(A,[[52+i*52,97],[52+i*52,53]],HO,2.2));
+ A.call(A.F('L',30,141),'분리판','위 셀의 공기와 이 셀의 연료를 가름');A.call(A.F('L',175,118),'연료 홈','깊이 약 1.0mm, 폭 약 1.6mm (특허)');A.call(A.F('L',84,103),'연료극 기판','0.25~0.46mm 탄소 섬유. 인산을 저장');A.call(A.F('L',128,82),'연료극 촉매층','수소를 수소 이온과 전자로 가름');A.call(A.F('L',180,74.5),'인산 매트릭스','두께 약 0.05mm. 수소 이온만 통과');A.call(A.F('L',24,66),'공기극 촉매층','반응이 느려 백금을 더 많이 씀');A.call(A.F('L',115,46),'공기극 기판','탄소 섬유. 공기가 스미고 생긴 수증기가 빠짐');A.call(A.F('R',43.7,31),'공기 홈','깊이 약 0.7mm. 연료와 직각 (특허)');A.call(A.F('L',216,50),'가장자리 실','가스가 옆으로 새지 않게 막음');});
+
+/* 울퉁불퉁한 알갱이 */
+const grit=(q,u,z,r)=>range(8,i=>{const a=i/8*2*Math.PI+q()*.3,g=r*(.74+q()*.34);return[u+g*Math.cos(a),z+g*Math.sin(a)];});
+detail('matrix',A=>{const W=200,D=110,z0=30,z1=112;A.strata(0,W,0,D,[[0,z0,'#2b2e33'],[z0,z1,ACID],[z1,142,'#2b2e33']]);const q=rng(17),cols=['#aab6ab','#bcc7bc','#97a498','#c9d1c7'];
+ A.dots('L',2,198,3,z0-3,150,2.1,'#50555c',3);A.dots('L',2,198,z1+3,139,150,2.1,'#50555c',9);A.dots('L',2,198,4,z0-2,70,1,'#e3e7ec',5);A.dots('L',2,198,z1+2,138,50,1,'#e3e7ec',6);A.dots('R',2,108,3,z0-3,70,2,'#42474d',4);A.dots('R',2,108,z1+3,139,70,2,'#42474d',8);
+ const put=(f,len,seed)=>{const e=rng(seed);let k=0;for(let z=z0+5.6;z<z1-3;z+=9.2,k++)for(let u=5+(k%2)*6;u<len-3;u+=12){const p=grit(e,u+(e()-.5)*3,z+(e()-.5)*2.6,5.3);A.poly(p.map(t=>A.F(f,Math.max(.4,Math.min(len-.4,t[0])),Math.max(z0+.4,Math.min(z1-.4,t[1])))),f==='L'?cols[Math.floor(e()*4)]:shade(cols[Math.floor(e()*4)],.82),{'stroke-width':.45,stroke:'rgba(40,50,40,.55)'});}};put('L',W,17);put('R',D,29);
+ {const e=rng(41);range(26).forEach(()=>{const u=6+e()*186,z=z0+5+e()*(z1-z0-10);A.poly([A.F('L',u-3.4,z-1),A.F('L',u,z+1.2),A.F('L',u+3.4,z-.4)],'none',{stroke:'#fbfbf8','stroke-width':1.5,'stroke-linecap':'round'});});}
+ [[[46,116],[43,102],[49,91],[41,80],[48,68],[42,56],[47,44],[45,26]],[[120,116],[124,100],[117,88],[125,76],[118,62],[124,50],[120,26]]].forEach(p=>arrow(A,p,HO,2));arrow(A,[[166,128],[166,117]],FU,2);
+ A.call(A.F('L',24,125),'연료극 촉매층','수소 이온이 만들어지는 쪽');A.call(A.F('L',102,71),'탄화규소 알갱이','평균 약 3µm. 뜨거운 인산에 녹지 않음');A.call(A.F('L',16,105),'인산','알갱이 틈에 스며 붙어 흐르지 않음');A.call(A.F('L',48,68),'수소 이온 경로','인산을 타고 아래로 건너감');A.call(A.F('L',166,119),'차단된 수소','젖은 틈으로는 가스가 못 지나감');A.call(A.F('L',140,15),'공기극 촉매층','건너온 수소 이온이 산소와 만나는 쪽');});
+
+detail('cat',A=>{const W=204,D=108,z0=24,z1=118;A.strata(0,W,0,D,[[0,z0,ACID],[z0,z1,'#eef1f4'],[z1,144,'#77716a']]);const q=rng(23);
+ A.dots('L',5,199,5,z0-5,80,3,'#aab6ab',2);A.dots('R',5,103,5,z0-5,40,3,'#8f9c90',5);felt(A,'L',0,W,z1,144,'#77716a',70,7);felt(A,'R',0,D,z1,144,'#625d57',36,9);A.dots('L',3,200,z1+3,142,26,2.2,ACID,12);
+ /* 탄소 알갱이가 송이로 뭉치고 그 겉에 인산 막과 백금이 붙는다 */
+ const clump=(f,len,seed,k)=>{const e=rng(seed),C=[];for(let z=z0+7;z<z1-2;z+=15.4)for(let u=9;u<len-4;u+=21)C.push([u+(e()-.5)*7+((z/15.4|0)%2)*8,z+(e()-.5)*4]);
+  C.forEach(([u,z])=>range(5).forEach(()=>{const a=e()*6.28,g=e()*6.6,x=Math.min(len-6.4,Math.max(6.4,u+g*Math.cos(a))),y=Math.min(z1-6,Math.max(z0+5.4,z+g*Math.sin(a)));A.circ(f,x,y,7,7,k<1?'#b99f3f':'#d8bb55',null,null,NO);}));
+  const e2=rng(seed);C.length=0;for(let z=z0+7;z<z1-2;z+=15.4)for(let u=9;u<len-4;u+=21)C.push([u+(e2()-.5)*7+((z/15.4|0)%2)*8,z+(e2()-.5)*4]);const P=[];
+  C.forEach(([u,z])=>range(5).forEach(()=>{const a=e2()*6.28,g=e2()*6.6,x=Math.min(len-6.4,Math.max(6.4,u+g*Math.cos(a))),y=Math.min(z1-6,Math.max(z0+5.4,z+g*Math.sin(a)));A.circ(f,x,y,5.4,5.4,k<1?'#2c2f33':['#3a3e44','#43484e','#33373c'][Math.floor(q()*3)],null,null,{'stroke-width':.35,stroke:'rgba(0,0,0,.5)'});P.push([x,y]);}));
+  P.forEach(([x,y],i)=>{if(i%2)return;const a=q()*6.28;A.circ(f,x+4.6*Math.cos(a),y+4.6*Math.sin(a),1.5,1.5,k<1?'#c2c7cd':'#f4f6f8',null,null,{'stroke-width':.3,stroke:'rgba(30,34,40,.7)'});});return P;};
+ clump('R',D,61,.8);const P=clump('L',W,37,1);
+ const e=rng(8);range(16).forEach(()=>{const u=12+e()*176,z=z0+8+e()*(z1-z0-16);A.poly([A.F('L',u-6,z-2),A.F('L',u-1,z+1.6),A.F('L',u+5,z-.6)],'none',{stroke:'#ffffff','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'});});
+ [[168,72],[173,75.4],[170,78]].forEach(([u,z])=>A.circ('L',u,z,3.6,3.6,'#f4f6f8',null,null,{'stroke-width':.4,stroke:'rgba(30,34,40,.75)'}));
+ arrow(A,[[84,138],[80,122],[86,106],[82,92]],CO,2);
+ const pc=P.filter(([x,y])=>x>148&&x<186&&y>92&&y<108).pop()||P[52];A.call(A.F('L',172,75),'응집된 백금','오래 쓰면 뭉쳐 4.5nm에서 19.9nm로 (옛 제품)');A.call(A.F('L',pc[0],pc[1]),'탄소 알갱이','백금을 얹고 전자를 나름');A.call(A.F('L',12,z1+15),'탄소 기판','가스를 고르게 퍼뜨림');A.call(A.F('L',84,108),'유입 산소','빈 구멍을 따라 속까지 들어감');A.call(A.F('L',178,12),'인산 매트릭스','수소 이온이 건너오는 쪽');
+ {let b=null;P.forEach(([x,y],i)=>{if(i%2===0&&x>14&&x<60&&y>45&&y<70&&!b)b=[x,y];});b=b||P[10];A.circ('L',b[0]+3,b[1]+4,2.1,2.1,'#f4f6f8',null,null,{'stroke-width':.4,stroke:'rgba(30,34,40,.8)'});A.call(A.F('L',b[0]+3,b[1]+4),'백금 알갱이','가스, 인산, 백금이 만나는 곳에서만 반응');}
+ {const u=118,z=40;A.poly([A.F('L',u-6,z-2),A.F('L',u-1,z+1.6),A.F('L',u+5,z-.6)],'none',{stroke:'#fff','stroke-width':2.6,'stroke-linecap':'round'});A.call(A.F('L',u-1,z+1.4),'불소수지','구멍이 인산에 잠기지 않게 밀어냄');}});
+
+detail('sep',A=>{const W=220,D=110,m=5,r=D/m,n=8,p=W/n;A.zmin=0;
+ /* 아래에서 위로: 아랫셀의 연료 홈(앞뒤 방향) → 막 → 분리판 → 막 → 윗셀의 공기 홈(좌우 방향) */
+ range(n).forEach(i=>{A.box(i*p+p*.48,i*p+p,0,D,0,26,GP);flake(A,'L',i*p+p*.48+1,i*p+p-1,2,24,12,60+i);});
+ A.strata(0,W,0,D,[[26,41,GP],[41,44,CREAM],[44,59,GPD],[59,62,CREAM],[62,77,GP]]);flake(A,'L',0,W,27,40,90,3);flake(A,'L',0,W,63,76,90,5);flake(A,'R',0,D,27,40,40,7,'#7f868d');flake(A,'R',0,D,63,76,40,9,'#7f868d');
+ LF(A,0,6,26,77,'#f4f4f1');RF(A,0,5,26,77,'#dcdcd6');
+ range(m).forEach(j=>{const y0=j*r,y1=j*r+r*.52;A.box(0,W,y0,y1,77,97,GP);flake(A,'R',y0+1,y1-1,79,95,8,50+j,'#7f868d');});
+ [1,3].forEach(j=>{const y=j*r+r*.76;arr3(A,[[-26,y,87],[-3,y,87]],CO,2.2);arr3(A,[[W+3,y,87],[W+26,y,87]],HO,2.2);});
+ [1,4,6].forEach(i=>arr3(A,[[i*p+p*.24,D+24,13],[i*p+p*.24,D+3,13]],'#d6a93a',2.2));
+ A.call(A.F('R',2*r+r*.76,88),'공기 홈','윗셀의 길. 깊이 약 0.7mm, 폭 약 1.6mm (특허)');A.call(A.F('L',2*p+p*.24,20),'연료 홈','아랫셀의 길. 깊이 약 1.0mm. 공기와 직각');A.call(A.F('R',64,33),'흑연 · 불소수지 층','납작한 흑연을 눌러 굳힘. 산이 안 스밈');A.call(A.F('L',84,51.5),'분리판','흑연과 페놀 수지를 구운 판. 전기만 옆 셀로 넘김');A.call(A.F('L',206,42.5),'불소수지 막','층끼리 붙이고 인산이 새는 것을 막음');A.call(A.Q(60,4*r+r*.26,97),'리브','탄소 기판에 닿아 전기를 받아 냄');A.call(A.F('L',3,68),'가장자리 막','인산이 벽을 타고 옆 셀로 못 가게 막음');});
+
+detail('cooler',A=>{const W=224,D=112,cut=112,zm=26,zt=56,n=14,p=W/n,r=5.6;A.strata(0,W,0,D,[[0,zm,CP]]);flake(A,'L',0,W,2,24,110,3,'#a9b0b6');flake(A,'R',0,D,2,24,50,5,'#959ca3');range(18).forEach(i=>LF(A,4+i*12.3,10.4+i*12.3,0,5,'#eadcae'));
+ /* 아래 반쪽 위에 관이 누워 있다 */
+ A.trect(0,W,0,D,zm,'#878f95');const tubeY=(u,y0,y1)=>{const q=rng(u+3),g=range(9,i=>{const a=(i*22.5)*RD;return[u+r*Math.cos(a),zm+r*Math.sin(a)];});g.slice(0,-1).forEach((a,i)=>{const b=g[i+1],k=.78+.4*Math.sin((i+.5)*22.5*RD)-.16*(i<3?1:0);A.poly([A.Q(a[0],y0,a[1]),A.Q(b[0],y0,b[1]),A.Q(b[0],y1,b[1]),A.Q(a[0],y1,a[1])],shade('#bcc3c9',k),{stroke:'none'});});A.poly([A.Q(u-r,y0,zm),A.Q(u-r,y1,zm)],'none',{stroke:'rgba(0,0,0,.35)','stroke-width':.5});A.poly([A.Q(u+r,y0,zm),A.Q(u+r,y1,zm)],'none',{stroke:'rgba(0,0,0,.35)','stroke-width':.5});};
+ const U=i=>p*(i+.5);range(n/2).forEach(i=>{if(i%2===0&&i<n/2){const a=U(i),b=U(i+1);const P=range(13,k=>{const t=Math.PI+k/12*Math.PI;return[(a+b)/2+(b-a)/2*Math.cos(t),16+ (b-a)/2*Math.sin(t)*1.0];});const F0=A.F;A.F=(f,u,v)=>A.Q(u,v,zm+2.4);A.wire(P,10.4,'#aeb5bb');A.F=F0;}});
+ range(n/2).forEach(i=>tubeY(U(i),16,D));
+ /* 오른쪽 반은 위 반쪽을 덮은 그대로 */
+ A.strata(cut,W,0,D,[[zm,40,CP],[40,44,CREAM],[44,zt,CP]]);flake(A,'L',cut,W,zm+1,39,50,11,'#a9b0b6');flake(A,'L',cut,W,45,zt-1,50,13,'#a9b0b6');flake(A,'R',0,D,zm+1,39,40,15,'#959ca3');range(8).forEach(i=>{RF(A,4+i*13.6,11+i*13.6,zt-5,zt,'#c6d8e6');A.trect(cut,W,4+i*13.6,11+i*13.6,zt,'#5f676d');});
+ range(n).forEach(i=>{cir(A,U(i),zm,r+.9,'#d9dde1',NO);cir(A,U(i),zm,r,'#aab2b8');cir(A,U(i),zm,r*.72,WA);const q=rng(60+i);range(Math.round(1+(13-i)*.35)).forEach(()=>cir(A,U(i)+(q()-.5)*r*.9,zm+(q()-.2)*r*.7,.9,'#f4fafd',NO));});
+ arr3(A,[[U(13),D+26,zm],[U(13),D+7,zm]],CO,2.2);arr3(A,[[U(0),D+7,zm],[U(0),D+26,zm]],HO,2.2);
+ A.call(A.Q(U(3),60,zm+r),'스테인리스 관','바깥지름 6.4mm. 관 14줄이 한 가닥으로 이어짐');A.call(A.F('L',70,9),'흑연 · 불소수지 판','흑연 80~85%. 관을 인산에서 지킴');A.call(A.F('L',U(12),zm),'물과 증기','물로 들어와 끓으며 열을 가져감');A.call(A.F('L',206,42),'열 둑 (끝단 판)','끝 셀이 식지 않게 약 17℃ 데움');A.call(A.F('R',62,zt-2.5),'공기 홈','판 겉에 바로 찍어 윗셀의 길로 씀');A.call(A.F('L',4+12.3*13+3.2,2.6),'연료 홈','아랫셀로 가는 연료의 길');A.call(A.F('L',36,zm-r-2.4),'관 피복 두께','1.4mm보다 얇으면 인산이 관까지 스밈');});
+
+detail('cond',A=>{const W=236,D=84,xr=152,xc=218;A.strata(0,W,0,D,[[0,30,CP],[30,46,GPD],[46,66,'#6b6660'],[66,72,'#efe6c4'],[72,92,'#6b6660'],[92,120,GP],[120,134,GPD]]);
+ felt(A,'L',0,W,46,66,'#77716a',70,5);felt(A,'L',0,W,72,92,'#77716a',70,11);felt(A,'R',0,D,46,66,'#625d57',24,3);felt(A,'R',0,D,72,92,'#625d57',24,9);LF(A,0,W,66,72,'#efe6c4');A.dots('L',2,W-3,66.8,71.4,120,.8,'#9aa79a',31);
+ /* 공기극 촉매는 응축 구역 앞에서 끝나고 연료극 촉매는 실까지 이어진다 (US8318362) */
+ LF(A,0,xr,62,66,'#1f2124');LF(A,0,xc,72,76,'#1f2124');A.dots('L',2,xr-2,62.6,65.6,50,.8,'#dfe3e8',41);A.dots('L',2,xc-2,72.6,75.6,56,.8,'#dfe3e8',43);
+ range(13).forEach(i=>LF(A,6+i*18,16+i*18,92,108,'#eadcae'));LF(A,0,W,30,46,'#dbe8f2');LP(A,[[0,30],[W,30],[W,46],[0,46]],'url(#gL)',NO);range(5).forEach(i=>RF(A,8+i*16,17+i*16,30,46,'#c6d8e6'));
+ const T=i=>12+i*16.3,col=['#e39a7c','#e39a7c','#e0a48a','#dcae98','#d6b8a6','#cfc0b6','#c3c6c6','#b0c4d0','#9cc0d6','#7fb8dc','#7fb8dc','#7fb8dc','#7fb8dc','#7fb8dc'];flake(A,'L',0,W,2,28,80,71,'#a9b0b6');flake(A,'R',0,D,2,28,34,73,'#959ca3');range(14).forEach(i=>pipeC(A,T(i),14,5,STL,col[i]));
+ LF(A,xc,W,46,92,'#c9c2b0');RF(A,0,D,46,92,'#aca593');
+ LF(A,xr,xc,46,66,'rgba(127,184,220,.34)',NO);LF(A,xr,xc,76,92,'rgba(127,184,220,.34)',NO);LF(A,0,xr,46,62,'rgba(224,52,27,.16)',NO);LF(A,0,xr,76,92,'rgba(224,52,27,.16)',NO);
+ A.dots('L',24,xr,33,44,44,1.5,'#d9b434',61);A.dots('L',xr,xc-14,33,44,13,1.4,'#d9b434',63);A.dots('L',xr+3,xc-3,48.5,54,32,2.2,ACID,65);A.dots('L',4,xr-3,49,60,30,1.8,ACID,67);
+ arrow(A,[[20,38],[92,38]],HO,2.2);arrow(A,[[118,38],[204,38]],CO,2.2);arr3(A,[[T(13),D+26,14],[T(13),D+7,14]],CO,2.2);arr3(A,[[T(0),D+7,14],[T(0),D+26,14]],HO,2.2);
+ A.call(A.F('L',30,84),'반응 구역','150℃ 위. 백금이 일산화탄소를 견딤');A.call(A.F('L',84,64),'공기극 촉매층','응축 구역 앞에서 끝남');A.call(A.F('L',70,38),'공기 홈','인산이 조금씩 증기로 날아올라 실려 감');A.call(A.F('L',186,84),'응축 구역','폭 5.1~12.7cm. 140℃ 아래로 식힘 (특허)');A.call(A.F('L',200,50.6),'응축된 인산','식으며 맺혀 기판에 다시 스밈');A.call(A.F('L',T(12),14),'저온 냉각수','이 띠를 가장 먼저 지나게 함');A.call(A.F('L',228,82),'가장자리 실','폭 1.8~3.6cm (특허)');A.call(A.F('L',T(3),14),'가열된 냉각수','반응 구역을 지나 증기가 되어 나감');});
+
+/* 위에서 본 단면: 판의 윗면에 평면도를 그린다 */
+detail('mani',A=>{const W=206,D=206,z=24,TR=(x0,x1,y0,y1,c,o)=>A.trect(x0,x1,y0,y1,z,c,o),FU='#efe3bd',c0=52,c1=154,h=(c1-c0)/3;A.strata(0,W,0,D,[[0,z,'#bcc1c4']]);LF(A,12,194,0,z,'#eef1f3');
+ TR(12,194,12,194,'#eef1f3');
+ /* 매니폴드 넷: 왼쪽과 오른쪽은 공기, 뒤와 앞은 연료 */
+ TR(20,c0-3,c0-2,c1+2,STD);TR(23,c0-3,c0+1,c1-1,'#d9e8f3');TR(c1+3,186,c0-2,c1+2,STD);TR(c1+3,183,c0+1,c1-1,'#ecdcd6');TR(c0-2,c1+2,20,c0-3,STD);TR(c0+1,c1-1,23,c0-3,FU);TR(c0-2,c1+2,c1+3,186,STD);TR(c0+1,c1-1,c1+3,183,FU);
+ [[c0-3,c0],[c1,c1+3]].forEach(([a,b])=>{TR(a,b,c0-2,c1+2,'#c9c2b0');TR(c0-2,c1+2,a,b,'#c9c2b0');});
+ TR(c0+h-1.6,c0+h+1.6,20,c0-3,STD);TR(c0+2*h-1.6,c0+2*h+1.6,c1+3,186,STD);
+ /* 셀 면: 반응 구역, 공기가 나가는 오른쪽 가장자리의 응축 구역, 앞뒤로 난 연료 홈 */
+ TR(c0,c1,c0,c1,GP);TR(c0+2*h,c1,c0,c1,'#6e8ea2');range(30).forEach(i=>TR(c0+1.2+i*3.4,c0+2.6+i*3.4,c0,c1,i>19?'#87a5b6':'#636a72',NO));[1,2].forEach(k=>TR(c0+k*h-1,c0+k*h+1,c0,c1,'#c9ced3',NO));
+ [[38,38],[168,38],[38,168],[168,168]].forEach(([x,y])=>{A.disk(x,y,z,6.4,STD);A.disk(x,y,z+.6,4.4,STL);});
+ {const t=z+1,X=k=>c0+h*(k+.5),o='#d6a93a';arr3(A,[[X(0),2,t],[X(0),30,t]],o,2.4);arr3(A,[[X(0),40,t],[X(0),160,t],[X(0)+4,172,t],[X(1)-4,172,t],[X(1),160,t],[X(1),46,t],[X(1)+4,34,t],[X(2)-4,34,t],[X(2),46,t],[X(2),166,t]],o,2.4);arr3(A,[[X(2),176,t],[X(2),204,t]],o,2.4);
+  [70,136].forEach(y=>{arr3(A,[[4,y,t],[46,y,t]],CO,2.4);arr3(A,[[160,y,t],[202,y,t]],HO,2.4);});}
+ LF(A,c0-2,c1+2,0,z,FU);LF(A,c0-6,c0-2,0,z,STD);LF(A,c1+2,c1+6,0,z,STD);LF(A,c0+2*h-1.6,c0+2*h+1.6,0,z,STD);
+ A.call(A.Q(c0+h*.28,30,z+1),'유입 연료','수소가 많은 가스');A.call(A.Q(c0+h,176,z+1),'반환 매니폴드','연료가 방향을 바꿔 셀을 세 번 지남');A.call(A.Q(c0+h,30,z+1),'칸막이','매니폴드를 나눠 연료를 되돌림');A.call(A.Q(33,104,z+1),'공기 매니폴드','연료와 직각으로 공기를 밀어 넣음');A.call(A.Q(c0+h*1.75,c0+h*.7,z+1),'셀','위에서 본 셀 한 장. 약 51cm 네모 (특허)');A.call(A.Q(c1-11,c0+h*2.3,z+1),'응축 구역','공기가 나가는 쪽의 찬 띠. 연료의 마지막 길과 겹침');A.call(A.Q(38,168,z+1),'조임봉','네 귀퉁이에서 위아래를 잡아당김');A.call(A.Q(c1+1.5,c0+h*2.75,z+1),'매니폴드 실','가스가 매니폴드 밖으로 새지 않게 함');A.call(A.F('L',5,12),'단열 덮개','네 매니폴드를 통째로 감쌈');});
+
+detail('hose',A=>{const W=214,D=80,H=176,X=[20,66],Z=[28,66,104,142];A.strata(150,W,0,D,[[0,H,GPD]]);range(4).forEach(i=>{const z=Z[i];LF(A,150,W,z-9,z+9,CP);RF(A,0,D,z-9,z+9,shade(CP,.84));flake(A,'L',150,W,z-8,z+8,14,70+i,'#a9b0b6');flake(A,'R',0,D,z-8,z+8,16,80+i,'#959ca3');range(8).forEach(k=>{const y=z+9+k*2.55;if(y<H)LF(A,150,W,y,y+.8,'#6b737b',NO);});
+  LF(A,140,W,z-4.6,z+4.6,STL);LF(A,140,W,z-3.1,z+3.1,WA);});
+ /* 헤더관: 앞에서 반으로 가른 관 */
+ half(A,(X[0]+X[1])/2,23,-6,H+8,'#8fa6ae',{face:'#8fa6ae'});hollow(A,X[0]+4,X[1]-4,-6,H+8,'#a6cfe6');A.dots('L',X[0]+7,X[1]-7,0,H,60,1.1,'#e8f4fa',5);
+ Z.forEach(z=>{LF(A,X[1]-4,82,z-5.4,z+5.4,MAT.brass);LF(A,X[1]-4,82,z-3,z+3,WA);LF(A,X[1]-3,X[1]+2,z-3,z-1.2,'#8c6f2c');LF(A,X[1]-3,X[1]+2,z+1.2,z+3,'#8c6f2c');
+  LF(A,76,146,z-8,z-5.4,'#eceee8');LF(A,76,146,z+5.4,z+8,'#eceee8');LF(A,82,146,z-5.4,z+5.4,WA);LF(A,140,146,z-4.6,z+4.6,STL);LF(A,140,146,z-3.1,z+3.1,WA);[[z+8,z+5.4],[z-5.4,z-8]].forEach(([a,b])=>range(12).forEach(k=>A.poly([A.F('L',78+k*5.4,a),A.F('L',81.6+k*5.4,b)],'none',{stroke:'#8c949b','stroke-width':.6})));
+  [[80,86],[139,145]].forEach(([a,b])=>{LF(A,a,b,z+8,z+10.4,STD);LF(A,a,b,z-10.4,z-8,STD);LF(A,a+1.6,b-1.6,z+10.4,z+13,'#6d747b');});});
+ arrow(A,[[43,H+34],[43,H-14]],CO,2.4);Z.slice(1,3).forEach(z=>arrow(A,[[92,z],[130,z]],CO,2));
+ A.call(A.F('L',43,86),'헤더관','스택 옆의 굵은 관. 들어가는 쪽만 그림');A.call(A.F('L',X[1]-.5,Z[3]+2.1),'오리피스','좁은 구멍으로 판마다 같은 양을 보냄');A.call(A.F('L',104,Z[1]+6.7),'불소수지 호스','스택 넷에 384가닥 (계산). 셀 전압을 끊음');A.call(A.F('L',83,Z[1]-9.2),'클램프','호스마다 둘씩 조임 (2011년 개선안)');A.call(A.F('L',182,Z[3]),'냉각판의 관','판마다 들고 나는 두 가닥이 나옴');A.call(A.F('R',40,Z[1]+5),'흑연 냉각판','셀 8장마다 한 장씩 끼워짐');A.call(A.F('L',190,Z[1]+20),'셀 8장','호스 사이의 간격만큼 겹쳐 있음');});
+
+/* 볼록한 도형 C 안쪽만 남긴다. 파인 칸의 속을 그릴 때 쓴다 */
+const clipP=(S,C)=>{const ar=C.reduce((t,p,i)=>{const q=C[(i+1)%C.length];return t+p[0]*q[1]-q[0]*p[1];},0)<0?-1:1;let o=S;C.forEach((a,i)=>{const b=C[(i+1)%C.length],inn=p=>ar*((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]))>=-1e-9,cut=(p,q)=>{const d1=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]),d2=(b[0]-a[0])*(q[1]-a[1])-(b[1]-a[1])*(q[0]-a[0]),t=d1/(d1-d2);return[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];},n=[];o.forEach((p,k)=>{const q=o[(k+1)%o.length],x=inn(p),y=inn(q);if(x)n.push(p);if(x!==y)n.push(cut(p,q));});o=n;});return o;};
+const hexPit=(A,cx,cy,r,z1,z0,c)=>{const P=range(6,i=>[cx+r*Math.cos(i*60*RD),cy+r*Math.sin(i*60*RD)]),T=P.map(p=>A.Q(p[0],p[1],z1)),B=P.map(p=>A.Q(p[0],p[1],z0)),put=(q,k,o)=>{const v=clipP(q,T);if(v.length>2)A.poly(v,k,o);};A.poly(T,shade(c,.5));P.forEach((p,i)=>{const j=(i+1)%6,q=P[j],nx=cx-(p[0]+q[0])/2,ny=cy-(p[1]+q[1])/2;if(nx+ny>0)put([T[i],T[j],B[j],B[i]],shade(c,ny>Math.abs(nx)?.9:nx>Math.abs(ny)*1.8?.7:.8));});put(B,shade(c,.62));return put;};
+detail('tie',A=>{const W=212,D=104,F=D-10,PC='#c0c7c4';A.zmin=0;A.cyl(20,87,-14,60,6,STL);
+ A.strata(34,W,0,F,[[0,38,GPD],[38,50,CP],[50,54,MAT.copper],[54,60,CREAM]]);atY(A,F,()=>{range(8).forEach(i=>{LF(A,34,W,24.6+i*1.7,25.3+i*1.7,'#6b737b',NO);LF(A,34,W,.4+i*1.7,1.1+i*1.7,'#6b737b',NO);});LF(A,34,W,14,24,CP);flake(A,'L',34,W,38.6,49.4,30,3,'#a9b0b6');flake(A,'L',34,W,14.4,23.6,24,5,'#a9b0b6');[19,44].forEach((z,k)=>range(14).forEach(i=>pipeC(A,40.4+i*12.7,z,3.4)));});
+ /* 압력판: 귀, 몸통, 벌집처럼 엇갈린 육각 칸 */
+ A.box(6,34,70,D,60,98,PC);A.strata(34,W,0,D,[[60,98,PC]]);LF(A,34,W,62,64,shade(PC,.8),NO);
+ const post=[109.6,51.1];range(6).forEach(k=>(k%2?[34.7,67.4]:[18.4,51.1,83.8]).forEach(y=>{const x=53+k*28.3,put=hexPit(A,x,y,15.4,98,74,PC);if(k===2&&y===51.1){const g=range(25,i=>{const a=(-45+i*7.5)*RD;return[post[0]+8*Math.cos(a),post[1]+8*Math.sin(a)];});put(g.map(q=>A.Q(q[0],q[1],74)).concat(g.slice().reverse().map(q=>A.Q(q[0],q[1],99))),shade(MAT.copper,.86));}}));
+ /* 조임봉, 받침 와셔, 너트 */
+ A.cyl(20,87,98,103,13,STD);A.cyl(20,87,103,106,11,STL);{const P0=ringP(20,87,10.4,6),t=P0.map(([x,y])=>A.Q(x,y,118)),b0=P0.map(([x,y])=>A.Q(x,y,106));A.poly(hull(t.concat(b0)),'#7f878e');A.poly(t,'#a9b0b6');}A.cyl(20,87,118,132,6,STL);range(5).forEach(i=>A.disk(20,87,120+i*2.6,6.1,'none',false,{stroke:'rgba(0,0,0,.45)','stroke-width':.6}));
+ A.cyl(post[0],post[1],98,108,8,MAT.copper);A.box(post[0]-8,post[0]+8,4,post[1]+9,108,115,MAT.copper);[67,180].forEach(x=>arr3(A,[[x,67.4,142],[x,67.4,108]],HO,2.6));
+ A.call(A.Q(20,87,112),'너트','조인 만큼 봉이 늘어나며 계속 당김');A.call(A.Q(22,89,24),'조임봉','위아래 압력판의 네 귀를 잡아당김');A.call(A.F('L',60,80),'압력판','누르는 힘을 셀 넓이에 고르게 펼침');A.call(A.Q(post[0],22,115),'전력 인출 막대','가운데에서 직류를 뽑아냄');A.call(A.Q(166.2,67.4,98),'벌집 리브','살을 덜어 가볍게 하고 휘지 않게 함');A.call(A.Q(180,67.4,132),'체결 압력','345kPa(대기압의 3배 남짓) 이상. 빈틈없이 닿게 함');A.call(A.Q(W,66,52),'집전판','셀의 전기를 모음 (대표 배치)');A.call(A.Q(148.3,F,40),'최상부 냉각판','끝 셀까지 온도를 맞춤');A.call(A.Q(80,F,31),'셀 묶음','8장마다 냉각판이 끼어 있음');});
+
+detail('reform',A=>{const W=188,D=94,cx=94,H=256,BG='#ecdad2';A.zmin=-10;
+ half(A,cx,92,0,216,'#cdd2d5',{face:'#cdd2d5'});LF(A,6,182,4,212,CREAM);A.dots('L',7,181,5,211,170,.9,'#bfb083',3);
+ hollow(A,26,162,14,206,'#efe3cc');LF(A,36,152,150,206,'#f6d9c6');A.dots('L',40,148,152,170,26,1.1,'#f2a27e',21);
+ /* 탄 가스의 길: 바닥에서 바깥으로 돌아 둘레의 고리 통로를 타고 올라간다 (US6296814) */
+ LF(A,26,162,14,22,BG,NO);[[26,34],[154,162]].forEach(([a,b])=>LF(A,a,b,14,206,BG,NO));[[34,36],[152,154]].forEach(([a,b])=>LF(A,a,b,22,206,STD));
+ /* 채움층과 촉매관 셋 */
+ LF(A,36,152,22,112,'#d9d0bb');{const q=rng(9);range(180).forEach(()=>{const u=38+q()*112,z=24.4+q()*85;cir(A,u,z,1.8+q()*1.4,['#cbc0a6','#e4dcc8','#b9ad92'][Math.floor(q()*3)],{'stroke-width':.3});});}
+ [52,94,136].forEach(x=>{LF(A,x-11,x+11,10,140,'#c9ced3');A.circ('L',x,140,11,8,'#c9ced3');LF(A,x-10.4,x+10.4,120,140,'#c9ced3',NO);LF(A,x-8.6,x-4,14,138,'#8d8579');LF(A,x+4,x+8.6,14,138,'#8d8579');beads(A,x-8.6,x-4,14,137,1.7,['#6f675c','#8f8678','#a69c8c'],x,NO);beads(A,x+4,x+8.6,14,137,1.7,['#6f675c','#8f8678','#a69c8c'],x+1,NO);LF(A,x-3.4,x+3.4,12,141,'#f0e2da');LP(A,[[x-11,10],[x+11,10],[x+11,140],[x-11,140]],'url(#gC)',NO);});
+ /* 버너: 위 칸은 남은 수소, 아래 칸은 공기. 공기는 노즐 둘레의 틈으로 내려간다 */
+ LF(A,20,168,206,216,'#9aa1a7');half(A,cx,96,216,224,'#c3c8cd');
+ range(12).forEach(i=>{const a=(180+i*16)*RD;if(a<Math.PI||a>2*Math.PI)return;A.disk(cx+88*Math.cos(a),D+88*Math.sin(a),225,3,'#7f878e');});
+ half(A,cx,48,224,256,'#b7bdc2',{face:'#b7bdc2'});hollow(A,cx-44,cx+44,226,238,'#d9e8f3');LF(A,cx-46,cx+46,238,240.6,STD);hollow(A,cx-44,cx+44,240.6,253,'#efe3bd');
+ [58,82,106,130].forEach((x,i)=>{LF(A,x-6.4,x+6.4,206,226.4,'#d9e8f3');LF(A,x-3,x+3,194,240.6,MAT.copper);LP(A,[[x-2.6,194],[x-7,180],[x-4,168],[x,158-(i%2)*6],[x+4,168],[x+7,180],[x+2.6,194]],'#f08a4a',{stroke:'none','fill-opacity':.85});LP(A,[[x-1.6,194],[x-3.6,183],[x,170],[x+3.6,183],[x+1.6,194]],'#fbd77a',{stroke:'none'});});
+ A.wire([[140,232],[204,232]],9,'#a4acb2');A.wire([[94,288],[94,250]],9,'#c9ced3');arrow(A,[[94,292],[94,246]],FU,2.2);
+ /* 바닥의 모으는 관 */
+ LF(A,20,168,-10,10,'#b7bdc2');LF(A,24,164,-7,-1,'#f0ddd4');LF(A,24,164,2,8,'#eadcae');[52,94,136].forEach(x=>LF(A,x-3.4,x+3.4,-4,12,'#f0e2da',NO));
+ A.wire([[158,194],[206,194]],11,W0.duct);
+ arrow(A,[[-22,5],[22,5]],FU,2.4);arrow(A,[[166,-4],[206,-4]],HO,2.4);[73,115].forEach(x=>arrow(A,[[x,152],[x,122]],HO,2.2));
+ arrow(A,[[73,18],[30,18],[30,186]],HO,2);arrow(A,[[115,18],[158,18],[158,194],[216,194]],HO,2);arrow(A,[[214,232],[150,232]],CO,2.2);
+ A.call(A.F('L',58,234),'버너','스택이 쓰고 남긴 수소를 태움');A.call(A.F('L',94,176),'연소실','불꽃이 관 꼭대기부터 데움');A.call(A.F('L',94,132),'촉매관','통 안에 19개를 육각으로 세움 (특허 예)');A.call(A.F('L',34,5),'천연가스와 수증기','아래에서 관마다 나뉘어 들어감');A.call(A.F('L',192,232),'버너 공기','송풍기가 보낸 공기가 노즐 둘레로 들어감');A.call(A.F('L',194,194),'연소 가스','관을 데운 뒤 둘레 통로로 올라가 배기 응축기로 감');A.call(A.F('L',173,120),'단열층','안전 문서에 316℃로 적힌 통을 감쌈');A.call(A.F('L',115,64),'충전층','관 사이를 메워 열을 고르게 넘김');A.call(A.F('L',158,-4),'개질 가스','수소가 많은 가스로 바뀌어 모임');});
+detail('tube',A=>{const W=122,D=66,cx=84,H=230;A.zmin=-8;
+ half(A,cx,40,0,H-24,'#c3c9ce');A.circ('L',cx,H-24,40,26,'#c3c9ce',H-24,H+4);LF(A,cx-39.6,cx+39.6,H-30,H-23,'#c3c9ce',NO);
+ hollow(A,cx-34,cx+34,4,H-24,'#f2e6dc');A.circ('L',cx,H-24,34,20,'#f6ddd0',H-24,H+4,NO);
+ /* 고리 모양 촉매층: 아래 니켈, 가운데 옅은 니켈, 위 로듐 */
+ const Z=[[8,84,['#6f675c','#8f8678','#a69c8c'],'#7c7366'],[84,142,['#93897b','#aaa091','#c0b7a8'],'#9b9183'],[142,192,['#c3c7cb','#d9dcdf','#aeb4ba'],'#b9bec3']];
+ Z.forEach(([a,b,c,k],i)=>{[[cx-34,cx-15],[cx+15,cx+34]].forEach(([u,v],j)=>{LF(A,u,v,a,b,k);beads(A,u,v,a,b,3.5,c,3+i*2+j);});});[84,142].forEach(z=>[[cx-34,cx-15],[cx+15,cx+34]].forEach(([u,v])=>LF(A,u,v,z-.7,z+.7,'#5d646b',NO)));
+ [[cx-15,cx-11.6],[cx+11.6,cx+15]].forEach(([u,v])=>LF(A,u,v,-6,198,'#aeb5bb'));hollow(A,cx-11.6,cx+11.6,-6,198,'#f0d6c8');
+ LF(A,cx-46,cx+46,-8,0,'#9aa1a7');LF(A,cx-11.6,cx+11.6,-8,0,'#f0d6c8',NO);[[cx-30,cx-18],[cx+18,cx+30]].forEach(([u,v])=>LF(A,u,v,-8,8,'#eadcae',NO));
+ [cx-24.5,cx+24.5].forEach(u=>{arrow(A,[[u,-26],[u,-2]],'#d6a93a',2.2);arrow(A,[[u,196],[u+(u<cx?8:-8),208],[cx+(u<cx?-6:6),204],[cx+(u<cx?-5:5),186]],HO,2);});arrow(A,[[cx,120],[cx,60]],HO,2.4);arrow(A,[[cx,10],[cx,-26]],HO,2.4);
+ [[4,150],[4,60],[164,150]].forEach(([u,z])=>arrow(A,u<50?[[u,z],[u+32,z]]:[[u,z],[u-32,z]],HO,2.2));
+ A.call(A.F('L',cx-37,176),'외부 관','버너의 열을 안으로 넘김');A.call(A.F('L',cx+25,166),'로듐 촉매','질소가 암모니아로 바뀌는 것을 줄임 (특허)');A.call(A.F('L',cx-25,113),'저농도 니켈 촉매','니켈 10% 아래. 암모니아를 덜 만듦 (특허)');A.call(A.F('L',cx+25,40),'니켈 촉매','메탄과 수증기를 수소로 바꿈');A.call(A.F('L',cx-24.5,1),'유입 가스','천연가스와 수증기. 315~370℃ (특허)');A.call(A.F('L',cx,214),'상부 반환부','가스가 돌아 내려오는 곳. 650~700℃까지 오름 (특허)');A.call(A.F('L',cx+3,90),'내부 관','뜨거운 가스가 내려오며 열을 되돌림');});
+
+detail('ils',A=>{const W=180,D=90,cx=90,H=206;A.zmin=-10;
+ half(A,cx,86,0,H,'#eceded');LF(A,6,174,4,H-4,CREAM);A.dots('L',7,173,5,H-5,130,.9,'#bfb083',3);hollow(A,18,162,10,H-10,'#e6eaec');
+ /* 바깥 고리: 전환 촉매 · 안쪽: 위 수첨탈황 촉매, 아래 산화아연 */
+ [[20,52],[128,160]].forEach(([u,v],j)=>{LF(A,u,v,26,150,'#8d7767');beads(A,u,v,26,150,3.4,['#8a7466','#a08a7a','#6f5c50'],7+j);LF(A,u,v,23,26,STD);LF(A,u,v,150,153,STD);[52,84,116].forEach(z=>[u+8,u+24].forEach(x=>pipeC(A,x,z,4)));});
+ [[52,57],[123,128]].forEach(([u,v])=>LF(A,u,v,12,182,STL));LF(A,57,123,112,164,'#879297');beads(A,57,123,112,164,3.6,['#7f8a8f','#98a3a8','#6c777c'],15);LF(A,57,123,28,108,'#dedccf');beads(A,57,123,28,108,3.6,['#e3e1d6','#d1cfc1','#f0eee6'],17);LF(A,57,123,58,72,'rgba(170,150,90,.35)',NO);[25,108,164].forEach(z=>LF(A,57,123,z,z+3.4,STD));
+ half(A,cx,90,H,H+7,'#c3c8cd');
+ A.wire([[90,H+34],[90,176]],9,'#c9ced3');arrow(A,[[90,H+30],[90,172]],'#d6a93a',2.2);A.wire([[90,20],[90,-12],[-16,-12]],9,'#c9ced3');arrow(A,[[90,20],[90,-12],[-14,-12]],'#d6a93a',2.2);
+ A.wire([[-16,176],[28,176],[28,160]],9,'#b9a58d');arrow(A,[[-14,176],[28,176],[28,158]],HO,2.2);A.wire([[152,18],[152,-10],[200,-10]],9,'#c9ced3');arrow(A,[[152,18],[152,-10],[198,-10]],FU,2.2);
+ A.call(A.F('L',90,190),'천연가스','냄새를 내려고 넣은 황이 섞여 들어옴');A.call(A.F('L',72,140),'수첨탈황 촉매','수소를 붙여 황을 황화수소로 바꿈');A.call(A.F('L',76,86),'산화아연','황을 붙잡아 황화아연으로 쌓아 둠');A.call(A.F('L',140,66),'전환 촉매','일산화탄소와 수증기를 수소로 바꿈');A.call(A.F('L',152,116),'냉각관','온도를 낮게 지킴 (대표 배치)');A.call(A.F('L',2,176),'개질 가스','개질기에서 오는 뜨거운 가스');A.call(A.F('L',178,-10),'스택 공급 가스','일산화탄소를 1% 안팎으로 낮춤');A.call(A.F('L',168,150),'단열층','속을 200℃대로 지킴 (대표 배치)');});
+
+detail('scrub',A=>{const W=190,D=84;A.zmin=0;
+ /* 아래 물통 */
+ A.strata(0,W,0,D,[[0,64,'#c3c9cd']]);LF(A,5,W-5,5,60,'#e8edf0');LF(A,5,W-5,5,42,WA);A.dots('L',8,W-8,8,40,46,1,'#e8f4fa',5);A.poly([A.F('L',5,42),A.F('L',W-5,42)],'none',{stroke:'#fff','stroke-width':1.4});
+ /* 세정탑: 반으로 가른 통. 뒤에 있는 통을 먼저 */
+ half(A,128,30,64,214,'#b4bbc0',{no:0});hollow(A,102,154,60,210,'#edf2f4');LF(A,102,154,88,138,'#dfe5e7');{const q=rng(12);range(54).forEach(()=>{const u=106+q()*44,z=92+q()*42,a=q()*3.14,l=3.4;A.poly([A.F('L',u-l*Math.cos(a),z-l*Math.sin(a)),A.F('L',u+l*Math.cos(a),z+l*Math.sin(a))],'none',{stroke:'#8c98a0','stroke-width':2.6,'stroke-linecap':'round'});A.poly([A.F('L',u-l*Math.cos(a),z-l*Math.sin(a)),A.F('L',u+l*Math.cos(a),z+l*Math.sin(a))],'none',{stroke:'#dfe6ea','stroke-width':1.3,'stroke-linecap':'round'});});}[86,138].forEach(z=>LF(A,102,154,z,z+2,STD));
+ /* 노즐과 물줄기 */
+ A.wire([[182,164],[128,164],[128,158]],6,STL);LP(A,[[123,158],[133,158],[136,152],[120,152]],MAT.brass);range(9).forEach(i=>A.poly([A.F('L',124+i,152),A.F('L',108+i*5,141)],'none',{stroke:'#5aa3cf','stroke-width':.9,'stroke-dasharray':'2 1.6'}));A.dots('L',106,150,66,86,26,1.2,'#5aa3cf',31);
+ /* 물방울 걸이 */
+ LF(A,102,154,176,190,'#c9d1d6');range(9).forEach(i=>A.poly([A.F('L',103+i*5.8,176),A.F('L',106+i*5.8,183),A.F('L',103+i*5.8,190)],'none',{stroke:'#5d6870','stroke-width':1}));
+ LF(A,94,162,212,218,STD);A.wire([[128,216],[128,240],[172,240]],15,'#c9ced3');arrow(A,[[128,196],[128,240],[184,240]],'#d6a93a',2.2);
+ /* 펌프와 되돌리는 관 */
+ A.wire([[W-14,20],[W+22,20],[W+22,164],[182,164]],6,STL);cir(A,W+22,34,11,MAT.paintY);cir(A,W+22,34,5,'#8f7a30');arrow(A,[[W+22,70],[W+22,130]],CO,2);
+ A.wire([[-22,78],[60,78],[104,78]],11,'#b9a58d');arrow(A,[[-20,78],[106,78]],'#d6a93a',2.2);
+ A.call(A.F('L',30,78),'유입 가스','천연가스 속 질소에서 생긴 암모니아가 섞임');A.call(A.F('L',128,154),'노즐','물을 뿌려 암모니아를 녹임');A.call(A.F('L',112,114),'충전층','가스와 물이 닿는 넓이를 늘림 (대표 배치)');A.call(A.F('L',144,183),'데미스터 (물방울 분리기)','가스에 섞인 물방울을 걸러 냄');A.call(A.F('L',156,240),'정제 가스','암모니아가 10억분의 250 미만이라야 함');A.call(A.F('L',60,24),'저수조','씻은 물을 모아 다시 씀');A.call(A.F('L',W+22,40),'펌프','물을 노즐까지 밀어 올림');A.call(A.F('L',178,164),'정화된 세정수','수지가 녹은 암모니아를 떼어 낸 물');});
+
+detail('resin',A=>{const W=136,D=70,cx=80,H=150;A.zmin=-10;
+ half(A,cx,58,-10,2,'#4d5a6b');half(A,cx,52,0,H,'#cbbf9d');A.circ('L',cx,H,52,34,'#cbbf9d',H,H+40);LF(A,cx-51.6,cx+51.6,H-5,H+1,'#cbbf9d',NO);
+ hollow(A,cx-46,cx+46,8,H,'#dcecf5');A.circ('L',cx,H,46,28,'#e6f1f7',H,H+40,NO);
+ /* 두 가지 수지 알갱이가 섞여 있다 */
+ beads(A,cx-46,cx+46,20,112,4,['#d9a441','#e6bd6c','#ece3cb','#d8cba8'],19);LF(A,cx-46,cx+46,14,20,STD);range(22).forEach(i=>LF(A,cx-45+i*4.15,cx-43.4+i*4.15,14.6,19.4,'#e8edf0',NO));
+ /* 위 분배관과 아래 모으는 관 */
+ A.wire([[cx,H+62],[cx,H-6]],11,STL);A.wire([[cx-34,H-10],[cx+34,H-10]],7,STL);range(8).forEach(i=>arrow(A,[[cx-30+i*8.6,H-13],[cx-30+i*8.6,H-24]],CO,1.1));A.wire([[cx,10],[cx,-2],[cx+76,-2]],10,STL);half(A,cx,12,H+28,H+38,STD);A.wire([[cx,H+74],[cx,H+38]],11,STL);arrow(A,[[cx,H+72],[cx,H+4]],CO,2.2);arrow(A,[[cx+18,-2],[cx+76,-2]],CO,2.2);
+ A.call(A.F('L',cx,H+50),'유입수','배기에서 되찾은 물에는 이온이 녹아 있음');A.call(A.F('L',cx-26,H-10),'분배관','물을 통 넓이에 고르게 뿌림');A.call(A.F('L',cx-22,72),'수지 알갱이','녹은 이온을 붙잡고 깨끗한 물만 보냄');A.call(A.F('L',cx+30,46),'양이온 · 음이온 수지','두 가지를 함께 씀. 안전 문서에 나옴');A.call(A.F('L',cx-38,17),'여과망','수지가 물에 쓸려 가지 않게 막음');A.call(A.F('L',cx+60,-2),'정제수','전기가 거의 안 통해 스택을 식힐 수 있음');A.call(A.F('L',cx+49,92),'용기','수지는 다 쓰면 바꿈. 소재는 확인 못 함');});
+
+detail('drum',A=>{const W=236,D=80;A.strata(0,W,0,D,[[0,8,W0.base]]);A.zmin=0;
+ const cap=(u0,u1,zc,r)=>{const e=r*.55;return range(13,i=>{const a=(-90+i*15)*RD;return[u1-e+e*Math.cos(a),zc+r*Math.sin(a)];}).concat(range(13,i=>{const a=(90+i*15)*RD;return[u0+e+e*Math.cos(a),zc+r*Math.sin(a)];}));};
+ /* 받침 틀 */
+ [[24,30],[206,212]].forEach(([a,b])=>LF(A,a,b,8,112,'#6a7178'));LF(A,18,218,106,112,'#6a7178');
+ /* 드럼: 길이 방향으로 가른 모습 */
+ [60,172].forEach(u=>LF(A,u-6,u+6,112,122,'#7b8a91'));halfX(A,26,210,152,38,'#8fa6ae',20.9);LP(A,cap(26,210,152,38),'#8fa6ae');LP(A,cap(31,205,152,33),'#eef3f5');LP(A,cap(31,205,152,33),'url(#gC)',NO);
+ LP(A,cap(31,205,152,33).map(([u,z])=>[u,Math.min(z,150)]),WA);A.dots('L',40,196,124,148,60,1.3,'#eef7fb',5);A.poly([A.F('L',32,150),A.F('L',204,150)],'none',{stroke:'#fff','stroke-width':1.6});A.dots('L',44,192,153,166,34,1.5,'#ffffff',9);
+ LF(A,76,79,140,178,STD);LF(A,150,190,170,173,STD);range(8).forEach(i=>LF(A,152+i*5,154+i*5,173,179,STD));
+ /* 관 */
+ A.wire([[-26,166],[56,166]],11,'#a9b4ba');arrow(A,[[-24,166],[58,166]],HO,2.2);A.wire([[170,184],[170,220],[236,220]],10,'#c3cbce');arrow(A,[[170,184],[170,220],[238,220]],HO,2.2);
+ A.wire([[100,118],[100,44],[132,44]],12,'#76909a');arrow(A,[[100,122],[100,60]],CO,2.2);
+ /* 펌프: 날개바퀴를 가른 모습 */
+ cir(A,150,40,25,'#76909a');cir(A,150,40,20,WA);range(6).forEach(i=>{const a=i*60*RD;A.poly(range(6,k=>{const t=k/5,g=5+t*11,b=a+t*.9;return A.F('L',150+g*Math.cos(b),40+g*Math.sin(b));}).concat(range(6,k=>{const t=1-k/5,g=5+t*11,b=a+t*.9+.16;return A.F('L',150+g*Math.cos(b),40+g*Math.sin(b));})),'#5b6b73');});cir(A,150,40,5,STL);
+ A.wire([[168,54],[190,54],[190,92],[W+20,92]],11,'#76909a');arrow(A,[[196,92],[W+20,92]],CO,2.2);
+ /* 고온열 교환기: 얇은 판 사이로 두 물이 번갈아 지난다 */
+ LF(A,38,42,14,92,STL);LF(A,86,90,14,92,STL);range(11).forEach(i=>{LF(A,42+i*4,45+i*4,16,90,i%2?'#e9b3a0':'#a9cfe4');LF(A,45+i*4,46+i*4,16,90,'#7f878e',NO);});A.wire([[64,120],[64,94]],7,'#a9b4ba');A.wire([[-24,28],[38,28]],7,STL);arrow(A,[[-22,28],[36,28]],CO,2);A.wire([[-24,78],[38,78]],7,STL);arrow(A,[[36,78],[-22,78]],HO,2);
+ A.call(A.F('L',16,166),'스택 환수 (물과 증기)','냉각판 192장에서 모여 옴');A.call(A.F('L',222,220),'개질기 공급 증기','천연가스와 만나 수소가 됨');A.call(A.F('L',120,134),'물','증기를 떼고 남아 아래로 가라앉음');A.call(A.F('L',186,162),'증기','위에 모임. 약 177℃로 표시된 관으로 나감');A.call(A.F('L',150,24),'순환 펌프','물을 다시 스택으로 돌림');A.call(A.F('L',212,92),'스택 공급수','냉각판의 관으로 나뉘어 들어감');A.call(A.F('L',64,52),'고온열 교환기','최대 121℃ 온수를 만듦. 60℃용도 같은 꼴 (대표 배치)');});
+
+/* 구역과 공기 길: 전기 쪽 끝에서 본 모습처럼 왼쪽이 스택, 오른쪽이 후드.
+   칸막이는 전력 변환부 위에서 후드 쪽으로 한 번 꺾인다. 그래서 송풍기의 날개는 연료 구역에, 모터는 벽 너머 모터 구역에 든다 (US9444110) */
+detail('zone',A=>{const W=246,D=70,H=196,Q=112,R=152,Z=101,C='#c6cbce',F='#efe3bd',AX=133;A.zmin=0;
+ A.strata(0,230,0,D,[[0,18,W0.base]]);[[0,10],[110,120],[220,230]].forEach(([a,b])=>{LF(A,a,b,1,17,'#3f454b');LF(A,a+2.4,b-2.4,3.4,14.6,'#dfe3e6');});LF(A,0,230,16,18,'#aeb4b9');
+ LP(A,[[8,18],[Q,18],[Q,Z],[R,Z],[R,H],[13,H],[8,H-3]],'#f2ebe6',NO);LP(A,[[Q,18],[222,18],[222,H],[R,H],[R,Z],[Q,Z]],'#e9f1f6',NO);
+ /* 스택: 덮개, 앞뒤의 연료 매니폴드, 셀. 공기 매니폴드는 이 면의 앞과 뒤에 있다 */
+ [26,80].forEach(u=>LF(A,u,u+6,18,36,W0.brace));LF(A,16,96,36,150,'#bcc1c4');LF(A,21,91,41,145,'#e6eaec');LF(A,38,74,48,136,GPD);range(20).forEach(i=>LF(A,38,74,49+i*4.35,50.9+i*4.35,CP,NO));[[42.6,48],[136,141.4]].forEach(([a,b])=>LF(A,35,77,a,b,'#c0c7c4'));[[25,36],[76,87]].forEach(([a,b])=>LF(A,a,b,48,136,F));
+ /* 굵은 관 둘: 왼쪽은 연료, 오른쪽은 공기 */
+ A.wire([[72,164],[72,146]],8,'#eceded');[[38,F],[72,'#d9e8f3']].forEach(([u,c])=>{cir(A,u,173,9.4,'#eceded');cir(A,u,173,6.8,c);});
+ /* 전력 변환부 */
+ LF(A,122,214,22,94,'#c9ced1');LF(A,126,210,26,90,'#eef0f1');range(3).forEach(k=>{LF(A,131,162,29+k*20,45+k*20,'#8e979e');LF(A,165,169,29+k*20,45+k*20,MAT.copper);LF(A,174,190,31+k*20,43+k*20,'#5f7284');});LF(A,197,204,31,85,'#2f7550');
+ /* 칸막이: 한 번 꺾인다 */
+ LP(A,[[Q,18],[Q+3,18],[Q+3,Z-3],[R+3,Z-3],[R+3,H],[R,H],[R,Z],[Q,Z]],C);
+ /* 송풍기: 날개집을 축을 따라 가른 모습. 공기는 왼쪽 입으로 들어와 날개에 밀려 위로 나간다 */
+ A.wire([[136,158],[136,174],[84,174]],10,'#a4acb2');LP(A,[[122,104],[147,104],[147,162],[122,162]],'#a4acb2');LF(A,124.6,144.4,106.6,159.4,'#dfe8ee');LF(A,131.4,140.6,158.6,163,'#dfe8ee',NO);LF(A,121.4,125,AX-11,AX+11,'#f2ebe6',NO);
+ [1,-1].forEach(s=>LP(A,[[113,AX+18*s],[115.4,AX+20*s],[125,AX+12.6*s],[125,AX+10.4*s]],'#8c949b'));
+ [1,-1].forEach(s=>{LP(A,[[127.4,AX+11*s],[139,AX+11*s],[139,AX+23*s],[130.4,AX+23*s]],'#6d777f');range(3).forEach(i=>A.poly([A.F('L',129.8+i*3,AX+11.6*s),A.F('L',131.8+i*2.6,AX+22.4*s)],'none',{stroke:'#b9c3ca','stroke-width':1}));});
+ LF(A,139,141.6,AX-23.6,AX+23.6,STD);LP(A,[[127.6,AX],[131,AX+4.6],[139,AX+6.4],[139,AX-6.4],[131,AX-4.6]],'#8c949b');LF(A,141,190,AX-2,AX+2,STL);LF(A,149.6,157.4,AX-6.4,AX+6.4,STD);
+ /* 모터: 구리를 감은 고정자 사이에서 회전자가 돈다 */
+ [164,180].forEach(u=>LF(A,u,u+4,94,AX-16,W0.brace));LF(A,160,188,AX-16,AX+16,'#7d868d');range(8).forEach(i=>[[16,18.6],[-18.6,-16]].forEach(([a,b])=>LF(A,161+i*3.4,162.8+i*3.4,AX+a,AX+b,'#69727a')));LF(A,163,185,AX-13,AX+13,'#2f3439');[[-12,-6],[6,12]].forEach(([a,b])=>LF(A,165,183,AX+a,AX+b,MAT.copper));LF(A,165,183,AX-4.6,AX+4.6,'#aab2b8');LF(A,160,191,AX-2,AX+2,STL);
+ /* 환기 팬: 벽의 흡기구 바로 안쪽에 붙은 상자 */
+ LF(A,200,222,112,156,'#bcc3c7');LF(A,203,222,115,153,'#f5f7f8');LP(A,[[208,117],[214,119],[212,134],[214,149],[208,151],[210,134]],'#8b949b');cir(A,211,134,4,'#5d666d');LF(A,197.4,200,113,155,MAT.brass);
+ /* 바깥 벽과 흡기구, 후드, 지붕 */
+ LF(A,0,8,18,50,'#d3d7d9');LP(A,[[0,88],[8,88],[8,H-3],[0,H-8]],'#d3d7d9');range(6).forEach(i=>LF(A,1,7,52+i*6,55.4+i*6,'#9aa2a8'));LF(A,222,230,18,112,'#d3d7d9');LF(A,222,230,156,H,'#d3d7d9');range(6).forEach(i=>LF(A,223,229,114+i*7,117.6+i*7,'#9aa2a8'));
+ ext(A,[[230,104],[250,122],[250,150],[244,166],[230,166],[230,162],[242,162],[246.4,149],[246.4,124],[230,109]],D,'#eceded');
+ ext(A,[[-6,H-14],[-6,H-6],[2,H+4],[12,H+6],[234,H+6],[234,H],[13,H],[5,H-1],[0,H-8],[0,H-14]],D,'#e7e9e9');
+ /* 공기 길: 들어온 공기가 스택 밑을 지나 데워지며 올라와 송풍기로 든다 */
+ arrow(A,[[-30,69],[12,69],[12,27],[58,27]],CO,2.2);arrow(A,[[66,27],[104,27],[104,AX],[123,AX]],HO,2.2);arrow(A,[[136,162],[136,174],[86,174]],CO,2.2);arrow(A,[[72,167],[72,143]],CO,2.2);
+ cir(A,106,174,7.6,STD);cir(A,106,174,5.2,'#33424f');
+ arrow(A,[[239,84],[239,134],[218,134]],CO,2.2);arrow(A,[[195,146],[191,164],[164,164]],CO,2.2);arrow(A,[[218,108],[218,58]],CO,2.2);
+ A.call(A.F('L',240,166),'흡기 후드','빗물은 막고 바깥 공기만 들임');A.call(A.F('L',211,147),'환기 팬','공기를 밀어 넣어 압력을 높임');A.call(A.F('L',176,AX-9),'송풍기 모터','불꽃이 튈 수 있어 벽 너머에 둠 (옆으로 돌려 그림)');A.call(A.F('L',206,178),'모터 구역','전력 변환부 같은 전기 부품을 모아 둔 칸');A.call(A.F('L',Q+1.5,62),'칸막이','새어 나온 연료가 넘어가지 못하게 함');A.call(A.F('L',140.3,AX-20),'공정 공기 송풍기','스택 둘레의 공기를 빨아 셀과 버너로 보냄');A.call(A.F('L',110.4,178.2),'버너 공기 분기관','뒤로 뻗어 개질기의 버너까지 이어짐');A.call(A.F('L',56,100),'셀 스택','조금 샌 연료가 둘레의 공기에 섞임');A.call(A.F('L',4,60),'연료 구역 공기 입구','바깥 공기로 샌 연료를 묽게 함 (자리는 대표 배치)');});
+
+/* 전력 변환부: 앞에서 자른 함. 오른쪽 옆면은 제어반, 그 앞은 끝벽 바깥의 차단 스위치. 배치는 큰 그림과 같다 */
+detail('inv',A=>{const W=204,D=86,H=176,cu=MAT.copper,U=[12,75,138];
+ A.strata(0,W,0,D,[[0,H,'#c9ced1']]);LF(A,5,W-5,5,H-5,'#eef0f1');
+ /* 제어반: 표시창과 붉은 단추 셋, 기판과 칩 12개. 큰 그림과 같은 자리 */
+ RF(A,8,34,92,166,'#dfe2e3');RF(A,11,31,124,160,'#2f3439');RF(A,13,29,129,152,'#9fc3d6');[16,21,26].forEach(u=>{cirR(A,u,112,2.6,'#8c949b');cirR(A,u,112,1.9,MAT.red);});
+ RF(A,38,78,92,166,'#aab1b6');RF(A,41,75,96,162,'#2f7550');range(4).forEach(k=>range(3).forEach(m=>{const u=43.5+k*7.8,z=101+m*19.5;RF(A,u,u+5.6,z,z+13,'#23282d');[2.6,6.5,10.4].forEach(d=>{RF(A,u-1,u,z+d-.6,z+d+.6,'#c9ced1',NO);RF(A,u+5.6,u+6.6,z+d-.6,z+d+.6,'#c9ced1',NO);});}));[[42.6,97.8],[73.4,97.8],[42.6,160.2],[73.4,160.2]].forEach(([u,z])=>cirR(A,u,z,1,'#dfe3e6'));
+ /* 직류 모선 두 판과 사이의 절연판 */
+ [[164,168,cu],[160,164,CREAM],[156,160,'#b98a63']].forEach(([a,b,c])=>LF(A,-22,196,a,b,c));LF(A,-3,3,152,172,'#5c656c');
+ U.forEach((u,i)=>{
+  /* 커패시터: 첫 칸은 자른 모습 */
+  range(4).forEach(k=>{const a=u+2+k*13.6,b=a+11.4;LF(A,a,b,128,151,i?'#5f7284':'#d8cdb0');if(!i)range(6).forEach(j=>LF(A,a+1.1+j*1.7,a+1.7+j*1.7,129.4,149.6,'#8a7a58',NO));else LP(A,[[a,128],[b,128],[b,151],[a,151]],'url(#gC)',NO);LF(A,a,b,150,152,'#aeb6bc');LF(A,a+2,a+4,152,k%2?160:156,cu);LF(A,a+7.4,a+9.4,152,k%2?156:160,cu);});
+  LF(A,u+4,u+52,122,125,cu);[u+10,u+46].forEach(x=>LF(A,x-1.6,x+1.6,125,128,cu));
+  /* 모듈: 방열판과 스위치 세 줄 */
+  LF(A,u,u+56,58,122,'#8e979e');range(9).forEach(j=>[[u+1.2,u+6.4],[u+49.6,u+54.8]].forEach(([a,b])=>LF(A,a,b,60.4+j*6.8,63.6+j*6.8,'#c9d0d4',NO)));
+  range(3).forEach(k=>{const z=61+k*20;LF(A,u+8.6,u+47.4,z,z+17.6,'#3f454b');if(i||k!==1)[[u+11.4,u+26],[u+30,u+44.6]].forEach(([a,b])=>{LF(A,a,b,z+3.4,z+14.2,cu);cir(A,(a+b)/2,z+8.8,2.2,'#dfe3e6');});
+   else{/* 자른 모듈: 구리 바닥, 세라믹, 구리, 칩, 도선 */LF(A,u+10.4,u+45.6,z+2,z+15.8,'#ece6d2');LF(A,u+10.4,u+45.6,z+2,z+5,'#c08a52');LF(A,u+11.6,u+44.4,z+5,z+6.8,'#f4f4ef');[[u+12.6,u+26],[u+30,u+43.4]].forEach(([a,b])=>{LF(A,a,b,z+6.8,z+8.4,cu);LF(A,a+1.6,a+5.6,z+8.4,z+10,'#7e8694');LF(A,a+7.4,a+11.4,z+8.4,z+10,'#7e8694');A.poly(range(9,j=>A.F('L',a+3.6+j*.72,z+10+3.4*Math.sin(j/8*Math.PI))),'none',{stroke:'#8d949b','stroke-width':.9});});}});
+  /* 필터 코일: 철심과 두 창에 감긴 구리 */
+  LF(A,u+28-1.6,u+28+1.6,46,58,cu);LF(A,u+8,u+48,23,49,'#8c949b');range(9).forEach(j=>LF(A,u+8,u+48,24+j*2.9,24.5+j*2.9,'#7a838a',NO));[[u+13,u+23],[u+33,u+43]].forEach(([a,b])=>{LF(A,a,b,27.4,44.6,'#f0ead6');range(2).forEach(x=>range(4).forEach(z=>cir(A,a+2.6+x*4.8,29.8+z*4.2,1.9,cu,{'stroke-width':.3})));});
+  LF(A,u+28-1.4,u+28+1.4,[17.4,13,8.6][i],23,cu);});
+ /* 세 갈래 교류 막대가 차단 스위치로 */
+ [17.4,13,8.6].forEach(z=>LF(A,U[0]+26,W+4,z-1.3,z+1.3,cu));LF(A,W-6,W+1,5,21,'#5c656c');
+ const s0=W+16,s1=W+60,SY0=D-36;A.strata(s0,s1,SY0,D,[[0,98,'#c4cace']]);LF(A,s0+2.4,s1-2.4,2.4,95.6,'#f1f3f3');[17.4,13,8.6].forEach((z,k)=>{LF(A,W+1,s0+10+k*12+1.3,z-1.3,z+1.3,cu);});
+ range(3).forEach(k=>{const u=s0+10+k*12,z=[17.4,13,8.6][k];LF(A,u-1.3,u+1.3,z-1.3,36,cu);LF(A,u-3.4,u+3.4,33,41,MAT.dark);LF(A,u-1.5,u+1.5,38,70,'#d08a56');cir(A,u,39,2,STL);range(5).forEach(j=>LF(A,u-4.2,u+4.2,63+j*3.4,64.1+j*3.4,'#aab2b8'));LF(A,u-3.2,u-1.5,62,80,cu);LF(A,u+1.5,u+3.2,62,80,cu);LF(A,u-1.3,u+1.3,79,95.6,cu);});
+ LF(A,s0+5,s1-5,51,55.4,'#3b3b3e');{const RX2=(y0,y1,z0,z1,c)=>A.poly([[y0,z0],[y1,z0],[y1,z1],[y0,z1]].map(([y,z])=>A.Q(s1,y,z)),c);RX2(SY0+4,D-4,6,92,'#d4d9dc');RX2(SY0+9,SY0+27,70,82,'#eef0f0');RX2(SY0+13,SY0+23,30,62,'#b9c0c4');A.box(s1,s1+5,SY0+15.5,SY0+20.5,36,58,MAT.dark);}
+ arrow(A,[[-44,162],[-24,162]],'#2c3036',2.4);arrow(A,[[s0+22,98],[s0+22,118]],'#2c3036',2.4);
+ A.call(A.F('L',-12,166),'직류 입구','스택 4개를 직렬로 이은 850~1,150V');A.call(A.F('L',U[0]+8,140),'커패시터','스위치가 켜고 꺼질 때의 출렁임을 받아 냄');A.call(A.F('L',U[0]+19.4,90.2),'스위치 모듈','빠르게 켜고 꺼 교류의 모양을 만듦 (속은 대표 배치)');A.call(A.F('L',U[0]+3.8,75.6),'방열판','스위치에서 나는 열을 빼냄');A.call(A.F('L',U[0]+17,34),'필터 코일','톱니 모양을 매끈하게 다듬음 (대표 배치)');A.call(A.F('R',58,117.4),'제어반','스위치를 켜고 끄는 때를 정함');A.call(A.F('L',U[2]+44,13),'3상 교류 출력','세 갈래가 각각 한 줄씩 나감');A.call(A.F('L',s0+22,60),'계통 차단 스위치','건물의 480V 전력망과 잇고 끊음');});
+
+detail('condx',A=>{const W=216,D=86,H=108,WL='#aebac1';A.zmin=-22;
+ halfX(A,-38,2,67,21,W0.duct);LF(A,-38,0,46,88,W0.duct);LF(A,-38,0,49.5,84.5,'#ecdad2');A.dots('L',-36,-2,51,83,24,1.1,'#8fb6cc',37);A.strata(0,W,0,D,[[0,H,WL]]);LF(A,0,5,49.5,84.5,'#ecdad2');range(14).forEach(i=>RF(A,6+i*5.7,7+i*5.7,9,H-9,'#7f8c94',NO));LF(A,5,W-5,5,H-5,'#e6ecef');LF(A,5,56,5,H-5,'#e9dcd6');LP(A,[[5,5],[W-5,5],[W-5,H-5],[5,H-5]],'url(#gC)',NO);LF(A,0,5.4,50,84,'#ecdad2',NO);
+ /* 찬 코일: 핀 사이로 글리콜 관이 네 줄 지난다 */
+ LF(A,54,58,26,H-5,STD);LF(A,150,154,26,H-5,STD);LF(A,58,150,28,100,'#f1f5f7');range(31).forEach(i=>LF(A,58.6+i*3,59.8+i*3,28,100,i<12?'#c9bdb8':'#b3c0c8',NO));
+ range(4).forEach(k=>range(6).forEach(j=>pipeC(A,66+j*14+(k%2)*7,37+k*17.6,5,STL,GLY)));
+ A.dots('L',60,148,30,98,64,1.25,'#4d9ccb',31);A.dots('L',62,146,15,27,16,1.5,'#4d9ccb',33);
+ /* 물받이: 가운데로 기울고 관으로 빠진다 */
+ LP(A,[[48,24],[48,20],[100,8],[108,8],[160,20],[160,24],[157,24],[157,22.4],[107,11],[101,11],[51,22.4],[51,24]],'#7f8a91');LP(A,[[82,15.4],[126,15.4],[107,11],[101,11]],WA);
+ A.wire([[104,9],[104,-14],[24,-14]],8,STL);arrow(A,[[104,4],[104,-14],[18,-14]],CO,2.2);
+ /* 배기가 들어오는 관과 나가는 배기구 */
+ A.dots('L',6,54,40,92,34,1.1,'#8fb6cc',35);
+ A.box(168,210,24,D,H,H+34,'#eceded');LF(A,171,207,H-6,H+34,'#eef2f4');LP(A,[[171,H-6],[207,H-6],[207,H+34],[171,H+34]],'url(#gC)',NO);[[172,28],[204,28],[172,D-4],[204,D-4]].forEach(([x,y])=>A.box(x,x+3,y,y+3,H+34,H+42,STD));A.box(160,218,16,D+6,H+42,H+50,'#eceded');
+ arrow(A,[[-60,67],[-6,67],[36,67]],HO,2.4);arrow(A,[[70,64],[138,64]],'#c9764f',2);arrow(A,[[164,64],[189,64],[189,H+26]],CO,2.4);arrow(A,[[207,H+38],[234,H+38]],CO,2.2);
+ A.call(A.F('L',-20,76),'습윤 배기','스택과 버너에서 나옴. 수증기가 섞임');A.call(A.F('L',74,46),'냉각 핀','얇은 판을 촘촘히 세워 닿는 넓이를 늘림');A.call(A.F('L',87,89.8),'글리콜 관','냉각 모듈이 식힌 프로필렌글리콜(부동액)이 지남');A.call(A.F('L',101,13.2),'응축수','식은 배기에서 물방울이 맺혀 떨어짐');A.call(A.F('L',56,20.6),'응축수 받이','기울여서 가운데로 모음');A.call(A.F('L',92,-14),'회수된 물','외기 30℃까지 바깥 물이 필요 없음');A.call(A.F('L',198,64),'건조 배기','물을 떼어 낸 가스');A.call(A.F('L',182,H+46),'배기구','갓을 씌워 빗물을 막음');});
+
+/* 냉각 모듈: 앞쪽 팬 줄의 가운데를 지나는 면으로 잘랐다. 팬 6개 가운데 뒤 셋은 통째로, 앞 셋은 반만 보인다 */
+detail('fan',A=>{const W=240,D=88,c='#c2c8cc',b='#b3bac0',X=[40,120,200],Z=88;
+ A.strata(-12,W+14,-8,D,[[-9,0,MAT.concrete]]);A.dots('L',-10,W+12,-8,-1,50,1,'#bdb8ad',3);
+ [22,120,218].forEach(x=>{A.box(x-6,x+6,2,14,0,3,MAT.steelD);A.box(x-3,x+3,5,11,3,40,STL);});
+ A.strata(0,W,0,D,[[38,42,c],[42,82,b],[82,Z,c]]);LF(A,0,W,42,82,'#eaeff1');[[0,3],[W-3,W]].forEach(([u,v])=>LF(A,u,v,42,82,b));
+ /* 코일: 핀과 관 두 줄 */
+ LF(A,3,W-3,42,60,'#f1f5f7');range(77).forEach(i=>LF(A,4.4+i*3.02,5.7+i*3.02,42,60,'#a7b1b8',NO));LF(A,3,W-3,60,62,c);range(2).forEach(k=>range(14).forEach(j=>pipeC(A,13+j*16+(k%2)*8,46.8+k*8.6,3.5,STL,GLY)));
+ RF(A,3,D-3,42,60,'#98a2a9');range(27).forEach(i=>RF(A,4+i*3,5+i*3,42,60,'#6f7a82',NO));RF(A,3,D-3,64,80,'#a5adb3',NO);
+ /* 뒤쪽 팬 셋 */
+ X.forEach(x=>{A.cyl(x,30,Z,Z+5,25,'#b7bec3');A.disk(x,30,Z+5,22.6,'#4b5259');range(7).forEach(i=>{const a=i*360/7*RD,g=(r,t)=>[x+r*Math.cos(a+t),30+r*Math.sin(a+t)];A.top([g(5,-.4),g(21,-.05),g(21.4,.42),g(5,.5)],Z+5,'#9aa3a9',{'stroke-width':.3});});A.disk(x,30,Z+5.4,5,'#7d868d');[11,17,22].forEach(r=>A.disk(x,30,Z+6,r,'none',false,{stroke:'#dfe3e6','stroke-width':.7}));[0,45,90,135].forEach(a=>A.poly([A.Q(x-24*Math.cos(a*RD),30-24*Math.sin(a*RD),Z+6),A.Q(x+24*Math.cos(a*RD),30+24*Math.sin(a*RD),Z+6)],'none',{stroke:'#dfe3e6','stroke-width':.7}));});
+ /* 앞쪽 팬 셋: 가운데를 자른 단면 */
+ X.forEach(x=>{A.disk(x,D,Z+5,25,'#b7bec3',true);A.disk(x,D,Z+5,22.6,'#4b5259',true);range(4).forEach(i=>{const a=(190+i*48)*RD,g=(r,t)=>[x+r*Math.cos(a+t),D+r*Math.sin(a+t)];A.top([g(5,-.3),g(21,-.05),g(21.4,.3),g(5,.4)],Z+5,'#9aa3a9',{'stroke-width':.3});});
+  LF(A,x-22.6,x+22.6,82,Z,'#eaeff1',NO);[[x-25,x-22.6],[x+22.6,x+25]].forEach(([u,v])=>LF(A,u,v,80,Z+5,'#b7bec3'));LP(A,[[x-21,Z-2.4],[x-5,Z+1.4],[x-5,Z+3.4],[x-21,Z+.2]],'#9aa3a9');LP(A,[[x+5,Z-1.4],[x+21,Z+1.6],[x+21,Z+3.8],[x+5,Z+.8]],'#9aa3a9');LF(A,x-5,x+5,Z-3,Z+4.4,'#7d868d');LF(A,x-6.4,x+6.4,67,Z-3,'#69727a');range(4).forEach(j=>LF(A,x-6.4,x+6.4,69+j*4,70+j*4,'#8a939a',NO));LF(A,x-22.6,x-6.4,70,72.4,STD);LF(A,x+6.4,x+22.6,70,72.4,STD);
+  arrow(A,[[x,6],[x,36]],CO,2.4);[-14,14].forEach(d=>arrow(A,[[x+d,Z+10],[x+d,Z+36]],HO,2.4));});
+ /* 옆의 모으는 관: 하나로 들어가고 하나로 나온다 */
+ [[72,'#c98f7d',22],[50,GLY,58]].forEach(([z,k,y])=>{const P=(a,b)=>A.Q(W+7,a,b),L=(q,w,col)=>A.poly(q.concat(q.slice(1,-1).reverse()),'none',{stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'});const q=[P(4,z),P(D-4,z)],d=[P(y,z),P(y,3)];[q,d].forEach(r=>{L(r,8.6,'#5c656c');L(r,7.4,STL);L(r,2.4,'#eef1f3');});});
+ A.call(A.F('L',X[0],Z+1),'냉각 팬','여섯 개가 바람을 위로 뽑아 올림');A.call(A.F('L',X[0]+2,76),'팬 모터','날개 바로 밑에 매달림 (대표 배치)');A.call(A.F('L',80,72),'공기실 (플레넘)','코일을 지난 바람을 팬으로 이끎');A.call(A.F('L',29,46.8),'글리콜 관','본체의 남는 열을 실은 프로필렌글리콜(부동액)이 지남');A.call(A.F('L',92.8,51),'핀','얇은 판이 열을 바람에 넘김');A.call(A.F('L',X[2],20),'유입 공기','아래에서 빨아들임');A.call(A.F('L',X[2]+14,Z+22),'배출 공기','쓰지 않는 열을 하늘로 버림');A.call(A.Q(W+7,70,50),'집합관 (헤더)','본체와 잇는 두 줄. 부동액이 오감');});
+
+/* 앞쪽 귀퉁이를 자른 모습. 기둥은 짧게 줄여 그렸다 */
+detail('base',A=>{const W=206,D=92,FR=W0.base,BR=W0.brace,R0=172;
+ A.strata(0,W,0,D,[[0,30,MAT.concrete]]);const q=rng(5);range(70).forEach(()=>cir(A,3+q()*(W-6),3+q()*24,1+q()*2.2,['#c9c4b8','#bdb7aa','#e6e2da'][Math.floor(q()*3)],{'stroke-width':.25}));A.dots('R',3,D-3,3,27,34,1.6,'#bdb7aa',9);
+ /* 고정 고리와 앵커 볼트. 보의 바깥에 있어 먼저 그린다 */
+ ext(A,[[34,30],[78,30],[78,63],[73,63],[73,36],[34,36]],40,STL);LP(A,[[73,57],[73,36],[62,36]],'#a4acb2');
+ LF(A,54,58,5,38,'#9aa2a9');range(9).forEach(i=>LF(A,53,59,6.4+i*2.6,7.6+i*2.6,'#5f676e',NO));LF(A,48.6,63.4,36,38.6,'#7d868d');LF(A,50,62,38.6,45.6,'#8c949b');[53.4,58.2].forEach(u=>LF(A,u,u+.5,38.6,45.6,'#5f676e',NO));LF(A,54,58,45.6,53,STL);
+ /* 바닥틀: 뒤의 가로보, 바깥 ㄷ자 보, 바닥판 */
+ A.box(84,W,30,35,30,68,'#5a6067');A.box(150,155,35,D,30,68,'#5a6067');ext(A,[[78,30],[98,30],[98,35],[83,35],[83,64],[98,64],[98,69],[78,69]],D,FR);LF(A,150,155,30,68,'#6d757c');LF(A,146,159,30,33,'#6d757c');LF(A,146,159,65,68,'#6d757c');
+ A.strata(83,W,0,D,[[69,73,'#aeb4b9']]);range(5).forEach(i=>range(3).forEach(j=>A.top([[112+i*20,14+j*28],[122+i*20,18+j*28],[121+i*20,20+j*28],[111+i*20,16+j*28]],73,'#969da3',NO)));
+ /* 고리와 보를 꿰는 볼트 */
+ [57,45].forEach(z=>{LF(A,69,73,z-3.4,z+3.4,'#8c949b');LF(A,73,83,z-1.5,z+1.5,'#dfe3e6');LF(A,83,87,z-3.4,z+3.4,'#8c949b');LF(A,87,90.4,z-1.5,z+1.5,STL);});
+ /* 뒤쪽 벽, 모서리 기둥, 바깥 벽판 */
+ atY(A,3,()=>{LF(A,83,W,73,R0,'#dfe3e5');[118,156,194].forEach(u=>LF(A,u,u+2,73,R0,'#c0c5c8'));});ext(A,[[78,69],[82,69],[82,R0],[78,R0]],D,'#d3d7d9');
+ ext(A,[[88,73],[106,73],[106,R0],[88,R0]],18,BR);LF(A,91.4,102.6,73,R0,'#23272b');LF(A,82,88,150,154,STD);LF(A,82,88,92,96,STD);[152,94].forEach(z=>{LF(A,75.6,78,z-3,z+3,STD);LF(A,73.6,75.6,z-1.8,z+1.8,STL);});
+ /* 지붕판과 들고리 */
+ A.strata(74,W,0,D,[[R0,R0+9,'#e7e9e9']]);LF(A,82,W,R0+2,R0+7,'#cdd2d4');A.box(84,112,D-34,D-6,R0+9,R0+12,'#c3c8cb');[[88,D-30],[108,D-30],[88,D-10],[108,D-10]].forEach(([x,y])=>{A.cyl(x,y,R0+12,R0+15,3,STD);A.cyl(x,y,R0+15,R0+17,1.6,STL);});
+ A.box(95,101,D-31,D-9,R0+12,R0+26,MAT.steelD);{const y=D-20,z=R0+26,f=range(13,i=>{const a=i*15*RD;return[y+11*Math.cos(a),z+11*Math.sin(a)];}),P=x=>f.map(([v,w])=>A.Q(x,v,w));A.poly(hull(P(95).concat(P(101))),shade(MAT.steelD,.98));A.poly(P(101),shade(MAT.steelD,.84));A.poly(ringP(y,z,5.4,24).map(([v,w])=>A.Q(101,v,w)),'#2a2d31');}
+ arr3(A,[[98,D-20,R0+40],[98,D-20,R0+66]],HO,2.6);
+ arrow(A,[[97,164],[97,84]],HO,2.2);
+ A.call(A.Q(101,D-13,R0+20),'인양 고리','네 곳. 27.2t을 나눠 매달아 옮김');A.call(A.F('L',160,R0+4.6),'지붕판','속은 대표 배치. 소재는 확인 못 함');A.call(A.F('L',104.4,120),'모서리 기둥','매다는 힘을 바닥틀까지 내림 (짧게 그림)');A.call(A.F('L',80,132),'벽판','볼트로 붙인 바깥 판 (대표 배치)');A.call(A.Q(W,32.5,50),'바닥틀','장치를 모두 얹음. 보를 격자로 짬');A.call(A.F('R',46,13),'콘크리트 바닥','현장에서 미리 굳혀 두는 자리');A.call(A.F('L',42,33),'고정 고리','네 곳에서 바닥틀을 바닥에 붙듦');A.call(A.F('L',56,9),'앵커 볼트','콘크리트에 박아 바람과 지진에 버팀');});
+
+/* 연료가 지나는 길: 통의 차례는 큰 그림의 왼쪽에서 오른쪽과 같다 */
+detail('gas',A=>{const W=270,D=62,P='#b9a58d',MA='#eceded';A.strata(0,W,0,D,[[-10,0,W0.base]]);[[14,74],[92,148],[160,188]].forEach(([a,b])=>[a+4,b-8].forEach(u=>LF(A,u,u+4,0,34,W0.brace)));
+ /* 개질기 */
+ half(A,44,31,34,122,'#cdd2d5',{face:'#cdd2d5'});LF(A,16,72,37,119,CREAM);hollow(A,20,68,40,116,'#f6d9c6');LF(A,20,68,40,78,'#d9d0bb');[28,44,60].forEach(x=>{LF(A,x-4.6,x+4.6,36,90,'#c9ced3');A.circ('L',x,90,4.6,3.6,'#c9ced3');LF(A,x-3.4,x-1.6,40,88,'#7c7366',NO);LF(A,x+1.6,x+3.4,40,88,'#7c7366',NO);LF(A,x-1.4,x+1.4,36,90,'#f0e2da',NO);});half(A,44,34,122,126,'#c3c8cd');[34,44,54].forEach(x=>{LF(A,x-1.2,x+1.2,110,122,MAT.copper);LP(A,[[x-1.4,110],[x-3,104],[x,95],[x+3,104],[x+1.4,110]],'#f08a4a',NO);});half(A,44,15,126,136,'#b7bdc2');
+ /* 탈황 · 전환 통 */
+ half(A,120,28,34,106,'#eceded');LF(A,95,145,37,103,CREAM);LF(A,98,142,40,100,'#e6eaec');[[98,108],[132,142]].forEach(([a,b],j)=>{LF(A,a,b,46,86,'#8d7767');beads(A,a,b,46,86,2.3,['#8a7466','#a08a7a','#6f5c50'],7+j,NO);});[[108,110],[130,132]].forEach(([a,b])=>LF(A,a,b,40,97,STL));LF(A,110,130,46,68,'#dedccf');beads(A,110,130,46,68,2.4,['#e3e1d6','#d1cfc1','#f0eee6'],17,NO);LF(A,110,130,70,88,'#879297');beads(A,110,130,70,88,2.4,['#7f8a8f','#98a3a8','#6c777c'],15,NO);half(A,120,30,106,110,'#c3c8cd');
+ /* 세정탑과 물통 */
+ LF(A,158,190,6,34,'#c3c9cd');LF(A,160,188,8,24,WA);half(A,174,10,34,100,'#b4bbc0');LF(A,166.4,181.6,36,98,'#edf2f4');LF(A,166.4,181.6,52,74,'#dfe5e7');{const q=rng(12);range(20).forEach(()=>{const u=169+q()*10,z=54+q()*18,a=q()*3.14;A.poly([A.F('L',u-2*Math.cos(a),z-2*Math.sin(a)),A.F('L',u+2*Math.cos(a),z+2*Math.sin(a))],'none',{stroke:'#8c98a0','stroke-width':1.6,'stroke-linecap':'round'});});}range(5).forEach(i=>A.poly([A.F('L',173+i*.5,84),A.F('L',168+i*3,76)],'none',{stroke:'#5aa3cf','stroke-width':.8,'stroke-dasharray':'2 1.5'}));LF(A,172,176,84,87,MAT.brass);
+ /* 셀 스택 넷: 맨 앞 것만 자른 모습 */
+ range(4).forEach(i=>{const x=204+i*16.4;A.box(x,x+13.4,D-40,D,4,96,'#bcc1c4');if(i===0){LF(A,x+1.6,x+11.8,7,93,'#e6eaec');LF(A,x+3,x+10.4,10,90,GPD);range(16).forEach(k=>LF(A,x+3,x+10.4,11+k*4.9,12.9+k*4.9,CP,NO));}});
+ /* 관 */
+ const go=(p,c,a)=>{A.wire(p,7,c);if(a!==0)arrow(A,p,a||FU,1.9);};
+ go([[214.4,96],[214.4,140],[44,140],[44,130]],MA);range(3).forEach(i=>A.wire([[230.8+i*16.4,96],[230.8+i*16.4,140],[214.4+i*16.4,140]],4.8,MA));
+ go([[120,162],[120,102]],P);go([[120,38],[120,16],[28,16],[28,34]],P);go([[60,34],[60,26],[84,26],[84,90],[101,90]],P,HO);go([[137,40],[137,26],[153,26],[153,46],[168,46]],P);
+ go([[174,98],[174,120],[204,120]],MA);A.wire([[204,120],[256,120]],5.6,MA);range(4).forEach(i=>{A.wire([[206.8+i*16.4,120],[206.8+i*16.4,96]],4.8,MA);arrow(A,[[206.8+i*16.4,118],[206.8+i*16.4,100]],FU,1.5);});
+ arr3(A,[[74,D+34,16],[74,D+5,16]],HO,2.4);
+ A.call(A.F('L',120,152),'천연가스','황이 조금 섞여 들어옴');A.call(A.F('L',104,60),'탈황 · 전환 통','황을 떼고, 돌아온 가스의 일산화탄소도 줄임');A.call(A.Q(74,D+20,16),'수증기','스택을 식힌 물에서 얻음');A.call(A.F('L',60,70),'개질기','650~700℃에서 수소로 바꿈 (특허)');A.call(A.F('L',177,42),'암모니아 세정탑','스택에 해로운 암모니아를 물로 씻음');A.call(A.F('L',192,120),'가스 주관','수소가 많은 가스를 스택 넷에 나눔');A.call(A.F('L',209.6,40.4),'셀 스택','수소를 쓰고 직류와 열을 냄');A.call(A.F('L',88,140),'잔여 수소','버너로 돌아가 개질기를 데움');});
+};
+</script>
+<script src="assets/diagram.js"></script>
+<!-- explorer --><script src="assets/explorer/pafc.js"></script><script src="assets/explorer/explorer.js"></script><script>if(!window.__ic)document.getElementById("xcss").remove()</script><!-- /explorer -->
+</body></html>
