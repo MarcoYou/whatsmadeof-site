@@ -34,6 +34,8 @@ function builder(bodies,part){
  let M=null,cur=null;
  const T=p=>M?[M[0]*p[0]+M[1]*p[1]+M[2]*p[2]+M[3],M[4]*p[0]+M[5]*p[1]+M[6]*p[2]+M[7],M[8]*p[0]+M[9]*p[1]+M[10]*p[2]+M[11]]:p,TN=n=>M?[M[0]*n[0]+M[1]*n[1]+M[2]*n[2],M[4]*n[0]+M[5]*n[1]+M[6]*n[2],M[8]*n[0]+M[9]*n[1]+M[10]*n[2]]:n;
  const mulM=(A,B)=>{if(!A)return B;const r=[];for(let i=0;i<3;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<3;k++)s+=A[i*4+k]*B[k*4+j];if(j===3)s+=A[i*4+3];r.push(s);}return r;};
+ /* 기울었는가: 모서리의 흰 빛은 똑바로 선 것에만 준다. 크기만 바꾼 것은 기운 것이 아니다 */
+ const tilt=()=>M&&M[10]/Math.hypot(M[2],M[6],M[10])<.999;
  const body=(convex,fn)=>{const old=cur;cur={part,convex,items:[]};fn();if(cur.items.length){box3(cur);bodies.push(cur);}cur=old;};
  /* 면 하나. hint = 바깥쪽 방향, e = 그릴 모서리(true 전부, 배열이면 모서리마다) */
  const face=(pts,hint,c,o)=>{o=o||{};let p=pts.map(T),n=newell(p);if(!n)return false;if(p.length>3&&!isConvex(p,n)){const h=hint||pts.reduce(()=>null,null),e=o.e===undefined||o.e===true?p.map(()=>true):o.e||p.map(()=>false);if(!seen(h&&dot3(n,TN(h))<0?mul3(n,-1):n)&&!o.two)return false;const gid=o.g?++GID:0,gb=o.g?boxOf(p):null;for(const[tri,ed]of ears(pts,p,n,e))face(tri,hint,c,Object.assign({},o,{e:ed,g:o.g,gid,gb}));return true;}let e=o.e===undefined?true:o.e;const h=hint&&TN(hint);if(h&&dot3(n,h)<0){p=p.slice().reverse();n=mul3(n,-1);if(Array.isArray(e)){const m=e.length;e=e.map((_,i)=>e[(2*m-2-i)%m]);}}
@@ -44,10 +46,12 @@ function builder(bodies,part){
   /* 이동·회전: 안에서 그린 것 전체에 걸린다 */
   move(d,fn){const k=M;M=mulM(M,[1,0,0,d[0],0,1,0,d[1],0,0,1,d[2]]);fn(B);M=k;},
   turn(ax,deg,c,fn){const k=M,a=deg*RD,s=Math.sin(a),q=Math.cos(a),R={x:[1,0,0,0,q,-s,0,s,q],y:[q,0,s,0,1,0,-s,0,q],z:[q,-s,0,s,q,0,0,0,1]}[ax],t=[0,1,2].map(i=>c[i]-(R[i*3]*c[0]+R[i*3+1]*c[1]+R[i*3+2]*c[2]));M=mulM(M,[R[0],R[1],R[2],t[0],R[3],R[4],R[5],t[1],R[6],R[7],R[8],t[2]]);fn(B);M=k;},
+  /* 확대: 안에서 그린 것 전체를 점 c 를 가운데 두고 k 배로 키운다. 큰 제품에서 작은 장치의 층만 크게 보일 때 쓰고, 배율을 scale 에 적는다 */
+  grow(k,c,fn){const m=M;M=mulM(M,[k,0,0,c[0]*(1-k),0,k,0,c[1]*(1-k),0,0,k,c[2]*(1-k)]);fn(B);M=m;},
   /* 여러 면을 한 덩어리로 묶는다(오목하면 convex 를 false 로) */
   solid(fn,convex){body(!!convex,()=>fn((p,h,c,o)=>face(p,h,c,o)));},
   /* 상자. o: t,l,r 면마다 다른 색 · no:'t' 그리지 않을 면 · m:1 금속 광택 · a 투명도(분해할 때만) */
-  box(x0,x1,y0,y1,z0,z1,c,o){o=o||{};const no=o.no||'',big=(x1-x0)*(y1-y0)>260,hi=!no.includes('t')&&o.e===undefined&&z1-z0>1.5&&Math.min(x1-x0,y1-y0)>5&&!(M&&M[10]<.999),SD=hi?['s',true,'h','s']:undefined,q=(k,g)=>Object.assign({},o,{e:o.e!==undefined?o.e:k==='t'&&hi?['s',no.includes('r')?'s':'h',no.includes('l')?'s':'h','s']:k==='l'||k==='r'?SD:undefined,g:o.g===0?null:k==='t'?(big?(o.m?'nM':'nT'):null):g});body(true,()=>{
+  box(x0,x1,y0,y1,z0,z1,c,o){o=o||{};const no=o.no||'',big=(x1-x0)*(y1-y0)>260,hi=!no.includes('t')&&o.e===undefined&&z1-z0>1.5&&Math.min(x1-x0,y1-y0)>5&&!tilt(),SD=hi?['s',true,'h','s']:undefined,q=(k,g)=>Object.assign({},o,{e:o.e!==undefined?o.e:k==='t'&&hi?['s',no.includes('r')?'s':'h',no.includes('l')?'s':'h','s']:k==='l'||k==='r'?SD:undefined,g:o.g===0?null:k==='t'?(big?(o.m?'nM':'nT'):null):g});body(true,()=>{
    if(!no.includes('l'))face([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],[0,1,0],o.l||c,q('l',(x1-x0)*(z1-z0)>260?'nL':null));
    if(!no.includes('r'))face([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],[1,0,0],o.r||c,q('r',(y1-y0)*(z1-z0)>260?'nR':null));
    if(!no.includes('t'))face([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[0,0,1],o.t||c,q('t'));
@@ -57,7 +61,7 @@ function builder(bodies,part){
   /* 단면(poly: [u,v]…)을 축 방향으로 늘인 기둥. x축이면 u=y,v=z · y축이면 u=x,v=z · z축이면 u=x,v=y. holes 로 구멍을 뚫는다 */
   prism(ax,poly,a0,a1,c,o){o=o||{};const f=AX[ax];let ar=0;poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length];ar+=p[0]*q[1]-q[0]*p[1];});if(ar<0)poly=poly.slice().reverse();const n=poly.length,smooth=o.smooth||18;
    let convex=!(o.holes&&o.holes.length);for(let i=0;convex&&i<n;i++){const a=poly[i],b=poly[(i+1)%n],d=poly[(i+2)%n];if((b[0]-a[0])*(d[1]-b[1])-(b[1]-a[1])*(d[0]-b[0])<-1e-6)convex=false;}
-   const hiP=ax==='z'&&o.e===undefined&&Math.abs(a1-a0)>1.5&&!(o.no||'').includes('t')&&!(M&&M[10]<.999);body(convex,()=>{const side=(pl,inw)=>{const m=pl.length,N=pl.map((p,i)=>{const q=pl[(i+1)%m],L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,k=inw?-1:1;return[(q[1]-p[1])/L*k,-(q[0]-p[0])/L*k];}),V=N.map(q=>seen(TN(f(0,q[0],q[1])))),sh=N.map((q,i)=>{const p=N[(i+m-1)%m];return Math.acos(Math.max(-1,Math.min(1,p[0]*q[0]+p[1]*q[1])))/RD>smooth;});
+   const hiP=ax==='z'&&o.e===undefined&&Math.abs(a1-a0)>1.5&&!(o.no||'').includes('t')&&!tilt();body(convex,()=>{const side=(pl,inw)=>{const m=pl.length,N=pl.map((p,i)=>{const q=pl[(i+1)%m],L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,k=inw?-1:1;return[(q[1]-p[1])/L*k,-(q[0]-p[0])/L*k];}),V=N.map(q=>seen(TN(f(0,q[0],q[1])))),sh=N.map((q,i)=>{const p=N[(i+m-1)%m];return Math.acos(Math.max(-1,Math.min(1,p[0]*q[0]+p[1]*q[1])))/RD>smooth;});
      pl.forEach((p,i)=>{const q=pl[(i+1)%m],h=f(0,N[i][0],N[i][1]);if(Math.hypot(q[0]-p[0],q[1]-p[1])<1e-6)return;const lo=sh[i]||V[(i+m-1)%m]!==V[i],hi=sh[(i+1)%m]||V[(i+1)%m]!==V[i];face([f(a0,p[0],p[1]),f(a0,q[0],q[1]),f(a1,q[0],q[1]),f(a1,p[0],p[1])],h,o.s||c,Object.assign({},o,{g:null,e:[hiP&&!inw?'s':true,hi,hiP&&!inw&&V[i]?'h':true,lo]}));});};
     side(poly,false);(o.holes||[]).forEach(h=>{let a=0;h.forEach((p,i)=>{const q=h[(i+1)%h.length];a+=p[0]*q[1]-q[0]*p[1];});side(a<0?h.slice().reverse():h,true);});
     const pe=poly.map((p,i)=>{if(!hiP)return true;const q=poly[(i+1)%n];return seen(TN([q[1]-p[1],-(q[0]-p[0]),0]))?'h':'s';}),[cp,ce]=keyhole(poly,o.holes||[],pe);const d=f(1,0,0),big=Math.abs(ar)/2>260;[[a1,1],[a0,-1]].forEach(([a,s])=>{if(s>0&&o.no&&o.no.includes('t'))return;face(cp.map(p=>f(a,p[0],p[1])),mul3(d,s),(s>0?o.t:o.b)||c,Object.assign({},o,{e:ce,g:big&&o.g!==0&&s>0?(o.m?'nM':ax==='z'?'nT':ax==='x'?'nR':'nL'):null}));});});},
@@ -85,7 +89,7 @@ function builder(bodies,part){
    for(let i=0;i<m-1;i++)body(true,()=>{const nr=NN[i].map((a,k)=>add3(a,NN[i+1][k])),V=nr.map(a=>seen(TN(a)));for(let k=0;k<n;k++){if(!V[k])continue;const j=(k+1)%n;face([RR[i][k],RR[i][j],RR[i+1][j],RR[i+1][k]],nr[k],o.cf?o.cf(i,k):c,Object.assign({},o,{g:null,e:[!i&&!o.nl,!V[j],i===m-2&&!o.nl,!V[(k+n-1)%n]]}));}
     if(!i&&!o.open)face(RR[0],mul3(Tn[0],-1),o.end||c,o);if(i===m-2&&!o.open)face(RR[m-1],Tn[m-1],o.end||c,o);});},
   /* 가는 전선: 굵은 선으로 그린다. w = 화면 굵기 */
-  wire(pts,w,c,o){o=o||{};const q=o.R?bend(pts,o.R):pts;for(let i=0;i<q.length-1;i++)body(true,()=>cur.items.push({k:'w',p:[T(q[i]),T(q[i+1])],w,c}));},
+  wire(pts,w,c,o){o=o||{};if(M)w*=Math.hypot(M[0],M[4],M[8]);const q=o.R?bend(pts,o.R):pts;for(let i=0;i<q.length-1;i++)body(true,()=>cur.items.push({k:'w',p:[T(q[i]),T(q[i+1])],w,c}));},
   /* 둥근 점 무늬(볼 자리, 비아 구멍). list = [[u,v]…] · w 화면 지름 */
   dots(ax,a,list,w,c,o){o=o||{};const f=AX[ax],k=o.raw?c:lit(c,[0,0,1],0),key='D'+w+k+(o.a||''),group=(g,I)=>el('path',{d:I.map(t=>'M'+fmt(PP(t.at))+'h.01').join(''),fill:'none',stroke:k,'stroke-width':w,'stroke-opacity':o.a==null?1:o.a,'stroke-linecap':'round'},g);const up=sub3(T(f(1,0,0)),T([0,0,0])),w2=w*.58+.55,fr=up.map(v=>w2*Math.sqrt(Math.max(0,1-v*v)));body(true,()=>list.forEach(p=>{const c=T(f(a+.03,p[0],p[1]));cur.items.push({k:'u',key,group,at:c,r:.01,w2,up,pts:[sub3(c,fr),add3(c,fr)]});}));},
   /* 글자: ax 축에 수직인 면 a 위에 쓴다. (u,v) 는 글자의 왼쪽 아래. 면을 똑바로 보았을 때 읽히는 방향이다 */
@@ -337,6 +341,8 @@ function kit(g,W,D){
  /* 둥근 선과 관: 점(가로, 높이)을 따라 테두리, 몸, 밝은 줄을 겹쳐 그린다. 연결선, 배관, 전선에 쓴다 */
  /* 전선: 굵은 것(1.8 부터)은 부품이므로 그림과 함께 커지고 작아진다. 화면에 굵기를 붙박아 두면 좁은 화면에서 부품보다 굵어진다 */
  A.wire=(q,w,c,side)=>{const big=w>=1.8;if(big)w*=.7;[[w+(big?.9:1.1),'#23262b',.6,0],[w,c,1,0],[w*.36,shade(c,1.32),.85,w*.16]].forEach(([k,s,o,d])=>{const p=q.map(a=>{const v=A.F(side||'L',a[0],a[1]);return[v[0]-d,v[1]-d];});A.poly(p.concat(p.slice(1,-1).reverse()),'none',Object.assign({stroke:s,'stroke-width':k.toFixed(2),'stroke-opacity':o,'stroke-linecap':'round','stroke-linejoin':'round'},big?{style:'vector-effect:none'}:{}));});};
+ /* 본 그림의 도구(b)로 입체를 그린다. 앞뒤 가림은 엔진이 셈한다. 좌표는 A.Q(x,y,z) 와 같다 */
+ A.body=fn=>{const L=[];fn(builder(L,null));paintItems(el('g',{transform:'translate('+-OX+' '+-OY+')'},g),sortBodies(L).map(t=>t[1]));};
  A.call=(p,name,spec)=>A.co.push([p,name,spec]);
  return A;}
 const DSIZE={},DNAME={},DLINK={},DKEY={},LV={};for(const k in PAGE.detail){const d=PAGE.detail[k];DSIZE[k]=d.size||[200,50];DNAME[k]=d.name;DLINK[k]=d.link||{};}

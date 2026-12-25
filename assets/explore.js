@@ -112,8 +112,8 @@ const places={
  st:['증기터빈','turbine','보일러에서 온 증기가 고압, 중압, 저압 차실을 차례로 지나며 날개를 돌립니다. 가스터빈과 증기터빈을 함께 쓰는 방식이 복합화력입니다.','power-steam-turbine'],
  ctower:['냉각탑','cooling','증기를 다시 물로 식히면서 데워진 냉각수를 공기로 식힙니다. 데이터센터의 냉각탑과 원리가 같습니다.','ai-tower'],
  step:['승압 변압기','grid','발전기에서 나온 전기의 전압을 높여 송전선에 싣습니다. 변전소의 변압기는 반대로 전압을 낮춥니다.','power-transformer-large ai-switchgear'],
- ev:['전기차','city','충전한 전기를 배터리에 저장해 모터를 움직입니다. 차량마다 다른 대표적인 두 가지 배터리 셀을 살펴보세요.',
-  'automotive-platform automotive-pack automotive-motor battery-ncm-pouch battery-lfp-pouch'],
+ ev:['전기차','city','충전한 전기를 배터리에 저장해 모터를 움직입니다. 차 한 대를 통째로 열어 본 다음, 배터리와 모터의 속으로 들어가 보세요.',
+  'automotive-tesla-model-y automotive-platform automotive-pack automotive-motor battery-ncm-pouch battery-lfp-pouch'],
  charge:['충전소 전력 공급','grid','전력망에서 받은 전압을 낮추고 충전기로 전기를 분배합니다. 저장 장치를 함께 두면 충전이 몰리는 시간대의 전력 수요에 대응할 수 있어요.',
   'automotive-charger power-transformer-pad power-transformer-small ai-switchgear battery-lfp-ess']
 }
@@ -355,11 +355,13 @@ function showDetail(id){
  const versus=['spark','mac'].includes(id)?'<h3>개인용 AI 컴퓨터 비교</h3><table class="versus"><tr><th></th><th>DGX 스파크</th><th>맥 스튜디오<br>M5 Ultra</th></tr>'+[['통합 메모리','128GB','96~512GB'],['메모리 속도 (1초)','273GB','1,200GB'],['기기 간 연결 (1초)','25GB','10GB'],['미국 판매가','6,950달러<br>(SSD 4TB)','5,499달러부터<br>(96GB, SSD 1TB)']].map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table><small>통합 메모리는 CPU와 GPU가 함께 쓰는 메모리입니다. 메모리가 크면 더 큰 모델을 올리고, 빠르면 답이 빨리 나옵니다. 기기 간 연결은 선 하나, 한 방향 기준이며, 스파크는 단자 둘을 합쳐도 25GB입니다. 사양은 엔비디아와 애플의 자료(최대), 가격은 2026년 8월과 10월 보도 기준입니다.</small>':''
  if(ship&&membraneShip)[products[0],products[1]]=[products[1],products[0]]
  const types=ship?`<div class="ship-style" role="group" aria-label="풍경 속 LNG선 형식"><button data-tank="moss" aria-pressed="${!membraneShip}">모스형</button><button data-tank="membrane" aria-pressed="${membraneShip}">멤브레인형</button></div>`:''
+ // 맨 위 제품의 회사만 확인한 것이고 나머지는 부품군의 예시임을 앞에서 밝힌다
+ const own={spark:'맨 위 항목(엔비디아부터 델타까지)은 회사 자료와 분해 사진으로 확인한 회사입니다.',ev:'맨 위 항목(테슬라부터 한국타이어까지)은 정부 자료, 회사의 발표와 발언, 보도에 나온 모델 Y의 회사입니다.'}[id]
  const suppliers=[...new Set(products.map(p=>p.suppliers).filter(Boolean))]
  inside.innerHTML='<div class="drawer-top">'+(groupOf(active)?viewGroups[groupOf(active)][0]+' · '+viewGroups[groupOf(active)][1][active]:views[active][0])+'<button aria-label="상세 닫기">×</button></div>'+
   '<h2>'+name+'</h2>'+types+'<p>'+desc+'</p>'+next+versus+'<h3>제품과 부품 구조도</h3>'+(missing?'<small class="missing">'+missing+' 구조도는 아직 없습니다.</small>':'')+
   products.map((item,i)=>(id==='oled'&&i===2?'<h3>다른 화면 방식 살펴보기</h3>':'')+productCard(item)).join('')+
-  (suppliers.length?'<h3>공급망 관련 기업 예시</h3>'+(id==='spark'?'<small>맨 위 항목(엔비디아부터 델타까지)은 회사 자료와 분해 사진으로 확인한 회사입니다. 나머지 항목은 부품군의 예시이며, 이 제품에 납품한다는 뜻이 아닙니다.</small>':'')+'<ul>'+suppliers.map(v=>'<li>'+v+'</li>').join('')+'</ul>'+(id==='spark'?'':'<small>제품군별 예시이며 개별 납품 관계는 확인이 필요합니다.</small>'):'')+
+  (suppliers.length?'<h3>공급망 관련 기업 예시</h3>'+(own?'<small>'+own+' 나머지 항목은 부품군의 예시이며, 이 제품에 납품한다는 뜻이 아닙니다.</small>':'')+'<ul>'+suppliers.map(v=>'<li>'+v+'</li>').join('')+'</ul>'+(own?'':'<small>제품군별 예시이며 개별 납품 관계는 확인이 필요합니다.</small>'):'')+
   (ship?link('컨테이너선과 비교하기',route('port','ship')):'')+
   (id==='ev'?link('배터리 셀 비교','compare.html#battery-cell'):'')
  if(ship)for(const button of inside.querySelectorAll('[data-tank]'))button.onclick=()=>{
