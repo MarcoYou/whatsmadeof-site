@@ -52,4 +52,5 @@ assert b'id="industryMap"' in pages['explore.html'] and b'id="industryLink"' in 
 assert b'href="#industry"' in (base/'assets/sage/board.js').read_bytes()
 subprocess.run(['node', str(Path(__file__).with_name('check_industry.mjs')),str(base)],check=True)
 subprocess.run([sys.executable, str(Path(__file__).with_name('check_supply.py')),str(base)],check=True)
+subprocess.run([sys.executable, str(Path(__file__).with_name('check_sage.py')), str(base)], check=True)
 print('Pages',len(pages),'public files',len(files),'bytes',size,'gzip',compressed,'sha256',digest.hexdigest())

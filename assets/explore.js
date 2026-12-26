@@ -173,7 +173,7 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
 const link=(name,href)=>'<a class="flow-link" href="'+href+'">'+name+icon('next')+'</a>'
 function productCard(item){
- return '<a class="object-link" href="'+item.url+'"><span class="miniature">'+item.svg+
+ return '<a class="object-link" href="'+sageURL(item.url)+'"><span class="miniature">'+item.svg+
   '</span><span><small>'+item.group+'</small>'+item.t+'</span>'+icon('next')+'</a>'
 }
 const storeView=(key,value)=>{try{sessionStorage.setItem('wmo-'+key,value)}catch{}}
@@ -226,6 +226,8 @@ const filterAll=()=>{
  const norm=s=>s.toLowerCase().replaceAll('텐덤','탠덤').replace(/[\s·-]/g,'')
  const q=norm($('findPart').value)
  const items=[...objects.values()].filter(it=>norm([it.t,it.product,it.group,it.suppliers,it.keywords,it.s].join(' ')).includes(q))
+ const process={svg:'<img src="assets/sage/supply/thumbs/battery-process.webp" alt="">',t:'배터리 제조 공정',group:'2차전지',url:'#sage/battery-process/L0'}
+ if(norm('배터리 제조 공정 배터리 공정 2차전지 공정 전극 코팅 전극 적층 주액 밀봉 활성화 팩 조립').includes(q))items.push(process)
  if(q&&norm('스타십 스타쉽 Starship V3 스페이스X SpaceX 랩터 세이지 Sage').includes(q)){
    items.unshift({svg:'<img src="assets/sage/orbit.jpg" alt="">',group:'부품 탐색',t:'스페이스X 스타십 V3',url:'#sage/starship'})
  }
@@ -351,7 +353,7 @@ function showDetail(id){
  if(active==='works'||active==='fab')next+=link('HBM3E 구조와 생산 거점','chip.html')
  if(active==='cells'){
   const material=id==='stack'?'separator':id==='seal'?'electrolyte':'cathode'
-  next=link('2차전지 공정도','battery-process.html#'+id)+link('소재·원료','#globe/'+material+'/2025/0')+next
+  next=link('2차전지 공정도','#sage/battery-process/L'+Math.max(0,['coat','stack','seal','formation','pack'].indexOf(id)))+link('소재·원료','#globe/'+material+'/2025/0')+next
  }
  if(id==='ev')next+=link('2차전지 공급망','#globe/battery/2025/0')
  if(globeKey)next+=link('관련 무역 흐름 · 지구본','#globe/'+globeKey)

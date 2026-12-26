@@ -56,6 +56,7 @@ function sagePartsView(host, parts, icon, onSelect, onMode) {
       document.getElementById(btn.getAttribute('aria-controls')).hidden=!open
       btn.parentNode.classList.toggle('sg-has-current',!open && parent?.id===id && current!==parent)
     }
+    all.hidden=!tree.hidden&&!branches.length
     all.textContent=tree.hidden?'전체 보기':expanded.size===branches.length?'모두 접기':'모두 펼치기'
   }
   function reveal(){

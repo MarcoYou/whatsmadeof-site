@@ -1,4 +1,4 @@
-import WMDirectory from './index.js'
+import WMDirectory from './index.js?v=all1'
 'use strict'
 ;(()=>{
  const {products:P,companies:C,book:B,base='',thumbs}=WMDirectory
@@ -50,6 +50,7 @@ import WMDirectory from './index.js'
  let mode,active='',filter='',query='',section=''
  function init(){
   const u=new URL(location.href).searchParams
+  if(u.get('maker')==='co-05c69f261a')u.set('maker','co-9804940d18')
   mode=Object.keys(tabs).find(key=>u.has(key)&&lists[key].includes(u.get(key)))||Object.keys(tabs)[0]
   active=u.get(mode)||'';filter=u.get('filter')||'';query=u.get('q')||'';section=u.get('group')||''
   $('q').value=query
@@ -118,6 +119,11 @@ import WMDirectory from './index.js'
   if(mode==='stock'){
    const [name,code,rows]=B[active],linked=attached(active),all=linked.flatMap(x=>x[3])
    html='<section class="panel"><div class="eyebrow">공시 대조 · '+code+'</div><div class="line"><h2>'+esc(name)+'</h2>'+label(status[active])+'</div><div class="summary">'+stat(rows.length,'공시 품목')+stat(linked.length,'연결 품목')+stat(uniq(all.map(x=>x[0])).length,'관련 도면')+stat(all.length,'연결')+'</div>'
+   const related=WMDirectory.examples?.[code]||[]
+   if(related.length){
+    html+='<h3>다른 사업 및 관계사 사례</h3><p class="info">공시 품목 연결 수에 포함되지 않습니다. 업체명과 사업 범위를 원문에서 확인하세요.</p>'
+    html+=related.map(([s,k,i,kind,r])=>link(s,k,i,'<b>'+esc(C[i][0])+'</b><span>'+esc(P[s][0])+' · '+esc(display(s,k))+'<small>'+esc(r)+'</small></span>'+label(kind)+'<span class="chev">›</span>','entry')).join('')
+   }
    if(valid(C,code))html+=jump('maker',code,linked.length?'도감과 분해 자료도 보기':'다른 제품군의 도감 기록 보기')
    html+='</section><section class="panel"><div class="title"><h3>품목별 대조 결과</h3></div><p class="info">'+(linked.length?warning:'검토한 공시 품목과 일치하는 근거를 찾지 못했습니다. 각 품목에서 사유를 확인할 수 있습니다.')+'</p>'
    html+=rows.slice().sort((a,b)=>Number(flat(b[0]).includes(q))-Number(flat(a[0]).includes(q))||Number(!!b[3].length)-Number(!!a[3].length)).map(([product,url,reason,matches,receipt],ix)=>{
@@ -138,7 +144,7 @@ import WMDirectory from './index.js'
    if(byP){
     const [t,sector,rows]=P[active],parts=rows.filter(([k])=>leaf(active,k)),stage=active==='battery-process'
     const selected=parts.find(([k,n,m])=>q&&flat(n+m.join('')).includes(q))
-    html='<section class="panel intro"><img class="heroimg" alt="" src="'+img(active)+'"><div class="hero"><div class="eyebrow">'+esc(sector)+'</div><h2>'+esc(t)+'</h2><div class="summary">'+stat(num,'관련 기업')+stat(nParts+' / '+parts.length,stage?'공정 연결':'부품 연결')+'</div><p>제품과 소재를 구분해 연결했습니다. 부품별 기업 근거가 없는 항목도 도면에서 확인할 수 있습니다.</p>'+'<div class="tags">'+link(active,selected?.[0]||'root',null,(selected?'해당 부품 보기':stage?'공정별 공급망':'부품별 공급망')+' <span>↗</span>','primary')+industry(active)+'</div></div></section>'
+    html='<section class="panel intro"><img class="heroimg" alt="" src="'+img(active)+'"><div class="hero"><div class="eyebrow">'+esc(sector)+'</div><h2>'+esc(t)+'</h2><div class="summary">'+stat(num,'관련 기업')+stat(nParts+' / '+parts.length,stage?'공정 연결':'부품 연결')+'</div><p>제품과 소재를 구분해 연결했습니다. 부품별 기업 근거가 없는 항목도 도면에서 확인할 수 있습니다.</p>'+'<div class="tags">'+link(active,selected?.[0]||'root',null,(selected?'해당 부품 보기':stage?'공정별 공급망':'부품별 공급망')+' <span>↗</span>','primary')+industry(active)+'<a class="jump" href="'+base+'explore.html#sage/'+(active==='space-starship'?'starship':active)+'/'+(selected?.[0]&&selected[0]!=='root'?selected[0]:'L0')+'">구조 탐색 ↗</a></div></div></section>'
    }else{
     const [t,code]=C[active]
     html='<section class="panel"><div class="eyebrow">기업별 공급망'+(code?' · '+code:'')+'</div><h2>'+esc(t)+'</h2><div class="summary">'+stat(num,'관련 도면')+stat(nParts,'부품·공정')+stat(rel.length,'연결 근거')+'</div>'

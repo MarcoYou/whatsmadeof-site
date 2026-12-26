@@ -325,31 +325,31 @@ html[data-theme=dark] body.sage-open{
   #sageBoard .sg-disclose:hover{background:var(--well-2)}
   #sageBoard .sg-pick:hover,#sageBoard #sgExpandAll:hover,#sageBoard .sg-modes button:hover{color:var(--live-ink)}
 }
-#sageBoard[data-product=starship] .sg-stage{position:relative}
-#sageBoard[data-product=starship] .sg-viewport{position:absolute;inset:0 0 40px}
-#sageBoard[data-product=starship] .sg-stage .sg-line{z-index:1;pointer-events:none;align-self:start}
-#sageBoard[data-product=starship] .sg-stage .sg-line button{pointer-events:auto}
-#sageBoard[data-product=starship] .sg-controls{grid-row:3;z-index:1}
-#sageBoard[data-product=starship] #sgModel{position:absolute;inset:0}
-#sageBoard[data-product=starship] .sg-parts{
+#sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-stage{position:relative}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-viewport{position:absolute;inset:0 0 40px}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-stage .sg-line{z-index:1;pointer-events:none;align-self:start}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-stage .sg-line button{pointer-events:auto}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-controls{grid-row:3;z-index:1}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) #sgModel{position:absolute;inset:0}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-parts{
   overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;grid-template-rows:none;
   grid-auto-rows:calc((100% - var(--space)*2.1) / 4);margin:-6px;padding:6px
 }
-#sageBoard[data-product=starship] .sg-col:first-child{--bar-ink:var(--live)}
-#sageBoard[data-product=starship] .sg-col>span:nth-child(2){font-family:var(--text);letter-spacing:-.02em}
-#sageBoard[data-product=starship] .sg-col small{font-size:clamp(10px,.8vw,13px)}
-#sageBoard[data-product=starship] .sg-name b{font-size:1.25em;flex:none}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-col:first-child{--bar-ink:var(--live)}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-col>span:nth-child(2){font-family:var(--text);letter-spacing:-.02em}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-col small{font-size:clamp(10px,.8vw,13px)}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-name b{font-size:1.25em;flex:none}
 #sageBoard .sg-name span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#sageBoard[data-product=starship] #sgDetail{gap:6px}
-#sageBoard[data-product=starship] #sgDetail p{font-size:.93em;line-height:1.46}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) #sgDetail{gap:6px}
+#sageBoard:is([data-product=starship],[data-product=catalogue]) #sgDetail p{font-size:.93em;line-height:1.46}
 #sageBoard #sgDialogText .sg-related a{display:flex;justify-content:space-between;padding:13px 1px;gap:16px;font-size:14px;border-top:1px solid var(--line);color:var(--ink)}
 #sageBoard #sgDialogText .sg-related span{color:var(--ink-2);font-weight:500}
 #sageBoard #sgDialogText .sg-related a[aria-current=true]{color:var(--live-ink)}
 @media(max-height:810px) and (min-width:901px){
   #sageBoard .sg-tray{gap:10px}
   #sageBoard .sg-parts .sg-caption{font-size:11px}
-  #sageBoard[data-product=starship] .sg-detail{gap:6px}
-  #sageBoard[data-product=starship] #sgDetail dl{padding-top:5px;gap:4px}
+  #sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-detail{gap:6px}
+  #sageBoard:is([data-product=starship],[data-product=catalogue]) #sgDetail dl{padding-top:5px;gap:4px}
   .sg-tree{--row-height:32px}
 }
 @media(max-width:1100px) and (min-width:901px){
@@ -357,8 +357,8 @@ html[data-theme=dark] body.sage-open{
   #sageBoard .sg-pick{gap:5px;font-size:12px}
   #sageBoard .sg-tree{--stub:11px}
   #sageBoard .sg-modes button{font-size:12px;gap:4px}
-  #sageBoard[data-product=starship] .sg-viewport{top:32px}
-  #sageBoard[data-product=starship] .sg-name b{font-size:1.15em}
+  #sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-viewport{top:32px}
+  #sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-name b{font-size:1.15em}
 }
 @media(max-width:900px){
   #sageBoard .sg-tray{grid-template-rows:auto auto auto}
@@ -368,18 +368,18 @@ html[data-theme=dark] body.sage-open{
   .sg-tree ul ul{margin-left:18px}
   #sageBoard .sg-leaf .sg-pick{min-height:40px}
   #sageBoard .sg-node:not(.sg-leaf) .sg-pick:first-child{padding-left:36px}
-  #sageBoard[data-product=starship] .sg-viewport{top:33px}
-  #sageBoard[data-product=starship] .sg-parts{max-height:310px;grid-auto-rows:142px}
+  #sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-viewport{top:33px}
+  #sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-parts{max-height:310px;grid-auto-rows:142px}
 }
 @media(min-width:721px) and (max-width:900px){
   #sageBoard .sg-parts{grid-template-rows:155px}
-  #sageBoard[data-product=starship] .sg-parts{grid-template-rows:none}
+  #sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-parts{grid-template-rows:none}
 }
 @media(max-width:720px){
-  #sageBoard[data-product=starship] .sg-stage{grid-template-rows:auto min(97vw,410px) auto}
-  #sageBoard[data-product=starship] .sg-viewport{top:41px}
-  #sageBoard[data-product=starship] .sg-parts{max-height:294px;grid-auto-rows:134px}
-  #sageBoard[data-product=starship] #sgDetail p{font-size:14px}
+  #sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-stage{grid-template-rows:auto min(97vw,410px) auto}
+  #sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-viewport{top:41px}
+  #sageBoard:is([data-product=starship],[data-product=catalogue]) .sg-parts{max-height:294px;grid-auto-rows:134px}
+  #sageBoard:is([data-product=starship],[data-product=catalogue]) #sgDetail p{font-size:14px}
   #sageBoard .sg-tree{background:var(--fill);border-radius:17px;padding:10px;box-shadow:var(--lift-sm),var(--pin-light)}
   #sageBoard .sg-tray #sgExpandAll{min-height:34px}
 }
@@ -419,3 +419,38 @@ html[data-theme=dark] body.sage-open{
   #sageBoard .sg-stage .sg-industry{margin-left:0}
   #sageBoard #sgSplit{margin-left:auto}
 }
+
+#sageBoard[data-product=catalogue] .sg-viewport{top:48px;overflow:hidden}
+#sageBoard[data-product=catalogue] :is(.sg-mini,.sg-sample,#sgModel)>:is(svg,img){
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain
+}
+#sgModel [data-piece]{cursor:pointer;opacity:.77}
+#sgModel :is(.sg-focus-part,[data-piece]:hover){opacity:1}
+#sgModel [data-piece]:hover{filter:brightness(1.1)}
+#sageBoard[data-product=catalogue] .sg-stage .sg-line a{pointer-events:auto}
+#sageBoard[data-product=catalogue] h1{font-size:clamp(21px,2vw,35px);line-height:1.12}
+#sageBoard[data-product=catalogue] h1 strong{font-size:.82em;line-height:1.2;word-break:keep-all}
+#sageBoard[data-product=catalogue] .sg-bar{min-height:18px}
+#sageBoard[data-product=catalogue] :is(.sg-name b,.sg-parts strong,.sg-caption,#sgDetail dd,.sg-vendors b){
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;min-width:0
+}
+#sageBoard[data-product=catalogue] #sgDetail p{overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+#sageBoard[data-product=catalogue] #sgDetail dl{grid-template-columns:auto minmax(0,1fr)}
+.sg-vendors{display:grid;gap:6px;grid-template-rows:repeat(3,1fr)}
+.sg-vendors>span{display:flex;gap:.55em;align-items:center;padding:0 .7em;border-radius:10px;background:var(--recess)}
+.sg-vendors .sg-icon:first-child{color:var(--live-ink)}
+.sg-vendors .sg-icon:last-child{margin-left:auto}
+.sg-process,.sg-process>div{display:flex;align-items:center;justify-content:center}
+.sg-process>div{flex-wrap:wrap;gap:8px}
+#sageBoard .sg-process button{padding:10px;max-width:32%;border-radius:16px;background:var(--fill);font-weight:660}
+#sageBoard .sg-process img{display:block;width:100%;max-height:118px;object-fit:contain}
+#sageBoard .sg-process button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--live)}
+#sageBoard .sg-one-step button[aria-pressed=false]{display:none}
+#sageBoard .sg-one-step button[aria-pressed=true]{max-width:90%}
+#sageBoard .sg-one-step img{max-height:230px}
+
+#sageBoard .sg-occluded{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);padding:.55em 1em;
+  white-space:nowrap;border-radius:14px;background:var(--fill);box-shadow:var(--floating);font-weight:650;color:var(--live-ink)}
+#sageBoard .sg-occluded[hidden],#sageBoard #sgExpandAll[hidden]{display:none}
+#sageBoard[data-product=catalogue] .sg-col:nth-child(2){--bar-ink:#a59dbe}
+#sageBoard[data-product=catalogue] .sg-col:nth-child(3){--bar-ink:#94b69e}

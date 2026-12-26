@@ -288,7 +288,8 @@
       }
       return
     }
-    const id = edges(k).find(e => e.id === params.get('maker'))?.id
+    const requestedMaker = params.get('maker')
+    const id = edges(k).find(e => e.id === (requestedMaker==='co-05c69f261a'?'co-9804940d18':requestedMaker))?.id
     const maker = id && companies[id]
     const keys = children(k)
     const body = el('div', 'sc-body')
@@ -340,6 +341,9 @@
       if (refs.childElementCount > 1) info.append(refs)
     }
     if (!maker) info.append(anchor('supply.html', '공급망 지도에서 찾기', 'sc-text sc-map'))
+    const board = slug === 'space-starship' ? 'starship' : slug
+    const path = board + '/' + (k === 'root' ? 'L0' : k) + (k.includes('-') ? '?view=tree' : '')
+    info.append(anchor('explore.html#sage/' + path, stages ? '공정 순서 보기' : '구조도에서 보기', 'sc-text'))
     body.append(main, info)
     dialog.replaceChildren(breadcrumb(k, maker), body)
     if (!dialog.open) dialog.showModal()
