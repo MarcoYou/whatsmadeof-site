@@ -451,3 +451,4 @@
  .desk .home .recent-actions a{gap:var(--space-1);padding-inline:var(--space-2)}
  .desk .home .recent-actions .page-row i{display:none}
 }
+.trend-summary summary:focus-visible{outline-offset:-2px}

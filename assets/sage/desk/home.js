@@ -1,4 +1,4 @@
-import {spotlight,observeTrends} from './spotlight.js'
+import {spotlight,observeTrends} from './spotlight.js?v=close1'
 
 // Use the same six closes for the line and its five-session return.
 function spark({series},slug){
@@ -19,20 +19,49 @@ const bar=(n,limit)=>`<span class="kit-cellbar" style="--h:${100*n/(limit||1)}">
 
 export function homePanels(host,opts){
  const {recent,products,companyName,thumb,href,esc,ic,star,stored,save,actions,attachLinks}=opts
- const trends=spotlight(opts)
+ let trends=spotlight(opts)
  const viewed=recent.map((slug,order)=>{
   const [title,sector,parts]=products[slug]
   const firms=new Set(parts.flatMap(row=>row[3].map(([id])=>id))).size
   return {slug,title,sector,count:parts.filter(([k])=>k!=='root').length,firms,order}
  })
- const movers=trends.results.map(row=>{
+ const movers=()=>trends.results.map(row=>{
   const top=row.quotes[0]
   return {...row,company:companyName(top.id),pct:top.pct,day:top.dayPct}
  })
  const maxFirms=Math.max(1,...viewed.map(r=>r.firms))
  const stopRecent=panel('recent','최근 본 제품',viewed,actions,'제품 구조를 열면 최근 본 제품이 여기에 표시돼요.')
- const stopTrends=panel('trends','최근 주목받는 제품',movers,trends.summary,trends.empty)
- return ()=>{stopRecent();stopTrends()}
+ const renderMarket=()=>panel('trends','최근 주목받는 제품',movers(),trends.summary,trends.empty)
+ let stopTrends=renderMarket()
+ const stop=()=>{stopRecent();stopTrends()}
+ stop.refresh=data=>{
+  const el=host.querySelector('.home-trends')
+  const top=el.scrollTop,sy=window.scrollY
+  const open=el.querySelector('[aria-expanded=true]')?.dataset.home
+  const active=el.contains(document.activeElement)?document.activeElement:null
+  const anchor=active?.closest('a')?.getAttribute('href')
+  const focus=active?.dataset.home
+  const details=[...el.querySelectorAll('.quote-detail details')].map(d=>d.open)
+  const detailFocus=[...el.querySelectorAll('.quote-detail summary')].indexOf(active)
+  const info=el.querySelector('.trend-summary details')?.open
+  stopTrends()
+  trends=spotlight({...opts,data})
+  stopTrends=renderMarket()
+  const control=id=>Array.from(el.querySelectorAll('[data-home]')).find(b=>b.dataset.home===id)
+  if(info)el.querySelector('.trend-summary details').open=true
+  if(open)control(open)?.click()
+  el.querySelectorAll('.quote-detail details').forEach((d,i)=>{d.open=!!details[i]})
+  if(active){
+   const target=focus?control(focus):anchor?[...el.querySelectorAll('a')].find(a=>a.getAttribute('href')===anchor):
+     el.querySelectorAll('.quote-detail summary')[detailFocus]
+   const fallback=el.querySelector('.trend-summary summary')||el.querySelector('.home-switch button')
+   const next=target&&!target.disabled?target:fallback
+   next?.focus({preventScroll:true})
+  }
+  el.scrollTop=top
+  window.scrollTo(0,sy)
+ }
+ return stop
 
  function panel(key,title,items,info,empty){
   const market=key==='trends',storageKey='wmo-home-'+key

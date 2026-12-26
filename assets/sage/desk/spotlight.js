@@ -1,4 +1,4 @@
-import {outlines} from './drawing.js?v=stars1'
+import {outlines} from './drawing.js?v=close1'
 // A price belongs to a listing. A product inherits only its explicit
 // catalogue links, never a return of its own or a claim about the cause.
 export function matchMovers(data,products,companies){
@@ -68,7 +68,7 @@ export function spotlight({data,products,markets,companyName,logo,href,esc,ic,th
  const summary=`<div class="trend-summary">
    <span class="kit-label">관련 종목 5거래일 +10% 이상</span>
    <details><summary class="kit-caption">시장별 기준일 ${date(data.firstClose)}~${date(data.lastClose).slice(5)}</summary>
-    <p class="kit-caption">Yahoo Finance에서 확인한 보통주 ${data.checked}개 중 ${data.movers.length}개가 기준을 충족했어요. 시장별 마지막 종가와 5거래일 전 종가를 비교했어요. 관련 종목이 여러 개면 5거래일 상승률이 가장 높은 종목을 먼저 보여줘요.</p>
+    <p class="kit-caption">Yahoo Finance에서 확인한 보통주 ${data.checked}개 중 ${data.movers.length}개가 기준을 충족했어요. 시장별로 장 마감 20분 뒤부터 종가를 확인해 5거래일 전과 비교해요. 시세가 늦어지면 해당 시장의 마지막 확인값을 표시해요. 관련 종목이 여러 개면 5거래일 상승률이 가장 높은 종목을 먼저 보여줘요.</p>
     <p class="kit-caption">그림에서 진하게 표시된 부품은 관련 종목과 연결돼요. 제품 전체에만 연결된 종목은 부품을 따로 강조하지 않아요. 예시나 공시 제품군만으로 실제 공급 여부나 주가가 오른 이유를 알 수는 없어요.</p>
    </details>
   </div>`

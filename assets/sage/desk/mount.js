@@ -1,9 +1,9 @@
 
-import {draw,processDiagram} from './drawing.js?v=stars1'
+import {draw,processDiagram} from './drawing.js?v=close1'
 import {supplyPage} from './supply.js?v=names1'
 import {marketView} from './market-view.js'
 import {companyDirectory} from './company-names.js'
-import {homePanels} from './home.js'
+import {homePanels} from './home.js?v=close1'
 import {favorites} from './favorites.js'
 import tesla from './tesla.js'
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
@@ -510,6 +510,6 @@ window.addEventListener('resize',()=>{
   if(list)scrollIn(list,list.querySelector('[aria-current]'))
  }
 },{signal})
-return {slug,render,dispose(){stopHome?.();life.abort();drawingView.dispose();supply.dispose()}}
+return {slug,render,updateMovers(data){movers=data;stopHome?.refresh(data)},dispose(){stopHome?.();life.abort();drawingView.dispose();supply.dispose()}}
 
 }
