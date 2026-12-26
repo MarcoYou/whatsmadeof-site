@@ -48,6 +48,9 @@ credits = json.loads((brands/'credits.json').read_text())['images']
 index = json.loads((base/'assets/sage/supply/index.js').read_text().removeprefix('export default ').strip().rstrip(';'))
 assert set(logos)==set(credits) and set(logos)<=set(index['companies'])
 assert set(logos.values())=={p.name for p in brands.glob('*.png')}
+kinds = json.loads((brands/'kinds.json').read_text())
+assert set(kinds) == set(logos.values())
+assert set(kinds.values()) <= {'word','edge','white','mark','low','full'}
 for code, filename in logos.items():
     assert credits[code]['name'] == index['companies'][code][0], code
     assert (brands/filename).read_bytes().startswith(b'\x89PNG\r\n\x1a\n'), filename

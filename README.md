@@ -49,6 +49,7 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 - 공급망은 `#sage/automotive-tesla-model-y/supply/root/cards`에서 확인한다. `root` 대신 부품 키를 지정할 수 있다. 보기는 `map`, `cards`, `table` 중 하나를 쓰고 `?firm=기업ID`로 범위를 좁힌다. 지구본의 선은 예시다. 기업과 부품의 관계는 개별 근거 유형과 원문을 확인한다.
 - 제품의 원본 투영과 레이어는 `assets/sage/desk/drawing.js`가 렌더링한다. 이 폴더의 스타일과 서체는 Sage, Geist, IBM Plex Sans KR, 아이콘은 Phosphor를 사용한다. 사용권은 상위 폴더와 `type/`에 있다.
 - `assets/sage/desk/brands/index.json`은 기업 ID를 로컬 PNG 파일에 연결한다. 식별용 로고의 권리는 각 권리자에게 있으며 출처는 `credits.json`에 기록한다. 확인하지 못한 로고에는 회사명 첫 글자를 표시한다.
+- `brands/kinds.json`은 파일별 여백과 크기 설정이다. 색면은 `full`, 가로형은 `word`, 가장자리에 닿는 심벌은 `edge`, 자체 여백이 있는 심벌은 배경에 따라 `white` 또는 `mark`, 작은 원본은 `low`로 분류한다. 테마별 음각은 로고 위에 겹치는 CSS로 처리한다.
 - 다음 내보내기 때 최신 공통 자산과 시작 화면을 유지하고, 정리한 폴더에 `python3 _tools/sage.py ../organized`를 실행한다. 이 명령은 같은 폴더에 다시 실행해도 삽입을 중복하지 않는다. `python3 _tools/check_pages.py ../organized`로 공개 파일과 링크를 확인한다. 이전판에만 있는 제품과 도면을 지우지 않도록 차이를 확인한 다음 배포한다.
 
 ## 산업 연결 지도

@@ -12,7 +12,7 @@ const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L2':'구동 장치','
 const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp'
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
-export function mount({slug,data,index,href,go,geo,brands,views,places,trade}){
+export function mount({slug,data,index,href,go,geo,brands,kinds,views,places,trade}){
 const {companies,page}=data.data,{nodes,title,sector}=page
 const {products,companies:directory}=index
 const ids=Object.keys(nodes),groups=ids.filter(k=>k!=='root'&&!k.includes('-'))
@@ -35,8 +35,12 @@ save('wmo-recent-products',recent)
 desk.dataset.slug=slug
 const logo=id=>{
  const first=Array.from(String(directory[id]?.[0]||companies[id]?.name||'').trim())[0]||'·'
- const mark=Object.hasOwn(brands,id)&&/^[a-zA-Z0-9_.-]+$/.test(brands[id])?`<img src="assets/sage/desk/brands/${brands[id]}" alt="" loading="lazy">`:esc(first.toUpperCase())
- return `<span class="badge" aria-hidden="true">${mark}</span>`
+ const path=brands[id]
+ if(!Object.hasOwn(brands,id)||!/^[a-z0-9]+\.png$/.test(path)){
+  return `<span class="badge" aria-hidden="true">${esc(first.toUpperCase())}</span>`
+ }
+ const kind=kinds[path]||'full'
+ return `<span class="badge" data-mark="${esc(kind)}" aria-hidden="true"><img src="assets/sage/desk/brands/${path}" alt="" loading="lazy" decoding="async"></span>`
 }
 const sub=isTesla?'2025년형 · 상하이 생산 · 사륜구동':slug==='space-starship'?'스타십 V3 · 부스터와 우주선':highlight[slug]?sector:''
 const id=q('.identity')

@@ -22,12 +22,49 @@
 .desk .items{grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
 .desk .item .part-caption{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%;text-align:center;line-height:var(--lh-caption);overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .desk .kit-card .asset{min-height:24px}
-.desk .badge{display:inline-grid;place-items:center;background:var(--well);box-shadow:var(--press-sm);border-radius:30%;width:34px;height:34px;flex:none;font-family:var(--font-sans);font-size:var(--fs-label);font-weight:var(--weight-semibold);line-height:1;color:var(--ink-2);overflow:hidden}
-/* Keep the white backing independent of theme. Cast the inset over the image,
-   so opaque square artwork has the same recessed edge as a transparent mark. */
-.desk .badge:has(img){position:relative;isolation:isolate;background:var(--on-media);box-shadow:none}
-.desk .badge:has(img)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:var(--press-sm);opacity:calc(.82 - var(--night) * .49)}
-.desk .badge img{width:100%;height:100%;object-fit:contain;filter:saturate(.82) contrast(1.08);max-width:100%;max-height:100%}
+/* A shallow recess in the Sage surface, independent of the logo artwork. */
+.desk .badge{
+ --recess-ink:light-dark(var(--ink),var(--shade));
+ --recess-light:light-dark(var(--on-media),var(--light));
+ --lip:color-mix(in oklab,var(--recess-ink) 23%,transparent);
+ --mark-size:100%;
+ position:relative;isolation:isolate;overflow:hidden;pointer-events:none;
+ display:inline-grid;grid-template:100% / 100%;place-items:center;flex:none;
+ width:34px;height:34px;border-radius:calc(28% * var(--round));
+ font:var(--weight-semibold) var(--fs-label)/1 var(--font-sans);color:var(--ink-2);
+ background:var(--well);
+ box-shadow:-.65px -1px 1px var(--lip),
+   .5px 1px 1px color-mix(in oklab,var(--recess-light) 85%,transparent),
+   0 0 0 1.5px var(--well-2);
+}
+.desk .badge[data-mark]{background:var(--on-media)}
+/* Apply the recess over the image so solid and transparent marks share its edges. */
+.desk .badge::before,.desk .badge::after{
+ content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
+}
+.desk .badge::before{
+ box-shadow:var(--press-sm);opacity:calc(.45 - var(--night) * .27);
+}
+.desk .badge::after{
+ --highlight:color-mix(in oklab,var(--on-media) 42%,transparent);
+ background:linear-gradient(155deg,var(--shine),transparent 32%,transparent 69%,color-mix(in oklab,var(--shine) 38%,transparent));
+ box-shadow:inset 1px 1.6px 2.5px var(--lip),inset -.75px -1px 1.25px var(--highlight),
+            inset 0 0 0 .6px color-mix(in oklab,var(--recess-ink) 14%,transparent);
+}
+.desk .badge img{
+ display:block;width:var(--mark-size);height:var(--mark-size);object-fit:contain;
+ filter:saturate(.88) contrast(1.07);
+}
+.desk .badge[data-mark=word]{--mark-size:90%}
+.desk .badge[data-mark=edge]{--mark-size:82%}
+.desk .badge[data-mark=white]{--mark-size:98%}
+.desk .badge[data-mark=mark]{--mark-size:94%}
+.desk .badge[data-mark=low]{--mark-size:20px}
+.desk :is(a,button,summary):active .badge::before{opacity:calc(.76 - var(--night) * .38)}
+@media(forced-colors:active){
+ .desk .badge{outline:1px solid CanvasText}
+ .desk .badge::before,.desk .badge::after{display:none}
+}
 .supplier .supplier-name .badge,.company-summary .badge{width:40px;height:40px}
 .supplier .supplier-name span:nth-child(2),.firm-list .page-row span:nth-child(2),.map-company summary span:nth-child(2){flex:1}
 .supplier .supplier-name{gap:var(--space-3)}
