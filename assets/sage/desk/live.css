@@ -169,3 +169,61 @@
 .desk #model{user-select:none;-webkit-user-select:none}
 /* Labels belong to the end views, not to the moving rocket pieces. */
 .desk #model[data-moving] svg text{visibility:hidden}
+/* Keep the diagram under the user's finger as the breadcrumb replaces
+   the title. The first user action stays at the right edge of the row. */
+@media(max-width:720px){
+ .desk.part-focus .stage{height:min(114vw,520px)}
+ .desk.part-focus .stagehead{flex-direction:row;align-items:center;gap:var(--space-2)}
+ .desk.part-focus .stagehead [data-action=overview]{order:0;padding-inline:var(--space-3)}
+ .desk.part-focus .stagehead #path{min-width:0;flex-wrap:nowrap}
+ .desk.part-focus #path button:nth-child(3){min-width:var(--touch-target);max-width:46%;font-size:inherit;word-break:keep-all}
+ .desk.part-focus #path span{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+}
+.desk .stagehead:has(+ .process-diagram){min-height:var(--touch-target);align-items:center}
+
+/* Navigation through visited pages is distinct from stepping between siblings. */
+.desk .brand-area{display:flex;align-items:center;gap:var(--space-5)}
+.desk .brand{flex:none;min-height:var(--touch-target)}
+.desk .visits{display:flex;flex:none;border-radius:var(--pill);background:var(--pick-look);box-shadow:var(--pick-lift)}
+.desk .visits button{display:grid;place-items:center;width:var(--touch-target);height:var(--touch-target);border-radius:var(--pill)}
+.desk .visits button:disabled{color:var(--idle-mark);opacity:.6;cursor:default}
+.desk .visits button:enabled:is(:hover,:focus-visible){color:var(--live-ink);background:var(--well)}
+.desk .visits button:enabled:active{box-shadow:var(--press-sm)}
+@media(min-width:980px) and (max-width:1179px){
+ .desk header{grid-template-columns:max-content minmax(0,1fr) 1fr}
+}
+@media(max-width:720px){
+ .desk .brand-area{gap:var(--space-2)}
+}
+@media(max-width:449px){
+ .desk .brand span{display:none}
+ .desk .brand{width:var(--touch-target);justify-content:center}
+ .desk .brand svg{width:var(--space-7);height:var(--space-7)}
+}
+@media(max-width:355px){
+ .desk header,.desk .brand-area{gap:var(--space-1)}
+ .desk .theme{width:calc(2 * var(--touch-target))}
+}
+
+/* Light only the silhouette, once per projection, regardless of layer count. */
+@media not (forced-colors:active){
+ [data-theme=dark] .desk :is(#model>svg,.process-diagram img,.asset img,[data-img] img,.catalog-tile img){
+  --rim:color-mix(in srgb,var(--on-media) 28%,transparent);
+  --aura:color-mix(in srgb,var(--on-media) 14%,transparent);
+  filter:drop-shadow(0 0 1.5px var(--rim)) drop-shadow(0 0 var(--space-2) var(--aura))
+ }
+ [data-theme=dark] .desk :is(#model>svg,.process-diagram[data-view=part] img){
+  filter:drop-shadow(0 0 2px var(--rim)) drop-shadow(0 0 var(--space-4) var(--aura))
+ }
+}
+/* Keep visit controls in reach when a part or a supply card scrolls into view. */
+@media(max-width:1179px) and (min-height:540px){
+ html{scroll-padding-top:var(--space-10)}
+ .desk header{position:sticky;top:var(--space-2);z-index:5}
+ .desk header::before{
+  content:"";position:absolute;inset:calc(-1 * var(--space-2)) calc(-1 * var(--space-4));
+  pointer-events:none;z-index:-1;background:var(--ground)
+ }
+ .desk .kit-nav{top:var(--space-10)}
+}
+@media(max-width:979px){.desk .kit-nav{top:auto}}

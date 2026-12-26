@@ -2,20 +2,13 @@
 // Rasterize each group once, in depth order. Use the originals at both ends.
 const NS='http://www.w3.org/2000/svg'
 const canvasBlob=canvas=>new Promise(resolve=>canvas.toBlob(resolve))
-export async function motionLayers(frames,defs,arrange,bounds,signal){
-  const groups=[]
-  for(const row of frames[0]){
-    const [,,x,y]=row
-    const last=groups.at(-1)
-    if(!last||last.x!==x||last.y!==y)groups.push({x,y,rows:[]})
-    groups.at(-1).rows.push(row)
-  }
-  if(groups.length>32)return
-  groups.push({rows:frames[1]})
+export async function motionLayers(plan,defs,arrange,bounds,signal){
+  if(plan.groups.length>32)return
+  const groups=[...plan.groups,...plan.stages]
   const boxes=groups.map(({rows})=>bounds(rows,.015))
   const area=boxes.reduce((sum,[,,w,h])=>sum+w*h,0)
   const density=Math.min(1280/Math.max(...boxes.flatMap(b=>b.slice(2))),Math.sqrt(5000000/area))
-  const open=document.createElementNS(NS,'g'),closed=document.createElementNS(NS,'g'),movers=[]
+  const open=document.createElementNS(NS,'g'),stages=[]
   const urls=[]
   signal.addEventListener('abort',()=>urls.forEach(url=>URL.revokeObjectURL(url)),{once:true})
   for(const [i,group] of groups.entries()){
@@ -38,12 +31,9 @@ export async function motionLayers(frames,defs,arrange,bounds,signal){
     urls.push(href)
     const node=document.createElementNS(NS,'image')
     for(const [attr,value] of Object.entries({x,y,width:w,height:h,href,preserveAspectRatio:'none'}))node.setAttribute(attr,value)
-    if(group.rows===frames[1])closed.append(node)
-    else{
-      open.append(node)
-      if(group.x||group.y)movers.push({node,x:-group.x,y:-group.y})
-    }
+    if(i<plan.groups.length)open.append(node)
+    else stages.push(node)
     if(node.decode)await node.decode()
   }
-  return {open,closed,movers}
+  return {open,stages}
 }

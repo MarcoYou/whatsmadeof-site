@@ -1,8 +1,8 @@
 
-import shell from "./shell.js?v=motion1"
+import shell from "./shell.js?v=layers1"
 import index from "../supply/index.js"
-import {rocketProjection} from "./drawing.js?v=motion1"
-import {mount} from "./mount.js?v=motion1"
+import {rocketProjection} from "./drawing.js?v=layers1"
+import {mount} from "./mount.js?v=layers1"
 const aliases={starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 const memory={die:'L4',base:'L3',tsv:'L3-1',bump:'L3-0'}
 const artRoot=new URL('.',import.meta.url)
@@ -38,15 +38,44 @@ function href(slug,route='products/all'){
  const path=route==='products/all'?'':route.replace(/^products\//,'')
  return '#sage/'+(slug==='space-starship'?'starship':slug)+(path?'/'+path:'')
 }
+// Bound both buttons to the current visit. history.length also counts
+// unrelated sites and does not tell us where the forward entries end.
+let visit,tip=0
+function trackVisit(){
+ const saved=history.state?.visit
+ if(saved){
+  visit=saved
+  try{tip=Number(sessionStorage.getItem(visit.key))||0}catch{}
+  tip=Math.max(visit.at,tip)
+ }else{
+  visit=visit?{...visit,at:visit.at+1}:{key:'sage-visit-'+Date.now(),at:0}
+  history.replaceState({...history.state,visit},'')
+  tip=visit.at
+  try{sessionStorage.setItem(visit.key,String(tip))}catch{}
+ }
+}
+function showVisits(){
+ const back=document.querySelector('[data-action=back]')
+ const forward=document.querySelector('[data-action=forward]')
+ if(!back||!forward)return
+ back.disabled=visit.at===0
+ forward.disabled=visit.at>=tip
+ back.onclick=()=>history.back()
+ forward.onclick=()=>history.forward()
+}
 function go(slug,route){
  const hash=href(slug,route)
- if(location.hash!==hash)history.pushState({from:location.hash},'',hash)
+ const current=parse()
+ if(location.hash!==hash&&(current?.slug!==slug||current?.route!==route)){
+  history.pushState({from:location.hash},'',hash)
+ }
  openRoute(false)
 }
 let mounted,loading,id=0,assets
 async function openRoute(back=true){
  const next=parse()
  if(!next)return location.reload()
+ trackVisit()
  const ticket=++id
  const {slug,route}=next
  loading?.abort()
@@ -65,6 +94,7 @@ async function openRoute(back=true){
    mounted=mount({slug,data,index,href,go,...assets})
   }
   if(ticket!==id)return
+  showVisits()
   mounted.render(route,back)
   document.documentElement.dataset.ready='yes'
  }catch(error){
@@ -83,7 +113,7 @@ export async function start(context){
   readJSON('brands/kinds.json').catch(()=>({})),readJSON('company-names.ko.json').catch(()=>({})),
   readJSON('company-markets.json').catch(()=>null),
   request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
-  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=motion1':n+'.css'))
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=layers1':n+'.css'))
  ])
  assets={...context,geo,brands,kinds,names,markets,trade}
  oldStyles.forEach(n=>n.remove())
@@ -92,10 +122,6 @@ export async function start(context){
  document.body.innerHTML='<main class="load-message kit-heading" role="status">구조도를 불러오는 중입니다.</main>'
  document.documentElement.classList.remove('sage-start')
  window.addEventListener('hashchange',()=>openRoute())
- window.addEventListener('popstate',e=>{
-  // URL fragment changes dispatch hashchange after popstate. Same-URL entries need no extra render.
-  if(e.state?.from&&location.hash===e.state.from)openRoute()
- })
  if(!location.hash)history.replaceState(null,'','#sage/starship')
  await openRoute()
 }

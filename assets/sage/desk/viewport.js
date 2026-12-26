@@ -52,9 +52,10 @@ export function viewport(host,{paint,tap,interrupt,limits=[.6,5]}){
   const near=e=>press&&Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)<5
   on('pointerdown',e=>{
     if(e.button!==0||pointers.size>=2)return
-    const piece=e.target.closest('[data-piece]')?.dataset.piece
+    const fragment=e.target.closest('[data-piece]')
+    const piece=fragment?.dataset.piece
     const moving=interrupt()
-    press=!moving&&!pointers.size&&piece&&piece!=='ref'?{clientX:e.clientX,clientY:e.clientY,piece}:null
+    press=!moving&&!pointers.size&&piece&&piece!=='ref'?{clientX:e.clientX,clientY:e.clientY,piece,shape:Number(fragment.dataset.shape)}:null
     pointers.set(e.pointerId,e)
     host.setPointerCapture(e.pointerId)
   })
@@ -68,9 +69,9 @@ export function viewport(host,{paint,tap,interrupt,limits=[.6,5]}){
   })
   function end(e){
     if(!pointers.delete(e.pointerId))return
-    const piece=e.type==='pointerup'&&near(e)&&press.piece
+    const hit=e.type==='pointerup'&&near(e)&&press
     press=null
-    if(piece)tap(piece)
+    if(hit)tap(hit.piece,{x:e.clientX,y:e.clientY},hit.shape)
   }
   for(const name of ['pointerup','pointercancel','lostpointercapture'])on(name,end)
   // Chromium and Firefox report precision trackpad pinches as Ctrl + wheel.

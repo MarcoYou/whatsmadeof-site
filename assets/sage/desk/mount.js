@@ -1,5 +1,5 @@
 
-import {draw,processDiagram} from './drawing.js?v=motion1'
+import {draw,processDiagram} from './drawing.js?v=layers1'
 import {supplyPage} from './supply.js?v=names1'
 import {marketView} from './market-view.js'
 import {companyDirectory} from './company-names.js'
@@ -152,7 +152,8 @@ function show(t,content){
  if(!dialog.open){opener=document.activeElement;dialog.showModal()}
 }
 dialog.onclose=()=>{if(opener?.isConnected&&opener.getClientRects().length)opener.focus({preventScroll:true});opener=null}
-function select(k){if(stable(k))renderRoute('products/'+k)}
+let pendingTap
+function select(k,tap){if(stable(k)){pendingTap=tap;renderRoute('products/'+k)}}
 function refresh(){
  tree()
  syncPath()
@@ -293,6 +294,14 @@ function search(){
 }
 
 
+function revealStage(){
+ const diagram=q('.stage')
+ // On a tablet the diagram and the tree share a row. Keep the tree
+ // heading and product visible whenever the whole diagram fits below them.
+ const footer=parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom)||0
+ if(innerWidth>720&&diagram.getBoundingClientRect().bottom+scrollY<=innerHeight-footer)window.scrollTo(0,0)
+ else diagram.scrollIntoView({block:'start'})
+}
 function render(route,back){
  const [id,arg='',more='']=route.split('/')
  const next=Object.hasOwn(titleOf,id)?id:'products'
@@ -307,16 +316,22 @@ function render(route,back){
  document.title=(product?title:titleOf[next]+' · '+title)+' · WhatsMadeOf'
  if(product){
   panel.replaceChildren()
-  focused=stable(arg);current=focused?arg:groups[0];expanded=true
+  focused=stable(arg);current=focused?arg:groups[0]
+  expanded=focused||!movable||!history.state?.assembled
   folders=new Set([parent(current)])
-  if(focused)drawingView.select(current)
-  else drawingView.separate(true)
+  const tap=pendingTap
+  pendingTap=null
+  const animate=prev==='products'&&!viaSearch
   refresh()
+  if(focused)drawingView.select(current,tap,animate)
+  else drawingView.separate(expanded,false,animate)
   if(!hadTree){
    if(prev)host.focus({preventScroll:true})
-   if(innerWidth<1180&&focused)q('.stage').scrollIntoView({block:'start'})
-   else window.scrollTo(0,0)
-  }else if(hadTree&&innerWidth<1180&&!keyboard)q('.stage').scrollIntoView({block:'start'})
+   if(!tap){
+    if(innerWidth<1180&&focused)revealStage()
+    else window.scrollTo(0,0)
+   }
+  }else if(hadTree&&innerWidth<1180&&!keyboard)revealStage()
  }else if(next==='supply'){
   if(stable(arg))current=arg
   supply.showSupply(route,prev===next&&!back)
@@ -383,10 +398,15 @@ function act(a){
  }
  if(a==='help'){
   const refs=(page.refs||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')
-  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 그림이나 계층에서 항목을 누르면 확대됩니다. Esc를 누르면 전체로 돌아옵니다.')+note('그림 위에서 두 손가락을 벌리거나 모아 크기를 조절하고, 한 손가락으로 끌어 이동하세요. 키보드에서는 +와 −로 확대·축소하고 0으로 초기화합니다.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
+  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. Esc를 누르면 전체로 돌아옵니다.')+note('그림 위에서 두 손가락을 벌리거나 모아 크기를 조절하고, 한 손가락으로 끌어 이동하세요. 키보드에서는 +와 −로 확대·축소하고 0으로 초기화합니다.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
  }
 }
-split.onclick=()=>{expanded=!expanded;drawingView.separate(expanded,true);syncPath()}
+split.onclick=()=>{
+ expanded=!expanded
+ history.replaceState({...history.state,assembled:!expanded},'')
+ drawingView.separate(expanded,true)
+ syncPath()
+}
 const theme=q('.theme input[value="'+(document.documentElement.dataset.theme==='dark'?'moon':'sun')+'"]')
 theme.checked=true
 desk.addEventListener('change',e=>{
