@@ -1,0 +1,4 @@
+# Only the static site belongs in the published artifact.
+exclude:
+  - README.md
+  - _tools

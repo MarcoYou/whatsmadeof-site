@@ -1,0 +1,1025 @@
+---
+layout: none
+permalink: /power-hrsg.html
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>배열회수보일러 분해 구조도 · 발전 보일러 · WhatsMadeOf</title>
+<meta name="claude:search" content="가스터빈의 뜨거운 배기로 증기를 만드는 배열회수보일러(HRSG, 기준 모델 벨기에 플레말 발전소, 존 코커릴)를 받침과 철골, 가스 통로와 겉벽, 출구 통로와 굴뚝, 뜨거운 관 묶음, 탈질 설비, 식어 가는 쪽 관 묶음, 지붕과 드럼, 증기 배관의 8개 층으로 나눈 등각 분해도입니다. 길이 73m, 관 27,000가닥 이상, 압력 3단과 재열. 핀 붙은 관, 드럼, 자연 순환, 벽, 탈질 촉매, 신축 이음 단면 상세도로 이어집니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style id="theme">:root{--dot:#d4d4d4}
+html[data-theme="dark"]{--ui:#2c2c2c;--canvas:#1e1e1e;--bd:#444;--ink:#f5f5f5;--ink2:#a0a0a0;--ink3:#6b6b6b;--sel:#0d99ff;--selbg:#1f3a52;--hover:#383838;--dot:#3a3a3a;color-scheme:dark}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]){--ui:#2c2c2c;--canvas:#1e1e1e;--bd:#444;--ink:#f5f5f5;--ink2:#a0a0a0;--ink3:#6b6b6b;--sel:#0d99ff;--selbg:#1f3a52;--hover:#383838;--dot:#3a3a3a;color-scheme:dark}}
+#thm{margin-left:auto;flex:none;height:28px;padding:0 10px;border:1px solid var(--bd);border-radius:6px;background:var(--ui,var(--panel));color:var(--ink);font:12.5px "Pretendard Variable","Pretendard",sans-serif;cursor:pointer;white-space:nowrap}#thm:hover{border-color:var(--sel)}
+</style>
+<style>
+/* VOICE: 차분한 엔지니어링 도면, 군더더기 없는 디자인 툴 화면
+   IDEA: 디자인 툴 편집 화면 = 레이어 목록 / 캔버스 / 속성 패널
+   PICTURE: 흰 설계도 프레임 위 배열회수보일러 등각 분해도
+   COLOUR and TYPE: 흰색 UI, 회색 캔버스, 선택 파랑 #0d99ff, 소재별 연한 색 / Pretendard
+   LAYOUT: 48px 상단바, 240px 왼쪽, 가변 캔버스, 300px 오른쪽, 8px 단위 */
+:root{--ui:#ffffff;--canvas:#f5f5f5;--bd:var(--bd);--ink:#1e1e1e;--ink2:#757575;--ink3:#b3b3b3;--sel:#0d99ff;--selbg:#e5f4ff;--hover:#f5f5f5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--ui);color:var(--ink);font:13px/1.5 "Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+</style>
+<style id="crumb">@media(max-width:600px){.bc-g{display:none}}</style>
+<style id="lv">.row .lv{flex:none;min-width:26px;padding:0 4px;height:16px;line-height:16px;border-radius:4px;font-size:10px;font-weight:500;text-align:center;background:#eef0f4;color:#4a4f59}.row .lv.mat{background:#fbefe0;color:#8a5414}.lvk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:4px 16px 8px 32px;font-size:11px;color:var(--ink3);list-style:none}.lvk .lv{display:inline-block;min-width:22px;padding:0 4px;height:15px;line-height:15px;border-radius:4px;font-size:10px;text-align:center;background:#eef0f4;color:#4a4f59}.lvk .lv.mat{background:#fbefe0;color:#8a5414}</style><!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer.css"><!-- /explorer -->
+</head>
+<body>
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#power" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#power" style="color:var(--ink2);text-decoration:none">전력기기</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">발전기</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">배열회수보일러 분해 구조도</b>
+    </div>
+<div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 드럼)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr) 300px;height:calc(100vh - 48px)}
+.side{background:var(--ui);overflow-y:auto}
+.left{border-right:1px solid var(--bd)}
+.right{border-left:1px solid var(--bd)}
+.ph{height:40px;display:flex;align-items:center;padding:0 16px;font-weight:600;border-bottom:1px solid var(--bd)}
+.ph .tab{margin-right:16px;color:var(--ink2);font-weight:500}
+.ph .tab.on{color:var(--ink);font-weight:600}
+@media (max-width:1180px){.app{grid-template-columns:1fr;height:auto}.left{order:2;border-right:0;border-top:1px solid var(--bd)}.right{order:3;border-left:0;border-top:1px solid var(--bd)}.cv{order:1;height:78vh}}
+
+/* layer tree */
+.tree{list-style:none;margin:0;padding:8px 0}
+.row{height:32px;display:flex;align-items:center;gap:8px;padding:0 16px 0 calc(8px + var(--d,0) * 16px);cursor:pointer;white-space:nowrap;user-select:none}
+.row:hover{background:var(--hover)}
+.row.on{background:var(--selbg)}
+.row.hv{box-shadow:inset 0 0 0 1px var(--sel)}
+.row .chev{width:16px;height:16px;flex:none;display:grid;place-items:center;color:var(--ink2);transition:transform .15s}
+.row.open .chev{transform:rotate(90deg)}
+.row .ic{width:16px;height:16px;flex:none}
+.row .nm{overflow:hidden;text-overflow:ellipsis}
+.row .ct{margin-left:auto;color:var(--ink3);font-size:12px}
+.row.sub .nm{color:var(--ink2)}
+.row.sub.on{background:var(--selbg)}.row.sub.on .nm{color:var(--ink)}
+
+/* canvas */
+.cv{position:relative;background-color:var(--canvas);background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.2px);background-size:16px 16px;overflow:hidden}
+.frame{position:absolute;left:50%;top:48px;bottom:72px;aspect-ratio:600/760;max-width:calc(100% - 48px);transform:translateX(-50%);background-color:#fff;background-image:linear-gradient(#eef0f4 1px,transparent 1px),linear-gradient(90deg,#eef0f4 1px,transparent 1px),linear-gradient(#f6f7f9 1px,transparent 1px),linear-gradient(90deg,#f6f7f9 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.06)}
+.frame{transition:left .35s cubic-bezier(.2,.85,.25,1),max-width .35s}
+.f2{display:none}
+.cv.split .frame{left:calc(25% + 4px);max-width:calc(50% - 32px)}
+.cv.split .f2{display:block;left:calc(75% - 4px)}
+#fig2{display:block;width:100%;height:100%}
+.f2x{position:absolute;right:8px;top:8px;width:24px;height:24px;border:0;border-radius:5px;background:transparent;color:var(--ink2);font:16px/1 "Pretendard Variable","Pretendard",sans-serif;cursor:pointer}
+.f2x:hover{background:var(--hover)}
+.f2nav{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:4px;z-index:1}
+.f2nav button{width:24px;height:24px;border:0;border-radius:5px;background:var(--ui);box-shadow:0 0 0 1px var(--bd);color:var(--ink);font:16px/1 "Pretendard Variable","Pretendard",sans-serif;cursor:pointer}
+.f2nav button:hover:not(:disabled){background:var(--hover)}
+.f2nav button:disabled{color:var(--ink3);cursor:default}
+.f2nav span{display:none}
+@media (max-width:1280px){.f2nav span{display:none}}
+.flabel{position:absolute;left:0;top:-24px;font-size:12px;color:var(--ink2);white-space:nowrap}
+.zw{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .2s}
+#fig{display:block;width:100%;height:100%}
+.sheet{position:absolute;right:0;top:-24px;display:flex;font-size:11px;line-height:16px;color:var(--ink2);background:var(--ui);border:1px solid var(--bd);border-radius:3px;white-space:nowrap;pointer-events:none}
+.sheet span{padding:0 6px;border-right:1px solid var(--bd)}
+.sheet span:nth-child(odd){color:var(--ink3);padding-right:2px;border-right:0}
+.sheet span:last-child{border-right:0}
+#f2l{max-width:calc(100% - 200px)!important}
+#frame>.sheet span:nth-child(-n+2){display:none}
+.tip{position:absolute;left:16px;bottom:16px;max-width:min(320px,calc(100% - 32px));background:var(--ui);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.08);padding:8px 12px;pointer-events:none}
+.tip b{display:block;font-weight:600}
+.tip span{display:block;color:var(--ink2);font-size:12px}
+.tb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:40px;padding:4px;background:var(--ui);border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.1)}
+.tb button{height:32px;min-width:32px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:500 13px "Pretendard Variable","Pretendard",sans-serif;cursor:pointer}
+.tb button:hover{background:var(--hover)}
+.tb button.on{background:var(--sel);color:#fff}
+.tb .sep{width:1px;height:20px;background:var(--bd);margin:0 4px}
+.tb .z{min-width:48px;text-align:center;color:var(--ink2);font-variant-numeric:tabular-nums}
+@media (max-width:600px){.tip{bottom:auto;top:8px;left:8px}.frame{top:56px}}
+
+/* drawing */
+.fc{stroke:rgba(0,0,0,.16);stroke-width:.9;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.sil{fill:none;stroke:#1e1e1e;stroke-width:.9;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.ln{vector-effect:non-scaling-stroke;stroke-linecap:round}
+.ball{stroke:#71717a;stroke-width:.6;vector-effect:non-scaling-stroke}
+.sub{transition:transform .7s cubic-bezier(.2,.85,.25,1);cursor:pointer;filter:drop-shadow(0 5px 5px rgba(0,0,0,.13))}
+.layer,.gpu{transition:opacity .3s}
+#fig.col .xa,#fig:not(.col) .oa{display:none}
+#fig.dim .layer:not(.on),#fig.dim .gpu{opacity:.18}
+#fig.asm .shell-xr,#fig:not(.asm) .shell-op{display:none}
+#fig.asm .xd{stroke-dasharray:none}
+.ov rect{vector-effect:non-scaling-stroke}
+@media (prefers-reduced-motion:reduce){.sub,.zw{transition:none}}
+
+/* inspector */
+.panel{display:none}
+.panel.on{display:block}
+.ihead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--bd)}
+.ihead b{font-weight:600}
+.ihead .k{margin-left:auto;color:var(--ink3);font-size:12px}
+.sec{padding:12px 16px 16px;border-bottom:1px solid var(--bd)}
+.st{font-weight:600;font-size:12px;margin:0 0 8px}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pf{display:flex;flex-direction:column;justify-content:center;min-height:32px;padding:4px 8px;background:var(--hover);border-radius:5px}
+.pf.w{grid-column:1/-1}
+.pf span{font-size:11px;color:var(--ink2);line-height:1.3}
+.pf b{font-weight:500;font-variant-numeric:tabular-nums;line-height:1.4}
+.easy{margin:0 0 8px}
+.why{margin:0;padding-left:16px;color:var(--ink2)}
+.why li{margin:2px 0}
+.fill{display:flex;align-items:center;gap:8px;height:32px;cursor:pointer;border-radius:5px;padding:0 4px;margin:0 -4px}
+.fill:hover{background:var(--hover)}
+.fill i{width:16px;height:16px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);flex:none}
+.fill code{margin-left:auto;font:12px "Pretendard Variable","Pretendard",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink2)}
+details{border-top:1px solid var(--bd)}
+details:first-of-type{border-top:0}
+summary{height:32px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:16px;height:16px;flex:none;background:no-repeat center/8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 1l3 3-3 3' fill='none' stroke='%23757575' stroke-width='1.2'/%3E%3C/svg%3E");transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details p{margin:0 0 8px 24px;color:var(--ink2)}
+.co{margin:0 0 12px 24px;font-size:12px;color:var(--ink2)}
+.co b{color:var(--ink);font-weight:600}
+.src{margin:0;font-size:12px;color:var(--ink2)}
+.links{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.links li span{display:block;font-size:11px;color:var(--ink3)}
+.links a{color:var(--sel);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.note{padding:12px 16px 24px;font-size:12px;color:var(--ink3)}
+</style>
+
+<style id="mobile">
+/* 휴대폰·태블릿 대응: 캔버스 폭(컨테이너 쿼리)과 화면 폭에 맞춰 안내 카드·도구막대·상세도 배치를 바꾼다 */
+.cv{container-type:inline-size;container-name:cv}
+button,a,summary,.row,.fill,.sub,#fig,#fig2{touch-action:manipulation}
+@container cv (max-width:1000px){.tb{left:auto;right:16px;transform:none}}
+@container cv (max-width:780px){
+ .tip{left:8px;right:8px;top:8px;bottom:auto;max-width:none;padding:6px 10px}
+ .tip small{display:none}
+ .tip b,.tip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .frame{top:90px}
+ .tb{left:50%;right:auto;transform:translateX(-50%)}
+ #frame>.flabel{max-width:45%;overflow:hidden;text-overflow:ellipsis}
+ #frame>.sheet span:nth-child(-n+4){display:none}
+}
+@container cv (max-width:440px){
+ .tb{gap:2px;padding:3px;max-width:calc(100% - 16px)}
+ .tb button,.tb a.chem{padding:0 6px}
+ .tb .sep{margin:0 2px}
+ .tb .z{min-width:40px}
+ .frame{max-width:calc(100% - 24px);bottom:68px}
+}
+@media (max-width:1180px){
+ .cv{height:78vh;height:78svh}
+ .right{order:2}.left{order:3}
+ .cv.split{height:150vh;height:150svh}
+ .cv.split .frame{left:50%;max-width:calc(100% - 48px);bottom:calc(50% + 16px)}
+ .cv.split .f2{top:calc(50% + 40px);bottom:72px}
+}
+@media (max-width:600px){
+ header>div{flex-wrap:wrap;height:auto!important;padding:8px 12px!important;row-gap:8px}
+ header>div>div:first-of-type{flex:1 1 calc(100% - 120px)}
+ header>div>div:first-of-type>span{display:none}
+ header>div>div:first-of-type>b{overflow:hidden;text-overflow:ellipsis}
+ #sw{order:3;flex:1 1 auto!important;margin-left:0!important}
+ header>div>div[style*="flex:1"]:not(#sw){display:none}
+ #tEx{order:4}
+}
+@media (pointer:coarse){
+ #sq{font-size:16px!important}
+ .tb{height:44px}.tb button,.tb a.chem{height:36px}
+ .f2nav button,.f2x{width:36px;height:36px}
+ .row,summary,.fill{height:40px}
+}
+</style>
+<style id="mobile2">
+.tb button,.tb a.chem,.tb .z{white-space:nowrap;flex:none}
+@container cv (max-width:780px){.tip small{display:none!important}}
+@media (max-width:600px){
+header>div{row-gap:0!important}
+header>div::after{content:"";order:2;flex-basis:100%;height:0}
+header>div>div:first-of-type{order:1;flex:1 1 0!important;min-width:0;gap:6px!important}
+header>div>div:first-of-type>a{flex:none;font-size:12px}
+header>div>div:first-of-type>b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#tEx{order:2!important;padding:0 12px!important;flex:none}
+#thm{order:3;margin-top:8px;flex:none}
+#sw{order:4!important;flex:1 1 0!important;min-width:0!important;margin-top:8px;margin-left:8px!important}
+}
+@container cv (max-width:520px){
+.tb:has(a.chem:nth-of-type(3)){flex-wrap:wrap;height:auto!important;justify-content:center;row-gap:2px;width:calc(100% - 16px);max-width:400px}
+.tb:has(a.chem:nth-of-type(3))::after{content:"";order:2;flex-basis:100%;height:0}
+.tb:has(a.chem:nth-of-type(3)) span.sep:first-of-type{display:none}
+.tb:has(a.chem:nth-of-type(3)) span.sep:nth-of-type(2),.tb:has(a.chem:nth-of-type(3)) #zOut,.tb:has(a.chem:nth-of-type(3)) #zv,.tb:has(a.chem:nth-of-type(3)) #zIn{order:1}
+.tb:has(a.chem:nth-of-type(3)) a.chem{order:3}
+.cv:not(.split):has(.tb a.chem:nth-of-type(3)) .frame{bottom:110px}
+.cv.split:has(.tb a.chem:nth-of-type(3)) .f2{bottom:110px}
+}
+
+#m2leg{display:none;position:absolute;left:0;right:0;bottom:0;max-height:44%;overflow:auto;margin:0;padding:6px 8px 8px;list-style:none;background:#fff;border-top:1px solid #e6e6e6;color:#1e1e1e;font-size:12.5px;line-height:1.35}
+#m2leg li{display:grid;grid-template-columns:22px 1fr;column-gap:8px;padding:6px 2px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+#m2leg li:last-child{border-bottom:0}
+#m2leg i{grid-row:span 2;width:20px;height:20px;border-radius:50%;background:#1e1e1e;color:#fff;font:600 11px/20px "Pretendard Variable","Pretendard",sans-serif;text-align:center;font-style:normal}
+#m2leg li.lk i{background:#0d99ff}#m2leg li.lk b{color:#0d99ff}
+#m2leg b{font-weight:600}
+#m2leg span{color:#666;font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#m2leg span:empty{display:none}
+@container cv (max-width:780px){.f2 .sheet span:nth-child(-n+2){display:none}.f2 #f2l{max-width:52%!important}}
+</style>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span><span class="tab">에셋</span></div>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">HR-01 · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="90 400 600 390" preserveAspectRatio="xMidYMid meet" role="img" aria-label="존 코커릴 배열회수보일러 층별 분해 등각 투영 선화">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>HR-01</span><span>VIEW</span><span>등각 · 분해</span><span>SCALE</span><span>1칸 = 0.25m · 안쪽은 대표 배치</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품 확대 등각도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">배열회수보일러 (플레말 발전소)</b><span id="ts">마우스를 올리면 부품 이름이, 누르면 하위 소재가 펼쳐집니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid #bfe3ff;border-radius:8px;background:#f2f9ff">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>배열회수보일러</b><span class="k">프레임 · 8개 층</span></div><!-- understand --><div class="sec" id="und"><div class="st">이것만 이해하면 됩니다</div><ol class="why" style="color:var(--ink)"><li style="margin:0 0 6px">가스터빈의 뜨거운 배기를 관 27,000가닥 사이로 지나게 합니다. <b>왜 이렇게 많을까요?</b> 바람은 열을 잘 건네지 않습니다. 그래서 닿는 면을 100만㎡ 넘게 넓히고, 관마다 얇은 띠도 감습니다.</li><li style="margin:0 0 6px">앞에서는 증기를 데우고, 뒤로 갈수록 압력이 낮은 물을 끓입니다. <b>왜 압력을 셋으로 나눌까요?</b> 압력이 낮을수록 물이 낮은 온도에서 끓습니다. 식은 바람에서도 열을 더 거둘 수 있습니다.</li><li style="margin:0 0 6px">물은 펌프 없이 드럼과 관 사이를 돕니다. <b>왜 저절로 돌까요?</b> 끓는 관 속의 물은 거품이 섞여 가볍고, 바깥 강수관의 물은 거품이 없어 무겁기 때문입니다.</li><li style="margin:0 0 6px">바꿔 보면: 통로 안에 버너를 달아 배기를 한 번 더 데우면 고압 증기가 40% 가까이 늘어 전기를 더 만듭니다. <b>왜 또 태울 수 있을까요?</b> 가스터빈 배기에는 산소가 아직 12%쯤 남아 있습니다. 대신 이 연료는 가스터빈을 거치지 않아 발전소 전체 효율이 내려가고, 고압 물을 데우는 데 열을 더 써서 중압 증기는 줄어듭니다.<br><span style="color:var(--ink2)">1시간에 만드는 고압 증기 (F급 발전소 계산 예): 버너 없음 166톤, 버너 켬 230톤</span><br><span style="color:var(--ink2)">1시간에 만드는 중압 증기 (같은 예): 버너 없음 25톤, 버너 켬 15톤</span></li></ol><div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--selbg)"><p style="margin:0"><b>확인 질문</b><br>드럼을 고압, 중압, 저압으로 셋이나 두는 까닭은 무엇일까요?</p><details><summary style="cursor:pointer;color:var(--sel)">답 보기</summary><p style="margin:0">압력이 낮을수록 물이 낮은 온도에서 끓기 때문입니다. 고압 물을 끓이고 식은 바람으로도 증기를 더 만들 수 있습니다.</p></details></div></div><!-- /understand -->
+      <div class="sec"><div class="st">함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="power-gas-turbine.html">뜨거운 배기를 주는 가스터빈 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="power-steam-turbine.html">증기를 받는 증기터빈 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="explore.html#scene/thermal/hrsg">화력발전 풍경 속 배열회수보일러 ↗</a></div>
+      <div class="sec"><div class="st">핵심 수치 (기준 모델: 벨기에 플레말 발전소)</div><div class="props">
+        <div class="pf"><span>길이</span><b>73 m</b></div><div class="pf"><span>폭</span><b>25 m</b></div><div class="pf"><span>굴뚝 높이</span><b>60 m</b></div><div class="pf"><span>무게</span><b>10,500 t</b></div><div class="pf"><span>관</span><b>27,000가닥 이상</b></div><div class="pf"><span>관 길이</span><b>26 m</b></div><div class="pf"><span>드럼</span><b>3개</b></div><div class="pf"><span>지은 때</span><b>2025년 첫 점화</b></div><div class="pf w"><span>열을 받는 면</span><b>100만 ㎡ 이상</b></div><div class="pf w"><span>만드는 증기</span><b>164바 · 602℃, 재열 40바 · 609℃</b></div>
+      </div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div>
+        <p class="easy">가스터빈이 버리는 뜨거운 바람으로 물을 끓이는 거대한 보일러입니다.</p>
+        <ol class="why"><li>가스터빈 배기는 600℃가 넘습니다. 왜 그냥 안 버리나? 연료 열의 절반 넘게가 이 바람에 실려 나갑니다.</li><li>배기가 26m짜리 관 수만 가닥 사이를 지나며 열을 건넵니다. 왜 이렇게 많나? 바람은 열을 잘 안 주므로 닿는 면을 넓혀야 합니다.</li><li>가장 뜨거운 앞쪽에서 증기를 데우고, 뒤로 갈수록 찬 물을 데웁니다. 왜? 늘 바람이 물보다 뜨거워야 열이 넘어갑니다.</li><li>압력을 셋으로 나눠 증기를 만듭니다. 왜? 식은 바람으로는 고압 물을 끓일 수 없지만 저압 물은 끓일 수 있습니다.</li><li>만든 증기는 증기터빈을 돌립니다. 이 발전소 전력의 3분의 1이 여기서 나옵니다.</li></ol></div>
+      <div class="sec"><div class="st">누가 만드나</div>
+        <p class="easy" style="margin:0">기준 모델은 벨기에 <b>존 코커릴</b>이 만들었고, 회사는 750기 넘게 납품했다고 밝힙니다. <b>GE 버노바</b>, 미국 <b>누터에릭슨</b>도 만듭니다. 한국에서는 <b>비에이치아이(BHI)</b>와 <b>SNT에너지</b>가 발전소용으로 주문받아 만듭니다.</p></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links">
+        <li><span>전문지</span><a href="https://www.modernpowersystems.com/analysis/huge-hrsg-for-belgiums-latest-combined-cycle-project-10858319/">Modern Power Systems: 플레말 발전소의 배열회수보일러 (치수, 무게, 관 수, 증기 조건, 관 소재, 2023)</a></li>
+        <li><span>전문지</span><a href="https://gasturbineworld.com/worlds-largest-hrsg/">Gas Turbine World: 세계에서 가장 큰 배열회수보일러 (첫 점화, 사진, 2025)</a></li>
+        <li><span>설계 사양서</span><a href="https://middletoneng.com/wp-content/uploads/2021/12/hrsgprmr.pdf">Ric Middleton: HRSG 사양서 예시 (단의 순서, 단마다의 가스 온도, 벽 구조, 드럼 크기, 덕트 버너, 2009)</a></li>
+        <li><span>전문지</span><a href="https://www.powermag.com/modern-hrsg-designs-maximize-combined-cycle-plant-efficiency/">POWER: 멕시코 엘카르멘 발전소의 배열회수보일러 (지붕 위 드럼과 관 배치 그림, 2021)</a></li>
+        <li><span>제조사 논문</span><a href="https://etn.global/wp-content/uploads/IGTC18_Proceedings/Papers/11.%20Siemens%20Heat%20Transfer%20Technology%20B.V.%20-%20Sebastiaan%20Ruijgrok.pdf">지멘스 HTT: 얇은 드럼을 쓰는 설계 (고압 드럼 지름과 두께, 2018)</a></li>
+        <li><span>공용 그림</span><a href="https://commons.wikimedia.org/wiki/File:HRSGPoster.jpg">위키미디어 공용: 소형 배열회수보일러 옆모습 단면</a></li>
+      </ul></div>
+      <div class="sec"><p class="src">길이, 폭, 높이, 무게, 관 수와 길이, 증기 조건, 가장 뜨거운 관의 소재는 이 발전소의 값입니다. 단의 순서와 벽 구조는 다른 F급 발전소의 사양서를 따랐습니다. 관 묶음 24개(깊이 6줄 × 폭 4개), 드럼 크기, 굴뚝 지름, 관 굵기와 가닥 수, 기둥 자리는 공개된 치수가 없어 <b>대표 배치</b>로 그렸습니다. <b>이 모델은 관 묶음이 옆으로 4개라 흔한 것보다 하나 넓습니다.</b> 보통은 3개입니다. 보는 쪽 벽과 기둥, 입구 지붕의 앞 절반은 속이 보이게 뺐고, 드럼과 관의 단열재도 뺐습니다. 부품별 치수와 무게가 없어 3D와 무게 보기는 만들지 않았습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 받침 · 철골</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>1 / 8 (맨 아래)</b></div><div class="pf"><span>받는 무게</span><b>10,500 t</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div>
+        <p class="easy">보일러 전체를 땅에 앉히고, 사람이 오르내리게 하는 부분입니다.</p>
+        <ol class="why"><li>상자를 땅에서 띄웁니다. 왜? 아래로 물 빼는 관과 모음관이 지나가야 합니다.</li><li>무게는 바닥이 아니라 둘레의 기둥이 받습니다. 왜? 관 묶음을 모두 지붕에 매달기 때문입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>콘크리트 기초</summary><p>보일러 전체를 받치는 콘크리트 판입니다. 모양은 대표 배치입니다.</p></details>
+        <details><summary>다리 · 바닥 보</summary><p>상자와 입구 통로를 떠받칩니다. 간격은 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>보는 쪽 기둥 (자른 밑동)</summary><p>실제로는 지붕까지 올라갑니다. 속이 보이게 밑동만 남겼습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>계단탑</summary><p>층마다 있는 발판을 잇습니다. 사진 속 모양을 따랐습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: Modern Power Systems(무게), Gas Turbine World와 POWER의 사진(계단탑, 기둥).</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 가스 통로 · 겉벽</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>2 / 8</b></div><div class="pf"><span>안쪽 폭</span><b>18.7 m</b></div><div class="pf"><span>안쪽 높이</span><b>26 m</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div>
+        <p class="easy">가스터빈 배기를 받아 넓게 펴고, 관 묶음을 감싸는 상자입니다.</p>
+        <ol class="why"><li>입구가 나팔처럼 벌어집니다. 왜? 좁은 데서 나온 빠른 바람을 관 전체에 고르게 나눠야 합니다.</li><li>단열재를 벽 안쪽에 붙입니다. 왜? 바깥 강판이 차가우면 덜 늘어나고, 값싼 탄소강을 쓸 수 있습니다.</li><li>안감은 여러 조각을 겹쳐 핀에 느슨하게 겁니다. 왜? 뜨거워진 안감이 제멋대로 늘어나도 벽을 밀지 않습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>바닥 · 뒷벽</summary><p>바깥은 두께 6mm쯤의 탄소강 강판이고, 안쪽에 단열재와 스테인리스 안감을 댑니다(F급 사양서).</p></details>
+        <details><summary>넓어지는 입구 통로</summary><p>벽과 같은 세 겹입니다. 강판, 단열재, 스테인리스 안감 순서입니다(F급 사양서).</p></details>
+        <details><summary>곧은 입구 통로</summary><p>이 발전소는 나중에 우회 굴뚝을 달 자리로 길게 남겨 두었습니다. 겉은 강판에 갈비를 대어 만듭니다(F급 사양서).</p></details>
+        <details><summary>신축 이음</summary><p>뜨거워진 통로가 늘어나도 가스터빈을 밀지 않게 하는 주름 이음입니다. 모양은 일반 구조입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: Modern Power Systems(폭, 높이), Gas Turbine World(긴 입구 통로), Middleton 사양서(벽 구조와 소재).</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 출구 통로 · 굴뚝</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>3 / 8 (맨 뒤)</b></div><div class="pf"><span>굴뚝 높이</span><b>60 m</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div>
+        <p class="easy">열을 다 내준 바람을 하늘로 내보내는 부분입니다.</p>
+        <ol class="why"><li>굴뚝으로 나가는 바람은 65℃쯤입니다. 왜 더 안 식히나? 더 식으면 물이 맺혀 쇠가 녹슬고, 열도 얼마 남지 않습니다.</li><li>굴뚝 안쪽에 칠을 합니다. 왜? 식은 바람에서 물방울이 맺히면 쇠가 녹슬기 때문입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>굴뚝</summary><p>탄소강 강판을 말아 만드는 것이 보통입니다(F급 사양서). 지름은 공개된 값이 없어 추정입니다.</p></details>
+        <details><summary>굴뚝 발판</summary><p>연기 측정구와 등을 돌보는 자리입니다. 두 층이라는 점은 사진을 따랐습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>출구 통로</summary><p>보일러 끝에서 굴뚝으로 좁아집니다. 탄소강 강판에 갈비를 대는 것이 보통입니다(F급 사양서).</p></details></div>
+      <div class="sec"><p class="src">출처: Modern Power Systems(높이), Gas Turbine World 사진(발판 두 층, 낮은 출구 통로), Middleton 사양서(소재). 나가는 온도는 제조사 자료의 검색 발췌로 확인했습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 뜨거운 관 묶음</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>4 / 8</b></div><div class="pf"><span>들어오는 가스</span><b>680℃쯤</b></div><div class="pf"><span>증기</span><b>602 · 609℃</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div>
+        <p class="easy">가장 뜨거운 바람을 먼저 만나는 세 줄입니다. 증기를 600℃ 넘게 데우고 고압 물을 끓입니다.</p>
+        <ol class="why"><li>맨 앞에서 과열기와 재열기를 번갈아 놓습니다. 왜? 둘 다 600℃ 넘게 데워야 해서 가장 뜨거운 자리를 나눠 씁니다.</li><li>그다음에 물을 끓입니다. 왜 끓이는 관이 뒤인가? 물은 압력이 정해지면 350℃쯤에서 끓어, 조금 식은 바람으로도 충분합니다.</li><li>관에는 얇은 띠를 나사처럼 감습니다. 왜? 바람과 닿는 면이 몇 배로 늘어납니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>과열기 · 재열기 (가장 뜨거운 줄)</summary><p>가장 뜨거운 관은 오스테나이트계 스테인리스강(슈퍼 304)에 핀을 감아 만듭니다(제조사 발표).</p></details>
+        <details><summary>과열기 · 재열기 (둘째 줄)</summary><p>드럼에서 나온 증기를 1차로 데웁니다. 소재는 확인 못 함.</p></details>
+        <details><summary>고압 증발기 (앞쪽)</summary><p>아래로 들어온 물이 끓어 저절로 드럼으로 올라갑니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: Modern Power Systems(소재, 증기 온도), Middleton 사양서(단의 순서, 모음관 하나에 관 1~3줄). 들어오는 가스 온도는 제조사 자료의 검색 발췌로 확인했습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 탈질 설비 (SCR)</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>5 / 8 (가운데)</b></div><div class="pf"><span>질소산화물</span><b>10 mg/Nm³ 미만</b></div><div class="pf"><span>새는 암모니아</span><b>1.5 mg/Nm³ 이하</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div>
+        <p class="easy">매연 성분인 질소산화물을 질소와 물로 바꾸는 자리입니다.</p>
+        <ol class="why"><li>암모니아를 먼저 뿌리고 촉매를 지나게 합니다. 왜? 촉매 표면에서 암모니아가 질소산화물의 산소를 떼어 갑니다.</li><li>증발기를 둘로 갈라 그 사이에 넣습니다. 왜 하필 여기인가? 촉매는 350℃ 안팎에서 잘 듣는데, 바람이 꼭 그 온도가 되는 자리입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>암모니아 뿌리는 관</summary><p>구멍마다 같은 양을 뿜어야 남는 암모니아가 없습니다. 관 수는 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>촉매층</summary><p>벌집처럼 구멍 난 덩어리를 벽처럼 쌓습니다. 덩어리 수는 대표 배치입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: Modern Power Systems(배출 기준), Middleton 사양서(증발기 사이의 가스 온도 667°F = 353℃).</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 식어 가는 쪽 관 묶음</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>6 / 8</b></div><div class="pf"><span>나가는 가스</span><b>65℃쯤</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div>
+        <p class="easy">남은 열을 끝까지 거두는 세 줄입니다.</p>
+        <ol class="why"><li>고압 물을 끓이고 남은 바람으로 중압, 저압 물을 차례로 끓입니다. 왜? 압력이 낮을수록 낮은 온도에서 끓습니다.</li><li>맨 끝에서는 막 들어온 찬물을 데웁니다. 왜 끝인가? 가장 식은 바람에서도 열을 받으려면 상대가 더 차가워야 합니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>고압 증발기 (뒤쪽) · 고압 급수 예열기</summary><p>앞쪽 증발기가 못 거둔 열로 고압 물을 마저 끓입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>중압 증발기 묶음</summary><p>중압 증기를 만들면서 고압 물도 데웁니다. 소재는 확인 못 함.</p></details>
+        <details><summary>저압 증발기 · 급수 예열기</summary><p>저압 증기를 만들고, 증기터빈에서 돌아온 물을 처음 데웁니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: Middleton 사양서(단의 순서). 세 묶음으로 나눈 것은 대표 배치입니다. 나가는 온도는 제조사 자료의 검색 발췌로 확인했습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="7">
+      <div class="ihead"><b>⑦ 지붕 · 드럼</b><span class="k">그룹 · 6</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>7 / 8</b></div><div class="pf"><span>드럼</span><b>고압 · 중압 · 저압</b></div><div class="pf"><span>물 돌리기</span><b>펌프 없이</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div>
+        <p class="easy">관을 매다는 지붕과, 물과 증기를 가르는 통 3개입니다.</p>
+        <ol class="why"><li>관 묶음을 바닥에 세우지 않고 매답니다. 왜? 26m 관은 뜨거워지면 10~30cm 늘어나는데, 매달면 아래로 자유롭게 늘어납니다.</li><li>펌프 없이 물이 돕니다. 왜? 끓는 관 속 물은 거품이 섞여 가볍고, 바깥 강수관의 물은 무거워 저절로 내려갑니다.</li><li>고압 드럼 벽이 가장 두껍습니다. 왜 문제인가? 두꺼우면 안팎이 고르게 데워지지 않아, 빨리 켜고 끄기 어렵습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>지붕 철골 · 덮개</summary><p>덮개는 벽과 같은 강판, 단열재, 안감입니다(F급 사양서). 그 위의 보가 관 묶음 무게를 받습니다.</p></details>
+        <details><summary>저압 드럼</summary><p>다른 F급 발전소는 안지름 2.1m짜리 탄소강 강판 통을 씁니다(F급 사양서).</p></details>
+        <details><summary>중압 드럼</summary><p>다른 F급 발전소는 안지름 1.4m짜리 탄소강 강판 통을 씁니다(F급 사양서).</p></details>
+        <details><summary>고압 드럼</summary><p>다른 F급 발전소는 안지름 1.8m에 두께 130mm짜리 탄소강 강판 통을 씁니다(F급 사양서).</p></details>
+        <details><summary>상승관</summary><p>끓는 물과 증기를 드럼으로 올립니다. 수는 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>강수관</summary><p>드럼의 물을 상자 바깥으로 내려보냅니다. 굵기는 대표 배치입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: Gas Turbine World(드럼 방식), Middleton 사양서(드럼 크기와 소재, 물길), 지멘스 HTT 논문(고압 드럼 두께), POWER의 그림(드럼과 관이 놓인 모양). 늘어나는 길이는 관이 350~600℃까지 데워질 때의 어림 계산입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="8">
+      <div class="ihead"><b>⑧ 증기 배관 · 소음기</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>8 / 8 (맨 위)</b></div><div class="pf"><span>고압 증기</span><b>164바 · 602℃</b></div><div class="pf"><span>재열 증기</span><b>40바 · 609℃</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div>
+        <p class="easy">만든 증기를 증기터빈으로 보내는 관과, 넘치는 증기를 내보내는 관입니다.</p>
+        <ol class="why"><li>고압 터빈을 지난 증기가 돌아와 다시 데워집니다. 왜? 식은 채로 더 쓰면 물방울이 생겨 날개를 깎습니다.</li><li>드럼마다 안전밸브가 있습니다. 왜? 갑자기 증기를 못 보내게 되면 압력이 치솟습니다. 증기를 하늘로 뿜고, 끝의 소음기가 소리를 줄입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>재열 증기관</summary><p>다시 데운 증기를 중압 터빈으로 보냅니다. 놓인 길은 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>고압 증기관</summary><p>이 발전소의 주증기관은 9% 크롬강 P92로 만듭니다(제조사 발표). 놓인 길은 대표 배치입니다.</p></details>
+        <details><summary>안전밸브 배출관 · 소음기</summary><p>위치와 수는 대표 배치입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: Modern Power Systems(증기 조건, 주증기관 소재), POWER의 그림(소음기 모양).</p></div>
+    </div>
+
+  </aside>
+</main>
+
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('fig'),stack=document.getElementById('stack'),ov=document.getElementById('ov');
+const C=Math.cos(Math.PI/6),S=.5,OX=309,OY=600,CU='#c2702b';
+const P=(x,y,z)=>[OX+(x-y)*C,OY+(x+y)*S-z];
+const pt=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+const M={
+ sr:{t:'#3d8155',l:'#2f6a45',r:'#245637'},abf:{t:'#c69658',l:'#b08146',r:'#956c38'},ccl:{t:'#d6c27e',l:'#c1ab66',r:'#a69152'},
+ uf:{t:'rgba(205,150,62,.42)',l:'rgba(190,136,52,.42)',r:'rgba(170,120,44,.42)',d:'3 2'},
+ si:{sh:1,t:'#bcc1cc',l:'#a2a8b5',r:'#8a909e'},rdl:{t:'#cf9467',l:'#b97d52',r:'#a06a43'},pad:{t:'#d9dbe0',l:'#c3c6cd',r:'#aeb2ba'},
+ gpu:{t:'rgba(150,156,168,.55)',l:'rgba(126,132,145,.55)',r:'rgba(108,114,128,.55)',d:'4 3'},
+ base:{sh:1,t:'#97a3c2',l:'#7f8cad',r:'#6a7797'},phy:{sh:1,t:'#a3aecb',l:'#8a96b6',r:'#74809f'},
+ dram:{sh:1,t:'#b7b2cd',l:'#9f99ba',r:'#8882a6'},muf:{t:'#3b3b41',l:'#303036',r:'#26262b'},
+ emc:{t:'rgba(22,22,26,.16)',l:'rgba(22,22,26,.24)',r:'rgba(22,22,26,.32)',d:'4 3'},
+ ny:{t:'#5b6170',l:'#4b505d',r:'#3d414c'},alf:{sh:1,t:'#d3d6dc',l:'#b9bdc5',r:'#a2a7b0'},cpp:{t:'#eef0f2',l:'#dcdfe3',r:'#c9cdd3'},
+ gr:{sh:1,t:'#45454b',l:'#36363b',r:'#2a2a2e'},cu:{sh:1,t:'#d58a55',l:'#bf7442',r:'#a46136'},pe:{t:'rgba(246,247,249,.94)',l:'rgba(226,229,234,.94)',r:'rgba(208,212,219,.94)'},
+ cer:{t:'#e8e2d3',l:'#d6cfbd',r:'#c2baa6'},ncm:{sh:1,t:'#343b52',l:'#282e41',r:'#1f2433'},ele:{t:'rgba(120,170,230,.18)',l:'rgba(100,150,215,.24)',r:'rgba(85,135,200,.3)',d:'4 3'},
+ ni:{sh:1,t:'#c39a78',l:'#a98163',r:'#8f6b51'},ts:{t:'#e9cd63',l:'#d3b64c',r:'#b99d3d'},pet:{t:'#e7e9ed',l:'#d4d7dc',r:'#c0c4ca'},adh:{t:'#eadcab',l:'#d8c992',r:'#c4b47c'},ptop:{t:'rgba(170,176,188,.34)',l:'rgba(150,156,168,.42)',r:'rgba(132,138,150,.5)',d:'4 3'}};
+const opq=c=>{const m=/rgba\(([^)]*)\)/.exec(c||'');if(!m)return null;const v=m[1].split(',').map(Number);return v[3]<1?'rgb('+v[0]+','+v[1]+','+v[2]+')':null;};
+function box(g,x0,x1,y0,y1,z0,z1,m){
+ [[P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1),m.l],[P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1),m.r],[P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1),m.t]].forEach(f=>{
+  const a={points:pt(f.slice(0,4)),fill:f[4],class:'fc'+(m.d?' xd':'')};if(m.d)a['stroke-dasharray']=m.d;const o=opq(f[4]);if(o){a['data-tr']=f[4];a['data-op']=o;}el('polygon',a,g);});
+ if(m.sh)el('polygon',{points:pt([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)]),fill:'url(#sh)'},g);
+ if(!m.d){el('polygon',{points:pt([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)]),fill:'url(#gL)'},g);
+  el('polygon',{points:pt([P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1)]),fill:'url(#gR)'},g);
+  el('polygon',{points:pt([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)]),fill:'url(#gT)'},g);
+  el('polyline',{points:pt([P(x0,y1,z1),P(x1,y1,z1),P(x1,y0,z1)]),fill:'none',stroke:'#fff','stroke-opacity':.75,'stroke-width':.8,class:'ln'},g);}}
+function sil(g,x0,x1,y0,y1,z0,z1,d){const a={points:pt([P(x0,y0,z1),P(x1,y0,z1),P(x1,y0,z0),P(x1,y1,z0),P(x0,y1,z0),P(x0,y1,z1)]),class:'sil'+(d?' xd':'')};if(d)a['stroke-dasharray']=d;el('polygon',a,g);}
+function ln(g,a,b,s,w,x){const o={x1:a[0].toFixed(1),y1:a[1].toFixed(1),x2:b[0].toFixed(1),y2:b[1].toFixed(1),stroke:s,'stroke-width':w||.9,class:'ln'};if(x)Object.assign(o,x);return el('line',o,g);}
+function ball(g,x,y,z,r){const p=P(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:'url(#gs)',class:'ball'},g);}
+function dot(g,x,y,z,r,f){const p=P(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:f},g);}
+function grid(x0,x1,dx,y0,y1,dy){const a=[];for(let x=x0;x<=x1+.01;x+=dx)for(let y=y0;y<=y1+.01;y+=dy)a.push([x,y]);return a.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1]));}
+function topRect(g,x0,x1,y0,y1,z,fill,stroke,w){return el('polygon',{points:pt([P(x0,y0,z),P(x1,y0,z),P(x1,y1,z),P(x0,y1,z)]),fill:fill,stroke:stroke||'none','stroke-width':w||.6,class:'ln'},g);}
+
+const LAYERS=[];
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const faceL=(g,y,u0,u1,z0,z1,f,o)=>el('polygon',Object.assign({points:pt([P(u0,y,z0),P(u1,y,z0),P(u1,y,z1),P(u0,y,z1)]),fill:f,class:'ln'},o||{}),g);
+const faceR=(g,x,u0,u1,z0,z1,f,o)=>el('polygon',Object.assign({points:pt([P(x,u0,z0),P(x,u1,z0),P(x,u1,z1),P(x,u0,z1)]),fill:f,class:'ln'},o||{}),g);
+const PP=q=>P(q[0],q[1],q[2]);
+function hull(p0){const p=p0.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+ for(const q of p){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q);}
+ for(let i=p.length-1;i>=0;i--){const q=p[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q);}return lo.slice(0,-1).concat(up.slice(0,-1));}
+const poly3=(g,q,fill,o)=>el('polygon',Object.assign({points:pt(q.map(PP)),fill:fill,class:'fc'},o||{}),g);
+function cyl3(g,c0,c1,e1,e2,r,m,o){const n=28,R=c=>{const a=[];for(let i=0;i<n;i++){const t=i/n*2*Math.PI,cs=Math.cos(t),sn=Math.sin(t);a.push([c[0]+r*(cs*e1[0]+sn*e2[0]),c[1]+r*(cs*e1[1]+sn*e2[1]),c[2]+r*(cs*e1[2]+sn*e2[2])]);}return a;};
+ const r0=R(c0),r1=R(c1),h=hull(r0.concat(r1).map(PP));
+ el('polygon',{points:pt(h),fill:m.l,class:'fc'},g);el('polygon',{points:pt(h),fill:'url(#gC)'},g);
+ const ax=(c1[0]-c0[0])+(c1[1]-c0[1])+(c1[2]-c0[2]),vis=ax>=0?r1:r0;
+ el('polygon',{points:pt(vis.map(PP)),fill:m.t,class:'fc'},g);if(m.sh)el('polygon',{points:pt(vis.map(PP)),fill:'url(#sh)'},g);
+ if(!(o&&o.nosil))el('polygon',{points:pt(h),class:'sil'},g);}
+/* 복합발전용 배열회수보일러. 기준 모델: 존 코커릴, 벨기에 플레말 발전소 (875MW, SGT5-9000HL 가스터빈 뒤).
+   좌표 1칸 = 0.25m. 전체 길이 73m = 292칸, 폭 25m = 100칸, 굴뚝 60m = 240칸, 케이싱 안쪽 폭 18.7m = 75칸, 높이 26m = 104칸. 여기까지가 공개된 값.
+   관 묶음 24개(깊이 6줄 × 폭 4개), 단의 순서는 F급 예시 사양서. 묶음 나눔, 드럼 · 관 굵기, 굴뚝 지름은 대표 배치.
+   x = 길이 (0 = 굴뚝 쪽, 292 = 가스터빈 쪽). 가스는 x 가 줄어드는 쪽으로 흐른다. y=88 이 보는 쪽 벽. 이 벽과 입구 지붕의 앞 절반은 속이 보이게 뺐다. */
+const YC=50,ZC=60,RD=Math.PI/180;
+const K={conc:'#dad7d0',steel:'#8d999c',steelD:'#74807f',case:'#a3abad',caseD:'#858d90',liner:'#cfd2d3',ins:'#e4d9b4',st:'#c6cbd0',stD:'#9aa1a7',sh:'#c39f84',rh:'#bda692',ev:'#a0978e',ec:'#949a9f',hd:'#8f867e',cat:'#c3ad7c',nh:'#aab4b8',drum:'#ad9b90',rise:'#b58e6e',down:'#8d8794',jack:'#cdd1d4',deck:'#b4b7ae',joint:'#5a5f66',white:'#eceded'};
+const cyl=(x,r,a)=>[x,YC+r*Math.cos(a*RD),ZC+r*Math.sin(a*RD)];
+const LT=(v=>{const n=Math.hypot(...v);return v.map(q=>q/n);})([.05,.42,.9]),HV=(v=>{const n=Math.hypot(...v);return v.map(q=>q/n);})([.35,.65,.95]);
+function lit(h,n,thin){const d=Math.max(0,n[0]*LT[0]+n[1]*LT[1]+n[2]*LT[2]),s=Math.pow(Math.max(0,n[0]*HV[0]+n[1]*HV[1]+n[2]*HV[2]),14),k=thin?.8+.26*d:.6+.46*d,w=.3*s,v=parseInt(h.slice(1),16);
+ return '#'+[v>>16,v>>8&255,v&255].map(c=>{c=Math.min(255,c*k);return Math.round(c+(255-c)*w).toString(16).padStart(2,'0');}).join('');}
+/* 면을 모아 두었다가 먼 것부터 칠한다 */
+function Bag(){const F=[];return{F,
+ poly(q,fill,cls,bias,o){const c=q.reduce((s,p)=>s+p[0]+p[1]+p[2],0)/q.length;F.push([c+(bias||0),q,fill,cls,o]);},
+ line(q,op,cls,bias){const c=q.reduce((s,p)=>s+p[0]+p[1]+p[2],0)/q.length;F.push([c+(bias||0)+.6,q,null,cls,op]);},
+ out(g){F.sort((a,b)=>a[0]-b[0]).forEach(f=>{if(f[2])el('polygon',Object.assign({points:pt(f[1].map(PP)),fill:f[2],stroke:f[2],'stroke-width':.35,'stroke-linejoin':'round',class:f[3]||''},f[4]||{}),g);
+  else el('polyline',{points:pt(f[1].map(PP)),fill:'none',stroke:'#23262b','stroke-opacity':f[4],'stroke-width':.5,class:'ln '+(f[3]||'')},g);});}};}
+const vis=n=>n[0]+n[1]+n[2]>1e-6;
+/* 회전체 겉면(in=0) 또는 안쪽 면(in=1). prof = [[x,r],...] x가 커지는 순서 */
+function rev(B,prof,a0,a1,col,o){o=o||{};const st=o.step||7.5,sg=o.in?-1:1,cl=o.cls||'';
+ for(let i=0;i<prof.length-1;i++){const[x0,r0]=prof[i],[x1,r1]=prof[i+1],L=Math.hypot(x1-x0,r1-r0);if(!L)continue;
+  for(let a=a0;a<a1-.01;a+=st){const b=Math.min(a1,a+st),m=(a+b)/2,n=[-(r1-r0)/L*sg,(x1-x0)/L*Math.cos(m*RD)*sg,(x1-x0)/L*Math.sin(m*RD)*sg];if(!vis(n))continue;
+   B.poly([cyl(x0,r0,a),cyl(x1,r1,a),cyl(x1,r1,b),cyl(x0,r0,b)],lit(o.cf?o.cf(i):col,n),typeof cl==='function'?cl(m):cl,o.bias);}}
+ if(!o.noln)prof.forEach(([x,r],i)=>{let run=[],k=null;const fl=()=>{if(run.length>1)B.line(run,o.lo||.28,k,o.bias);run=[];};
+  for(let a=a0;a<=a1+.01;a+=st){const n=[0,Math.cos(a*RD)*sg,Math.sin(a*RD)*sg],c=typeof cl==='function'?cl(a):cl;if(vis(n)&&(k===null||k===c)){k=c;run.push(cyl(x,r,a));if(run.length>3){fl();run=[cyl(x,r,a)];}}else{fl();k=c;if(vis(n))run=[cyl(x,r,a)];}}fl();});}
+/* x가 큰 쪽을 보는 고리 면 */
+function ann(B,x,r0,r1,a0,a1,col,o){o=o||{};const st=o.step||7.5;for(let a=a0;a<a1-.01;a+=st){const b=Math.min(a1,a+st);B.poly([cyl(x,r0,a),cyl(x,r1,a),cyl(x,r1,b),cyl(x,r0,b)],lit(col,[1,0,0]),typeof o.cls==='function'?o.cls((a+b)/2):o.cls,o.bias);}
+ if(!o.noln)[r0,r1].forEach(r=>{for(let a=a0;a<a1-.01;a+=st*2)B.line([cyl(x,r,a),cyl(x,r,Math.min(a1,a+st)),cyl(x,r,Math.min(a1,a+st*2))],.3,typeof o.cls==='function'?o.cls(a+1):o.cls,o.bias);});}
+/* 날개 한 장. 축 뒤로 숨는 먼 쪽 날개는 보이는 부분(반지름 hid 바깥)만 남긴다 */
+function blade(B,x,a,rh,rt,c,beta,col,o){o=o||{};const f=(a-45)*RD;if(Math.cos(f)<.15&&o.hid){const s=Math.abs(Math.sin(f));rh=Math.max(rh,s>.01?o.hid/s:1e9);if(rh>rt-1)return;}
+ if(o.lim){rt=Math.min(rt,o.lim(x,f));if(rh>rt-1)return;}
+ const cb=Math.cos(beta*RD)*c/2,sb=Math.sin(beta*RD)*c/2,q=(sx,r,tw)=>cyl(x+sx*cb*(1-tw*.25),r,a+sx*sb*(1+tw*.35)/r/RD);
+ let n=[-Math.sin(beta*RD),-Math.sin(a*RD)*Math.cos(beta*RD),Math.cos(a*RD)*Math.cos(beta*RD)];if(!vis(n))n=n.map(v=>-v);
+ B.poly([q(-1,rh,0),q(1,rh,0),q(1,rt,1),q(-1,rt,1)],lit(col,n,1),o.cls,o.bias,{stroke:'#3c424a','stroke-width':.22,'stroke-opacity':.75});}
+/* 로터를 돌릴 때의 각도. 도는 쪽은 각도가 커지는 방향이고, 앞 가장자리(흡기 쪽)가 먼저 나간다 */
+let ROT=0;
+function row(B,x,n,rh,rt,c,beta,col,o){o=o||{};const a0=o.a0??0,a1=o.a1??360;for(let i=0;i<n;i++){const a=((i+.5)*360/n+(o.rot?ROT:0))%360;if(a<a0||a>a1)continue;blade(B,x,a,rh,rt,c,beta,col,Object.assign({},o,{cls:typeof o.cls==='function'?o.cls(a):o.cls}));}}
+/* 자른 면: 각도 a 평면 위의 (x, r) 다각형 */
+const sec=(g,a,poly,col,o)=>el('polygon',Object.assign({points:pt(poly.map(q=>PP(cyl(q[0],q[1],a)))),fill:col,stroke:'#23262b','stroke-opacity':.55,'stroke-width':.5,class:'ln','stroke-linejoin':'round'},o||{}),g);
+
+
+/* 그리는 순서(먼 것 → 가까운 것)와 목록 순서를 따로 둔다. 부품마다 제 묶음을 갖는다 */
+const TIER=[];
+function layer(name,tip){const L={name,tip,subs:[],gs:[]};LAYERS.push(L);return L;}
+function sub(L,name,spec,sw,tier,draw){const w=el('g',{class:'layer'}),g=el('g',{class:'sub'},w);draw(g);L.gs.push(w);TIER.push([tier,TIER.length,w]);const s={g,name,spec,sw,draw};L.subs.push(s);
+ const li=LAYERS.indexOf(L),si=L.subs.length-1;
+ g.addEventListener('mouseenter',()=>{tip(name,spec);hoverBox(g,name);});g.addEventListener('mouseleave',()=>{resetTip();hoverBox(null);});
+ g.addEventListener('click',e=>{e.stopPropagation();select(li+1,state.sel===li+1?si:-1);});return s;}
+
+
+/* 한 부품이 다른 부품의 앞뒤에 걸치면 조각을 나눠 깊이를 따로 준다 */
+function more(L,tier,draw){const s=L.subs[L.subs.length-1],li=LAYERS.indexOf(L),si=L.subs.length-1,w=el('g',{class:'layer'}),g=el('g',{class:'sub'},w);draw(g);L.gs.push(w);TIER.push([tier,TIER.length,w]);globalThis.MutationObserver&&new MutationObserver(()=>{g.setAttribute('class',s.g.getAttribute('class'));g.style.cssText=s.g.style.cssText;}).observe(s.g,{attributes:true,attributeFilter:['class','style']});(s.more=s.more||[]).push([g,draw]);
+ g.addEventListener('mouseenter',()=>{tip(s.name,s.spec);hoverBox(s.g,s.name);});g.addEventListener('mouseleave',()=>{resetTip();hoverBox(null);});g.addEventListener('click',e=>{e.stopPropagation();select(li+1,state.sel===li+1?si:-1);});}
+const mat=c=>({t:lit(c,[0,0,1]),l:lit(c,[0,1,0]),r:lit(c,[1,0,0])});
+const X0=56,X1=190,Y0=12,Y1=88,ZF=14,ZT=118,XD=238,XE=285;
+/* 관: 굵은 선을 겹쳐 그린다. r = 반지름(칸) */
+function pipe(g,q,r,c,o){o=o||{};const p=pt(q.map(PP)),w=2.45*r,k=el('g',{class:o.cls||''},g),s=(col,wd,op,dy)=>el('polyline',{points:dy?pt(q.map(PP).map(a=>[a[0]-dy*.7,a[1]-dy])):p,fill:'none',stroke:col,'stroke-width':wd.toFixed(2),'stroke-linejoin':'round','stroke-linecap':o.cap||'butt','stroke-opacity':op},k);
+ s('#23262b',w+.8,.62);s(lit(c,[.5,.6,.1]),w,1);s(lit(c,[0,.3,.95]),w*.42,.85,w*.16);return k;}
+/* 꺾이는 곳을 둥글게 */
+function bend(q,R){const o=[q[0]];for(let i=1;i<q.length-1;i++){const a=q[i-1],b=q[i],c=q[i+1],d=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1],u[2]-v[2]),r=Math.min(R,d(a,b)/2,d(b,c)/2),m=(u,v,t)=>u.map((x,j)=>x+(v[j]-x)*t),s=m(b,a,r/d(a,b)),e=m(b,c,r/d(b,c));for(let k=0;k<=6;k++){const t=k/6;o.push(m(m(s,b,t),m(b,e,t),t));}}o.push(q[q.length-1]);return o;}
+const line3=(g,q,w,op,c)=>el('polyline',{points:pt(q.map(PP)),fill:'none',stroke:c||'#23262b','stroke-width':w||.5,'stroke-opacity':op??.5,'stroke-linejoin':'round',class:'ln'},g);
+const EDGE={stroke:'#23262b','stroke-opacity':.5,'stroke-width':.5,'stroke-linejoin':'round',class:'ln'};
+const face=(g,q,c,n,o)=>poly3(g,q,lit(c,n),Object.assign({},EDGE,o||{}));
+/* 세로 원통 */
+function vc(g,x,y,z0,z1,r,c,r1){r1=r1||r;const B=Bag(),n=36;for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,m=(a+b)/2;if(Math.cos(m)+Math.sin(m)<-.05)continue;const f=(t,z,q)=>[x+q*Math.cos(t),y+q*Math.sin(t),z];B.poly([f(a,z0,r),f(b,z0,r),f(b,z1,r1),f(a,z1,r1)],lit(c,[Math.cos(m),Math.sin(m),0]));}B.out(g);
+ const R=(z,q)=>Array.from({length:49},(_,i)=>{const a=i/48*2*Math.PI;return[x+q*Math.cos(a),y+q*Math.sin(a),z];});poly3(g,R(z1,r1),lit(c,[0,0,1]),EDGE);el('polygon',Object.assign({points:pt(hull(R(z0,r).concat(R(z1,r1)).map(PP))),fill:'none'},EDGE),g);}
+/* y 방향으로 누운 드럼: 양 끝은 둥근 뚜껑 */
+function drum(g,x,z,r,y0,y1,c){const pr=[],h=r*.9;for(let i=0;i<=6;i++){const t=i/6*Math.PI/2;pr.push([y0+h-h*Math.cos(t),r*Math.sin(t)]);}for(let i=0;i<=6;i++){const t=(1-i/6)*Math.PI/2;pr.push([y1-h+h*Math.cos(t),r*Math.sin(t)]);}
+ const B=Bag(),P3=(y,q,a)=>[x+q*Math.cos(a),y,z+q*Math.sin(a)];for(let i=0;i<pr.length-1;i++){const[a0,q0]=pr[i],[a1,q1]=pr[i+1],L=Math.hypot(a1-a0,q1-q0);if(!L)continue;for(let k=0;k<36;k++){const a=k*10*RD,b=(k+1)*10*RD,m=(a+b)/2,n=[Math.cos(m)*(a1-a0)/L,-(q1-q0)/L,Math.sin(m)*(a1-a0)/L];if(!vis(n))continue;B.poly([P3(a0,q0,a),P3(a1,q1,a),P3(a1,q1,b),P3(a0,q0,b)],lit(i>6?'#c9ccd0':c,n));}}B.out(g);
+ const all=[];pr.forEach(([y,q])=>{for(let k=0;k<24;k++)all.push(P3(y,q,k*15*RD));});el('polygon',Object.assign({points:pt(hull(all.map(PP))),fill:'none'},EDGE),g);
+ [y1-h,y0+h].forEach(y=>{const s=[];for(let a=-45;a<=135;a+=10)s.push(P3(y,r,a*RD));line3(g,s,.5,.45);});for(let y=y0+h+13;y<y1-h-4;y+=13){const s=[];for(let a=-45;a<=135;a+=10)s.push(P3(y,r,a*RD));line3(g,s,.35,.28);}
+ /* 사람 구멍 */const mh=[];for(let k=0;k<24;k++)mh.push([x+r*.42*Math.cos(k*15*RD),y1+.3,z+r*.42*Math.sin(k*15*RD)]);poly3(g,mh,'#8b9096',EDGE);}
+const MY=Array.from({length:4},(_,i)=>[13+i*18.9,13+i*18.9+17.3]);
+/* 관 한 줄 묶음(하프): 위 모음관, 세로 관, 아래 모음관. full = 앞이 트인 줄이라 관을 다 그림 */
+function harp(g,x,rows,c,full,rh){const d=rows*1.75,x1=x+d;rh=rh||1.35;MY.forEach(([a,b],i)=>{const near=i===3;
+  face(g,[[x1,a,20],[x1,b,20],[x1,b,111],[x1,a,111]],c,[1,0,0],{'stroke-opacity':.25});
+  const f=full?a+.6:near?b-6:b-1.8;for(let y=b-.9;y>f;y-=1.75){line3(g,[[x1,y-.45,20],[x1,y-.45,111]],.42,.34,'#2c2a28');line3(g,[[x1,y,20],[x1,y,111]],.5,.55,lit(c,[0,.3,1]));}
+  if(near||full)[38,56,74,92].forEach(z=>line3(g,[[x1+.2,full?a:b-6,z],[x1+.2,b,z]],.8,.55,'#4a4c50'));
+  if(near){faceL(g,b,x,x1,20,111,lit(c,[0,1,0]),EDGE);for(let k=0;k<rows;k++){line3(g,[[x+k*1.75+.35,b,20],[x+k*1.75+.35,b,111]],.45,.5);line3(g,[[x+k*1.75+1,b,20],[x+k*1.75+1,b,111]],.55,.55,'#fff');}[38,56,74,92].forEach(z=>line3(g,[[x,b+.1,z],[x1,b+.1,z]],.9,.6,'#4a4c50'));}
+  [18.6,112.4].forEach(z=>{const m=(x+x1)/2;cyl3(g,[m,a,z],[m,b,z],[1,0,0],[0,0,1],rh,mat(K.hd),{nosil:1});});
+ });}
+const bundle=(g,x,list)=>{let q=x;list.forEach(([r,c,rh],i)=>{harp(g,q,r,c,i===list.length-1,rh);q+=r*1.75+1.7;});};
+function rail(g,q,h){[h,h/2].forEach(z=>line3(g,q.map(p=>[p[0],p[1],p[2]+z]),.45,.6,'#5d676a'));for(let i=0;i<q.length-1;i++){const a=q[i],b=q[i+1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/9));for(let k=0;k<=n;k++){const t=k/n,p=a.map((v,j)=>v+(b[j]-v)*t);line3(g,[p,[p[0],p[1],p[2]+h]],.45,.6,'#5d676a');}}}
+
+/* ① 받침 · 철골 */
+const L1=layer('① 받침 · 철골','보일러 전체 무게를 땅에 전하고, 사람이 오르내리는 부분');
+sub(L1,'콘크리트 기초','땅 위에 넓게 깐 바닥. 전체 무게 10,500톤을 받음. 모양은 대표 배치',K.conc,1,g=>{box(g,-8,300,-2,102,-4,0,mat(K.conc));});
+sub(L1,'다리 · 바닥 보','보일러 상자와 입구 통로를 땅에서 3m쯤 띄워 받침. 간격은 대표 배치',K.steel,1.1,g=>{
+ const leg=(x,y)=>box(g,x-1.6,x+1.6,y-1.6,y+1.6,0,9,mat(K.steel));[62,92,122,152,184].forEach(x=>{[16,50,84].forEach(y=>leg(x,y));box(g,x-1,x+1,12,88,8,10.4,mat(K.steelD));});[[210,24,76],[236,34,66],[262,34,66],[282,34,66]].forEach(([x,a,b])=>{leg(x,a);leg(x,b);box(g,x-1,x+1,a-2,b+2,8,10.4,mat(K.steelD));});});
+sub(L1,'보는 쪽 기둥 (자른 밑동)','지붕까지 올라가 관과 드럼의 무게를 받는 기둥. 속이 보이게 밑동만 남김',K.steel,60,g=>[62,92,122,152,184].forEach(x=>{box(g,x-2.2,x+2.2,92,97,0,20,mat(K.steel));topRect(g,x-2.2,x+2.2,92,97,20.05,'#dfe2e4','#23262b',.5);}));
+sub(L1,'계단탑','여러 층 발판을 잇는 계단. 사진 속 모양을 따른 대표 배치',K.steel,61,g=>{const a=[34,50],b=[93,107],H=126,c='#6d797c',po=(x,y)=>pipe(g,[[x,y,0],[x,y,H]],.55,K.steel);po(34,93);po(50,93);po(34,107);
+ for(let i=0,z=14;z<=H;z+=14,i++){box(g,34,50,93,107,z-.8,z,mat(K.deck));line3(g,i%2?[[36,107,z-14],[48,107,z-.8]]:[[48,107,z-14],[36,107,z-.8]],1.5,.9,'#8b9698');line3(g,i%2?[[50,95,z-14],[50,105,z-.8]]:[[50,105,z-14],[50,95,z-.8]],.6,.6,c);rail(g,[[34,107,z],[50,107,z],[50,93,z]],3.6);}po(50,107);});
+
+/* ② 가스 통로 · 겉벽 */
+const L2=layer('② 가스 통로 · 겉벽','가스터빈 배기를 받아 넓게 펴고, 관 묶음을 감싸는 상자');
+const TH=2.2;
+sub(L2,'바닥 · 뒷벽','안쪽 폭 18.7m, 높이 26m. 바깥 강판, 단열재, 안감의 세 겹. 보는 쪽 벽은 빼고 그림',K.liner,10,g=>{
+ face(g,[[X0,Y0,ZF],[X1,Y0,ZF],[X1,Y1,ZF],[X0,Y1,ZF]],K.liner,[0,0,1]);face(g,[[X0,Y0,ZF],[X1,Y0,ZF],[X1,Y0,ZT],[X0,Y0,ZT]],K.liner,[0,1,0]);
+ for(let x=X0+8;x<X1;x+=9.6)line3(g,[[x,Y0,ZF],[x,Y0,ZT]],.35,.28);for(let z=ZF+13;z<ZT;z+=13)line3(g,[[X0,Y0,z],[X1,Y0,z]],.35,.28);
+ for(let x=X0+12.8;x<X1;x+=9.6)for(let z=ZF+6.5;z<ZT;z+=13)dot(g,x,Y0,z,.7,'#7d8386');
+ topRect(g,X0,X1,Y0-TH-1,Y0,ZT,lit(K.ins,[0,0,1]),'#23262b',.4);
+ faceL(g,Y1,X0,X1,ZF-1,ZF,lit(K.liner,[0,1,0]),EDGE);faceL(g,Y1,X0,X1,ZF-3,ZF-1,lit(K.ins,[0,1,0]),EDGE);faceL(g,Y1,X0,X1,ZF-4,ZF-3,lit(K.caseD,[0,1,0]),EDGE);});
+/* 넓어지는 입구 통로: 바닥, 먼 벽, 지붕의 먼 쪽 절반 */
+sub(L2,'넓어지는 입구 통로','좁고 빠른 배기를 넓게 펴서 관 묶음 전체에 고르게 보냄. 앞 절반은 잘라 속을 보임',K.case,40,g=>{
+ const zr=52,a=[X1,Y0],b=[XD,32];
+ face(g,[[X1,Y0,ZF],[XD,32,ZF],[XD,68,ZF],[X1,Y1,ZF]],K.liner,[0,0,1]);
+ face(g,[[X1,Y0,ZF],[XD,32,ZF],[XD,32,zr],[X1,Y0,ZT]],K.liner,[-.3,.95,0]);[.25,.5,.75].forEach(t=>line3(g,[[X1+48*t,Y0+20*t,ZF],[X1+48*t,Y0+20*t,ZT-66*t]],.35,.3));[.33,.66].forEach(t=>line3(g,[[X1,Y0,ZF+104*t],[XD,32,ZF+38*t]],.35,.3));
+ const n=[.81,0,.59];face(g,[[X1,Y0,ZT],[XD,32,zr],[XD,50,zr],[X1,50,ZT]],K.case,n);
+ [.2,.4,.6,.8].forEach(t=>{const x=X1+48*t,z=ZT-66*t,y=Y0+20*t;face(g,[[x,y,z],[x,50,z],[x,50,z+2.6],[x,y,z+2.6]],K.caseD,[1,0,0]);face(g,[[x,y,z+2.6],[x,50,z+2.6],[x-1.6,50,z+4.4],[x-1.6,y,z+4.4]],K.case,[0,0,1]);});[.36,.68].forEach(t=>line3(g,[[X1,Y0+38*t,ZT+.5],[XD,32+18*t,zr+.5]],1,.4));
+ /* 자른 면: 안감, 단열재, 강판 */
+ const cut=(p,q,t0,t1,c)=>face(g,[[p[0],p[1],p[2]-t1],[q[0],q[1],q[2]-t1],[q[0],q[1],q[2]-t0],[p[0],p[1],p[2]-t0]],c,[0,1,0]);
+ [[0,.9,K.caseD],[.9,3.6,K.ins],[3.6,4.5,K.liner]].forEach(([u,v,c])=>cut([X1,50,ZT],[XD,50,zr],u,v,c));
+ [[0,1,K.liner],[1,3,K.ins],[3,4,K.caseD]].forEach(([u,v,c])=>cut([X1,Y1,ZF],[XD,68,ZF],u,v,c));});
+sub(L2,'곧은 입구 통로','가스터빈 출구에서 이어지는 긴 통로. 플레말에서는 우회 굴뚝을 나중에 달 자리로 길게 둠',K.case,41,g=>{const m=mat(K.case);box(g,XD,XE,32,68,ZF-4,52,m);faceR(g,XE,35,65,ZF-1,49,'#3a3d42',EDGE);
+ for(let x=XD+4;x<XE-2;x+=9){faceL(g,68.2,x,x+1.6,ZF-4,52,lit(K.caseD,[0,1,0]),EDGE);topRect(g,x,x+1.6,32,68,52.2,lit(K.caseD,[0,0,1]),'#23262b',.4);}});
+sub(L2,'신축 이음','질긴 천을 겹친 주름 이음. 뜨거워져 늘어난 만큼 접혀 가스터빈을 밀지 않음. 일반 구조',K.joint,42,g=>{box(g,XE,XE+4.5,31,69,ZF-5,53,mat(K.joint));[1.4,2.9].forEach(d=>{line3(g,[[XE+d,69,ZF-5],[XE+d,69,53],[XE+d,31,53]],.5,.6,'#aab0b7');});box(g,XE+4.5,XE+7,30.5,69.5,ZF-5.5,53.5,mat(K.steelD));faceR(g,XE+7,35,65,ZF-1,49,'#2b2e33',EDGE);faceR(g,XE+7,37,63,ZF+1,47,'#43332c',EDGE);});
+
+/* ③ 출구 통로 · 굴뚝 */
+const L3=layer('③ 출구 통로 · 굴뚝','열을 다 내준 배기를 하늘로 내보내는 부분');
+sub(L3,'굴뚝','높이 60m. 지름은 공개된 값이 없어 추정(8m)',K.st,3,g=>{vc(g,15,50,0,126,16,K.st);[24,48,72,96].forEach(z=>ringL(g,15,50,z,16));});
+function ringL(g,x,y,z,r,w,op){const s=[];for(let a=-45;a<=135;a+=7.5)s.push([x+r*Math.cos(a*RD),y+r*Math.sin(a*RD),z]);line3(g,s,w||.4,op||.3);}
+const oct=(r,z)=>Array.from({length:8},(_,i)=>[15+r*Math.cos((i*45+22.5)*RD),50+r*Math.sin((i*45+22.5)*RD),z]);
+function plat(g,z,r,up){const T=oct(r,z),U=oct(r,z-2);for(let i=0;i<8;i++){const j=(i+1)%8,m=(i*45+45)*RD;if(Math.cos(m)+Math.sin(m)<=0)continue;face(g,[U[i],U[j],T[j],T[i]],K.steelD,[Math.cos(m),Math.sin(m),0]);}poly3(g,T,lit(K.deck,[0,0,1]),EDGE);const R=(k)=>k.map(i=>oct(r-.5,z)[i%8]);rail(g,R([3,4,5,6,7]),5);up();rail(g,R([7,8,9,10,11]),5);}
+more(L3,3.1,g=>{plat(g,126,24,()=>{vc(g,15,50,126,222,14.6,K.st);[150,174,198].forEach(z=>ringL(g,15,50,z,14.6));});});
+sub(L3,'굴뚝 발판','연기 측정구와 항공 장애등을 돌보는 둥근 발판 두 층. 사진 속 모양',K.deck,3.2,g=>{plat(g,222,23,()=>{vc(g,15,50,222,240,14.6,K.st);const s=[];for(let i=0;i<48;i++)s.push([15+12.6*Math.cos(i*7.5*RD),50+12.6*Math.sin(i*7.5*RD),240.1]);poly3(g,s,'#3a3f45',EDGE);ringL(g,15,50,237,14.6,1.4,.4);});});
+sub(L3,'출구 통로','식은 배기를 모아 굴뚝으로 보냄',K.st,3.3,g=>{const xm=48,zt=92;
+ face(g,[[24,32,zt],[xm,32,zt],[xm,68,zt],[24,68,zt]],K.st,[0,0,1]);face(g,[[24,68,10],[xm,68,10],[xm,68,zt],[24,68,zt]],K.st,[0,1,0]);[32,37,42].forEach(x=>line3(g,[[x,68,10],[x,68,zt],[x,32,zt]],.4,.35));[30,50,70].forEach(z=>line3(g,[[31,68,z],[xm,68,z]],.4,.35));
+ /* 보일러와 맞닿는 입구: 안쪽으로 좁아지는 깔때기 */
+ const A=[[X0,Y0-1,ZF-3],[X0,Y1+1,ZF-3],[X0,Y1+1,ZT+1],[X0,Y0-1,ZT+1]],B=[[X0,Y0+1,ZF],[X0,Y1-1,ZF],[X0,Y1-1,ZT-1],[X0,Y0+1,ZT-1]],C2=[[xm,32,12],[xm,68,12],[xm,68,zt],[xm,32,zt]];
+ face(g,A,K.stD,[1,0,0]);const f=['#8f959a','#6d7378','#5c6166','#a3a9ae'];poly3(g,B,'#5c6166',EDGE);poly3(g,[B[0],B[1],C2[1],C2[0]],'#a7acb0',EDGE);poly3(g,[B[0],B[3],C2[3],C2[0]],'#8d9398',EDGE);poly3(g,C2,'#3b4046',EDGE);});
+
+/* ④ 뜨거운 관 묶음 */
+const L4=layer('④ 뜨거운 관 묶음','가장 뜨거운 가스를 먼저 만나는 세 줄');
+sub(L4,'과열기 · 재열기 (가장 뜨거운 줄)','마른 증기를 602℃ 안팎까지 데우는 관. 이 모델은 오스테나이트계 스테인리스강',K.sh,24,g=>bundle(g,173,[[1,K.sh,1.8],[1,K.rh,1.8],[1,K.sh,1.8],[1,K.rh,1.8]]));
+sub(L4,'과열기 · 재열기 (둘째 줄)','드럼에서 나온 증기를 1차로 데우는 관',K.rh,23,g=>bundle(g,157,[[1,K.sh,1.6],[2,K.rh,1.6],[1,K.sh,1.6]]));
+sub(L4,'고압 증발기 (앞쪽)','물이 끓어 증기가 되는 관. 증기 거품이 섞여 가벼워진 물이 저절로 드럼으로 올라감',K.ev,22,g=>bundle(g,139,[[2,K.ev,1.9],[2,K.ev,1.9],[2,K.ev,1.9]]));
+
+/* ⑤ 탈질 설비 */
+const L5=layer('⑤ 탈질 설비 (SCR)','배기 속 질소산화물을 암모니아와 촉매로 없애는 자리');
+sub(L5,'암모니아 뿌리는 관','가는 구멍으로 암모니아를 고르게 뿜는 격자 관. 관 수는 대표 배치',K.nh,21,g=>{const x=131;for(let z=24;z<=106;z+=8.2){pipe(g,[[x,14,z],[x,90,z]],.75,K.nh);for(let y=19;y<88;y+=6.2)dot(g,x,y,z+.1,.55,'#4c565b');}[34,52,70].forEach(y=>pipe(g,[[x+1,y,18],[x+1,y,112]],.5,K.steelD));pipe(g,[[x,91,20],[x,91,110]],1.5,K.nh,{cap:'round'});pipe(g,bend([[x,91,24],[x,97,24],[x,97,2]],4),1.3,K.nh);});
+sub(L5,'촉매층','벌집처럼 구멍 난 촉매 덩어리를 벽처럼 쌓은 층. 316~399℃에서 잘 듣음(일반 값). 덩어리 수는 대표 배치',K.cat,20,g=>{const x0=112,x1=122;box(g,x0,x1,13,88,16,112,mat(K.steelD));for(let i=0;i<9;i++)for(let j=0;j<10;j++){const y=14+i*8.2,z=17.2+j*9.45;faceR(g,x1+.1,y,y+7.4,z,z+8.6,lit(K.cat,[1,0,0]),EDGE);for(let k=1;k<5;k++){line3(g,[[x1+.2,y+k*1.48,z],[x1+.2,y+k*1.48,z+8.6]],.28,.35);line3(g,[[x1+.2,y,z+k*1.72],[x1+.2,y+7.4,z+k*1.72]],.28,.35);}}
+ for(let j=0;j<10;j++){const z=17.2+j*9.45;faceL(g,88.1,x0+1,x1-1,z,z+8.6,lit(K.cat,[0,1,0]),EDGE);}});
+
+/* ⑥ 식은 쪽 관 묶음 */
+const L6=layer('⑥ 식어 가는 쪽 관 묶음','남은 열까지 차례로 거두는 세 줄');
+sub(L6,'고압 증발기 (뒤쪽) · 고압 급수 예열기','남은 338℃ 안팎의 열로 고압 물을 마저 끓이고, 드럼에 넣을 물을 데움',K.ev,14,g=>bundle(g,93,[[2,K.ec],[2,K.ev,1.9],[2,K.ev,1.9]]));
+sub(L6,'중압 증발기 묶음','중압 증기를 만드는 관과 고압 물을 데우는 관',K.ev,13,g=>bundle(g,76,[[2,K.ec],[2,K.ev,1.7],[2,K.ec]]));
+sub(L6,'저압 증발기 · 급수 예열기','마지막 열을 거두는 관. 여기를 지나면 배기는 65℃ 안팎',K.ec,12,g=>bundle(g,59,[[2,K.ec],[2,K.ec],[2,K.ev,1.7]]));
+
+/* ⑦ 지붕 · 드럼 */
+const L7=layer('⑦ 지붕 · 드럼','관 묶음을 매다는 지붕과, 물과 증기를 가르는 드럼 3개');
+const ZR=126,DR={hp:[143,5.4,16,86],ip:[86,3.5,18,84],lp:[66,4.6,18,84]};
+sub(L7,'지붕 철골 · 덮개','관 묶음은 모두 이 지붕에 매달림. 뜨거워지면 아래로 늘어남',K.steel,62,g=>{box(g,X0,X1,Y0-3,Y1+3,ZT,ZT+4,mat(K.case));[[0,1,K.liner],[1,3.1,K.ins],[3.1,4,K.caseD]].forEach(([u,v,c])=>faceL(g,Y1+3.05,X0,X1,ZT+u,ZT+v,lit(c,[0,1,0]),EDGE));
+ for(let x=X0+2;x<X1;x+=14.6)box(g,x,x+2.4,Y0-3,Y1+3,ZT+4,ZR,mat(K.steel));[Y0-1,49,Y1-.5].forEach(y=>box(g,X0,X1,y,y+2,ZR,ZR+1.4,mat(K.steelD)));
+ rail(g,[[X0,Y1+3,ZR],[X0,Y0-3,ZR],[X1,Y0-3,ZR]],7);});
+const riser=(g,y,q,r)=>pipe(g,bend(q.map(p=>[p[0],y,p[1]]),6),r||1.05,K.rise);
+const RY=Array.from({length:8},(_,i)=>23+i*8);
+const near8=f=>RY.forEach(f);
+sub(L7,'저압 드럼','저압(6바) 물과 증기를 가름. 크기는 다른 발전소 사양서의 비례',K.drum,63,g=>{near8(y=>riser(g,y,[[69,ZR-4],[69,ZR+3]],.9));[26,76].forEach(y=>box(g,61.5,70.5,y-1.5,y+1.5,ZR,ZR+3.4,mat(K.steelD)));drum(g,DR.lp[0],ZR+3+4.6,4.6,DR.lp[2],DR.lp[3],K.drum);near8(y=>riser(g,y,[[72.6,ZR-4],[72.6,ZR+8],[69.6,ZR+8.6]],.95));});
+sub(L7,'중압 드럼','중압(42바) 물과 증기를 가름',K.drum,64,g=>{[26,76].forEach(y=>box(g,82.5,89.5,y-1.5,y+1.5,ZR,ZR+3.4,mat(K.steelD)));drum(g,DR.ip[0],ZR+3+3.5,3.5,DR.ip[2],DR.ip[3],K.drum);near8(y=>riser(g,y,[[92,ZR-4],[92,ZR+7],[88.8,ZR+7.4]],.85));});
+sub(L7,'고압 드럼','고압(164바) 물과 증기를 가름. 압력이 세서 벽이 가장 두꺼움',K.drum,66,g=>{[24,78].forEach(y=>box(g,137.5,148.5,y-1.8,y+1.8,ZR,ZR+3.6,mat(K.steelD)));drum(g,DR.hp[0],ZR+3+5.4,5.4,DR.hp[2],DR.hp[3],K.drum);});
+sub(L7,'상승관','끓는 물과 증기가 섞여 증발기에서 드럼으로 올라가는 관. 수는 대표 배치',K.rise,65,g=>near8(y=>riser(g,y,[[107,ZR-4],[107,ZR+15],[136,ZR+15],[139.6,ZR+12]],1.05)));
+more(L7,66.1,g=>near8(y=>riser(g,y,[[152.5,ZR-4],[152.5,ZR+10],[147.6,ZR+10.6]],1.15)));
+sub(L7,'강수관','드럼의 무거운 물이 상자 바깥을 타고 바닥까지 내려가 증발기 아래로 들어가는 굵은 관',K.down,67,g=>{[[143,5.4,2.3],[86,3.5,1.6],[66,4.6,1.8]].forEach(([x,r,q])=>{const z=ZR+3;pipe(g,bend([[x,80,z+.5],[x,80,z-1],[x,99.5,z-1],[x,99.5,7],[x,86,7]],5),q,K.down);});rail(g,[[X0,Y1+3,ZR],[X1,Y1+3,ZR],[X1,Y0-3,ZR]],7);});
+
+/* ⑧ 증기 배관 */
+const L8=layer('⑧ 증기 배관 · 소음기','만든 증기를 증기터빈으로 보내고, 넘치는 증기를 내보내는 관');
+sub(L8,'재열 증기관','고압 터빈에서 식어 온 증기를 다시 609℃으로 데워 중압 터빈으로 보냄',K.jack,68,g=>{pipe(g,[[172,18,ZR+9],[172,84,ZR+9]],2.2,K.jack,{cap:'round'});for(let y=24;y<84;y+=9.5)pipe(g,[[172,y,ZR-2],[172,y,ZR+7]],.9,K.jack);pipe(g,bend([[172,82,ZR+9],[172,100,ZR+9],[200,100,ZR+9],[200,100,30],[232,100,30]],7),2,K.jack);});
+sub(L8,'고압 증기관','602℃, 164바 증기를 증기터빈으로 보냄. 소재는 9% 크롬강 P92(제조사 발표)',K.jack,69,g=>{pipe(g,[[183,18,ZR+7],[183,84,ZR+7]],1.7,K.jack,{cap:'round'});for(let y=24;y<84;y+=9.5)pipe(g,[[183,y,ZR-2],[183,y,ZR+5]],.8,K.jack);pipe(g,bend([[183,82,ZR+7],[183,94,ZR+7],[208,94,ZR+7],[208,94,30],[240,94,30]],7),1.5,K.jack);});
+sub(L8,'안전밸브 배출관 · 소음기','압력이 넘칠 때 증기를 하늘로 뿜는 관. 끝의 통이 소리를 줄임. 위치는 대표 배치',K.white,70,g=>[[143,30,190,5.4],[86,34,176,3.5],[66,62,172,4.6],[176,48,186,0]].forEach(([x,y,z,r])=>{pipe(g,[[x,y,ZR+(r?3+2*r:10)],[x,y,z]],1,'#b5544a');vc(g,x,y,z,z+6,4.6,K.white);}));
+
+TIER.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(t=>stack.appendChild(t[2]));
+
+/* 분해할 때 층마다 움직이는 방향 (x, y, 높이) */
+L1.exv=[0,0,0];L2.exv=[0,0,24];L3.exv=[-46,0,0];L4.exv=[34,0,168];L5.exv=[4,0,168];L6.exv=[-26,0,168];L7.exv=[0,0,262];L8.exv=[0,0,330];
+function spin(){}
+const padS=null,gpuS={style:{}};
+
+/* state */
+const state={ex:false,sel:0,sub:-1,zoom:1};
+const GAP=48,SG=0; /* 옆으로 이어진 부품이라 고른 층을 위로 벌리지 않는다 */
+const tn=document.getElementById('tn'),ts=document.getElementById('ts');if(matchMedia('(hover:none)').matches)ts.textContent='부품을 누르면 이름이 뜨고 하위 소재가 펼쳐집니다.';const TN0=tn.textContent,TS0=ts.textContent;
+function tip(a,b){tn.textContent=a;ts.textContent=b;}
+function resetTip(){if(state.sel){const L=LAYERS[state.sel-1];if(state.sub>=0){const s=L.subs[state.sub];tip(s.name,s.spec);}else tip(L.name,L.tip);}else tip(TN0,TS0);}
+
+function layout(){let topOff=0;
+ LAYERS.forEach((L,li)=>{const n=li+1;
+  L.subs.forEach((s,si)=>{const v=state.ex&&L.exv?L.exv:[0,0,0];let off=v[2];if(state.sel===n)off+=si*SG;if(state.sel&&state.sel<n)off+=(LAYERS[state.sel-1].subs.length-1)*SG+12;
+   topOff=Math.max(topOff,off);const sx=(v[0]-v[1])*C,sy=(v[0]+v[1])*S-off;
+   s.g.style.transform='translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px)';(s.more||[]).forEach(m=>m[0].style.transform=s.g.style.transform);});
+  L.gs.forEach(w=>w.classList.toggle('on',state.sel===n));});
+ svg.classList.toggle('col',!state.ex);
+ {const top=OY-140-topOff;svg.setAttribute('viewBox',state.ex?'90 '+top+' 520 '+(OY+216-top):'215 '+(OY-225-topOff)+' 380 '+(440+topOff));}
+ svg.classList.toggle('dim',state.sel>0);{const asm=!state.ex&&!state.sel;svg.classList.toggle('asm',asm);document.querySelectorAll('#stack [data-op]').forEach(p=>p.setAttribute('fill',p.getAttribute(asm?'data-op':'data-tr')));}
+ document.getElementById('bEx').classList.toggle('on',state.ex);document.getElementById('bCo').classList.toggle('on',!state.ex);
+ document.getElementById('bAll').classList.toggle('on',state.sel===0);
+ document.getElementById('tEx').textContent=state.ex?'조립하기':'분해하기';
+ resetTip();renderTree();showPanel();renderDetail();
+ selBox(null);clearTimeout(layout.t);layout.t=setTimeout(drawSel,760);
+}
+function select(n,si){state.sel=n;state.sub=n?si:-1;layout();}
+
+/* selection overlay */
+function svgRect(node){if(node.gs){const q=node.gs.map(w=>svgRect(w.firstChild)),x=Math.min(...q.map(r=>r.x)),y=Math.min(...q.map(r=>r.y));return {x,y,w:Math.max(...q.map(r=>r.x+r.w))-x,h:Math.max(...q.map(r=>r.y+r.h))-y};}
+ const r=node.getBoundingClientRect(),m=svg.getScreenCTM().inverse();
+ const a=new DOMPoint(r.left,r.top).matrixTransform(m),b=new DOMPoint(r.right,r.bottom).matrixTransform(m);return {x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y};}
+let hov=null;
+function hoverBox(node,label){if(hov){hov.remove();hov=null;}document.querySelectorAll('.row.hv').forEach(r=>r.classList.remove('hv'));
+ if(!node)return;const r=svgRect(node);hov=el('g',{},ov);
+ el('rect',{x:r.x-2,y:r.y-2,width:r.w+4,height:r.h+4,fill:'none',stroke:'#0d99ff','stroke-width':.6,'stroke-opacity':.45},hov);
+ if(label){const t=el('text',{x:r.x+r.w+12,y:r.y+r.h/2+4,'font-size':11,'font-family':'Pretendard Variable, Pretendard, sans-serif','font-weight':600,fill:'#fff'},hov);t.textContent=label;
+  const w=t.getComputedTextLength()+12;let x=r.x+r.w+8;{const vb=svg.viewBox.baseVal;if(x+w>vb.x+vb.width-4){x=r.x-8-w;}}t.setAttribute('x',x+6);
+  hov.insertBefore(el('rect',{x:x,y:r.y+r.h/2-9,width:w,height:18,rx:3,fill:'#1e1e1e','fill-opacity':.78}),t);}
+ const hit=[...document.querySelectorAll('.row')].find(row=>{const n=+row.dataset.n;if(!n)return false;const L=LAYERS[n-1];return (row.dataset.s!==undefined?L.subs[+row.dataset.s].g:L)===node||(row.dataset.s===undefined&&L.subs.some(s=>s.g===node)&&!(state.sel===n));});
+ if(hit)hit.classList.add('hv');}
+let selG=null;
+function selBox(r,label){if(selG){selG.remove();selG=null;}if(!r)return;selG=el('g',{},ov);
+ el('rect',{x:r.x-3,y:r.y-3,width:r.w+6,height:r.h+6,fill:'none',stroke:'#0d99ff','stroke-width':.75,'stroke-opacity':.6},selG);
+ [[r.x-3,r.y-3],[r.x+r.w+3,r.y-3],[r.x-3,r.y+r.h+3],[r.x+r.w+3,r.y+r.h+3]].forEach(p=>el('rect',{x:p[0]-2,y:p[1]-2,width:4,height:4,fill:'#fff',stroke:'#0d99ff','stroke-width':.6,'stroke-opacity':.6},selG));
+ const t=el('text',{x:r.x-3,y:r.y-10,'font-size':11,'font-family':'Pretendard Variable, Pretendard, sans-serif','font-weight':600,fill:'#fff'},selG);t.textContent=label;
+ const w=t.getComputedTextLength()+12;const bg=el('rect',{x:r.x-3,y:r.y-25,width:w,height:18,rx:3,fill:'#0d99ff','fill-opacity':.82});selG.insertBefore(bg,t);t.setAttribute('x',r.x+3);}
+function drawSel(){if(!state.sel){selBox(null);return;}const L=LAYERS[state.sel-1];const node=state.sub>=0?L.subs[state.sub].g:L;selBox(svgRect(node),state.sub>=0?L.subs[state.sub].name:L.name);}
+
+/* detail view: the selected component alone, enlarged, in a second frame */
+const cv=document.getElementById('cv'),fig2=document.getElementById('fig2');
+/* section-cut detail drawings: each component sliced open, with numbered callouts */
+const DC={cu:'#c2702b',sol:'#b8bcc4',si:'#9aa0ad',ox:'#dde2ea',abf:'#b08146',gl:'#efe7c8',rs:'#c9b16a',sr:'#2f6a45',ni:'#8a8e96',au:'#e3b23c',emc:'#2a2a2f',muf:'#45454c',uf:'#c9963e',ta:'#5d6270',diel:'#e4e8ef',fet:'#c8cfdc',fin:'#6b7da8',gate:'#4b5060',cap:'#8a6fd1',die:'#a7a2c2',air:'#fafafa',pore:'#e7ebf1',pore2:'#e9ecf2',ny:'#5b6170',cpp:'#e9ecef',adh:'#d8c88e',alf:'#c6c9d0',pet:'#7a8090',gr:'#3b3b40',ncm:'#2c3346',pe:'#f1f2f5',cer:'#e2dccb',li:'#8a6fd1',ele:'#cfe1f3',ts:'#e6c85a'};
+const shade=(h,k)=>{if(h[0]!=='#')return h;const n=parseInt(h.slice(1),16),f=c=>Math.max(0,Math.min(255,Math.round(c*k)));return 'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')';};
+function kit(g,W,D){
+ const A={g,W,D,co:[]};
+ A.Q=(x,y,z)=>[(x-y)*C,(x+y)*.5-z];
+ A.F=(f,u,z)=>f==='L'?A.Q(u,D,z):A.Q(W,u,z);
+ A.poly=(pts,fill,o)=>el('polygon',Object.assign({points:pt(pts),fill:fill,stroke:'rgba(0,0,0,.22)','stroke-width':.4,class:'ln','stroke-linejoin':'round'},o||{}),g);
+ A.rect=(f,u0,u1,z0,z1,fill,o)=>A.poly([A.F(f,u0,z0),A.F(f,u1,z0),A.F(f,u1,z1),A.F(f,u0,z1)],fill,o);
+ A.both=(u0,u1,v0,v1,z0,z1,fill,o)=>{A.rect('L',u0,u1,z0,z1,fill,o);A.rect('R',v0,v1,z0,z1,fill,o);};
+ A.circ=(f,uc,zc,ru,rz,fill,lo,hi,o)=>{const p=[];for(let i=0;i<40;i++){const a=i/40*2*Math.PI;let z=zc+rz*Math.sin(a);if(lo!=null)z=Math.max(lo,Math.min(hi,z));p.push(A.F(f,uc+ru*Math.cos(a),z));}return A.poly(p,fill,o);};
+ A.top=(pts,z,fill,o)=>A.poly(pts.map(p=>A.Q(p[0],p[1],z)),fill,o);
+ A.trect=(x0,x1,y0,y1,z,fill,o)=>A.top([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],z,fill,o);
+ A.disk=(x,y,z,r,fill,half,o)=>{const p=[];for(let i=0;i<=32;i++){const a=half?Math.PI+i/32*Math.PI:i/32*2*Math.PI;p.push([x+r*Math.cos(a),y+r*Math.sin(a)]);}return A.top(p,z,fill,o);};
+ A.sphere=(x,y,z,r)=>{const p=A.Q(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:'url(#gs)',class:'ball'},g);};
+ A.dots=(f,u0,u1,z0,z1,n,r,fill,seed,keep)=>{let s=seed||7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const u=u0+rnd()*(u1-u0),z=z0+rnd()*(z1-z0);if(keep&&!keep(u,z))continue;const p=A.F(f,u,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:(r*(.6+rnd()*.8)).toFixed(2),fill:fill},g);}};
+ A.strata=(x0,x1,y0,y1,list)=>{list.forEach(s=>{const [z0,z1,f]=s;
+   A.poly([A.Q(x0,y1,z0),A.Q(x1,y1,z0),A.Q(x1,y1,z1),A.Q(x0,y1,z1)],shade(f,.94));
+   A.poly([A.Q(x1,y0,z0),A.Q(x1,y1,z0),A.Q(x1,y1,z1),A.Q(x1,y0,z1)],shade(f,.82));});
+  const t=list[list.length-1],b=list[0];A.poly([A.Q(x0,y0,t[1]),A.Q(x1,y0,t[1]),A.Q(x1,y1,t[1]),A.Q(x0,y1,t[1])],shade(t[2],1.06));
+  A.zmin=Math.min(A.zmin==null?1e9:A.zmin,b[0]);
+  A.poly([A.Q(x0,y1,b[0]),A.Q(x1,y1,b[0]),A.Q(x1,y1,t[1]),A.Q(x0,y1,t[1])],'url(#gL)',{stroke:'none'});
+  A.poly([A.Q(x1,y0,b[0]),A.Q(x1,y1,b[0]),A.Q(x1,y1,t[1]),A.Q(x1,y0,t[1])],'url(#gR)',{stroke:'none'});
+  A.poly([A.Q(x0,y0,t[1]),A.Q(x1,y0,t[1]),A.Q(x1,y1,t[1]),A.Q(x0,y1,t[1])],'url(#gT)',{stroke:'none'});
+  el('polyline',{points:pt([A.Q(x0,y1,t[1]),A.Q(x1,y1,t[1]),A.Q(x1,y0,t[1])]),fill:'none',stroke:'#fff','stroke-opacity':.8,'stroke-width':.9,class:'ln'},g);
+  el('polygon',{points:pt([A.Q(x0,y0,t[1]),A.Q(x1,y0,t[1]),A.Q(x1,y0,b[0]),A.Q(x1,y1,b[0]),A.Q(x0,y1,b[0]),A.Q(x0,y1,t[1])]),class:'sil'},g);};
+ A.wires=(z,h,i,step,w)=>{/* alternate direction per metal layer */
+  const sq=(f,len)=>{for(let u=6;u<len-6;u+=step)A.rect(f,u,u+w,z,z+h,DC.cu);},st=(f,len)=>{for(let u=8;u<len-8;u+=step*4)A.rect(f,u,Math.min(u+step*3,len-8),z,z+h,DC.cu);};
+  if(i%2===0){sq('L',W);st('R',D);}else{st('L',W);sq('R',D);}};
+ A.cyl=(x,y,z0,z1,r,fill)=>{const side=[],top=[];for(let i=0;i<=24;i++){const a=(-45+i*7.5)*Math.PI/180;side.push(A.Q(x+r*Math.cos(a),y+r*Math.sin(a),z0));}
+  for(let i=24;i>=0;i--){const a=(-45+i*7.5)*Math.PI/180;side.push(A.Q(x+r*Math.cos(a),y+r*Math.sin(a),z1));}
+  A.poly(side,fill);A.poly(side,'url(#gC)',{stroke:'none'});A.disk(x,y,z1,r,shade(fill,1.12));};
+ A.ball=(x,y,z,r)=>{const p=A.Q(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:'url(#gs)',class:'ball'},g);};
+ A.call=(p,name,spec)=>A.co.push([p,name,spec]);
+ return A;}
+function tsvL(A,f,u,z0,z1,w){A.rect(f,u-w-2.5,u+w+2.5,z0,z1,DC.ox);A.rect(f,u-w-1,u+w+1,z0,z1,DC.ta);A.rect(f,u-w,u+w,z0,z1,DC.cu);}
+function tsvT(A,x,y,z,w,half){A.disk(x,y,z,w+2.5,DC.ox,half);A.disk(x,y,z,w+1,DC.ta,half);A.disk(x,y,z,w,DC.cu,half);}
+
+/* 상세도 도우미: L면(y=D, 가로 u = x)과 R면(x=W, 가로 u = y)에 단면을 칠함 */
+const LF=(A,u0,u1,z0,z1,f,o)=>A.rect('L',u0,u1,z0,z1,f,o),RF=(A,u0,u1,z0,z1,f,o)=>A.rect('R',u0,u1,z0,z1,f,o);
+const LP=(A,p,f,o)=>A.poly(p.map(q=>A.F('L',q[0],q[1])),f,o),RP=(A,p,f,o)=>A.poly(p.map(q=>A.F('R',q[0],q[1])),f,o);
+function dcylx(A,x0,x1,y,z,r,fill){const n=32,R=x=>{const a=[];for(let i=0;i<n;i++){const t=i/n*2*Math.PI;a.push(A.Q(x,y+r*Math.cos(t),z+r*Math.sin(t)));}return a;};
+ const h=hull(R(x0).concat(R(x1)));A.poly(h,shade(fill,.86));A.poly(h,'url(#gC)',{stroke:'none'});A.poly(R(x1),shade(fill,1.08));}
+/* 단면을 x 방향으로 늘인 각기둥: prof는 (u=y, z) 반시계 */
+function prism(A,prof,x0,x1,fill){const n=prof.length;
+ for(let i=0;i<n;i++){const p=prof[i],q=prof[(i+1)%n],ny=q[1]-p[1],nz=-(q[0]-p[0]);if(ny+nz<=0)continue;
+  A.poly([A.Q(x0,p[0],p[1]),A.Q(x1,p[0],p[1]),A.Q(x1,q[0],q[1]),A.Q(x0,q[0],q[1])],shade(fill,nz>ny?1.04:.8));}
+ A.poly(prof.map(p=>A.Q(x1,p[0],p[1])),shade(fill,.92));}
+const NI='#aeb4bd',NID='#8f969f',AIRB='#8fc3ee',TBC='#efe2bf',STL='#b4bac2',STLD='#8e959e',REDC='#ad5140',FLAME='#f3a24a',HOT='#f8d3a2',FUEL='#e3c063',OILC='#d6a93a';
+/* L면(앞면)의 다각형을 뒤로 d만큼 두께를 준 덩어리로 그림 */
+function ext(A,p,d,fill,o){const D=A.D,n=p.length;let ar=0;for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n];ar+=a[0]*b[1]-b[0]*a[1];}const q=ar<0?p.slice().reverse():p;
+ q.map((a,i)=>[a,q[(i+1)%n]]).filter(([a,b])=>(b[1]-a[1])-(b[0]-a[0])>.01).sort((s,t)=>(s[0][0]+s[1][0]-s[0][1]-s[1][1])-(t[0][0]+t[1][0]-t[0][1]-t[1][1])).forEach(([a,b])=>{
+  const nx=b[1]-a[1],nz=-(b[0]-a[0]);A.poly([A.Q(a[0],D,a[1]),A.Q(b[0],D,b[1]),A.Q(b[0],D-d,b[1]),A.Q(a[0],D-d,a[1])],shade(fill,nz>nx?1.08:.76));});
+ A.poly(q.map(a=>A.F('L',a[0],a[1])),fill,o);}
+const arrow=(A,p,col,w)=>{const q=p.map(a=>A.F('L',a[0],a[1]));A.poly(q,'none',{stroke:col,'stroke-width':w||1.6,'stroke-linecap':'round',fill:'none'});const a=q[q.length-2],b=q[q.length-1],t=Math.atan2(b[1]-a[1],b[0]-a[0]),r=5;
+ A.poly([b,[b[0]-r*Math.cos(t-.5),b[1]-r*Math.sin(t-.5)],[b[0]-r*Math.cos(t+.5),b[1]-r*Math.sin(t+.5)]],col,{stroke:'none'});};
+/* 열린 선: 다각형이 닫히지 않게 갔다가 되돌아온다 */
+const path=(A,p,col,w)=>{const q=p.map(a=>A.F('L',a[0],a[1]));A.poly(q.concat(q.slice(1,-1).reverse()),'none',{stroke:col,'stroke-width':w||1.6,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'});arrow(A,p.slice(-2),col,w);};
+const HOTC='#e0341b',MIDC='#ef7d2d',COOL='#5f8fc4',CASE='#8d989b',INS='#e4d9b4',LIN='#d4d7d9',TUBE='#c39f84',EVT='#a89a8c',WAT='#8db4d8',CATC='#cdb886';
+const ringP=(cx,cz,r,n)=>Array.from({length:n||40},(_,i)=>{const a=i/(n||40)*2*Math.PI;return[cx+r*Math.cos(a),cz+r*Math.sin(a)];});
+const DETAIL={
+ gas(A){
+  LP(A,[[0,24],[42,24],[74,14],[172,14],[178,24],[178,150],[200,150],[200,6],[0,6]],CASE);
+  LP(A,[[0,46],[42,46],[74,112],[168,112],[178,92],[178,24],[172,18],[74,18],[42,26],[0,26]],'#f3ddd2',{'stroke-width':.2});
+  LP(A,[[0,46],[42,46],[74,112],[168,112],[168,117],[72,117],[40,51],[0,51]],CASE);LP(A,[[178,24],[200,24],[200,150],[178,150]],'#eef1f3',{'stroke-width':.2});
+  [[80,3,TUBE],[92,3,'#bda692'],[104,3,EVT],[132,3,EVT],[144,3,'#9aa1a6'],[156,3,'#9aa1a6']].forEach(([x,n,c])=>{for(let i=0;i<n;i++)LF(A,x+i*3,x+i*3+2,20,110,c,{'stroke-width':.25});});
+  LF(A,120,127,20,110,CATC);[[108,126,6],[146,124,4.4],[158,124,5]].forEach(([x,z,r])=>{LP(A,ringP(x,z,r),'#ad9b90');LF(A,x-1.4,x+1.4,111,z-r+1,'#8d8794');});
+  path(A,[[4,36],[40,36],[72,58]],HOTC,2.4);path(A,[[164,60],[186,74],[189,140]],COOL,2.4);
+  A.call(A.F('L',14,36),'가스터빈 배기','680℃쯤. 1초에 1톤 넘게 들어옴');
+  A.call(A.F('L',56,56),'넓어지는 통로','좁고 빠른 바람을 넓고 느린 바람으로 폄');
+  A.call(A.F('L',84,90),'과열기 · 재열기','마른 증기를 600℃ 넘게 데움');
+  A.call(A.F('L',108,80),'고압 증발기','물이 끓는 자리');A.call(A.F('L',108,128),'드럼','물과 증기를 가름. 3개');
+  A.call(A.F('L',123,40),'촉매층','질소산화물을 없앰');A.call(A.F('L',150,40),'중압 · 저압 · 급수 예열','남은 열을 차례로 거둠');
+  A.call(A.F('L',189,120),'굴뚝','65℃쯤으로 식어 나감');},
+ fin(A){
+  ext(A,[[84,0],[116,0],[116,150],[84,150]],50,TUBE);LF(A,90,110,0,150,'#dbe7f2');LF(A,84,90,0,150,'#a98568');LF(A,110,116,0,150,'#a98568');
+  for(let z=4;z<150;z+=8){ext(A,[[58,z],[84,z+2.4],[84,z+4.4],[58,z+2]],50,'#c8cdd2');ext(A,[[116,z+2.4],[142,z],[142,z+2],[116,z+4.4]],50,'#c8cdd2');}
+  path(A,[[14,50],[54,50]],HOTC,2.4);path(A,[[14,100],[54,100]],HOTC,2.4);path(A,[[100,16],[100,134]],COOL,2.4);
+  A.call(A.F('L',24,100),'뜨거운 배기','관 바깥을 스치며 지남');A.call(A.F('L',70,69),'날개 띠 (핀)','나사처럼 감은 띠. 높이 19mm, 1m에 275줄까지(다른 발전소 값)');
+  A.call(A.F('L',113,90),'관 벽','바깥지름 50.8mm가 흔함(F급 사양서). 압력을 견디는 두께');A.call(A.F('L',100,120),'물 또는 증기','안쪽으로 흐르며 열을 받아 감');},
+ harpd(A){
+  ext(A,[[20,104],[180,104],[180,118],[20,118]],34,'#8f867e');ext(A,[[20,8],[180,8],[180,20],[20,20]],34,'#8f867e');
+  for(let x=27;x<178;x+=11){LF(A,x,x+5,20,104,TUBE,{'stroke-width':.3});for(let z=23;z<103;z+=5)LF(A,x-1.6,x+6.6,z,z+1.2,'#d3d6da',{'stroke-width':.12});}
+  [46,76].forEach(z=>LF(A,22,180,z,z+3,'#5d6570'));[40,100,160].forEach(x=>LF(A,x-1.5,x+1.5,112,134,'#5d6570'));ext(A,[[10,132],[190,132],[190,146],[10,146]],54,CASE);path(A,[[208,14],[192,14]],COOL,2);path(A,[[190,111],[208,111]],HOTC,2);
+  A.call(A.F('L',60,140),'지붕 철골','묶음 전체가 여기에 매달림');A.call(A.F('L',40,125),'매다는 쇠막대','뜨거워지면 관이 아래로 자유롭게 늘어남');
+  A.call(A.F('L',120,111),'위 모음관','관 여러 가닥을 한데 모음');A.call(A.F('L',96,62),'핀 붙은 관','길이 26m. 보일러 하나에 27,000가닥 넘게 들어감');
+  A.call(A.F('L',150,48),'떨림 막는 띠','관끼리 묶어 바람에 흔들리지 않게 함');A.call(A.F('L',150,14),'아래 모음관','바닥에 닿지 않고 떠 있음');},
+ drumd(A){const cx=100,cz=78,o=ringP(cx,cz,60),i=ringP(cx,cz,50);
+  ext(A,o,56,'#ad9b90');LP(A,i,'#eef3f7');const w=[];for(let k=0;k<=30;k++){const a=(180+k*6)*Math.PI/180;w.push([cx+50*Math.cos(a),cz-6+44*Math.sin(a)]);}LP(A,[[cx-49.6,72]].concat(w.filter(p=>p[1]<72),[[cx+49.6,72]]),WAT);
+  [[-1],[1]].forEach(([s])=>{LF(A,cx+s*30-7,cx+s*30+7,64,98,'#c9ced3');LF(A,cx+s*30-4,cx+s*30+4,98,103,'#8f98a3');path(A,[[cx+s*47,86],[cx+s*38,84]],MIDC,1.8);});
+  for(let k=0;k<7;k++)LP(A,[[72+k*8,108],[76+k*8,116],[80+k*8,108],[80+k*8,111],[76+k*8,119],[72+k*8,111]],'#8f98a3');
+  LF(A,92,108,126,152,'#ad9b90');LF(A,95,105,124,152,'#eef3f7');LF(A,90,110,0,24,'#8d8794');LF(A,94,106,0,26,WAT);
+  LP(A,[[14,96],[42,92],[42,82],[14,86]],'#b58e6e');LP(A,[[186,96],[158,92],[158,82],[186,86]],'#b58e6e');path(A,[[10,91],[40,87]],MIDC,2);path(A,[[190,91],[160,87]],MIDC,2);path(A,[[100,122],[100,160]],HOTC,2.4);path(A,[[100,40],[100,2]],COOL,2.4);
+  A.call(A.F('L',24,90),'상승관','끓는 물과 증기가 섞여 들어옴');A.call(A.F('L',70,84),'빙글 돌리는 통 (사이클론)','돌려서 무거운 물을 바깥으로 털어 냄. 일반 구조');
+  A.call(A.F('L',100,114),'물방울 거르개 (데미스터)','남은 물방울을 걸러 마른 증기만 올려 보냄');A.call(A.F('L',100,146),'마른 증기','과열기로 감');
+  A.call(A.F('L',72,50),'물','아래쪽 절반쯤 참');A.call(A.F('L',100,10),'강수관','식은 무거운 물이 내려감');A.call(A.F('L',153,60),'두꺼운 벽','압력이 셀수록 두꺼움. 다른 F급 고압 드럼은 130~140mm');},
+ circ(A){
+  A.strata(0,A.W,0,A.D,[[0,150,'#f6ece6']]);LP(A,ringP(100,128,18),'#ad9b90');LP(A,ringP(100,128,15),'#eef3f7');LP(A,[[85.3,126],[114.7,126],[111,118],[100,113],[89,118]],WAT);
+  LF(A,28,42,14,107,'#8d8794');LF(A,28,104,99,107,'#8d8794');LF(A,96,104,99,113,'#8d8794');LF(A,31,39,14,105,WAT);LF(A,31,102,101,105,WAT);LF(A,98,102,101,114,WAT);LP(A,[[28,14],[28,5],[172,5],[172,14]],'#8d8794');LP(A,[[31,14],[31,8],[169,8],[169,14]],WAT);
+  [120,136,152].forEach(x=>{LF(A,x,x+10,14,112,EVT);LF(A,x+2.4,x+7.6,14,112,WAT);for(let k=0;k<13;k++){const r=.7+k*.12;LP(A,ringP(x+5+(k%2?1.2:-1.2),22+k*7,r,14),'#fff',{'stroke-width':.2});}});
+  LF(A,116,168,112,120,'#8f867e');LP(A,[[140,120],[148,120],[140,140],[116,134],[117,128],[136,132]],'#b58e6e');
+  path(A,[[100,112],[100,103],[35,103],[35,30]],COOL,2.4);path(A,[[60,11],[104,11]],COOL,2.4);path(A,[[188,60],[166,60]],HOTC,2.4);path(A,[[196,90],[166,90]],HOTC,2.4);
+  A.call(A.F('L',100,128),'드럼','물과 증기가 갈라지는 자리');A.call(A.F('L',35,80),'강수관','뜨거운 배기 바깥에 있어 거품이 없음. 물이 무거워 저절로 내려감');
+  A.call(A.F('L',141,70),'증발기 관','거품이 생겨 가벼워진 물이 저절로 올라감');A.call(A.F('L',180,60),'뜨거운 배기','관을 데움');A.call(A.F('L',150,11),'아래 모음관','펌프 없이도 물이 계속 돎');},
+ wall(A){
+  ext(A,[[30,0],[36,0],[36,150],[30,150]],56,CASE);[26,76,126].forEach(z=>ext(A,[[14,z-3],[30,z-3],[30,z+3],[14,z+3]],56,'#74807f'));
+  ext(A,[[36,0],[120,0],[120,150],[36,150]],50,INS);[[122,0,48],[125,46,98],[122,96,150]].forEach(([x,a,b])=>ext(A,[[x,a],[x+3,a],[x+3,b],[x,b]],46,LIN));
+  [24,72,122].forEach(z=>{LF(A,36,134,z-1.6,z+1.6,'#6b7480');LF(A,128,131,z-6,z+6,'#aeb6bf');LF(A,131,135,z-3,z+3,'#4b525c');});
+  path(A,[[176,20],[176,130]],HOTC,2.6);
+  A.call(A.F('L',33,100),'바깥 강판','탄소강 A36, 두께 6mm쯤(F급 사양서). 만져도 되는 60℃ 안팎을 목표로 함');A.call(A.F('L',18,76),'보강 갈비','넓은 벽이 바람 압력에 부풀지 않게 함');
+  A.call(A.F('L',78,50),'세라믹 섬유 단열재','열이 강판까지 오지 못하게 막음');A.call(A.F('L',124,60),'안감 판','스테인리스 얇은 판을 비늘처럼 겹쳐 둠. 늘어나도 서로 미끄러짐');
+  A.call(A.F('L',133,122),'고정 핀','안감을 느슨하게 붙듦');A.call(A.F('L',176,80),'뜨거운 배기','안쪽에서 흐름');},
+ scr(A){
+  ext(A,[[70,10],[150,10],[150,140],[70,140]],56,CATC);for(let z=18;z<138;z+=11)LF(A,70,150,z,z+6,'#fbf7ec',{'stroke-width':.2});
+  LF(A,28,34,8,144,'#aab4b8');for(let z=20;z<140;z+=20){LF(A,34,38,z-1,z+1,'#6b7480');path(A,[[40,z],[54,z+3]],'#3f9b6b',1.4);}
+  path(A,[[4,50],[24,50]],MIDC,2.4);path(A,[[4,100],[24,100]],MIDC,2.4);path(A,[[80,65],[140,65]],MIDC,1.8);path(A,[[158,76],[192,76]],COOL,2.4);
+  A.call(A.F('L',12,100),'배기','질소산화물이 섞여 있음');A.call(A.F('L',31,130),'암모니아 뿌리는 관','구멍마다 같은 양을 뿜음');
+  A.call(A.F('L',110,136),'촉매 벽','산화티타늄 바탕에 바나듐과 텅스텐 산화물을 입힘(일반 구성)');A.call(A.F('L',110,87),'가는 통로','벽에 스치는 동안 암모니아와 질소산화물이 반응');
+  A.call(A.F('L',180,76),'깨끗해진 배기','질소와 물로 바뀌어 나감');},
+ stackd(A){
+  ext(A,[[70,0],[74,0],[74,150],[70,150]],56,'#c6cbd0');ext(A,[[126,0],[130,0],[130,150],[126,150]],56,'#c6cbd0');LF(A,74,75.6,0,150,'#8d6f5c');LF(A,124.4,126,0,150,'#8d6f5c');
+  LF(A,52,64,78,82,'#74807f');LF(A,136,148,78,82,'#74807f');[52,148].forEach(x=>LF(A,x-.6,x+.6,82,98,'#74807f'));LP(A,[[0,14],[70,14],[70,20],[0,20]],'#c6cbd0');LP(A,[[0,64],[70,64],[70,58],[0,58]],'#c6cbd0');
+  path(A,[[6,40],[70,40],[96,60],[100,146]],COOL,2.6);
+  A.call(A.F('L',20,40),'식은 배기','65℃ 안팎');A.call(A.F('L',72,120),'굴뚝 몸통','강판을 말아 이은 통');A.call(A.F('L',125.2,120),'안쪽 칠','식은 배기에서 물방울이 맺혀도 녹슬지 않게 칠함(F급 사양서)');A.call(A.F('L',146,80),'발판','연기 측정구를 돌보는 자리');},
+ legd2(A){
+  LF(A,0,200,0,34,'#dad7d0');ext(A,[[76,34],[124,34],[124,40],[76,40]],56,'#74807f');ext(A,[[90,40],[110,40],[110,104],[90,104]],44,CASE);ext(A,[[20,104],[180,104],[180,116],[20,116]],50,'#74807f');
+  LF(A,0,200,118,122,CASE);LF(A,0,200,122,140,INS);LF(A,0,200,140,144,LIN);[82,118].forEach(x=>{LF(A,x-1.6,x+1.6,10,46,'#4b525c');LF(A,x-4,x+4,40,44,'#4b525c');});
+  A.call(A.F('L',60,142),'안감','뜨거운 배기가 닿는 바닥');A.call(A.F('L',150,131),'단열재','열이 철골로 내려가지 않게 막음');A.call(A.F('L',40,110),'바닥 보','상자를 받침');A.call(A.F('L',100,74),'다리','아래에 관과 배수구가 지날 자리를 만듦');A.call(A.F('L',84,28),'바닥 볼트','콘크리트에 박아 고정. 일반 구조');A.call(A.F('L',160,16),'콘크리트 기초','전체 무게 10,500톤을 땅에 전함');},
+ joint(A){
+  LF(A,0,60,40,48,CASE);LF(A,140,200,40,48,CASE);LF(A,0,64,24,40,INS);LF(A,136,200,24,40,INS);LF(A,0,110,18,22,LIN);LF(A,96,200,12,16,LIN);
+  LF(A,54,60,48,80,'#74807f');LF(A,140,146,48,80,'#74807f');LP(A,[[60,72],[78,72],[90,96],[110,96],[122,72],[140,72],[140,80],[126,80],[114,106],[86,106],[74,80],[60,80]],'#4a4f56');LP(A,[[62,48],[138,48],[132,68],[120,70],[108,92],[92,92],[80,70],[68,68]],'#efe6cb',{'stroke-width':.25});
+  path(A,[[190,2],[20,2]],HOTC,2.6);
+  A.call(A.F('L',100,101),'천 이음','질긴 천을 겹침. 늘어나고 줄어드는 만큼 접힘. 일반 구조');A.call(A.F('L',100,62),'속 채움','부드러운 단열재. 천을 뜨거운 배기에서 지킴');A.call(A.F('L',104,17),'겹친 안감','서로 미끄러지며 틈을 가림');A.call(A.F('L',143,70),'틀','천을 볼트로 눌러 잡음');A.call(A.F('L',150,2),'뜨거운 배기','가스터빈에서 옴');},
+ pipe9(A){const c=[70,76];ext(A,ringP(...c,58),60,'#cdd1d4');LP(A,ringP(...c,56),INS);LP(A,ringP(...c,32),'#a7a29c');LP(A,ringP(...c,22),'#f6ded3');
+  path(A,[[70,70],[86,86]],HOTC,2.2);ext(A,[[148,20],[190,20],[190,40],[148,40]],40,'#74807f');LF(A,166,172,40,112,'#b5544a');ext(A,[[152,112],[186,112],[186,146],[152,146]],40,'#eceded');for(let z=118;z<144;z+=6)LF(A,155,183,z,z+2,'#b9bdc0');path(A,[[169,146],[169,166]],COOL,2);
+  A.call(A.F('L',70,76),'증기','고압 602℃ · 164바, 재열 609℃ · 40바');A.call(A.F('L',70,103),'관 벽','9% 크롬강 P92. 뜨거운 채로 오래 눌려도 덜 늘어남');A.call(A.F('L',30,112),'단열재','열이 새지 않게 두껍게 감쌈');A.call(A.F('L',116,110),'알루미늄 겉싸개','비를 막는 얇은 판. 일반 구조');A.call(A.F('L',169,80),'배출관','압력이 넘치면 열림');A.call(A.F('L',169,130),'소음기','칸막이 사이로 뿜어 소리를 줄임. 일반 구조');}};
+const DSIZE={gas:[200,60],fin:[200,50],harpd:[210,54],drumd:[200,56],circ:[200,40],wall:[200,56],scr:[200,56],stackd:[200,56],legd2:[200,60],joint:[200,56],pipe9:[200,60]};
+const DKEY={'콘크리트 기초':'legd2','다리 · 바닥 보':'legd2','보는 쪽 기둥 (자른 밑동)':'legd2','계단탑':'stackd','바닥 · 뒷벽':'wall','넓어지는 입구 통로':'gas','곧은 입구 통로':'wall','신축 이음':'joint','굴뚝':'stackd','굴뚝 발판':'stackd','출구 통로':'stackd',
+ '과열기 · 재열기 (가장 뜨거운 줄)':'fin','과열기 · 재열기 (둘째 줄)':'harpd','고압 증발기 (앞쪽)':'circ','암모니아 뿌리는 관':'scr','촉매층':'scr','고압 증발기 (뒤쪽) · 고압 급수 예열기':'fin','중압 증발기 묶음':'harpd','저압 증발기 · 급수 예열기':'harpd',
+ '지붕 철골 · 덮개':'harpd','저압 드럼':'drumd','중압 드럼':'drumd','고압 드럼':'drumd','상승관':'circ','강수관':'circ','재열 증기관':'pipe9','고압 증기관':'pipe9','안전밸브 배출관 · 소음기':'pipe9'};
+
+function wrap(s,n){const out=[];let line='';s.split(' ').forEach(w=>{if((line+' '+w).trim().length>n&&line){out.push(line);line=w;}else line=(line+' '+w).trim();});if(line)out.push(line);return out;}
+const DNAME={gas:'가스가 지나는 길',fin:'핀 붙은 관',harpd:'관 묶음 하나',drumd:'드럼 단면',circ:'저절로 도는 물',wall:'벽 단면',scr:'탈질 촉매 단면',stackd:'굴뚝 단면',legd2:'바닥 단면',joint:'신축 이음 단면',pipe9:'증기관과 소음기'};
+/* which callout opens which detail drawing */
+const DLINK={gas:{'과열기 · 재열기':'fin','고압 증발기':'circ','드럼':'drumd','촉매층':'scr','굴뚝':'stackd','넓어지는 통로':'wall'},fin:{},harpd:{'핀 붙은 관':'fin'},drumd:{'상승관':'circ','강수관':'circ'},circ:{'드럼':'drumd','증발기 관':'fin'},wall:{},scr:{},stackd:{},legd2:{'안감':'wall'},joint:{'겹친 안감':'wall'},pipe9:{}};
+const DH={list:[],i:0,sig:'',s:null};
+const f2p=document.getElementById('f2p'),f2f=document.getElementById('f2f');
+function renderDetail(){
+ if(!state.sel||state.sub<0){cv.classList.remove('split');DH.sig='';const c=document.getElementById('ci');if(c)c.style.display='none';return;}
+ const s=LAYERS[state.sel-1].subs[state.sub],sig=state.sel+':'+state.sub;
+ if(sig!==DH.sig){DH.sig=sig;DH.s=s;{const c=document.getElementById('ci');if(c)c.style.display='none';}DH.list=[DKEY[s.name]||(s.name.startsWith('DRAM')?'dram':'clone')];DH.i=0;}
+ {const was=cv.classList.contains('split');cv.classList.add('split');drawDetail();if(!was&&matchMedia('(max-width:1180px)').matches)setTimeout(()=>document.getElementById('frame2').scrollIntoView({behavior:'smooth',block:'nearest'}),80);}}
+function goDetail(k){DH.list=DH.list.slice(0,DH.i+1);DH.list.push(k);DH.i++;drawDetail();}
+/* mobile2: 휴대폰 폭에서는 상세도의 번호 설명 글자가 5~6px로 줄어 안 읽힘 → 그림엔 번호만, 설명은 그림 아래 목록으로 */
+let m2L=null;
+function m2legend(){const f=document.getElementById('frame2');let L=document.getElementById('m2leg');
+ if(!m2L||!m2L.length){if(L)L.style.display='none';fig2.style.height='';return;}
+ if(!L){L=document.createElement('ol');L.id='m2leg';f.appendChild(L);L.addEventListener('click',e=>e.stopPropagation());}
+ L.innerHTML='';m2L.forEach(it=>{const li=document.createElement('li');li.innerHTML='<i></i><b></b><span></span>';
+  li.querySelector('i').textContent=it.num;li.querySelector('b').textContent=it.link?it.name+' ›':it.name;li.querySelector('span').textContent=it.spec||'';
+  if(it.link)li.classList.add('lk');li.addEventListener('click',()=>{showInfo(it.name,it.spec,it.where);if(it.link)goDetail(it.link);});L.appendChild(li);});
+ L.style.display='block';fig2.style.height='56%';}
+function drawDetail(){
+ const key=DH.list[DH.i],s=DH.s,title=key==='clone'?s.name:DNAME[key];
+ fig2.innerHTML='';
+ const root=el('g',{},fig2);
+ if(key!=='clone'){const [W,D]=DSIZE[key],body=el('g',{},root),A=kit(body,W,D);DETAIL[key](A);const links=DLINK[key]||{};
+  if(A.zmin!=null){const z=A.zmin,sh=el('polygon',{points:pt([A.Q(-6,-6,z),A.Q(W+10,-6,z),A.Q(W+10,D+10,z),A.Q(-6,D+10,z)].map(p=>[p[0]+6,p[1]+14])),fill:'rgba(0,0,0,.22)',filter:'url(#blur)'});body.insertBefore(sh,body.firstChild);}
+  /* two label columns (left and right of the block), each sorted top to bottom, so leader lines don't cross */
+  const b=body.getBBox(),cx=b.x+b.width*.5,lg=el('g',{},root),FF='Pretendard Variable, Pretendard, sans-serif';
+  const m2c=matchMedia('(max-width:1180px)').matches||document.getElementById('frame2').getBoundingClientRect().width<760;m2L=m2c?[]:null;
+  const cols={L:{x:b.x-(m2c?14:30),items:[]},R:{x:b.x+b.width+(m2c?14:30),items:[]}};
+  A.co.forEach(c=>cols[c[0][0]<cx?'L':'R'].items.push(c));
+  let num=0;
+  ['L','R'].forEach(side=>{const col=cols[side],lx=col.x,dir=side==='R'?1:-1;let last=-1e9;
+   col.items.sort((p,q)=>p[0][1]-q[0][1]).forEach(c=>{const[p,name,spec]=c,lines=spec&&!m2c?wrap(spec,15):[],link=links[name];num++;
+    const ly=Math.max(p[1],last+(m2c?17:14));last=m2c?ly:ly+4+lines.length*11+10;
+    const ex=lx-dir*14,cg=el('g',{},lg),ink=link?'#0d99ff':'#1e1e1e';
+    el('polyline',{points:pt([p,[ex,ly],[lx,ly]]),fill:'none',stroke:ink,'stroke-width':.55,'stroke-opacity':.75,class:'ln'},cg);
+    el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:link?2.4:1.8,fill:'#fff',stroke:ink,'stroke-width':.7},cg);
+    const nx=lx+dir*7,tx=lx+dir*18,anc=side==='R'?'start':'end';
+    el('circle',{cx:nx,cy:ly,r:m2c?8:6.5,fill:ink},cg);
+    el('text',{x:nx,y:ly+(m2c?3.8:3.2),'text-anchor':'middle','font-size':m2c?10.5:8.5,'font-weight':600,fill:'#fff','font-family':FF},cg).textContent=num;
+    if(m2c)m2L.push({num,name,spec,link});else el('text',{x:tx,y:ly+3.6,'text-anchor':anc,'font-size':10.5,'font-weight':600,fill:ink,'font-family':FF},cg).textContent=link?name+' ›':name;
+    lines.forEach((ln2,j)=>{el('text',{x:tx,y:ly+16+j*11,'text-anchor':anc,'font-size':8.5,fill:'#757575','font-family':FF},cg).textContent=ln2;});
+    {const bb=cg.getBBox();el('rect',{x:bb.x-3,y:bb.y-3,width:bb.width+6,height:bb.height+6,fill:'transparent'},cg);
+     cg.style.cursor='pointer';const where=(DH.list.map(k=>k==='clone'?s.name:DNAME[k]).slice(0,DH.i+1).join(' › '));if(m2c)m2L[m2L.length-1].where=where;
+     cg.addEventListener('click',e=>{e.stopPropagation();showInfo(name,spec,where);if(link)goDetail(link);});
+     cg.addEventListener('mouseenter',()=>{cg.style.opacity=.7;tip(name,link?'눌러서 설명 보기 + '+DNAME[link]+' 상세도로 이동':'눌러서 오른쪽에 설명 보기');});
+     cg.addEventListener('mouseleave',()=>{cg.style.opacity=1;resetTip();});}});});
+  /* 위쪽 칩: 지금 보는 부품 이름 */
+  {const bb=body.getBBox(),label=DH.i===0?s.name:DNAME[key],cg=el('g',{style:'cursor:pointer'},lg);
+   const t=el('text',{x:bb.x+bb.width/2,y:bb.y-22,'text-anchor':'middle','font-size':11,'font-weight':600,fill:'#fff','font-family':FF},cg);t.textContent=label;
+   const tb=t.getBBox();const r=el('rect',{x:tb.x-12,y:tb.y-5,width:tb.width+24,height:tb.height+10,rx:(tb.height+10)/2,fill:'#1e1e1e'},cg);cg.insertBefore(r,t);
+   const sp=DH.i===0?s.spec:'',lyr=LAYERS[state.sel-1].name;
+   cg.addEventListener('click',e=>{e.stopPropagation();showInfo(label,sp,DH.i===0?lyr+' › '+s.name:DH.list.map(k=>k==='clone'?s.name:DNAME[k]).slice(0,DH.i+1).join(' › '));});
+   cg.addEventListener('mouseenter',()=>{cg.style.opacity=.8;tip(label,'눌러서 오른쪽에 설명 보기');});cg.addEventListener('mouseleave',()=>{cg.style.opacity=1;resetTip();});}
+ }else{m2L=null;const c=s.g.cloneNode(true);c.removeAttribute('style');c.setAttribute('class','');root.appendChild(c);}
+ const b=root.getBBox(),pad=Math.max(b.width,b.height)*.06;
+ fig2.setAttribute('viewBox',[b.x-pad,b.y-pad,b.width+pad*2,b.height+pad*2].map(v=>v.toFixed(1)).join(' '));
+ m2legend();
+ document.getElementById('f2l').textContent=DH.list.map(k=>k==='clone'?s.name:DNAME[k]).slice(0,DH.i+1).join(' › ');
+ document.getElementById('f2n').textContent=title;
+ document.getElementById('f2s').textContent=key!=='clone'?'단면 개념도 · 비례 아님':'확대';
+ f2p.disabled=DH.i<=0;f2f.disabled=DH.i>=DH.list.length-1;}
+f2p.addEventListener('click',e=>{e.stopPropagation();if(DH.i>0){DH.i--;drawDetail();}});
+f2f.addEventListener('click',e=>{e.stopPropagation();if(DH.i<DH.list.length-1){DH.i++;drawDetail();}});
+document.getElementById('f2x').addEventListener('click',e=>{e.stopPropagation();select(state.sel,-1);});
+document.getElementById('frame2').addEventListener('click',e=>e.stopPropagation());
+
+/* layer tree (top layer first, as in design tools) */
+const ICG='<svg class="ic" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="#757575" stroke-dasharray="2 1.5"/></svg>';
+const ICF='<svg class="ic" viewBox="0 0 16 16"><path d="M5 2v12M11 2v12M2 5h12M2 11h12" stroke="#757575" fill="none"/></svg>';
+const CHV='<span class="chev"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M2 1l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 8단계 표시 (docs/taxonomy.md): l=부품(대) m=부품(중) s=부품(소) mat=소재. 여러 단계가 섞인 묶음 층은 표시 안 함. 끝이 공백인 키는 번호가 붙는 이름의 앞부분 */
+const LV=Object.assign({"① 받침 · 철골":"l","③ 출구 통로 · 굴뚝":"l","⑥ 식어 가는 쪽 관 묶음":"l"},...LAYERS.flatMap(L=>L.subs).map(s=>({[s.name]:/과열기|증발기|예열기|암모니아|촉매층/.test(s.name)?'m':'l'})));
+const LVT={l:'대',m:'중',s:'소',mat:'소재'},LVN={l:'부품(대)',m:'부품(중)',s:'부품(소)',mat:'소재'};
+function lvOf(n){if(LV[n])return LV[n];const k=Object.keys(LV).find(k=>k.endsWith(' ')&&n.startsWith(k));return k?LV[k]:'';}
+function lvB(n){const c=lvOf(n);return c?'<span class="lv'+(c==='mat'?' mat':'')+'" title="'+LVN[c]+'">'+LVT[c]+'</span>':'';}
+const LVKEY='<li class="lvk" aria-hidden="true"><span class="lv">대</span><span class="lv">중</span><span class="lv">소</span>부품 단계<span class="lv mat">소재</span>물질</li>';
+function renderTree(){
+ let h='<li class="row'+(state.sel===0?' on':'')+' open" data-n="0" style="--d:0">'+CHV+ICF+'<span class="nm">배열회수보일러</span><span class="ct">프레임</span></li>'+LVKEY;
+ for(let li=LAYERS.length-1;li>=0;li--){const L=LAYERS[li],n=li+1,open=state.sel===n;
+  h+='<li class="row'+(open&&state.sub<0?' on':'')+(open?' open':'')+'" data-n="'+n+'" style="--d:1">'+CHV+ICG+lvB(L.name)+'<span class="nm">'+esc(L.name)+'</span><span class="ct">'+L.subs.length+'</span></li>';
+  if(open)for(let si=L.subs.length-1;si>=0;si--){const s=L.subs[si];
+   h+='<li class="row sub'+(state.sub===si?' on':'')+'" data-n="'+n+'" data-s="'+si+'" style="--d:2"><span class="chev"></span><i class="ic" style="border-radius:3px;background:'+s.sw+';box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);width:12px;height:12px;margin:0 2px"></i>'+lvB(s.name)+'<span class="nm">'+esc(s.name)+'</span></li>';}}
+ tree.innerHTML=h;}
+const tree=document.getElementById('tree');
+tree.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const n=+r.dataset.n;
+ if(r.dataset.s!==undefined)select(n,+r.dataset.s);else if(n&&state.sel===n&&state.sub<0)select(0,-1);else select(n,-1);});
+tree.addEventListener('mouseover',e=>{const r=e.target.closest('.row');if(!r||!+r.dataset.n){hoverBox(null);return;}const L=LAYERS[+r.dataset.n-1];const s2=r.dataset.s!==undefined?L.subs[+r.dataset.s]:null;hoverBox(s2?s2.g:L,s2?s2.name:L.name);if(s2)tip(s2.name,s2.spec);else tip(L.name,L.tip);});
+tree.addEventListener('mouseleave',()=>{hoverBox(null);resetTip();});
+
+/* inspector */
+function showPanel(){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.p===state.sel));
+ if(!state.sel)return;const L=LAYERS[state.sel-1],box=document.querySelector('.panel[data-p="'+state.sel+'"] .fills');
+ box.innerHTML=L.subs.map((s,si)=>'<div class="fill" data-s="'+si+'"'+(state.sub===si?' style="background:var(--selbg)"':'')+'><i style="background:'+s.sw+'"></i><span>'+esc(s.name)+'</span><code>'+s.sw.replace('#','').toUpperCase()+'</code></div>').join('');syncDetails();}
+document.querySelectorAll('.fills').forEach(f=>f.addEventListener('click',e=>{const r=e.target.closest('.fill');if(r)select(state.sel,+r.dataset.s);}));
+
+
+/* 상세도: 위쪽 칩(지금 보는 부품) + 번호 항목을 누르면 오른쪽 '선택한 부분' 카드에 설명 */
+const ciBox=document.getElementById('ci');
+function findDesc(name){const core=t=>norm(t).replace(/[\d,.]+(개|장|벌|줄|겹|대|가닥|층|곳|단)$/,''),a=core(name),d=[...document.querySelectorAll('.panel details')].find(d=>{const t=(d.querySelector('summary')||d).textContent;return core(t)===a||t.split(/[·+]/).some(x=>core(x)===a)});return d&&(d.querySelector('p')||{}).textContent||'';}
+function showInfo(name,spec,where){if(!ciBox)return;document.getElementById('cin').textContent=name;document.getElementById('ciw').textContent=where||'';
+ const more=findDesc(name);document.getElementById('cis').textContent=[spec,more].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' ');
+ ciBox.style.display='block';ciBox.parentElement.scrollTop=0;}
+document.getElementById('cix').addEventListener('click',()=>{ciBox.style.display='none';});
+/* 부품 검색: 이름·설명에서 찾아 그 층을 펼치고 부품을 선택 */
+(function(){const q=document.getElementById('sq'),box=document.getElementById('sr');if(!q)return;
+ const N=t=>t.toLowerCase().replace(/\s+/g,'');
+ const IDX=[];LAYERS.forEach((L,li)=>{IDX.push({n:li+1,si:-1,name:L.name,spec:L.tip});L.subs.forEach((s,si)=>IDX.push({n:li+1,si,name:s.name,spec:s.spec,ly:L.name}));});
+ let hits=[],cur=0;
+ const go=h=>{state.ex=true;select(h.n,h.si);box.style.display='none';q.blur();};
+ const show=()=>{const v=N(q.value);if(!v){box.style.display='none';return;}
+  hits=IDX.map(h=>{const a=N(h.name),b=N(h.spec||'');const sc=a.startsWith(v)?3:a.includes(v)?2:b.includes(v)?1:0;return{h,sc};}).filter(x=>x.sc).sort((x,y)=>y.sc-x.sc).slice(0,8).map(x=>x.h);cur=0;
+  box.innerHTML=hits.length?hits.map((h,i)=>'<div data-i="'+i+'" style="padding:7px 9px;border-radius:6px;cursor:pointer;font-size:12.5px;'+(i===0?'background:var(--selbg)':'')+'"><b style="font-weight:600">'+esc(h.name)+'</b><div style="font-size:11px;color:var(--ink2)">'+esc(h.ly?h.ly+' · ':'층 · ')+esc((h.spec||'').slice(0,40))+'</div></div>').join(''):'<div style="padding:8px;font-size:12px;color:var(--ink2)">맞는 부품이 없어요</div>';
+  box.style.display='block';};
+ q.addEventListener('input',show);q.addEventListener('focus',show);
+ q.addEventListener('keydown',e=>{if(e.key==='Enter'&&hits[cur]){e.preventDefault();go(hits[cur]);}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!hits.length)return;cur=(cur+(e.key==='ArrowDown'?1:hits.length-1))%hits.length;box.querySelectorAll('[data-i]').forEach((d,i)=>d.style.background=i===cur?'#e5f4ff':'');}
+  else if(e.key==='Escape'){box.style.display='none';q.blur();}});
+ box.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();go(hits[+d.dataset.i]);}});
+ document.addEventListener('click',e=>{if(!e.target.closest('#sw'))box.style.display='none';});
+})();
+/* 오른쪽 설명(접는 항목)을 누르면 왼쪽 트리·그림도 그 부품으로 */
+const norm=t=>t.replace(/\(.*?\)/g,'').replace(/[\s·+]/g,'').toLowerCase();
+function subOf(n,txt){if(!n)return -1;const a=norm(txt);return LAYERS[n-1].subs.findIndex(s=>{const b=norm(s.name);return a===b||a.startsWith(b)||b.startsWith(a)||b.includes(a)||(a.length>=3&&b.includes(a.slice(0,3))&&a.includes(b.slice(0,3)));});}
+document.querySelectorAll('.panel').forEach(p=>{const n=+p.dataset.p;p.querySelectorAll('details>summary').forEach(sm=>{const si=subOf(n,sm.textContent);if(si<0)return;sm.dataset.s=si;sm.title='누르면 그림에서 이 부품을 선택';
+ sm.addEventListener('click',()=>{const d=sm.parentElement;setTimeout(()=>{if(d.open&&!(state.sel===n&&state.sub===si))select(n,si);},0);});});});
+function syncDetails(){if(!state.sel||state.sub<0)return;const p=document.querySelector('.panel[data-p="'+state.sel+'"]');if(!p)return;p.querySelectorAll('details>summary[data-s]').forEach(sm=>{const on=+sm.dataset.s===state.sub;sm.parentElement.open=on;sm.style.color=on?'#0d99ff':'';});}
+
+
+/* controls */
+document.getElementById('cv').addEventListener('click',e=>{if(!e.target.closest('.tb')&&state.sel)select(0,-1);});
+document.getElementById('bAll').addEventListener('click',()=>select(0,-1));
+document.getElementById('bEx').addEventListener('click',()=>{state.ex=true;layout();});
+document.getElementById('bCo').addEventListener('click',()=>{state.ex=false;layout();});
+document.getElementById('tEx').addEventListener('click',()=>{state.ex=!state.ex;layout();});
+const zw=document.getElementById('zw'),zv=document.getElementById('zv');
+function zoom(d){state.zoom=Math.min(2,Math.max(.5,Math.round((state.zoom+d)*10)/10));zw.style.transform='scale('+state.zoom+')';zv.textContent=Math.round(state.zoom*100)+'%';selBox(null);setTimeout(drawSel,220);}
+document.getElementById('zIn').addEventListener('click',()=>zoom(.1));
+document.getElementById('zOut').addEventListener('click',()=>zoom(-.1));
+const ro=new ResizeObserver(()=>drawSel());ro.observe(document.getElementById('frame'));
+
+layout();
+setTimeout(()=>{state.ex=true;layout();},400);
+
+/* mobile2: 휴대폰처럼 그림이 작게 그려지면 부품 이름표(11px 고정)가 6~7px로 줄어 안 읽힘 → 그림 크기에 맞춰 이름표만 키움 */
+function m2LK(){const w=svg.getBoundingClientRect().width,vb=svg.viewBox.baseVal;if(!w||!vb||!vb.width)return 1;return Math.min(2.4,Math.max(1,vb.width/w*0.95));}
+function m2fit(g){if(!g)return;const k=m2LK();if(k<1.08)return;const box=g.querySelector('rect');if(!box)return;
+ const B={x:+box.getAttribute('x'),y:+box.getAttribute('y'),w:+box.getAttribute('width'),h:+box.getAttribute('height')};
+ const vb=svg.viewBox.baseVal;
+ [...g.children].filter(t=>t.tagName==='text').forEach(t=>{const r=t.previousElementSibling;if(!r||r.tagName!=='rect'||r===box)return;
+  const L={x:+r.getAttribute('x'),y:+r.getAttribute('y'),w:+r.getAttribute('width'),h:+r.getAttribute('height')};
+  let ax,ay;if(L.x>=B.x+B.w-1){ax=L.x;ay=L.y+L.h/2;}else if(L.x+L.w<=B.x+1){ax=L.x+L.w;ay=L.y+L.h/2;}else{ax=L.x;ay=L.y+L.h;}
+  const x0=ax+(L.x-ax)*k,x1=ax+(L.x+L.w-ax)*k;let dx=0;if(x1>vb.x+vb.width-4)dx=vb.x+vb.width-4-x1;if(x0+dx<vb.x+4)dx=vb.x+4-x0;
+  const s=document.createElementNS(NS,'g');s.setAttribute('transform','translate('+(ax+dx)+' '+ay+') scale('+k+') translate('+(-ax)+' '+(-ay)+')');
+  g.insertBefore(s,r);s.appendChild(r);s.appendChild(t);});}
+if(typeof hoverBox==='function'){const _h=hoverBox;hoverBox=function(){const o=_h.apply(this,arguments);try{m2fit(hov);}catch(e){}return o;};}
+if(typeof selBox==='function'){const _s=selBox;selBox=function(){const o=_s.apply(this,arguments);try{m2fit(selG);}catch(e){}return o;};}
+/* explorer */window.__p={el,svg,svgRect,LAYERS,state,select,tip,P,get layout(){return layout},set layout(f){layout=f}};/* /explorer */
+}
+</script>
+<script>(function(){var d=document.documentElement,b=document.createElement('button');b.type='button';b.id='thm';
+function cur(){var t=d.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function paint(){var dk=cur()==='dark';b.textContent=dk?'☀ 라이트':'☾ 다크';b.setAttribute('aria-label',dk?'라이트 테마로 바꾸기':'다크 테마로 바꾸기');}
+b.onclick=function(){var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('pxTheme',n);}catch(e){}paint();};
+var h=document.querySelector('header>div[style*="height:48px"]')||document.querySelector('header');h.appendChild(b);paint();})();</script>
+<!-- explorer --><script src="assets/explorer/hrsg.js"></script><script src="assets/explorer/explorer.js"></script><script>if(!window.__ic)document.getElementById("xcss").remove()</script><!-- /explorer -->
+</body>
+</html>

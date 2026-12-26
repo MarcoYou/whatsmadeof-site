@@ -1,0 +1,995 @@
+---
+layout: none
+permalink: /automotive-tesla-model-y.html
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테슬라 모델 Y 분해 구조도 · 자동차 · 전장 · WhatsMadeOf</title>
+<meta name="claude:search" content="2026년 1~11월 한국에서 가장 많이 팔린 승용차 테슬라 모델 Y의 속 구조. 원통 셀 4,416개를 담은 배터리 팩, 앞뒤 구동 장치, 현가와 바퀴, 열관리 장치, 후면 대형 주조품과 강판 골조, 고전압 배선과 차량 컴퓨터, 실내, 외판까지 9개 층과 단면 상세도">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/diagram.css">
+<!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer-kit.css"><!-- /explorer -->
+</head>
+<body>
+<!-- data/pages/modely 에서 만든 페이지입니다. 직접 고치지 말고 node scripts/page/build.mjs modely 를 돌립니다 -->
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#automotive" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#automotive" style="color:var(--ink2);text-decoration:none">자동차 · 전장</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">전기차</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">테슬라 모델 Y 분해 구조도</b>
+    </div>
+    <div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 영구자석 회전자)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">Model Y · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="0 220 620 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="테슬라 모델 Y 층별 분해 등각 투영 그림">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>Model Y</span><span>VIEW</span><span id="shV">등각 · 분해</span><span>SCALE</span><span id="shS">1칸 = 20mm · 작은 장치는 2~3배로 키움</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품의 단면 상세도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">테슬라 모델 Y (롱레인지 사륜구동)</b><span id="ts">마우스를 올리면 이름이 뜹니다. 누르면 그 층이, 한 번 더 누르면 단면 상세도가 열립니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid var(--sel);border-radius:8px;background:var(--selbg)">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>테슬라 모델 Y</b><span class="k">프레임 · 9개 층</span></div><!-- understand --><div class="sec" id="und"><div class="st">이것만 이해하면 됩니다</div><ol class="why" style="color:var(--ink)"><li style="margin:0 0 6px">테슬라 모델 Y는 바닥에 깐 배터리의 전기로 달리는 승용차입니다. 배터리는 약 85kWh를 담고, 무게는 450~470kg으로 차의 4분의 1쯤입니다. <b>왜 바닥에 납작하게 깔까요?</b> 가장 무거운 것을 가장 낮은 자리에 두면 무게중심이 내려가 차가 덜 기울기 때문입니다. 작은 원통 셀 4,416개로 나눠 담아 납작하게 펼 수 있습니다.<br><span style="color:var(--ink2)">무게: 차 전체 1,990kg, 배터리 팩 450~470kg</span></li><li style="margin:0 0 6px">배터리의 전기는 인버터를 거쳐 앞뒤 모터로 갑니다. 인버터가 한 방향으로만 흐르는 전기(직류)를 방향이 계속 바뀌는 전기(교류)로 바꾸면, 멈춰 있는 바깥 고리(고정자)의 자기장이 돌고 가운데 원통(회전자)이 따라 돕니다. <b>왜 앞뒤 모터의 종류가 다를까요?</b> 맡은 일이 다르기 때문입니다. 늘 일하는 뒤에는 전기를 덜 쓰는 영구자석 모터를, 가끔 거드는 앞에는 쉴 때 저항이 작은 유도 모터를 둡니다.<br><span style="color:var(--ink2)">최고 출력 (중국 인증). 늘 일하는 뒤가 더 셈: 전륜, 유도 137kW, 후륜, 영구자석 194kW</span></li><li style="margin:0 0 6px">달릴 때는 배터리와 모터가 뜨거워져 식혀야 하고, 겨울에는 실내를 데워야 합니다. <b>왜 식히는 일과 데우는 일을 한 장치가 맡을까요?</b> 따로 하면 열을 버리는 데도, 새로 만드는 데도 전기를 쓰기 때문입니다. 히트펌프는 모터와 바깥 공기의 열을 모아 실내로 옮기고, 옥토밸브(냉각수의 길을 바꾸는 밸브)가 어디에서 열을 모을지 정합니다.<br><span style="color:var(--ink2)">전기 1을 넣어 얻는 난방열 (테슬라 특허): 전기 히터 1, 히트펌프, 가장 좋을 때 5</span></li><li style="margin:0 0 6px">바꿔 보면: 셀을 값싼 리튬인산철(LFP)로 바꾸면 니켈과 코발트가 들지 않아 값이 내려가지만, 같은 무게에 담는 전기가 줄어듭니다. <b>그런데 왜 후륜구동 기본형에는 LFP를 쓸까요?</b> 멀리 가는 것보다 낮은 값을 앞세운 모델이기 때문입니다. 중국의 후륜구동 두 가지를 견주면, LFP를 쓴 차는 삼원계(니켈, 코발트, 망간을 쓴 지금의 셀)를 쓴 차보다 용량이 15.9kWh 적은데 무게는 30kg 더 나갑니다.<br><span style="color:var(--ink2)">팩 1kg에 담는 전기: 삼원계 팩 (중국 신고값) 168~175Wh, LFP 팩 (모델 3 실측) 126Wh</span></li></ol><div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--selbg)"><p style="margin:0"><b>확인 질문</b><br>배터리를 지붕에 얹거나, 앞 모터도 영구자석으로 바꾸거나, 옥토밸브를 한 자리에 고정하면 각각 무엇이 곤란해질까요?</p><details><summary style="cursor:pointer;color:var(--sel)">답 보기</summary><p style="margin:0">배터리를 지붕에 얹으면 무게중심이 올라가 차가 쉽게 기웁니다. 앞 모터도 영구자석이면, 쉬면서 끌려 돌 때 자석이 붙잡아 저항이 생깁니다. 옥토밸브를 고정하면 여름에는 열을 버리고 겨울에는 열을 모으는 일을 한 장치로 할 수 없습니다.</p></details></div></div><!-- /understand -->
+      <div class="sec"><div class="st">함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="automotive-pack.html">전기차 배터리 팩 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="automotive-motor.html">영구자석 구동 모터 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="automotive-platform.html">전기차 구동 플랫폼 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="automotive-charger.html">직류 급속 충전기 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="battery-ncm-pouch.html">니켈 계열(NCM) 파우치 셀 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="battery-lfp-pouch.html">리튬인산철(LFP) 파우치 셀 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-mlcc.html">전자 회로의 적층 커패시터 (MLCC) ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-dgx-spark.html">책상 위의 AI 컴퓨터 (DGX 스파크) ↗</a></div>
+      <div class="sec"><div class="st">핵심 수치 (기준 모델: 테슬라 모델 Y 프리미엄 롱레인지 사륜구동 (2025년 부분변경, 상하이산))</div><div class="props"><div class="pf"><span>한국 판매 (2026년 1~11월, 모델 Y 전체)</span><b>9만 497대, 승용차 1위</b></div><div class="pf"><span>한국 판매가 (2026년 12월, 보도)</span><b>6,699만원</b></div><div class="pf"><span>크기 (길이 × 폭 × 높이)</span><b>4,790 × 1,920 × 1,624 mm</b></div><div class="pf"><span>무게 (한국 인증)</span><b>1,990 kg</b></div><div class="pf"><span>배터리 용량 (355V × 239Ah로 계산)</span><b>84.8 kWh</b></div><div class="pf"><span>셀 (지름 21mm, 길이 70mm인 2170 원통)</span><b>4,416개</b></div><div class="pf"><span>최고 출력 (중국 인증)</span><b>후륜 194 kW, 전륜 137 kW</b></div><div class="pf"><span>급속 충전 (최대)</span><b>250 kW</b></div><div class="pf"><span>후면 대형 주조품 (보도)</span><b>한 덩어리, 약 60 kg</b></div><div class="pf"><span>외부 카메라</span><b>8대 (외부 레이더 없음)</b></div><div class="pf w"><span>셀 회사 (2026년 중국 사양표, 롱레인지 사륜구동)</span><b>LG에너지솔루션</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">바닥에 깐 배터리로 앞뒤 모터를 돌리는 전기 승용차입니다. 한국에 들어오는 상하이산 롱레인지 사륜구동을 그렸습니다.</p><ol class="why"><li>배터리를 바닥에 납작하게 깝니다. 왜? 배터리 팩은 차 무게의 약 4분의 1입니다. 가장 무거운 것을 가장 낮은 자리에 두면 무게중심이 내려가 차가 덜 기울고 잘 뒤집히지 않습니다. 대신 노면의 돌과 물을 팩이 직접 받습니다.</li><li>앞뒤 모터의 종류가 다릅니다. 왜? 늘 일하는 뒤에는 효율이 좋은 영구자석 모터를 둡니다. 힘이 더 필요할 때만 거드는 앞에는 유도 모터를 둡니다. 유도 모터는 전기를 끊으면 자기장이 사라져, 쉬면서 끌려 돌 때의 저항이 작습니다.</li><li>차체의 뒤쪽은 녹인 알루미늄을 형틀에 부어 한 덩어리로 만듭니다. 왜? 모델 3에서는 약 70개 부품을 이어 붙이던 자리입니다. 이을 곳이 사라지면 용접 로봇이 줄고 공장의 자리도 덜 듭니다.</li><li>난방에 히트펌프를 씁니다. 왜? 엔진이 없어, 남는 열만으로는 실내를 데우기에 모자랍니다. 전기로 열을 새로 만드는 대신, 바깥 공기와 모터에 있는 열을 실내로 옮깁니다.</li><li>차 바깥은 카메라로만 봅니다. 왜? 테슬라는 카메라만으로 자율주행을 할 수 있다고 보고, 레이더를 빼면 원가도 줄어듭니다. 어둡거나 해를 마주 볼 때는 카메라만으로 부족하다는 반론도 있습니다(웨이모 공동대표).</li></ol></div>
+      <div class="sec"><div class="st">수출과 AI 수요</div><p class="easy"><b>한국 부품</b>: 이 차는 한국의 수출품이 아니라 한국으로 들어오는 차입니다. 셀은 <b>LG에너지솔루션</b>이 대고(2026년 중국 사양표와 보도, 부분변경 전의 국토교통부 자료), 자율주행 칩(AI4)은 <b>삼성전자</b>가 위탁 생산한다고 머스크가 말했으며(2025년 7월), <b>한국타이어</b>는 2025년형 모델 Y에 타이어를 공급한다고 발표했습니다(2025년 8월). 셋 다 이 차에 들어가는 금액은 공개되지 않았습니다.</p><p class="easy"><b>헷갈리기 쉬운 계약</b>: 삼성전자가 테슬라와 맺은 22조 7,648억원 계약은 머스크가 두 세대 뒤의 칩(AI6)용이라고 밝혔고, LG에너지솔루션의 5조 9,442억원 계약(상대방이 테슬라라는 것은 미국 정부가 밝힘)은 에너지저장장치용입니다. 둘 다 이 차의 부품이 아닙니다. 엘앤에프가 테슬라와 직접 맺은 양극재(전지의 양극에 바르는 가루) 계약은 3조 8,347억원에서 973만원으로 줄어 끝났습니다(2025년 12월 공시).</p><p class="easy"><b>수출과 이어지는 길</b>: 이 차의 부품 가운데 한국 공장에서 나간다고 보도된 것은 둘로, 삼성전자 평택 공장의 칩(AI4, 2026년 1월과 7월 보도)과 <b>엘앤에프</b> 대구 공장의 양극재(2026년 2월과 3월 보도)입니다. 양극재는 위의 끝난 계약과 별개로 LG에너지솔루션의 셀에 담겨 들어가며, 2025년 하반기부터 이 차에 들어가는 셀에는 엘앤에프 것만 쓴다고 보도됐습니다. 셀은 중국 난징에서 만들고(보도) 정부의 수출 통계에도 테슬라용은 따로 나오지 않아, 두 부품이 한국 수출에 얼마로 잡히는지는 알 수 없습니다.</p><p class="easy"><b>AI와의 고리</b>: 차세대 칩 AI5는 차가 아니라 로봇(옵티머스)에 먼저 들어가고 차는 AI4에 머문다고 머스크가 말했습니다(2026년 11월). AI5와 AI6의 삼성전자 몫은 미국 텍사스에서 만들 예정입니다(AI6는 2025년 7월 머스크의 발언, AI5는 2026년 7월 보도). 한국에서 상하이산 모델 Y는 운전 보조 기능인 완전자율주행(감독형)을 아직 쓸 수 없고, 정부가 2026년 12월에 기술 검토를 시작했습니다.</p></div>
+      <div class="sec"><div class="st">누가 만드나</div><p class="easy" style="margin:0">차는 <b>테슬라</b>가 상하이, 베를린, 텍사스, 캘리포니아에서 만듭니다. 브레이크 캘리퍼(디스크를 집어 세우는 집게)는 이전 형에서 앞이 브렘보, 뒤가 HL만도였습니다(분해). 2024년에 앞이 히타치의 피스톤 두 개짜리로 바뀐 차가 호주에서 나왔고, 2025년형의 제조사는 확인하지 못했습니다. 핫스탬핑(뜨거운 강판을 눌러 강하게 만드는 방법) 차체 부품은 명신산업이 댄다고 보도됐는데, 공시에는 고객이 「글로벌 전기차 고객사」로만 적혀 있습니다. 카메라는 삼성전기와 LG이노텍의 이름이 보도됐고, 두 회사의 공시에도 테슬라라는 이름은 없습니다.<br><br><b>팔림새</b>: 2026년 1~11월 한국에서 국산차와 수입차를 통틀어 가장 많이 팔린 승용차입니다(산업통상부). 그림의 롱레인지는 11월 모델 Y 판매의 15%쯤입니다(계산). 테슬라 전체 인도량(고객에게 넘긴 차의 수)은 2025년에 8.6% 줄었다가 2026년 1~9월에 8.8% 늘었지만(계산), 3분기만 보면 2% 줄었습니다. 중국 안의 판매는 2026년 1~11월에 16.4% 줄었습니다(CnEVPost).</p></div>
+      <div class="sec"><div class="st">왜 이 모델인가</div><p class="easy" style="margin:0">2026년 1~11월 한국에서 가장 많이 팔린 승용차이고, 제조사의 구조 안내서와 해체 안내서가 공개돼 있습니다. 여러 곳에서 뜯어 본 기록도 있습니다. 2026년 7월부터 앞 모터가 새것으로 바뀐 차가 중국에 신고됐습니다. 이 그림은 그 전의 <b>2025년 사양</b>입니다.</p></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links"><li><span>제조사 문서</span><a href="https://digitalassets.tesla.com/tesla-contents/image/upload/2025-Model-Y-Emergency-Response-Guide.pdf" target="_blank" rel="noopener">테슬라: 모델 Y 2025년형 구조 안내서 (겉모습, 배터리와 구동 장치의 자리)</a></li><li><span>제조사 문서</span><a href="https://digitalassets.tesla.com/tesla-contents/image/upload/2025-Model-Y-Rescue-Sheet.pdf" target="_blank" rel="noopener">테슬라: 모델 Y 2025년형 구조 시트 (에어백, 강한 뼈대의 자리)</a></li><li><span>제조사 문서</span><a href="https://service.tesla.cn/docs/Public/Dismantling_Manuals/TeslaModelYDismantlingGuideTesla_Model_Y_Dismantling_Manual.pdf" target="_blank" rel="noopener">테슬라 상하이: 모델 Y 해체 안내서 (소재, 무게, 볼트. 2022-11)</a></li><li><span>분해</span><a href="https://www.kobelcokaken.co.jp/img/electric_car/pdf/16.pdf" target="_blank" rel="noopener">고베제강 연구소: 상하이산 모델 Y 해체 조사 견본 (2022-12)</a></li><li><span>논문</span><a href="https://doi.org/10.3390/wevj15060268" target="_blank" rel="noopener">뮌헨공대: 모델 3 배터리 팩과 구동 장치 실측 (2024-06-18)</a></li><li><span>논문</span><a href="https://doi.org/10.1149/1945-7111/aceb8f" target="_blank" rel="noopener">전기화학회지: 모델 3 셀의 전극 두께 (2023)</a></li><li><span>논문</span><a href="https://www.mdpi.com/1996-1073/19/21/5324" target="_blank" rel="noopener">아헨공대: 중국에서 파는 전기차 모터 비교, 2025년형 모델 Y 포함 (2026-11-06)</a></li><li><span>논문</span><a href="https://link.springer.com/article/10.1007/s00502-025-01331-3" target="_blank" rel="noopener">아헨공대: 전기 모터 48개 비교 (2025-07-15)</a></li><li><span>분석</span><a href="https://motorxp.com/wp-content/uploads/mxp_analysis_TeslaModel3.pdf" target="_blank" rel="noopener">모터XP: 모델 3 뒤 모터의 치수 (2020-06)</a></li><li><span>분해</span><a href="https://insideevs.com/news/518692/tesla-model-3y-drive-units/" target="_blank" rel="noopener">인사이드EVs: 웨버주립대의 모델 Y 구동 장치 분해 (2021-07-07)</a></li><li><span>특허</span><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10587162" target="_blank" rel="noopener">테슬라: 모터 축 속으로 기름을 흘리는 냉각 (US 10,587,162, 2020-03-10)</a></li><li><span>분해</span><a href="https://www.azt-automotive.com/en/topics/LargeCastParts" target="_blank" rel="noopener">알리안츠 기술센터: 모델 Y 대형 주조품의 수리 (2025-07)</a></li><li><span>보도</span><a href="https://www.notateslaapp.com/news/2596/tesla-eliminates-front-casting-on-new-model-y-improves-rear-casting" target="_blank" rel="noopener">낫어테슬라앱: 2025년형은 앞 주조품을 없앰 (2025-03-13)</a></li><li><span>보도</span><a href="https://teslanorth.com/2026/12/04/tesla-giga-berlin-casting-59-seconds/" target="_blank" rel="noopener">테슬라노스: 베를린의 주조 시간 59초 (2026-12-04)</a></li><li><span>분해</span><a href="https://chejiahao.m.autohome.com.cn/info/19862817" target="_blank" rel="noopener">오토홈: 2025년형 상하이산의 범퍼 보와 앞 공간 (2025-04-09)</a></li><li><span>시험</span><a href="https://www.repairerdrivennews.com/2025/09/18/study-on-tesla-model-y-finds-mega-casting-can-lower-repair-costs/" target="_blank" rel="noopener">리페어러 드리븐 뉴스: 새첨 시험소의 주조품 충돌 시험 (2025-09-18)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US10967702B2/en" target="_blank" rel="noopener">테슬라: 전기차 히트펌프 (US 10,967,702)</a></li><li><span>논문</span><a href="https://www.mdpi.com/1996-1073/15/17/6118" target="_blank" rel="noopener">에너지스: 옥토밸브의 네 자리 (2022)</a></li><li><span>분해</span><a href="https://jalopnik.com/the-tesla-model-ys-octovalve-and-cooling-system-manifol-1843342722" target="_blank" rel="noopener">잴롭닉: 옥토밸브와 매니폴드 (2020-05-08)</a></li><li><span>조사</span><a href="https://www.recurrentauto.com/research/winter-ev-range-loss" target="_blank" rel="noopener">리커런트: 겨울철 주행거리와 히트펌프 (2026-11-25)</a></li><li><span>분해</span><a href="https://electrek.co/2023/02/15/tesla-self-driving-hw4-computer-leaks-teardown/" target="_blank" rel="noopener">일렉트렉: 차량 컴퓨터(HW4)의 기판 (2023-02-15)</a></li><li><span>시험</span><a href="https://preview.thenewsmarket.com/Previews/NCAP/DocumentAssets/707952.pdf" target="_blank" rel="noopener">유로 NCAP: 모델 Y 2025년형 충돌 시험 (2025-11)</a></li><li><span>해설</span><a href="https://www.electronicdesign.com/markets/automotive/article/21284134/electronic-design-ev-pluribus-unum-an-introduction-to-the-sae-j3400-nacs-ev-charging-interface-part-1" target="_blank" rel="noopener">일렉트로닉디자인: 북미식 충전 규격(J3400)의 핀 (2024-03-07)</a></li><li><span>정부</span><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=291584" target="_blank" rel="noopener">산업통상부: 2026년 11월 자동차산업 동향 (2026-12-17)</a></li><li><span>보도</span><a href="https://web.getcha.kr/blog/tesla-model-y-price-guide-2026-trim-comparison" target="_blank" rel="noopener">겟차: 모델 Y 가격과 트림 (2026-12-21)</a></li><li><span>보도</span><a href="https://cnevpost.com/2026/08/14/tesla-new-model-y-variant-china-659-km-range/" target="_blank" rel="noopener">CnEVPost: 중국 인허가 자료의 셀 회사 (2026-08-14)</a></li><li><span>보도</span><a href="https://data.carnewschina.com/database/tesla/tesla-model-y/2026/params" target="_blank" rel="noopener">카뉴스차이나 데이터: 2026년 모델 Y 사양표, 롱레인지 사륜구동의 셀은 LG (2026)</a></li><li><span>보도</span><a href="https://www.fnnews.com/news/202408191455574399" target="_blank" rel="noopener">파이낸셜뉴스: 국토교통부의 차대번호별 배터리 회사 (2024-08-19)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731800028" target="_blank" rel="noopener">삼성전자: 공급계약 정정, 상대방 테슬라 (2025-07-31)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250730800046" target="_blank" rel="noopener">LG에너지솔루션: LFP 배터리 공급계약 (2025-07-30)</a></li><li><span>보도</span><a href="https://www.koreatimes.co.kr/business/companies/20260317/us-confirms-tesla-as-buyer-of-lg-energy-solutions-july-battery-deal" target="_blank" rel="noopener">코리아타임스: 미국 정부, 그 계약의 상대방이 테슬라라고 확인 (2026-03-17)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251229800710" target="_blank" rel="noopener">엘앤에프: 양극재 계약 973만원으로 정정 (2025-12-29)</a></li><li><span>보도</span><a href="https://driveteslacanada.ca/news/tesla-ai5-optimus-cars-ai4/" target="_blank" rel="noopener">드라이브테슬라: AI5는 로봇으로, 차는 AI4 유지 (2026-11-22)</a></li><li><span>보도</span><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008903351" target="_blank" rel="noopener">SBS: 상하이산의 완전자율주행 기술 검토 시작 (2026-12-21)</a></li><li><span>공시</span><a href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm" target="_blank" rel="noopener">테슬라: 2026년 3분기 실적 자료 (2026-10-21)</a></li><li><span>공시</span><a href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026000016/exhibit9914.htm" target="_blank" rel="noopener">테슬라: 2025년 4분기 인도량 (2026-01-02)</a></li><li><span>보도</span><a href="https://cnevpost.com/2026/12/08/tesla-china-retail-shanghai-plant-exports-nov-2026/" target="_blank" rel="noopener">CnEVPost: 테슬라의 중국 판매 (2026-12-08)</a></li><li><span>보도</span><a href="https://www.tomshardware.com/tech-industry/semiconductors/samsung-inks-usd16-5-billion-tesla-ai-chip-deal-elon-musk-says-samsung-will-produce-new-a16-chips-the-strategic-importance-of-this-is-hard-to-overstate" target="_blank" rel="noopener">톰스하드웨어: 머스크, AI4는 삼성이 만들고 새 계약은 AI6 (2025-07-28)</a></li><li><span>보도</span><a href="https://news.bizwatch.co.kr/article/industry/2026/01/19/0013" target="_blank" rel="noopener">비즈워치: 삼성전자는 평택에서 AI4를 생산 중 (2026-01-19)</a></li><li><span>보도</span><a href="https://biz.newdaily.co.kr/site/data/html/2026/07/13/2026071300124.amp.html" target="_blank" rel="noopener">뉴데일리: AI4는 평택의 7나노, AI5는 텍사스 테일러 (2026-07-13)</a></li><li><span>보도</span><a href="https://www.koreatimes.co.kr/amp/business/tech-science/20260713/samsung-taylor-fab-enters-production-phase-for-teslas-ai5-chip" target="_blank" rel="noopener">코리아타임스: 삼성전자 텍사스 공장의 AI5 (2026-07-13)</a></li><li><span>보도</span><a href="https://kpinews.kr/newsView/1065579049695294" target="_blank" rel="noopener">KPI뉴스: 한국타이어, 모델 Y에 타이어 공급 (2025-08-07)</a></li><li><span>보도</span><a href="https://www.electrive.com/2026/07/10/lg-energy-solution-likely-to-increase-battery-supply-to-tesla/" target="_blank" rel="noopener">일렉트라이브: LG에너지솔루션 난징 공장과 테슬라 (2026-07-10)</a></li><li><span>보도</span><a href="https://www.hankyung.com/article/202603051490i" target="_blank" rel="noopener">한국경제: LG에너지솔루션의 테슬라용 셀에 엘앤에프 양극재 (2026-03-05)</a></li><li><span>보도</span><a href="https://www.ddaily.co.kr/page/view/2026020517035915628" target="_blank" rel="noopener">디지털데일리: 엘앤에프의 테슬라용 양극재와 대구 공장 (2026-02-05)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001523" target="_blank" rel="noopener">명신산업: 2026년 3분기 보고서 (2026-11-13)</a></li><li><span>보도</span><a href="https://dealsite.co.kr/articles/128992" target="_blank" rel="noopener">딜사이트: 명신산업과 전기차 고객사 (2024-10-04)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230904800711" target="_blank" rel="noopener">삼성전기: 카메라 공급 보도에 대한 답변 (2023-09-04)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231222800895" target="_blank" rel="noopener">LG이노텍: 카메라 공급 보도에 대한 답변 (2023-12-22)</a></li><li><span>보도</span><a href="https://www.carexpert.com.au/car-news/tesla-model-y-features-quietly-removed" target="_blank" rel="noopener">카엑스퍼트: 모델 Y의 앞 브레이크가 히타치로 바뀜 (2024-06-28)</a></li><li><span>제조사 문서</span><a href="https://waymo.com/blog/2024/08/meet-the-6th-generation-waymo-driver/" target="_blank" rel="noopener">웨이모: 6세대 차의 카메라와 라이다 (2024-08-19)</a></li><li><span>보도</span><a href="https://electrek.co/2026/08/04/waymo-co-ceo-camera-only-self-driving-tesla/" target="_blank" rel="noopener">일렉트렉: 웨이모 공동대표의 반론 (2026-08-04)</a></li></ul></div>
+      <div class="sec"><p class="src">겉모습, 배터리 팩, 구동 장치, 에어백의 자리는 제조사 안내서의 그림에서 쟀습니다(오차 3~5%). 후륜 모터의 속 치수는 2018년형 모델 3의 같은 계열 모터에서, 배터리 모듈의 크기는 모델 3 실측에서 빌렸습니다. 접촉기와 전력 변환 장치의 속, 강판과 유리의 두께, 열관리 장치와 제어 상자와 좌석의 크기, 배선의 자리, 보닛이 들리는 높이는 <b>대표 배치</b>입니다. 조립 그림은 왼쪽 외판을 걷고 문턱과 바닥의 일부를 잘라 배터리 셀이 보이게 했습니다. 분해 그림에서는 구동 장치를 2.5배, 열관리 장치와 컴퓨터, 저전압 배터리, 충전구를 2배, 카메라를 3배로 키웠습니다. 전선은 제 길이입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 배터리 팩</b><span class="k">그룹 · 6</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>1 / 9</b></div><div class="pf"><span>연결</span><b>96개 직렬, 46개 병렬</b></div><div class="pf"><span>크기 (모델 3 실측)</span><b>2,105 × 1,470 × 110 mm</b></div><div class="pf"><span>무게 (중국 신고값과 해체 안내서)</span><b>450~470 kg</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">앞바퀴와 뒷바퀴 사이의 바닥을 통째로 차지하는 납작한 상자입니다. 전기를 담는 원통(셀) 4,416개가 네 묶음으로 서 있습니다.</p><ol class="why"><li>작은 셀 수천 개를 씁니다. 왜? 셀 하나가 담는 전기는 전체의 4,416분의 1입니다. 하나가 잘못돼도 번질 에너지가 작고, 겉면이 넓어 식히기 쉽습니다.</li><li>냉각관을 셀의 옆면에 붙입니다. 왜? 양극과 음극이 모두 아래쪽 끝에 몰려 있어 그 끝은 전선이 차지합니다. 넓게 비어 있는 곳은 옆면입니다.</li><li>팩의 뒤쪽만 솟아 있습니다. 왜? 바닥은 셀이 차지합니다. 충전과 차단을 맡는 장치는 위로 올려, 뒷좌석 방석 밑의 빈자리에 넣었습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>하부 바닥판</summary><p>알루미늄 판입니다. 둘레의 날개에 볼트 구멍이 좌우 여덟 개씩 있어 팩을 차체 밑에 매답니다. 두께는 찾지 못했습니다.</p></details>
+        <details><summary>셀 모듈</summary><p>바깥쪽 짧은 둘에 1,058개씩, 안쪽 긴 둘에 1,150개씩 들어갑니다. 셀 46개를 나란히 묶고, 그런 묶음 96개를 차례로 이어 전압을 올립니다. 셀은 니켈, 코발트, 망간을 쓰는 삼원계입니다.</p></details>
+        <details><summary>냉각관</summary><p>모듈마다 일곱 줄, 모두 28줄입니다. 납작한 알루미늄 관의 속이 25칸 안팎으로 나뉘어 냉각수가 지나갑니다. 일곱 줄에 나란히 흘려, 관 하나가 셀 151~164개만 맡습니다.</p></details>
+        <details><summary>상부 덮개</summary><p>옆벽까지 한 장으로 내려와 바닥판의 둘레에서 만납니다. 상하이산은 검은색이지만, 제조사 안내서의 그림처럼 은회색으로 그려 솟은 무늬가 보이게 했습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>전력 변환 장치</summary><p>완속 충전기에서 온 교류를 직류로 바꿔 배터리를 채웁니다. 배터리의 높은 전압을 16V로 낮춰 전등과 컴퓨터에도 줍니다. 냉각수가 지나는 알루미늄 상자입니다.</p></details>
+        <details><summary>접촉기와 파이로 퓨즈</summary><p>접촉기(전자석으로 붙였다 떼는 큰 스위치) 둘이 양극과 음극을 맡고, 저전압이 끊기면 저절로 열립니다. 파이로 퓨즈는 에어백이 터질 때 화약으로 회로를 끊습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 테슬라 상하이 해체 안내서(소재, 볼트, 무게), 고베제강 연구소의 상하이산 분해 사진(배치), 뮌헨공대와 미국 EVTV의 모델 3 실측(크기). 2025년형 팩을 직접 잰 자료는 찾지 못했습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 후륜 구동 장치</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>2 / 9</b></div><div class="pf"><span>최고 토크 (돌리는 힘)</span><b>340 Nm</b></div><div class="pf"><span>감속비 (바퀴 한 바퀴에 모터가 도는 수)</span><b>9.036</b></div><div class="pf"><span>겉 크기 (도식에서 잼)</span><b>419 × 476 × 384 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">배터리의 전기로 뒷바퀴를 돌립니다. 전기의 꼴을 바꾸는 인버터, 도는 모터, 회전을 늦춰 힘을 키우는 감속기가 뒤 차축 바로 앞에 한 줄로 붙어 있습니다.</p><ol class="why"><li>뒤에는 영구자석 모터를 씁니다. 왜? 자석이 미리 자기장을 깔아 주므로 그만큼 전기를 덜 씁니다. 늘 일하는 쪽이라 모터의 효율이 곧 주행거리입니다.</li><li>변속기가 한 단입니다. 왜? 모터는 멈춘 때부터 최대 토크를 내고 1분에 1만 9,000번까지 돕니다. 최고 속도인 시속 201km에서도 1만 3,530번이면 되므로(계산) 기어를 바꿀 일이 없습니다.</li><li>인버터에 탄화규소(규소와 탄소로 만든 반도체) 칩을 씁니다. 왜? 전기가 흐를 때와 켜고 끌 때의 손실이 작아 같은 배터리로 더 멀리 갑니다. 값이 비싸, 늘 일하는 뒤쪽에만 씁니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>모터 하우징</summary><p>알루미늄 주물입니다. 기름 1.75L가 모터를 식히고 기어를 적신 뒤 바닥에 모입니다. 판을 쌓은 네모난 열교환기에서 냉각수에 열을 넘기고 다시 돕니다.</p></details>
+        <details><summary>고정자</summary><p>얇은 규소강판을 쌓은 고리에 네모난 구리선(평각선)을 끼웠습니다. 홈마다 구리선이 10층으로 들어가, 둥근 선보다 빈틈이 적고 기계로 만들기 쉽습니다.</p></details>
+        <details><summary>영구자석 회전자</summary><p>강판 속에 영구자석이 V자로 박혀 있습니다. 2018년형 모델 3과 2022년형 모델 Y에서는 네오디뮴 자석 48개, 모두 1.8kg이었습니다. 이 차의 자석 성분은 찾지 못했습니다.</p></details>
+        <details><summary>감속기</summary><p>강철 기어가 두 번 맞물려 회전을 늦추고 그만큼 토크를 키웁니다. 톱니의 수는 31 대 81, 24 대 83입니다. 링 기어 속의 차동 기어가 좌우 바퀴의 회전 차이를 흡수합니다.</p></details>
+        <details><summary>탄화규소 인버터</summary><p>모터, 감속기에 이어 차의 가장 왼쪽에 납작하게 붙습니다. 탄화규소(SiC) 모듈의 자리 24개가 바늘밭 같은 방열핀 위에 놓이고, 냉각수가 핀 사이를 지납니다. 이 차에 몇 개를 끼웠는지는 확인하지 못했습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 중국 인증값(출력), 아헨공대의 2025년형 모델 Y 논문(평각선 10층), 모터XP와 웨버주립대의 분해(모터 치수, 기어 잇수), 테슬라 구조 안내서(자리와 겉 크기). 모터의 홈 수와 길이는 2018년형 모델 3의 값입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 전륜 구동 장치</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>3 / 9</b></div><div class="pf"><span>최고 토크</span><b>219 Nm</b></div><div class="pf"><span>회전자의 막대</span><b>알루미늄 70개</b></div><div class="pf"><span>감속비</span><b>후륜과 같음</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">힘이 더 필요할 때 앞바퀴를 돌리는 장치입니다. 뒤 장치와 같은 틀을 뒤집어 앞 차축 뒤에 달았고, 속의 모터와 인버터 칩의 종류가 다릅니다.</p><ol class="why"><li>앞은 자석이 없는 유도 모터입니다. 왜? 고속도로를 고르게 달릴 때는 뒤 모터 하나로 충분해 앞 모터는 쉽니다. 쉴 때 바퀴에 끌려 돌아도, 붙잡는 자석이 없어 힘을 덜 빼앗깁니다.</li><li>앞은 유도, 뒤는 영구자석이 정답은 아닙니다. 왜? 테슬라의 사이버트럭은 거꾸로 앞에 영구자석, 뒤에 유도 모터를 씁니다. 늘 일하는 쪽에 영구자석을 두는 것입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>유도 회전자</summary><p>강판 묶음의 둘레에 알루미늄 막대 70개를 부어 넣고 양 끝을 고리로 이었습니다. 고정자의 자기장이 지나가면 막대에 전류가 생겨 따라 돕니다. 초기 모델 3은 구리를 썼습니다.</p></details>
+        <details><summary>전륜 구동 장치 몸체</summary><p>알루미늄 주물입니다. 기어의 잇수는 뒤와 같습니다. 인버터에는 탄화규소 대신 값싼 실리콘 소자 18개가 들어갑니다. 모델 3에서는 정면으로 부딪히면 이 장치가 뒤의 빈 곳으로 물러나게 했습니다(테슬라 엔지니어, 2018년).</p></details></div>
+      <div class="sec"><p class="src">출처: 중국 인증값(토크), 아헨공대 논문(막대 70개, 2022년형 모델 Y), 웨버주립대 분해(뒤집은 배치), 인버터 분해 글(실리콘 소자 18개). 막대의 꼴과 회전자의 바깥지름은 유도 모터의 일반적인 값을 빌린 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 현가와 바퀴</b><span class="k">그룹 · 6</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>4 / 9</b></div><div class="pf"><span>타이어 (폭 255mm, 휠 20인치)</span><b>255/40R20, 지름 712 mm</b></div><div class="pf"><span>브레이크 디스크 지름</span><b>전륜 355, 후륜 335 mm</b></div><div class="pf"><span>축간 거리 (앞뒤 바퀴 사이)</span><b>2,890 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">현가장치(서스펜션)는 바퀴가 위아래로 움직여도 길바닥에 똑바로 닿게 붙듭니다. 구동 장치도 이 층의 서브프레임(보조 뼈대)에 매달립니다.</p><ol class="why"><li>앞과 뒤에서 바퀴를 잡는 방법이 다릅니다. 왜? 앞바퀴는 방향까지 바꿔야 해서, 위의 팔과 아래의 링크가 넓게 벌어져 바퀴를 잡습니다. 뒷바퀴는 링크 다섯 개가 각도를 나눠 맡습니다.</li><li>브레이크보다 모터가 먼저 속도를 줄입니다. 왜? 모터를 발전기로 돌리면 전기를 되찾습니다(회생 제동). 2025년형은 브레이크 페달을 밟아도 이것이 먼저 걸립니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>서브프레임</summary><p>앞은 V자, 뒤는 네모난 고리 꼴입니다. 앞은 차체에 볼트로 바로 붙고, 뒤는 고무를 사이에 두고 붙어 떨림을 줄입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>전륜 현가장치</summary><p>위에서는 A자 팔 하나, 아래에서는 알루미늄 링크 둘이 바퀴를 잡습니다. 쇼크 업소버(출렁임을 눌러 주는 기름통)가 스프링 속에 들어 있고, 아래쪽은 구동축을 피해 두 갈래로 갈라집니다.</p></details>
+        <details><summary>후륜 현가장치</summary><p>다섯 링크가 서브프레임에서 바퀴로 뻗습니다. 가장 큰 하부 후면 링크에 스프링이 얹히고, 쇼크 업소버의 아래 끝도 같은 링크에 붙습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>조향 기어</summary><p>앞 서브프레임에 붙은 긴 막대(랙)가 좌우로 움직여 바퀴의 방향을 바꿉니다. 전동 모터가 힘을 보탭니다. 모델 3에서는 전원과 제어 회로를 두 벌씩 두어 하나가 고장 나도 움직이게 했습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>브레이크와 구동축</summary><p>디스크를 집어 세우는 집게(캘리퍼)는 이전 형의 피스톤 네 개짜리로 그렸습니다. 2024년부터 두 개짜리로 바뀐 차도 있어, 2025년형이 어느 쪽인지는 확인하지 못했습니다. 뒤 캘리퍼에는 주차 브레이크 모터가 붙습니다. 구동축은 감속기의 힘을 좌우 바퀴로 나릅니다. 소재는 확인 못 함.</p></details>
+        <details><summary>휠과 타이어</summary><p>제조사 안내서의 그림처럼 20인치 휠(헬릭스 2.0)로 그렸습니다. 비틀린 살 열 개가 둘씩 짝을 이룹니다. 19인치 휠을 달아도 타이어의 바깥지름은 712mm로 같습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 테슬라 상하이 해체 안내서와 정비 문서 발췌(팔의 구성, 볼트), 모델 3와 모델 Y의 분해 기사(현가의 배치, 캘리퍼). 링크와 스프링의 굵기, 쇼크 업소버의 속, 조향 기어의 앞뒤 자리는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 열관리 장치</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>5 / 9</b></div><div class="pf"><span>냉매 (열을 실어 나르는 물질)</span><b>1.02 kg</b></div><div class="pf"><span>팽창 밸브 (냉매를 차게 만듦, 2020~24년형)</span><b>6개</b></div><div class="pf"><span>압축기 (도식에서 잼)</span><b>183 × 278 × 217 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">배터리와 모터, 실내가 저마다 다른 온도를 원합니다. 남는 쪽의 열을 모자란 쪽으로 옮기는 장치가 앞 짐칸 밑에 모여 있습니다.</p><ol class="why"><li>히트펌프로 난방합니다. 왜? 히트펌프는 열을 만들지 않고 옮겨서, 전기 1을 넣고 열 1~5를 얻습니다. 전기 히터는 1입니다(테슬라 특허).</li><li>아주 추우면 힘이 빠집니다. 왜? 냉매가 묽어져 한 번에 옮기는 열이 줄어듭니다. 실제 주행에서 얻는 이득은 0도에서 주행거리의 최대 8% 정도이고, 영하 18도에 가까워지면 전기 히터와 비슷해집니다(리커런트).</li><li>냉매의 길을 판 하나에 모았습니다. 왜? 장치마다 배관을 따로 잇던 호스와 이음매가 사라져, 조립할 일과 샐 곳이 줄어듭니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>라디에이터와 팬</summary><p>45도로 눕혀 전면 범퍼 보의 뒤에 놓았습니다. 앞쪽의 열교환기는 이것 하나뿐입니다. 난방할 때는 거꾸로 바깥 공기에서 열을 얻습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>압축기</summary><p>소용돌이 꼴의 판 두 장으로 냉매를 조이는 스크롤 방식입니다. 2025년형은 소리를 줄이는 검은 덮개를 쓰고, 주황색 고전압선이 앞을 두릅니다. 소재는 확인 못 함.</p></details>
+        <details><summary>냉매 매니폴드</summary><p>알루미늄 판의 우물 같은 자리에 팽창 밸브 여섯 개가 꽂힙니다. 냉매의 열을 받는 응축기와 냉각수를 식히는 칠러도 함께 붙습니다. 2025년부터 새 판(V2)이 차례로 들어갔지만 사진을 찾지 못해 이전 판을 그렸습니다.</p></details>
+        <details><summary>옥토밸브</summary><p>검은 플라스틱 몸통에 구멍이 여덟 개 있어 붙은 이름입니다. 속의 통을 모터로 돌려 구멍끼리 잇는 짝을 바꿉니다. 짝에 따라 열을 모으거나, 나누거나, 바깥에서 끌어옵니다.</p></details>
+        <details><summary>냉각수 배관</summary><p>냉각수 17~18L가 배터리, 구동 장치, 차량 컴퓨터, 라디에이터를 돕니다. 분해 그림에서 검은 관은 라디에이터로, 초록 관은 배터리 팩의 앞 모서리로 갑니다. 「겨울철 열 순환」에서는 냉각수 관이 모두 초록입니다. 색은 구분하려고 칠했습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 2025년형 상하이산의 앞 공간 사진(배치), 잴롭닉과 E모빌리티 엔지니어링의 분해(매니폴드, 옥토밸브), 테슬라 정비 문서 발췌(냉매의 양, 밸브의 수), 테슬라 특허(원리). 압축기 말고는 크기를 찾지 못해 사진의 비례로 그렸습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 차체</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>6 / 9</b></div><div class="pf"><span>후면 주조품 (도면에서 잼)</span><b>1,760 × 1,550 × 640 mm</b></div><div class="pf"><span>주조품이 대신한 부품</span><b>약 70개</b></div><div class="pf"><span>문턱의 길이 (도면에서 잼)</span><b>2,107 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">사람과 배터리를 지키는 뼈대입니다. 뒤쪽은 알루미늄을 한 번에 부어 만든 덩어리이고, 앞과 옆은 강판을 찍어 용접했습니다.</p><ol class="why"><li>뒤쪽을 한 덩어리로 주조합니다. 왜 이제야 됐을까요? 형틀을 약 6,000톤으로 무는 기계와, 식힌 뒤 열처리를 하지 않아도 되는 합금이 함께 나왔기 때문입니다. 한 번 찍는 시간은 베를린 공장에서 59초까지 줄었습니다(보도).</li><li>앞쪽은 주조를 그만뒀습니다. 왜? 네 공장의 차체를 하나로 맞추려고 2025년형에서 강판으로 통일했습니다(테슬라 부사장 대담). 한 덩어리로 붓는 방법이 늘 유리한 것은 아닙니다(해석).</li><li>문턱과 기둥에는 초고장력강(아주 센 강판)을 씁니다. 왜? 옆에서 부딪히면 찌그러질 자리가 거의 없습니다. 바닥 가로대로 힘을 넘겨 반대쪽에서도 받습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>바닥 패널과 가로대</summary><p>앞좌석 밑에서 초고장력강 가로대 둘이 좌우 문턱을 잇습니다. 좌석도 이 가로대에 붙습니다. 바닥 패널의 바로 밑이 배터리 팩입니다.</p></details>
+        <details><summary>후면 대형 주조품</summary><p>뒤 바닥, 바퀴집, 충격을 받는 레일이 한 몸입니다. 뒤에서 시속 15km로 받은 시험에서는 멀쩡했지만, 25km에서는 금이 가 통째로 바꿔야 했습니다(영국 새첨 시험소).</p></details>
+        <details><summary>전면 골조</summary><p>레일 둘이 앞 충격을 뒤로 넘기고, 충격탑 둘이 쇼크 업소버의 윗머리를 받칩니다. 강판을 찍어 점용접했습니다.</p></details>
+        <details><summary>전면·후면 범퍼 보</summary><p>단면이 위아래 두 칸인 알루미늄 보입니다. 앞 보 뒤에는 길이 330mm의 충격 흡수통이 있어 먼저 접히며 힘을 줄입니다. 2025년형 상하이산을 재니 벽의 두께가 앞 4.02mm, 뒤 4.05mm였습니다.</p></details>
+        <details><summary>측면 골조</summary><p>기둥과 문턱은 초고장력강입니다. 문턱 속에는 세 칸짜리 보강재가 들어 있어 배터리의 옆을 지킵니다. 조립 그림에서는 왼쪽 문턱의 일부를 잘라 속을 보였습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 알리안츠 기술센터(주조품의 꼴, 차체 그림), 테슬라 특허(주조품의 도면과 합금), 오토홈의 2025년형 실측(범퍼 보), 테슬라 구조 시트(초고장력강의 자리), 새첨 시험소(충돌 시험). 제조사 안내서의 초고장력강은 가장 두꺼운 곳이 문틀 바깥 1.8mm, 안쪽 2.0mm, 지붕 가로보 1.0~1.4mm입니다. 그림의 강판과 주조품 두께는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="7">
+      <div class="ihead"><b>⑦ 전장</b><span class="k">그룹 · 6</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>7 / 9</b></div><div class="pf"><span>자율주행 칩 (사진에서 잼)</span><b>2개, 한 변 약 38 mm</b></div><div class="pf"><span>저전압 배터리</span><b>15.5 V, 6.9 Ah</b></div><div class="pf"><span>급속 충전 전압</span><b>400 V 급</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">차의 전기·전자 장치(전장)입니다. 주황색은 배터리의 고전압이 지나는 길이고, 검은색은 신호와 저전압이 지나는 길입니다. 카메라가 본 것을 컴퓨터가 계산합니다.</p><ol class="why"><li>카메라 여덟 대로 둘레를 봅니다. 왜? 레이더와 초음파 센서를 빼면 원가가 줄어듭니다. 견주면 웨이모의 6세대 차는 카메라 13대에 라이다(레이저로 거리를 재는 장치) 4대와 레이더 6대를 함께 씁니다.</li><li>큰 배터리가 있는데도 작은 배터리를 따로 둡니다. 왜? 큰 배터리를 잇는 접촉기부터 저전압으로 움직입니다. 작은 배터리가 먼저 깨어나야 차가 켜집니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>고전압 배선</summary><p>충전구에서 뒷바퀴집 위를 지나 배터리의 솟은 칸으로 들어갑니다. 앞 모터로 가는 선은 팩 밑면의 홈을 따라갑니다. 고전압선은 위험을 알리려고 주황색을 씌웁니다. 소재는 확인 못 함.</p></details>
+        <details><summary>저전압 배선과 제어 상자</summary><p>제어 상자 셋(전면, 좌측, 우측)이 가까운 부품을 나눠 맡습니다. 모든 선이 한곳으로 모이지 않아 전선이 짧아집니다. 소재는 확인 못 함.</p></details>
+        <details><summary>차량 컴퓨터</summary><p>조수석 앞의 격벽(앞 공간과 실내를 나누는 벽)에 세워 붙입니다. 냉각판을 사이에 두고 자율주행 기판과 화면 기판이 마주 봅니다. 자율주행 칩은 삼성전자가 위탁 생산합니다(머스크, 2025년 7월). 소재는 확인 못 함.</p></details>
+        <details><summary>저전압 배터리</summary><p>납작한 삼원계 셀 네 장을 이은 리튬이온 배터리이고 무게는 1.8kg입니다. 앞 덮개 밑의 앞유리 쪽에 있습니다. 크기는 찾지 못해 대표 배치로 그렸습니다.</p></details>
+        <details><summary>카메라</summary><p>앞유리 위쪽에 둘, 앞 범퍼에 하나, 앞 펜더와 문기둥에 좌우 하나씩, 뒤에 하나입니다. 앞 범퍼 카메라는 2025년형에서 더해졌습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>충전구</summary><p>왼쪽 뒤 후미등 옆에 있습니다. 한국에서 파는 차는 북미식(NACS) 단자이고, 콤보(CCS1) 충전기는 어댑터를 끼워 씁니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 테슬라 구조 안내서(고전압선과 저전압 배터리의 자리), 해체 안내서(배선 무게), 일렉트렉과 테슬라노스의 분해 사진(컴퓨터), 테슬라 설명서 발췌(카메라의 자리). 저전압 배선의 길과 카메라의 크기는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="8">
+      <div class="ihead"><b>⑧ 실내</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>8 / 9</b></div><div class="pf"><span>에어백</span><b>7개</b></div><div class="pf"><span>중앙 화면 (2026년 상하이산, 보도)</span><b>16인치</b></div><div class="pf"><span>뒷좌석 화면</span><b>8인치</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">운전자 앞에 계기판이 없습니다. 가운데 화면 하나로 속도를 보고 차를 조작합니다. 뒷좌석 방석 밑에는 배터리의 솟은 칸이 들어 있습니다.</p><ol class="why"><li>앞좌석 사이에도 에어백을 둡니다. 왜? 옆에서 부딪히면 나란히 앉은 두 사람의 머리가 서로 부딪힐 수 있습니다.</li><li>좌석과 에어백, 안전벨트를 하나로 다룹니다. 왜? 어른인지 아이인지에 따라 에어백의 세기를 달리해야 합니다. 앞줄 실내등 위의 레이더가 앉은 사람을 가려냅니다(테슬라 설명서).</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>전면 좌석</summary><p>속은 폴리우레탄 폼, 겉은 인조가죽이고 겉감에서 바람이 나옵니다. 바깥쪽 옆구리에 에어백이 들어 있습니다. 2026년 말 상하이산은 검정과 회색만 팔아 밝은 회색으로 그렸습니다.</p></details>
+        <details><summary>후면 좌석</summary><p>등받이가 좌우로 나뉘어 전동으로 눕고 접힙니다. 안전벨트가 좌석에 붙어 함께 움직입니다. 주조품의 벽 위에 볼트로 고정합니다. 골격의 소재는 확인 못 함.</p></details>
+        <details><summary>대시보드와 중앙 화면</summary><p>속의 가로 보 하나가 좌우 기둥 사이에서 대시보드와 공조 상자를 매답니다. 화면은 2025년 출시 때 15.4인치였습니다. 조수석 앞의 속에는 에어백이 들어 있습니다. 가로 보의 소재는 확인 못 함.</p></details>
+        <details><summary>조향 핸들</summary><p>한쪽 끝에서 반대쪽 끝까지 2.4바퀴를 돕니다(중국형 설명서). 가운데에 운전석 에어백이 들어 있습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>실내 공조 상자</summary><p>증발기, 응축기, 송풍기가 한 상자에 들어 있습니다. 대시보드 밑, 격벽의 실내 쪽에 붙습니다. 분해 그림에서는 아래로 빼냈습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 테슬라 구조 시트(에어백의 자리와 수), 유로 NCAP(충돌 시험), 테슬라 상하이 해체 안내서(소재, 이전 형), 보도(16인치 화면). 좌석과 대시보드의 꼴은 안내서의 옆 그림에 맞춘 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="9">
+      <div class="ihead"><b>⑨ 외판과 유리</b><span class="k">그룹 · 6</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>9 / 9</b></div><div class="pf"><span>보닛, 도어, 테일게이트</span><b>알루미늄</b></div><div class="pf"><span>펜더</span><b>강판</b></div><div class="pf"><span>앞유리 두께 (무게로 계산)</span><b>유리만 약 3.8 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">비바람을 막는 겉껍질입니다. 여닫는 판은 알루미늄이고, 움직이지 않는 펜더는 강판입니다.</p><ol class="why"><li>지붕 유리에 은을 아주 얇게 입힙니다. 왜? 햇빛 가리개 없이 유리만으로 지붕을 덮기 때문입니다. 은이 적외선(열을 나르는 빛)을 되비춰 실내가 덜 뜨거워집니다.</li><li>도어의 유리를 두 장으로 겹칩니다. 왜? 사이에 낀 필름이 바깥 소리를 줄이고, 깨져도 조각을 붙듭니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>도어</summary><p>겉판과 속판 사이를 초고장력강 막대가 가로질러 옆 충돌을 받습니다. 창유리와 유리를 움직이는 장치, 스피커도 속에 들어 있습니다. 앞뒤 네 짝 모두 알루미늄입니다.</p></details>
+        <details><summary>보닛과 펜더</summary><p>보닛은 알루미늄, 펜더는 강판입니다(오토홈). 사람과 부딪히면 장치 두 개가 보닛의 뒤쪽을 들어 올려 머리가 받는 충격을 줄입니다.</p></details>
+        <details><summary>유리</summary><p>앞유리와 지붕 유리는 유리 두 장 사이에 필름을 끼운 접합 유리입니다. 지붕은 유리 한 장이 앞좌석부터 뒷좌석까지 덮습니다. 뒤 유리가 접합인지 강화인지는 자료가 어긋납니다.</p></details>
+        <details><summary>범퍼</summary><p>고무를 섞은 폴리프로필렌입니다(이전 형). 앞 범퍼 뒤의 발포재에 든 공기 튜브가 사람과 부딪힌 것을 알아챕니다. 큰 충격은 그 뒤의 범퍼 보가 받습니다.</p></details>
+        <details><summary>테일게이트</summary><p>위로 열리는 짐칸 문입니다. 뒤 유리의 위쪽에 보조 제동등이 있고, 번호판 위에 후면 카메라가 있습니다. 겉판은 알루미늄입니다.</p></details>
+        <details><summary>등화 장치</summary><p>앞의 가는 띠는 표시등이고, 길을 비추는 전조등은 그 아래 검은 홈 속에 따로 있습니다. 뒤의 띠는 빛을 판에 되비춰 아래로 떨어뜨립니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 테슬라 구조 안내서와 구조 시트의 네 방향 그림(겉모습, 유리의 종류), 오토홈의 2025년형 분해(판의 소재), 테슬라 소개 영상을 옮긴 보도(발광 띠, 유리의 은 코팅). 판과 유리의 층 두께는 찾지 못했습니다.</p></div>
+    </div>
+  </aside>
+</main>
+<script>
+const PAGE={"title":"테슬라 모델 Y","scale":["실제 비율 · 1칸 = 20mm · 카메라만 1.6배","1칸 = 20mm · 작은 장치는 2~3배로 키움"],"view":{"asm":[172.9,397.4,270,342]},"layers":[{"name":"① 배터리 팩","tip":"앞뒤 바퀴 사이의 바닥을 통째로 차지하는 상자","ex":[2.3,-2.3,-20],"lv":"l","parts":[{"name":"하부 바닥판","spec":"팩을 받치고 돌과 물을 막는 판","c":"#9aa1a8","lv":"l","d":"pack"},{"name":"셀 모듈","spec":"셀을 이어 약 355V를 내는 네 묶음","c":"#d3d8d6","lv":"l","d":"cool"},{"name":"냉각관","spec":"셀 사이를 지나는 물결 모양 관","c":"#7fa9b8","lv":"s","d":"cool"},{"name":"상부 덮개","spec":"쟁반을 엎은 꼴의 얇은 금속 덮개","c":"#b9bfc5","lv":"l","d":"pack"},{"name":"전력 변환 장치","spec":"충전 전기를 바꾸는 은색 상자","c":"#c6ccd1","lv":"m","d":"bay"},{"name":"접촉기와 파이로 퓨즈","spec":"배터리를 잇고 끊는 스위치와 차단기","c":"#c3cf9a","lv":"s","d":"cont"}]},{"name":"② 후륜 구동 장치","tip":"모터, 감속기, 인버터를 한 덩어리로 묶은 장치","ex":[121.2,-121.2,-95],"lv":"l","parts":[{"name":"모터 하우징","spec":"모터를 감싸고 기름을 가두는 통","c":"#c6ccd1","lv":"m","d":"oil"},{"name":"고정자","spec":"도는 자기장을 만드는 바깥 고리","c":"#a8673a","lv":"m","d":"motor"},{"name":"영구자석 회전자","spec":"자석을 품고 도는 원통","c":"#a3a9af","lv":"m","d":"motor"},{"name":"감속기","spec":"회전을 9분의 1로 늦추는 기어","c":"#b9bfc5","lv":"m","d":"gear"},{"name":"탄화규소 인버터","spec":"직류를 3상 교류로 바꾸는 장치","c":"#8b939b","lv":"m","d":"inv"}]},{"name":"③ 전륜 구동 장치","tip":"힘이 더 필요할 때만 거드는 앞쪽 장치","ex":[124.1,-124.1,25],"lv":"l","parts":[{"name":"유도 회전자","spec":"자석 없이 유도 전류로 도는 원통","c":"#d6dadd","lv":"m","d":"im"},{"name":"전륜 구동 장치 몸체","spec":"모터, 감속기, 인버터를 담은 통","c":"#b3bac0","lv":"l","d":"gear"}]},{"name":"④ 현가와 바퀴","tip":"바퀴를 잡고 돌리고 세우는 부품","ex":[0,0,-160],"lv":"l","parts":[{"name":"서브프레임","spec":"구동 장치와 팔을 받치는 보조 뼈대","c":"#7f878f","lv":"m","d":"susf"},{"name":"전륜 현가장치","spec":"앞바퀴를 잡는 팔과 스프링","c":"#b4bbc2","lv":"s","d":"susf"},{"name":"후륜 현가장치","spec":"뒷바퀴를 잡는 링크 다섯 개","c":"#9aa1a8","lv":"s","d":"susr"},{"name":"조향 기어","spec":"핸들의 회전을 바퀴로 전하는 장치","c":"#a9b0b7","lv":"s","d":"susf"},{"name":"브레이크와 구동축","spec":"바퀴를 세우는 디스크와 돌리는 축","c":"#a9afb5","lv":"s","d":"brake"},{"name":"휠과 타이어","spec":"길에 닿는 고무와 알루미늄 휠","c":"#484c51","lv":"l","d":"wheel"}]},{"name":"⑤ 열관리 장치","tip":"열을 모으고 옮기고 버리는 장치","ex":[133.9,-133.9,150],"lv":"m","parts":[{"name":"라디에이터와 팬","spec":"냉각수의 열을 바람에 버리는 판","c":"#8d959d","lv":"m","d":"nose"},{"name":"압축기","spec":"냉매를 눌러 뜨겁게 하는 전동 펌프","c":"#4a4f56","lv":"m","d":"heat"},{"name":"냉매 매니폴드","spec":"냉매 길을 모은 은색 판","c":"#c6ccd1","lv":"m","d":"heat"},{"name":"옥토밸브","spec":"냉각수의 길을 네 가지로 바꾸는 밸브","c":"#33373c","lv":"s","d":"octo"},{"name":"냉각수 배관","spec":"장치들을 잇는 호스","c":"#34383d","lv":"s","d":"heat"}]},{"name":"⑥ 차체","tip":"강판 골조와 뒤쪽의 대형 주조품","ex":[-5.8,5.8,160],"lv":"l","parts":[{"name":"바닥 패널과 가로대","spec":"옆 충돌의 힘을 반대쪽으로 넘기는 보","c":"#8b98a4","lv":"l","d":"pack"},{"name":"후면 대형 주조품","spec":"뒤쪽 바닥을 한 번에 부은 알루미늄","c":"#a9afb4","lv":"l","d":"cast"},{"name":"전면 골조","spec":"앞 충격을 받는 강판 뼈대","c":"#b9bfc5","lv":"m","d":"front"},{"name":"전면·후면 범퍼 보","spec":"맨 앞과 맨 뒤의 알루미늄 보","c":"#d3d8dc","lv":"m","d":"nose"},{"name":"측면 골조","spec":"지붕, 기둥, 문턱을 이은 옆 뼈대","c":"#74818d","lv":"l","d":"frame"}]},{"name":"⑦ 전장","tip":"고전압선, 저전압 배선, 컴퓨터와 카메라","ex":[136.3,-136.3,240],"lv":"m","parts":[{"name":"고전압 배선","spec":"충전구, 배터리, 모터를 잇는 전선","c":"#e07a2f","lv":"m","d":"port"},{"name":"저전압 배선과 제어 상자","spec":"신호와 저전압을 나르는 전선 묶음","c":"#3a3e43","lv":"m","d":"lvw"},{"name":"차량 컴퓨터","spec":"주행과 화면을 맡는 컴퓨터 (AI4)","c":"#3f7a5a","lv":"s","d":"ai4"},{"name":"저전압 배터리","spec":"전등과 컴퓨터를 깨우는 작은 배터리","c":"#a4abb2","lv":"s","d":"lvb"},{"name":"카메라","spec":"차 둘레를 보는 여덟 대의 눈","c":"#33373c","lv":"s","d":"cams"},{"name":"충전구","spec":"급속과 완속을 함께 받는 단자","c":"#4a4f56","lv":"s","d":"port"}]},{"name":"⑧ 실내","tip":"사람이 앉고 조작하는 자리","ex":[122.4,-122.4,360],"lv":"l","parts":[{"name":"전면 좌석","spec":"강철 골격에 폼을 씌운 좌석 둘","c":"#e4e2dd","lv":"m","d":"seat"},{"name":"후면 좌석","spec":"세 사람이 앉는 접이식 좌석","c":"#e4e2dd","lv":"m","d":"airbag"},{"name":"대시보드와 중앙 화면","spec":"앞유리 밑의 가로 판과 화면","c":"#596069","lv":"m","d":"airbag"},{"name":"조향 핸들","spec":"방향을 정하고 에어백을 품은 핸들","c":"#33373c","lv":"s","d":"airbag"},{"name":"실내 공조 상자","spec":"실내 공기를 데우고 식히는 상자","c":"#5b636b","lv":"s","d":"heat"}]},{"name":"⑨ 외판과 유리","tip":"겉을 덮는 금속판과 유리, 등화","ex":[-5.8,5.8,328],"lv":"l","parts":[{"name":"도어","spec":"충격 막대가 든 알루미늄 문","c":"#d3d9df","lv":"l","d":"door"},{"name":"보닛과 펜더","spec":"앞 공간과 앞바퀴를 덮는 판","c":"#dde3ea","lv":"l","d":"hood"},{"name":"유리","spec":"앞유리, 지붕, 뒤 유리","c":"#4b5661","lv":"l","d":"glass"},{"name":"범퍼","spec":"앞뒤를 감싼 플라스틱 덮개","c":"#c2c8ce","lv":"l","d":"nose"},{"name":"테일게이트","spec":"뒤 유리가 달린 알루미늄 문","c":"#b8c0c8","lv":"l","d":"tail"},{"name":"등화 장치","spec":"전조등과 앞뒤의 긴 발광 띠","c":"#b5523f","lv":"s","d":"tail"}]}],"detail":{"pack":{"name":"배터리 팩과 문턱 단면","size":[214,60],"link":{"2170 셀":"cell","냉각관":"cool","냉각수 배관":"heat","바닥 가로대":"frame","문턱 보강재":"frame","문턱":"door"}},"cell":{"name":"2170 셀 단면","size":[170,60]},"cool":{"name":"셀과 냉각관 단면","size":[180,130],"link":{"2170 셀":"cell","권취 전극 (젤리롤)":"cell","하부 바닥판":"pack"}},"bay":{"name":"배터리 팩 후면의 전력 장치 칸","size":[206,76],"link":{"음극 접촉기":"cont","파이로 퓨즈":"cont","충전구 연결판":"port"}},"cont":{"name":"접촉기와 파이로 퓨즈 단면 (대표 배치)","size":[220,50]},"oil":{"name":"후륜 모터의 축 방향 단면과 냉각유로","size":[210,166],"link":{"회전자 철심":"motor","스플라인":"gear"}},"motor":{"name":"후륜 모터의 직각 단면","size":[26,224],"link":{"모터 하우징":"oil","중공 회전축":"oil"}},"gear":{"name":"감속기의 기어 배열","size":[160,250],"link":{"입력 기어":"motor"}},"inv":{"name":"탄화규소 모듈과 방열핀 단면","size":[204,64],"link":{"직류 버스바":"bay"}},"im":{"name":"전륜 유도 회전자 단면","size":[190,196],"link":{"회전자 철심":"motor"}},"susf":{"name":"전륜 현가장치와 조향 링크","size":[150,150],"link":{"브레이크 디스크":"brake","구동축":"wheel"}},"susr":{"name":"후륜 현가장치","size":[150,150],"link":{"브레이크 디스크":"brake"}},"brake":{"name":"전륜 브레이크 단면 (이전 형)","size":[130,110],"link":{"브레이크 디스크":"wheel"}},"wheel":{"name":"휠과 타이어 단면","size":[150,110],"link":{"브레이크 디스크":"brake"}},"heat":{"name":"겨울철 열 순환","size":[250,170],"link":{"옥토밸브":"octo","라디에이터":"nose","구동 장치":"oil","배터리":"cool","냉각수 배관":"pack"}},"octo":{"name":"옥토밸브의 구조와 네 자리","size":[210,90],"link":{"몸통의 구멍 8개":"heat"}},"nose":{"name":"차량 전면부 중앙 단면","size":[120,200],"link":{"충격 흡수통":"front","라디에이터":"heat"}},"front":{"name":"전면 골조와 범퍼 보","size":[190,210],"link":{"충격탑":"susf","전면 범퍼 보":"nose"}},"tail":{"name":"차량 후면부 중앙 단면","size":[130,190],"link":{"테일게이트 유리":"glass","후면 카메라":"cams","주조품 후면 레일":"rail","짐칸 바닥":"cast"}},"cast":{"name":"후면 대형 주조품의 구조","size":[180,214],"link":{"쇼크 업소버 자리":"susr","후면 레일":"rail","뚫린 자리":"bay"}},"rail":{"name":"후면 레일 단면","size":[110,250],"link":{"후면 범퍼 보":"tail"}},"frame":{"name":"측면 골조와 문턱 내부","size":[40,250],"link":{"문턱":"pack"}},"door":{"name":"전면 도어 단면","size":[96,60],"link":{"접합 유리":"glass","문턱":"pack"}},"ai4":{"name":"차량 컴퓨터를 펼친 모습","size":[230,80],"link":{"자율주행 기판":"cams"}},"cams":{"name":"카메라 여덟 대가 보는 방향","size":[90,220],"link":{"앞유리 카메라":"ai4","후면 카메라":"tail"}},"lvb":{"name":"저전압 배터리 내부","size":[190,190],"link":{"저전압 배선 커넥터":"lvw"}},"port":{"name":"충전구와 플러그","size":[230,90],"link":{"고전압 배선":"bay"}},"glass":{"name":"지붕 접합 유리 단면","size":[220,74]},"seat":{"name":"전면 좌석 단면","size":[70,180],"link":{"측면 지지부":"airbag","좌석 레일":"pack"}},"airbag":{"name":"에어백 일곱 개의 자리","size":[150,230],"link":{"전면 좌석 측면 에어백":"seat"}},"hood":{"name":"보닛과 보행자 보호 장치 (들린 모습)","size":[150,190],"link":{"보행자 보호 발포재":"nose","충격탑":"front","펜더 카메라":"cams"}},"lvw":{"name":"저전압 배선과 제어 상자의 자리 (장치는 1.4배)","size":[110,230],"link":{"저전압 배터리":"lvb","차량 컴퓨터":"ai4","에어백 제어 상자":"airbag"}}}};
+PAGE.draw=({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground})=>{
+const INK='#23262b';
+/* 1칸 = 20mm. s 는 앞바퀴 축에서 뒤로 잰 거리, l 은 가운데에서 왼쪽(운전석 쪽)으로 잰 거리, z 는 땅에서 잰 높이(모두 mm).
+   화면에서는 차 앞이 왼쪽 아래, 차의 왼쪽 옆면이 오른쪽 아래를 본다. 겉모습의 자리는 제조사 구조 시트의 옆면·윗면·정면 그림에서 쟀다(research.md 3절) */
+const KM=1/20,S0=1512,W=(s,l,z)=>[l*KM,(S0-s)*KM,z*KM],mmL=v=>v*KM,mmS=s=>(S0-s)*KM;
+/* 점 사이를 넘치지 않게 부드럽게 잇는다 */
+const ip=q=>{const n=q.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((q[i+1][1]-q[i][1])/(q[i+1][0]-q[i][0]));for(let i=0;i<n;i++)m.push(!i?d[0]:i===n-1?d[n-2]:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));
+ return x=>{if(x<=q[0][0])return q[0][1];if(x>=q[n-1][0])return q[n-1][1];let i=0;while(x>q[i+1][0])i++;const h=q[i+1][0]-q[i][0],t=(x-q[i][0])/h,a=t*t,c=a*t;return q[i][1]*(2*c-3*a+1)+m[i]*h*(c-2*a+t)+q[i+1][1]*(3*a-2*c)+m[i+1]*h*(c-a);};};
+const mix1=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+/* 겉모습의 선 */
+const yMax=ip([[-870,330],[-845,514],[-813,607],[-700,740],[-566,860],[-503,897],[-438,931],[-373,944],[-151,956],[0,959],[96,960],[357,955],[501,936],[566,926],[683,925],[1453,925],[1687,920],[2306,911],[2444,931],[2691,955],[2887,957],[3070,952],[3226,936],[3383,896],[3539,836],[3620,790],[3715,712],[3820,520]]);
+const zBelt=ip([[-815,735],[-700,785],[-400,900],[0,1000],[345,1062],[440,1040],[545,1017],[931,1035],[1192,1048],[1453,1063],[1713,1078],[1974,1094],[2235,1111],[2496,1133],[2715,1150],[2887,1192],[3017,1249],[3119,1309],[3300,1240],[3500,1165],[3620,1125]]);
+const yBelt=ip([[-815,511],[-700,551],[-400,640],[-170,688],[0,703],[200,722],[345,728],[440,770],[545,807],[765,823],[931,831],[1192,839],[1453,841],[1713,833],[1974,815],[2235,786],[2496,751],[2715,717],[2887,685],[3119,621],[3300,610],[3500,600],[3620,590]]);
+const zGl0=ip([[608,1054],[931,1064],[1192,1077],[1453,1093],[1713,1106],[1974,1121],[2235,1138],[2496,1158],[2715,1176],[2861,1220],[2939,1262],[3018,1312]]);
+const zGl1=ip([[608,1054],[702,1140],[801,1218],[931,1291],[1061,1354],[1192,1403],[1322,1445],[1453,1474],[1583,1497],[1713,1507],[1844,1510],[1974,1505],[2105,1494],[2235,1476],[2365,1460],[2496,1440],[2668,1411],[2757,1393],[2887,1356],[3018,1312]]);
+/* 지붕 옆 난간의 바깥 선(E)과 유리가 시작하는 선(F) */
+const zE=ip([[545,1017],[670,1132],[801,1236],[931,1317],[1061,1380],[1192,1432],[1322,1474],[1453,1502],[1583,1523],[1713,1534],[1844,1536],[1974,1531],[2105,1523],[2235,1507],[2365,1491],[2496,1468],[2626,1445],[2757,1416],[2887,1382],[3018,1343],[3119,1309],[3300,1240],[3620,1125]]);
+const yE=ip([[545,805],[670,777],[801,755],[931,733],[1061,716],[1192,704],[1453,677],[1713,656],[1974,642],[2235,631],[2496,624],[2757,619],[3119,621],[3300,610],[3620,590]]);
+const zF=ip([[409,1086],[475,1118],[528,1160],[660,1236],[792,1294],[924,1363],[1056,1429],[1188,1482],[1320,1516],[1452,1546],[1584,1565],[1716,1576],[1848,1580],[1980,1576],[2112,1569],[2244,1557],[2376,1544],[2508,1525],[2640,1502],[2772,1474],[2904,1442],[3037,1408],[3169,1369],[3301,1326],[3433,1279],[3575,1229],[3650,1205]]);
+const yF=ip([[409,720],[660,705],[924,681],[1188,655],[1452,627],[1716,606],[1980,585],[2244,567],[2508,552],[2772,540],[3037,526],[3301,513],[3575,503],[3650,500]]);
+/* 가운데 줄의 꼭대기 */
+const zTop=ip([[-823,731],[-707,798],[-572,863],[-437,914],[-302,958],[-167,995],[-33,1028],[102,1057],[202,1080],[283,1082],[372,1136],[507,1217],[642,1291],[777,1361],[912,1427],[1047,1481],[1182,1524],[1316,1554],[1451,1580],[1586,1598],[1721,1608],[1856,1611],[1991,1608],[2126,1600],[2261,1588],[2396,1573],[2531,1554],[2666,1532],[2801,1503],[2936,1467],[3071,1432],[3206,1392],[3341,1349],[3476,1303],[3611,1254],[3679,1238],[3746,1227],[3846,1219]]);
+/* 옆면이 위로 가며 안으로 드는 몫: 문, 앞 펜더, 뒤 어깨 */
+const wDoor=ip([[0,0],[.3,.08],[.5,.22],[.7,.47],[.85,.73],[1,1]]),wFen=ip([[0,0],[.28,.15],[.45,.28],[.56,.45],[.68,.65],[.79,.81],[.9,.92],[1,1]]),wHau=ip([[0,0],[.09,.03],[.28,.17],[.39,.27],[.58,.42],[.66,.52],[.74,.70],[.82,.88],[1,1]]);
+const sideL=(s,z)=>{const m=yMax(s),zb=zBelt(s),yb=yBelt(s);if(z<660){const lo=ip([[150,m-62],[200,m-24],[250,m-11],[330,m-5],[450,m-1],[660,m]]);return lo(z);}
+ if(z<=zb){const t=(z-660)/(zb-660),f=1-sst(200,620,s),r=sst(2150,2750,s);return m-(m-yb)*(wFen(t)*f+wHau(t)*r+wDoor(t)*(1-f-r));}
+ const ze=zE(s),ye=yE(s);if(z<=ze&&ze>zb+5){const t=(z-zb)/(ze-zb);return mix1(yb,ye,t)+22*Math.sin(Math.PI*t)*Math.min(1,(ze-zb)/300);}
+ const zf=zF(s),yf=yF(s),a=ze>zb+5?[ze,ye]:[zb,yb];return z>=zf?yf:mix1(a[1],yf,Math.pow((z-a[0])/Math.max(1,zf-a[0]),1.35));};
+/* 앞뒤 범퍼: 위에서 본 테두리(가운데 → 옆) 를 따라 감는다. q 는 가운데에서 테두리를 따라 잰 거리 */
+const planF=[[-886,0],[-882,150],[-870,328],[-845,514],[-813,607],[-700,740],[-566,860],[-498,908],[-431,937],[-373,945],[-203,955],[-100,958]],planR=[[3904,0],[3892,200],[3860,381],[3820,520],[3770,630],[3715,712],[3620,790],[3539,840],[3383,900],[3226,938],[3070,952],[2990,955]];
+const along=pl=>{const L=[0];for(let i=1;i<pl.length;i++)L.push(L[i-1]+Math.hypot(pl[i][0]-pl[i-1][0],pl[i][1]-pl[i-1][1]));const S=ip(pl.map((p,i)=>[L[i],p[0]])),Y=ip(pl.map((p,i)=>[L[i],p[1]]));const f=q=>{const a=Math.abs(q),g=q<0?-1:1;return[S(a),g*Y(a)];};f.L=L[L.length-1];f.n=q=>{const a=f(q-6),c=f(q+6),x=c[0]-a[0],y=c[1]-a[1],m=Math.hypot(x,y)||1;return[-y/m,x/m];};return f;};
+const pF=along(planF),pR=along(planR);
+/* 앞면과 뒷면이 높이에 따라 안으로 드는 깊이 */
+const inF=ip([[160,40],[200,24],[246,14],[262,18],[275,60],[330,34],[371,18],[400,2],[425,0],[496,30],[560,28],[651,24],[681,32],[706,70],[735,90]]),inR=ip([[195,150],[230,120],[276,75],[369,16],[377,34],[556,34],[562,2],[586,2],[600,45],[687,48],[842,83],[986,115],[1020,120],[1106,105],[1219,60]]);
+const front=(q,z,o=0)=>{const[s,l]=pF(q),n=pF.n(Math.abs(q)),k=inF(z)*mix1(1,.12,sst(500,1250,Math.abs(q)))-o,g=q<0?-1:1;const S=s+Math.abs(n[0])*k,L=l-g*Math.abs(n[1])*k,w=sst(560,800,Math.abs(q))*sst(640,700,z);return W(S,mix1(L,g*(sideL(S,z)+o),w),z);};
+const rear=(q,z,o=0)=>{const[s,l]=pR(q),n=pR.n(Math.abs(q)),k=inR(z)*mix1(1,.1,sst(420,1150,Math.abs(q)))-o,g=q<0?-1:1;return W(s-Math.abs(n[0])*k,l-g*Math.abs(n[1])*k,z);};
+/* 가운데 줄과 양옆 줄 사이에 씌운 면(보닛, 앞유리, 지붕). t 0~1 은 앞뒤, h -1~1 은 좌우 */
+const dome=(C,E,o={})=>(t,h)=>{const c=C(t),e=E(t),a=Math.abs(h);return W(c[0]+(e[0]-c[0])*Math.pow(a,o.ps||1.8),e[1]*h,c[1]+(e[2]-c[1])*Math.pow(a,o.pz||2.1));};
+/* 굽은 면을 그물로 나눠 붙인다. o.in: (u,v) 평면의 도형 안쪽만 남긴다 · o.back: 뒤에서 본 색 · o.mid: 바깥쪽을 정하는 속의 한 점 */
+const clipCell=(poly,u0,u1,v0,v1)=>{let p=poly.map(q=>q.slice(0,2)),e=poly.map(()=>true);for(const[k,v,s]of[[0,u0,1],[0,u1,-1],[1,v0,1],[1,v1,-1]]){const P=[],E=[],n=p.length;for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n],da=(a[k]-v)*s,db=(b[k]-v)*s;if(da>=0){P.push(a);E.push(db>=0?e[i]:e[i]);if(db<0){const t=da/(da-db);P.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);E.push(false);}}else if(db>=0){const t=da/(da-db);P.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);E.push(e[i]);}}p=P;e=E;if(p.length<3)return null;}
+ /* 같은 점은 하나로 */
+ const Q=[],F=[];p.forEach((a,i)=>{const b=p[(i+1)%p.length];if(Math.hypot(a[0]-b[0],a[1]-b[1])>1e-6){Q.push(a);F.push(e[i]);}});return Q.length>2?[Q,F]:null;};
+const v3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cr3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],d3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],n3=a=>{const m=Math.hypot(...a)||1;return a.map(v=>v/m);};
+const skin=(b,P,U,V,c,o={})=>{const[u0,u1,nu]=U,[v0,v1,nv]=V,du=(u1-u0)/nu,dv=(v1-v0)/nv,mid=o.mid||W(1500,0,700),eu=du*(o.sm||.02),ev=dv*(o.sm||.02),nor=(u,v)=>{const n=n3(cr3(v3(P(u+eu,v),P(u-eu,v)),v3(P(u,v+ev),P(u,v-ev))));return d3(n,v3(P(u,v),mid))*(o.flip?-1:1)<0?n.map(q=>-q):n;};
+ for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a0=u0+i*du,a1=a0+du,c0=v0+j*dv,c1=c0+dv;let Q=[[a0,c0],[a1,c0],[a1,c1],[a0,c1]],E=[j===0,i===nu-1,j===nv-1,i===0];if(o.in){const r=clipCell(o.in,a0,a1,c0,c1);if(!r)continue;[Q,E]=r;}else if(o.e===0)E=[false,false,false,false];
+  const m=Q.reduce((s,q)=>[s[0]+q[0]/Q.length,s[1]+q[1]/Q.length],[0,0]),n=nor(m[0],m[1]),p=Q.map(q=>P(q[0],q[1])),k={e:E,gl:o.gl==null?.3:o.gl,eo:o.eo,ew:o.ew,a:o.a};b.solid(f=>{const vis=n[0]+n[1]+n[2]>0;if(vis)f(p,n,typeof c==='function'?c(m[0],m[1]):c,{...k,ns:n});else if(o.back)f(p,n.map(q=>-q),o.back,{...k,gl:.1,ns:n.map(q=>-q)});},true);}};
+/* 옆면의 도형(s,z)을 곡면에 붙인다. g: 1 왼쪽, -1 오른쪽 */
+const side=(b,g,poly,c,o={})=>{const S=poly.map(p=>p[0]),Z=poly.map(p=>p[1]),a=Math.min(...S),e=Math.max(...S),z0=Math.min(...Z),z1=Math.max(...Z),nu=o.nu||Math.max(1,Math.round((e-a)/(o.du||110))),nv=o.nv||Math.max(1,Math.round((z1-z0)/(o.dv||90))),off=o.off||0;skin(b,(s,z)=>W(s,g*(sideL(s,z)+off),z),[a,e,nu],[z0,z1,nv],c,{...o,in:poly});};
+/* 선을 따라 점을 뽑는다 */
+const run=(f,a,b,n)=>range(n+1,i=>{const s=a+(b-a)*i/n;return[s,f(s)];}),arch=(sc,r,a0,a1,n=14)=>range(n+1,i=>{const a=(a0+(a1-a0)*i/n)*RD;return[sc+r*Math.cos(a),350+r*Math.sin(a)];});
+/* 색: 흰 종이와 구분되게 차체의 겉칠은 밝은 은회색으로 받는다 */
+const BODY='#d3d9df',BODYI='#9aa2aa',GLS='#4b5661',GLSI='#6b747d',TRIM='#2f3237',CLAD='#43474d',LAMP='#4b5157';
+/* 옆면의 나뉨 선 (s,z) */
+const DF=[[545,1017],[522,991],[514,957],[498,866],[490,761],[490,657],[498,501],[514,370],[532,245]],DM=[[1771,1082],[1740,1022],[1719,944],[1703,892],[1693,788],[1682,683],[1672,566],[1669,436],[1680,357],[1693,274]],DR=[[2715,1150],[2757,1127],[2785,1080],[2783,1048],[2770,1009],[2744,913],[2731,845],[2712,780]];
+const LGC=[[3119,1309],[3270,1270],[3436,1185],[3530,1118]],QBC=[[3590,942],[3553,747],[3519,702],[3250,675]];
+const doorF=[...DF,...DM.slice().reverse(),...run(zBelt,1771,545,10).slice(1,-1)];
+const doorR=[...DM,...arch(2890,480,190,113,8),...DR.slice().reverse(),...run(zBelt,2715,1771,8).slice(1,-1)];
+const fender=[...run(zBelt,-792,545,13),...DF.slice(1),...arch(0,456,-13,109,12),[-216,821],[-269,832],[-360,824],[-470,808],[-600,785],[-790,735]];
+const quarter=[...run(zBelt,2715,3119,5),...LGC.slice(1),[3560,1096],[3345,1092],[3470,1000],[3575,946],...QBC.slice(1),...arch(2890,485,42,113,8),...DR.slice().reverse().slice(1,-1)];
+const flank=[[2800,1408],...run(zE,2800,3119,4).slice(1),...LGC.slice(1),[3655,1112],[3585,1222],...run(zF,3560,2800,7)];
+const rail=[...run(zE,545,2800,20),...run(zF,2800,409,20)];
+const dlo=[...run(zBelt,552,3119,20),...run(zE,3100,560,20)];
+const glF=[...run(zGl0,650,1700,8),[1757,1310],[1815,1505],...run(zGl1,1815,650,11).slice(1)],glR=[...run(zGl0,1855,2640,6),[2668,1409],...run(zGl1,2660,1914,6),[1884,1320]],glQ=[...run(zGl0,2662,3010,5),...run(zGl1,3005,2690,4)];
+const lampR=[[3345,1090],[3560,1094],[3640,1094],[3640,950],[3575,948],[3470,1000]],lampF=[[-812,712],[-790,734],[-600,784],[-470,806],[-362,822],[-412,782],[-503,751],[-700,720]];
+const sill=[[440,245],[1200,263],[2412,287],[2462,286],[2468,140],[2380,164],[1500,165],[520,160],[455,166]];
+/* 지붕과 보닛의 앞뒤 줄 */
+const SF=s=>[s,yF(s),zF(s)],ST=s=>[s,zTop(s)];
+const hood=dome(t=>ST(mix1(-812,190,t)),t=>{const s=mix1(-790,345,t);return[s,yBelt(s)-4,zBelt(s)-2];},{ps:2.2,pz:2.4});
+const cowl=dome(t=>[mix1(196,300,t),mix1(1066,1084,t)],t=>{const s=mix1(350,432,t);return[s,mix1(716,712,t),mix1(1050,1090,t)];},{ps:2.1,pz:2.2});
+const wind=dome(t=>ST(mix1(290,1246,t)),t=>SF(mix1(430,1286,t)),{ps:2,pz:2.2}),roofG=dome(t=>ST(mix1(1254,2850,t)),t=>SF(mix1(1294,2796,t)),{ps:2,pz:2.3}),gateG=dome(t=>ST(mix1(2858,3676,t)),t=>SF(mix1(2804,3575,t)),{ps:2,pz:2.3});
+const deck=dome(t=>[mix1(3677,3850,t),1238-12*Math.sin(Math.PI*t*.5)],t=>{const e=ip([[0,3576],[.5,3628],[1,3655]]),l=ip([[0,505],[.5,560],[1,592]]),z=ip([[0,1222],[.5,1172],[1,1116]]);return[e(t),l(t),z(t)];},{ps:2.6,pz:3});
+/* 옆면 위에 얇은 조각 하나를 띄워 얹는다. 작은 무늬는 그물로 나누지 않는다 */
+const patch=(b,g,p,c,off,o={})=>b.solid(f=>f(p.map(([s,z])=>W(s,g*(sideL(s,z)+off),z)),[g,0,.2],c,{gl:.1,...o}),true);
+const strip=(b,g,p,w,c,off=6,op=1)=>b.lines([p.map(([s,z])=>W(s,g*(sideL(s,z)+off),z))],w,op,c);
+/* 바깥 부품 하나씩. g: 1 왼쪽, -1 오른쪽 */
+const X={
+ door:(b,g,poly,o)=>side(b,g,poly,BODY,{back:BODYI,du:240,dv:g>0?84:160,gl:.12,...o}),
+ hood:(b,o={})=>skin(b,hood,[0,1,7],[o.h0==null?-1:o.h0,o.h1==null?1:o.h1,o.nh||8],BODY,{back:BODYI}),
+ glass:(b,F,n,o={})=>skin(b,F,[0,1,n],[o.h0==null?-1:o.h0,o.h1==null?1:o.h1,o.nh||6],o.c||GLS,{back:o.back===0?null:GLSI,gl:o.gl==null?.12:o.gl}),
+ cowl:(b,o={})=>skin(b,cowl,[0,1,1],[o.h0==null?-1:o.h0,o.h1==null?1:o.h1,o.nh||8],'#33373c',{gl:.05}),
+ rail:(b,g)=>side(b,g,rail,BODY,{back:BODYI,nu:14,nv:2}),
+ trim:(b,g)=>{side(b,g,dlo,TRIM,{back:GLSI,nu:9,nv:3,off:-14,gl:.1});for(const p of[glF,glR,glQ])side(b,g,p,'#3b4148',{off:14,nu:p===glQ?1:3,nv:2,gl:.3});},
+ fender:(b,g)=>{side(b,g,fender,BODY,{back:BODYI,du:g>0?120:160,dv:g>0?62:90,gl:.12});patch(b,g,[[305,837],[456,840],[352,785]],'#363a3f',7);},
+ quarter:(b,g)=>side(b,g,quarter,BODY,{back:BODYI,sm:1.6,du:g>0?120:180,dv:g>0?62:100,gl:.12}),
+ flank:(b,g)=>side(b,g,flank,BODY,{back:BODYI,du:160,dv:90}),
+ clad:(b,g)=>{for(const[sc,r0,r1,a0,a1]of[[0,415,456,-14,192],[2890,436,485,-2,188]]){const n=11,q=(r,a)=>{const s=sc+r*Math.cos(a*RD),z=350+r*Math.sin(a*RD);return W(s,g*(sideL(s,z)+12),z);};for(let i=0;i<n;i++){const u=a0+(a1-a0)*i/n,v=a0+(a1-a0)*(i+1)/n;b.solid(f=>f([q(r0,u),q(r1,u),q(r1,v),q(r0,v)],[1,0,.1],g>0?CLAD:'#33363b',{gl:.1,e:[i===0,true,i===n-1,true]}),true);}}
+  side(b,g,sill,CLAD,{off:10,nu:5,nv:1,gl:.1,back:'#33363b'});},
+ lampR:(b,g)=>{side(b,g,lampR,'#3f3539',{off:4,du:100,dv:80,gl:.3});patch(b,g,[[3420,1052],[3560,1056],[3560,1026],[3452,1022]],'#9a4a48',14);},
+ lampF:(b,g)=>{side(b,g,lampF,'#42484e',{off:5,du:70,dv:60,gl:.3});gp(b,.1,b=>strip(b,g,[[-770,728],[-600,772],[-470,794],[-392,806]],1.1,'#f4f7f9',16));},
+ mirror:(b,g)=>{const R=[[892,[[752,1052],[868,1056],[872,1150],[800,1180],[752,1138]]],[1000,[[716,1052],[872,1054],[876,1162],[800,1190],[722,1132]]],[1056,[[768,1060],[868,1060],[872,1146],[818,1166],[772,1122]]]],c0=W(815,g*970,1112);
+  b.solid(f=>{const p=R.map(([l,q])=>q.map(([s,z])=>W(s,g*l,z))),F=(q,c)=>{const m=[0,1,2].map(k=>q.reduce((a,v)=>a+v[k],0)/q.length);f(q,v3(m,c0),c,{gl:.35});};for(let k=0;k<2;k++)for(let i=0;i<5;i++){const j=(i+1)%5;F([p[k][i],p[k][j],p[k+1][j],p[k+1][i]],i===1?'#3a3e44':BODY);}F(p[2],BODY);F(p[0].slice().reverse(),TRIM);},true);
+  b.solid(f=>f([W(640,g*835,1046),W(800,g*836,1052),W(840,g*905,1060),W(752,g*905,1056)],[0,0,1],TRIM,{two:true}),true);},
+ inner:(b,g,r)=>{const P=(p,c,off,o)=>b.solid(f=>f(p.map(([s,z])=>W(s,g*(sideL(s,z)-off),z)),[-g,0,.05],c,{gl:.1,...o}),true),ln=(L,w,op,off=46)=>b.lines(L.map(q=>q.map(([s,z])=>W(s,g*(sideL(s,z)-off),z))),w,op,'#23262b'),d=r?1170:0,E=r?[[1760,1010],[1716,880],[1706,560],[1722,420],[2440,440],[2560,640],[2690,860],[2720,1060],[2300,1040]]:[[640,960],[570,860],[566,620],[590,420],[1600,430],[1624,700],[1672,960],[1660,1000],[1100,980]];
+  P(E,'#8d939a',40);P(r?[[1790,740],[2520,760],[2560,700],[2480,664],[1800,650]]:[[700,730],[1520,748],[1570,690],[1500,650],[720,640]],'#5b6067',70);const c=r?[1900,540]:[790,530];P(range(20,i=>[c[0]+78*Math.cos(i*18*RD),c[1]+78*Math.sin(i*18*RD)]),'#4a4f56',52);P(range(16,i=>[c[0]+34*Math.cos(i*22.5*RD),c[1]+34*Math.sin(i*22.5*RD)]),'#6d747b',56);ln([r?[[1800,880],[2600,900]]:[[640,860],[1640,880]]],.8,.6);ln([r?[[1960,800],[2120,804]]:[[1240,800],[1400,804]]],2.2,.9,72);},
+ handle:(b,g)=>{for(const p of[[[1420,918],[1590,944],[1632,972],[1622,944],[1592,926],[1424,905]],[[2432,970],[2566,992],[2640,1024],[2632,996],[2570,976],[2436,956]]])patch(b,g,p,'#33373c',9);},
+ bumperF:(b,o1={})=>{const H=o1.half;const L=pF.L,q=s=>{let a=0,e=L;for(let i=0;i<40;i++){const m=(a+e)/2;pF(m)[0]<s?a=m:e=m;}return a;},G=H?[H]:[1,-1],neg=p=>p.slice().reverse().map(q=>[-q[0],q[1]]),mir=p=>H?(H<0?neg(p):p):[...p,...neg(p.filter(q=>q[0]>1e-6))],on=(p,U,V,c,o,off)=>skin(b,(u,z)=>front(u,z,off||0),H?(H<0?[-U[1],0,U[2]]:[0,U[1],U[2]]):[-U[1],U[1],U[2]*2],V,c,{...o,in:mir(p)}),pt1=(p,c,off,o)=>G.forEach(g=>b.solid(f=>{const n=pF.n(p[0][0]);f(p.map(([u,z])=>front(g*u,z,off)),[g*n[1],-n[0],.1],c,{gl:.1,...o});},true));
+  on([[0,706],[q(-812),712],[q(-700),720],[q(-503),751],[q(-412),780],[q(-362),822],[q(-269),832],[q(-216),821],[q(-149),782],...arch(0,456,112,180,6).map(p=>[q(p[0]),p[1]]),[q(-456),262],[585,262],[500,338],[440,362],[0,366]],[0,L,11],[180,840,8],BODY,{back:BODYI,sm:1.1});
+  on([[0,262],[q(-456),262],[q(-420),165],[q(-560),196],[0,196]],[0,L,9],[160,264,1],CLAD,{gl:.1,back:'#5b6067'});
+  on([[0,236],[600,236],[500,338],[440,362],[0,366]],[0,600,3],[236,370,1],'#26282c',{gl:.05},-24);for(const g of G)b.lines([.3,.62].map(k=>range(5,i=>front(g*i*120,262+104*k,-14))),.6,.5,'#6a7078');
+  for(const g of G){skin(b,(u,z)=>front(g*u,z,14),[690,1130,6],[515,645,2],'#33373c',{gl:.1,in:[[700,588],[860,610],[1010,626],[1120,636],[1120,562],[1010,532],[860,522]]});skin(b,(u,z)=>front(g*u,z,10),[1080,1125,1],[320,570,3],'#4a4f56',{gl:.1,in:[[1096,566],[1120,566],[1108,340],[1090,322]]});}
+  for(const g of G){const L0=range(8,i=>front(g*(q(-790)*i/7),722,8));b.lines([L0],2.6,1,'#33373c');b.lines([L0],1.3,1,'#f4f7f9');}},
+ bumperR:(b,o1={})=>{const L=pR.L,q=s=>{let a=0,e=L;for(let i=0;i<40;i++){const m=(a+e)/2;pR(m)[0]>s?a=m:e=m;}return a;},on=(p,U,V,c,o)=>(o1.half?[o1.half]:[1,-1]).forEach(g=>skin(b,(u,z)=>rear(g*u,z),U,V,c,{...o,in:p}));
+  on([[640,604],[600,700],[640,946],[q(3590),942],[q(3553),747],[q(3519),702],[q(3250),675],...arch(2890,485,42,0,5).slice(1).map(p=>[q(p[0]),p[1]]),[q(3376),352],[860,372],[700,470]],[0,L,10],[340,960,6],BODY,{back:BODYI});
+  on([[0,604],[640,604],[700,470],[860,372],[q(3376),352],[q(3376),205],[800,215],[500,232],[0,232]],[0,L,9],[200,610,3],CLAD,{gl:.12,back:'#5b6067'});},
+ gate:(b,o1={})=>{const GG=o1.half?[o1.half]:[1,-1];if(o1.top!==1){const on=(p,U,V,c,o)=>GG.forEach(g=>skin(b,(u,z)=>rear(g*u,z),U,V,c,{...o,in:p}));on([[0,610],[600,610],[600,700],[640,946],[655,986],[0,986]],[0,660,4],[600,1000,4],BODY,{back:BODYI});on([[0,986],[655,986],[700,1000],[700,1092],[0,1100]],[0,700,4],[980,1104,1],LAMP,{gl:.5});on([[0,1100],[700,1092],[640,1115],[0,1216]],[0,700,4],[1090,1220,2],BODY);}if(o1.top!==0)skin(b,deck,[0,1,2],o1.half?(o1.half<0?[-1,0,5]:[0,1,5]):[-1,1,10],BODY,{back:BODYI});}
+};
+/* 바퀴: 타이어 255/40R20(지름 712mm), 휠은 제조사 구조 안내서의 20인치 헬릭스 2.0. 축은 좌우로 눕는다. g: 바깥쪽 방향, off: 바깥으로 뺀 거리 */
+const TIRE='#484c51',RIM='#8d949b';
+const wheel=(b,s,g,o={})=>{const c=mmS(s),z=mmL(350),x=l=>mmL(g*(818+(o.off||0)+l)),R=mmL,n=o.n||32,T=[[-106,256],[-124,303],[-104,349],[-60,355.5],[60,355.5],[104,349],[124,303],[106,256]].map(([l,r])=>[x(l),R(r)]),ring=(l,r,w,op,k)=>{const P=ringUV(c,z,R(r),n).map(([y,q])=>[x(l),y,q]);b.lines([P.concat([P[0]])],w,op,k);};
+ b.rev('x',c,z,T,TIRE,{n,gl:.04,smooth:70,ins:'#2a2c2f',nl:true});for(const l of[-30,30])ring(l,358,.9,.55,'#17191c');if(o.lite)return;ring(g>0?108:-108,257,.6,.6,'#17191c');
+ b.rev('x',c,z,[[x(-100),R(237)],[x(-100),R(255)],[x(104),R(255)],[x(104),R(237)]],RIM,{n:28,gl:.35,ins:'#3a3e44',nl:true});
+ /* 휠의 살 열 개: 보이는 쪽의 면과 옆면 */
+ const f=x(76),k=x(44),A0=g>0?f:k,Bk=g>0?k:f;for(let i=0;i<10;i++){const A=(i*36+8)*RD,q=(r,t,a)=>[a,c+R(r)*Math.cos(A+t),z+R(r)*Math.sin(A+t)],p=[[58,-.24],[144,-.05],[239,.08],[239,.30],[154,.20],[60,.20]];b.solid(F=>{F(p.map(([r,t])=>q(r,t,A0)),[1,0,0],g>0?'#dfe4e8':'#7b8289',{gl:.2});if(g>0)for(const[u,v]of[[1,2],[3,4]]){const P0=p[u],P1=p[v],m=q((P0[0]+P1[0])/2,(P0[1]+P1[1])/2,0),h=q(140,.1,0);F([q(...P0,A0),q(...P1,A0),q(...P1,Bk),q(...P0,Bk)],[0,m[1]-h[1],m[2]-h[2]],'#8f969d',{gl:.1,e:false});}},false);}
+ b.cyl('x',c,z,Math.min(x(30),x(82)),Math.max(x(30),x(82)),R(62),'#6d747b',{n:12});};
+/* 현가, 제동, 조향. 자리는 제조사의 하부 투시 그림(위에서 본 모습)에서 쟀다. p(s,l,z) 는 mm 를 칸으로 */
+const ALU='#b4bbc2',STL='#6f777f',SPR='#4b5259',DISC='#a9afb5',CALP='#5a6068';
+const Pp=(g,s,l,z)=>W(s,g*l,z);
+/* 두 점을 잇는 막대. r 굵기(mm) */
+const rod=(b,g,A,Z,r,c,o={})=>b.wire([Pp(g,...A),...(o.via||[]).map(v=>Pp(g,...v)),Pp(g,...Z)],r*2*KM,c,o.R?{R:o.R}:{});
+const joint=(b,g,p,r,c)=>{const q=Pp(g,...p);b.cyl('z',q[0],q[1],q[2]-r*KM*.8,q[2]+r*KM*.8,r*KM,c||STL,{n:8});};
+/* 두 점 사이에 감긴 코일 스프링 */
+let CN=8;const coil=(b,g,A,Z,R,r,turns,c)=>{const a=Pp(g,...A),z=Pp(g,...Z),d=v3(z,a),n=n3(d),u=n3(cr3(n,Math.abs(n[2])<.9?[0,0,1]:[0,1,0])),v=cr3(n,u),N=Math.round(turns*CN);b.wire(range(N+1,i=>{const t=i/N,w=t*turns*2*Math.PI;return[0,1,2].map(k=>a[k]+d[k]*t+R*KM*(u[k]*Math.cos(w)+v[k]*Math.sin(w)));}),r*2.2*KM,c);};
+/* 디스크와 캘리퍼. a: 캘리퍼가 놓인 각도(도, 뒤쪽이 0) */
+const brake=(b,s,g,R,a,o={})=>{const c=mmS(s),z=mmL(350),x=l=>mmL(g*(l+(o.off||0))),A=(p,q)=>[Math.min(p,q),Math.max(p,q)],[d0,d1]=A(x(795),x(820)),[h0,h1]=A(x(820),x(860));b.tube('x',c,z,d0,d1,mmL(R*.52),mmL(R),DISC,{n:22,nl:true,gl:.35});b.cyl('x',c,z,h0,h1,mmL(R*.52),'#8b9299',{n:14});
+ b.lines([ringUV(c,z,mmL(R),22).map(([y,q])=>[d1,y,q])].map(P=>P.concat([P[0]])),.6,.5,'#23262b');
+ const[k0,k1]=A(x(766),x(848)),q=(r,t)=>[c-mmL(r)*Math.cos(t*RD),z+mmL(r)*Math.sin(t*RD)];b.prism('x',[q(R*.62,a-24),q(R*1.1,a-22),q(R*1.14,a),q(R*1.1,a+22),q(R*.62,a+24),q(R*.56,a)],k0,k1,CALP,{smooth:40});};
+/* 앞: 위아래 두 팔로 바퀴를 잡는다 */
+const suspF=(b,g,o={})=>{
+ rod(b,g,[-118,478,792],[8,716,772],15,ALU);rod(b,g,[126,478,792],[8,716,772],15,ALU);joint(b,g,[8,720,772],24);for(const s of[-118,126])joint(b,g,[s,474,792],24,STL);
+ rod(b,g,[14,336,214],[6,738,206],16,ALU);rod(b,g,[352,410,216],[72,738,206],17,ALU,{via:[[250,520,212]],R:6});for(const p of[[14,332,214],[352,406,216]])joint(b,g,p,30,STL);
+ /* 너클: 타이어 위로 올라가 위 팔을 잡는다 */
+ rod(b,g,[30,742,206],[8,720,768],19,'#9aa1a8',{via:[[36,704,350],[30,652,560],[14,676,720]],R:7});b.cyl('x',mmS(0),mmL(350),...[mmL(g*700),mmL(g*795)].sort((p,q)=>p-q),mmL(78),'#8b9299',{n:12});
+ /* 쇼크 업소버와 스프링, 아래 끝은 구동축을 감싸는 갈래 */
+ rod(b,g,[8,590,430],[2,560,826],20,'#c3c8cd');coil(b,g,[7,584,510],[2,562,812],62,7.5,5,SPR);{const q=Pp(g,8,588,500);b.cyl('z',q[0],q[1],q[2]-.4,q[2]+.4,mmL(72),'#8b9299',{n:16});}
+ gp(b,g<0?.012:0,b=>rod(b,g,[-34,600,210],[4,592,440],11,STL,{via:[[-40,596,360]],R:4}));rod(b,g,[52,600,210],[12,592,440],11,STL,{via:[[56,596,360]],R:4});rod(b,g,[-52,600,210],[70,600,210],13,'#5b646d',{n:8});};
+const subF=(b)=>{for(const g of[-1,1]){loft(b,g,[[-270,300,380,212,262],[-60,300,372,206,268],[180,330,404,206,268],[420,390,476,206,262]],'#7f878f');joint(b,g,[-262,344,268],26,'#5b646d');joint(b,g,[420,434,268],28,'#5b646d');}
+ bx(b,-280,-216,-330,330,214,262,'#7f878f');bx(b,372,426,-420,420,210,256,'#7f878f');
+ /* 스태빌라이저 바 */
+ b.wire([[-60,-600,330],[-206,-560,322],[-226,-360,300],[-226,360,300],[-206,560,322],[-60,600,330]].map(([s,l,z])=>W(s,l,z)),1.2,'#565e66',{R:4});};
+const steer=(b)=>{b.cyl('x',mmS(-150),mmL(292),mmL(-300),mmL(300),mmL(34),'#a9b0b7',{n:14});b.cyl('x',mmS(-196),mmL(306),mmL(-40),mmL(150),mmL(44),'#7d858d',{n:14});bx(b,-226,-160,150,206,262,346,'#5a6068');for(const g of[-1,1]){rod(b,g,[-150,300,292],[-150,430,290],22,'#33373c',{n:8});rod(b,g,[-150,430,290],[-128,716,286],10,'#c3c8cd');joint(b,g,[-128,720,286],20);}
+ /* 핸들과 잇는 축 */
+ b.wire([[-150,300,330],[120,330,440],[420,360,640]].map(([s,l,z])=>W(s,l,z)),1.3,'#8b9299');};
+/* 뒤: 다섯 갈래 팔. 스프링은 아래 팔 위, 쇼크 업소버는 그 뒤에 따로 선다 */
+const suspR=(b,g,o={})=>{const S=2890;
+ rod(b,g,[S-90,360,470],[S-20,716,488],13,ALU);rod(b,g,[S+70,360,470],[S+40,716,488],13,ALU);
+ rod(b,g,[S-268,430,268],[S-40,730,222],15,ALU);rod(b,g,[S-240,420,330],[S-60,716,400],11,'#9aa1a8');
+ /* 스프링이 앉는 넓은 아래 팔 */
+ exZ(b,[[S+20,g*350],[S+30,g*730],[S+78,g*730],[S+190,g*560],[S+236,g*440],[S+190,g*330],[S+80,g*330]],206,240,'#7f878f',{gl:.15});{const q=Pp(g,S+146,434,240);b.cyl('z',q[0],q[1],q[2],q[2]+.7,mmL(74),'#5b646d',{n:18});}
+ coil(b,g,[S+146,434,250],[S+146,434,452],64,8,4,SPR);{const q=Pp(g,S+146,434,452);b.cyl('z',q[0],q[1],q[2],q[2]+.8,mmL(74),'#8b9299',{n:18});}
+ rod(b,g,[S+104,672,250],[S+72,612,560],25,'#8b9299',{n:8});rod(b,g,[S+72,612,560],[S+46,566,850],11,'#d3d8dc');
+ rod(b,g,[S+10,738,222],[S+10,716,488],26,'#9aa1a8',{via:[[S+16,700,350]],R:6});b.cyl('x',mmS(S),mmL(350),...[mmL(g*700),mmL(g*795)].sort((p,q)=>p-q),mmL(78),'#8b9299',{n:12});
+ for(const p of[[S-90,356,470],[S+70,356,470],[S-268,426,268],[S-240,416,330]])joint(b,g,p,22,STL);};
+const subR=(b)=>{const S=2890;for(const g of[-1,1]){loft(b,g,[[S-330,400,470,268,326],[S-160,330,400,268,330],[S+90,300,372,266,330],[S+270,330,404,268,322]],'#7f878f');joint(b,g,[S-326,436,332],30,'#5b646d');joint(b,g,[S+268,368,328],28,'#5b646d');}
+ bx(b,S-344,S-290,-420,420,268,318,'#7f878f');bx(b,S+226,S+280,-350,350,268,318,'#7f878f');
+ b.wire([[S+70,-640,300],[S+210,-600,352],[S+214,-330,356],[S+214,330,356],[S+210,600,352],[S+70,640,300]].map(([s,l,z])=>W(s,l,z)),1.1,'#565e66',{R:4});};
+/* 구동축: 가운데 굵은 관절 둘과 막대 */
+const shaft=(b,s,g,l0)=>{const c=mmS(s),z=mmL(350),A=(p,q)=>[mmL(g*p),mmL(g*q)].sort((u,v)=>u-v);b.cyl('x',c,z,...A(l0,l0+78),mmL(46),'#5b646d',{n:10});b.wire([W(s,g*(l0+78),350),W(s,g*650,350)],1.7,'#c3c8cd');b.cyl('x',c,z,...A(650,712),mmL(44),'#3b4046',{n:10});};
+/* 배터리 팩. 자리는 research.md 의 좌표(뒤 왼쪽 바닥이 원점, X 앞으로)를 s = 2485 - X, l = 735 - Y 로 옮긴 것이다.
+   바닥판 위에 모듈 넷이 앞뒤로 길게 눕고, 덮개는 쟁반을 엎은 꼴이다. 셀은 머리를 아래로 하고 선다 */
+const PZ=170,LIDC='#b9bfc5',LIDD='#a3aab1',MODG='#d3d8d6',CREAM='#ece3cb',TAPE='#dcc763',ORG='#e07a2f';
+const MODS=[[-511,627],[-168,488],[168,488],[511,627]],MODW=146,PIT=21.3,RP=20.6;
+/* 셀 자리: 모듈마다 14줄. 줄 안 간격 21.3, 이웃한 줄은 반 칸 어긋난다. 짧은 모듈 1058개, 긴 모듈 1150개 */
+const cellsOf=(lc,s0)=>{const N=s0===627?1058:1150,o=[];let k=0;for(let r=0;r<14;r++){const m=Math.floor(N/14)+(r<N%14?1:0);for(let i=0;i<m;i++,k++)o.push([lc-134+r*RP,s0+28+(i+(r%2?.5:0))*PIT]);}return o;};
+const rimP=[[380,-430],[380,430],[420,500],[520,720],[560,735],[2400,735],[2485,640],[2485,-640],[2400,-735],[560,-735],[520,-720],[420,-500]];
+const packBase=(b)=>{exZ(b,rimP,PZ,PZ+6,'#9aa1a8',{gl:.2});
+ /* 둘레 날개의 볼트 자리(좌우 8개씩)와 밀봉 띠 */
+ b.dots('z',mmL(PZ+6),[-1,1].flatMap(g=>range(8,i=>[mmL(g*714),mmS(640+i*243)])),1.5,'#3c434a');const S=[[430,-430],[430,430],[560,676],[2380,676],[2446,610],[2446,-610],[2380,-676],[560,-676],[430,-430]];b.lines([S.map(([s,l])=>W(s,l,PZ+7))],2,.9,'#c9cdd0');
+ /* 세로대 셋: 모듈 사이와 한가운데 */
+ for(const l of[-340,0,340]){bx(b,460,2380,l-(l?20:16),l+(l?20:16),PZ+6,PZ+24,'#5f676f');}
+ for(const l of[-340,340])b.pins('z',[586,643,1517,1950].map(s=>[mmL(l),mmS(s)]),mmL(PZ+24),mmL(PZ+34),.55,'#d5dade',{n:8});b.pins('z',[816,1167,1517,1946].map(s=>[0,mmS(s)]),mmL(PZ+24),mmL(PZ+34),.55,'#d5dade',{n:8});};
+/* 모듈: 앞쪽은 윗면을 벗겨 셀과 냉각관이 보이고, 뒤쪽은 덮은 채로 둔다. open 은 벗긴 끝의 s */
+const packMods=(b,o={})=>{const z0=PZ+8,z1=PZ+98,op=o.open||1420;if(o.asm){MODS.forEach(([lc,s0],mi)=>{const L0=lc-MODW,L1=lc+MODW;if(mi<2){bx(b,s0,2342,L0,L1,z0,z1,MODG);return;}bx(b,1290,2342,L0,L1,z0,z1,MODG);bx(b,s0,1290,L0,L1,z0,z0+14,'#6d9fa3',{gl:.1});b.field('pin',cellsOf(lc,s0).filter(([,s])=>s<1280).map(([l,s])=>[mmL(l),mmS(s)]),{z0:mmL(z0+14),z1:mmL(z0+82),r:10.5*KM,c:'#b3bac2',t:'#dfe3e6'});});return;}MODS.forEach(([lc,s0],mi)=>{const e=2342,L0=lc-MODW,L1=lc+MODW;bx(b,s0,e,L0,L1,z0,z0+14,'#6d9fa3',{gl:.1});
+  const C=cellsOf(lc,s0).filter(([,s])=>s<op-8);b.field('pin',C.map(([l,s])=>[mmL(l),mmS(s)]),{z0:mmL(z0+14),z1:mmL(z0+82),r:10.5*KM,c:'#b3bac2',t:'#dfe3e6'});
+  bx(b,op,2100,L0,L1,z0+14,z1,MODG,{gl:.15});bx(b,2100,e,L0+4,L1-4,z0+14,z1+6,mi===0?ORG:CREAM,{gl:.15});
+  b.flats('z',mmL(z1),[[L0+6,L0+34],[L1-34,L1-6]].map(([a,c])=>rc4(a,c,op,2100)),TAPE,{});b.lines(range(6,i=>[W(op,L0+62+i*34,z1+1),W(2100,L0+62+i*34,z1+1)]),.5,.35,'#7d8a88');
+  b.disc('z',mmL(z1+6),mmL(lc-60),mmS(2250),1.5,'#c9423b',{e:true});
+  /* 앞끝의 주황 마개와 옆면 */
+  bx(b,s0-34,s0,L0+30,L1-30,z0+8,z1-14,ORG);bx(b,s0,op,L0,L0+5,z0+14,z1,'#a9b4b2',{gl:.1});bx(b,s0,op,L1-5,L1,z0+14,z1,'#a9b4b2',{gl:.1});});
+ b.wire([[-511,2200],[511,2200]].map(([l,s])=>W(s,l,z1+9)),1.3,'#2f3338');};
+const rc4=(l0,l1,s0,s1)=>[[mmL(l0),mmS(s0)],[mmL(l1),mmS(s0)],[mmL(l1),mmS(s1)],[mmL(l0),mmS(s1)]];
+/* 냉각관: 모듈마다 일곱 줄. 물결 모양으로 셀 두 줄 사이를 지난다. 양 끝은 검은 관이 가로로 묶는다 */
+const packCool=(b,o={})=>{const z=PZ+(o.z||92),op=o.asm?1280:o.open||1420;MODS.forEach(([lc,s0],mi)=>{const n=o.n||(o.asm?8:22);if(o.asm&&mi<2)return;b.lines(range(7,k=>{const l=lc-134+RP*(k*2+.5);return range(n+1,i=>W(s0+20+(op-s0-30)*i/n,l+(i%2?4:-4),z));}),1.15,.95,'#7fa9b8');
+  b.pipe([[s0+8,lc-128,z-26],[s0+8,lc+128,z-26]].map(([s,l,h])=>W(s,l,h)),.5,'#33373c',{n:6,nl:true});});};
+/* 덮개: 엎은 쟁반. 옆벽은 12도 눕는다. 가운데 골과 볼트, 모듈마다 가로 돋움 */
+const lidTop=[[470,-420],[470,420],[590,647],[2340,647],[2388,600],[2388,-600],[2340,-647],[590,-647]],lidBot=[[440,-432],[440,432],[566,672],[2362,672],[2412,622],[2412,-622],[2362,-672],[566,-672]];
+const tub=(b,A,B,z0,z1,c,o={})=>b.solid(f=>{const n=A.length,m=W(A.reduce((s,p)=>s+p[0],0)/n,0,(z0+z1)/2);for(let i=0;i<n;i++){const j=(i+1)%n,p=[W(B[i][0],B[i][1],z0),W(B[j][0],B[j][1],z0),W(A[j][0],A[j][1],z1),W(A[i][0],A[i][1],z1)],q=[0,1,2].map(k=>p.reduce((s,v)=>s+v[k],0)/4);f(p,v3(q,m),o.s||c,{gl:.2});}if(!o.no)f(A.map(([s,l])=>W(s,l,z1)),[0,0,1],c,{g:'nT',gl:.2});},false);
+const packLid=(b,o={})=>{const z=PZ+110;if(o.hole){const T=[[470,-420],[470,20],[1300,20],[1300,647],[2340,647],[2388,600],[2388,-600],[2340,-647],[590,-647]],B=[[440,-432],[440,20],[1300,20],[1300,672],[2362,672],[2412,622],[2412,-622],[2362,-672],[566,-672]];tub(b,T,B,PZ+6,z,LIDC,{s:LIDD});}else tub(b,lidTop,lidBot,PZ+6,z,LIDC,{s:LIDD});
+ b.lines([[W(o.hole?1310:640,0,z+1),W(2020,0,z+1)]],1.6,.7,'#eef1f3');b.pins('z',[816,1167,1517,1946].filter(s=>!o.hole||s>1300).map(s=>[0,mmS(s)]),mmL(z),mmL(z+9),.8,'#4a5057',{n:8});b.pins('z',[-340,340].flatMap(l=>[586,643,1517,1950].filter(s=>!o.hole||l<0||s>1300).map(s=>[mmL(l),mmS(s)])),mmL(z),mmL(z+8),.62,'#4a5057',{n:8});
+ for(const lc of[-497,-168,168,497])b.lines(range(12,i=>{const s=(Math.abs(lc)>300?700:620)+i*(Math.abs(lc)>300?112:118);return o.hole&&lc>0&&s<1310?null:[W(s,lc-118,z+1),W(s,lc+118,z+1)];}).filter(Boolean),.8,.55,'#eef1f3');
+ /* 옆면의 냉각수 관과 집게 다섯 */
+ const p0=o.hole?1310:640;b.wire([W(p0,690,PZ+52),W(2330,690,PZ+52)],1.25,'#3a3e43');for(const s of[700,1080,1460,1840,2220].filter(s=>s>p0))bx(b,s-9,s+9,672,712,PZ+36,PZ+70,'#33373c');
+ if(!o.noBay)packBay(b);};
+/* 뒤쪽 솟은 칸: 세로 주름이 진 벽과 은색 덮개 */
+const bayO=(k,s0=2042,s1=2429,w=602)=>rnd([[s0+k,-(w-k)],[s0+k,w-k],[s1-k,w-k-60],[s1-k,-(w-k-60)]],90,4);
+const packBay=(b,o={})=>{const z=PZ+110,h=PZ+209;exZ(b,bayO(0),z,h,LIDC,{gl:.2,smooth:40});b.lines([...range(24,i=>[[2041,-560+i*48.7]]).map(([[s,l]])=>[W(s,l,z+6),W(s,l,h-10)]),...range(5,i=>[W(2110+i*50,603,z+6),W(2110+i*50,603,h-10)])],.6,.5,'#5b646d');exZ(b,bayO(-10),h,h+6,'#5f676f',{smooth:40});if(o.lid!==0)bayLid(b);};
+const bayLid=(b,dz=0)=>{const h=PZ+215+dz;tub(b,bayO(64),bayO(22),h,PZ+300+dz,'#d3d8dc',{s:'#b9bfc5'});exZ(b,rnd([[2110,-420],[2110,400],[2230,400],[2230,-420]],40),PZ+300+dz,PZ+315+dz,'#dde1e4',{gl:.3,smooth:40});b.pins('z',range(18,i=>{const Q=bayO(12),q=Q[Math.round(i*(Q.length-1)/17)];return[mmL(q[1]),mmS(q[0])];}),mmL(h),mmL(h+7),.45,'#4a5057',{n:6});};
+/* 솟은 칸의 속: 충전기 겸 전압 변환기, 접촉기, 퓨즈 */
+const packPcs=(b,z=PZ+112)=>{const h=z+72;bx(b,2110,2370,-250,330,z,h,'#c6ccd1',{m:1});b.lines(range(8,i=>[W(2130,-220+i*70,h+1),W(2350,-220+i*70,h+1)]),.8,.5,'#7d858d');exZ(b,rnd([[2150,-160],[2150,220],[2320,220],[2320,-160]],20),h,h+22,'#33373c',{smooth:40});b.disc('z',mmL(h+22),mmL(30),mmS(2235),1.8,'#4f86c4',{e:true});for(const l of[-210,290])b.cyl('y',mmL(l),mmL(z+36),mmS(2090),mmS(2110),1,'#33373c',{n:10});b.pins('z',[[-236,2124],[-236,2356],[40,2356],[316,2356],[316,2124]].map(([l,s])=>[mmL(l),mmS(s)]),mmL(h),mmL(h+6),.6,'#5b646d',{n:6});};
+const packCont=(b,z=PZ+112)=>{for(const[l0,l1]of[[-420,-300],[380,470]]){bx(b,2140,2300,l0,l1,z,z+56,'#c3cf9a',{gl:.2});b.pins('z',[2150,2290].map(s=>[mmL((l0+l1)/2),mmS(s)]),mmL(z+56),mmL(z+74),1.1,'#d5dade',{n:10});}bx(b,2150,2290,-530,-440,z,z+60,ORG);bx(b,2160,2280,490,560,z,z+52,ORG);
+ /* 파이로 퓨즈와 버스바 */
+ b.cyl('x',mmS(2076),mmL(z+30),mmL(-410),mmL(-290),1.5,'#33373c',{n:12});bx(b,2064,2088,-440,-410,z+20,z+40,'#c98a5c');bx(b,2064,2088,-290,-262,z+20,z+40,'#c98a5c');bx(b,2210,2232,330,385,z+58,z+64,'#c98a5c');bx(b,2210,2232,-305,-250,z+58,z+64,'#c98a5c');};
+/* 구동 장치. a 는 차의 왼쪽으로, p 는 차축에서 모터 쪽으로, h 는 차축에서 위로(mm). 오른쪽부터 모터, 감속기, 인버터 순서로 한 줄이다.
+   U.k 배율 · U.d 모터가 차의 앞쪽이면 1(뒤 장치), 뒤쪽이면 -1(앞 장치) · sh 는 벌려 놓은 거리(a 방향) */
+const DUC='#b3bac0',DUCL='#c6ccd1',DUCD='#8b939b',HVO='#e07a2f',CUW='#a8673a',CUL='#c98a5c',LAM='#8d949c',MAGN='#2f3237';
+const MOT=[200,105],CNT=[116,54];
+const duU=(c,k,d)=>({k:k*KM,c,d,X:a=>c[0]+a*k*KM,Y:p=>c[1]+d*p*k*KM,Z:h=>c[2]+h*k*KM});
+const duP=(U,q)=>q.map(([p,h])=>[U.Y(p),U.Z(h)]),duC=(U,m)=>[U.Y(m[0]),U.Z(m[1])];
+const duCyl=(b,U,m,a0,a1,r,c,o)=>b.cyl('x',...duC(U,m),U.X(a0),U.X(a1),r*U.k,c,o),duRev=(b,U,m,prof,c,o)=>b.rev('x',...duC(U,m),prof.map(([a,r])=>[U.X(a),r*U.k]),c,o);
+const circ=(m,r,n=20,a0=0,a1=360)=>range(n+(a1-a0<360?1:0),i=>{const t=(a0+(a1-a0)*i/n)*RD;return[m[0]+r*Math.cos(t),m[1]+r*Math.sin(t)];});
+/* 하우징의 옆모습: 모터 축, 중간축, 차축을 한꺼번에 감싼다 */
+const gearOut=k=>hull([...circ(MOT,134+k,18),...circ(CNT,92+k,10),...circ([0,0],118+k,18)]);
+const duHouse=(b,U,sh=0,o={})=>{const s=a=>a+sh;duRev(b,U,MOT,o.solid?[[s(-234),0],[s(-234),128],[s(-226),135],[s(-79),135],[s(-79),148],[s(-67),148],[s(-67),0]]:[[s(-234),40],[s(-234),128],[s(-226),135],[s(-79),135],[s(-79),148],[s(-67),148],[s(-67),124],[s(-222),124],[s(-222),40]],DUCL,{n:22,smooth:24,gl:.35,...(o.arc?{arc:o.arc,cut:CUT,ins:'#9aa2aa'}:{})});
+ for(const a of[-180,-120])b.lines([ringUV(...duC(U,MOT),135.5*U.k,22,...(o.arc||[0,360])).map(([y,z])=>[U.X(s(a)),y,z])],.6,.4,'#5b646d');
+ b.pins('x',circ(MOT,141,16).filter((_,i)=>!o.arc||i*22.5>96).map(q=>duC(U,q)),U.X(s(-79)),U.X(s(-62)),7*U.k,'#5b646d');
+ /* 오른쪽 끝의 고무 마운트와 모터 아래의 기름 거르개 */
+ b.tube('y',U.X(s(-262)),U.Z(MOT[1]+40),...[U.Y(MOT[0]-24),U.Y(MOT[0]+24)].sort((x,y)=>x-y),20*U.k,46*U.k,DUCD,{n:16});duCyl(b,U,[MOT[0]+20,MOT[1]-160],s(-224),s(-60),27,'#a4abb2',{n:14});};
+const duStator=(b,U,sh=0,o={})=>{const s=a=>a+sh,A=o.arc?{arc:o.arc}:{};duRev(b,U,MOT,[[s(-67),75.6],[s(67),75.6],[s(67),120],[s(-67),120]],LAM,{n:28,smooth:30,gl:.2,ins:'#6d747b',cut:'#a9afb5',nl:false,...A});
+ b.lines((o.arc?[...range(9,i=>94+i*6.7),...range(7,i=>-40+i*6.7)]:range(27,i=>-40+i*6.7)).map(d=>{const t=d*RD;return[-66,66].map(a=>[U.X(s(a)),U.Y(MOT[0]+120.6*Math.cos(t)),U.Z(MOT[1]+120.6*Math.sin(t))]);}),.4,.35,'#33393f');
+ /* 권선 머리: 굽은 쪽 28, 용접 쪽 37 */
+ for(const[a0,a1]of[[-95,-67],[67,104]])duRev(b,U,MOT,[[s(a0),78],[s(a1),78],[s(a1),97],[s(a0),97]],CUW,{n:28,smooth:30,gl:.15,ins:'#7d4a28',cut:CUL,...A});
+ const ang=i=>i*360/54,keep=range(54).filter(i=>!o.arc||i*360/54>92);b.lines(keep.map(i=>[[67,97.4,0],[104,97.4,5]].map(([a,r,d])=>[U.X(s(a)),U.Y(MOT[0]+r*Math.cos((ang(i)+d)*RD)),U.Z(MOT[1]+r*Math.sin((ang(i)+d)*RD))])),.5,.55,'#5b3216');
+ b.lines(keep.map(i=>[80,95].map(r=>[U.X(s(104))+.05,U.Y(MOT[0]+r*Math.cos(ang(i)*RD)),U.Z(MOT[1]+r*Math.sin(ang(i)*RD))])),1,1,'#e0a06c');};
+/* 영구자석 회전자: 네 토막(1:2:1 로 보임), 끝 면에 V 자 자석 여섯 쌍 */
+const duShaft=(b,U,s)=>{duCyl(b,U,MOT,s(-122),s(-67),22,'#c9ced3',{n:14});duCyl(b,U,MOT,s(67),s(100),30,'#c9ced3',{n:16});duCyl(b,U,MOT,s(100),s(142),19,'#aab1b8',{n:14});b.lines(range(9,i=>{const t=(-50+i*24)*RD;return[104,141].map(a=>[U.X(s(a)),U.Y(MOT[0]+19.4*Math.cos(t)),U.Z(MOT[1]+19.4*Math.sin(t))]);}),.4,.6,'#33393f');};
+const vPocket=(i,g)=>{const c=i*60*RD+Math.PI/2,R=(r,t)=>[MOT[0]+r*Math.cos(c+t),MOT[1]+r*Math.sin(c+t)],a=[59.5,g*.096],e=[71.7,g*.368],P=R(...a),Q=R(...e),d=Math.hypot(Q[0]-P[0],Q[1]-P[1]),n=[-(Q[1]-P[1])/d*3.3,(Q[0]-P[0])/d*3.3];return[[P[0]+n[0],P[1]+n[1]],[Q[0]+n[0],Q[1]+n[1]],[Q[0]-n[0],Q[1]-n[1]],[P[0]-n[0],P[1]-n[1]]];};
+const duRotor=(b,U,sh=0)=>{const s=a=>a+sh;duShaft(b,U,s);duCyl(b,U,MOT,s(-67),s(67),75,'#a3a9af',{n:26,gl:.35,t:'#b4bac0'});for(const a of[-33.5,33.5])b.lines([ringUV(...duC(U,MOT),75.4*U.k,26).map(([y,z])=>[U.X(s(a)),y,z])],.6,.6,'#33393f');
+ b.lines([[-67,-33.5,0],[-33.5,33.5,3],[33.5,67,0]].flatMap(([a0,a1,w])=>range(24,i=>{const t=(i*15+w)*RD;return[a0,a1].map(a=>[U.X(s(a)),U.Y(MOT[0]+75.4*Math.cos(t)),U.Z(MOT[1]+75.4*Math.sin(t))]);})),.4,.3,'#33393f');
+ b.flats('x',U.X(s(67)),range(12,k=>duP(U,vPocket(k>>1,k%2?1:-1))),MAGN,{gl:0});};
+/* 유도 회전자: 겉에 비스듬한 알루미늄 막대, 양 끝에 고리 */
+const duRotorIM=(b,U,sh=0)=>{const s=a=>a+sh;duShaft(b,U,s);duCyl(b,U,MOT,s(-67),s(67),75,'#a3a9af',{n:26,gl:.3});for(const[a0,a1]of[[-85,-67],[67,85]])duRev(b,U,MOT,[[s(a0),46],[s(a1),46],[s(a1),75],[s(a0),75]],'#d6dadd',{n:26,smooth:30,gl:.5});
+ b.lines(range(70,i=>{const t=i*360/70;return[-66,66].map((a,k)=>[U.X(s(a)),U.Y(MOT[0]+75.4*Math.cos((t+(k?6:0))*RD)),U.Z(MOT[1]+75.4*Math.sin((t+(k?6:0))*RD))]);}),.7,.8,'#e4e7e9');};
+/* 기어: 이는 테두리의 비스듬한 선으로. 잇수는 31:81, 24:83 */
+const gear=(b,U,m,a0,a1,r,z,c,o={})=>{duRev(b,U,m,[[a0,o.r0||12],[a1,o.r0||12],[a1,r],[a0,r]],c,{n:Math.max(14,Math.min(26,z)),smooth:40,gl:.35,ins:'#6d747b'});b.lines(range(z,i=>{const t=i/z*2*Math.PI;return[[a0,0],[a1,.12]].map(([a,d])=>[U.X(a),U.Y(m[0]+(r+.5)*Math.cos(t+d)),U.Z(m[1]+(r+.5)*Math.sin(t+d))]);}),.5,.7,'#2f353b');};
+const duGears=(b,U,sh=0)=>{const s=a=>a+sh;gear(b,U,MOT,s(4),s(46),27,31,'#c3c8cd');duCyl(b,U,CNT,s(-34),s(66),13,'#9aa1a8',{n:12});gear(b,U,CNT,s(6),s(42),71,81,'#b9bfc5');gear(b,U,CNT,s(-34),s(6),30,24,'#c3c8cd');gear(b,U,[0,0],s(-32),s(4),104,83,'#b9bfc5',{r0:56});
+ duRev(b,U,[0,0],[[s(-58),0],[s(-58),44],[s(-32),62],[s(4),62],[s(44),44],[s(44),0]],'#8b939b',{n:20,smooth:30});for(const[a0,a1]of[[-88,-58],[44,74]])duCyl(b,U,[0,0],s(a0),s(a1),22,'#c9ced3',{n:12});};
+/* 감속기 하우징: 세모 리브가 방사로 뻗은 두 쪽 */
+const duCase=(b,U,sh=0,o={})=>{const s=a=>a+sh,P=gearOut(0),Q=gearOut(12),n=P.length;b.prism('x',duP(U,P),U.X(s(o.a0==null?-67:o.a0)),U.X(s(o.a1==null?162:o.a1)),DUC,{smooth:26,gl:.25,...(o.holes?{holes:o.holes.map(h=>duP(U,h))}:{})});
+ for(const a of o.fl||[-61,58,156])b.prism('x',duP(U,Q),U.X(s(a-6)),U.X(s(a+6)),DUCL,{smooth:26,gl:.25});
+ const r0=(o.a0==null?-67:o.a0)+8,r1=o.a0==null?52:(o.a1||162)-12,PR=gearOut(1.6),rib=(a,e)=>[0,1].map(k=>range(n+1,i=>{const p=PR[i%n];return[U.X(s((i+k)%2?a:e)),U.Y(p[0]),U.Z(p[1])];}));if(!o.noRib)b.lines(o.a0==null?[...rib(r0,r1),...rib(64,150)]:rib(r0,r1),1,.8,'#e6e9ec');};
+/* 차축 쪽 둥근 덮개와 고무 마운트. 구동축이 가운데 구멍으로 나간다 */
+const duDiff=(b,U,sh=0,o={})=>{const s=a=>a+sh;duRev(b,U,[0,0],[[s(158),34],[s(158),104],[s(172),96],[s(186),46],[s(186),34]],DUCL,{n:20,smooth:30,gl:.3,ins:'#33373c'});b.lines(range(18,i=>{const t=i*20*RD;return[[174,95],[187,47]].map(([a,r])=>[U.X(s(a)),U.Y(r*Math.cos(t)),U.Z(r*Math.sin(t))]);}),.8,.7,'#5b646d');duCyl(b,U,[0,0],s(150),s(184),33,'#33373c',{n:14});};
+const duMount=(b,U,sh=0)=>{const s=a=>a+sh;for(const[p,h,q]of[[-138,-78,[-92,-52]],[394,170,[336,138]]]){b.tube('x',U.Y(p),U.Z(h),U.X(s(96)),U.X(s(150)),20*U.k,46*U.k,DUCD,{n:16});duCyl(b,U,[p,h],s(92),s(154),20,'#2f3338',{n:12});const a=[p,h],m=Math.hypot(q[0]-p,q[1]-h),n=[-(q[1]-h)/m*26,(q[0]-p)/m*26],e=[p+(q[0]-p)/m*42,h+(q[1]-h)/m*42];b.prism('x',duP(U,[[e[0]+n[0],e[1]+n[1]],[q[0]+n[0]*1.5,q[1]+n[1]*1.5],[q[0]-n[0]*1.5,q[1]-n[1]*1.5],[e[0]-n[0],e[1]-n[1]]]),U.X(s(104)),U.X(s(142)),DUCL,{gl:.2});}};
+/* 인버터: 감속기의 왼쪽 옆면에 붙는 납작한 통. 바깥(차의 왼쪽)에 냉각수 덮개와 연결구가 있다 */
+const invOut=[[-96,-92],[-60,-128],[40,-140],[150,-112],[232,-40],[262,40],[258,120],[222,172],[150,196],[60,190],[-10,150],[-70,96],[-104,20]].map(([p,h])=>[p+116,h+42]);
+const duInv=(b,U,sh=0,o={})=>{const s=a=>a+sh,mid=[200,72],V=o.flip?-1:1,grow=k=>invOut.map(([p,h])=>[mid[0]+(p-mid[0])*k,mid[1]+(h-mid[1])*k]);b.prism('x',duP(U,grow(.955)),U.X(s(162)),U.X(s(212)),DUC,{smooth:24,gl:.25});b.prism('x',duP(U,grow(1)),U.X(s(162)),U.X(s(172)),DUCL,{smooth:24,gl:.25});
+ b.pins('x',grow(.975).map(q=>duC(U,q)),U.X(s(172)),U.X(s(178)),6*U.k,'#5b646d');
+ /* 냉각수가 지나는 네모 자리: 핀이 두 줄로 선다 */
+ const R=(p,h)=>{const t=-.42;return[mid[0]+p*Math.cos(t)-h*Math.sin(t),mid[1]+p*Math.sin(t)+h*Math.cos(t)];},rect=(p0,p1,h0,h1)=>[R(p0,h0),R(p1,h0),R(p1,h1),R(p0,h1)];
+ if(o.pins){b.flats('x',U.X(s(212)),[duP(U,rect(-126,126,-46,46))],'#7d858d',{ec:INK});for(const h of[-24,24])b.dots('x',U.X(s(214)),range(150,i=>duC(U,R(-114+(i%30)*7.8+(Math.floor(i/30)%2)*3.9,h-15+Math.floor(i/30)*7.5))),3.6*U.k,'#dfe3e6');}
+ const c=o.cover==null?0:o.cover;b.prism('x',duP(U,rect(-134,134,-54,54)),U.X(s(212+c)),U.X(s(224+c)),DUCL,{gl:.3});const w=[[-126,-46],[126,-46],[126,46],[-126,46]];b.lines([[w[0],w[2]],[w[1],w[3]],[w[0],w[1]],[w[2],w[3]],[[0,-46],[0,46]]].map(L=>L.map(q=>{const z=R(...q);return[U.X(s(225+c)),U.Y(z[0]),U.Z(z[1])];})),1.6,.9,'#eef1f3');
+ for(const p of[-104,104]){const q=R(p,-10*V);duCyl(b,U,q,s(224+c),s(258+c),17,'#33373c',{n:12});}
+ /* 주황 고전압 연결구와 검은 신호 연결구 */
+ {const q=R(-20,96*V),y0=U.Y(q[0]-30),y1=U.Y(q[0]+30);b.box(U.X(s(212)),U.X(s(240)),Math.min(y0,y1),Math.max(y0,y1),U.Z(q[1]-24),U.Z(q[1]+24),HVO);const e=R(96,88*V),z0=U.Y(e[0]-14),z1=U.Y(e[0]+14);b.box(U.X(s(212)),U.X(s(234)),Math.min(z0,z1),Math.max(z0,z1),U.Z(e[1]-26),U.Z(e[1]+26),'#33373c');}};
+const duHx=(b,U,sh=0)=>{const s=a=>a+sh,y=[U.Y(-64),U.Y(22)].sort((x,z)=>x-z);for(let i=0;i<7;i++)b.box(U.X(s(6)),U.X(s(118)),y[0],y[1],U.Z(121+i*9),U.Z(121+i*9+7),i%2?'#aeb5bc':'#c6ccd1');for(const a of[30,94])b.cyl('z',U.X(s(a)),(y[0]+y[1])/2,U.Z(183),U.Z(209),12*U.k,'#33373c',{n:10});duCyl(b,U,[-70,-92],s(-20),s(76),34,'#a4abb2',{n:14});};
+/* 제자리에 조립한 모습 */
+const duAll=(b,U,o={})=>{if(o.lite){duHouse(b,U,0,{solid:true});duCase(b,U,0,{noRib:true,fl:o.lite>1?[-61,58]:[58]});b.prism('x',duP(U,invOut),U.X(162),U.X(212),DUCL,{smooth:24,gl:.25});if(o.lite>1)b.pins('x',invOut.map(([p,h])=>duC(U,[200+(p-200)*.95,72+(h-72)*.95])),U.X(212),U.X(218),6*U.k,'#5b646d');return;}duHouse(b,U,0,{solid:true});duCase(b,U,0,{noRib:o.noRib});duDiff(b,U);duMount(b,U);duInv(b,U,0,{flip:o.flip});duHx(b,U);};
+/* 실내: 좌석, 계기판, 조향 핸들, 화면 */
+const SEATC='#e4e2dd',SEATD='#c9c6bf',DASH='#596069',DASHL='#8d9197';
+const rnd=(p,r,n=3)=>{const o=[];p.forEach((b,i)=>{const a=p[(i+p.length-1)%p.length],c=p[(i+1)%p.length],d=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1]),R=Math.min(b[2]==null?r:b[2],d(a,b)/2,d(b,c)/2),m=(u,v,t)=>[u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t],s=m(b,a,R/(d(a,b)||1)),e=m(b,c,R/(d(b,c)||1));if(R<1){o.push([b[0],b[1]]);return;}for(let k=0;k<=n;k++){const t=k/n,x=m(s,b,t),y=m(b,e,t);o.push(m(x,y,t));}});return o;};
+const seatF=(b,l)=>{const C=[[1080,470],[1070,600],[1100,650],[1340,632],[1620,612],[1760,560],[1740,470]],B=[[1640,560],[1700,860],[1770,1100],[1840,1160],[1900,1130],[1890,980],[1830,640],[1790,520],[1700,500]];
+ exL(b,rnd(C,50),l-190,l+190,SEATC,{smooth:30});for(const g of[1,-1]){const a=l+g*190,e=l+g*245;exL(b,rnd([[1110,480],[1100,610],[1140,668],[1400,662],[1640,650],[1740,560],[1720,480]],60),Math.min(a,e),Math.max(a,e),SEATD,{smooth:30});}
+ exL(b,rnd(B,50),l-170,l+170,SEATC,{smooth:30});for(const g of[1,-1]){const a=l+g*170,e=l+g*238;exL(b,rnd([[1650,600],[1690,800],[1750,1000],[1820,1080],[1880,1060],[1870,940],[1810,640],[1740,540]],60),Math.min(a,e),Math.max(a,e),SEATD,{smooth:30});}
+ exL(b,rnd([[1790,1170],[1800,1300],[1840,1345],[1890,1330],[1896,1210],[1880,1160]],36),l-125,l+125,SEATC,{smooth:30});
+ for(const d of[-185,185]){bx(b,1060,1660,l+d-15,l+d+15,372,392,'#5a6067');bx(b,1130,1160,l+d-10,l+d+10,392,472,'#5a6067');bx(b,1600,1630,l+d-10,l+d+10,392,472,'#5a6067');}};
+const seatR=(b)=>{for(const[l0,l1]of[[-600,-205],[-200,200],[205,600]]){exL(b,rnd([[2010,500],[1990,610],[2030,664],[2280,650],[2520,612],[2600,572],[2590,500]],50),l0,l1,SEATC,{smooth:30});exL(b,rnd([[2500,560],[2590,860],[2680,1080],[2740,1110],[2800,1070],[2760,900],[2680,600],[2600,520]],50),l0,l1,SEATC,{smooth:30});}
+ for(const l of[-400,0,400])exL(b,rnd([[2700,1110],[2712,1220],[2750,1254],[2800,1236],[2804,1130],[2780,1090]],30),l-110,l+110,SEATC,{smooth:30});};
+const dashB=(b)=>{exL(b,rnd([[560,800],[600,980],[700,1010],[860,975],[930,930],[925,880],[860,850],[880,700],[820,640],[640,660]],36),-690,690,DASH,{smooth:32});exL(b,rnd([[868,850],[938,882],[940,930],[930,940],[866,884]],8),-690,690,DASHL,{smooth:32});
+ const D1=(s,l)=>W(s,l,(s<700?980+(s-600)*.3:1010-(s-700)*.2188)+1.4);b.lines([[D1(646,-600),D1(646,600)],[D1(668,-600),D1(668,600)]],1.1,.95,'#23262b');b.lines(range(49,i=>[D1(647,-600+i*25),D1(667,-600+i*25)]),.6,.8,'#23262b');b.lines([[D1(722,-560),D1(722,-220),D1(846,-220),D1(846,-560),D1(722,-560)],[D1(700,-686),D1(700,686)]],.6,.6,'#23262b');
+ b.lines([[W(561.5,-686,806),W(561.5,686,806)],[W(597,-686,968),W(597,686,968)]],.7,.55,'#23262b');for(const l of[-420,-140,140,420])b.lines([[W(561,l,812),W(597,l,966)]],.6,.4,'#23262b');
+ bx(b,900,918,-180,190,900,1096,'#23262b',{t:'#5a5f66'});b.solid(f=>f([W(919,-172,908),W(919,182,908),W(919,182,1088),W(919,-172,1088)],[0,-1,0],'#23262b'),true);
+};
+const consB=(b)=>{exL(b,rnd([[930,430],[930,700],[1000,720],[1500,660],[1760,640],[1780,430]],40),-120,120,DASH,{smooth:32,t:DASHL});};
+const wheelS=(b)=>b.move(W(1512+1100,368,905).map((v,i)=>i===1?mmS(1100):v),b=>b.turn('x',66,[0,0,0],b=>{b.pipe(range(21,i=>{const t=i/20*2*Math.PI;return[mmL(178)*Math.cos(t),mmL(178)*Math.sin(t),0];}),mmL(17),'#33373c',{n:6,nl:true});b.cyl('z',0,0,-mmL(30),mmL(20),mmL(62),'#3d4147',{n:20});for(const a of[0,180,270]){const c=Math.cos(a*RD),s=Math.sin(a*RD),n=mmL(20);b.solid(f=>f([[c*mmL(56)-s*n,s*mmL(56)+c*n,1],[c*mmL(170)-s*n*.7,s*mmL(170)+c*n*.7,.6],[c*mmL(170)+s*n*.7,s*mmL(170)-c*n*.7,.6],[c*mmL(56)+s*n,s*mmL(56)-c*n,1]],[0,0,1],'#50555b',{two:true}),true);}b.cyl('z',0,0,-mmL(330),-mmL(30),mmL(30),'#6d747b',{n:12});}));
+/* 차체 골조: 옆면을 따라 굽은 띠에 두께를 준다. off0 바깥면, off1 안쪽 면(둘 다 겉면에서 안으로 잰 mm) */
+const UHS='#8b98a4',MILD='#c2c7cc',CASTC='#a9afb4';
+const beamS=(b,g,poly,off0,off1,c,o={})=>{const I=o.in||c,S=poly.map(p=>p[0]),Z=poly.map(p=>p[1]),q=(p,f)=>W(p[0],g*(sideL(p[0],p[1])-f),p[1]),nu=Math.max(1,Math.round((Math.max(...S)-Math.min(...S))/(o.du||230))),nv=Math.max(1,Math.round((Math.max(...Z)-Math.min(...Z))/(o.dv||150))),mid=[S.reduce((a,v)=>a+v,0)/S.length,Z.reduce((a,v)=>a+v,0)/Z.length];
+ skin(b,(s,z)=>q([s,z],off0),[Math.min(...S),Math.max(...S),nu],[Math.min(...Z),Math.max(...Z),nv],c,{in:poly,gl:.12});skin(b,(s,z)=>q([s,z],off1),[Math.min(...S),Math.max(...S),nu],[Math.min(...Z),Math.max(...Z),nv],I,{in:poly,gl:.12,flip:true});
+ let ar=0;poly.forEach((p,i)=>{const r=poly[(i+1)%poly.length];ar+=p[0]*r[1]-r[0]*p[1];});const k=ar>0?1:-1;poly.forEach((p,i)=>{if(o.no&&o.no.includes(i))return;const r=poly[(i+1)%poly.length],n=[0,-(r[1]-p[1])*k,-(r[0]-p[0])*k];b.solid(f=>f([q(p,off0),q(r,off0),q(r,off1),q(p,off1)],n,I,{gl:.12}),true);});};
+/* 골조의 조각들 (s,z) */
+const ZR=ip([[600,1040],[700,1110],[820,1200],[1000,1306],[1200,1392],[1450,1460],[1750,1492],[2100,1480],[2500,1424],[2800,1366],[3080,1290]]);
+const railTop=run(s=>ZR(s)+34,640,3080,16),railBot=run(s=>ZR(s)-62,660,2960,16);
+const FR6={rail:[...railTop,...railBot.slice().reverse()],
+ hinge:[[470,955],[600,1058],[742,1100],[690,960],[650,700],[650,430],[690,352],[390,352],[386,560],[400,800]],
+ bp:[[1800,1400],[1712,1100],[1650,800],[1580,520],[1470,352],[1800,352],[1752,520],[1800,800],[1862,1100],[1920,1408]],
+ sill:[[390,352],[2330,352],[2450,440],[2486,310],[2456,184],[404,172]],
+ cp:[[2330,352],[2430,470],[2520,680],[2640,840],[2740,980],[2800,1130],[2800,1330],[2960,1290],[3060,1190],[2990,1010],[2790,890],[2600,720],[2500,560],[2450,440]]};
+/* o.lv(차례, 그리기): 조각을 뒤에서 앞으로 미리 떼어 놓는다. 문턱 0, 뒷문 테두리 1, 가운데 기둥 2, 앞 기둥 3, 지붕 옆보 4 */
+const frameS=(b,g,o={})=>{const V=o.lv||((n,f)=>f(b)),TT=(n,p,c,k={})=>V(n,b=>beamS(b,g,p,28,120,c,k));TT(4,FR6.rail,UHS,{du:260,no:[FR6.rail.length-1]});TT(3,FR6.hinge,UHS,{dv:260});TT(2,FR6.bp,UHS,{dv:280,du:460});TT(1,FR6.cp,MILD,{dv:220});
+ if(!o.cut){TT(0,FR6.sill,UHS,{du:700,dv:200});return;}V(0,b=>{const T=(p,c,k={})=>beamS(b,g,p,28,120,c,k);const[a,e]=o.cut;T([[390,352],[a,352],[a,174],[404,172]],UHS,{du:400,dv:200});T([[e,352],[2330,352],[2450,440],[2486,310],[2456,184],[e,178]],UHS,{du:600,dv:200});
+ /* 자른 면: 문턱 속은 세 칸으로 나뉜다 */
+ const q=(z,f)=>W(e-1,g*(sideL(e,z)-f),z);b.solid(f=>f([q(180,30),q(350,30),q(350,118),q(180,118)],[0,1,0],'#e2e4e4',{gl:0}),true);for(const[z0,z1]of[[188,236],[242,290],[296,342]])b.solid(f=>f([0,0,0,0].map((_,i)=>{const p=q([z0,z1,z1,z0][i],[37,37,111,111][i]);return[p[0],p[1]+.08,p[2]];}),[0,1,0],'#6d767f',{gl:0}),true);});};
+/* 상자를 mm 로: s0~s1, l0~l1, z0~z1 */
+const bx=(b,s0,s1,l0,l1,z0,z1,c,o)=>b.box(mmL(l0),mmL(l1),mmS(s1),mmS(s0),mmL(z0),mmL(z1),c,o);
+/* 옆에서 본 도형(s,z)을 좌우로 늘인 덩어리 · 위에서 본 도형(s,l)을 위아래로 늘인 덩어리 · 앞에서 본 도형(l,z)을 앞뒤로 늘인 덩어리 */
+const exL=(b,poly,l0,l1,c,o)=>b.prism('x',poly.map(([s,z])=>[mmS(s),mmL(z)]),mmL(l0),mmL(l1),c,o),exZ=(b,poly,z0,z1,c,o)=>b.prism('z',poly.map(([s,l])=>[mmL(l),mmS(s)]),mmL(z0),mmL(z1),c,o),exS=(b,poly,s0,s1,c,o)=>b.prism('y',poly.map(([l,z])=>[mmL(l),mmL(z)]),mmS(s1),mmS(s0),c,o);
+const floorB=(b,o={})=>{if(o.half)exZ(b,[[640,-740],[640,20],[1290,20],[1290,740],[1930,740],[1930,-740]],292,300,'#d3d7da');else exZ(b,[[640,-740],[640,740],[1930,740],[1930,-740]],292,300,'#d3d7da');b.lines(range(o.half?8:15,i=>-630+i*90).flatMap(l=>[[W(700,l,301),W(980,l,301)],[W(1290,l,301),W(1480,l,301)],[W(1690,l,301),W(1900,l,301)]]),.5,.35,'#7b838b');
+ for(const[s0,s1,h]of[[1000,1280,372],[1490,1670,372]]){exL(b,[[s0,300],[s0+14,h],[s1-14,h],[s1,300]],-740,740,UHS,{gl:.15});b.pins('z',[-560,-190,190,560].map(l=>[mmL(l),mmS((s0+s1)/2)]),mmL(h),mmL(h+3),.6,'#5b646d');}};
+/* 네모 단면을 이어 붙인 길쭉한 뼈대. 자리마다 [s, l0, l1, z0, z1], g 로 좌우를 뒤집는다. cs 는 칸마다 다른 색 */
+const loft=(b,g,Q,c,o={})=>{const S=Q.map(([s,l0,l1,z0,z1])=>[W(s,g*l0,z0),W(s,g*l1,z0),W(s,g*l1,z1),W(s,g*l0,z1)]);for(let i=0;i<S.length-1;i++){const A=S[i],B=S[i+1],m=A.concat(B).reduce((a,p)=>a.map((v,k)=>v+p[k]/8),[0,0,0]);b.solid(f=>{const F=(p,e)=>{const q=[0,1,2].map(k=>p.reduce((a,v)=>a+v[k],0)/p.length);f(p,v3(q,m),o.cs?o.cs[i]:c,{gl:.14,eo:o.eo,e});};for(let k=0;k<4;k++){const j=(k+1)%4;F([A[k],A[j],B[j],B[k]],[!i||o.jt===0,true,i===S.length-2||o.jt===0,true]);}if(!i)F(A,true);if(i===S.length-2)F(B,true);},false);}};
+/* 바퀴집: 바퀴 위를 덮는 반원 통과 안쪽 벽 */
+const house=(b,g,sc,zc,r,a0,a1,l0,l1,c,ci,o={})=>{const n=o.n||12,at=i=>(a0+(a1-a0)*i/n)*RD,p=(i,l)=>W(sc+r*Math.cos(at(i)),g*l,zc+r*Math.sin(at(i)));for(let i=0;i<n;i++)b.solid(f=>{const t=(at(i)+at(i+1))/2,h=[0,-Math.cos(t),Math.sin(t)];f([p(i,l0),p(i+1,l0),p(i+1,l1),p(i,l1)],h,c,{e:[true,i===n-1,true,i===0],gl:.12});f([p(i,l0),p(i+1,l0),p(i+1,l1),p(i,l1)],h.map(v=>-v),ci,{e:[true,i===n-1,true,i===0],gl:.05});},true);
+ b.solid(f=>{const q=range(n+1,i=>p(i,l0)).concat(o.base?o.base.map(([s,z])=>W(s,g*l0,z)):[]);f(q,[1,0,0],g>0?ci:c,{gl:.1});},false);};
+const castR=(b,o={})=>{const c=CASTC,ci='#7f868d',rb='#969ca3',LW=o.w==='L';if(!LW){
+ /* 앞 가로보: 두 문턱 사이를 잇는 얕은 ㄷ 자. 좌우 끝과 가운데에 네모난 턱 */
+ bx(b,1960,1972,-690,690,300,372,c);bx(b,1972,2030,-690,690,300,314,c);bx(b,2018,2030,-690,690,314,356,c);for(const l of[-560,0,560])bx(b,1960,2024,l-60,l+60,314,396,'#b6bbc0');
+ /* 둘째 벽: 배터리의 솟은 칸 뒤. 앞면에 뒷좌석을 다는 칸들 */
+ bx(b,2446,2460,-540,540,300,520,c);bx(b,2460,2530,-540,540,506,520,c);for(const l of o.lite?[]:range(11,i=>-500+i*100))exL(b,[[2446,330],[2412,350],[2412,470],[2446,506]],l-5,l+5,rb,{gl:.1});
+ }for(const g of[-1,1]){if(!LW){loft(b,g,[[1960,600,690,300,440],[2200,600,690,304,456],[2330,585,690,316,486],[2450,530,640,340,524],[2570,470,570,384,556],[2720,450,556,440,592],[2900,450,556,486,610],[3080,452,556,470,604],[3240,460,556,436,596],[3400,470,560,396,600]],c);
+  /* 뒤 레일: 위가 열린 U 자 상자, 속을 물결 칸막이가 나눈다 */
+  const L=(p,q)=>[Math.min(g*p,g*q),Math.max(g*p,g*q)];for(const[p,q]of[[470,480],[552,562]])bx(b,3400,3706,...L(p,q),384,600,c);bx(b,3400,3706,...L(480,552),384,394,'#8b9299');for(let i=0;i<(o.lite?0:6);i++)bx(b,3440+i*44,3446+i*44,...L(480,552),394,584,rb);bx(b,3706,3720,...L(452,580),370,612,rb);}
+  if(o.w&&LW!==(g>0))continue;house(b,g,2890,356,424,16,168,556,752,c,ci,{n:9,base:[[2475,520],[3300,470]]});
+  /* 쇼크 업소버를 받는 상자 */
+  loft(b,g,[[2836,476,640,600,880],[3000,476,640,600,880]],'#b6bbc0');b.disc('z',mmL(880),mmL(g*566),mmS(2936),mmL(26),'#4a5057',{e:true});b.pins('z',[[2880,566],[2992,566]].map(([s,l])=>[mmL(g*l),mmS(s)]),mmL(880),mmL(886),.7,'#5b646d',{n:8});
+  if(g>0){/* 바퀴집 바깥의 부챗살 리브 */b.lines(range(17,i=>{const a=(160-i*8.6)*RD,p=r=>W(2890+r*Math.cos(a),559,356+r*Math.sin(a));return[p(150+i%2*0+96),p(330)];}),.8,.55,'#e3e6e8');}}
+ if(LW)return;
+ /* 짐칸의 얕은 접시 */
+ exZ(b,rnd([[2540,-446],[2540,446],[3390,446],[3390,-446]],80),470,482,'#a3a9af',{smooth:40});exZ(b,rnd([[2660,-330],[2660,330],[3300,330],[3300,-330]],90),482,484,'#6b7178',{smooth:40});b.lines(range(5,i=>[W(2700,-240+i*120,485),W(3260,-240+i*120,485)]),.6,.4,'#4a5057');};
+const frontB=(b,w='',G=[-1,1])=>{const c='#b9bfc5',d='#9aa1a8';
+ for(const g of G){if(!w||w==='C'){loft(b,g,[[-326,438,528,415,555],[-120,440,530,430,566],[180,440,530,420,556],[380,430,540,350,490],[640,430,560,292,390]],c);
+  house(b,g,0,356,420,20,162,536,742,c,'#7f868d',{n:9,base:[[-400,470],[395,470]]});
+  loft(b,g,[[-150,452,690,560,800],[-110,452,690,560,842],[110,452,690,560,842],[170,452,690,560,800]],c);b.disc('z',mmL(842),mmL(g*566),mmS(4),mmL(52),'#4a5057',{e:true});b.pins('z',[0,120,240].map(a=>[mmL(g*566)+mmL(80)*Math.cos(a*RD),mmS(4)+mmL(80)*Math.sin(a*RD)]),mmL(842),mmL(846),.7,'#5b646d',{n:8});
+  }if(!w||w===(g>0?'L':'R'))loft(b,g,[[400,716,794,850,944],[120,704,776,826,900],[-160,690,756,784,850],[-380,660,726,716,780],[-560,606,672,630,696]],c);
+  }
+ if(w&&w!=='C'||G.length<2)return;
+ /* 계기판 앞의 격벽 */
+ exL(b,[[560,352],[640,352],[600,520],[560,900],[470,960],[452,952],[540,890],[584,516]],-690,690,'#cbd0d5',{gl:.12});
+ for(const[l,z,r]of[[-420,700,52],[-120,640,34],[330,760,40],[520,560,30]])b.disc('y',mmS(575)+.6,mmL(l),mmL(z),mmL(r),'#6d747b',{e:true});};
+const bowsB=(b,o={})=>{const bow=(s,w,dz,c,lo=0)=>{const n=8;for(let i=o.half?n/2:0;i<n;i++){const L=j=>-1+2*j/n,q=(j,k,z)=>{const h=L(j),y=yF(s)+22;return W(s+k,h*y,zF(s)-46-lo+dz*(1-h*h)-z);};b.solid(f=>{f([q(i,0,0),q(i+1,0,0),q(i+1,w,0),q(i,w,0)],[0,0,1],c,{gl:.14,e:[true,i===n-1,true,i===0]});f([q(i,0,0),q(i+1,0,0),q(i+1,0,34),q(i,0,34)],[0,1,0],c,{gl:.14,e:[true,i===n-1,true,i===0]});},true);}};bow(1262,92,34,UHS);bow(2790,96,44,MILD,52);};
+
+/* 뒷부분: 뒷문 테두리(지붕 끝에서 등 아래까지)와 뒤 벽, 뒤 범퍼 보 */
+const tailB=(b,w)=>{for(const g of w?[w]:[-1,1]){const P=[[3060,1322],[3180,1282],[3330,1222],[3470,1140],[3548,1060],[3568,940],[3546,760],[3530,610]],w=[[3010,1240],[3130,1206],[3270,1150],[3392,1078],[3466,1000],[3484,920],[3466,770],[3450,610]];beamS(b,g,[...P,...w.slice().reverse()],34,130,MILD,{du:160,dv:140});}
+ if(!w||w>0)b.box(mmL(-600),mmL(600),mmS(3560),mmS(3530),mmL(600),mmL(700),'#b9bfc5');
+};
+
+/* 충돌 보: 앞은 가운데가 앞으로 굽은 일(日)자 알루미늄 압출재, 양끝에 블록, 뒤에 충격 흡수통. 뒤는 짧은 보 하나 */
+const beamB=(b,o={})=>{const AL='#d3d8dc';if(!o.rear){const N=8,H=o.half?N/2:N,H0=o.from||0,B=range(N+1,i=>{const l=-796+i*199;return[l,-604-186*(1-(l/796)**2)];});for(let i=H0;i<H;i++){const[a,sa]=B[i],[e,se]=B[i+1];b.solid(f=>{const p=(l,s,k,z)=>W(s+k,l,z),m=W((sa+se)/2+30,(a+e)/2,466),F=(q)=>{const n=[0,1,2].map(j=>q.reduce((u,v)=>u+v[j],0)/4);f(q,v3(n,m),AL,{gl:.3,e:[true,i===N-1,true,i===0]});};F([p(a,sa,0,410),p(e,se,0,410),p(e,se,0,526),p(a,sa,0,526)]);F([p(a,sa,0,526),p(e,se,0,526),p(e,se,58,526),p(a,sa,58,526)]);if(i===N-1)F([p(e,se,0,410),p(e,se,58,410),p(e,se,58,526),p(e,se,0,526)]);},true);}
+ b.lines([466,470].map(z=>range(H-H0+1,i=>W(B[i+H0][1]-1,B[i+H0][0],z))),.5,.5,'#5b646d');
+ for(const g of o.half?[-1]:[-1,1]){if(!H0)loft(b,g,[[-590,770,846,424,512],[-470,742,836,424,512]],'#aeb4ba');const Y=[g*440,g*522].sort((p,q)=>p-q);loft(b,g,[[-664,442,518,402,530],[-340,444,524,418,549]],'#ccd2d7');loft(b,g,[[-340,428,540,404,566],[-326,428,540,404,566]],'#9aa1a8');b.lines(range(5,i=>[W(-622+i*56,Y[0]+2,533+i*3.3),W(-622+i*56,Y[1]-2,533+i*3.3)]).concat(range(5,i=>[W(-622+i*56,Y[1]+.8,533+i*3.3),W(-622+i*56,Y[1]+.8,410+i*2.6)])),.8,.55,'#5b646d');b.pins('y',[[g*434,558],[g*534,558],[g*534,412]].map(([l,z])=>[mmL(l),mmL(z)]),mmS(-340),mmS(-348),.55,'#4a5057',{n:6});}
+ }if(o.half||o.front)return;
+ /* 뒤 범퍼 보 */
+ b.box(mmL(-621),mmL(621),mmS(3790),mmS(3722),mmL(420),mmL(560),AL,{m:1});b.lines([[W(3721,-620,490),W(3721,620,490)]],.5,.5,'#5b646d');for(const l of[-560,-520,-480,480,520,560])b.disc('z',mmL(560),mmL(l),mmS(3756),.5,'#5b646d',{e:true});};
+/* 열관리 장치. 앞 짐칸 상자를 들어낸 자리. 배치는 2025년형 상하이산의 앞쪽 공간 사진을 따랐다 */
+const HOSE='#34383d',SILV='#d0d5d9',NYL='#dfe3df';
+const hose=(b,q,r,c,o={})=>b.wire(q.map(([s,l,z])=>W(s,l,z)),r*2*KM,c||HOSE,{R:o.R||3});
+const cylL=(b,s,z,l0,l1,r,c,o)=>b.cyl('x',mmS(s),mmL(z),mmL(l0),mmL(l1),r*KM,c,o),cylZ=(b,s,l,z0,z1,r,c,o)=>b.cyl('z',mmL(l),mmS(s),mmL(z0),mmL(z1),r*KM,c,o),cylS=(b,l,z,s0,s1,r,c,o)=>b.cyl('y',mmL(l),mmL(z),mmS(s1),mmS(s0),r*KM,c,o);
+/* 라디에이터는 45도로 눕는다. 앞 아래가 낮고 뒤가 높다. 뒤에 팬이 하나 */
+const radB=(b,o={})=>{const L=330,R=o.half?0:L,q=(t,d)=>[-664+t*.7071+d*.7071,262+t*.7071-d*.7071],box=(t0,t1,d0,d1,l0,l1,c,k)=>exL(b,[q(t0,d0),q(t1,d0),q(t1,d1),q(t0,d1)],l0,l1,c,k);
+ box(0,420,14,58,-L,R,'#8d959d',{gl:.15});box(0,420,0,14,-L,-L+44,'#5a6168');if(!o.half)box(0,420,0,14,L-44,L,'#5a6168');box(0,26,0,14,-L,R,'#5a6168');box(394,420,0,14,-L,R,'#5a6168');
+ const top=(t,l)=>{const[s,z]=q(t,13);return W(s,l,z+1);};b.lines(range(o.half?10:20,i=>[top(28,-280+i*29.5),top(392,-280+i*29.5)]),.5,.55,'#4b5259');b.lines(range(14,i=>[top(44+i*26,-284),top(44+i*26,o.half?0:284)]),.4,.4,'#eef1f3');
+ /* 팬: 라디에이터 뒤(아래쪽) */
+ box(20,400,58,96,-L+30,o.half?0:L-30,'#3c4147',{gl:.1});for(const l of o.half?[-L-16]:[-L-16,L+16]){const[s,z]=q(380,36);cylL(b,s,z,Math.min(l,l+(l>0?34:-34)),Math.max(l,l+(l>0?34:-34)),20,HOSE,{n:10});}
+ /* 위에서 막아 주는 덮개의 뒤쪽 보 */
+ bx(b,-370,-338,-352,o.half?0:352,556,572,'#cdd2d6',{m:1});};
+/* 충격탑을 잇는 보. 매니폴드와 압축기가 여기 매달린다 */
+const thBeam=(b)=>{bx(b,40,84,-468,468,786,806,'#3f444a');b.pins('z',[-440,-400,400,440].map(l=>[mmL(l),mmS(62)]),mmL(806),mmL(814),.6,'#c3c8cd',{n:6});};
+/* 압축기: 옆으로 누운 통. 검은 소음 덮개를 쓰고 앞을 주황 고전압선이 두른다 */
+const compB=(b,o={})=>{const z=628,s=-30;cylL(b,s,z,-14,230,88,'#4a4f56',{n:24});cylL(b,s,z,230,259,80,SILV,{n:24});cylL(b,s,z,-19,-14,70,'#9aa1a8',{n:20});bx(b,s-60,s+60,40,200,z+60,z+108,'#4a4f56');cylZ(b,s-10,86,z+100,z+128,17,SILV,{n:12});cylZ(b,s+20,160,z+100,z+124,13,SILV,{n:12});
+ const P=(l,h)=>[s-92,l,z+h];hose(b,[P(210,60),P(80,72),P(18,30),P(30,-40),P(110,-58),P(150,-20),P(110,20),P(70,10)],13,ORG,{R:2,n:6});bx(b,s-104,s-64,150,226,z-88,z-52,ORG);};
+/* 냉매 매니폴드: 둥근 우물이 솟은 은색 판. 여섯 팽창 밸브의 검은 코일이 꽂힌다 */
+const manB=(b,o={})=>{const s0=20,s1=44;exS(b,rnd([[-318,500],[-318,742],[-262,768],[-20,768],[-10,560],[-60,488]],22).map(q=>q),s0,s1,'#c6ccd1',{gl:.3,smooth:40});const wl=[[-286,560],[-286,640],[-286,718],[-60,540],[-52,630],[-120,512]];for(const[l,z]of wl){cylS(b,l,z,s0-22,s0,27,SILV,{n:14});cylS(b,l,z,s0-46,s0-22,24,'#2f3338',{n:14});cylS(b,l,z,s0-54,s0-46,9,'#8b9299',{n:8});}
+ /* 수냉 응축기, 냉각기(칠러), 액체 분리통 */
+ const pl=(z0,z1,l0,l1,d,n)=>range(n,i=>bx(b,s0-d+i*d/n,s0-d+(i+.8)*d/n,l0,l1,z0,z1,i%2?'#b7bdc3':'#d3d8dc'));pl(642,752,-226,-66,86,7);pl(536,618,-214,-92,64,5);for(const[l,z]of[[-206,732],[-86,732],[-206,662],[-86,662]])cylS(b,l,z,s0-94,s0-86,11,'#8b9299',{n:10});
+ cylZ(b,-46,-368,476,724,41,SILV,{n:20});cylZ(b,-46,-368,724,734,30,'#8b9299',{n:16});b.lines([ringUV(mmL(-368),mmS(-46),41.6*KM,20).map(([x,y])=>[x,y,mmL(690)])],.5,.4,'#5b646d');};
+/* 냉각수 매니폴드와 옥토밸브, 펌프 둘 */
+const octoB=(b,o={})=>{exS(b,rnd([[-312,470],[-312,700],[-30,700],[-30,470]],16),50,76,NYL,{smooth:40});b.lines([[W(49,-250,500),W(49,-250,690)],[W(49,-170,480),W(49,-170,690)],[W(49,-90,480),W(49,-90,690)]],.6,.4,'#7d8a88');
+ 
+ for(const l of[-236,-128]){cylZ(b,100,l,410,470,36,'#33373c',{n:16});cylZ(b,100,l,384,410,28,'#4a4f56',{n:16});}
+ /* 냉각수 통 */
+ coolT(b);};
+const coolT=b=>{bx(b,150,250,-190,-40,700,812,'#e7ecee',{l:'#d3dade',r:'#c3ccd1'});cylZ(b,200,-110,812,832,26,'#33373c',{n:14});};
+const octoV=b=>{bx(b,76,140,-250,-110,556,644,'#3a3e44');for(let i=0;i<4;i++)for(const z of[564,604])b.rect('y',mmS(76)+.06,mmL(-243+i*33),mmL(-217+i*33),mmL(z),mmL(z+32),'#1f2225',{ec:'#8b9299',eo:.9});b.cyl('x',mmS(108),mmL(600),mmL(-110),mmL(-66),1.9,'#4a4f56',{n:20});bx(b,80,136,-66,-20,568,632,'#8fb8a4');};
+const coolB=(b,o={})=>{octoB(b);/* 라디에이터 ↔ 매니폴드 */
+ hose(b,[[-372,-350,520],[-230,-380,460],[20,-330,430],[92,-300,480]],15);hose(b,[[-372,366,520],[-220,380,430],[60,250,400],[96,-60,440]],15);
+ /* 팩의 앞 모서리로 가는 관, 뒤 구동 장치로 가는 관 */
+ hose(b,[[110,-250,392],[190,-330,300],[330,-560,262],[430,-610,232]],15,'#3f9a86');hose(b,[[110,-116,392],[200,-60,310],[330,420,262],[430,600,232]],15,'#3f9a86');
+ /* 냉매 관: 압축기 ↔ 매니폴드 */
+ hose(b,[[-40,86,752],[-60,20,770],[-60,-30,700],[4,-52,640]],10,SILV);hose(b,[[-10,160,748],[-20,60,790],[-46,-320,770],[-46,-360,734]],10,SILV);};
+const hvacB=(b)=>{exL(b,rnd([[640,470],[640,800],[720,850],[860,820],[880,640],[800,470]],30),-230,230,'#4a4f56',{smooth:30});cylL(b,760,600,-300,-230,70,'#5b636b',{n:18});for(const l of[-150,0,150])bx(b,760,800,l-50,l+50,846,858,'#2f3338');};
+/* 전장 */
+const PCBG='#3f7a5a';
+const orgW=(b,q,w)=>b.wire(q.map(([s,l,z])=>W(s,l,z)),w,ORG,{R:4});
+/* 차량 컴퓨터: 냉각판을 가운데 두고 기판 두 장이 마주 본다. 앞 칸막이의 실내 쪽 조수석 앞에 세로로 선다 */
+const compuB=(b,o={})=>{const l0=-500,l1=-244,z0=600,z1=774,S=[[606,609,PCBG],[609,619,'#c9ced3'],[619,622,PCBG]];S.forEach(([a,e,c],i)=>{bx(b,a,e,l0+(i===1?-6:0),l1+(i===1?6:0),z0+(i===1?-6:0),z1+(i===1?6:0),c,{m:i===1?1:0});});
+ const F=604;for(const l of[-436,-310]){bx(b,F,606,l-19,l+19,z0+72,z0+110,'#d5d9dc');for(const[dl,dz]of[[-32,78],[-32,100],[30,78],[30,100]])bx(b,F+.6,606,l+dl-6,l+dl+6,z0+dz-8,z0+dz+4,'#2f3338');}
+ for(let i=0;i<9;i++){bx(b,F,606,-478+i*25,-466+i*25,z0+132,z0+146,'#4a4f56');bx(b,F,606,-478+i*25,-466+i*25,z0+36,z0+48,'#4a4f56');}
+ for(const l of[l0-10,l1-4])for(let i=0;i<5;i++)bx(b,F-8,608,l,l+14,z0+12+i*31,z0+34+i*31,['#e4e6e7','#2f3338','#5a3352','#33527a','#2f3338'][i]);
+ for(const z of[z0+52,z0+120])b.pipe([[614,l0-6,z],[590,l0-34,z],[560,l0-40,z]].map(([s,l,h])=>W(s,l,h)),9*KM,'#c9ced3',{n:7,nl:true});};
+/* 16V 저전압 배터리: 각형 셀 네 장 위에 회로판 */
+const lvB=(b,o={})=>{const s0=80,s1=232,l0=56,l1=210,z=770;for(let i=0;i<4;i++)bx(b,s0+i*38,s0+i*38+35,l0,l1,z,z+104,i%2?'#a4abb2':'#b7bdc3');bx(b,s0-4,s1+2,l0-4,l1+4,z+104,z+109,PCBG);for(const[s,l,w,d]of[[104,80,22,16],[104,120,16,16],[150,84,26,20],[190,110,18,14],[196,70,14,22]])bx(b,s,s+w,l,l+d,z+109,z+118,'#2f3338');bx(b,140,214,140,204,z+109,z+124,'#8b9299');bx(b,150,204,148,196,z+124,z+176,'#4a4f56');b.pins('z',[[62,86],[62,226],[204,86]].map(([l,s])=>[mmL(l),mmS(s)]),mmL(z+109),mmL(z+116),.5,'#d5dade',{n:6});};
+/* 카메라 여덟 대. [s,l,z, 보는 방향] : 앞유리 위 2, 앞 범퍼 1, 펜더 2(뒤를 봄), B필러 2, 뒤 1 */
+const CAMS=[[1196,46,1462,'f'],[1196,-46,1462,'f'],[-868,0,398,'f'],[380,944,822,'r'],[380,-944,822,'r'],[1826,826,1130,'l'],[1826,-826,1130,'l'],[3800,0,1010,'b']];
+const camB=(b,k=1,pick=()=>true)=>CAMS.filter(pick).forEach(([s,l,z,d])=>{const r=13*k,g=Math.sign(l)||1;bx(b,s-r,s+r,l-r*1.15,l+r*1.15,z-r,z+r,'#33373c');const lens=(ax,u,v,a0,a1)=>{b.cyl(ax,u,v,Math.min(a0,a1),Math.max(a0,a1),r*.78*KM,'#5b636b',{n:14});};
+ if(d==='f'){lens('y',mmL(l),mmL(z),mmS(s-r),mmS(s-r*1.9));b.disc('y',mmS(s-r*1.9),mmL(l),mmL(z),r*.5*KM,'#3d5f86',{e:true});}else if(g>0&&d!=='b'){lens('x',mmS(s),mmL(z),mmL(l+r*1.15),mmL(l+r*2));b.disc('x',mmL(l+r*2),mmS(s),mmL(z),r*.5*KM,'#3d5f86',{e:true});}else if(d==='b'){b.cyl('y',mmL(l),mmL(z),mmS(s+r*1.7),mmS(s+r),r*1.5*KM,'#8b9299',{n:20});b.cyl('z',mmL(l),mmS(s),mmL(z+r),mmL(z+r*1.4),r*.5*KM,'#5b636b',{n:12});}else{b.cyl('x',mmS(s),mmL(z),mmL(l-r*1.85),mmL(l-r*1.15),r*1.5*KM,'#8b9299',{n:20});b.cyl('z',mmL(l),mmS(s),mmL(z+r),mmL(z+r*1.4),r*.5*KM,'#5b636b',{n:12});}});
+/* 충전구: 왼쪽 뒤 후미등 앞. 뚜껑을 연 모습 */
+const portB=(b)=>{const s=3352,l=838,z=952;b.cyl('x',mmS(s),mmL(z),mmL(l-70),mmL(l),46*KM,'#4a4f56',{n:20});b.cyl('x',mmS(s),mmL(z),mmL(l),mmL(l+6),38*KM,'#2f3338',{n:20});b.pins('x',[[s-13,z+8],[s+13,z+8]].map(([a,h])=>[mmS(a),mmL(h)]),mmL(l+6),mmL(l+10),8.5*KM,'#d9b45a',{n:10});b.pins('x',[[s,z-10],[s-14,z-14],[s+14,z-14]].map(([a,h])=>[mmS(a),mmL(h)]),mmL(l+6),mmL(l+9),4*KM,'#d9b45a',{n:8});};
+/* 고전압 배선: 충전구 → 솟은 칸, 팩 밑 홈 → 앞 구동 장치와 압축기, 솟은 칸 → 뒤 구동 장치 */
+const hvB=(b,w)=>{const A=[[3352,770,950],[3230,660,940],[2890,634,808],[2610,630,696],[2486,618,540],[2420,570,470],[2330,470,476]],E=[[3352,770,926],[3230,636,916],[2890,612,790],[2606,608,676],[2476,604,520],[2410,548,452],[2330,450,456]];[E,A].forEach((q,i)=>gp(b,w==='P'?i*.25:0,b=>orgW(b,w==='P'?q.slice(0,5):w==='F'?q.slice(4):q,2.4)));if(w==='P')gp(b,.6,b=>bx(b,2446,2500,590,660,486,566,'#33373c'));
+ if(w==='P')return;for(const l of[-16,16])orgW(b,[[2300,l,330],[2300,l,186],[560,l,186],[420,l,220],[300,l+90,330]],2.2);orgW(b,[[2250,46,330],[2250,46,186],[540,46,186],[330,120,300],[120,280,420],[-20,240,560]],1.3);orgW(b,[[2430,60,420],[2520,70,430],[2620,90,470]],2.2);};
+/* 저전압 배선: 좌우 문턱을 따라 뒤로 가는 묶음과 앞쪽 고리, 제어 상자 셋 */
+const lvW=(b,o={})=>{for(const g of[-1,1]){if(o.cut&&g>0){b.wire([[-560,560,560],[-300,640,700],[0,600,868],[330,640,860],[560,690,700],[600,700,640]].map(([s,l,z])=>W(s,l,z)),1.7,'#3a3e43',{R:5});b.wire([[1480,716,372],[2280,716,380],[2560,640,700],[3200,600,820],[3480,560,760]].map(([s,l,z])=>W(s,l,z)),1.7,'#3a3e43',{R:5});}else b.wire([[-560,g*560,560],[-300,g*640,700],[0,g*600,868],[330,g*640,860],[560,g*690,700],[640,g*716,420],[1500,g*716,372],[2280,g*716,380],[2430,g*716,460],[2590,g*716,692],[2890,g*716,800],[3200,g*690,730],[3480,g*580,730]].map(([s,l,z])=>W(s,l,z)),1.7,'#3a3e43',{R:5});bx(b,600,690,g*560-60,g*560+60,560,690,'#4a4f56');}
+ b.wire([[620,-560,640],[610,-300,600],[610,300,600],[620,560,640]].map(([s,l,z])=>W(s,l,z)),1.7,'#3a3e43',{R:5});b.wire([[-560,-560,560],[-600,0,580],[-560,560,560]].map(([s,l,z])=>W(s,l,z)),1.4,'#3a3e43',{R:5});bx(b,120,230,-20,40,740,790,'#c6ccd1',{m:1});};
+/* 조립한 그림의 저전압 배선: 잘라 낸 왼쪽 문턱 둘레는 비운다 */
+const lvA=(b)=>{const w=(n,q)=>gp(b,n,b=>b.wire(q.map(([s,l,z])=>W(s,l,z)),1.7,'#3a3e43',{R:5}));w(-2,[[640,-716,420],[1500,-716,372],[2280,-716,380],[2560,-640,700],[3200,-600,820],[3480,-560,760]]);w(QF,[[-560,-560,560],[-300,-676,690],[-190,-676,800],[-130,-660,868],[130,-660,868],[330,-676,850],[560,-690,700]]);w(QF,[[-560,560,560],[-300,676,690],[-190,676,800],[-130,660,868],[130,660,868],[330,676,850],[560,690,700]]);w(QL,[[1480,716,372],[2280,716,380],[2430,716,460],[2590,716,692],[2890,716,800],[3200,690,730],[3480,580,730]]);gp(b,QF,b=>{b.wire([[-560,-560,560],[-600,0,580],[-560,560,560]].map(([s,l,z])=>W(s,l,z)),1.4,'#3a3e43',{R:5});bx(b,120,230,-20,40,740,790,'#c6ccd1',{m:1});});for(const g of[-1,1])gp(b,QC,b=>bx(b,600,690,g*560-60,g*560+60,560,690,'#4a4f56'));};
+/* ── 부품을 층에 붙인다 ──
+   gp: 앞뒤가 늘 정해진 무리(왼쪽 골조는 늘 앞, 오른쪽 외판은 늘 뒤)를 보는 방향으로 미리 떼어 놓는다. 화면의 자리는 그대로이고 서로 자르지 않아 도형이 준다
+   벌린 그림(ex)은 층끼리도 같은 방법으로 멀리 떼어 둔다 */
+const GP=400,gp=(b,n,f)=>b.move([n*GP,n*GP,n*GP],f),far=(li,f)=>b=>b.move([li*20000,li*20000,li*20000],f),put=(li,name,ex,asm)=>part(name,{ex:far(li,ex),asm:asm===undefined?ex:asm});
+const CUTS=[700,1470],both=(f)=>b=>{for(const g of[-1,1])gp(b,g,b=>f(b,g));},up=(z,f)=>b=>b.move([0,0,z],f);
+/* ① 배터리 팩: 덮개와 솟은 칸의 속을 위로 들어 올린다. 조립한 그림에서는 왼쪽 앞의 덮개를 걷어 셀을 보인다 */
+put(0,'하부 바닥판',packBase);
+put(0,'셀 모듈',b=>packMods(b),b=>packMods(b,{asm:1}));
+put(0,'냉각관',b=>packCool(b),b=>packCool(b,{asm:1}));
+put(0,'상부 덮개',up(66,b=>gp(b,1,b=>{packLid(b,{noBay:true});packBay(b,{lid:0});b.move([0,0,20],b=>bayLid(b));})),b=>packLid(b,{hole:1}));
+put(0,'전력 변환 장치',up(66,b=>gp(b,1,b=>packPcs(b,PZ+206))),null);
+put(0,'접촉기와 파이로 퓨즈',up(66,b=>gp(b,1,b=>packCont(b,PZ+206))),null);
+/* 조립한 그림의 무리를 뒤에서부터: 오른쪽 외판 -20~-11, 오른쪽 바퀴 -10, 오른쪽 골조 -9~-3, 바닥 아래와 뒤쪽 0, 실내 1~7(QC), 왼쪽 뒤 바퀴집 8(QL), 앞 공간 9(QF), 오른쪽 절반만 남긴 보닛과 유리 10~12, 왼쪽 골조 13~19, 왼쪽 바퀴 20
+   차례로 덮어 그려도 되는 까닭: 앞 공간은 격벽보다 앞, 실내는 바닥판보다 위, 왼쪽은 오른쪽보다 늘 앞이라 순서가 바뀌지 않는다 */
+const QC=6,QL=8,QF=9,fra=(b,g,n,o={})=>{gp(b,n,b=>tailB(b,g));frameS(b,g,{...o,lv:(k,f)=>gp(b,n+1+k,f)});};
+/* ② ③ 구동 장치: 벌린 그림은 2.5배 */
+const BIG=2.5,U2=duU([0,0,0],BIG,1),U3=duU([0,0,0],BIG,-1),A2=duU([0,mmS(2890),mmL(350)],1,1),A3=duU([0,mmS(0),mmL(350)],1,-1);
+put(1,'모터 하우징',b=>duHouse(b,U2,-330,{arc:[90,360]}),null);
+put(1,'고정자',b=>gp(b,1,b=>duStator(b,U2,-150,{arc:[90,360]})),null);
+put(1,'영구자석 회전자',b=>gp(b,2,b=>duRotor(b,U2,75)),null);
+put(1,'감속기',b=>{gp(b,3,b=>duGears(b,U2,310));gp(b,4,b=>{duCase(b,U2,440,{a0:58,a1:162,fl:[58,156]});duDiff(b,U2,440);duMount(b,U2,440);});},null);
+put(1,'탄화규소 인버터',b=>gp(b,5,b=>duInv(b,U2,560,{pins:true,cover:80})),null);
+put(2,'유도 회전자',b=>duRotorIM(b,U3,-330),null);
+put(2,'전륜 구동 장치 몸체',b=>{gp(b,1,b=>duHouse(b,U3,0,{solid:true}));gp(b,2,b=>{duCase(b,U3,0,{});duMount(b,U3);duHx(b,U3);});gp(b,3,b=>{duDiff(b,U3);duInv(b,U3,0,{flip:true});});},b=>gp(b,QF,b=>duAll(b,A3,{lite:2})));
+/* ④ 현가와 바퀴 */
+const wh=o=>(b,g)=>{wheel(b,0,g,o(g));wheel(b,2890,g,o(g));},fr=(F,R)=>b=>{gp(b,QF,F);R(b);};
+put(3,'서브프레임',b=>{subF(b);subR(b);},fr(subF,subR));
+put(3,'전륜 현가장치',both(suspF),b=>gp(b,QF,b=>{suspF(b,-1);suspF(b,1);}));put(3,'후륜 현가장치',both(suspR),b=>{suspR(b,-1);suspR(b,1);});
+put(3,'조향 기어',b=>gp(b,.5,steer),b=>gp(b,QF,steer));
+const brF=(b,g)=>{brake(b,0,g,177.5,0);shaft(b,0,g,210);},brR=(b,g)=>{brake(b,2890,g,167.5,24);shaft(b,2890,g,210);};
+put(3,'브레이크와 구동축',both((b,g)=>{brF(b,g);brR(b,g);}),fr(b=>{brF(b,-1);brF(b,1);},b=>{brR(b,-1);brR(b,1);}));
+put(3,'휠과 타이어',b=>{for(const g of[-1,1])gp(b,g*2,b=>wh(()=>({off:230}))(b,g));},b=>{gp(b,-10,b=>wh(()=>({lite:1}))(b,-1));gp(b,20,b=>wh(()=>({}))(b,1));});
+/* ⑤ 열관리: 벌린 그림은 2배 */
+const TC=W(0,0,560),gr=(n,f)=>b=>gp(b,n,b=>b.grow(2,TC,f)),inF1=f=>b=>gp(b,QF,f);
+put(4,'라디에이터와 팬',gr(1,radB),inF1(radB));put(4,'압축기',gr(0,compB),inF1(compB));put(4,'냉매 매니폴드',gr(0,b=>{thBeam(b);manB(b);}),inF1(b=>{thBeam(b);manB(b);}));put(4,'옥토밸브',gr(2,b=>b.move([27,0,3],octoV)),inF1(octoV));put(4,'냉각수 배관',gr(0,coolB),inF1(coolB));
+/* ⑥ 차체 */
+put(5,'바닥 패널과 가로대',floorB,b=>floorB(b,{half:1}));put(5,'후면 대형 주조품',castR,b=>{castR(b,{lite:1,w:'M'});gp(b,QL,b=>castR(b,{lite:1,w:'L'}));});put(5,'전면 골조',b=>{gp(b,-3,b=>frontB(b,'R'));frontB(b,'C');gp(b,19,b=>frontB(b,'L'));},b=>{gp(b,-3,b=>frontB(b,'R'));gp(b,QF,b=>frontB(b,'C'));gp(b,19,b=>frontB(b,'L'));});put(5,'전면·후면 범퍼 보',b=>{gp(b,2,b=>beamB(b,{front:1}));gp(b,-1,b=>beamB(b,{rear:1}));},b=>{gp(b,QF,b=>beamB(b,{front:1}));gp(b,-1,b=>beamB(b,{rear:1}));});
+put(5,'측면 골조',b=>{fra(b,-1,-9);gp(b,1,b=>bowsB(b));fra(b,1,13);},b=>{fra(b,-1,-9);gp(b,7,b=>bowsB(b));fra(b,1,13,{cut:CUTS});});
+/* ⑦ 전장: 장치만 2배, 배선은 제 길이 */
+put(6,'고전압 배선',b=>hvB(b),b=>{gp(b,QL+.5,b=>hvB(b,'P'));hvB(b,'F');});put(6,'저전압 배선과 제어 상자',b=>lvW(b),b=>lvA(b));
+put(6,'차량 컴퓨터',b=>b.grow(2,W(612,-372,687),compuB),null);put(6,'저전압 배터리',b=>b.move([-6,34,-8],b=>b.grow(2,W(156,133,850),lvB)),inF1(lvB));
+put(6,'카메라',b=>camB(b,3),b=>{gp(b,-11,b=>camB(b,1.6,c=>c[1]<-700));gp(b,7,b=>camB(b,1.6,c=>c[0]===1196));gp(b,13,b=>camB(b,1.6,c=>!c[1]));gp(b,21,b=>camB(b,1.6,c=>c[1]>700));});put(6,'충전구',b=>b.grow(2,W(3352,838,952),portB),b=>gp(b,21,portB));
+/* ⑧ 실내 */
+const inC=f=>b=>gp(b,QC,f);
+const st2=b=>{gp(b,2,b=>seatF(b,-368));gp(b,4,b=>seatF(b,368));},ds2=b=>{gp(b,3,consB);gp(b,6,dashB);};
+put(7,'전면 좌석',st2,st2);put(7,'후면 좌석',b=>gp(b,1,seatR),b=>gp(b,1,seatR));put(7,'대시보드와 중앙 화면',ds2,ds2);put(7,'조향 핸들',b=>gp(b,5,wheelS),b=>gp(b,5,wheelS));put(7,'실내 공조 상자',b=>gp(b,7,b=>b.move([0,0,-26],hvacB)),null);
+/* ⑨ 외판과 유리: 조립한 그림은 차의 오른쪽 절반만 남긴다 */
+const HF={h0:-1,h1:0,nh:4},HG={h0:-1,h1:0,nh:3},pull=(b,g,n,f)=>gp(b,n,b=>b.move([g*(g>0?30:26),0,0],f));
+/* 옆 외판의 차례: 왼쪽은 뒤에서 앞으로, 오른쪽은 모두 가운데보다 뒤 */
+const SKN=[['clad',-1],['quarter',0],['rail',1],['fender',2]],skinS=(b,g,n)=>SKN.forEach(([k,d])=>gp(b,n+d,b=>X[k](b,g)));
+put(8,'도어',b=>{for(const g of[-1,1]){const n=g>0?14:-20;pull(b,g,n,b=>X.door(b,g,doorR));pull(b,g,n+1,b=>X.door(b,g,doorF));if(g<0){pull(b,g,n+.5,b=>X.inner(b,g,1));pull(b,g,n+1.5,b=>X.inner(b,g,0));}pull(b,g,n+2,b=>X.handle(b,g));pull(b,g,n+4,b=>X.mirror(b,g));}},b=>{gp(b,-16,b=>X.door(b,-1,doorR));gp(b,-15,b=>X.door(b,-1,doorF));gp(b,-11,b=>X.mirror(b,-1));});
+put(8,'보닛과 펜더',b=>{X.hood(b);gp(b,-1,b=>X.cowl(b));skinS(b,-1,-12);skinS(b,1,9);},b=>{gp(b,11,b=>X.hood(b,HF));gp(b,10,b=>X.cowl(b,HF));skinS(b,-1,-19);});
+put(8,'유리',b=>{gp(b,-2,b=>X.glass(b,wind,8));gp(b,-3,b=>X.glass(b,roofG,8));gp(b,-4,b=>X.glass(b,gateG,5));for(const g of[-1,1])pull(b,g,g>0?17:-17,b=>X.trim(b,g));},b=>{gp(b,12,b=>X.glass(b,wind,8,HG));gp(b,11,b=>X.glass(b,roofG,8,HG));gp(b,10,b=>X.glass(b,gateG,5,HG));gp(b,-14,b=>X.trim(b,-1));});
+put(8,'범퍼',b=>{gp(b,1,b=>X.bumperF(b));gp(b,-6,b=>X.bumperR(b));},b=>{gp(b,12,b=>X.bumperF(b,{half:-1}));gp(b,-2,b=>X.bumperR(b,{half:-1}));});
+put(8,'테일게이트',b=>{gp(b,-5,b=>X.gate(b));gp(b,-14,b=>X.flank(b,-1));gp(b,7,b=>X.flank(b,1));},b=>{gp(b,10,b=>X.gate(b,{half:-1,top:1}));gp(b,-1,b=>X.gate(b,{half:-1,top:0}));gp(b,-17,b=>X.flank(b,-1));});
+put(8,'등화 장치',b=>{gp(b,-9,b=>X.lampF(b,-1));gp(b,-14,b=>X.lampR(b,-1));gp(b,8,b=>X.lampR(b,1));gp(b,13,b=>X.lampF(b,1));},b=>{gp(b,-12,b=>X.lampF(b,-1));gp(b,-17,b=>X.lampR(b,-1));});
+ground(mmL(-850),mmL(840),mmS(3640),mmS(-560),0);
+/* ══ 상세도 ══ 본 그림의 도구로 입체를 그린다. 그림의 한가운데를 바닥 그림자의 한가운데에 맞춘다
+   near: 차의 자리 c(mm: s,l,z)를 가운데로 k 배 · unit: 따로 정한 mm 좌표(x 오른쪽 아래, y 왼쪽 아래, z 위)를 k 배 */
+const near=(A,k,c,z0)=>{const o=W(...c),h=[A.W/2,A.D/2,0],T=(s,l,z)=>{const p=W(s,l,z);return[(p[0]-o[0])*k+h[0],(p[1]-o[1])*k+h[1],(p[2]-o[2])*k];};if(z0!=null)A.zmin=(z0-c[2])*KM*k;return{body:f=>A.body(b=>b.move(o.map((v,i)=>h[i]-v*k),b=>b.grow(k,[0,0,0],f))),q:(s,l,z)=>A.Q(...T(s,l,z))};};
+const unit=(A,k,z0,c=[0,0,0])=>{const h=[A.W/2-c[0]*k,A.D/2-c[1]*k,-c[2]*k];if(z0!=null)A.zmin=z0*k+h[2];return{body:f=>A.body(b=>b.move(h,b=>b.grow(k,[0,0,0],f))),q:(x,y,z)=>A.Q(x*k+h[0],y*k+h[1],z*k+h[2])};};
+const HOT='#e0341b',COOL='#4f86c4',AMB='#c98a2e',WAT='#8db4d8',CUTM='#dfe3e6';
+const NOS={stroke:'none'};
+/* 자른 면(y=0)에 그리는 도형: [ [x,z]… ] 를 차례로 덮어 그린다 */
+const face=(b,list,y0=0)=>list.forEach(([p,c,o],i)=>b.flats('y',y0+.05+i*.012,Array.isArray(p[0][0])?p:[p],c,{ec:INK,eo:.45,ew:.4,...(o||{})})),rcx=(x0,x1,z0,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
+const calls=(A,q,list)=>list.forEach(([p,n,t])=>A.call(q(...p),n,t));
+/* ── 현가: 오른쪽 바퀴를 차 안쪽에서 본다 ── */
+detail('susf',A=>{const N=near(A,4.4,[60,-620,470],-8),g=-1;
+ N.body(b=>{gp(b,-1,b=>wheel(b,0,g,{lite:1,n:36}));brake(b,0,g,177.5,0);CN=18;suspF(b,g);CN=8;shaft(b,0,g,210);
+  loft(b,g,[[-270,300,380,212,262],[-60,300,372,206,268],[180,330,404,206,268],[420,390,476,206,262]],'#7f878f');b.pins('z',[[mmL(-344),mmS(-262)],[mmL(-434),mmS(420)]],mmL(262),mmL(282),1.2,'#5b646d',{n:12});
+  /* 조향 랙의 끝과 타이로드 */
+  b.cyl('x',mmS(-150),mmL(292),mmL(-300),mmL(-200),mmL(34),'#a9b0b7',{n:18});rod(b,g,[-150,300,292],[-150,430,290],22,'#33373c');rod(b,g,[-150,430,290],[-128,716,286],10,'#c3c8cd');joint(b,g,[-128,720,286],20);
+  /* 충격탑 윗면: 쇼크 업소버가 매달리는 판 */
+  b.cyl('z',mmL(-561),mmS(3),mmL(826),mmL(842),mmL(74),'#c2c8ce',{n:24});b.pins('z',[0,120,240].map(a=>[mmL(-561)+mmL(56)*Math.cos(a*RD),mmS(3)+mmL(56)*Math.sin(a*RD)]),mmL(842),mmL(858),.5,'#5b646d',{n:8});});
+ A.call(N.q(104,-512,790),'상부 컨트롤 암','바퀴 위쪽을 잡아 세우는 A자 모양 팔');A.call(N.q(-48,-600,620),'코일 스프링','차의 무게를 받치며 충격을 흡수함');A.call(N.q(8,-588,470),'쇼크 업소버','출렁임을 기름의 저항으로 눌러 줌');A.call(N.q(18,-672,650),'너클','위아래 팔과 바퀴를 하나로 잇는 마디');A.call(N.q(0,-420,350),'구동축','감속기에서 나온 힘을 바퀴로 전함');A.call(N.q(12,-470,212),'하부 가로 링크','차가 돌 때 옆으로 미는 힘을 받아 냄');A.call(N.q(200,-580,216),'하부 경사 링크','앞뒤로 오는 충격을 비스듬히 받아 냄');A.call(N.q(-142,-560,289),'타이로드','조향 랙이 밀고 당겨 방향을 바꿈');A.call(N.q(-134,-262,304),'조향 기어','랙을 좌우로 움직여 타이로드를 밀어 줌');A.call(N.q(300,-392,266),'서브프레임','팔과 구동 장치를 차체에 고정함');A.call(N.q(-120,-795,270),'브레이크 디스크','캘리퍼가 양쪽에서 물면 바퀴가 섬');});
+detail('susr',A=>{const S=2890,N=near(A,4.4,[S,-620,470],-8),g=-1;
+ N.body(b=>{gp(b,-1,b=>wheel(b,S,g,{lite:1,n:36}));brake(b,S,g,167.5,24);CN=18;suspR(b,g);CN=8;shaft(b,S,g,210);
+  loft(b,g,[[S-330,400,470,268,326],[S-160,330,400,268,330],[S+90,300,372,266,330],[S+270,330,404,268,322]],'#7f878f');b.pins('z',[[mmL(-436),mmS(S-326)],[mmL(-368),mmS(S+268)]],mmL(326),mmL(346),1.3,'#3b4046',{n:12});});
+ A.call(N.q(S-72,-436,482),'상부 전면 링크','바퀴 위쪽을 앞에서 잡아 기울기를 지킴');A.call(N.q(S+58,-500,478),'상부 후면 링크','바퀴 위쪽을 뒤에서 잡아 기울기를 지킴');A.call(N.q(S-180,-540,254),'하부 전면 링크','가속과 제동 때 앞뒤로 당기는 힘을 받음');A.call(N.q(S-150,-568,365),'토 링크','길이를 맞춰 바퀴가 향하는 각도를 정함');A.call(N.q(S+34,-620,240),'하부 후면 링크','가장 큰 팔. 스프링을 얹어 무게를 받음');A.call(N.q(S+101,-389,383),'코일 스프링','쇼크 업소버와 떨어져 서서 무게를 받침');A.call(N.q(S+59,-590,700),'쇼크 업소버','아래 끝이 하부 후면 링크에 붙음');A.call(N.q(S-60,-352,330),'서브프레임','고무를 사이에 두고 차체에 붙음');A.call(N.q(S-120,-795,290),'브레이크 디스크','뒤 캘리퍼에는 주차 모터가 붙음');});
+/* ── 감속기: 하우징 앞 반쪽을 떼고 본 기어 줄 ── */
+detail('gear',A=>{const k=12.6,U=duU([A.W/2-20*.63,A.D/2-80*.63,0],k,1);A.zmin=-96;
+ A.body(b=>{b.prism('x',duP(U,gearOut(8)),U.X(-96),U.X(-86),DUC,{smooth:26,gl:.2});duCyl(b,U,MOT,-86,4,26,'#c9ced3',{n:24});duGears(b,U,0);duCyl(b,U,[0,0],74,150,15,'#d3d8dc',{n:20});duCyl(b,U,[0,0],150,170,40,'#3b4046',{n:20});});
+ const q=(a,p,h)=>A.Q(U.X(a),U.Y(p),U.Z(h));const arc=(m,r,a0,a1,a)=>range(9,i=>{const t=(a0+(a1-a0)*i/8)*RD;return q(a,m[0]+r*Math.cos(t),m[1]+r*Math.sin(t));});arrowP(A,arc(MOT,18,200,20,47),HOT,2.6);arrowP(A,arc(CNT,54,20,170,43),HOT,2.6);arrowP(A,arc([0,0],88,192,104,5),HOT,2.6);
+ A.call(q(47,MOT[0]+22,MOT[1]+6),'입력 기어','톱니 31개. 모터 축 끝에서 빠르게 돎');A.call(q(43,CNT[0]+34,CNT[1]-46),'중간축 대기어','톱니 81개. 2.61분의 1로 느려짐');A.call(q(-32,CNT[0]+9,CNT[1]+24),'중간축 소기어','톱니 24개. 대기어와 한 몸으로 돎');A.call(q(5,-62,72),'링 기어','톱니 83개. 또 3.46분의 1로 늦춤');A.call(q(44,-20,30),'차동 기어','좌우 바퀴의 회전 차이를 흡수함');A.call(q(112,0,0),'구동축','차축 중심에서 바퀴로 곧게 나감');A.call(q(-86,270,170),'감속기 하우징','알루미늄 주물. 기어와 기름을 함께 가둠');});
+/* ── 후륜 모터: 축에 직각으로 자른 면 ── */
+const slotQ=(i,r,t)=>{const a=(i*360/54+90)*RD+t;return[r*Math.cos(a),r*Math.sin(a)];};
+detail('motor',A=>{const k=.86,Y=p=>A.D/2-p*k,Z=h=>h*k,D=30*k,XF=A.W;A.zmin=-136*k;const F=(L)=>L.map(([p,h])=>[Y(p),Z(h)]),ring=(r,n,o=0)=>range(n,i=>{const t=(i/n*360+o)*RD;return[r*Math.cos(t),r*Math.sin(t)];});
+ A.body(b=>b.move([XF,0,0],b=>{const rv=(r0,r1,x0,x1,c,o={})=>b.rev('x',Y(0),0,[[x0,r0*k],[x1,r0*k],[x1,r1*k],[x0,r1*k]],c,{n:72,smooth:20,gl:.15,ins:'#6d747b',...o});rv(120,129,-D,0,'#c6ccd1');rv(75.65,120,-D,0,'#b4bac0',{nl:true});b.cyl('x',Y(0),0,-D,0,74.95*k,'#a9b0b7',{n:72,nl:true,gl:.1});
+  /* 바깥 둘레의 기름 길, 54개 홈 */
+  b.flats('x',.02,range(162,i=>{const t=i*360/162*RD,d=1.35/118.5;return F([[117,t-d],[120,t-d],[120,t+d],[117,t+d]].map(([r,a])=>[r*Math.cos(a),r*Math.sin(a)]));}),'#c9a23b',{});
+  b.flats('x',.02,range(54,i=>F([[77.4,-2.65],[95.7,-2.65],[95.7,2.65],[77.4,2.65]].map(([r,w])=>slotQ(i,r,w/r)))),'#e8e2d2',{});b.flats('x',.04,range(54,i=>F([[75.5,-1.3],[77.6,-1.3],[77.6,1.3],[75.5,1.3]].map(([r,w])=>slotQ(i,r,w/r)))),'#f4f5f5',{});
+  b.flats('x',.06,range(54).flatMap(i=>range(10,j=>{const r=78.4+j*1.72;return F([[r,-2.1],[r+1.36,-2.1],[r+1.36,2.1],[r,2.1]].map(([q,w])=>slotQ(i,q,w/q)));})),'#c4763f',{});
+  /* 회전자: 자석 열두 장, 렌즈 구멍 여섯, 속 빈 축 */
+  b.flats('x',.05,range(12,j=>F(vPocket(j>>1,j%2?1:-1).map(([p,h])=>[p-MOT[0],h-MOT[1]]))),'#2b2e32',{ec:'#e3e6e8',ew:.5,eo:.8});b.flats('x',.05,range(6,i=>F(range(12,j=>{const t=j/12*2*Math.PI,c=(i*60+30)*RD+Math.PI/2,r=47,x=7*Math.cos(t),y=2*Math.sin(t);return[r*Math.cos(c)-Math.sin(c)*x+Math.cos(c)*y,r*Math.sin(c)+Math.cos(c)*x+Math.sin(c)*y];}))),'#5b646d',{});
+  b.flats('x',.05,[F(ring(35,48))],'#8b9299',{ec:INK,eo:.5});b.flats('x',.07,[F(ring(22,40))],'#3b4046',{ec:INK,eo:.5});
+  b.lines([ring(75.3,90).concat([ring(75.3,90)[0]]).map(([p,h])=>[.1,Y(p),Z(h)])],1.1,.95,'#23262b');}));
+ const q=(r,t)=>A.Q(XF+.1,Y(r*Math.cos(t*RD)),Z(r*Math.sin(t*RD)));arrowP(A,range(9,i=>q(54,150-i*9)),HOT,2.6);
+ A.call(q(125,118),'모터 하우징','고정자를 잡고 기름을 가두는 알루미늄 통');A.call(q(107,140),'고정자 철심','얇은 강판을 쌓아 열로 새는 전기를 줄임');A.call(q(118.5,172),'냉각유로','철심 둘레를 따라 기름이 흐르며 식힘');A.call(q(87,213),'평각선 권선','홈마다 네모난 구리선을 10층으로 채움');A.call(q(75.3,276),'공극','0.7mm 틈. 회전자가 닿지 않고 돎');A.call(q(66.5,17),'영구자석','한 극에 두 장씩 V자. 모두 6극');A.call(q(62,60),'회전자 철심','자석을 품은 채 함께 도는 강판 묶음');A.call(q(28,330),'중공 회전축','속이 비어 냉각 기름이 그 안을 지남');});
+/* ── 후륜 모터: 축을 따라 자른 모습 ── */
+detail('oil',A=>{const k=12.2,U=duU([0,0,0],k,1),H=[A.W/2,A.D/2,0];A.zmin=-90;const AR=[90,360];
+ A.body(b=>{b.move([H[0],H[1]-U.Y(MOT[0]),-U.Z(MOT[1])],b=>{duRev(b,U,MOT,[[-150,24],[-150,130],[-140,136],[138,136],[138,122],[-128,122],[-128,24]],DUCL,{n:40,smooth:24,gl:.3,arc:AR,cut:'#dfe3e6',ins:'#9aa2aa'});duRev(b,U,MOT,[[-67,75.6],[67,75.6],[67,120],[-67,120]],LAM,{n:44,smooth:30,arc:AR,cut:'#a9afb5',ins:'#6d747b'});for(const[a0,a1]of[[-95,-67],[67,104]])duRev(b,U,MOT,[[a0,78],[a1,78],[a1,97],[a0,97]],CUW,{n:44,smooth:30,arc:AR,cut:CUL,ins:'#7d4a28'});
+   /* 회전자와 축도 한 귀퉁이를 잘라 자석과 기름 길을 보인다 */
+   duRev(b,U,MOT,[[-67,35],[67,35],[67,75],[-67,75]],'#a3a9af',{n:40,smooth:30,arc:AR,cut:'#c3c8cd',ins:'#8b9299'});duRev(b,U,MOT,[[-122,13],[100,13],[100,30],[74,35],[-74,35],[-122,24]],'#c9ced3',{n:30,smooth:30,arc:AR,cut:'#dfe3e6',ins:'#7d858d'});duCyl(b,U,MOT,100,150,19,'#aab1b8',{n:22});
+   const cut=(a0,a1,r0,r1,c)=>{b.flats('y',U.Y(MOT[0])+.03,[[[U.X(a0),U.Z(MOT[1]+r0)],[U.X(a1),U.Z(MOT[1]+r0)],[U.X(a1),U.Z(MOT[1]+r1)],[U.X(a0),U.Z(MOT[1]+r1)]]],c,{ec:INK,eo:.4});b.flats('z',U.Z(MOT[1])+.03,[[[U.X(a0),U.Y(MOT[0]+r0)],[U.X(a1),U.Y(MOT[0]+r0)],[U.X(a1),U.Y(MOT[0]+r1)],[U.X(a0),U.Y(MOT[0]+r1)]]],c,{ec:INK,eo:.4});};
+   for(let i=0;i<4;i++)cut(-66+i*33.5,-35+i*33.5,60,67,'#2b2e32');b.lines(range(20,i=>[-62+i*6.6]).map(([a])=>[[U.X(a),U.Y(MOT[0])+.05,U.Z(MOT[1]+77)],[U.X(a),U.Y(MOT[0])+.05,U.Z(MOT[1]+119)]]),.4,.35,'#23262b');});});
+ const M=(a,p,h)=>A.Q(H[0]+U.X(a),H[1]+p*U.k,h*U.k),oil=AMB;arrowP(A,[M(-175,0,6),M(-60,0,6),M(40,0,6)],oil,2.8);for(const[g,r]of[[-1,46],[1,54]])arrowP(A,[M(g*78,0,30),M(g*78,0,r),M(-g*70,0,r),M(-g*84,0,74)],oil,2.2);arrowP(A,[M(118,60,-84),M(118,60,-112)],oil,2.4);
+ A.call(M(-145,0,100),'모터 하우징','식히고 떨어진 기름을 바닥에 모음');A.call(M(20,0,108),'고정자 철심','규소강판을 134mm 길이로 쌓음');A.call(M(-82,0,88),'권선 머리','철심 밖의 구리에 기름을 직접 뿌려 식힘');A.call(M(-18,0,63.5),'영구자석','네 토막을 조금씩 비틀어 떨림을 줄임');A.call(M(-8,0,40),'회전자 철심','속의 구멍으로 기름이 지나며 열을 거둠');A.call(M(60,0,16.7),'중공 회전축','속이 비어 가운데로 기름이 들어옴');A.call(M(140,0,8),'스플라인','감속기의 입력 기어에 물리는 톱니');});
+/* ── 전륜 유도 회전자 ── */
+detail('im',A=>{const k=1.28,Y=p=>A.D/2-p*k,Z=h=>h*k,H=[A.W*.72,0,0];A.zmin=-98;const F=L=>L.map(([p,h])=>[Y(p),Z(h)]),W0=-128*k;
+ A.body(b=>b.move(H,b=>{/* 뒤쪽 고리와 축 */b.rev('x',Y(0),0,[[W0,46*k],[W0+18*k,46*k],[W0+18*k,75*k],[W0,75*k]],'#dfe3e6',{n:60,smooth:30,gl:.5});b.cyl('x',Y(0),0,W0-30*k,W0,24*k,'#c3c8cd',{n:26});b.cyl('x',Y(0),0,W0+18*k,0,75*k,'#a3a9af',{n:60,gl:.2,t:'#b4bac0'});
+  b.lines(range(70,i=>{const t=i*360/70*RD,d=6*RD;return[[W0+18*k,d],[-.1,0]].map(([x,e])=>[x,Y(75.3*Math.cos(t+e)),Z(75.3*Math.sin(t+e))]);}),1.1,.9,'#eceff1');
+  /* 자른 면: 물방울꼴 알루미늄 막대 70개 */
+  b.flats('x',.03,range(70,i=>{const t=i*360/70*RD,pt=(r,w)=>{const a=t+w/r;return[r*Math.cos(a),r*Math.sin(a)];};return F([pt(74.2,-.8),pt(74.2,.8),pt(71,2),pt(66,1.7),pt(58,.7),pt(58,-.7),pt(66,-1.7),pt(71,-2)]);}),'#eef1f3',{ec:INK,eo:.45,ew:.4});
+  b.flats('x',.03,[F(range(48,i=>{const t=i/48*2*Math.PI;return[35*Math.cos(t),35*Math.sin(t)];}))],'#8b9299',{ec:INK,eo:.5});b.flats('x',.05,[F(range(40,i=>{const t=i/40*2*Math.PI;return[21*Math.cos(t),21*Math.sin(t)];}))],'#3b4046',{ec:INK,eo:.5});
+  /* 앞쪽 고리는 떼어 앞으로 옮겨 그린다 */
+  b.rev('x',Y(0),0,[[46*k,46*k],[64*k,46*k],[64*k,75*k],[46*k,75*k]],'#dfe3e6',{n:60,smooth:30,gl:.5,arc:[90,360],cut:'#c3c8cd'});}));
+ const q=(x,r,t)=>A.Q(H[0]+x*k,Y(r*Math.cos(t*RD)),Z(r*Math.sin(t*RD)));arrowP(A,range(9,i=>q(.1,46,150-i*10)),HOT,2.6);
+ A.call(q(.2,68.4,107.6),'알루미늄 막대','둘레에 70개. 유도 전류가 흐름');A.call(q(64,62,250),'끝 고리','막대의 양 끝을 이어 한 바퀴로 만듦');A.call(q(.2,48,45),'회전자 철심','강판 묶음. 뒤 모터와 달리 자석이 없음');A.call(q(-70,75.3,118),'비스듬한 줄','막대를 비틀어 떨림을 줄임 (대표 배치)');A.call(q(.2,28,200),'회전축','감속기의 입력 기어로 힘을 전함');});
+/* ── 바퀴: 축을 지나는 면으로 위쪽 절반만 쐐기 꼴로 남긴다. x 는 바깥쪽, z 는 축에서 위로 ── */
+detail('wheel',A=>{const N=unit(A,.62,0,[0,-70,150]),AR=[90,146],u=r=>r<=120?r:r<=262?r+12*Math.min(1,(r-120)/90):r+12*Math.max(0,(340-r)/78),U=p=>p.map(([l,r])=>[l,u(r)]);A.zmin=-96;
+ const rv=(b,p,c,o={})=>b.rev('x',0,0,p,c,{arc:AR,cut:o.cut||c,ins:o.ins||'#7d858d',n:o.n||40,smooth:50,gl:o.gl==null?.1:o.gl});
+ const O=U([[-118,243],[-125,256],[-129,284],[-127,318],[-119,341],[-104,350],[-60,355],[0,356],[60,355],[104,350],[119,341],[127,318],[129,284],[125,256],[118,243]]),RIM=U([[-124,262],[-117,262],[-114,243],[-98,240],[-84,226],[70,222],[92,232],[108,240],[114,243],[118,262],[125,262],[124,236],[104,228],[88,214],[-88,216],[-104,232],[-120,238]]),SPK=U([[45,32],[45,80],[56,122],[60,190],[74,224],[104,229],[92,190],[80,120],[70,78],[66,32]]),inn=t=>O.map(([l,r],i)=>{const p=O[Math.max(0,i-1)],q=O[Math.min(14,i+1)],dx=q[0]-p[0],dy=q[1]-p[1],m=Math.hypot(dx,dy);return[l+dy/m*t(i),r-dx/m*t(i)];}),sd=(a,e)=>i=>i<4||i>10?a:e,lay=(t0,t1)=>[...inn(t0),...inn(t1).reverse()];
+ N.body(b=>{rv(b,lay(()=>0,sd(9,20)),'#3a3d42',{ins:'#2b2d31',gl:.05,n:48});b.lines(range(4,k=>range(9,i=>{const t=(90+i*7)*RD,l=-66+k*44;return[l,356.6*Math.cos(t),356.6*Math.sin(t)];})),2.2,.9,'#1d1f22');
+  rv(b,RIM,'#bfc6cc',{gl:.35,ins:'#9aa2a9'});});
+ N.body(b=>{rv(b,[[-23,104],[-23,177.5],[-15,177.5],[-15,104]],'#a9afb5',{gl:.4});rv(b,[[-6,104],[-6,177.5],[2,177.5],[2,104]],'#a9afb5',{gl:.4});});
+ N.body(b=>{rv(b,[[-46,0],[-46,34],[33,34],[33,70],[45,70],[45,0]],'#9aa1a8',{n:30});rv(b,[[38,70],[38,92],[-6,98],[-6,106],[4,106],[45,100],[45,70]],'#8b9299',{gl:.3});b.wire([[-190,0,17],[-120,0,17]],20,'#c3c8cd');rv(b,[[-124,0],[-124,42],[-76,42],[-58,26],[-46,24],[-46,0]],'#3b4046',{n:24});rv(b,[[-44,47],[-44,86],[-26,86],[-26,47]],'#7d858d',{n:30});});
+ N.body(b=>rv(b,SPK,'#b4bbc1',{gl:.35,ins:'#8b9299'}));
+ /* 자른 면을 재질마다 다시 칠한다 */
+ N.body(b=>face(b,[[lay(()=>0,sd(9,20)),'#4a4e53'],[lay(sd(5,10),sd(7,12)),'#b08a5a'],[lay(sd(7,12),sd(9,14)),'#8f6f48'],[lay(sd(7.6,14.4),sd(9,20)),'#2b2d31'],
+  [[[-102,341],[-60,346.4],[0,347.4],[60,346.4],[102,341],[102,338.6],[60,344],[0,345],[-60,344],[-102,338.6]],'#dfe3e6'],[[[-94,338.4],[-60,342.6],[0,343.6],[60,342.6],[94,338.4],[94,336],[60,340.2],[0,341.2],[-60,340.2],[-94,336]],'#b9c0c6'],
+  [RIM,'#e3e7ea'],[U([[-117,245],[-107,245],[-106,256],[-115,258]]),'#c9804c'],[U([[117,245],[107,245],[106,256],[115,258]]),'#c9804c'],[U([[-115,258],[-107,258],[-116,288]]),'#5d4a3a'],[U([[115,258],[107,258],[116,288]]),'#5d4a3a'],
+  [SPK,'#dce1e5'],
+  [rcx(-23,-15,104,177.5),'#d3d8dc'],[rcx(-6,2,104,177.5),'#d3d8dc'],[[[38,70],[38,92],[-6,98],[-6,106],[4,106],[45,100],[45,70]],'#c3c8cd'],
+  [[[-46,0],[-46,34],[33,34],[33,70],[45,70],[45,0]],'#b9bfc5'],[rcx(-44,24,34,38),'#8b9299'],[rcx(-44,24,47,51),'#8b9299'],[rcx(-44,-26,51,86),'#a4abb2'],[[[-124,0],[-124,42],[-76,42],[-58,26],[-46,24],[-46,0]],'#4a5057'],[rcx(-46,45,0,17),'#d9dee2']]));
+ N.body(b=>{for(const l of[-30,8])b.ball(l,2,42.5,5.6*.62*1.5,'#e3e6e8');});
+ calls(A,N.q,[[[20,-62,351],'트레드','길에 닿는 고무. 폭 255mm'],[[60,0,345.4],'강철 벨트','바닥에 닿는 면을 평평하게 눌러 줌'],[[-119,0,316],'카커스','비드에서 옆면까지 감싸는 섬유 뼈대'],[[111.5,0,262],'비드 와이어','타이어 테두리를 림에 단단히 조여 줌'],[[-40,0,231],'림','타이어를 끼우는 폭 9.5인치 테'],[[74,0,160],'스포크','가운데 허브와 바깥 림을 잇는 휠의 살'],[[-2,0,150],'브레이크 디스크','지름 355mm. 바퀴와 함께 돎'],[[8,0,42.5],'휠 베어링','볼 두 줄로 바퀴를 받쳐 매끄럽게 돌림'],[[-60,0,12],'구동축','모터의 힘을 톱니로 바퀴에 전하는 축']]);});
+/* ── 앞 브레이크: 피스톤 하나를 지나는 면으로 위쪽을 걷어 냈다. x 축 방향, y 는 바깥지름 쪽 ── */
+detail('brake',A=>{const N=unit(A,1.02,-150,[0,-20,-60]),R=150,rv=(b,p,c,o)=>b.rev('x',-R,0,p,c,{arc:[302,360],n:60,smooth:50,gl:.35,...o}),top=(b,z,list)=>list.forEach(([p,c,o],i)=>b.flats('z',z+i*.012,[p],c,{ec:INK,eo:.5,ew:.45,...(o||{})})),rt=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+ N.body(b=>{for(const[a,e]of[[-12.5,-4.5],[4.5,12.5]])rv(b,[[a,92],[e,92],[e,177.5],[a,177.5]],'#a9afb5',{cut:'#d6dbdf',ins:'#6d747b'});
+  for(let i=0;i<7;i++){const t=-(4+i*8)*RD;b.solid(f=>{const q=(x,r)=>[x,-R+r*Math.cos(t),r*Math.sin(t)];f([q(-4.5,97),q(4.5,97),q(4.5,174),q(-4.5,174)],[0,-Math.sin(t),Math.cos(t)],'#8b9299',{two:true});},true);}
+  for(const g of[-1,1]){const X=(a,e)=>g>0?[a,e]:[-e,-a];b.box(...X(12.5,22.5),-31,27,-46,0,'#75604f',{t:'#8a7260'});b.box(...X(22.5,27.5),-35,30,-50,0,'#8b9299',{t:'#c9ced3'});}
+  b.prism('z',[[-76,-40],[-28,-40],[-28,34],[28,34],[28,-40],[76,-40],[82,-30],[82,26],[74,40],[52,58],[-52,58],[-74,40],[-82,26],[-82,-30]],-46,0,'#6d757d',{t:'#b4bbc1',gl:.25,smooth:12});b.box(-22,22,58,62,-34,-10,'#8b9299');for(const g of[-1,1]){const X=(a,e)=>g>0?[a,e]:[-e,-a];b.box(...X(82,86),-24,22,-40,-8,'#7d858d');}});
+ N.body(b=>{top(b,.3,[-1,1].flatMap(g=>{const X=(a,e,y0,y1)=>rt(...(g>0?[a,e]:[-e,-a]),y0,y1),P=[[28,-20],[60,-20],[60,20],[28,20],[28,14],[52,14],[52,-14],[28,-14]].map(([x,y])=>[g*x,y]);return[[X(28,68,-20,20),'#e0a93a'],[P,'#eef1f3'],[X(28,52,-14,14),'#5b636b'],[X(38,42,20,24),'#23262b'],[X(38,42,-24,-20),'#23262b'],[X(30,33,20,23.5),'#23262b'],[X(30,33,-23.5,-20),'#23262b'],[X(60,63.4,20,44.4),'#e0a93a']];}).concat([[rt(-63.4,63.4,41,44.4),'#e0a93a']]));
+  b.cyl('z',0,68,-30,-16,6,'#c9a23b',{n:12});b.cyl('z',0,68,-16,-6,4,'#d9dee2',{n:10});});
+ const q=(x,y)=>N.q(x,y,.5);for(const g of[-1,1])arrowP(A,[q(g*47,0),q(g*15,0)],HOT,2.6);arrowP(A,[q(0,-84),q(0,-46),q(0,24)],COOL,2.4);
+ calls(A,(x,y,z)=>N.q(x,y,z),[[[-8.5,-40,.5],'브레이크 디스크','두께 25mm. 한 덩이로 부은 원판'],[[0,-66,.5],'통풍로','두 장 사이로 바람이 빠지며 열을 식힘'],[[17.5,-26,.5],'마찰 패드','디스크를 양쪽에서 눌러 문지르는 판'],[[25,24,.5],'패드 지지판','피스톤이 미는 힘을 고르게 나눔'],[[56,-17,.5],'피스톤','한쪽에 두 개씩 네 개. 패드를 눌러 줌'],[[64.5,8,.5],'브레이크액','페달을 밟으면 눌려 피스톤을 밀어냄'],[[40,22,.5],'고무 밀봉','피스톤 둘레에서 액이 새지 않게 막음'],[[-75,2,.5],'캘리퍼','디스크를 걸쳐 물고 피스톤을 담은 몸통']]);});
+/* ── 팩과 문턱: 차를 가로로 잘라 왼쪽을 앞에서 본다. x 는 가운데에서 왼쪽으로, z 는 땅에서 위로 ── */
+detail('pack',A=>{const k=.52,X0=346,N=unit(A,k,150,[640,-96,268]),D=-190,bk=(b,x0,x1,z0,z1,c,o)=>b.box(x0,x1,D,0,z0,z1,c,o),LID=[[X0,284],[650,284],[674,184],[737,184],[737,177],[668,177],[645,277],[X0,277]],SILL=[[690,186],[690,193],[752,193],[752,352],[862,352],[872,330],[872,190],[858,172],[752,172],[752,186]];
+ N.body(b=>{bk(b,X0,735,166,176,'#a9b0b7');bk(b,351,643,178,264,'#d3d8d6');b.prism('y',LID,D,0,'#b9bfc5',{smooth:4});bk(b,470,500,285,293,'#ece3cb');bk(b,X0,752,293,302,'#c6ccd1');
+  /* 바닥 가로대: 속이 빈 갓 꼴. 자른 면이 가운데를 지난다 */b.prism('x',[[-150,302],[-138,374],[0,374],[0,302]],X0,752,'#8b98a4',{gl:.2});b.pins('z',[[440,-70],[600,-70]],374,379,7,'#5b646d',{n:12});
+  b.cyl('y',699,232,D,0,15,'#3a3e43',{n:24});});
+ N.body(b=>{/* 문턱: 초고장력강 상자와 속의 세 칸. 바깥은 검은 플라스틱 몰딩 */b.prism('y',SILL,D,0,'#7d8a96',{gl:.2});b.prism('y',[[876,360],[884,360],[934,300],[938,190],[916,160],[800,158],[800,166],[910,168],[928,196],[924,296]],D,0,'#2f3338',{gl:.1});b.box(756,870,D,0,352,362,'#3a3e43');});
+ const C=range(14,i=>rcx(352+i*20.7,372+i*20.7,192,262)),RB=range(7,i=>rcx(370.6+i*41.4,374.2+i*41.4,198,260));
+ N.body(b=>face(b,[[rcx(351,643,178,196),'#6fb0b2'],[C,'#dfe3e6'],[C.map(q=>rcx(q[0][0]+1.8,q[0][0]+18.2,200,258)),'#5b636b',{eo:.2}],[C.map(q=>rcx(q[0][0]+7,q[0][0]+13,192,197)),'#c9a552'],[RB,'#4f9ac0'],[rcx(351,643,184,187),'#eef1f3'],
+  [LID,'#e3e7ea'],[rcx(X0,735,166,176),'#c9ced3'],[rcx(470,500,285,293),'#f4ecd6'],[rcx(X0,752,293,302),'#dfe3e6'],[rcx(X0,752,302,371),'#59636d'],[rcx(X0,752,371,374),'#aebac5'],
+  [SILL,'#aebac5'],[[rcx(760,864,182,232),rcx(760,864,238,286),rcx(760,862,292,342)],'#59636d'],[[[701,156],[721,156],[721,164],[716,164],[716,206],[706,206],[706,164],[701,164]],'#5b646d'],[rcx(756,870,352,362),'#4a4e53'],
+  [ringUV(699,232,15,24),'#4a4e53'],[ringUV(699,232,10.5,22),'#3f9a86']]));
+ arrowP(A,[N.q(1010,0,262),N.q(948,0,262)],HOT,3);arrowP(A,[N.q(742,.3,338),N.q(640,.3,338),N.q(530,.3,338)],HOT,2.6);
+ calls(A,N.q,[[[434.8,0,235],'2170 셀','모듈 폭에 14줄. 양극 쪽이 아래'],[[496,0,246],'냉각관','셀 옆면에 붙은 납작한 관. 일곱 줄'],[[600,0,190.5],'포팅재 (메움 고무)','셀 아래쪽을 메워 열 번짐을 늦추는 고무'],[[400,0,171],'하부 바닥판','돌과 물을 막아 셀을 지키는 알루미늄 판'],[[560,0,281],'상부 덮개','쟁반을 엎은 꼴로 위와 옆을 함께 덮음'],[[520,-60,374],'바닥 가로대','옆 충돌의 힘을 반대쪽으로 넘김'],[[699,0,232],'냉각수 배관','팩을 지나 뒤 구동 장치로 가는 물길'],[[812,0,262],'문턱 보강재','세 칸짜리 상자로 배터리를 지킴'],[[866,0,210],'문턱','옆에서 부딪힐 때 버티는 초고장력강 보'],[[711,0,180],'고정 볼트','좌우 날개에 여덟 개씩. 차체에 매닮'],[[936,-120,245],'문턱 몰딩','차 바깥에서 문턱을 덮는 검은 판']]);});
+/* ── 2170 셀: 세로로 잘랐다. 머리(양극)가 아래. 오른쪽은 말린 띠를 펼쳐 층의 두께 비율대로 쌓은 것 ── */
+detail('cell',A=>{const N=unit(A,2.75,-6,[14,0,32]),AR=[90,360];
+ N.body(b=>{b.rev('z',0,0,[[5.6,9.9],[4.6,9.2],[3.6,10.2],[3.6,10.9],[5,10.9],[6.4,10.5],[70,10.5],[70,0],[69.4,0],[69.4,9.9]],'#c9ced3',{arc:AR,n:44,smooth:36,gl:.6,cut:'#eef1f3',ins:'#8b9299'});
+  b.rev('z',0,0,[[6.6,1.9],[6.6,9.7],[68.6,9.7],[68.6,1.9]],'#4a4f56',{arc:AR,n:40,smooth:30,cut:'#5b636b',ins:'#c3c8cd'});b.rev('z',0,0,[[5.4,0],[5.4,9.2],[6.2,9.2],[6.2,0]],'#f0e6cc',{arc:AR,n:36,cut:'#f0e6cc'});
+  b.rev('z',0,0,[[1,0],[1,9.4],[2,9.4],[2,6.4],[3.4,5.6],[3.4,0]],'#d9b45a',{arc:AR,n:36,cut:'#e6c676',gl:.5});b.rev('z',0,0,[[-1.4,0],[-1.4,5.2],[1,6.2],[1,0]],'#e3c26c',{arc:AR,n:32,cut:'#ecd08a',gl:.5});b.rev('z',0,0,[[.4,9.4],[.4,10.4],[3.6,10.4],[3.6,8.4],[2.2,8.4],[2.2,9.4]],'#33527a',{arc:AR,n:40,cut:'#4f78ab'});
+  /* 말린 층: 여덟 바퀴로 줄여 그린다 */
+  const T=[];for(let i=0;i<8;i++){const r=2.1+i*.95;T.push([r,r+.3,'#c9804c'],[r+.3,r+.42,'#f4f5f5'],[r+.42,r+.8,'#8f98c0'],[r+.8,r+.95,'#f4f5f5']);}for(const c of['#c9804c','#f4f5f5','#8f98c0']){const L=T.filter(t=>t[2]===c);b.flats('y',.04,L.flatMap(([r0,r1])=>[rcx(r0,r1,6.8,68.4)]),c,{});b.flats('x',.04,L.map(([r0,r1])=>rcx(r0,r1,6.8,68.4)),c,{});}
+  b.wire([[0,.3,5.6],[2,.5,6.2],[4.2,.6,7.4],[4.2,.6,26]],.55,'#dfe3e6');b.wire([[9.8,.5,50],[9.9,.5,69],[3,.5,69.2]],.55,'#c9804c');});
+ /* 펼친 층: 1µm = .075mm */
+ const L=[[8,'#c9804c','c'],[85,'#3d4248','a'],[12,'#f0f2f2','s'],[65,'#8f98c0','k'],[15,'#cfd3d8','l'],[65,'#8f98c0','k'],[12,'#f0f2f2','s'],[85,'#3d4248','a']],Z=[];let z=8;L.forEach(([t])=>{const h=Math.max(1.1,t*.115);Z.push([z,z+h]);z+=h;});
+ N.body(b=>L.forEach(([,c],i)=>b.box(26,52-i*2.3,-9,11-i*1.6,Z[i][0],Z[i][1],c,{g:0,e:[true,true,true,true]})));
+ const y=i=>11-i*1.6,m=i=>(Z[i][0]+Z[i][1])/2,x=i=>52-i*2.3;
+ calls(A,N.q,[[[9.5,-4.4,52],'강철 캔','니켈 도금 강판. 캔 전체가 음극임'],[[5.2,0,46],'권취 전극 (젤리롤)','네 겹 띠를 감아 넣음. 실제 23바퀴쯤'],[[9.9,0,2],'개스킷','양극 머리와 캔이 닿지 않게 떼어 놓음'],[[4,0,-.4],'양극 머리','아래쪽을 봄. 압력을 빼는 밸브가 있음'],[[4.2,0,16],'양극 탭','전극과 머리를 잇는 알루미늄 띠'],[[x(0),4,m(0)],'구리박','두께 8µm. 음극의 전기를 모음'],[[x(1),2,m(1)],'음극 코팅','흑연과 산화규소. 한 면에 85µm'],[[x(2),0,m(2)],'분리막','두 극을 떼어 놓는 얇은 막. 12µm'],[[x(3),-1,m(3)],'양극 코팅','니켈이 많은 삼원계. 65µm'],[[x(4),-2,m(4)],'알루미늄박','두께 15µm. 양극의 전기를 모음']]);});
+/* ── 셀과 냉각관: 모듈을 가로로 잘랐다. x 는 차의 좌우, y 는 앞뒤 ── */
+detail('cool',A=>{const N=unit(A,2.05,-22,[43,-34,30]),X=[10.5,32.4,54.3,76.2],P=21.3,rib=(xc,t)=>{const w=j=>xc+1.9*Math.cos(j*Math.PI/4),n=14,a=range(n+1,j=>[w(j)-t,-j*P/8]),e=range(n+1,j=>[w(j)+t,-j*P/8]);return[...a,...e.reverse()];};
+ N.body(b=>{b.box(-3,90,-72,0,-20,-15,'#a9b0b7');b.box(-3,90,-72,0,-2,1,'#d9dee2');b.box(-3,90,-72,0,1,20,'#6fb0b2',{t:'#83c0c1'});});
+ N.body(b=>{X.forEach((x,i)=>{for(let j=2;j>=0;j--){const y=i%2?-P*(j+.5):-P*j;if(y<-66)continue;if(!i%2&&!j||(i%2===0&&j===0)){b.rev('z',x,0,[[20,0],[20,10.4],[75,10.4],[75,0]],'#c3c9cf',{arc:[180,360],n:36,gl:.55,cut:'#eef1f3',nl:true});}else b.cyl('z',x,y,20,75,10.4,'#c3c9cf',{n:28,gl:.55,t:'#dfe3e6'});}});
+  for(const xc of[21.45,65.25])b.prism('z',rib(xc,1.5),20,70,'#8fb4c6',{gl:.4,smooth:50});});
+ const half=[X[0],X[2]];N.body(b=>{face(b,[[[rcx(-3,90,-20,-15)],'#c9ced3'],[[rcx(-3,90,-15,-2)],'#33373c'],[[rcx(-3,90,1,20)],'#7cbcbd'],[half.map(x=>rcx(x-10.4,x+10.4,5,75)),'#eef1f3'],[half.flatMap(x=>range(6,i=>rcx(x-9.3+i*3.2,x-7.6+i*3.2,11,73))),'#3d4248',{eo:.15}],[half.flatMap(x=>range(6,i=>rcx(x-7.6+i*3.2,x-6.5+i*3.2,11,73))),'#8f98c0',{eo:.15}],[half.map(x=>rcx(x-5,x+5,3.6,6)),'#e3c26c'],[[rcx(-3,6,-2,1),rcx(15,49.8,-2,1),rcx(58.8,90,-2,1)],'#f4f6f7'],
+   [[21.45,65.25].map(x=>rcx(x+1.9-1.5,x+1.9+1.5,14,70)),'#dfe8ed'],[[21.45,65.25].flatMap(x=>range(24,i=>rcx(x+1.9-1,x+1.9+1,15.2+i*2.28,17+i*2.28))),'#4f9ac0',{eo:.2}]]);
+  for(const x of half){b.wire([[x,.6,3.8],[x+1.6,.6,-3.4],[x+5.4,.6,-1.4]],.34,'#dfe3e6');b.wire([[x-9.8,.6,5.4],[x-9,.6,-3.6],[x-5.6,.6,-1.4]],.34,'#dfe3e6');}});
+ for(const xc of[21.45,65.25])arrowP(A,[N.q(xc,-58,71),N.q(xc,-30,71),N.q(xc,-6,71)],'#2f78b5',2.6);for(const[a,e]of[[X[0]+3,19],[X[2]+3,62.6]])arrowP(A,[N.q(a,.6,46),N.q(e,.6,46)],HOT,2.6);
+ calls(A,N.q,[[[32.4,-10.6,75],'2170 셀','양극 머리를 아래로 두고 촘촘히 세움'],[[24.2,-3,58],'냉각관','두께 3mm쯤인 물결 모양 알루미늄 관'],[[66.7,0,42],'냉각관 내부 칸','냉각수가 25칸 안팎으로 나뉘어 흐름'],[[33,0,11],'포팅재 (메움 고무)','셀 아래를 메워 옆으로 번지는 열을 늦춤'],[[82,0,-.5],'집전판','구멍 뚫린 알루미늄 판. 셀을 서로 이음'],[[58.4,0,-2.6],'본딩 와이어','셀마다 두 가닥. 퓨즈 노릇도 함'],[[24,0,-17.5],'하부 바닥판','팩의 밑면을 이루는 알루미늄 판'],[[54.3,0,30],'권취 전극 (젤리롤)','얇은 띠를 두루마리처럼 감아 넣음']]);});
+/* ── 뒤쪽 솟은 칸: 덮개를 들고 벽을 낮춰 속을 보인다. 자리는 사진에서 읽은 것 ── */
+detail('bay',A=>{const N=near(A,3.5,[2240,0,300],PZ+96),z=PZ+118;
+ N.body(b=>{exZ(b,bayO(-26),PZ+96,PZ+110,LIDD,{smooth:40});b.prism('z',bayO(0).map(([s,l])=>[mmL(l),mmS(s)]),mmL(PZ+110),mmL(PZ+150),'#a3aab1',{holes:[bayO(12).map(([s,l])=>[mmL(l),mmS(s)])],smooth:40});exZ(b,bayO(12),PZ+110,z,'#5f676f',{smooth:40});b.lines([...range(24,i=>[W(2041,-560+i*48.7,PZ+113),W(2041,-560+i*48.7,PZ+148)]),...range(6,i=>[W(2100+i*48,603,PZ+113),W(2100+i*48,603,PZ+148)])],.8,.5,'#4a5057');
+  packPcs(b,z);packCont(b,z);for(const l of[-236,-90,60,210,330])b.pins('z',[[mmL(l),mmS(2392)]],mmL(z),mmL(z+14),.7,'#8b9299',{n:8});
+  /* 버스바: 접촉기에서 모듈과 충전구로 */bx(b,2150,2290,300,386,z+2,z+6,'#c98a5c');bx(b,2150,2290,-306,-254,z+2,z+6,'#c98a5c');exZ(b,rnd([[2170,470],[2170,560],[2290,560],[2290,470]],14),z+52,z+58,'#c98a5c',{smooth:40});b.pins('z',[2196,2262].map(s=>[mmL(528),mmS(s)]),mmL(z+58),mmL(z+70),.9,'#d5dade',{n:8});});
+ N.body(b=>b.move([0,0,mmL(330)],b=>bayLid(b)));
+ calls(A,N.q,[[[2300,300,z+72],'전력 변환 장치','교류를 직류로, 고전압을 16V로 바꿈'],[[2240,20,z+94],'제어 회로판','접촉기를 움직이고 셀의 상태를 감시함'],[[2220,-360,z+56],'음극 접촉기','팩의 음극을 차와 잇고 끊는 큰 스위치'],[[2220,425,z+67],'양극 접촉기','양극 쪽을 따로 잇고 끊는 둘째 스위치'],[[2076,-350,z+44],'파이로 퓨즈','에어백이 터질 때 화약으로 회로를 끊음'],[[2220,-485,z+60],'주황 절연 덮개','만지면 위험한 고전압 단자를 가려 줌'],[[2092,299,z+33],'냉각수 연결구','전기를 변환할 때 나는 열을 물로 식힘'],[[2230,545,z+58],'충전구 연결판','급속 충전 전기가 들어오는 자리'],[[2170,-200,PZ+640],'칸 덮개','볼트 18개로 닫고 정비할 때 여는 뚜껑'],[[2041,300,PZ+130],'솟은 칸의 벽','팩 위로 솟아 뒷좌석 방석 밑에 들어감']]);});
+/* ── 접촉기와 파이로 퓨즈: 속 구조는 이런 부품의 대표 배치 ── */
+detail('cont',A=>{const N=unit(A,1.05,-8,[104,-20,56]),half=(b,p,c,o={})=>b.rev('z',o.x||46,0,p,c,{arc:[180,360],n:36,smooth:40,...o});
+ N.body(b=>{b.box(0,92,-42,0,0,122,'#c3cf9a',{gl:.2});b.box(-6,98,-46,0,-6,0,'#8b9299');b.box(116,212,-42,0,30,104,'#44494f');b.box(110,218,-46,0,24,30,'#8b9299');
+  b.box(-26,30,-30,-6,122,129,'#c98a5c');b.box(62,118,-30,-6,122,129,'#c98a5c');for(const x of[26,66]){b.cyl('z',x,-18,129,137,7,'#d5dade',{n:6});b.cyl('z',x,-18,137,143,3.6,'#9aa1a8',{n:12});}
+  b.box(98,116,-26,-10,60,67,'#c98a5c');b.box(212,232,-26,-10,60,67,'#c98a5c');b.cyl('z',164,-20,104,122,10,'#d9b45a',{n:20});b.cyl('z',164,-20,122,132,7,'#33373c',{n:16});b.wire([[164,-20,132],[166,-20,140],[178,-20,143],[196,-20,138]],2,'#c9a23b',{R:4});});
+ N.body(b=>{face(b,[[rcx(0,92,0,122),'#d6dfb4'],[rcx(5,87,5,117),'#4a5057'],[rcx(8,84,72,112),'#e9e3d3'],[rcx(12,80,76,109),'#5b636b'],
+   [rcx(12,80,8,14),'#9aa1a8'],[rcx(12,18,14,62),'#9aa1a8'],[rcx(74,80,14,62),'#9aa1a8'],[rcx(12,80,62,68),'#9aa1a8'],
+   [[rcx(20,34,16,60),rcx(58,72,16,60)],'#a9622f'],[range(7,j=>range(3,i=>rcx(21.4+i*4.2,24.6+i*4.2,18+j*6,22.4+j*6))).flat().concat(range(7,j=>range(3,i=>rcx(59.4+i*4.2,62.6+i*4.2,18+j*6,22.4+j*6))).flat()),'#d98f58',{eo:.2}],
+   [rcx(38,54,14,26),'#7d858d'],[rcx(38,54,34,60),'#c3c8cd'],[rcx(44,48,60,92),'#d9dee2'],[rcx(24,68,86,92),'#c9804c'],[[rcx(24,32,92,94),rcx(60,68,92,94)],'#e3e6e8'],
+   [[rcx(22,32,99,117),rcx(60,70,99,117)],'#c9804c'],[[rcx(22,32,97,99),rcx(60,70,97,99)],'#e3e6e8']]);
+  b.wire(range(17,i=>[46+(i%2?6:-6),.7,26+i*.5]),1,'#e3c26c');
+  face(b,[[rcx(116,212,30,104),'#5b636b'],[rcx(122,206,36,60),'#23262b'],[[[146,67],[182,67],[182,98],[146,98]],'#23262b'],[[[148,76],[180,76],[180,92],[148,92]],'#e9e3d3'],[[[156,68],[172,68],[176,76],[152,76]],'#e9e3d3'],[rcx(116,212,60,67),'#d98f58'],[[rcx(154,158,60,62.4),rcx(170,174,60,62.4),rcx(154,158,64.8,67),rcx(170,174,64.8,67)],'#23262b'],[rcx(157,171,96,104),'#d9b45a'],[rcx(160,168,90,96),HOT]]);});
+ arrowP(A,[N.q(46,1,104),N.q(46,1,112)],HOT,2.2);arrowP(A,[N.q(164,1,56),N.q(164,1,42)],HOT,2.6);
+ calls(A,N.q,[[[65,0,108],'고정 단자','전류가 드나드는 굵은 구리 기둥'],[[56,0,89],'가동 접점','밑에서 올라와 닿으며 두 단자를 이어 줌'],[[27,0,40],'코일','저전압 전류가 흐르면 전자석이 됨'],[[47.5,0,49.4],'가동 철심','전자석에 끌려 올라가 접점을 밀어 올림'],[[44,0,30],'복귀 스프링','코일 전류가 끊기면 접점을 떼어 냄'],[[164,0,100],'점화기','충돌 신호를 받아 화약을 터뜨림'],[[164,0,82],'절단 칼','화약 가스에 밀려 아래로 꽂히는 칼날'],[[192,0,63.5],'잘리는 구리판','팩의 모든 전기가 지남. 사고 때 끊김']]);});
+/* ── 탄화규소 인버터: 모듈 둘을 지나 자른 면. 얇은 층은 두껍게 과장 ── */
+detail('inv',A=>{const N=unit(A,1,-2,[102,-32,60]),D=-64,W0=204,bk=(b,z0,z1,c,o)=>b.box(0,W0,D,0,z0,z1,c,o),M=[[10,96],[108,194]];
+ N.body(b=>{bk(b,0,6,'#a9b0b7');bk(b,6,46,'#8db4d8');bk(b,46,58,'#c6ccd1');});
+ N.body(b=>{for(const[a,e]of M){b.box(a,e,D+6,0,58,62,'#d9dee2');b.box(a,e,D+6,0,62,106,'#33363c');}b.box(4,200,D+14,-4,109,113,'#c9804c');b.box(4,200,D+14,-4,113,116,'#e9dcb0');b.box(4,200,D+14,-4,116,120,'#d98f58');for(const[a]of M)for(const i of[0,1,2])b.box(a+14+i*8,a+17+i*8,D+8,D+11,106,140,'#d9b45a');
+  b.box(-4,208,D-2,-22,138,142,'#2f7550');for(const x of[20,64,120,164])b.box(x,x+18,D+10,D+22,142,147,'#33353a');for(let i=0;i<7;i++)b.cap(34+i*25,-32,142,7,4,3);b.dots('z',142,range(26,i=>[6+i*7.6,-26]),1.5,'#dcb24a');});
+ const P=(x0,x1,z0,z1)=>rcx(x0,x1,z0,z1);N.body(b=>face(b,[[P(0,W0,0,6),'#c9ced3'],[P(0,W0,6,46),'#9cc3e3'],[range(17,i=>P(6+i*12,11+i*12,12,46)),'#dfe3e6'],[P(0,W0,46,58),'#dfe3e6'],...M.flatMap(([a,e])=>{const c=(a+e)/2,w=e-a;return[[P(a,e,58,60),'#f4f6f7'],[P(a,e,60,106),'#3a3d43'],[P(a+4,e-4,60,68),'#d98f58'],[P(a+2,e-2,68,73),'#eef0ee'],[P(a+4,e-4,73,81),'#d98f58'],[[P(a+13,a+39,81,82.6),P(a+47,a+73,81,82.6)],'#f4f6f7'],[[P(a+13,a+39,82.6,86.4),P(a+47,a+73,82.6,86.4)],'#6f86b8'],[[P(a+15,a+37,86.4,88),P(a+49,a+71,86.4,88)],'#aeb4ba'],[[[a+13,88],[a+73,88],[a+73,92],[a+13,92]],'#c9804c'],[[[a+69,92],[a+73,92],[a+73,109],[a+69,109]],'#c9804c']];})]));
+ for(const[a]of M)for(const x of[a+26,a+60])arrowP(A,[N.q(x,.5,79),N.q(x,.5,52)],HOT,2.4);arrowP(A,[N.q(-26,0,26),N.q(2,0,26)],'#2f78b5',2.8);
+ calls(A,N.q,[[[150,-30,142],'제어 회로판','스위치마다 켜고 끄는 신호를 보내는 판'],[[186,-4,118],'직류 버스바','배터리 전기가 들어오는 겹친 구리판'],[[60,0,90],'구리 다리','칩 윗면에서 나온 전류를 바깥으로 나름'],[[36,0,84.5],'탄화규소 칩','모듈마다 둘. 두께 0.1mm 안팎'],[[132,0,81.8],'은 소결층','은가루를 눌러 구워 칩을 단단히 붙임'],[[178,0,70.5],'질화규소 절연판','전기는 막고 열은 아래로 보내는 세라믹'],[[150,0,64],'구리판','칩에서 온 열을 옆으로 넓게 퍼뜨림'],[[88,0,98],'검은 수지','칩과 구리 다리를 감싸 굳힌 절연 수지'],[[104.5,0,34],'방열핀','높이 16mm. 바늘밭처럼 촘촘함'],[[196,0,26],'냉각수','핀 사이를 지나며 칩의 열을 가져감']]);});
+/* ── 열 순환: 겨울에 바깥 공기의 열을 실내로 퍼 올리는 때. 붉은 관 뜨거운 냉매, 푸른 관 찬 냉매, 초록 관 냉각수 ── */
+detail('heat',A=>{const N=unit(A,1,-4,[116,100,30]),RH='#d2503a',RC='#4f86c4',CW='#3f9a86',w=4.6,p=(b,q,c)=>b.wire(q,w,c,{R:7});
+ N.body(b=>{/* 라디에이터와 팬 */b.box(4,84,170,180,0,62,'#8d959d');b.box(2,86,168,182,60,66,'#5a6168');b.lines([...range(15,i=>[[8+i*5.2,180.2,3],[8+i*5.2,180.2,58]]),...range(8,i=>[[6,180.2,6+i*7],[82,180.2,6+i*7]])],.6,.5,'#e3e6e8');b.box(10,78,160,168,4,58,'#3c4147');
+  /* 배터리와 구동 장치 */b.box(150,236,164,206,0,9,'#a9b0b7');b.field('pin',range(60,i=>[156+(i%12)*6.8,170+Math.floor(i/12)*7.4]),{z0:9,z1:19,r:2.3,c:'#b3bac2',t:'#dfe3e6'});b.cyl('x',194,16,104,128,14,'#c6ccd1',{n:26,gl:.4});b.cyl('x',194,16,128,136,17,'#9aa1a8',{n:26});b.cyl('x',194,16,136,141,11,'#5b646d',{n:20});
+  /* 옥토밸브 */b.box(108,146,136,154,0,24,'#33373c');b.cyl('x',145,12,146,158,8,'#8fb8a4',{n:20});for(let i=0;i<4;i++)for(const z of[4,14])b.rect('y',154,111+i*9,117+i*9,z,z+6,'#6fb0a2',{ec:'#cfe3dc',eo:.7});
+  /* 냉매 매니폴드의 판과 실내 공조 상자 */b.box(100,236,40,124,-3,0,'#c6ccd1',{m:1});b.box(106,200,-12,-4,0,74,'#5b636b');b.box(106,112,-4,22,0,74,'#5b636b');b.box(194,200,-4,22,0,74,'#5b636b');b.box(106,200,-12,22,74,79,'#5b636b');
+  /* 칠러 */for(let i=0;i<9;i++)b.box(196,228,92,118,i*4.6,i*4.6+3.4,i%2?'#aeb5bc':'#d3d8dc');for(const[x,y]of[[202,98],[222,98],[202,112],[222,112]])b.cyl('z',x,y,41,45,3.4,'#8b9299',{n:12});
+  /* 팽창 밸브 */b.box(206,220,44,58,0,30,'#c6ccd1');b.cyl('z',213,51,30,40,8,'#33373c',{n:20});b.cyl('z',213,51,40,43,3,'#c9a23b',{n:12});
+  /* 실내 응축기와 송풍기 */b.box(116,190,8,16,8,60,'#d49a8a');b.lines(range(15,i=>[[119+i*5,16.2,10],[119+i*5,16.2,58]]),.8,.7,'#f3ded6');b.box(114,192,6,18,58,64,'#5a6168');b.box(114,192,6,18,4,9,'#5a6168');
+  /* 압축기 */b.cyl('x',40,18,34,72,15,'#4a4f56',{n:28,gl:.4});b.cyl('x',40,18,72,80,13,'#d0d5d9',{n:26,gl:.5});b.cyl('x',40,18,28,34,12,'#9aa1a8',{n:24});b.box(42,64,30,50,30,38,'#4a4f56');b.box(46,56,52,57,8,18,ORG);
+  /* 액체 분리통 */b.cyl('z',112,90,0,46,9,'#d0d5d9',{n:26,gl:.5});b.cyl('z',112,90,46,50,6,'#8b9299',{n:20});
+  /* 관 */p(b,[[54,40,38],[54,40,48],[96,40,48],[96,12,48],[116,12,48]],RH);p(b,[[190,12,20],[213,12,20],[213,44,20]],RH);p(b,[[213,58,20],[213,84,20],[213,84,48],[222,98,48],[222,98,44]],RC);p(b,[[202,98,45],[202,90,56],[112,90,56],[112,90,50]],RC);p(b,[[106,90,42],[16,90,42],[16,40,18],[28,40,18]],RC);
+  p(b,[[202,112,45],[202,130,50],[142,130,50],[142,145,40],[142,145,24]],CW);p(b,[[134,145,24],[134,145,34],[96,164,34],[84,174,34]],CW);p(b,[[4,174,52],[-8,150,52],[60,128,52],[114,128,40],[114,145,30],[114,145,24]],CW);p(b,[[124,145,24],[124,140,58],[222,140,58],[222,112,56],[222,112,45]],CW);
+  p(b,[[146,150,8],[166,158,8],[166,166,8]],'#8fb8a4');p(b,[[150,190,6],[141,194,8]],'#8fb8a4');p(b,[[104,194,16],[98,194,16],[98,158,10],[108,150,8]],'#8fb8a4');});
+ const a=(L,c,w)=>arrowP(A,L.map(q=>N.q(...q)),c,w||3);
+ for(const z of[16,42])a([[44,214,z],[44,192,z]],'#e08a2e');for(const z of[20,46])a([[152,18,z],[152,40,z]],HOT);
+ calls(A,N.q,[[[60,40,33],'압축기','전기로 냉매를 눌러 뜨거운 기체로 만듦'],[[178,16,40],'실내 응축기','뜨거운 냉매(빨간 관)가 실내를 데움'],[[213,51,40],'팽창 밸브','압력을 떨어뜨려 차게 함 (파란 관)'],[[228,106,24],'칠러','냉각수의 열을 차가운 냉매로 넘기는 판'],[[112,90,28],'액체 분리통','덜 끓은 냉매가 압축기로 못 가게 막음'],[[128,154,20],'옥토밸브','속의 통을 돌려 냉각수의 길을 바꿈'],[[66,180,30],'라디에이터','겨울에는 바깥 공기에서 열을 거둬들임'],[[116,202,28],'구동 장치','모터와 인버터에서 남는 열도 함께 모음'],[[200,206,6],'배터리','남는 열로 데워 알맞은 온도를 지킴'],[[173,140,58],'냉각수 배관','초록 관. 모은 열을 냉각수로 실어 나름'],[[176,112,0],'냉매 매니폴드','팽창 밸브와 칠러를 한데 모은 은색 판'],[[197,22,40],'실내 공조 상자','데운 공기를 송풍기로 실내에 보냄']]);});
+/* ── 옥토밸브: 겉은 특허 그림의 순서로 벌리고, 앞에 네 자리의 길을 판으로 세웠다 ── */
+detail('octo',A=>{const N=unit(A,1,-74,[112,14,-12]),cy=-16,cz=22;
+ N.body(b=>{b.prism('y',[[0,0],[62,0],[62,44],[0,44]],-34,0,'#3a3e44',{gl:.3});b.disc('x',62,cy,cz,17,'#8b9299',{ec:INK,n:36});b.disc('x',62.1,cy,cz,14.5,'#23262b',{n:36});for(const[x,z]of[[-5,4],[-5,40]]){b.cyl('y',x,z,-8,0,5,'#3a3e44',{n:16});b.disc('y',0,x,z,2.6,'#d9b45a',{n:14});}
+  const Wd=[11,17,11,11],X0=[4,18,38,51];for(let i=0;i<4;i++)for(const z of[4,24])b.rect('y',.1,X0[i],X0[i]+Wd[i]-(i===3?2:0),z,z+16,'#1f2225',{ec:'#8b9299',eo:.9,ew:.8});
+  /* 고무 이음 */b.tube('x',cy,cz,78,112,14,16.4,'#8a5a4a',{n:36,ins:'#5b3a30',gl:.2});for(let i=0;i<4;i++)for(const t of[48,100])b.solid(f=>{const q=(x,a)=>[x,cy+16.6*Math.cos(a*RD),cz+16.6*Math.sin(a*RD)];f([q(81+i*7.6,t),q(86.6+i*7.6,t),q(86.6+i*7.6,t+24),q(81+i*7.6,t+24)],[0,Math.cos((t+12)*RD),Math.sin((t+12)*RD)],'#2b1f1b',{e:true});},true);
+  /* 회전통 */b.cyl('x',cy,cz,128,130,14,'#d9dee2',{n:36});b.cyl('x',cy,cz,130,164,6,'#aeb5bc',{n:20});for(const x of[138.5,147,155.5])b.cyl('x',cy,cz,x-1,x+1,14,'#d9dee2',{n:36});for(let k=0;k<6;k++){const t=(k*60+20)*RD;b.solid(f=>{const q=(x,r)=>[x,cy+r*Math.cos(t),cz+r*Math.sin(t)];f([q(130,6),q(164,6),q(164,14),q(130,14)],[0,-Math.sin(t),Math.cos(t)],'#c3c9cf',{two:true});},true);}b.cyl('x',cy,cz,164,166,14,'#d9dee2',{n:36});b.cyl('x',cy,cz,166,174,3.4,'#8b9299',{n:16});
+  /* 뚜껑, 모터 */b.cyl('x',cy,cz,186,190,17,'#4a4f56',{n:36});b.cyl('x',cy,cz,190,194,8,'#5b636b',{n:24});b.box(206,228,-32,2,4,40,'#8fb8a4');b.cyl('x',cy,cz,228,236,9,'#33373c',{n:22});b.disc('x',236.1,cy,cz,3,'#c9a23b',{n:14});b.box(210,222,-6,6,-6,4,'#33373c');});
+ /* 네 자리: 윗줄 1~4, 아랫줄 5~8 */
+ const ST=[[[1,5],[2,6],[3,7],[4,8]],[[1,5],[2,3],[6,7],[4,8]],[[1,2],[5,6],[3,7],[4,8]],[[1,5],[2,6],[3,4],[7,8]]],CL=[['#3f9a86','#3f9a86','#3f9a86','#3f9a86'],['#3f9a86','#c98a2e','#c98a2e','#3f9a86'],['#d2503a','#d2503a','#4f86c4','#4f86c4'],['#d2503a','#d2503a','#4f86c4','#4f86c4']],pz=n=>n<5?-34:-58,px=(k,n)=>k*58+9+((n-1)%4)*11;
+ N.body(b=>ST.forEach((L,k)=>{b.box(k*58,k*58+51,54,58,-72,-20,'#eceeef',{t:'#f6f7f8'});L.forEach(([p,q],i)=>b.lines([[[px(k,p),58.2,pz(p)],[px(k,q),58.2,pz(q)]]],5,1,CL[k][i]));for(let n=1;n<=8;n++){b.flat('y',58.2,ringUV(px(k,n),pz(n),3.6,14),'#33373c',{});b.flat('y',58.3,ringUV(px(k,n),pz(n),1.7,10),'#f6f7f8',{});}}));
+ calls(A,N.q,[[[27,0,32],'몸통의 구멍 8개','장치마다 이어져 냉각수가 드나드는 구멍'],[[96,-4,34],'고무 이음','몸통과 회전통 사이로 새지 않게 막음'],[[147,-6,32],'회전통','속의 칸막이가 구멍과 구멍을 이어 줌'],[[190,cy+10,cz+10],'뚜껑','회전통을 가두고 도는 축의 끝을 받침'],[[217,2,22],'모터와 기어','회전통을 정한 각도만큼 돌려 세움'],[[14,58,-46],'첫째 자리','다섯 장치를 한 줄로 이어 열을 나눔'],[[95,58,-34],'둘째 자리','라디에이터를 건너뛰어 열을 가둠'],[[136,58,-34],'셋째 자리','구동 쪽과 배터리 쪽을 따로 돌게 나눔'],[[214,58,-58],'넷째 자리','라디에이터로 바깥 열을 끌어옴']]);});
+/* ── 앞부분: 차의 한가운데를 앞뒤로 잘라 오른쪽 절반을 왼쪽에서 본다 ── */
+const secX=(b,list)=>list.forEach(([p,c,o],i)=>b.flats('x',.05+i*.012,(Array.isArray(p[0][0])?p:[p]).map(q=>q.map(([s,z])=>[mmS(s),mmL(z)])),c,{ec:INK,eo:.45,ew:.4,...(o||{})})),band=(q,t)=>{const n=q.map((p,i)=>{const a=q[Math.max(0,i-1)],e=q[Math.min(q.length-1,i+1)],x=e[0]-a[0],y=e[1]-a[1],m=Math.hypot(x,y)||1;return[-y/m,x/m];});return[...q,...q.map((p,i)=>[p[0]+n[i][0]*t,p[1]+n[i][1]*t]).reverse()];},sx=(s0,s1,z0,z1)=>[[s0,z0],[s1,z0],[s1,z1],[s0,z1]];
+detail('nose',A=>{const N=near(A,6.3,[-540,-250,420],150),q=(t,d)=>[-664+t*.7071+d*.7071,262+t*.7071-d*.7071],rb=(t0,t1,d0,d1)=>[q(t0,d0),q(t1,d0),q(t1,d1),q(t0,d1)];
+ N.body(b=>{loft(b,-1,[[-326,438,528,415,555],[-250,439,528,421,560]],'#b9bfc5');beamB(b,{half:1,from:1});radB(b,{half:1});
+  exZ(b,[[-852,0],[-848,-150],[-838,-300],[-804,-300],[-808,-150],[-812,0]],420,520,'#ece3cb');skin(b,(u,z)=>front(u,z),[-130,0,2],[214,742,14],(u,z)=>z<300?'#33373c':BODY,{gl:.4,back:'#8b9299'});
+  bx(b,-822,-768,-440,0,214,244,'#2f3338');for(let i=0;i<5;i++)exL(b,[[-760,268+i*24],[-754,264+i*24],[-736,282+i*24],[-742,286+i*24]],-330,0,'#3c4147');bx(b,-846,-812,-300,0,694,716,'#f4ecd0');});
+ const bp=range(19,i=>{const z=214+i*29.3,p=front(0,z);return[S0-p[1]/KM,z];});
+ N.body(b=>secX(b,[[band(bp,-11),'#4a4e53'],[sx(-846,-812,424,516),'#f4ecd6'],[ringUV(-829,470,10,16),'#8db4d8'],
+  [sx(-790,-732,410,526),'#eef1f3'],[[sx(-783,-739,417,464),sx(-783,-739,472,519)],'#59636d'],[rb(0,420,14,58),'#c3cdd6'],[range(12,i=>rb(8+i*34,30+i*34,20,52)),'#7d95ad',{eo:.2}],[rb(20,400,58,96),'#4a4f56'],[rb(196,224,62,92),'#c9a23b'],[sx(-820,-770,214,244),'#4a4e53'],[sx(-372,-336,556,572),'#dfe3e6'],[sx(-846,-812,694,716),'#fff6da']]));
+ arrowP(A,[N.q(-1000,0,468),N.q(-890,0,468)],HOT,3.2);arrowP(A,[N.q(-950,0,330),N.q(-820,0,330),N.q(-650,0,366)],'#2f78b5',2.8);
+ calls(A,N.q,[[[-829,-220,520],'보행자 보호 발포재','속의 공기 튜브가 사람을 알아챔'],[[-761,0,496],'전면 범퍼 보','위아래 두 칸. 벽 두께 4.02mm'],[[-520,-480,540],'충격 흡수통','길이 330mm. 먼저 접혀 충격을 줄임'],[[-480,-120,400],'라디에이터','45도로 눕힘. 앞에는 이것 하나'],[[-397,0,420],'냉각 팬','라디에이터 뒤에 붙어 바람을 끌어들임'],[[-748,0,322],'흡기 개폐판','바람이 필요 없을 때 닫아 저항을 줄임'],[[-795,0,229],'하부 보조 보','보행자의 다리를 지키는 플라스틱'],[[-829,0,705],'전면 발광 띠','차의 앞을 가로지르는 가느다란 표시등'],[[-868,0,600],'범퍼 커버','고무를 섞은 폴리프로필렌 껍데기']]);});
+/* ── 전방 골조 ── */
+detail('front',A=>{const N=near(A,2.7,[-60,0,560],270);
+ N.body(b=>{frontB(b);beamB(b,{front:1});});
+ arrowP(A,[N.q(-1040,-300,468),N.q(-830,-300,468)],HOT,3.2);
+ calls(A,N.q,[[[230,-440,480],'전면 레일','정면 충돌의 힘이 뒤로 지나가는 길'],[[60,612,842],'충격탑','쇼크 업소버의 윗머리를 받치는 상자'],[[-300,700,742],'상부 보','펜더 안쪽에서 충격을 나눠 받음'],[[470,-240,958],'격벽','앞의 소음과 열이 실내로 들지 않게 막음'],[[-520,482,541],'충격 흡수통','먼저 찌그러짐. 볼트를 풀어 따로 바꿈'],[[-784,0,520],'전면 범퍼 보','정면 충격을 받아 좌우 레일로 나눔'],[[-540,806,512],'유도 블록','좁게 부딪히면 차를 옆으로 밀어냄'],[[-364,690,570],'전륜 바퀴집','강판을 찍어 점용접으로 이은 반원 꼴 벽']]);});
+/* ── 뒷부분: 한가운데를 앞뒤로 잘라 오른쪽 절반을 왼쪽에서 본다 ── */
+detail('tail',A=>{const N=near(A,4.3,[3430,-330,760],170),rk=(z0,z1,n)=>range(n+1,i=>{const z=z0+(z1-z0)*i/n,p=rear(0,z);return[S0-p[1]/KM,z];});
+ N.body(b=>{/* 주조품의 짐칸 바닥과 레일 */exZ(b,[[2960,0],[2960,-446],[3390,-446],[3390,0]],470,482,'#a3a9af');exZ(b,[[2980,0],[2980,-330],[3300,-330],[3300,0]],482,484,'#6b7178');bx(b,3400,3706,-480,-470,384,600,CASTC);bx(b,3400,3706,-562,-552,384,600,CASTC);bx(b,3400,3706,-552,-480,384,394,'#8b9299');for(let i=0;i<6;i++)bx(b,3440+i*44,3446+i*44,-552,-480,394,584,'#969ca3');bx(b,3706,3720,-580,-452,370,612,'#969ca3');loft(b,-1,[[2960,452,556,482,608],[3080,452,556,470,604],[3240,460,556,436,596],[3400,470,560,396,600]],CASTC);
+  bx(b,3722,3790,-621,0,420,560,'#d3d8dc',{m:1});
+  skin(b,(u,z)=>rear(u,z),[-640,0,7],[214,560,8],(u,z)=>z<370?'#33373c':BODY,{gl:.3,back:'#8b9299'});skin(b,(u,z)=>rear(u,z),[-640,0,7],[566,1196,12],BODY,{gl:.3,back:'#a3a9af'});skin(b,(u,z)=>rear(u,z,-34),[-600,0,6],[700,1180,8],'#b4bbc1',{gl:.2,back:'#c3c8cd'});X.glass(b,gateG,5,{h0:-1,h1:0,nh:4});skin(b,deck,[0,1,3],[-1,0,5],BODY,{back:BODYI});
+  bx(b,3792,3812,-560,0,1040,1062,'#b5523f');b.box(mmL(-16),0,mmS(3856),mmS(3806),mmL(812),mmL(842),'#33373c');});
+ const gl=range(9,i=>{const s=2862+i*101.5;return[s,zTop(s)];}),lo=rk(214,560,9),up=rk(566,1200,14);
+ N.body(b=>secX(b,[[band(lo,10),'#4a4e53'],[band(up,8),'#e3e7ea'],[band(up.slice(3).map(([s,z])=>[s-40,z]),6),'#c3c8cd'],[band(gl,-9),'#33404a'],[band(gl.map(([s,z])=>[s,z-3.4]),-2),'#dfe8ed'],[sx(3722,3790,420,560),'#eef1f3'],[[sx(3729,3783,427,487),sx(3729,3783,494,553)],'#59636d'],[sx(2960,3390,470,482),'#dfe3e6'],[sx(3792,3812,1040,1062),'#ff8a6b'],[sx(3806,3856,812,842),'#4a4f56'],[sx(3850,3862,820,834),'#4f86c4']]));
+ arrowP(A,[N.q(3800,0,1050),N.q(3850,0,1010),N.q(3846,0,960)],HOT,2.2);arrowP(A,[N.q(4030,0,490),N.q(3920,0,490)],HOT,3);
+ calls(A,N.q,[[[3300,-200,zTop(3300)],'테일게이트 유리','위쪽 끝에 보조 제동등이 함께 붙음'],[[3802,0,1051],'후면 발광 띠','빛을 판에 되비춰 아래로 떨어뜨림'],[[3842,0,760],'외부 패널','차체색을 칠한 테일게이트의 알루미늄 겉판'],[[3800,0,900],'내부 패널','겉판을 안쪽에서 받쳐 주는 뼈대 판'],[[3830,0,827],'후면 카메라','번호판 위에 하나. 차의 뒤쪽을 살핌'],[[3756,0,523],'후면 범퍼 보','위아래 두 칸. 벽 두께 4.05mm'],[[3839,0,300],'범퍼 커버','고무를 섞은 폴리프로필렌 껍데기'],[[3560,-516,600],'주조품 후면 레일','속에 물결 꼴 칸막이가 여섯 장 들어감'],[[3150,-160,484],'짐칸 바닥','주조품에 함께 부어 만든 얕은 접시']]);});
+/* ── 후방 대형 주조품 ── */
+detail('cast',A=>{const N=near(A,2.35,[2850,0,480],200);
+ N.body(b=>castR(b));
+ calls(A,N.q,[[[1990,330,396],'전면 가로보','좌우 문턱의 안쪽 면에 닿아 이어짐'],[[2100,-640,452],'측면 레일','바퀴 위를 넘어 뒤 레일까지 이어짐'],[[2446,-240,440],'중앙 벽','앞면에 파인 칸에 뒷좌석을 고정함'],[[2980,-120,484],'짐칸 바닥','가장자리가 솟은 얕은 접시 모양'],[[2890,660,780],'후륜 바퀴집','바퀴를 감싸며 한 몸으로 부은 반원 벽'],[[2936,566,880],'쇼크 업소버 자리','출렁일 때 올라오는 힘을 받는 상자'],[[3150,560,500],'부챗살 리브','얇은 벽이 휘지 않게 받치는 칸막이'],[[3560,516,592],'후면 레일','뒤에서 부딪히면 끝에서부터 부서짐'],[[2240,0,300],'뚫린 자리','배터리의 솟은 칸이 올라오는 곳']]);});
+/* ── 주조품 뒤 레일: 앞쪽을 가로로 잘라 속을 보인다. x 좌우, y 앞뒤, z 위 ── */
+detail('rail',A=>{const N=unit(A,.62,-12,[36,-200,110]),wv=(y,t)=>{const n=10,f=j=>y+9*Math.sin(j/n*2*Math.PI),a=range(n+1,j=>[6+58*j/n,f(j)-t]),e=range(n+1,j=>[6+58*j/n,f(j)+t]);return[...a,...e.reverse()];};
+ N.body(b=>{b.box(0,70,-321,0,0,9,'#a9afb4');b.box(0,6,-321,0,9,217,'#a9afb4');b.prism('y',[[64,9],[70,9],[84,-10],[88,-10],[74,14],[70,40],[70,217],[64,217]],-321,0,'#a9afb4',{smooth:30});for(let i=6;i>=1;i--)b.prism('z',wv(-46*i,2),9,206,'#b9bfc5',{smooth:40,gl:.2});
+  b.box(-22,96,-332,-321,-8,226,'#7d8a96');for(const[x,z]of[[-12,30],[-12,196],[86,110]])b.cyl('y',x,z,-321,-312,8,'#d5dade',{n:6});
+  b.prism('x',[[-406,40],[-338,40],[-338,180],[-406,180]],-70,150,'#d3d8dc',{gl:.3});});
+ N.body(b=>{face(b,[[[[0,0],[70,0],[70,-0],[84,-10],[88,-10],[74,14],[70,40],[70,217],[64,217],[64,9],[6,9],[6,217],[0,217]],'#e2e4e4']]);b.flats('x',150.05,[[[-406,40],[-338,40],[-338,180],[-406,180]]],'#eef1f3',{ec:INK,eo:.45});b.flats('x',150.1,[[[-400,46],[-344,46],[-344,106],[-400,106]],[[-400,113],[-344,113],[-344,174],[-400,174]]],'#59636d',{ec:INK,eo:.4});});
+ arrowP(A,[N.q(150,-520,112),N.q(150,-428,112)],HOT,3.2);arrowP(A,[N.q(35,-300,217),N.q(35,-180,217),N.q(35,-60,217)],HOT,2.4);
+ calls(A,N.q,[[[3,0,150],'레일의 벽','강판보다 두꺼운 알루미늄 주물'],[[35,-46,204],'물결 칸막이','여섯 장이 속을 일곱 칸으로 나눔'],[[35,0,4.5],'레일의 바닥','좌우 벽과 한 번에 부어 이음매가 없음'],[[80,-120,2],'하부 자락','바깥벽이 아래로 치마처럼 퍼짐'],[[90,-321,200],'끝 강판','레일의 열린 끝을 막아 주는 네모 강판'],[[86,-313,110],'볼트','풀면 끝 강판만 새것으로 바꿀 수 있음'],[[150,-372,140],'후면 범퍼 보','뒤에서 받은 힘을 두 레일로 나눔']]);});
+/* ── 측면 골조 ── */
+detail('frame',A=>{const N=near(A,2.15,[1720,600,820],160);
+ N.body(b=>{bowsB(b,{half:1});frameS(b,1,{cut:[700,1470]});tailB(b,1);b.pins('x',[[520,520],[520,760],[1668,760],[1660,520]].map(([s,z])=>[mmS(s),mmL(z)]),mmL(sideL(520,600)-28),mmL(sideL(520,600)-18),.8,'#4a5057',{n:8});});
+ const X1=(s,z)=>N.q(s,sideL(s,z)-28,z);arrowP(A,[N.q(1720,1330,700),N.q(1720,1010,700)],HOT,3.2);
+ calls(A,(s,z,l)=>l==null?X1(s,z):N.q(s,l,z),[[[560,640],'A필러 하부','전면 도어 경첩이 달리는 초고장력강 기둥'],[[1290,1440],'지붕 측면 보','차가 뒤집힐 때 지붕을 받치는 긴 보'],[[1720,900],'B필러','옆 충돌 때 앉은 자리를 지키는 기둥'],[[1900,262],'문턱','길이 2.1m. 초고장력강 상자보'],[[1469,265,850],'문턱의 세 칸','속의 칸이 찌그러지며 힘을 받음'],[[2560,700],'후면 도어 테두리','뒷바퀴를 감싸며 문턱까지 휘어 내려옴'],[[3480,1080],'테일게이트 테두리','테일게이트가 닫힐 때 맞닿는 자리'],[[1306,1492,90],'지붕 전면 가로보','앞유리와 지붕 유리가 만나는 경계의 보']]);});
+/* ── 앞문: 가운데를 세로로 잘랐다. x 는 바깥쪽, z 는 땅에서 위로 ── */
+detail('door',A=>{const S=1200,k=.27,N=unit(A,k,290,[840,-100,850]),D=-210,ou=range(18,i=>{const z=372+i*40;return[sideL(S,z),z];}),thk=(q,t)=>band(q,t),py=(b,p,c,o)=>b.prism('y',p,D,0,c,{smooth:30,...o}),inn=[[806,378],[800,470],[796,700],[798,940],[806,1036]],gls=[[858,800],[850,940],[838,1064],[806,1190],[768,1300]],P1=thk(ou,9),P2=thk(inn,-8),P3=thk(gls,11),P4=thk([[770,470],[752,520],[748,640],[700,690],[704,730],[752,760],[764,900],[786,1040]],-9);
+ N.body(b=>{b.prism('y',[[752,300],[752,352],[862,352],[872,330],[872,300]],D,0,'#7d8a96');py(b,P2,'#a9afb6',{gl:.2});b.cyl('y',ou[7][0]-44,640,D,0,17,'#6d7a86',{n:22});b.box(824,833,D,-6,500,930,'#c3c8cd');b.cyl('x',-150,520,806,840,34,'#3a3e44',{n:24});py(b,P3,'#4a5a66',{gl:.7});py(b,P1,BODY,{gl:.4});py(b,P4,'#c9c6bf',{gl:.1});b.rev('x',0,600,[[766,22],[790,78],[798,78],[798,30],[784,30],[784,0],[766,0]],'#3a3e44',{n:36,smooth:40,arc:[90,270],cut:'#7d858d'});});
+ N.body(b=>face(b,[[[[752,300],[752,352],[862,352],[872,330],[872,300]],'#aebac5'],[rcx(760,864,308,346),'#59636d'],[P1,'#eef1f3'],[P2,'#dfe3e6'],[P4,'#e6e3dc'],[P3,'#7fa6b8'],[thk(gls.map(([x,z])=>[x+4.4,z]),2.4),'#f4f6f7'],[ringUV(ou[7][0]-44,640,17,20),'#aebac5'],[ringUV(ou[7][0]-44,640,11.5,18),'#59636d'],[[[834,1030],[846,1030],[848,1052],[832,1050]],'#23262b'],[[[862,1030],[850,1030],[850,1052],[866,1050]],'#23262b'],[[[780,354],[868,354],[868,372],[780,372]],'#23262b']]));
+ arrowP(A,[N.q(1130,0,640),N.q(930,0,640)],HOT,3);arrowP(A,[N.q(853,-70,900),N.q(853,-70,790)],'#2f78b5',2.4);
+ calls(A,N.q,[[[ou[12][0],-80,ou[12][1]],'외부 패널','차체색을 칠한 얇은 알루미늄 겉판'],[[ou[7][0]-44,0,640],'충격 막대','옆에서 부딪힐 때 버티는 초고장력강 관'],[[790,0,1240],'접합 유리','두 장 사이의 필름이 소리를 줄임'],[[834,-6,698],'유리 레일','창유리가 흔들리지 않게 길을 잡아 줌'],[[798,0,820],'내부 패널','유리와 부품을 붙잡아 주는 알루미늄 판'],[[775,0,600],'스피커','내장 패널 뒤에 숨어 실내로 소리를 냄'],[[712,-14,712],'내장 패널','활석을 섞은 플라스틱으로 찍은 실내 마감'],[[857,0,1042],'고무 밀봉','문틈으로 드는 빗물과 바람 소리를 막음'],[[812,0,326],'문턱','문이 안으로 밀려와도 버티는 상자보']]);});
+/* ── 차량 컴퓨터: 냉각판을 들어 올리고 마주 보던 기판 두 장을 책처럼 펼쳤다 ── */
+detail('ai4',A=>{const N=unit(A,.46,-10,[262,-88,24]),bd=(b,x0,x1,y0,y1)=>{b.box(x0,x1,y0,y1,0,4,'#2f7550');b.lines([[[x0+4,y0+4,4],[x1-4,y0+4,4],[x1-4,y1-4,4],[x0+4,y1-4,4],[x0+4,y0+4,4]]],.5,.6,'#cfe3d6');},ch=(b,x,y,w,d,h,c,t)=>b.box(x-w/2,x+w/2,y-d/2,y+d/2,4,4+h,c,t?{t}:{});
+ N.body(b=>{/* 자율주행 기판 256×162 */bd(b,0,256,-162,0);for(const x of[78,178]){ch(b,x,-84,46,46,3,'#5b636b');ch(b,x,-84,38,38,8,'#d5d9dc','#e3e6e8');b.flat('z',12,ringUV(x,-84,13,24),'#d98fa6',{ec:INK,eo:.3});for(const[u,v]of[[-34,-14],[-34,8],[34,-14],[34,8]])ch(b,x+u,-84+v,12,14,3,'#33353a');}
+  for(let i=0;i<13;i++){ch(b,30+i*16,-142,11,11,7,'#5b5e63');if(i%2)ch(b,30+i*16,-126,8,6,4,'#c8a67a');}for(let i=0;i<10;i++)ch(b,36+i*20,-28,8,5,3,i%3?'#c8a67a':'#33353a');for(let i=0;i<16;i++)ch(b,40+i*11.5,-46,4,3,2,'#c8a67a');
+  for(const[x,k]of[[10,0],[246,1]])for(let i=0;i<5;i++)ch(b,x,-140+i*29,18,22,15,['#e4e6e7','#33527a','#33373c','#5a3352','#c9b25a'][(i+k*2)%5]);
+  /* 화면·통신 기판 252×176 */bd(b,272,524,-176,0);ch(b,356,-96,44,44,3,'#5b636b');ch(b,356,-96,30,26,6,'#aeb4ba','#c3c9cf');b.flat('z',10.2,ringUV(356,-96,9,20),'#d98fa6',{ec:INK,eo:.3});b.prism('z',[[330,-126],[336,-130],[382,-68],[376,-62]],10,13,'#33373c');b.prism('z',[[376,-130],[382,-126],[336,-62],[330,-66]],10,13,'#33373c');
+  /* 비어 있는 그래픽 칩 자리 */b.flat('z',4,[[424,-120],[470,-120],[470,-74],[424,-74]],'#3f8a63',{ec:'#d9b45a',eo:.9,ew:.8});b.dots('z',4.1,range(49,i=>[430+(i%7)*5.8,-114+Math.floor(i/7)*5.8]),1.1,'#dcb24a');for(const[x,y]of[[418,-126],[476,-126],[418,-68],[476,-68]])b.flat('z',4.2,ringUV(x,y,4,12),'#dcb24a',{ec:INK,eo:.4});
+  for(const[x,y]of[[322,-120],[322,-98],[322,-76],[392,-120],[392,-76]])ch(b,x,y,14,12,3,'#33353a');b.box(448,512,-44,-8,8,12,'#3f8a63');b.box(454,482,-40,-12,12,17,'#c3c8cd',{m:1});ch(b,498,-26,12,16,9,'#33353a');for(let i=0;i<9;i++)ch(b,300+i*20,-158,12,11,7,'#5b5e63');for(let i=0;i<12;i++)ch(b,298+i*12,-30,5,4,3,'#c8a67a');
+  for(const[x,k]of[[282,1],[514,3]])for(let i=0;i<4;i++)ch(b,x,-146+i*31,18,24,15,['#e4e6e7','#33527a','#33373c','#5a3352','#c9b25a'][(i+k)%5]);});
+ /* 냉각판과 물 관 */
+ N.body(b=>b.move([128,0,96],b=>{b.rbox(0,262,-172,0,0,12,16,'#ced3d8',{m:1});b.lines([[[24,-30,12.2],[230,-30,12.2],[230,-70,12.2],[30,-70,12.2],[30,-110,12.2],[230,-110,12.2],[230,-146,12.2],[24,-146,12.2]]],5,.75,'#8db4d8');for(const y of[-30,-146]){b.wire([[24,y,8],[-26,y,8],[-40,y,20],[-40,y,46]],9,'#c9ced3',{R:12});}for(const[x,y]of[[12,-88],[250,-14],[250,-158]])b.cyl('z',x,y,12,16,5,'#8b9299',{n:12});}));
+ calls(A,N.q,[[[181.5,-84,10.7],'자율주행 칩','한 변 약 38mm로 둘. 삼성전자 생산'],[[212,-76,7],'메모리','자율주행 칩마다 네 개씩 붙은 메모리'],[[128,-3,4],'자율주행 기판','카메라 여덟 대의 영상을 받아 판단함'],[[10,-24,19],'커넥터','카메라 신호와 전원이 들어오는 자리'],[[270,-88,108],'냉각판','두 기판 사이에 끼워 양쪽을 함께 식힘'],[[88,-146,130],'냉각수 배관','격벽을 뚫고 나가 냉각수를 나름'],[[356,-96,13],'화면 처리장치','AMD 칩. 실내 화면과 소리를 맡음'],[[447,-97,4],'빈 그래픽 칩 자리','모델 S와 X에서만 채우고 여기는 비움'],[[468,-26,17],'통신 모듈','이동통신을 맡아 따로 꽂는 작은 기판'],[[375.7,-6.3,4],'화면·통신 기판','칩이 붙은 면을 냉각판 쪽으로 돌려 둠']]);});
+/* ── 카메라 여덟 대가 보는 쪽 ── 부채꼴의 각도와 길이는 대표 */
+detail('cams',A=>{const k=.92,H=[A.W/2,A.D/2,0],o=W(1512,0,0),Q=(s,l,z)=>{const p=W(s,l,z);return A.Q((p[0]-o[0])*k+H[0],(p[1]-o[1])*k+H[1],p[2]*k);};
+ const fan=(s,l,z,dir,half,len,c)=>{const n=12,P=[Q(s,l,z)];for(let i=0;i<=n;i++){const a=(dir-half+2*half*i/n)*RD;P.push(Q(s-len*Math.cos(a),l+len*Math.sin(a),z));}A.poly(P,c,{'fill-opacity':.3,stroke:c,'stroke-opacity':.8,'stroke-width':.7});};
+ fan(-868,0,398,0,62,900,'#e08a2e');fan(1196,0,1462,0,22,3300,'#4f86c4');for(const g of[-1,1]){fan(380,g*944,822,g*138,36,2200,'#3f9a86');fan(1826,g*826,1130,g*62,40,1900,'#8a6bb0');}fan(3800,0,900,180,60,1100,'#d2503a');
+ A.body(b=>b.move([H[0]-o[0]*k,H[1]-o[1]*k,0],b=>b.grow(k,[0,0,0],b=>{const L=[[-12,()=>X.rail(b,-1)],[-11,()=>X.fender(b,-1)],[-10,()=>X.lampF(b,-1)],[-9,()=>X.mirror(b,-1)],[-6,()=>X.bumperR(b)],[-5,()=>X.gate(b)],[-4,()=>X.glass(b,gateG,3)],[-3,()=>X.glass(b,roofG,5)],[-2,()=>X.glass(b,wind,5)],[-1,()=>X.cowl(b)],[0,()=>X.hood(b)],[1,()=>X.bumperF(b)],[-.6,()=>{for(const s of[0,2890]){house(b,1,s,350,s?448:428,-4,184,470,880,'#3a3e44','#2b2e32',{n:12,base:[[s-440,190],[s+440,190]]});b.cyl('x',mmS(s),mmL(350),mmL(712),mmL(720),mmL(240),'#33373c',{n:24});}}],[7,()=>X.flank(b,1)],[8,()=>X.clad(b,1)],[9,()=>X.quarter(b,1)],[10,()=>X.rail(b,1)],[11,()=>X.fender(b,1)],[12,()=>{X.lampR(b,1);X.lampF(b,1);}],[14,()=>X.door(b,1,doorR)],[15,()=>X.door(b,1,doorF)],[17,()=>X.trim(b,1)],[18,()=>X.mirror(b,1)],[-.4,()=>{wheel(b,0,1,{});wheel(b,2890,1,{});}]];for(const[n,f]of L)gp(b,n,f);})));
+ for(const[s,l,z]of CAMS){const p=Q(s,l,z);if(s<3000&&!(l<0&&s>0&&s!==1196))el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:2.6,fill:'#f2c14e',stroke:INK,'stroke-width':.6},A.g);}
+ calls(A,Q,[[[1196,60,1462],'앞유리 카메라','위쪽 가운데에 둘. 앞쪽을 멀리 내다봄'],[[-868,0,398],'전면 범퍼 카메라','하나. 2025년형에 더해짐'],[[380,944,822],'펜더 카메라','좌우에 하나씩. 옆과 뒤쪽을 함께 봄'],[[1826,826,1130],'B필러 카메라','좌우에 하나씩. 옆과 앞쪽을 함께 봄'],[[4250,0,900],'후면 카메라','번호판 위에 하나. 차의 뒤쪽을 살핌'],[[700,-560,900],'외부 레이더 없음','차 바깥은 카메라 여덟 대만으로 살핌']]);});
+/* ── 16V 저전압 배터리: 앞 벽을 걷어 속을 보인다. 크기는 대표 ── */
+detail('lvb',A=>{const N=unit(A,1,-10,[76,-76,60]);
+ N.body(b=>{b.rbox(-10,164,-164,12,-10,0,10,'#7d858d');for(const[x,y]of[[-16,-16],[170,-16],[170,-150]]){b.cyl('z',x,y,-10,2,9,'#7d858d',{n:20});b.cyl('z',x,y,2,8,5.4,'#d5dade',{n:6});}b.box(-6,-2,-158,4,0,112,'#a9b0b7');b.box(-6,160,-160,-156,0,112,'#a9b0b7');
+  for(let i=0;i<4;i++){const y=-150+i*38;b.box(2,154,y,y+34,2,100,i%2?'#a4abb2':'#c3c9cf',{m:1});b.box(20,34,y+9,y+25,100,104,i%2?'#c9804c':'#d9dee2');b.box(122,136,y+9,y+25,100,104,i%2?'#d9dee2':'#c9804c');b.disc('z',100,78,y+17,5,'#8b9299',{ec:INK,eo:.5});}
+  for(const[x,y0,y1]of[[27,-108,-52],[129,-146,-90],[129,-70,-14]])b.box(x-6,x+6,y0+13,y1-1,104,107,'#d98f58');});
+ N.body(b=>b.move([0,0,46],b=>{b.box(-2,156,-158,2,108,112,'#2f7550');b.lines([[[4,-152,112.2],[150,-152,112.2],[150,-4,112.2],[4,-4,112.2],[4,-152,112.2]]],.6,.5,'#cfe3d6');for(const[x,y,w,d,h]of[[34,-124,26,26,6],[82,-130,16,16,5],[40,-74,18,14,5],[72,-88,12,20,8],[24,-34,20,14,6],[66,-40,14,14,5]])b.box(x-w/2,x+w/2,y-d/2,y+d/2,112,112+h,'#33353a');for(let i=0;i<12;i++)b.cap(20+i*9,-104+(i%3)*4,112,5,3,2.4);for(let i=0;i<8;i++)b.cap(18+i*8,-18,112,5,3,2.4);
+  b.box(98,152,-60,0,112,122,'#8b9299');b.rbox(106,146,-54,-8,122,168,5,'#44494f');b.box(112,140,-48,-16,168,170,'#23262b');for(const x of[119,133])b.cyl('z',x,-32,170,176,4,'#d9b45a',{n:14});b.wire([[98,-30,118],[90,-30,122],[84,-60,118],[84,-70,114]],3,ORG,{R:6});}));
+ calls(A,N.q,[[[78,3.6,50],'각형 셀 네 장','납작한 삼원계 셀을 한 줄로 이음'],[[129,-42,107],'연결 구리판','셀을 차례로 이어 15.5V를 만듦'],[[130,-130,158],'회로판','셀을 살피다 이상하면 전기를 끊는 판'],[[126,-10,190],'저전압 배선 커넥터','차의 저전압 배선이 한꺼번에 꽂힘'],[[-4,4,86],'알루미늄 몸통','주조한 상자. 무게는 통틀어 1.8kg'],[[170,-16,8],'고정 볼트','볼트 세 개로 차체에 단단히 붙임'],[[78,-17,100],'압력 배출구','속 압력이 오르면 열려 가스를 뺌']]);});
+/* ── 충전구와 플러그: 북미식(NACS). 핀 다섯 ── */
+detail('port',A=>{const N=unit(A,1.55,-34,[62,0,4]),PIN=[[-11,7,7.4],[11,7,7.4],[0,-9.5,4],[-13,-12,2.6],[13,-12,2.6]],ho=k=>[[-24*k,17*k],[-17*k,22*k],[17*k,22*k],[24*k,17*k],[24*k,-6*k],[15*k,-20*k],[-15*k,-20*k],[-24*k,-6*k]];
+ N.body(b=>{/* 차 쪽 */b.box(-14,-9,-46,42,-34,38,BODY,{gl:.4});b.prism('x',ho(1.42),-9,2,'#3a3e44',{smooth:12});b.prism('x',ho(1.2),2,14,'#4a4f56',{smooth:12,t:'#33373c'});b.flat('x',14,ho(1.02),'#1f2225',{ec:'#8b9299',eo:.8});for(const[y,z,r]of PIN){b.cyl('x',y,z,14,24,r,'#d9b45a',{n:22,gl:.5});b.cyl('x',y,z,24,26,r*.8,'#e9cf8a',{n:20,gl:.5});}
+  for(const y of[-11,11])b.wire([[-14,y,7],[-40,y,7],[-60,y,-4],[-86,y,-4]],8,ORG,{R:10});b.wire([[-14,0,-10],[-44,0,-10],[-86,0,-16]],3,'#3a3e43',{R:8});b.box(-14,-10,-58,-46,-12,26,'#8b9299');b.prism('x',[[-88,-30],[-50,-30],[-50,36],[-88,36]],-6,-2,BODY,{gl:.4});});
+ N.body(b=>{/* 플러그 */b.prism('x',ho(1),58,96,'#d5d9dc',{smooth:12});b.box(66,92,-6,6,22,27,'#c0392b');b.prism('y',[[96,-20],[96,22],[130,18],[164,-4],[176,-30],[158,-34],[146,-18],[118,-14]],-15,15,'#3a3e44',{smooth:22});b.cyl('z',146,0,8,14,5,'#8b9299',{n:18});b.wire([[166,0,-26],[176,0,-46],[196,0,-58],[222,0,-58]],13,'#2b2e32',{R:12});});
+ const s=(y,z)=>N.q(56,y,z);for(const[y,z]of PIN.slice(0,2))arrowP(A,[N.q(54,y,z),N.q(30,y,z)],HOT,2.6);
+ calls(A,N.q,[[[25,11,7],'전력 핀 2개','완속 교류와 급속 직류가 같은 핀을 씀'],[[25,0,-9.5],'접지 핀','차체를 땅과 이어 감전되지 않게 함'],[[25,13,-12],'신호 핀 2개','꽂힌 것을 알아채고 전류를 정함'],[[-50,11,1.5],'고전압 배선','뒷바퀴집 위를 지나 솟은 칸으로 감'],[[-4,-70,12],'충전구 덮개','차의 왼쪽 뒤 후미등 옆에 자리한 덮개'],[[78,0,27],'잠금 걸쇠 홈','충전하는 동안 빠지지 않게 걸림'],[[140,15,2],'플러그 손잡이','충전기에서 온 케이블의 끝에 달림']]);});
+/* ── 접합 유리: 지붕 유리 한 점. 두께는 다른 회사 특허의 예, 은 코팅은 크게 과장 ── */
+detail('glass',A=>{const N=unit(A,1,-2,[110,-37,50]),L=[[0,40,'#8fa6a2'],[40,54,'#efe9d6'],[54,57,'#dfe3e6'],[57,97,'#6d8581']];
+ N.body(b=>L.forEach(([a,e,c],i)=>{const d=[0,8,14,16][i];b.box(d,220,-74+d*.4,0,a,e,c,{t:lit(c,[0,0,1],.4)});}));
+ N.body(b=>{b.lines([[[40,.1,8],[70,.1,30]],[[120,.1,6],[160,.1,34]],[[60,.1,64],[96,.1,92]],[[150,.1,62],[184,.1,88]]],1.4,.35,'#ffffff');b.dots('y',.1,range(60,i=>[14+(i*37%200),42+(i*13%10)]),1.2,'#c9b98a');b.flats('y',.1,range(27,i=>rcx(8+i*8,13+i*8,54.4,56.6)),'#ffffff',{});});
+ const a=(L2,c,w)=>arrowP(A,L2.map(q=>N.q(...q)),c,w||3);a([[60,-30,150],[60,-30,99]],HOT);a([[60,-30,99],[86,-30,150]],HOT);a([[104,-30,150],[104,-30,99]],HOT);a([[104,-30,99],[130,-30,150]],HOT);a([[176,-30,150],[176,-30,99]],'#d9b45a',2.4);a([[176,1,-2],[176,1,-34]],'#d9b45a',2.4);
+ calls(A,N.q,[[[190,0,78],'외부 유리','비바람과 돌을 맞는 바깥쪽 유리 한 장'],[[60,0,55.6],'은 코팅','아주 얇은 은막. 적외선을 되비춤'],[[130,0,47],'접착 필름','깨져도 조각을 붙들고 소리를 줄임'],[[90,0,20],'내부 유리','실내를 향해 안쪽에 붙은 유리 한 장'],[[126,-30,142],'적외선','되돌아 나가 실내가 덜 뜨거워짐'],[[176,1,-26],'가시광선','일부만 지나 실내가 눈부시지 않음']]);});
+/* ── 앞좌석: 가운데를 앞뒤로 잘랐다 ── */
+detail('seat',A=>{const N=near(A,4.4,[1500,-60,860],360),L0=-190;
+ const C=rnd([[1080,470],[1070,600],[1100,650],[1340,632],[1620,612],[1760,560],[1740,470]],50),B=rnd([[1640,560],[1700,860],[1770,1100],[1840,1160],[1900,1130],[1890,980],[1830,640],[1790,520],[1700,500]],50),H=rnd([[1790,1170],[1800,1300],[1840,1345],[1890,1330],[1896,1210],[1880,1160]],36),ins=(q,k)=>{const c=q.reduce((a,p)=>[a[0]+p[0]/q.length,a[1]+p[1]/q.length],[0,0]);return q.map(p=>{const d=Math.hypot(p[0]-c[0],p[1]-c[1]);return[c[0]+(p[0]-c[0])*(1-k/d),c[1]+(p[1]-c[1])*(1-k/d)];});};
+ N.body(b=>{const bol=(q,l0,l1)=>exL(b,rnd(q,60),l0,l1,SEATD,{smooth:30});for(const d of[-205,-60]){bx(b,1060,1700,d-15,d+15,372,392,'#5a6067');for(const s of[1130,1600])bx(b,s,s+30,d-10,d+10,392,474,'#5a6067');}bol([[1110,480],[1100,610],[1140,668],[1400,662],[1640,650],[1740,560],[1720,480]],-245,-190);bol([[1650,600],[1690,800],[1750,1000],[1820,1080],[1880,1060],[1870,940],[1810,640],[1740,540]],-238,-170);
+  exL(b,C,L0,0,SEATC,{smooth:30});exL(b,B,-170,0,SEATC,{smooth:30});exL(b,H,-125,0,SEATC,{smooth:30});});
+ N.body(b=>secX(b,[[C,'#8d8a83'],[ins(C,9),'#fff3cf'],[B,'#8d8a83'],[ins(B,9),'#fff3cf'],[H,'#8d8a83'],[ins(H,9),'#fff3cf'],[band([[1120,520],[1420,508],[1700,506]],-14),'#5b646d'],[band([[1756,540],[1800,760],[1846,980],[1866,1100]],-13),'#5b646d'],[ringUV(1748,528,20,16),'#7d8a96'],[ringUV(1748,528,8,12),'#d9dee2'],[band([[1830,1090],[1838,1240]],-9),'#9aa1a8'],
+  [range(7,i=>sx(1150+i*66,1160+i*66,560,640-i*4)),'#8db4d8',{eo:.2}],[sx(1140,1570,548,562),'#8db4d8',{eo:.2}],[ringUV(1360,536,20,18),'#33373c'],[ringUV(1360,536,8,12),'#c3c8cd']]));
+ for(const s of[1220,1352,1484])arrowP(A,[N.q(s,0,590),N.q(s,0,690)],'#2f78b5',2.2);
+ calls(A,N.q,[[[1587,0,607],'인조가죽 겉감','작은 구멍이 뚫려 그 사이로 바람이 나옴'],[[1188,0,600],'폴리우레탄 폼','몸의 무게를 고르게 받치는 두꺼운 쿠션'],[[1360,0,536],'통풍 팬','방석 속에 난 길로 바람을 보내는 팬'],[[1816,0,836],'강철 골격','등받이와 방석의 모양을 잡는 뼈대'],[[1748,0,528],'등받이 회전축','등받이의 기울기를 바꿀 때 도는 자리'],[[1400,-60,392],'좌석 레일','바닥 가로대에 볼트로 붙는 앞뒤 레일'],[[1846,0,1270],'머리 받침','뒤에서 받힐 때 머리를 받쳐 목을 지킴'],[[1800,-238,900],'측면 지지부','옆에서 몸을 잡아 줌. 에어백이 든 자리']]);});
+/* ── 에어백 일곱 개의 자리 ── */
+detail('airbag',A=>{const N=near(A,2.35,[1700,0,800],240),BG='#f3f4f4',pf=(b,l,z,s0,s1,R)=>b.rev('y',mmL(l),mmL(z),[[mmS(s1),0],[mmS(s1)+.1,mmL(R*.7)],[mmS((s0+s1)/2),mmL(R)],[mmS(s0)-.1,mmL(R*.7)],[mmS(s0),0]],BG,{n:24,smooth:80,gl:.2,nl:true});
+ N.body(b=>{seatR(b);seatF(b,-368);dashB(b);consB(b);
+  const cur=(g,o)=>{const T=range(11,i=>{const s=806+i*198.7;return[s,ZR(s)-30];}),B=T.map(([s,z],i)=>[s,Math.max(820,z-(i===0||i===10?120:430)+(i%2?26:0))]);b.solid(f=>{const q=(p,k)=>W(p[0],g*(sideL(p[0],p[1])-150-k),p[1]);for(let i=0;i<10;i++){f([q(T[i],0),q(T[i+1],0),q(B[i+1],0),q(B[i],0)],[g,0,0],BG,{two:true,gl:.1,...o});}},false);};cur(-1,{});
+  pf(b,-390,1010,900,1210,250);b.ball(0,0,0,.001,BG);exL(b,rnd([[1600,620],[1560,900],[1640,1080],[1760,1060],[1790,820],[1740,600]],60),-600,-548,BG,{smooth:40,gl:.2});
+  seatF(b,368);wheelS(b);pf(b,364,950,1130,1330,300);exL(b,rnd([[1560,640],[1520,900],[1590,1080],[1700,1060],[1740,820],[1690,620]],60),150,206,BG,{smooth:40,gl:.2});exL(b,rnd([[1600,620],[1560,900],[1640,1080],[1760,1060],[1790,820],[1740,600]],60),552,604,BG,{smooth:40,gl:.2});});
+ A.body(b=>{});const T=range(11,i=>{const s=806+i*198.7;return[s,ZR(s)-30];}),B=T.map(([s,z],i)=>[s,Math.max(820,z-(i===0||i===10?120:430)+(i%2?26:0))]),cq=p=>N.q(p[0],sideL(p[0],p[1])-150,p[1]);A.poly([...T,...B.slice().reverse()].map(cq),'#ffffff',{'fill-opacity':.42,stroke:'#5b646d','stroke-opacity':.8,'stroke-width':.8});for(let i=1;i<10;i++)A.poly([cq(T[i]),cq(B[i])],'none',{stroke:'#5b646d','stroke-opacity':.35,'stroke-width':.6});
+ calls(A,N.q,[[[1330,364,1050],'핸들 에어백','핸들 속에서 부풀어 머리와 가슴을 받침'],[[1000,-330,1238],'조수석 에어백','대시보드 위에서 부풀어 조수석을 받침'],[[1660,604,860],'전면 좌석 측면 에어백','등받이의 바깥쪽 옆구리에 하나씩 있음'],[[1600,206,960],'중앙 에어백','두 사람의 머리가 부딪히지 않게 막음'],[[2300,640,1240],'커튼 에어백','지붕 옆에서 창을 따라 길게 내려옴'],[[760,-420,960],'대시보드','조수석 에어백을 접어 넣어 둔 앞쪽 판'],[[2620,-60,900],'후면 좌석','커튼 에어백이 이 자리의 창까지 덮어 줌']]);});
+/* ── 보닛과 보행자 보호 장치: 사람과 부딪혀 보닛의 뒤쪽이 들린 모습. 왼쪽 절반을 걷어 속을 보인다. 들리는 높이는 대표 ── */
+detail('hood',A=>{const N=near(A,2.6,[-190,40,760],230),UP=105,hu=(t,h)=>{const p=hood(t,h);return[p[0],p[1],p[2]+UP*t*KM];},IN=(t,h)=>{const p=hood(t,h);return[p[0],p[1],p[2]+(UP*t-24-7*Math.sin(t*22))*KM];};
+ N.body(b=>{gp(b,-3,b=>frontB(b,'R'));gp(b,-2,b=>X.fender(b,-1));
+  /* 앞 공간의 뼈대: 충격탑, 바퀴집, 격벽 */frontB(b,'C');radB(b);thBeam(b);
+  /* 앞의 충돌 보와 발포재. 발포재 속 튜브의 양 끝에 압력 센서가 있다 */gp(b,2,b=>{beamB(b,{front:1});const P=range(9,i=>{const l=-796+i*199;return[l,-604-186*(1-(l/796)**2)];});for(let i=1;i<7;i++){const[a,sa]=P[i],[e,se]=P[i+1],q=(l,s,k,z)=>W(s-k,l,z);b.solid(f=>{f([q(a,sa,52,424),q(e,se,52,424),q(e,se,46,512),q(a,sa,46,512)],[0,1,.08],'#ece3cb',{gl:.1,e:[true,i===6,true,i===1]});f([q(a,sa,46,512),q(e,se,46,512),q(e,se,2,512),q(a,sa,2,512)],[0,0,1],'#f4ecd6',{gl:.1,e:[true,i===6,true,i===1]});if(i===6)f([q(e,se,52,424),q(e,se,2,424),q(e,se,2,512),q(e,se,46,512)],[1,0,0],'#ddd2b6');},true);}
+   gp(b,.1,b=>b.wire(P.slice(1,8).map(([l,s])=>W(s-24,l,517)),1.5,'#3a3e43',{R:2}));for(const[l,s]of[P[1],P[7]])bx(b,s-40,s-6,l-18,l+18,512,546,'#4a4f56');});
+  /* 보닛: 오른쪽 절반만. 겉판과 안판 사이가 빈 두 겹 */gp(b,4,b=>skin(b,IN,[0,1,7],[-1,0,4],BODYI,{back:'#7d858d'}));gp(b,4.5,b=>{skin(b,hu,[0,1,7],[-1,0,4],BODY,{back:BODYI});const n=16;b.solid(f=>{for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n;f([IN(t0,0),IN(t1,0),hu(t1,0),hu(t0,0)],[1,0,0],'#eef1f3',{e:[true,i===n-1,true,i===0]});}},false);});
+  /* 들림 장치: 보닛 뒤쪽의 좌우 */for(const g of[-1,1])gp(b,g>0?6:3,b=>{const s=360,l=g*620,z=930;bx(b,s-46,s+46,l-34,l+34,z-60,z-10,'#5a6168');cylZ(b,s,l,z-10,z+92,20,'#8b9299',{n:18});cylZ(b,s,l,z+92,z+92+UP-14,10,'#dfe3e6',{n:14});cylZ(b,s,l,z+92+UP-14,z+92+UP-4,20,'#3a3e43',{n:16});b.wire([W(s-30,l,z-40),W(s-90,l-g*30,z-60),W(s-110,l-g*110,z-70)],1.3,ORG,{R:3});});
+  gp(b,5,b=>X.cowl(b));gp(b,7,b=>frontB(b,'L'));gp(b,8,b=>{X.fender(b,1);});gp(b,9,b=>{const n=12,q=(rr,a)=>{const s=rr*Math.cos(a*RD),z=350+rr*Math.sin(a*RD);return W(s,sideL(s,z)+12,z);};for(let i=0;i<n;i++){const u=-14+122*i/n,v=-14+122*(i+1)/n;b.solid(f=>f([q(415,u),q(456,u),q(456,v),q(415,v)],[1,0,.1],CLAD,{gl:.1,e:[i===0,true,i===n-1,true]}),true);}});gp(b,7.5,b=>wheel(b,0,1,{n:36}));gp(b,10,b=>camB(b,1,c=>c[0]===380&&c[1]>0));});
+ const L=(t,h)=>{const p=hu(t,h);return[(1512-p[1]/KM),p[0]/KM,p[2]/KM];};
+ {const a=L(.97,-.3);arrowP(A,[N.q(a[0],a[1],a[2]-UP),N.q(a[0],a[1],a[2]+95)],HOT,3);}
+ calls(A,N.q,[[L(.5,-.45),'보닛','알루미늄. 부딪히면 뒤가 들려 틈을 만듦'],[[360,620,1000],'보닛 들림 장치','뒤쪽 좌우에 하나씩. 보닛을 밀어 올림'],[[180,sideL(180,880),895],'펜더','앞바퀴를 덮는 강판. 여닫지 않는 판'],[[-470,699,706],'상부 보','펜더 안쪽에서 충격을 나눠 받는 강판 보'],[[-65,501,842],'충격탑','쇼크 업소버의 윗머리를 받치는 상자'],[[-822,240,468],'보행자 보호 발포재','속의 공기 튜브가 사람을 알아챔'],[[300,300,1088],'앞유리 하부 가림판','보닛과 앞유리 사이의 틈을 덮는 검은 판'],[[380,962,822],'펜더 카메라','옆과 뒤쪽을 함께 보는 카메라']]);});
+/* ── 저전압 배선과 제어 상자의 자리: 차체를 흐리게 깔고 전기 장치만 또렷하게 그린다. 배선의 길과 상자의 크기는 대표 ── */
+detail('lvw',A=>{const N=near(A,1.12,[1330,0,620]),K='#33373c';{const z=(186-620)*KM*1.12;A.poly([A.Q(-6,-6,z),A.Q(A.W+10,-6,z),A.Q(A.W+10,A.D+10,z),A.Q(-6,A.D+10,z)].map(p=>[p[0]+6,p[1]+14]),'#000',{'fill-opacity':.09,filter:'url(#blur)'});}
+ N.body(b=>{gp(b,-6,b=>{gp(b,-9,b=>tailB(b,-1));frameS(b,-1,{lv:(k,f)=>gp(b,-8+k*.5,f)});});floorB(b);gp(b,-.5,b=>castR(b,{lite:1}));gp(b,2,b=>frontB(b));gp(b,4,b=>dashB(b));gp(b,6,b=>{tailB(b,1);frameS(b,1,{lv:(k,f)=>gp(b,1+k,f)});});});
+ A.g.lastChild.setAttribute('opacity','.34');
+ N.body(b=>{const w=(n,q,r=2)=>gp(b,n,b=>b.wire(q.map(([s,l,z])=>W(s,l,z)),r,K,{R:5})),con=(b,s,l,z,g)=>range(4,i=>bx(b,s+8+i*19,s+22+i*19,l+(g>0?0:-9),l+(g>0?9:0),z,z+30,i%2?'#e4e6e7':'#5b7fa0'));
+  /* 좌우 문턱을 따라 뒤로 */for(const g of[-1,1])w(g>0?8:-2,[[650,g*650,600],[700,g*716,420],[1500,g*716,372],[2280,g*716,380],[2430,g*716,460],[2590,g*716,692],[2890,g*716,800],[3200,g*690,730],[3480,g*580,730]]);
+  /* 앞쪽 고리 */w(-1,[[200,-10,765],[330,-200,820],[330,-676,850],[130,-660,868],[-130,-660,868],[-190,-676,800],[-300,-676,690],[-560,-560,560]]);w(2.5,[[200,30,765],[330,240,820],[330,676,850],[130,660,868],[-130,660,868],[-190,676,800],[-300,676,690],[-560,560,560]]);w(3,[[-560,-560,560],[-600,0,580],[-560,560,560]],1.6);
+  /* 격벽을 따라 좌우 상자를 잇는 묶음 */w(1,[[640,-560,650],[610,-240,620],[610,240,620],[640,560,650]]);w(1.5,[[210,10,765],[470,10,700],[610,10,622]]);
+  /* 실내 바닥을 지나 에어백 제어 상자로 */w(1.6,[[612,0,620],[700,0,420],[900,0,318],[1200,0,318]],1.6);
+  const G=1.4,big=(n,c,f,sh=[0,0,0])=>gp(b,n,b=>b.move(sh.map(v=>v*KM),b=>b.grow(G,W(...c),f)));
+  big(1,[1246,0,301],b=>{bx(b,1190,1302,-52,52,301,340,'#c6ccd1',{m:1});for(const l of[-30,8])bx(b,1180,1190,l,l+24,306,330,'#e0a23a');});
+  big(2,[612,-372,687],compuB,[44,0,0]);
+  for(const g of[-1,1])big(g>0?7:0,[645,g*560,630],b=>{bx(b,596,694,g*560-62,g*560+62,560,700,'#c6ccd1',{m:1});con(b,596,g*560+62,574,1);con(b,596,g*560+62,618,1);con(b,596,g*560+62,662,1);},[g>0?0:-54,0,0]);
+  big(3,[173,-13,756],b=>{bx(b,110,236,-66,40,726,786,'#c6ccd1',{m:1});con(b,132,40,740,1);for(let i=0;i<4;i++)bx(b,102,110,-58+i*25,-40+i*25,738,768,i%2?'#e4e6e7':'#5b7fa0');},[-90,0,-30]);
+  big(4,[156,133,850],lvB,[24,0,0]);w(4.5,[[185,212,984],[185,212,1004],[215,60,1000],[240,-160,930],[240,-160,768]],1.8);});
+ calls(A,N.q,[[[173,-103,768],'전면 제어 상자','격벽 앞. 앞 장치의 전원과 신호를 맡음'],[[620,646,690],'좌측 제어 상자','운전석 발치. 차체 왼쪽 부품을 맡음'],[[640,-640,728],'우측 제어 상자','조수석 발치. 차체 오른쪽 부품을 맡음'],[[1246,0,340],'에어백 제어 상자','바닥 가운데. 충돌 때 에어백을 터뜨림'],[[110,200,930],'저전압 배터리','제어 상자와 컴퓨터에 먼저 전기를 댐'],[[602,-328,690],'차량 컴퓨터','조수석 앞의 격벽에 세워 붙인 컴퓨터'],[[1900,716,376],'측면 배선','문턱을 따라 뒤로 감 (길은 대표 배치)'],[[-190,676,800],'전면 배선','등화와 열관리 장치로 감 (대표 배치)']]);});
+};
+</script>
+<script src="assets/diagram.js"></script>
+<!-- explorer --><script src="assets/explorer/modely.js"></script><script src="assets/explorer/explorer.js"></script><script>if(!window.__ic)document.getElementById("xcss").remove()</script><!-- /explorer -->
+</body></html>

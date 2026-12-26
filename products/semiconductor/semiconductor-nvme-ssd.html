@@ -1,0 +1,1084 @@
+---
+layout: none
+permalink: /semiconductor-nvme-ssd.html
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>M.2 NVMe SSD 분해 구조도 · 메모리 · WhatsMadeOf</title>
+<meta name="claude:search" content="M.2 2280 NVMe SSD 2TB(예시: 삼성 990 PRO)를 뒷면 구리 방열 라벨, PCB 기판(M키 금 접점), 낸드 플래시 2개, Pascal 컨트롤러와 LPDDR4 D램 캐시, 전원 부품, 앞면 라벨의 6개 층으로 나눈 등각 분해도입니다. 낸드 패키지 → 다이 16장 → 176단 셀 배열 → 전하 저장형 셀까지 단면 상세도로 이어집니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style id="theme">:root{--dot:#d4d4d4}
+html[data-theme="dark"]{--ui:#2c2c2c;--canvas:#1e1e1e;--bd:#444;--ink:#f5f5f5;--ink2:#a0a0a0;--ink3:#6b6b6b;--sel:#0d99ff;--selbg:#1f3a52;--hover:#383838;--dot:#3a3a3a;color-scheme:dark}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]){--ui:#2c2c2c;--canvas:#1e1e1e;--bd:#444;--ink:#f5f5f5;--ink2:#a0a0a0;--ink3:#6b6b6b;--sel:#0d99ff;--selbg:#1f3a52;--hover:#383838;--dot:#3a3a3a;color-scheme:dark}}
+#thm{margin-left:auto;flex:none;height:28px;padding:0 10px;border:1px solid var(--bd);border-radius:6px;background:var(--ui,var(--panel));color:var(--ink);font:12.5px "Pretendard Variable","Pretendard",sans-serif;cursor:pointer;white-space:nowrap}#thm:hover{border-color:var(--sel)}
+</style>
+<style>
+/* VOICE: 차분한 엔지니어링 도면, 군더더기 없는 디자인 툴 화면
+   IDEA: 디자인 툴 편집 화면 = 레이어 목록 / 캔버스 / 속성 패널
+   PICTURE: 흰 설계도 프레임 위 M.2 NVMe SSD 등각 분해 선화
+   COLOUR and TYPE: 흰색 UI, 회색 캔버스, 선택 파랑 #0d99ff, 소재별 연한 색 / Pretendard
+   LAYOUT: 48px 상단바, 240px 왼쪽, 가변 캔버스, 300px 오른쪽, 8px 단위 */
+:root{--ui:#ffffff;--canvas:#f5f5f5;--bd:var(--bd);--ink:#1e1e1e;--ink2:#757575;--ink3:#b3b3b3;--sel:#0d99ff;--selbg:#e5f4ff;--hover:#f5f5f5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--ui);color:var(--ink);font:13px/1.5 "Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+</style>
+<style id="real">
+#r3{position:absolute;inset:0;display:none;background:radial-gradient(120% 90% at 50% 35%,#f4f5f7 0%,#dcdfe4 70%,#c9cdd3 100%)}
+html[data-theme="dark"] #r3{background:radial-gradient(120% 90% at 50% 35%,#3a3c41 0%,#232427 70%,#18191b 100%)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #r3{background:radial-gradient(120% 90% at 50% 35%,#3a3c41 0%,#232427 70%,#18191b 100%)}}
+#r3 canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#r3h{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:none;font-size:12px;color:var(--ink2);background:var(--ui);padding:4px 10px;border-radius:6px;box-shadow:0 0 0 1px var(--bd);white-space:nowrap}
+.cv.real #r3,.cv.real #r3h{display:block}
+.cv.real #frame,.cv.real #frame2{display:none!important}
+</style>
+<style id="crumb">@media(max-width:600px){.bc-g{display:none}}</style>
+<style id="lv">.row .lv{flex:none;min-width:26px;padding:0 4px;height:16px;line-height:16px;border-radius:4px;font-size:10px;font-weight:500;text-align:center;background:#eef0f4;color:#4a4f59}.row .lv.mat{background:#fbefe0;color:#8a5414}.lvk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:4px 16px 8px 32px;font-size:11px;color:var(--ink3);list-style:none}.lvk .lv{display:inline-block;min-width:22px;padding:0 4px;height:15px;line-height:15px;border-radius:4px;font-size:10px;text-align:center;background:#eef0f4;color:#4a4f59}.lvk .lv.mat{background:#fbefe0;color:#8a5414}</style></head>
+<body>
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#semiconductor" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#semiconductor" style="color:var(--ink2);text-decoration:none">반도체</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">메모리</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">M.2 NVMe SSD 분해 구조도</b>
+    </div>
+<div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 낸드)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr) 300px;height:calc(100vh - 48px)}
+.side{background:var(--ui);overflow-y:auto}
+.left{border-right:1px solid var(--bd)}
+.right{border-left:1px solid var(--bd)}
+.ph{height:40px;display:flex;align-items:center;padding:0 16px;font-weight:600;border-bottom:1px solid var(--bd)}
+.ph .tab{margin-right:16px;color:var(--ink2);font-weight:500}
+.ph .tab.on{color:var(--ink);font-weight:600}
+@media (max-width:960px){.app{grid-template-columns:1fr;height:auto}.left{order:2;border-right:0;border-top:1px solid var(--bd)}.right{order:3;border-left:0;border-top:1px solid var(--bd)}.cv{order:1;height:78vh}}
+
+/* layer tree */
+.tree{list-style:none;margin:0;padding:8px 0}
+.row{height:32px;display:flex;align-items:center;gap:8px;padding:0 16px 0 calc(8px + var(--d,0) * 16px);cursor:pointer;white-space:nowrap;user-select:none}
+.row:hover{background:var(--hover)}
+.row.on{background:var(--selbg)}
+.row.hv{box-shadow:inset 0 0 0 1px var(--sel)}
+.row .chev{width:16px;height:16px;flex:none;display:grid;place-items:center;color:var(--ink2);transition:transform .15s}
+.row.open .chev{transform:rotate(90deg)}
+.row .ic{width:16px;height:16px;flex:none}
+.row .nm{overflow:hidden;text-overflow:ellipsis}
+.row .ct{margin-left:auto;color:var(--ink3);font-size:12px}
+.row.sub .nm{color:var(--ink2)}
+.row.sub.on{background:var(--selbg)}.row.sub.on .nm{color:var(--ink)}
+
+/* canvas */
+.cv{position:relative;background-color:var(--canvas);background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.2px);background-size:16px 16px;overflow:hidden}
+.frame{position:absolute;left:50%;top:48px;bottom:72px;aspect-ratio:600/760;max-width:calc(100% - 48px);transform:translateX(-50%);background-color:#fff;background-image:linear-gradient(#eef0f4 1px,transparent 1px),linear-gradient(90deg,#eef0f4 1px,transparent 1px),linear-gradient(#f6f7f9 1px,transparent 1px),linear-gradient(90deg,#f6f7f9 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.06)}
+.frame{transition:left .35s cubic-bezier(.2,.85,.25,1),max-width .35s}
+.f2{display:none}
+.cv.split .frame{left:calc(25% + 4px);max-width:calc(50% - 32px)}
+.cv.split .f2{display:block;left:calc(75% - 4px)}
+#fig2{display:block;width:100%;height:100%}
+.f2x{position:absolute;right:8px;top:8px;width:24px;height:24px;border:0;border-radius:5px;background:transparent;color:var(--ink2);font:16px/1 "Pretendard Variable","Pretendard",sans-serif;cursor:pointer}
+.f2x:hover{background:var(--hover)}
+.f2nav{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:4px;z-index:1}
+.f2nav button{width:24px;height:24px;border:0;border-radius:5px;background:var(--ui);box-shadow:0 0 0 1px var(--bd);color:var(--ink);font:16px/1 "Pretendard Variable","Pretendard",sans-serif;cursor:pointer}
+.f2nav button:hover:not(:disabled){background:var(--hover)}
+.f2nav button:disabled{color:var(--ink3);cursor:default}
+.f2nav span{display:none}
+@media (max-width:1280px){.f2nav span{display:none}}
+.flabel{position:absolute;left:0;top:-24px;font-size:12px;color:var(--ink2);white-space:nowrap}
+.zw{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .2s}
+#fig{display:block;width:100%;height:100%}
+.sheet{position:absolute;right:0;top:-24px;display:flex;font-size:11px;line-height:16px;color:var(--ink2);background:var(--ui);border:1px solid var(--bd);border-radius:3px;white-space:nowrap;pointer-events:none}
+.sheet span{padding:0 6px;border-right:1px solid var(--bd)}
+.sheet span:nth-child(odd){color:var(--ink3);padding-right:2px;border-right:0}
+.sheet span:last-child{border-right:0}
+#f2l{max-width:calc(100% - 200px)!important}
+#frame>.sheet span:nth-child(-n+2){display:none}
+.tip{position:absolute;left:16px;bottom:16px;max-width:min(320px,calc(100% - 32px));background:var(--ui);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.08);padding:8px 12px;pointer-events:none}
+.tip b{display:block;font-weight:600}
+.tip span{display:block;color:var(--ink2);font-size:12px}
+.tb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:40px;padding:4px;background:var(--ui);border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.1)}
+.tb button{height:32px;min-width:32px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:500 13px "Pretendard Variable","Pretendard",sans-serif;cursor:pointer}
+.tb button:hover{background:var(--hover)}
+.tb button.on{background:var(--sel);color:#fff}
+.tb .sep{width:1px;height:20px;background:var(--bd);margin:0 4px}
+.tb .z{min-width:48px;text-align:center;color:var(--ink2);font-variant-numeric:tabular-nums}
+@media (max-width:600px){.tip{bottom:auto;top:8px;left:8px}.frame{top:56px}}
+
+/* drawing */
+.fc{stroke:rgba(0,0,0,.16);stroke-width:.9;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.sil{fill:none;stroke:#1e1e1e;stroke-width:.9;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.ln{vector-effect:non-scaling-stroke;stroke-linecap:round}
+.ball{stroke:#71717a;stroke-width:.6;vector-effect:non-scaling-stroke}
+.sub{transition:transform .7s cubic-bezier(.2,.85,.25,1);cursor:pointer;filter:drop-shadow(0 5px 5px rgba(0,0,0,.13))}
+.layer,.gpu{transition:opacity .3s}
+#fig.dim .layer:not(.on),#fig.dim .gpu{opacity:.18}
+#fig.asm .shell-xr,#fig:not(.asm) .shell-op{display:none}
+#fig.asm .xd{stroke-dasharray:none}
+.ov rect{vector-effect:non-scaling-stroke}
+@media (prefers-reduced-motion:reduce){.sub,.zw{transition:none}}
+
+/* inspector */
+.panel{display:none}
+.panel.on{display:block}
+.ihead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--bd)}
+.ihead b{font-weight:600}
+.ihead .k{margin-left:auto;color:var(--ink3);font-size:12px}
+.sec{padding:12px 16px 16px;border-bottom:1px solid var(--bd)}
+.st{font-weight:600;font-size:12px;margin:0 0 8px}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pf{display:flex;flex-direction:column;justify-content:center;min-height:32px;padding:4px 8px;background:var(--hover);border-radius:5px}
+.pf.w{grid-column:1/-1}
+.pf span{font-size:11px;color:var(--ink2);line-height:1.3}
+.pf b{font-weight:500;font-variant-numeric:tabular-nums;line-height:1.4}
+.easy{margin:0 0 8px}
+.why{margin:0;padding-left:16px;color:var(--ink2)}
+.why li{margin:2px 0}
+.fill{display:flex;align-items:center;gap:8px;height:32px;cursor:pointer;border-radius:5px;padding:0 4px;margin:0 -4px}
+.fill:hover{background:var(--hover)}
+.fill i{width:16px;height:16px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);flex:none}
+.fill code{margin-left:auto;font:12px "Pretendard Variable","Pretendard",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink2)}
+details{border-top:1px solid var(--bd)}
+details:first-of-type{border-top:0}
+summary{height:32px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:16px;height:16px;flex:none;background:no-repeat center/8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 1l3 3-3 3' fill='none' stroke='%23757575' stroke-width='1.2'/%3E%3C/svg%3E");transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details p{margin:0 0 8px 24px;color:var(--ink2)}
+.co{margin:0 0 12px 24px;font-size:12px;color:var(--ink2)}
+.co b{color:var(--ink);font-weight:600}
+.src{margin:0;font-size:12px;color:var(--ink2)}
+.links{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.links li span{display:block;font-size:11px;color:var(--ink3)}
+.links a{color:var(--sel);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.peer{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.peer li{border:1px solid var(--bd);border-radius:6px;padding:7px 9px;font-size:12px;line-height:1.45}
+.peer li.me{border-color:var(--sel);background:var(--selbg)}
+.pbtn{margin-top:5px;height:24px;padding:0 8px;border:1px solid #0d99ff;border-radius:5px;background:var(--ui);color:#0d99ff;font:500 11.5px "Pretendard Variable","Pretendard",sans-serif;cursor:pointer}.pbtn:hover{background:var(--selbg)}
+.peer b{display:block;font-size:12.5px}
+.peer span{color:var(--ink2)}
+.peer a{color:var(--sel);text-decoration:none;font-size:11px}
+.note{padding:12px 16px 24px;font-size:12px;color:var(--ink3)}
+</style>
+
+<style id="mobile">
+/* 휴대폰·태블릿 대응: 캔버스 폭(컨테이너 쿼리)과 화면 폭에 맞춰 안내 카드·도구막대·상세도 배치를 바꾼다 */
+.cv{container-type:inline-size;container-name:cv}
+button,a,summary,.row,.fill,.sub,#fig,#fig2{touch-action:manipulation}
+@container cv (max-width:1000px){.tb{left:auto;right:16px;transform:none}}
+@container cv (max-width:780px){
+ .tip{left:8px;right:8px;top:8px;bottom:auto;max-width:none;padding:6px 10px}
+ .tip small{display:none}
+ .tip b,.tip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .frame{top:90px}
+ .tb{left:50%;right:auto;transform:translateX(-50%)}
+ #frame>.flabel{max-width:45%;overflow:hidden;text-overflow:ellipsis}
+ #frame>.sheet span:nth-child(-n+4){display:none}
+}
+@container cv (max-width:440px){
+ .tb{gap:2px;padding:3px;max-width:calc(100% - 16px)}
+ .tb button,.tb a.chem{padding:0 6px}
+ .tb .sep{margin:0 2px}
+ .tb .z{min-width:40px}
+ .frame{max-width:calc(100% - 24px);bottom:68px}
+}
+@media (max-width:960px){
+ .cv{height:78vh;height:78svh}
+ .right{order:2}.left{order:3}
+ .cv.split{height:150vh;height:150svh}
+ .cv.split .frame{left:50%;max-width:calc(100% - 48px);bottom:calc(50% + 16px)}
+ .cv.split .f2{top:calc(50% + 40px);bottom:72px}
+}
+@media (min-width:961px) and (max-width:1180px){.app{grid-template-columns:200px minmax(0,1fr) 260px}}
+@media (max-width:600px){
+ header>div{flex-wrap:wrap;height:auto!important;padding:8px 12px!important;row-gap:8px}
+ header>div>div:first-of-type{flex:1 1 calc(100% - 120px)}
+ header>div>div:first-of-type>span{display:none}
+ header>div>div:first-of-type>b{overflow:hidden;text-overflow:ellipsis}
+ #sw{order:3;flex:1 1 auto!important;margin-left:0!important}
+ header>div>div[style*="flex:1"]:not(#sw){display:none}
+ #tEx{order:4}
+}
+@media (pointer:coarse){
+ #sq{font-size:16px!important}
+ .tb{height:44px}.tb button,.tb a.chem{height:36px}
+ .f2nav button,.f2x{width:36px;height:36px}
+ .row,summary,.fill{height:40px}
+}
+</style>
+<style id="mobile2">
+@container cv (max-width:780px){#r3h{top:auto;bottom:64px;font-size:11px}}
+
+.tb button,.tb a.chem,.tb .z{white-space:nowrap;flex:none}
+@container cv (max-width:780px){.tip small{display:none!important}}
+@media (max-width:600px){
+header>div{row-gap:0!important}
+header>div::after{content:"";order:2;flex-basis:100%;height:0}
+header>div>div:first-of-type{order:1;flex:1 1 0!important;min-width:0;gap:6px!important}
+header>div>div:first-of-type>a{flex:none;font-size:12px}
+header>div>div:first-of-type>b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#tEx{order:2!important;padding:0 12px!important;flex:none}
+#thm{order:3;margin-top:8px;flex:none}
+#sw{order:4!important;flex:1 1 0!important;min-width:0!important;margin-top:8px;margin-left:8px!important}
+}
+@container cv (max-width:520px){
+.tb:has(a.chem:nth-of-type(3)){flex-wrap:wrap;height:auto!important;justify-content:center;row-gap:2px;width:calc(100% - 16px);max-width:400px}
+.tb:has(a.chem:nth-of-type(3))::after{content:"";order:2;flex-basis:100%;height:0}
+.tb:has(a.chem:nth-of-type(3)) span.sep:first-of-type{display:none}
+.tb:has(a.chem:nth-of-type(3)) span.sep:nth-of-type(2),.tb:has(a.chem:nth-of-type(3)) #zOut,.tb:has(a.chem:nth-of-type(3)) #zv,.tb:has(a.chem:nth-of-type(3)) #zIn{order:1}
+.tb:has(a.chem:nth-of-type(3)) a.chem{order:3}
+.cv:not(.split):has(.tb a.chem:nth-of-type(3)) .frame{bottom:110px}
+.cv.split:has(.tb a.chem:nth-of-type(3)) .f2{bottom:110px}
+}
+
+#m2leg{display:none;position:absolute;left:0;right:0;bottom:0;max-height:44%;overflow:auto;margin:0;padding:6px 8px 8px;list-style:none;background:#fff;border-top:1px solid #e6e6e6;color:#1e1e1e;font-size:12.5px;line-height:1.35}
+#m2leg li{display:grid;grid-template-columns:22px 1fr;column-gap:8px;padding:6px 2px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+#m2leg li:last-child{border-bottom:0}
+#m2leg i{grid-row:span 2;width:20px;height:20px;border-radius:50%;background:#1e1e1e;color:#fff;font:600 11px/20px "Pretendard Variable","Pretendard",sans-serif;text-align:center;font-style:normal}
+#m2leg li.lk i{background:#0d99ff}#m2leg li.lk b{color:#0d99ff}
+#m2leg b{font-weight:600}
+#m2leg span{color:#666;font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#m2leg span:empty{display:none}
+@container cv (max-width:780px){.f2 .sheet span:nth-child(-n+2){display:none}.f2 #f2l{max-width:52%!important}}
+</style>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span><span class="tab">에셋</span></div>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">SSD-01 · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="218 500 460 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="M.2 NVMe SSD 층별 분해 등각 투영 선화">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>SSD-01</span><span>VIEW</span><span>등각 · 분해</span><span>SCALE</span><span>1칸 = 0.3mm · 두께 3배</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품 확대 등각도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">M.2 NVMe SSD 2TB (낸드 2 · 컨트롤러 1 · D램 1)</b><span id="ts">마우스를 올리면 부품 이름이, 누르면 하위 소재가 펼쳐집니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid #bfe3ff;border-radius:8px;background:#f2f9ff">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>M.2 NVMe SSD 2TB</b><span class="k">프레임 · 6개 층</span></div><!-- AI links --><div class="sec"><div class="st">상위 제품</div><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-dgx-spark.html">DGX 스파크 ↗</a></div>
+<div class="sec"><div class="st">AI 공급망 · 함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-tray.html">수랭식 컴퓨트 트레이 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-server.html">랙마운트 GPU 서버 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-enterprise-ssd.html">기업용 SSD ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-nand.html">적층 낸드 패키지 ↗</a></div>
+<!-- /AI links -->
+      <div class="sec"><div class="st">핵심 수치 (예시 제품: 삼성 990 PRO 2TB)</div><div class="props">
+        <div class="pf"><span>규격</span><b>M.2 2280</b></div>
+        <div class="pf"><span>연결</span><b>PCIe 4.0 · NVMe</b></div>
+        <div class="pf"><span>낸드 칩</span><b>2개 × 1TB</b></div>
+        <div class="pf"><span>낸드 다이</span><b>512Gb × 32장</b></div>
+        <div class="pf"><span>낸드 종류</span><b>176단 TLC V-NAND</b></div>
+        <div class="pf"><span>D램 캐시</span><b>LPDDR4 2GB × 1</b></div>
+        <div class="pf w"><span>컨트롤러</span><b>Pascal · 8nm · ARM 기반</b></div>
+        <div class="pf w"><span>크기 · 실장</span><b>22 × 80 mm · 한 면에만 칩</b></div>
+      </div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div>
+        <p class="easy">전원을 꺼도 데이터가 남는 '창고'입니다. 앞에서 본 DDR5가 전원을 끄면 지워지는 '작업대'라면, SSD는 낸드 칩에 오래 보관합니다.</p>
+        <ol class="why">
+          <li>낸드 칩 2개가 각각 1TB를 저장해 모두 2TB입니다.</li>
+          <li>왜 컨트롤러가 필요한가? 낸드는 덮어쓰기가 안 되고 큰 덩어리로만 지울 수 있어서, 어디에 쓸지 계속 정리해 주는 관리자가 필요합니다.</li>
+          <li>왜 D램이 따로 있나? 컨트롤러가 "이 파일은 낸드 몇 번 자리"라는 주소표를 빠르게 찾으려고 D램에 올려 둡니다.</li>
+          <li>그래서 SSD 하나에 저장(낸드), 관리(컨트롤러), 메모(D램) 세 종류 칩이 함께 들어갑니다.</li>
+        </ol></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links">
+        <li><span>리뷰 · 부품</span><a href="https://www.kitguru.net/components/ssd-drives/simon-crisp/samsung-990-pro-2tb-review/2">KitGuru: 990 PRO 2TB 기판 사진과 부품</a></li>
+        <li><span>리뷰 · 부품</span><a href="https://techpowerup.com/review/samsung-990-pro-2-tb/2.html">TechPowerUp: 990 PRO 2TB 분해</a></li>
+        <li><span>리뷰</span><a href="https://www.tomshardware.com/reviews/samsung-990-pro-ssd-review">Tom's Hardware: 990 PRO 리뷰</a></li>
+        <li><span>칩 구성</span><a href="https://hmc-tech.com/storage/samsung-990-pro-2tb-m-2-2280">낸드 칩 수 · 다이 수 · 다이 용량</a></li>
+      </ul></div>
+      <div class="sec"><p class="src">칩 종류와 개수(컨트롤러 1, D램 1, 낸드 2), 다이 16장 × 512Gb, 176단 TLC, 한 면 실장, 뒷면 구리 라벨은 위 리뷰로 확인했습니다. 컨트롤러의 낸드 채널 수, 전원 칩의 정확한 종류와 위치, 칩 크기, M키 홈의 정확한 자리는 확인하지 못한 예시입니다. 두께는 보기 좋게 3배로 늘렸습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 뒷면 방열 라벨</b><span class="k">그룹 · 1</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>1 / 6 (맨 아래)</b></div><div class="pf"><span>속</span><b>구리 박</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">뒷면에 붙은 정보 스티커인데, 안쪽에 얇은 구리가 들어 있습니다.</p>
+        <ol class="why"><li>컨트롤러는 일할 때 뜨거워집니다.</li><li>왜 구리? 구리는 열을 잘 퍼뜨려 한곳에 몰린 열을 넓게 나눕니다.</li><li>그래서 방열판 없는 노트북에서도 덜 뜨거워집니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>뒷면 구리 방열 라벨</summary><p>이 제품(2TB)은 칩이 앞면에만 있어 뒷면엔 라벨만 붙습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: KitGuru 리뷰(한 면 실장, 뒷면 라벨 속 구리 층).</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② PCB 기판</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>2 / 6</b></div><div class="pf"><span>규격</span><b>M.2 2280</b></div>
+        <div class="pf w"><span>크기</span><b>22 × 80 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">칩들을 잇는 도로망이자, 메인보드 슬롯에 꽂히는 판입니다. 이름의 2280은 폭 22mm, 길이 80mm라는 뜻입니다.</p>
+        <ol class="why"><li>오른쪽 끝 금 접점이 슬롯에 들어갑니다.</li><li>왜 홈(키)이 있나? 홈 자리가 규격마다 달라 맞지 않는 슬롯엔 안 들어가게 막습니다. NVMe SSD는 M키를 씁니다.</li><li>왼쪽 반원 홈은 나사로 눌러 고정하는 자리입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>PCB 기판 (다층 배선)</summary><p>유리섬유 판 사이에 구리 배선이 여러 층 들어 있습니다. 층 수는 확인 못 한 예시입니다.</p></details>
+        <details><summary>M.2 금 접점 (M키)</summary><p>PCIe 신호 4쌍(4레인)과 3.3V 전원이 이 접점으로 들어옵니다.</p></details></div>
+      <div class="sec"><p class="src">출처: TechPowerUp 리뷰(M.2 2280). 홈 위치는 예시입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 낸드 플래시</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>3 / 6</b></div><div class="pf"><span>칩</span><b>2개 × 1TB</b></div>
+        <div class="pf w"><span>칩 1개</span><b>512Gb 다이 16장 · 176단 TLC</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">실제로 데이터를 담는 칩입니다. 칩 하나를 열면 얇은 다이 16장이 계단처럼 쌓여 있습니다.</p>
+        <ol class="why"><li>512Gb 다이 16장 = 8Tb = 1TB입니다.</li><li>왜 계단처럼 쌓나? 다이마다 가장자리에 금선을 내려야 해서 조금씩 비켜 쌓습니다(HBM처럼 구멍을 뚫는 방식이 아님).</li><li>다이 안은 셀을 176층 위로 쌓은 3D 구조입니다. 옆으로 더 늘릴 수 없어 위로 쌓기 시작했습니다.</li><li>셀 하나가 3비트를 담아(TLC) 같은 면적에 더 많이 저장합니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>낸드 패키지 1 (1TB)</summary><p>컨트롤러에서 먼 쪽 칩입니다. 누르면 패키지 → 다이 → 셀 줄 → 셀 하나까지 들어갑니다.</p></details>
+        <details><summary>낸드 패키지 2 (1TB)</summary><p>D램 옆 칩입니다. 구성은 1번과 같습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: KitGuru(176단 TLC, 512Gb 다이), hmc-tech(칩 2개, 칩당 다이 16장). 다이 아래에 주변 회로를 까는 구조는 Tom's Hardware 리뷰에 나옵니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 컨트롤러 · D램 캐시</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>4 / 6</b></div><div class="pf"><span>D램</span><b>LPDDR4 2GB</b></div>
+        <div class="pf w"><span>컨트롤러</span><b>Pascal · 8nm · ARM 기반 · 니켈 도금</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">컨트롤러는 창고 관리자, D램은 관리자 책상 위 장부입니다.</p>
+        <ol class="why"><li>낸드는 같은 자리에 바로 덮어쓰지 못합니다.</li><li>그래서 새 자리에 쓰고 "이 파일은 이제 여기"라고 장부를 고칩니다.</li><li>왜 장부를 D램에? 낸드보다 훨씬 빨리 찾을 수 있어서입니다. 용량 1TB마다 약 1GB가 일반적인 비율입니다.</li><li>컨트롤러는 그 밖에 오류 고치기, 칩이 고르게 닳게 쓰기도 맡습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>LPDDR4 D램 캐시 2GB</summary><p>주소표(매핑 테이블)를 올려 두는 메모리입니다.</p></details>
+        <details><summary>Pascal 컨트롤러</summary><p>다이를 뒤집어 붙인 플립칩 패키지로 그렸습니다. 낸드 채널 수는 공개 자료로 확인하지 못했습니다.</p></details></div>
+      <div class="sec"><div class="st">비슷한 컨트롤러</div><ul class="peer">
+        <li class="me"><b>삼성 Pascal (이 그림)</b><span>소비자용 · PCIe 4.0 · 8nm · 삼성 SSD에만 씀 (예: 990 PRO)</span></li>
+        <li><b>파두(FADU) FC5161</b><span>데이터센터용 · PCIe 5.0 · 낸드 16채널 · 웨스턴디지털 Ultrastar DC SN861(U.2·E1.S)에서 확인</span><br><a href="https://at-web1.www.anandtech.com/show/21532/western-digital-uses-fadu-controller-for-pcie-gen5-enterprise-ssds">AnandTech 기사</a><br><button type="button" class="pbtn" onclick="openPeer('fdie')">회로 블록 그림 보기</button></li>
+        <li><b>파이슨(Phison) E26</b><span>소비자용 · PCIe 5.0 · 12nm · Crucial T705, Gigabyte Aorus Gen5 12000 등</span><br><a href="https://www.tomshardware.com/pc-components/ssds/silicon-motion-sm2508-ssd-review">Tom's Hardware</a></li>
+        <li><b>실리콘모션(SMI) SM2508</b><span>소비자용 · PCIe 5.0 · 6nm · 낸드 8채널 · ARM 코어 4개</span><br><a href="https://www.tomshardware.com/pc-components/ssds/silicon-motion-sm2508-ssd-review">Tom's Hardware</a></li>
+      </ul><p class="src">삼성은 컨트롤러를 직접 설계하지만, 낸드를 만드는 회사도 제품에 따라 전문 회사 칩을 삽니다(웨스턴디지털 SN861은 파두 칩). 위 수치는 각 링크의 기사 기준입니다. 파두 칩이 들어간 SSD는 공개 분해 자료에 부품 개수가 없어 따로 그리지 않았습니다.</p></div>
+      <div class="sec"><p class="src">출처: TechPowerUp(Pascal 8nm, LPDDR4 2GB), Tom's Hardware(ARM 기반, 니켈 도금, 용량 대비 D램 비율). 패키지 속 구조와 크기는 예시입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 전원 · 수동 부품</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>5 / 6</b></div><div class="pf"><span>입력</span><b>3.3V</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">슬롯에서 받은 3.3V를 칩마다 필요한 낮은 전압으로 바꾸는 부품들입니다.</p>
+        <ol class="why"><li>컨트롤러·낸드·D램은 원하는 전압이 다 다릅니다.</li><li>그래서 전원 칩이 여러 전압을 만들고, 인덕터와 커패시터가 그 전압을 고르게 다듬습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>전원 관리 칩 (PMIC)</summary><p>종류와 위치는 예시입니다.</p></details>
+        <details><summary>전원 인덕터</summary><p>전압을 바꿀 때 전류를 고르게 하는 코일입니다.</p></details>
+        <details><summary>커패시터 · 저항</summary><p>칩 옆 작은 부품입니다.</p></details></div>
+      <div class="sec"><p class="src">리뷰는 전원 부품을 "삼성 표준 구성"이라고만 적어 개수와 위치는 예시입니다. 3.3V 입력은 M.2 규격의 전원입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 앞면 라벨</b><span class="k">그룹 · 1</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props">
+        <div class="pf"><span>순서</span><b>6 / 6 (맨 위)</b></div><div class="pf"><span>소재</span><b>얇은 필름</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">제품명과 모델 정보가 찍힌 스티커입니다. 칩들 위에 바로 붙어서, 조립 그림에서는 칩이 가려 보이지 않습니다.</p></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div>
+        <details open><summary>앞면 라벨 (얇은 필름)</summary><p>앞면 라벨은 얇은 플라스틱이고, 구리 층은 뒷면 라벨에만 있습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: KitGuru 리뷰. 라벨 글자 대신 줄로 표시했습니다.</p></div>
+    </div>
+  </aside>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('fig'),stack=document.getElementById('stack'),ov=document.getElementById('ov');
+const C=Math.cos(Math.PI/6),S=.5,OX=360,OY=600,CU='#c2702b';
+const P=(x,y,z)=>[OX+(x-y)*C,OY+(x+y)*S-z];
+const pt=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+const M={
+ sr:{t:'#3d8155',l:'#2f6a45',r:'#245637'},abf:{t:'#c69658',l:'#b08146',r:'#956c38'},ccl:{t:'#d6c27e',l:'#c1ab66',r:'#a69152'},
+ uf:{t:'rgba(205,150,62,.42)',l:'rgba(190,136,52,.42)',r:'rgba(170,120,44,.42)',d:'3 2'},
+ si:{sh:1,t:'#bcc1cc',l:'#a2a8b5',r:'#8a909e'},rdl:{t:'#cf9467',l:'#b97d52',r:'#a06a43'},pad:{t:'#d9dbe0',l:'#c3c6cd',r:'#aeb2ba'},
+ gpu:{t:'rgba(150,156,168,.55)',l:'rgba(126,132,145,.55)',r:'rgba(108,114,128,.55)',d:'4 3'},
+ base:{sh:1,t:'#97a3c2',l:'#7f8cad',r:'#6a7797'},phy:{sh:1,t:'#a3aecb',l:'#8a96b6',r:'#74809f'},
+ dram:{sh:1,t:'#b7b2cd',l:'#9f99ba',r:'#8882a6'},muf:{t:'#3b3b41',l:'#303036',r:'#26262b'},
+ emc:{t:'rgba(22,22,26,.16)',l:'rgba(22,22,26,.24)',r:'rgba(22,22,26,.32)',d:'4 3'},
+ ny:{t:'#5b6170',l:'#4b505d',r:'#3d414c'},alf:{sh:1,t:'#d3d6dc',l:'#b9bdc5',r:'#a2a7b0'},cpp:{t:'#eef0f2',l:'#dcdfe3',r:'#c9cdd3'},
+ gr:{sh:1,t:'#45454b',l:'#36363b',r:'#2a2a2e'},cu:{sh:1,t:'#d58a55',l:'#bf7442',r:'#a46136'},pe:{t:'rgba(246,247,249,.94)',l:'rgba(226,229,234,.94)',r:'rgba(208,212,219,.94)'},
+ cer:{t:'#e8e2d3',l:'#d6cfbd',r:'#c2baa6'},ncm:{sh:1,t:'#343b52',l:'#282e41',r:'#1f2433'},ele:{t:'rgba(120,170,230,.18)',l:'rgba(100,150,215,.24)',r:'rgba(85,135,200,.3)',d:'4 3'},
+ ni:{sh:1,t:'#c39a78',l:'#a98163',r:'#8f6b51'},ts:{t:'#e9cd63',l:'#d3b64c',r:'#b99d3d'},pet:{t:'#e7e9ed',l:'#d4d7dc',r:'#c0c4ca'},adh:{t:'#eadcab',l:'#d8c992',r:'#c4b47c'},ptop:{t:'rgba(170,176,188,.34)',l:'rgba(150,156,168,.42)',r:'rgba(132,138,150,.5)',d:'4 3'}};
+const opq=c=>{const m=/rgba\(([^)]*)\)/.exec(c||'');if(!m)return null;const v=m[1].split(',').map(Number);return v[3]<1?'rgb('+v[0]+','+v[1]+','+v[2]+')':null;};
+function box(g,x0,x1,y0,y1,z0,z1,m){
+ [[P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1),m.l],[P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1),m.r],[P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1),m.t]].forEach(f=>{
+  const a={points:pt(f.slice(0,4)),fill:f[4],class:'fc'+(m.d?' xd':'')};if(m.d)a['stroke-dasharray']=m.d;const o=opq(f[4]);if(o){a['data-tr']=f[4];a['data-op']=o;}el('polygon',a,g);});
+ if(m.sh)el('polygon',{points:pt([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)]),fill:'url(#sh)'},g);
+ if(!m.d){el('polygon',{points:pt([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)]),fill:'url(#gL)'},g);
+  el('polygon',{points:pt([P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1)]),fill:'url(#gR)'},g);
+  el('polygon',{points:pt([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)]),fill:'url(#gT)'},g);
+  el('polyline',{points:pt([P(x0,y1,z1),P(x1,y1,z1),P(x1,y0,z1)]),fill:'none',stroke:'#fff','stroke-opacity':.75,'stroke-width':.8,class:'ln'},g);}}
+function sil(g,x0,x1,y0,y1,z0,z1,d){const a={points:pt([P(x0,y0,z1),P(x1,y0,z1),P(x1,y0,z0),P(x1,y1,z0),P(x0,y1,z0),P(x0,y1,z1)]),class:'sil'+(d?' xd':'')};if(d)a['stroke-dasharray']=d;el('polygon',a,g);}
+function ln(g,a,b,s,w,x){const o={x1:a[0].toFixed(1),y1:a[1].toFixed(1),x2:b[0].toFixed(1),y2:b[1].toFixed(1),stroke:s,'stroke-width':w||.9,class:'ln'};if(x)Object.assign(o,x);return el('line',o,g);}
+function ball(g,x,y,z,r){const p=P(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:'url(#gs)',class:'ball'},g);}
+function dot(g,x,y,z,r,f){const p=P(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:f},g);}
+function grid(x0,x1,dx,y0,y1,dy){const a=[];for(let x=x0;x<=x1+.01;x+=dx)for(let y=y0;y<=y1+.01;y+=dy)a.push([x,y]);return a.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1]));}
+function topRect(g,x0,x1,y0,y1,z,fill,stroke,w){return el('polygon',{points:pt([P(x0,y0,z),P(x1,y0,z),P(x1,y1,z),P(x0,y1,z)]),fill:fill,stroke:stroke||'none','stroke-width':w||.6,class:'ln'},g);}
+
+const LAYERS=[];
+function layer(name,tip){const g=el('g',{class:'layer'},stack);const L={g,name,tip,subs:[]};LAYERS.push(L);return L;}
+function sub(L,name,spec,sw,draw){const g=el('g',{class:'sub'},L.g);draw(g);const s={g,name,spec,sw};L.subs.push(s);
+ const li=LAYERS.indexOf(L),si=L.subs.length-1;
+ g.addEventListener('mouseenter',()=>{tip(name,spec);hoverBox(g,name);});
+ g.addEventListener('mouseleave',()=>{resetTip();hoverBox(null);});
+ g.addEventListener('click',e=>{e.stopPropagation();select(li+1,state.sel===li+1?si:-1);});
+ return s;}
+
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+/* M.2 2280 NVMe SSD 2TB (컨트롤러 1, LPDDR4 1, 낸드 2, 한 면 실장). 좌표 1칸 = 0.3mm. x=길이(0~266.7, x=266.7 쪽이 금 접점), y=폭(0~73.3), z=두께(3배 과장) */
+Object.assign(M,{
+ pcb:{t:'#3d8155',l:'#2f6a45',r:'#245637'},nand:{sh:1,t:'#34343b',l:'#26262c',r:'#1c1c21'},
+ ctrl:{sh:1,t:'#a9adb5',l:'#8c9099',r:'#767a83'},sub:{t:'#3b6d4c',l:'#2f5a3e',r:'#264a33'},
+ dram:{sh:1,t:'#3a3d46',l:'#2c2f37',r:'#22242b'},pmic:{sh:1,t:'#40434c',l:'#31343c',r:'#262830'},
+ ind:{sh:1,t:'#5d6270',l:'#4b505c',r:'#3d414b'},mlcc:{t:'#c9a97a',l:'#b39266',r:'#9a7c55'},
+ res:{t:'#26262b',l:'#1c1c20',r:'#151518'},cul:{sh:1,t:'#c98a52',l:'#b07440',r:'#985f32'},
+ lab:{sh:1,t:'#2a2b30',l:'#1f2024',r:'#18191c'}});
+const faceR=(g,x,u0,u1,z0,z1,f,o)=>el('polygon',Object.assign({points:pt([P(x,u0,z0),P(x,u1,z0),P(x,u1,z1),P(x,u0,z1)]),fill:f,class:'ln'},o||{}),g);
+const LEN=266.7,WD=73.3,TB=8,HN=12,HC=11,HD=8,HL=.9;/* 기판 0.8mm, 낸드 1.2mm, 컨트롤러 약 1.1mm, D램 약 0.8mm (모두 3배) */
+const KY=[51,55];/* M키 홈 (예시 위치) */
+const NANDX=[[40,78],[90,128]],NY=[14,59];
+
+/* PCB 윗면 배선 그림: 사실적 보기처럼 기본 그림에서도 배선·패드·비아가 보이게. 배선은 솔더 레지스트 아래 구리라 연한 초록, 패드·비아는 구리색. 경로는 예시 배치(실제 배선도는 비공개) */
+function trc(g,pts,z,w,c){el('polyline',{points:pt(pts.map(q=>P(q[0],q[1],z))),fill:'none',stroke:c||'rgba(175,235,190,.95)','stroke-width':w||1.2,'stroke-linejoin':'round',class:'ln'},g);}
+function via(g,x,y,z=TB+.03){dot(g,x,y,z,.9,'#d8b25a');dot(g,x,y,z,.38,'#173f29');}
+function pcbArt(g){const z=TB+.02;
+ /* 칩 자리 패드: 낸드(BGA 가장자리), D램, 컨트롤러, PMIC */
+ const pads=(x0,x1,y0,y1,step)=>{for(let x=x0+2;x<=x1-2;x+=step){topRect(g,x-.6,x+.6,y0+1,y0+2.4,z,'#cfa451');topRect(g,x-.6,x+.6,y1-2.4,y1-1,z,'#cfa451');}};
+ NANDX.forEach(([a,b])=>pads(a,b,NY[0],NY[1],3.2));pads(140,168,20,53,3.5);pads(175,218,15,58,3);pads(226,238,40,54,3);
+ /* 컨트롤러 → 낸드 채널: 위·아래 띠로 4줄씩 */
+ for(let k=0;k<4;k++){const yo=10.5-k*1.6,yb=62.8+k*1.6;
+  trc(g,[[178+k*3,15],[178+k*3,yo+2],[176+k*3-2,yo],[59+k*3,yo],[59+k*3,14]],z);
+  trc(g,[[188+k*3,15],[188+k*3,yo+1],[109+k*3,yo+1],[109+k*3,14]],z,.9);
+  trc(g,[[178+k*3,58],[178+k*3,yb-2],[176+k*3-2,yb],[59+k*3,yb],[59+k*3,59]],z);
+  trc(g,[[188+k*3,58],[188+k*3,yb-1],[109+k*3,yb-1],[109+k*3,59]],z,.9);}
+ /* 컨트롤러 ↔ D램: 짧은 평행선 */
+ for(let y=23;y<=50;y+=2.4)trc(g,[[168,y],[171,y],[172.5,y+.8],[175,y+.8]],z,.9);
+ /* 컨트롤러 → 금 접점: PCIe 4레인(차동쌍) */
+ [[28,29.2],[31.8,33],[36,37.2],[39.8,41]].forEach(([a,b],i)=>[a,b].forEach(y=>trc(g,[[218,y+2],[222,y+2],[225,y],[LEN-17,y],[LEN-13.5,y]],z,.8,'rgba(170,230,185,.95)')));
+ /* 전원: 금 접점 3.3V → 인덕터·PMIC (굵은 선) */
+ trc(g,[[LEN-13.5,64],[246,64],[240,58],[240,54]],z,2.4,'rgba(150,215,170,.7)');
+ trc(g,[[LEN-13.5,12],[250,12],[248,18]],z,2.4,'rgba(150,215,170,.7)');
+ trc(g,[[226,47],[220,47],[218,45]],z,1.8,'rgba(150,215,170,.7)');
+ /* 비아: 선이 꺾이는 곳·끝 */
+ for(let k=0;k<4;k++){via(g,59+k*3,10.5-k*1.6);via(g,109+k*3,11.5-k*1.6);via(g,59+k*3,62.8+k*1.6);via(g,109+k*3,61.8+k*1.6);}
+ [[246,64],[250,12],[222,47],[22,10],[22,64],[138,8],[138,66],[230,32],[236,34],[248,36]].forEach(q=>via(g,q[0],q[1]));
+ /* 나사 홈 쪽 테스트 패드 */
+ [[12,24],[12,48],[18,36]].forEach(q=>{dot(g,q[0],q[1],z,1.4,'#d8b25a');});}
+/* ① 뒷면 라벨 */
+const L1=layer('① 뒷면 방열 라벨','기판 뒷면에 붙는 스티커. 안쪽에 얇은 구리 층이 있어 열을 넓게 퍼뜨림');
+sub(L1,'뒷면 구리 방열 라벨','제품 정보가 인쇄된 스티커. 안쪽 구리 박이 칩 열을 옆으로 퍼뜨림. 이 제품은 뒷면에 칩이 없음(한 면 실장)','#B07440',g=>{
+ box(g,8,250,3,WD-3,-HL,0,M.cul);});
+/* ② PCB */
+const L2=layer('② PCB 기판','22 × 80mm 회로 기판(M.2 2280). 한쪽 끝은 금 접점, 반대쪽 끝은 나사 홈');
+sub(L2,'PCB 기판 (다층 배선)','80 × 22mm. 초록은 솔더 레지스트(보호막). 왼쪽 끝 반원 홈에 나사를 걸어 고정','#2F6A45',g=>{
+ box(g,0,4,0,32,0,TB,M.pcb);box(g,0,4,41.3,WD,0,TB,M.pcb);box(g,4,LEN-13,0,WD,0,TB,M.pcb);box(g,LEN-13,LEN,0,KY[0],0,TB,M.pcb);box(g,LEN-13,LEN,KY[1],WD,0,TB,M.pcb);
+ pcbArt(g);});
+sub(L2,'M.2 금 접점 (M키)','메인보드 M.2 슬롯에 꽂히는 끝. 홈(M키) 자리로 PCIe NVMe용임을 구분','#C99A2C',g=>{
+ for(let y=3;y<WD-3;y+=1.6){if(y>KY[0]-1.1&&y<KY[1]+.2)continue;topRect(g,LEN-13,LEN-.5,y,y+1,TB+.03,'#f0c24a','#9c741c',.5);ln(g,P(LEN-13,y+.5,TB+.03),P(LEN-15,y+.5,TB+.03),'#d8b25a',.7);}
+ faceR(g,LEN,3,KY[0],.6,TB-.6,'#c99a2c');faceR(g,LEN,KY[1],WD-3,.6,TB-.6,'#c99a2c');});
+/* ③ 낸드 */
+const L3=layer('③ 낸드 플래시','데이터를 저장하는 칩 2개. 칩마다 1TB(512Gb 다이 16장)');
+const nandTop=(g,x0,x1,z)=>{topRect(g,x0+2,x0+5,NY[0]+2,NY[0]+5,z+.01,'#55555d');[12,17,22].forEach(d=>ln(g,P(x0+4,NY[0]+d,z),P(x1-8,NY[0]+d,z),'rgba(255,255,255,.2)',.6));};
+[0,1].forEach(i=>sub(L3,'낸드 패키지 '+(i+1)+' (1TB)','176단 TLC V-NAND. 512Gb 다이 16장을 계단처럼 쌓아 금선으로 이음','#26262C',g=>{
+ const [x0,x1]=NANDX[i];box(g,x0,x1,NY[0],NY[1],TB,TB+HN,M.nand);nandTop(g,x0,x1,TB+HN);}));
+/* ④ 컨트롤러 · D램 */
+const L4=layer('④ 컨트롤러 · D램 캐시','SSD의 두뇌(컨트롤러)와 주소표를 들고 있는 작업대(D램)');
+sub(L4,'LPDDR4 D램 캐시 2GB','데이터가 낸드 어디에 있는지 적은 주소표(매핑 테이블)를 올려 두는 메모리','#2C2F37',g=>{
+ box(g,140,168,20,53,TB,TB+HD,M.dram);topRect(g,142,145,22,25,TB+HD+.01,'#5a5d66');});
+sub(L4,'Pascal 컨트롤러','8nm 공정 ARM 기반 칩. PCIe 4.0으로 PC와 통신하고 낸드 읽기·쓰기·오류 정정을 지휘. 윗면은 니켈 도금','#8C9099',g=>{
+ box(g,175,218,15,58,TB,TB+3,M.sub);box(g,181,212,21,52,TB+3,TB+HC,M.ctrl);
+ ln(g,P(184,30,TB+HC+.01),P(206,30,TB+HC+.01),'rgba(255,255,255,.35)',.6);});
+/* ⑤ 전원 · 수동 부품 */
+const L5=layer('⑤ 전원 · 수동 부품','3.3V를 받아 칩마다 필요한 전압으로 바꾸고, 흔들림을 잡는 부품');
+sub(L5,'전원 관리 칩 (PMIC)','슬롯에서 받은 3.3V를 컨트롤러·낸드·D램 전압으로 바꿈','#31343C',g=>{
+ box(g,226,238,40,54,TB,TB+3,M.pmic);});
+sub(L5,'전원 인덕터','전압을 바꿀 때 전류를 고르게 하는 코일','#4B505C',g=>{
+ [[226,236,18,28],[238,248,18,28]].forEach(r=>box(g,r[0]+.5,r[1]-.5,r[2],r[3],TB,TB+6,M.ind));});
+sub(L5,'커패시터 · 저항','칩 옆 작은 부품. 전압 흔들림을 잡고(커패시터) 신호를 맞춤(저항)','#B39266',g=>{
+ [[222,224],[242,244]].forEach(r=>[32,36,40,44,58,62].forEach(y=>box(g,r[0],r[1],y,y+1.4,TB,TB+1.6,M.mlcc)));
+ [134,171].forEach(x=>[22,28,34,40,46].forEach(y=>box(g,x,x+2,y,y+1.4,TB,TB+1.6,M.mlcc)));
+ [84,34].forEach(x=>[20,30,40,50].forEach(y=>box(g,x,x+1.4,y,y+2,TB,TB+1.2,M.res)));});
+/* ⑥ 앞면 라벨 */
+const L6=layer('⑥ 앞면 라벨','칩들 위에 붙는 얇은 필름 스티커. 제품명·모델 정보를 인쇄');
+sub(L6,'앞면 라벨 (얇은 필름)','칩 윗면에 붙는 얇은 플라스틱 스티커. 조립 그림에서는 칩을 덮어 가림','#1F2024',g=>{
+ const z=TB+HN;box(g,30,232,6,WD-6,z,z+HL,M.lab);
+ [[40,120,20],[40,100,28],[150,222,48],[150,200,56]].forEach(r=>ln(g,P(r[0],r[2],z+HL+.01),P(r[1],r[2],z+HL+.01),'rgba(255,255,255,.45)',1.2));});
+L2.exv=[0,0,30];L3.exv=[0,0,62];L4.exv=[0,0,62];L5.exv=[0,0,92];L6.exv=[0,0,140];
+const padS=null,gpuS={style:{}};
+
+
+/* state */
+const state={ex:false,sel:0,sub:-1,zoom:1};
+const GAP=48,SG=18;
+const tn=document.getElementById('tn'),ts=document.getElementById('ts');if(matchMedia('(hover:none)').matches)ts.textContent='부품을 누르면 이름이 뜨고 하위 소재가 펼쳐집니다.';const TN0=tn.textContent,TS0=ts.textContent;
+function tip(a,b){tn.textContent=a;ts.textContent=b;}
+function resetTip(){if(state.sel){const L=LAYERS[state.sel-1];if(state.sub>=0){const s=L.subs[state.sub];tip(s.name,s.spec);}else tip(L.name,L.tip);}else tip(TN0,TS0);}
+
+function layout(){let topOff=0;
+ LAYERS.forEach((L,li)=>{const n=li+1;
+  L.subs.forEach((s,si)=>{const v=state.ex&&L.exv?L.exv:[0,0,0];let off=v[2];if(state.sel===n)off+=si*SG;if(state.sel&&state.sel<n)off+=(LAYERS[state.sel-1].subs.length-1)*SG+12;
+   topOff=Math.max(topOff,off);const sx=(v[0]-v[1])*C,sy=(v[0]+v[1])*S-off;
+   s.g.style.transform='translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px)';if(s===padS)gpuS.style.transform=s.g.style.transform;});
+  if(L.fixed)L.g.style.opacity=(!state.ex||state.sel===n)?1:0;
+  L.g.classList.toggle('on',state.sel===n);});
+ {const top=Math.min(500,OY-topOff-25);svg.setAttribute('viewBox','218 '+top+' 460 '+(790-top));}
+ svg.classList.toggle('dim',state.sel>0);{const asm=!state.ex&&!state.sel;svg.classList.toggle('asm',asm);document.querySelectorAll('#stack [data-op]').forEach(p=>p.setAttribute('fill',p.getAttribute(asm?'data-op':'data-tr')));}
+ document.getElementById('bEx').classList.toggle('on',state.ex);document.getElementById('bCo').classList.toggle('on',!state.ex);
+ document.getElementById('bAll').classList.toggle('on',state.sel===0);
+ document.getElementById('tEx').textContent=state.ex?'조립하기':'분해하기';
+ resetTip();renderTree();showPanel();renderDetail();
+ selBox(null);clearTimeout(layout.t);layout.t=setTimeout(drawSel,760);
+}
+function select(n,si){state.sel=n;state.sub=n?si:-1;layout();}
+
+/* selection overlay */
+function svgRect(node){const r=node.getBoundingClientRect(),m=svg.getScreenCTM().inverse();
+ const a=new DOMPoint(r.left,r.top).matrixTransform(m),b=new DOMPoint(r.right,r.bottom).matrixTransform(m);return {x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y};}
+let hov=null;
+function hoverBox(node,label){if(hov){hov.remove();hov=null;}document.querySelectorAll('.row.hv').forEach(r=>r.classList.remove('hv'));
+ if(!node)return;const r=svgRect(node);hov=el('g',{},ov);
+ el('rect',{x:r.x-2,y:r.y-2,width:r.w+4,height:r.h+4,fill:'none',stroke:'#0d99ff','stroke-width':.6,'stroke-opacity':.45},hov);
+ if(label){const t=el('text',{x:r.x+r.w+12,y:r.y+r.h/2+4,'font-size':11,'font-family':'Pretendard Variable, Pretendard, sans-serif','font-weight':600,fill:'#fff'},hov);t.textContent=label;
+  const w=t.getComputedTextLength()+12;const vb=svg.viewBox.baseVal;let x=r.x+r.w+8;if(x+w>vb.x+vb.width-4){x=r.x-8-w;}if(x<vb.x+4)x=vb.x+4;t.setAttribute('x',x+6);
+  hov.insertBefore(el('rect',{x:x,y:r.y+r.h/2-9,width:w,height:18,rx:3,fill:'#1e1e1e','fill-opacity':.78}),t);}
+ const hit=[...document.querySelectorAll('.row')].find(row=>{const n=+row.dataset.n;if(!n)return false;const L=LAYERS[n-1];return (row.dataset.s!==undefined?L.subs[+row.dataset.s].g:L.g)===node||(row.dataset.s===undefined&&L.g.contains(node)&&!(state.sel===n));});
+ if(hit)hit.classList.add('hv');}
+let selG=null;
+function selBox(r,label){if(selG){selG.remove();selG=null;}if(!r)return;selG=el('g',{},ov);
+ el('rect',{x:r.x-3,y:r.y-3,width:r.w+6,height:r.h+6,fill:'none',stroke:'#0d99ff','stroke-width':.75,'stroke-opacity':.6},selG);
+ [[r.x-3,r.y-3],[r.x+r.w+3,r.y-3],[r.x-3,r.y+r.h+3],[r.x+r.w+3,r.y+r.h+3]].forEach(p=>el('rect',{x:p[0]-2,y:p[1]-2,width:4,height:4,fill:'#fff',stroke:'#0d99ff','stroke-width':.6,'stroke-opacity':.6},selG));
+ const t=el('text',{x:r.x-3,y:r.y-10,'font-size':11,'font-family':'Pretendard Variable, Pretendard, sans-serif','font-weight':600,fill:'#fff'},selG);t.textContent=label;
+ const w=t.getComputedTextLength()+12;const vb=svg.viewBox.baseVal;const bx=Math.max(vb.x+4,Math.min(r.x-3,vb.x+vb.width-4-w));const bg=el('rect',{x:bx,y:r.y-25,width:w,height:18,rx:3,fill:'#0d99ff','fill-opacity':.82});selG.insertBefore(bg,t);t.setAttribute('x',bx+6);}
+function drawSel(){if(!state.sel){selBox(null);return;}const L=LAYERS[state.sel-1];const node=state.sub>=0?L.subs[state.sub].g:L.g;selBox(svgRect(node),state.sub>=0?L.subs[state.sub].name:L.name);}
+
+/* detail view: the selected component alone, enlarged, in a second frame */
+const cv=document.getElementById('cv'),fig2=document.getElementById('fig2');
+/* section-cut detail drawings: each component sliced open, with numbered callouts */
+const DC={cu:'#c2702b',sol:'#b8bcc4',si:'#9aa0ad',ox:'#dde2ea',abf:'#b08146',gl:'#efe7c8',rs:'#c9b16a',sr:'#2f6a45',ni:'#8a8e96',au:'#e3b23c',emc:'#2a2a2f',muf:'#45454c',uf:'#c9963e',ta:'#5d6270',diel:'#e4e8ef',fet:'#c8cfdc',fin:'#6b7da8',gate:'#4b5060',cap:'#8a6fd1',die:'#a7a2c2',air:'#fafafa',pore:'#e7ebf1',pore2:'#e9ecf2',ny:'#5b6170',cpp:'#e9ecef',adh:'#d8c88e',alf:'#c6c9d0',pet:'#7a8090',gr:'#3b3b40',ncm:'#2c3346',pe:'#f1f2f5',cer:'#e2dccb',li:'#8a6fd1',ele:'#cfe1f3',ts:'#e6c85a'};
+const shade=(h,k)=>{if(h[0]!=='#')return h;const n=parseInt(h.slice(1),16),f=c=>Math.max(0,Math.min(255,Math.round(c*k)));return 'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')';};
+function kit(g,W,D){
+ const A={g,W,D,co:[]};
+ A.Q=(x,y,z)=>[(x-y)*C,(x+y)*.5-z];
+ A.F=(f,u,z)=>f==='L'?A.Q(u,D,z):A.Q(W,u,z);
+ A.poly=(pts,fill,o)=>el('polygon',Object.assign({points:pt(pts),fill:fill,stroke:'rgba(0,0,0,.22)','stroke-width':.4,class:'ln','stroke-linejoin':'round'},o||{}),g);
+ A.rect=(f,u0,u1,z0,z1,fill,o)=>A.poly([A.F(f,u0,z0),A.F(f,u1,z0),A.F(f,u1,z1),A.F(f,u0,z1)],fill,o);
+ A.both=(u0,u1,v0,v1,z0,z1,fill,o)=>{A.rect('L',u0,u1,z0,z1,fill,o);A.rect('R',v0,v1,z0,z1,fill,o);};
+ A.circ=(f,uc,zc,ru,rz,fill,lo,hi,o)=>{const p=[];for(let i=0;i<40;i++){const a=i/40*2*Math.PI;let z=zc+rz*Math.sin(a);if(lo!=null)z=Math.max(lo,Math.min(hi,z));p.push(A.F(f,uc+ru*Math.cos(a),z));}return A.poly(p,fill,o);};
+ A.top=(pts,z,fill,o)=>A.poly(pts.map(p=>A.Q(p[0],p[1],z)),fill,o);
+ A.trect=(x0,x1,y0,y1,z,fill,o)=>A.top([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],z,fill,o);
+ A.disk=(x,y,z,r,fill,half,o)=>{const p=[];for(let i=0;i<=32;i++){const a=half?Math.PI+i/32*Math.PI:i/32*2*Math.PI;p.push([x+r*Math.cos(a),y+r*Math.sin(a)]);}return A.top(p,z,fill,o);};
+ A.sphere=(x,y,z,r)=>{const p=A.Q(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:'url(#gs)',class:'ball'},g);};
+ A.dots=(f,u0,u1,z0,z1,n,r,fill,seed,keep)=>{let s=seed||7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const u=u0+rnd()*(u1-u0),z=z0+rnd()*(z1-z0);if(keep&&!keep(u,z))continue;const p=A.F(f,u,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:(r*(.6+rnd()*.8)).toFixed(2),fill:fill},g);}};
+ A.strata=(x0,x1,y0,y1,list)=>{list.forEach(s=>{const [z0,z1,f]=s;
+   A.poly([A.Q(x0,y1,z0),A.Q(x1,y1,z0),A.Q(x1,y1,z1),A.Q(x0,y1,z1)],shade(f,.94));
+   A.poly([A.Q(x1,y0,z0),A.Q(x1,y1,z0),A.Q(x1,y1,z1),A.Q(x1,y0,z1)],shade(f,.82));});
+  const t=list[list.length-1],b=list[0];A.poly([A.Q(x0,y0,t[1]),A.Q(x1,y0,t[1]),A.Q(x1,y1,t[1]),A.Q(x0,y1,t[1])],shade(t[2],1.06));
+  A.zmin=Math.min(A.zmin==null?1e9:A.zmin,b[0]);
+  A.poly([A.Q(x0,y1,b[0]),A.Q(x1,y1,b[0]),A.Q(x1,y1,t[1]),A.Q(x0,y1,t[1])],'url(#gL)',{stroke:'none'});
+  A.poly([A.Q(x1,y0,b[0]),A.Q(x1,y1,b[0]),A.Q(x1,y1,t[1]),A.Q(x1,y0,t[1])],'url(#gR)',{stroke:'none'});
+  A.poly([A.Q(x0,y0,t[1]),A.Q(x1,y0,t[1]),A.Q(x1,y1,t[1]),A.Q(x0,y1,t[1])],'url(#gT)',{stroke:'none'});
+  el('polyline',{points:pt([A.Q(x0,y1,t[1]),A.Q(x1,y1,t[1]),A.Q(x1,y0,t[1])]),fill:'none',stroke:'#fff','stroke-opacity':.8,'stroke-width':.9,class:'ln'},g);
+  el('polygon',{points:pt([A.Q(x0,y0,t[1]),A.Q(x1,y0,t[1]),A.Q(x1,y0,b[0]),A.Q(x1,y1,b[0]),A.Q(x0,y1,b[0]),A.Q(x0,y1,t[1])]),class:'sil'},g);};
+ A.wires=(z,h,i,step,w)=>{/* alternate direction per metal layer */
+  const sq=(f,len)=>{for(let u=6;u<len-6;u+=step)A.rect(f,u,u+w,z,z+h,DC.cu);},st=(f,len)=>{for(let u=8;u<len-8;u+=step*4)A.rect(f,u,Math.min(u+step*3,len-8),z,z+h,DC.cu);};
+  if(i%2===0){sq('L',W);st('R',D);}else{st('L',W);sq('R',D);}};
+ A.cyl=(x,y,z0,z1,r,fill)=>{const side=[],top=[];for(let i=0;i<=24;i++){const a=(-45+i*7.5)*Math.PI/180;side.push(A.Q(x+r*Math.cos(a),y+r*Math.sin(a),z0));}
+  for(let i=24;i>=0;i--){const a=(-45+i*7.5)*Math.PI/180;side.push(A.Q(x+r*Math.cos(a),y+r*Math.sin(a),z1));}
+  A.poly(side,fill);A.poly(side,'url(#gC)',{stroke:'none'});A.disk(x,y,z1,r,shade(fill,1.12));};
+ A.ball=(x,y,z,r)=>{const p=A.Q(x,y,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:'url(#gs)',class:'ball'},g);};
+ A.call=(p,name,spec)=>A.co.push([p,name,spec]);
+ return A;}
+function tsvL(A,f,u,z0,z1,w){A.rect(f,u-w-2.5,u+w+2.5,z0,z1,DC.ox);A.rect(f,u-w-1,u+w+1,z0,z1,DC.ta);A.rect(f,u-w,u+w,z0,z1,DC.cu);}
+function tsvT(A,x,y,z,w,half){A.disk(x,y,z,w+2.5,DC.ox,half);A.disk(x,y,z,w+1,DC.ta,half);A.disk(x,y,z,w,DC.cu,half);}
+
+const DETAIL={
+ pcb(A){const{W,D}=A;
+  const L=[[0,3,DC.sr],[3,6,DC.cu],[6,18,DC.gl],[18,21,DC.cu],[21,36,DC.rs],[36,39,DC.cu],[39,51,DC.gl],[51,54,DC.cu],[54,66,DC.gl],[66,69,DC.cu],[69,72,DC.sr]];
+  A.strata(0,W,0,D,L);
+  [[60,0,72],[150,18,54]].forEach(v=>{A.rect('L',v[0]-3,v[0]+3,v[1],v[2],DC.cu);});
+  for(let u=20;u<W-20;u+=34)A.rect('L',u,u+16,69,69.8,DC.cu);
+  A.call(A.F('L',25,71),'솔더 레지스트','초록 보호막. 납땜할 곳만 열어 둠');
+  A.call(A.F('L',110,68),'바깥 구리 배선','칩끼리 잇는 신호선이 지나는 층');
+  A.call(A.F('L',110,37.5),'안쪽 구리 층','전원·접지 판과 신호선. 층 수는 제품마다 다름');
+  A.call(A.F('L',30,12),'유리섬유 절연층','FR-4 같은 유리섬유 + 에폭시. 층과 층을 떼어 놓음');
+  A.call(A.F('L',60,45),'비아','층과 층을 위아래로 잇는 구리 구멍');},
+ gold(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,40,DC.gl]]);
+  for(let u=10;u<W-10;u+=30){A.rect('L',u,u+20,40,46,DC.cu);A.rect('L',u,u+20,46,50,DC.ni);A.rect('L',u,u+20,50,52,DC.au);}
+  A.strata(0,W,0,20,[[40,52,DC.au]]);
+  A.call(A.F('L',20,51),'금 도금','녹슬지 않고 잘 통해 수천 번 꽂아도 접촉이 유지됨');
+  A.call(A.F('L',50,48),'니켈 층','구리와 금이 섞이지 않게 막는 벽');
+  A.call(A.F('L',80,43),'구리 패드','기판 배선과 이어진 단자');
+  A.call(A.F('L',120,20),'기판','');},
+ ic(A){const{W,D}=A;
+  for(let x=16;x<W-10;x+=20)for(let y=16;y<D-10;y+=20)A.sphere(x,y,-4,4);
+  A.strata(0,W,0,D,[[0,8,DC.abf],[8,10,DC.cu]]);
+  for(let u=40;u<W-40;u+=10)A.circ('L',u,12,3,2,DC.sol);
+  A.strata(30,W-30,20,D-20,[[14,30,DC.si]]);
+  A.strata(0,W,0,D,[[30,46,DC.emc]]);A.rect('L',30,W-30,10,14,DC.uf);
+  A.call(A.F('L',100,40),'몰딩','');
+  A.call(A.F('L',60,22),'칩 (다이)','전원 관리 칩은 이런 작은 칩 하나');
+  A.call(A.F('L',140,12),'범프 · 와이어','다이와 기판을 잇는 연결. 방식은 부품마다 다름');
+  A.call(A.F('L',30,5),'패키지 기판','');
+  A.call(A.Q(16,D,-4),'단자','SSD 기판에 납땜');},
+ ind(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,8,'#4b505c']]);
+  A.strata(10,W-10,10,D-10,[[8,60,'#5d6270']]);
+  for(let z=16;z<54;z+=6){A.rect('L',30,W-30,z,z+3,DC.cu);}
+  A.strata(0,24,D-20,D,[[0,6,DC.au]]);A.strata(W-24,W,D-20,D,[[0,6,DC.au]]);
+  A.call(A.F('L',40,50),'페라이트 몸체','자기장을 가둬 에너지를 잠깐 저장');
+  A.call(A.F('L',100,25),'구리 코일','전류가 흐르면 자기장을 만듦');
+  A.call(A.Q(12,D,6),'전극','');},
+ mlcc(A){const{W,D}=A;
+  A.strata(30,W-30,0,D,[[0,50,'#d9c4a0']]);
+  for(let z=5;z<46;z+=5){const off=(z/5)%2?0:20;A.rect('L',35+off,W-55+off,z,z+1.5,DC.ni);}
+  [[0,30],[W-30,W]].forEach(r=>A.strata(r[0],r[1],0,D,[[0,50,'#b8bcc4']]));
+  A.call(A.F('L',100,30),'세라믹 유전체','티탄산바륨. 전기를 담는 절연층');
+  A.call(A.F('L',70,20),'니켈 내부 전극','수백 겹을 엇갈려 쌓아 작은 크기에 큰 용량');
+  A.call(A.F('L',15,40),'끝 전극','구리·니켈·주석 도금. 기판에 납땜');},
+ lab(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,10,'#e8dcae'],[10,22,DC.cu],[22,30,'#e8dcae'],[30,44,'#d9dde4'],[44,48,'#2a2b30']]);
+  A.call(A.F('L',30,46),'인쇄 잉크','제품 정보가 찍힌 겉면');
+  A.call(A.F('L',70,37),'플라스틱 필름','얇은 PET 같은 필름. 전기가 통하지 않음');
+  A.call(A.F('L',110,16),'구리 박','열을 옆으로 넓게 퍼뜨림 (뒷면 라벨에만 있음)');
+  A.call(A.F('L',160,5),'접착층','기판·칩에 붙는 면');},
+ fdie(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,14,DC.si],[14,18,DC.fet],[18,24,DC.diel]]);
+  const z=24.05,B=(x0,x1,y0,y1,f,st)=>A.trect(x0,x1,y0,y1,z,f,{stroke:st,'stroke-width':.6});
+  B(6,W-6,6,22,'#cfd8ea','#5b7bb8');            /* PCIe 5.0 */
+  B(6,50,26,80,'#e3d4f2','#7a5aa8');            /* RISC-V */
+  B(6,50,84,D-26,'#ead9f0','#8a5aa0');          /* PPU */
+  for(let i=0;i<4;i++)for(let j=0;j<3;j++)B(10+i*10,17+i*10,88+j*12,96+j*12,'#f6eefa','#8a5aa0');
+  B(54,W-30,26,70,'#cfeae6','#2f8a7e');          /* 하드웨어 가속 */
+  B(54,108,74,D-26,'#f1dfc4','#a8773a');         /* ECC·데이터 보호 */
+  B(112,150,74,D-26,'#d7ecdc','#3f8a58');        /* SRAM */
+  B(154,W-30,74,D-26,'#f3d9d9','#a85a5a');       /* AES-XTS */
+  B(W-26,W-6,26,D-26,'#d9e7ef','#3f7a9a');      /* DRAM */
+  const cw=(W-12)/16;for(let i=0;i<16;i++)B(6+i*cw+.6,6+(i+1)*cw-.6,D-22,D-6,'#f2ecc6','#9a8a32'); /* 낸드 16채널 */
+  A.call(A.Q(W/2,14,z),'PCIe 5.0 ×4 · NVMe 2.0','서버와 명령·데이터를 주고받는 입구. 포트 2개 지원');
+  A.call(A.Q(28,53,z),'RISC-V CPU 코어','복잡한 ARM CPU 대신 단순한 코어. FC5161의 코어 수는 확인 못 함');
+  A.call(A.Q(28,D-45,z),'병렬 처리 유닛 (PPU)','명령을 여러 단계로 나눠 단계마다 전담 유닛이 처리. 개수는 그린 예시');
+  A.call(A.Q(130,48,z),'하드웨어 가속 (FAL)','NVMe 명령·주소표·빈칸 정리를 소프트웨어 대신 회로가 직접 처리. 파두의 핵심');
+  A.call(A.Q(81,D-45,z),'오류 정정 · 데이터 보호','깨진 비트 수정, 칩 안 RAID, 데이터 경로 검사');
+  A.call(A.Q(131,D-45,z),'SRAM 버퍼','빠르게 몰려드는 쓰기를 잠시 받아 둠');
+  A.call(A.Q(172,D-45,z),'암호화 (AES-XTS)','저장 데이터를 스스로 암호화하는 드라이브');
+  A.call(A.Q(W-16,D/2,z),'D램 컨트롤러','칩 밖 D램(주소표 보관)을 읽고 씀');
+  A.call(A.Q(W/2,D-14,z),'낸드 16채널 · ONFi 5','낸드 16줄에 동시에 명령. 채널당 2400MT/s');
+  A.call(A.F('L',30,7),'실리콘 (공정 확인 못 함)','블록 배치는 공개된 칩 사진이 없어 그린 예시');
+  A.call(A.F('R',30,7),'비교: 삼성 Pascal','');},
+ cdie(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,14,DC.si],[14,18,DC.fet],[18,24,DC.diel]]);
+  const z=24.05,B=(x0,x1,y0,y1,f,st)=>A.trect(x0,x1,y0,y1,z,f,{stroke:st,'stroke-width':.6});
+  B(6,W-6,6,22,'#cfd8ea','#5b7bb8');            /* PCIe */
+  B(6,60,26,D-26,'#e3d4f2','#7a5aa8');          /* CPU */
+  B(64,W-30,26,64,'#f1dfc4','#a8773a');          /* ECC */
+  B(64,120,68,D-26,'#d7ecdc','#3f8a58');        /* SRAM */
+  B(124,W-30,68,D-26,'#f3d9d9','#a85a5a');       /* AES + NVMe */
+  B(6,W-6,D-22,D-6,'#f2ecc6','#9a8a32');        /* NAND IF */
+  B(W-26,W-6,26,D-26,'#d9e7ef','#3f7a9a');      /* DRAM PHY overlay right edge */
+  A.call(A.Q(W/2,14,z),'PCIe 4.0 · NVMe 인터페이스','PC(호스트)와 명령·데이터를 주고받는 입구');
+  A.call(A.Q(33,D/2,z),'ARM CPU 코어','펌웨어를 돌려 읽기·쓰기 순서와 주소표 관리를 지휘');
+  A.call(A.Q(110,45,z),'오류 정정 엔진 (ECC)','낸드에서 읽은 데이터의 깨진 비트를 고침. 셀이 닳을수록 더 바빠짐');
+  A.call(A.Q(92,D-45,z),'SRAM 버퍼','칩 안의 작고 빠른 임시 메모리');
+  A.call(A.Q(160,D-45,z),'암호화 엔진','저장 데이터를 AES로 암호화');
+  A.call(A.Q(W-16,D/2,z),'D램 컨트롤러','칩 밖 LPDDR4 캐시를 읽고 씀');
+  A.call(A.Q(W/2,D-14,z),'낸드 채널 인터페이스','여러 낸드 다이에 동시에 명령을 보내는 통로. 채널 수는 확인 못 함');
+  A.call(A.F('L',30,7),'실리콘 (8nm)','블록 배치는 공개된 칩 사진이 없어 그린 예시');
+  A.call(A.F('R',30,7),'비교: 파두 FC5161','');},
+ ctrl(A){const{W,D}=A;
+  for(let x=14;x<W-8;x+=14)for(let y=14;y<D-8;y+=14)A.sphere(x,y,-5,4.2);
+  A.strata(0,W,0,D,[[0,4,DC.sr],[4,14,DC.abf],[14,17,DC.cu]]);
+  for(let u=46;u<W-46;u+=8)A.circ('L',u,19.5,2.4,2.4,DC.sol);
+  A.rect('L',40,W-40,17,22,DC.uf);
+  A.strata(40,W-40,30,D-30,[[22,40,DC.si]]);
+  A.strata(30,W-30,20,D-20,[[40,46,DC.ni]]);
+  A.call(A.F('L',W/2,44),'니켈 도금 덮개','윗면을 니켈로 덮어 열을 퍼뜨림');
+  A.call(A.F('L',60,32),'컨트롤러 다이 (8nm)','ARM CPU, 오류 정정, PCIe·낸드·D램 회로가 든 실리콘. 누르면 안쪽 블록 보기');
+  A.call(A.F('L',W-55,19.5),'범프','다이를 뒤집어 붙이는 작은 땜납 알갱이(플립칩)');
+  A.call(A.F('L',30,9),'패키지 기판','다이 신호를 아래 솔더볼로 넓혀 줌');
+  A.call(A.Q(14,D,-5),'솔더볼','SSD 기판에 납땜');},
+ dram(A){const{W,D}=A;
+  for(let x=14;x<W-8;x+=14)for(let y=14;y<D-8;y+=14)A.sphere(x,y,-5,4);
+  A.strata(0,W,0,D,[[0,4,DC.sr],[4,12,DC.abf],[12,14,DC.cu]]);
+  A.strata(25,W-25,20,D-20,[[14,16,DC.adh],[16,30,DC.die]]);
+  [[18,22],[W-22,W-18]].forEach(r=>{const a=A.F('L',r[0],14),b=A.F('L',r[0]<W/2?28:W-28,30);el('polyline',{points:pt([a,[(a[0]+b[0])/2,b[1]-4],b]),fill:'none',stroke:'#e3b23c','stroke-width':.9},A.g);});
+  A.strata(0,W,0,D,[[30,44,DC.emc]]);
+  A.call(A.F('L',60,40),'EMC 몰딩','다이를 덮어 보호');
+  A.call(A.F('L',70,24),'D램 다이','2GB(16Gb). 안에 든 다이 장수는 공개 자료로 확인 못 함');
+  A.call(A.F('L',20,18),'본딩 와이어','다이 가장자리 패드와 기판을 금선으로 이음');
+  A.call(A.F('L',W-40,8),'패키지 기판','');
+  A.call(A.Q(14,D,-5),'솔더볼','');},
+ nand(A){const{W,D}=A;
+  for(let x=14;x<W-8;x+=16)for(let y=14;y<D-8;y+=16)A.sphere(x,y,-5,4.4);
+  A.strata(0,W,0,D,[[0,4,DC.sr],[4,12,DC.abf],[12,14,DC.cu]]);
+  const dz=3.2;for(let k=0;k<16;k++){const off=k<8?k*5:(15-k)*5,x0=22+off,z0=14+k*dz;
+   A.strata(x0,x0+120,18,D-18,[[z0,z0+.5,DC.adh],[z0+.5,z0+dz,DC.die]]);
+   const a=A.F('L',k<8?x0+2:x0+118,z0+dz),b=A.F('L',k<8?12:W-12,14);el('polyline',{points:pt([a,[(a[0]+b[0])/2,Math.min(a[1],b[1])-3],b]),fill:'none',stroke:'#e3b23c','stroke-width':.6},A.g);}
+  A.strata(0,W,0,D,[[66,74,DC.emc]]);
+  A.rect('L',0,W,14,66,'rgba(42,42,47,.25)',{stroke:'none'});
+  A.call(A.F('L',150,40),'낸드 다이 (512Gb)','다이 16장 × 512Gb = 8Tb = 1TB');
+  A.call(A.F('L',12,30),'본딩 와이어','계단처럼 비켜 쌓아 다이마다 금선을 내려 기판과 이음');
+  A.call(A.F('L',80,70),'EMC 몰딩','');
+  A.call(A.F('L',W-30,8),'패키지 기판','');
+  A.call(A.Q(14,D,-5),'솔더볼','');},
+ vnd(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,30,DC.si],[30,40,DC.fet],[40,56,DC.diel]]);
+  for(let u=6;u<W-6;u+=10)A.rect('L',u,u+5,31,36,DC.gate);
+  [[44,1.4,12,5],[50,1.6,16,6]].forEach((m,i)=>A.wires(m[0],m[1],i,m[2],m[3]));
+  A.strata(0,W,0,D,[[56,60,'#8b8f99'],[60,130,'#cfd4de']]);
+  for(let z=62;z<128;z+=2.4)A.rect('L',0,W,z,z+1.2,'#6c7280',{stroke:'none'});
+  for(let u=10;u<W-6;u+=14)A.rect('L',u,u+4,60,130,'#e9d9a8',{stroke:'none'});
+  for(let v=10;v<D-6;v+=14)A.rect('R',v,v+4,60,130,'#e9d9a8',{stroke:'none'});
+  A.strata(0,W,0,D,[[130,138,DC.diel]]);
+  A.call(A.F('L',40,100),'셀 배열 (176층)','워드라인 판과 절연막을 176층 번갈아 쌓고 수직 구멍을 뚫어 셀을 만듦');
+  A.call(A.F('L',150,58),'공통 소스 층','');
+  A.call(A.F('L',60,48),'주변 회로 배선','');
+  A.call(A.F('L',100,33),'주변 회로 (CMOS)','셀을 읽고 쓰는 회로. 셀 배열 아래에 깔아 다이 면적을 줄임(COP)');
+  A.call(A.F('L',30,15),'실리콘 기판','');},
+ str(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,8,'#8b8f99'],[8,166.4,'#cfd4de']]);
+  for(let k=0;k<176;k++){const z=8+k*.9;A.rect('L',0,W,z,z+.45,'#6c7280',{stroke:'none'});A.rect('R',0,D,z,z+.45,'#6c7280',{stroke:'none'});}
+  [40,90,140].forEach(u=>{A.rect('L',u-6,u+6,8,166.4,'#e9d9a8');A.rect('L',u-4,u+4,8,166.4,'#b7bcc6');A.rect('L',u-2,u+2,8,166.4,'#dfe3ea');});
+  A.strata(0,W,0,D,[[166.4,174,DC.diel]]);
+  A.rect('L',86,94,174,180,DC.cu);
+  A.call(A.F('L',150,120),'워드라인 176층','텅스텐 판. 층 하나가 셀 하나의 게이트');
+  A.call(A.F('L',90,80),'셀 하나','수직 구멍과 워드라인 판이 만나는 자리');
+  A.call(A.F('L',40,140),'채널 홀','위에서 아래로 뚫은 지름 약 0.1µm 구멍');
+  A.call(A.F('L',90,177),'비트라인','');
+  A.call(A.F('L',170,4),'공통 소스','');},
+ ctc(A){const{W,D}=A;
+  A.strata(0,W,0,D,[[0,12,DC.diel],[12,32,'#6c7280'],[32,44,DC.diel],[44,64,'#6c7280'],[64,76,DC.diel]]);
+  [[100,108,'#b8bcc4'],[108,114,'#c9963e'],[114,118,'#e9d9a8'],[118,126,'#9aa0ad'],[126,140,'#dfe3ea']].forEach(r=>A.rect('L',r[0],r[1],0,76,r[2]));
+  A.call(A.F('L',50,22),'워드라인 (게이트)','텅스텐. 전압을 걸어 읽고 씀');
+  A.call(A.F('L',104,70),'차단 산화막','');
+  A.call(A.F('L',111,55),'전하 저장막 (질화막)','전자를 가둬 둠. 가둔 양을 8단계로 나눠 3비트를 저장(TLC)');
+  A.call(A.F('L',116,40),'터널 산화막','쓸 때 전자가 이 얇은 막을 뚫고 지나감');
+  A.call(A.F('L',122,25),'폴리실리콘 채널','전류가 위아래로 흐르는 길');
+  A.call(A.F('L',133,10),'가운데 산화막','');}
+};
+const DSIZE={lab:[200,80],cdie:[220,150],fdie:[220,160],pcb:[220,90],gold:[200,90],ctrl:[220,160],dram:[200,140],nand:[220,150],vnd:[200,140],str:[200,80],ctc:[200,60],ic:[200,140],ind:[160,120],mlcc:[200,80]};
+const DKEY={'뒷면 구리 방열 라벨':'lab','PCB 기판 (다층 배선)':'pcb','M.2 금 접점 (M키)':'gold','낸드 패키지 1 (1TB)':'nand','낸드 패키지 2 (1TB)':'nand','LPDDR4 D램 캐시 2GB':'dram','Pascal 컨트롤러':'ctrl','전원 관리 칩 (PMIC)':'ic','전원 인덕터':'ind','커패시터 · 저항':'mlcc','앞면 라벨 (얇은 필름)':'lab'};
+function wrap(s,n){const out=[];let line='';s.split(' ').forEach(w=>{if((line+' '+w).trim().length>n&&line){out.push(line);line=w;}else line=(line+' '+w).trim();});if(line)out.push(line);return out;}
+const DNAME={lab:'라벨 단면',cdie:'컨트롤러 다이 안 회로 블록',fdie:'파두 FC5161 회로 블록 (비교)',pcb:'PCB 기판 단면',gold:'금 접점 단면',ctrl:'컨트롤러 패키지 (플립칩)',dram:'D램 캐시 패키지',nand:'낸드 패키지 (다이 16장)',vnd:'낸드 다이 (셀 배열 + 주변 회로)',str:'수직 셀 줄 (176층)',ctc:'낸드 셀 하나 (전하 저장형)',ic:'전원 관리 칩 패키지',ind:'전원 인덕터',mlcc:'적층 세라믹 커패시터'};
+/* which callout opens which detail drawing */
+const DLINK={lab:{},pcb:{'바깥 구리 배선':'gold'},gold:{'기판':'pcb'},ctrl:{'패키지 기판':'pcb','컨트롤러 다이 (8nm)':'cdie'},cdie:{'비교: 파두 FC5161':'fdie'},fdie:{'비교: 삼성 Pascal':'cdie'},dram:{},nand:{'낸드 다이 (512Gb)':'vnd','패키지 기판':'pcb'},vnd:{'셀 배열 (176층)':'str'},str:{'셀 하나':'ctc'},ctc:{},ic:{},ind:{},mlcc:{}};
+const DH={list:[],i:0,sig:'',s:null};
+const f2p=document.getElementById('f2p'),f2f=document.getElementById('f2f');
+function renderDetail(){
+ if(!state.sel||state.sub<0){cv.classList.remove('split');DH.sig='';const c=document.getElementById('ci');if(c)c.style.display='none';return;}
+ const s=LAYERS[state.sel-1].subs[state.sub],sig=state.sel+':'+state.sub;
+ if(sig!==DH.sig){DH.sig=sig;DH.s=s;{const c=document.getElementById('ci');if(c)c.style.display='none';}DH.list=[DKEY[s.name]||(s.name.startsWith('DRAM')?'dram':'clone')];DH.i=0;}
+ {const was=cv.classList.contains('split');cv.classList.add('split');drawDetail();if(!was&&matchMedia('(max-width:960px)').matches)setTimeout(()=>document.getElementById('frame2').scrollIntoView({behavior:'smooth',block:'nearest'}),80);}}
+function openPeer(k){let n=0,si=-1;LAYERS.forEach((L,li)=>L.subs.forEach((x,xi)=>{if(x.name==='Pascal 컨트롤러'){n=li+1;si=xi;}}));if(state.sel!==n||state.sub!==si)select(n,si);DH.list=[DH.list[0]||'ctrl'];DH.i=0;goDetail(k);}
+function goDetail(k){DH.list=DH.list.slice(0,DH.i+1);DH.list.push(k);DH.i++;drawDetail();}
+/* mobile2: 휴대폰 폭에서는 상세도의 번호 설명 글자가 5~6px로 줄어 안 읽힘 → 그림엔 번호만, 설명은 그림 아래 목록으로 */
+let m2L=null;
+function m2legend(){const f=document.getElementById('frame2');let L=document.getElementById('m2leg');
+ if(!m2L||!m2L.length){if(L)L.style.display='none';fig2.style.height='';return;}
+ if(!L){L=document.createElement('ol');L.id='m2leg';f.appendChild(L);L.addEventListener('click',e=>e.stopPropagation());}
+ L.innerHTML='';m2L.forEach(it=>{const li=document.createElement('li');li.innerHTML='<i></i><b></b><span></span>';
+  li.querySelector('i').textContent=it.num;li.querySelector('b').textContent=it.link?it.name+' ›':it.name;li.querySelector('span').textContent=it.spec||'';
+  if(it.link)li.classList.add('lk');li.addEventListener('click',()=>{showInfo(it.name,it.spec,it.where);if(it.link)goDetail(it.link);});L.appendChild(li);});
+ L.style.display='block';fig2.style.height='56%';}
+function drawDetail(){
+ const key=DH.list[DH.i],s=DH.s,title=key==='clone'?s.name:DNAME[key];
+ fig2.innerHTML='';
+ const root=el('g',{},fig2);
+ if(key!=='clone'){const [W,D]=DSIZE[key],body=el('g',{},root),A=kit(body,W,D);DETAIL[key](A);const links=DLINK[key]||{};
+  if(A.zmin!=null){const z=A.zmin,sh=el('polygon',{points:pt([A.Q(-6,-6,z),A.Q(W+10,-6,z),A.Q(W+10,D+10,z),A.Q(-6,D+10,z)].map(p=>[p[0]+6,p[1]+14])),fill:'rgba(0,0,0,.22)',filter:'url(#blur)'});body.insertBefore(sh,body.firstChild);}
+  /* two label columns (left and right of the block), each sorted top to bottom, so leader lines don't cross */
+  const b=body.getBBox(),cx=b.x+b.width*.5,lg=el('g',{},root),FF='Pretendard Variable, Pretendard, sans-serif';
+  const m2c=document.getElementById('frame2').getBoundingClientRect().width<440;m2L=m2c?[]:null;
+  const cols={L:{x:b.x-(m2c?14:30),items:[]},R:{x:b.x+b.width+(m2c?14:30),items:[]}};
+  A.co.forEach(c=>cols[c[0][0]<cx?'L':'R'].items.push(c));
+  let num=0;
+  ['L','R'].forEach(side=>{const col=cols[side],lx=col.x,dir=side==='R'?1:-1;let last=-1e9;
+   col.items.sort((p,q)=>p[0][1]-q[0][1]).forEach(c=>{const[p,name,spec]=c,lines=spec&&!m2c?wrap(spec,15):[],link=links[name];num++;
+    const ly=Math.max(p[1],last+(m2c?17:14));last=m2c?ly:ly+4+lines.length*11+10;
+    const ex=lx-dir*14,cg=el('g',{},lg),ink=link?'#0d99ff':'#1e1e1e';
+    el('polyline',{points:pt([p,[ex,ly],[lx,ly]]),fill:'none',stroke:ink,'stroke-width':.55,'stroke-opacity':.75,class:'ln'},cg);
+    el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:link?2.4:1.8,fill:'#fff',stroke:ink,'stroke-width':.7},cg);
+    const nx=lx+dir*7,tx=lx+dir*18,anc=side==='R'?'start':'end';
+    el('circle',{cx:nx,cy:ly,r:m2c?8:6.5,fill:ink},cg);
+    el('text',{x:nx,y:ly+(m2c?3.8:3.2),'text-anchor':'middle','font-size':m2c?10.5:8.5,'font-weight':600,fill:'#fff','font-family':FF},cg).textContent=num;
+    if(m2c)m2L.push({num,name,spec,link});else el('text',{x:tx,y:ly+3.6,'text-anchor':anc,'font-size':10.5,'font-weight':600,fill:ink,'font-family':FF},cg).textContent=link?name+' ›':name;
+    lines.forEach((ln2,j)=>{el('text',{x:tx,y:ly+16+j*11,'text-anchor':anc,'font-size':8.5,fill:'#757575','font-family':FF},cg).textContent=ln2;});
+    {const bb=cg.getBBox();el('rect',{x:bb.x-3,y:bb.y-3,width:bb.width+6,height:bb.height+6,fill:'transparent'},cg);
+     cg.style.cursor='pointer';const where=(DH.list.map(k=>k==='clone'?s.name:DNAME[k]).slice(0,DH.i+1).join(' › '));if(m2c)m2L[m2L.length-1].where=where;
+     cg.addEventListener('click',e=>{e.stopPropagation();showInfo(name,spec,where);if(link)goDetail(link);});
+     cg.addEventListener('mouseenter',()=>{cg.style.opacity=.7;tip(name,link?'눌러서 설명 보기 + '+DNAME[link]+' 상세도로 이동':'눌러서 오른쪽에 설명 보기');});
+     cg.addEventListener('mouseleave',()=>{cg.style.opacity=1;resetTip();});}});});
+  /* 위쪽 칩: 지금 보는 부품 이름 */
+  {const bb=body.getBBox(),label=DH.i===0?s.name:DNAME[key],cg=el('g',{style:'cursor:pointer'},lg);
+   const t=el('text',{x:bb.x+bb.width/2,y:bb.y-22,'text-anchor':'middle','font-size':11,'font-weight':600,fill:'#fff','font-family':FF},cg);t.textContent=label;
+   const tb=t.getBBox();const r=el('rect',{x:tb.x-12,y:tb.y-5,width:tb.width+24,height:tb.height+10,rx:(tb.height+10)/2,fill:'#1e1e1e'},cg);cg.insertBefore(r,t);
+   const sp=DH.i===0?s.spec:'',lyr=LAYERS[state.sel-1].name;
+   cg.addEventListener('click',e=>{e.stopPropagation();showInfo(label,sp,DH.i===0?lyr+' › '+s.name:DH.list.map(k=>k==='clone'?s.name:DNAME[k]).slice(0,DH.i+1).join(' › '));});
+   cg.addEventListener('mouseenter',()=>{cg.style.opacity=.8;tip(label,'눌러서 오른쪽에 설명 보기');});cg.addEventListener('mouseleave',()=>{cg.style.opacity=1;resetTip();});}
+ }else{m2L=null;const c=s.g.cloneNode(true);c.removeAttribute('style');c.setAttribute('class','');root.appendChild(c);}
+ const b=root.getBBox(),pad=Math.max(b.width,b.height)*.06;
+ fig2.setAttribute('viewBox',[b.x-pad,b.y-pad,b.width+pad*2,b.height+pad*2].map(v=>v.toFixed(1)).join(' '));
+ m2legend();
+ document.getElementById('f2l').textContent=DH.list.map(k=>k==='clone'?s.name:DNAME[k]).slice(0,DH.i+1).join(' › ');
+ document.getElementById('f2n').textContent=title;
+ document.getElementById('f2s').textContent=key!=='clone'?'단면 개념도 · 비례 아님':'확대';
+ f2p.disabled=DH.i<=0;f2f.disabled=DH.i>=DH.list.length-1;}
+f2p.addEventListener('click',e=>{e.stopPropagation();if(DH.i>0){DH.i--;drawDetail();}});
+f2f.addEventListener('click',e=>{e.stopPropagation();if(DH.i<DH.list.length-1){DH.i++;drawDetail();}});
+document.getElementById('f2x').addEventListener('click',e=>{e.stopPropagation();select(state.sel,-1);});
+document.getElementById('frame2').addEventListener('click',e=>e.stopPropagation());
+
+/* layer tree (top layer first, as in design tools) */
+const ICG='<svg class="ic" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="#757575" stroke-dasharray="2 1.5"/></svg>';
+const ICF='<svg class="ic" viewBox="0 0 16 16"><path d="M5 2v12M11 2v12M2 5h12M2 11h12" stroke="#757575" fill="none"/></svg>';
+const CHV='<span class="chev"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M2 1l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 8단계 표시 (docs/taxonomy.md): l=부품(대) m=부품(중) s=부품(소) mat=소재. 여러 단계가 섞인 묶음 층은 표시 안 함. 끝이 공백인 키는 번호가 붙는 이름의 앞부분 */
+const LV={"① 뒷면 방열 라벨": "l", "뒷면 구리 방열 라벨": "l", "② PCB 기판": "l", "PCB 기판 (다층 배선)": "l", "M.2 금 접점 (M키)": "s", "③ 낸드 플래시": "l", "낸드 패키지 ": "l", "④ 컨트롤러 · D램 캐시": "l", "LPDDR4 D램 캐시 2GB": "l", "Pascal 컨트롤러": "l", "⑤ 전원 · 수동 부품": "l", "전원 관리 칩 (PMIC)": "l", "전원 인덕터": "l", "커패시터 · 저항": "l", "⑥ 앞면 라벨": "l", "앞면 라벨 (얇은 필름)": "l"};
+const LVT={l:'대',m:'중',s:'소',mat:'소재'},LVN={l:'부품(대)',m:'부품(중)',s:'부품(소)',mat:'소재'};
+function lvOf(n){if(LV[n])return LV[n];const k=Object.keys(LV).find(k=>k.endsWith(' ')&&n.startsWith(k));return k?LV[k]:'';}
+function lvB(n){const c=lvOf(n);return c?'<span class="lv'+(c==='mat'?' mat':'')+'" title="'+LVN[c]+'">'+LVT[c]+'</span>':'';}
+const LVKEY='<li class="lvk" aria-hidden="true"><span class="lv">대</span><span class="lv">중</span><span class="lv">소</span>부품 단계<span class="lv mat">소재</span>물질</li>';
+function renderTree(){
+ let h='<li class="row'+(state.sel===0?' on':'')+' open" data-n="0" style="--d:0">'+CHV+ICF+'<span class="nm">M.2 NVMe SSD 2TB</span><span class="ct">프레임</span></li>'+LVKEY;
+ for(let li=LAYERS.length-1;li>=0;li--){const L=LAYERS[li],n=li+1,open=state.sel===n;
+  h+='<li class="row'+(open&&state.sub<0?' on':'')+(open?' open':'')+'" data-n="'+n+'" style="--d:1">'+CHV+ICG+lvB(L.name)+'<span class="nm">'+esc(L.name)+'</span><span class="ct">'+L.subs.length+'</span></li>';
+  if(open)for(let si=L.subs.length-1;si>=0;si--){const s=L.subs[si];
+   h+='<li class="row sub'+(state.sub===si?' on':'')+'" data-n="'+n+'" data-s="'+si+'" style="--d:2"><span class="chev"></span><i class="ic" style="border-radius:3px;background:'+s.sw+';box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);width:12px;height:12px;margin:0 2px"></i>'+lvB(s.name)+'<span class="nm">'+esc(s.name)+'</span></li>';}}
+ tree.innerHTML=h;}
+const tree=document.getElementById('tree');
+tree.addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const n=+r.dataset.n;
+ if(r.dataset.s!==undefined)select(n,+r.dataset.s);else if(n&&state.sel===n&&state.sub<0)select(0,-1);else select(n,-1);});
+tree.addEventListener('mouseover',e=>{const r=e.target.closest('.row');if(!r||!+r.dataset.n){hoverBox(null);return;}const L=LAYERS[+r.dataset.n-1];const s2=r.dataset.s!==undefined?L.subs[+r.dataset.s]:null;hoverBox(s2?s2.g:L.g,s2?s2.name:L.name);if(s2)tip(s2.name,s2.spec);else tip(L.name,L.tip);});
+tree.addEventListener('mouseleave',()=>{hoverBox(null);resetTip();});
+
+/* inspector */
+function showPanel(){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.p===state.sel));
+ if(!state.sel)return;const L=LAYERS[state.sel-1],box=document.querySelector('.panel[data-p="'+state.sel+'"] .fills');
+ box.innerHTML=L.subs.map((s,si)=>'<div class="fill" data-s="'+si+'"'+(state.sub===si?' style="background:var(--selbg)"':'')+'><i style="background:'+s.sw+'"></i><span>'+esc(s.name)+'</span><code>'+s.sw.replace('#','').toUpperCase()+'</code></div>').join('');syncDetails();}
+document.querySelectorAll('.fills').forEach(f=>f.addEventListener('click',e=>{const r=e.target.closest('.fill');if(r)select(state.sel,+r.dataset.s);}));
+
+
+/* 상세도: 위쪽 칩(지금 보는 부품) + 번호 항목을 누르면 오른쪽 '선택한 부분' 카드에 설명 */
+const ciBox=document.getElementById('ci');
+function findDesc(name){const core=t=>norm(t).replace(/[\d,.]+(개|장|벌|줄|겹|대|가닥|층|곳|단)$/,''),a=core(name),d=[...document.querySelectorAll('.panel details')].find(d=>{const t=(d.querySelector('summary')||d).textContent;return core(t)===a||t.split(/[·+]/).some(x=>core(x)===a)});return d&&(d.querySelector('p')||{}).textContent||'';}
+function showInfo(name,spec,where){if(!ciBox)return;document.getElementById('cin').textContent=name;document.getElementById('ciw').textContent=where||'';
+ const more=findDesc(name);document.getElementById('cis').textContent=[spec,more].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' ');
+ ciBox.style.display='block';ciBox.parentElement.scrollTop=0;}
+document.getElementById('cix').addEventListener('click',()=>{ciBox.style.display='none';});
+/* 부품 검색: 이름·설명에서 찾아 그 층을 펼치고 부품을 선택 */
+(function(){const q=document.getElementById('sq'),box=document.getElementById('sr');if(!q)return;
+ const N=t=>t.toLowerCase().replace(/\s+/g,'');
+ const IDX=[];LAYERS.forEach((L,li)=>{IDX.push({n:li+1,si:-1,name:L.name,spec:L.tip});L.subs.forEach((s,si)=>IDX.push({n:li+1,si,name:s.name,spec:s.spec,ly:L.name}));});
+ let hits=[],cur=0;
+ const go=h=>{state.ex=true;select(h.n,h.si);box.style.display='none';q.blur();};
+ const show=()=>{const v=N(q.value);if(!v){box.style.display='none';return;}
+  hits=IDX.map(h=>{const a=N(h.name),b=N(h.spec||'');const sc=a.startsWith(v)?3:a.includes(v)?2:b.includes(v)?1:0;return{h,sc};}).filter(x=>x.sc).sort((x,y)=>y.sc-x.sc).slice(0,8).map(x=>x.h);cur=0;
+  box.innerHTML=hits.length?hits.map((h,i)=>'<div data-i="'+i+'" style="padding:7px 9px;border-radius:6px;cursor:pointer;font-size:12.5px;'+(i===0?'background:var(--selbg)':'')+'"><b style="font-weight:600">'+esc(h.name)+'</b><div style="font-size:11px;color:var(--ink2)">'+esc(h.ly?h.ly+' · ':'층 · ')+esc((h.spec||'').slice(0,40))+'</div></div>').join(''):'<div style="padding:8px;font-size:12px;color:var(--ink2)">맞는 부품이 없어요</div>';
+  box.style.display='block';};
+ q.addEventListener('input',show);q.addEventListener('focus',show);
+ q.addEventListener('keydown',e=>{if(e.key==='Enter'&&hits[cur]){e.preventDefault();go(hits[cur]);}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!hits.length)return;cur=(cur+(e.key==='ArrowDown'?1:hits.length-1))%hits.length;box.querySelectorAll('[data-i]').forEach((d,i)=>d.style.background=i===cur?'#e5f4ff':'');}
+  else if(e.key==='Escape'){box.style.display='none';q.blur();}});
+ box.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();go(hits[+d.dataset.i]);}});
+ document.addEventListener('click',e=>{if(!e.target.closest('#sw'))box.style.display='none';});
+})();
+/* 오른쪽 설명(접는 항목)을 누르면 왼쪽 트리·그림도 그 부품으로 */
+const norm=t=>t.replace(/\(.*?\)/g,'').replace(/[\s·+]/g,'').toLowerCase();
+function subOf(n,txt){if(!n)return -1;const a=norm(txt);return LAYERS[n-1].subs.findIndex(s=>{const b=norm(s.name);return a===b||a.startsWith(b)||b.startsWith(a)||b.includes(a)||(a.length>=3&&b.includes(a.slice(0,3))&&a.includes(b.slice(0,3)));});}
+document.querySelectorAll('.panel').forEach(p=>{const n=+p.dataset.p;p.querySelectorAll('details>summary').forEach(sm=>{const si=subOf(n,sm.textContent);if(si<0)return;sm.dataset.s=si;sm.title='누르면 그림에서 이 부품을 선택';
+ sm.addEventListener('click',()=>{const d=sm.parentElement;setTimeout(()=>{if(d.open&&!(state.sel===n&&state.sub===si))select(n,si);},0);});});});
+function syncDetails(){if(!state.sel||state.sub<0)return;const p=document.querySelector('.panel[data-p="'+state.sel+'"]');if(!p)return;p.querySelectorAll('details>summary[data-s]').forEach(sm=>{const on=+sm.dataset.s===state.sub;sm.parentElement.open=on;sm.style.color=on?'#0d99ff':'';});}
+
+
+/* controls */
+document.getElementById('cv').addEventListener('click',e=>{if(!e.target.closest('.tb')&&state.sel)select(0,-1);});
+document.getElementById('bAll').addEventListener('click',()=>select(0,-1));
+document.getElementById('bEx').addEventListener('click',()=>{state.ex=true;layout();});
+document.getElementById('bCo').addEventListener('click',()=>{state.ex=false;layout();});
+document.getElementById('tEx').addEventListener('click',()=>{state.ex=!state.ex;layout();});
+const zw=document.getElementById('zw'),zv=document.getElementById('zv');
+function zoom(d){state.zoom=Math.min(2,Math.max(.5,Math.round((state.zoom+d)*10)/10));zw.style.transform='scale('+state.zoom+')';zv.textContent=Math.round(state.zoom*100)+'%';selBox(null);setTimeout(drawSel,220);}
+document.getElementById('zIn').addEventListener('click',()=>zoom(.1));
+document.getElementById('zOut').addEventListener('click',()=>zoom(-.1));
+const ro=new ResizeObserver(()=>drawSel());ro.observe(document.getElementById('frame'));
+
+layout();
+setTimeout(()=>{state.ex=true;layout();},400);
+
+/* mobile2: 휴대폰처럼 그림이 작게 그려지면 부품 이름표(11px 고정)가 6~7px로 줄어 안 읽힘 → 그림 크기에 맞춰 이름표만 키움 */
+function m2LK(){const w=svg.getBoundingClientRect().width,vb=svg.viewBox.baseVal;if(!w||!vb||!vb.width)return 1;return Math.min(2.4,Math.max(1,vb.width/w*0.95));}
+function m2fit(g){if(!g)return;const k=m2LK();if(k<1.08)return;const box=g.querySelector('rect');if(!box)return;
+ const B={x:+box.getAttribute('x'),y:+box.getAttribute('y'),w:+box.getAttribute('width'),h:+box.getAttribute('height')};
+ const vb=svg.viewBox.baseVal;
+ [...g.children].filter(t=>t.tagName==='text').forEach(t=>{const r=t.previousElementSibling;if(!r||r.tagName!=='rect'||r===box)return;
+  const L={x:+r.getAttribute('x'),y:+r.getAttribute('y'),w:+r.getAttribute('width'),h:+r.getAttribute('height')};
+  let ax,ay;if(L.x>=B.x+B.w-1){ax=L.x;ay=L.y+L.h/2;}else if(L.x+L.w<=B.x+1){ax=L.x+L.w;ay=L.y+L.h/2;}else{ax=L.x;ay=L.y+L.h;}
+  const x0=ax+(L.x-ax)*k,x1=ax+(L.x+L.w-ax)*k;let dx=0;if(x1>vb.x+vb.width-4)dx=vb.x+vb.width-4-x1;if(x0+dx<vb.x+4)dx=vb.x+4-x0;
+  const s=document.createElementNS(NS,'g');s.setAttribute('transform','translate('+(ax+dx)+' '+ay+') scale('+k+') translate('+(-ax)+' '+(-ay)+')');
+  g.insertBefore(s,r);s.appendChild(r);s.appendChild(t);});}
+if(typeof hoverBox==='function'){const _h=hoverBox;hoverBox=function(){const o=_h.apply(this,arguments);try{m2fit(hov);}catch(e){}return o;};}
+if(typeof selBox==='function'){const _s=selBox;selBox=function(){const o=_s.apply(this,arguments);try{m2fit(selG);}catch(e){}return o;};}
+
+window.__ssd3={HC,HD,HL,HN,KY,LAYERS,LEN,NANDX,NY,TB,WD,resetTip,select,state,tip};/* 사실적(3D) 스크립트가 따로 떨어진 블록이라 이 값들을 못 봐서 "LEN is not defined"로 멈췄음 */
+}
+</script>
+<script>(function(){var d=document.documentElement,b=document.createElement('button');b.type='button';b.id='thm';
+function cur(){var t=d.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function paint(){var dk=cur()==='dark';b.textContent=dk?'☀ 라이트':'☾ 다크';b.setAttribute('aria-label',dk?'라이트 테마로 바꾸기':'다크 테마로 바꾸기');}
+b.onclick=function(){var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('pxTheme',n);}catch(e){}paint();};
+var h=document.querySelector('header>div[style*="height:48px"]')||document.querySelector('header');h.appendChild(b);paint();})();</script>
+<script>
+{
+const {HC,HD,HL,HN,KY,LAYERS,LEN,NANDX,NY,TB,WD,resetTip,select,state,tip}=window.__ssd3||{};
+const cvEl=document.getElementById('cv');
+const host=document.createElement('div');host.id='r3';cvEl.insertBefore(host,cvEl.firstChild);
+const hint=document.createElement('div');hint.id='r3h';hint.textContent='드래그해서 돌리기 · 휠로 확대 · 부품을 누르면 층 설명';cvEl.appendChild(hint);
+const btn=document.createElement('button');btn.type='button';btn.id='bReal';btn.textContent='사실적';
+document.getElementById('bCo').after(btn);
+const V='0.147.0',CDN='https://cdn.jsdelivr.net/npm/three@'+V+'/';
+const SRC=[CDN+'build/three.min.js',CDN+'examples/js/controls/OrbitControls.js',CDN+'examples/js/environments/RoomEnvironment.js'];
+let lst=0,cbs=[],fails=0;
+const ok=()=>window.THREE&&THREE.OrbitControls&&THREE.RoomEnvironment;
+const SETS=[['vendor/three-r147.js'],SRC];/* 1순위: 이 아티팩트 안 파일 한 개, 2순위: 외부 CDN */
+function fire(){cbs.splice(0).forEach(f=>f());}
+function trySet(k){if(k>=SETS.length){hint.textContent='3D 도구를 불러오지 못했어요. 새로고침 후 다시 눌러 주세요.';return;}
+ let got=0,bad=0;SETS[k].forEach(u=>{const s=document.createElement('script');s.src=u;s.async=false;
+  s.onload=()=>{if(++got===SETS[k].length){ok()?fire():trySet(k+1);}};
+  s.onerror=()=>{if(!bad++)trySet(k+1);};document.head.appendChild(s);});}
+function load(cb){if(ok())return cb();cbs.push(cb);if(lst)return;lst=1;trySet(0);}
+/* 페이지가 뜨고 잠시 뒤, 또는 버튼에 마우스를 올리면 미리 받아 둠 */
+const pre=()=>load(()=>{});(window.requestIdleCallback||setTimeout)(pre,{timeout:2500});btn.addEventListener('pointerenter',pre,{once:true});
+let on=false,ready=false,busy=0,R=null;
+btn.addEventListener('click',()=>{on=!on;btn.classList.toggle('on',on);cvEl.classList.toggle('real',on);
+ if(on){if(!ready){if(busy)return;busy=1;hint.textContent='3D 불러오는 중…';const t0=Date.now();const slow=setTimeout(()=>{if(!ready)hint.textContent='3D 불러오는 중… 인터넷이 느리면 조금 더 걸려요';},6000);
+ load(()=>{clearTimeout(slow);try{R=build();ready=true;hint.textContent='드래그해서 돌리기 · 휠로 확대 · 부품을 누르면 층 설명 ('+((Date.now()-t0)/1000).toFixed(1)+'초)';R.start();}
+  catch(e){busy=0;hint.textContent='3D를 그리지 못했어요: '+String(e&&e.message||e).slice(0,80);}});}else R.start();}
+ else if(R)R.stop();});
+function build(){
+ const T=THREE;
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;host.appendChild(renderer.domElement);
+ const scene=new T.Scene();
+ const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;
+ const cam=new T.PerspectiveCamera(32,1,1,5000);cam.position.set(170,210,260);
+ const ctl=new T.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.target.set(0,22,0);ctl.minDistance=80;ctl.maxDistance=900;ctl.maxPolarAngle=Math.PI*.49;
+ const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(-120,320,160);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ Object.assign(key.shadow.camera,{left:-220,right:220,top:160,bottom:-160,near:10,far:900});key.shadow.bias=-.0005;key.shadow.radius=4;scene.add(key);
+ scene.add(new T.HemisphereLight(0xffffff,0x8a8f99,.35));
+ const ground=new T.Mesh(new T.PlaneGeometry(2000,2000),new T.ShadowMaterial({opacity:.22}));ground.rotation.x=-Math.PI/2;ground.position.y=-1.2;ground.receiveShadow=true;scene.add(ground);
+ /* 단위: 1 = 0.3mm. 두께는 실제 비율(분해도의 3배 과장을 되돌림) */
+ const ZS=1/3,CX=LEN/2,CY=WD/2;
+ const tex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g,w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t;};
+ const pcbTex=tex(1024,288,(g,w,h)=>{g.fillStyle='#1d5a39';g.fillRect(0,0,w,h);g.strokeStyle='rgba(120,190,140,.35)';g.lineWidth=2;for(let i=0;i<40;i++){g.beginPath();const x=Math.random()*w,y=Math.random()*h;g.moveTo(x,y);g.lineTo(x+40+Math.random()*120,y);g.lineTo(x+60+Math.random()*120,y+(Math.random()<.5?-1:1)*30);g.stroke();}
+  g.fillStyle='rgba(225,200,120,.7)';for(let i=0;i<180;i++){g.beginPath();g.arc(Math.random()*w,Math.random()*h,1.8,0,7);g.fill();}});
+ const markTex=tex(512,512,(g,w,h)=>{g.fillStyle='#1c1c20';g.fillRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.22)';[150,210,270].forEach(y=>g.fillRect(60,y,320,10));g.beginPath();g.arc(70,70,16,0,7);g.fillStyle='rgba(255,255,255,.12)';g.fill();});
+ const labTex=tex(1024,288,(g,w,h)=>{g.fillStyle='#17181b';g.fillRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.75)';g.font='600 46px sans-serif';g.fillText('NVMe SSD',70,110);g.font='28px sans-serif';g.fillStyle='rgba(255,255,255,.5)';g.fillText('M.2 2280 · 2TB',70,160);g.fillRect(620,150,300,6);g.fillRect(620,180,220,6);});
+ const MAT={
+  pcb:new T.MeshPhysicalMaterial({map:pcbTex,roughness:.42,clearcoat:.6,clearcoatRoughness:.25}),
+  pcbSide:new T.MeshStandardMaterial({color:0x6f7a5a,roughness:.8}),
+  gold:new T.MeshStandardMaterial({color:0xe7b84a,metalness:1,roughness:.22}),
+  nand:new T.MeshStandardMaterial({map:markTex,roughness:.6}),
+  mold:new T.MeshStandardMaterial({color:0x1c1c20,roughness:.62}),
+  dram:new T.MeshStandardMaterial({color:0x23252b,roughness:.55}),
+  sub:new T.MeshPhysicalMaterial({color:0x2a5d40,roughness:.45,clearcoat:.4}),
+  nickel:new T.MeshStandardMaterial({color:0xc2c5cb,metalness:1,roughness:.32}),
+  pmic:new T.MeshStandardMaterial({color:0x2b2d33,roughness:.55}),
+  ind:new T.MeshStandardMaterial({color:0x50555f,roughness:.75,metalness:.2}),
+  mlcc:new T.MeshStandardMaterial({color:0xb39266,roughness:.6}),
+  res:new T.MeshStandardMaterial({color:0x151517,roughness:.5}),
+  copper:new T.MeshStandardMaterial({color:0xc27a46,metalness:1,roughness:.35}),
+  lab:new T.MeshPhysicalMaterial({map:labTex,roughness:.35,clearcoat:.8,clearcoatRoughness:.2})};
+ const pick=[];
+ function bx(grp,x0,x1,y0,y1,z0,z1,m,tag){const g=new T.BoxGeometry(x1-x0,(z1-z0)*ZS,y1-y0);
+  const mesh=new T.Mesh(g,Array.isArray(m)?m:m);mesh.position.set((x0+x1)/2-CX,(z0+z1)/2*ZS,(y0+y1)/2-CY);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData=tag;grp.add(mesh);pick.push(mesh);return mesh;}
+ const topOnly=(top,side)=>[side,side,top,side,side,side];
+ const groups=LAYERS.map(()=>{const g=new T.Group();scene.add(g);return g;});
+ const S=(li,si)=>({li,si});
+ /* ① 뒷면 라벨 */
+ bx(groups[0],8,250,3,WD-3,-HL,0,MAT.copper,S(0,0));
+ /* ② PCB: 나사 홈과 M키 홈은 상자를 나눠 비움 */
+ const PM=topOnly(MAT.pcb,MAT.pcbSide);
+ [[0,4,0,32],[0,4,41.3,WD],[4,LEN-13,0,WD],[LEN-13,LEN,0,KY[0]],[LEN-13,LEN,KY[1],WD]].forEach(r=>bx(groups[1],r[0],r[1],r[2],r[3],0,TB,PM,S(1,0)));
+ for(let y=3;y<WD-3;y+=1.6){if(y>KY[0]-1.1&&y<KY[1]+.2)continue;bx(groups[1],LEN-13,LEN-.5,y,y+1,TB,TB+.15,MAT.gold,S(1,1));}
+ /* ③ 낸드 */
+ NANDX.forEach((r,i)=>bx(groups[2],r[0],r[1],NY[0],NY[1],TB,TB+HN,topOnly(MAT.nand,MAT.mold),S(2,i)));
+ /* ④ D램 · 컨트롤러 */
+ bx(groups[3],140,168,20,53,TB,TB+HD,MAT.dram,S(3,0));
+ bx(groups[3],175,218,15,58,TB,TB+3,MAT.sub,S(3,1));bx(groups[3],181,212,21,52,TB+3,TB+HC,MAT.nickel,S(3,1));
+ /* ⑤ 전원 · 수동 부품 */
+ bx(groups[4],226,238,40,54,TB,TB+3,MAT.pmic,S(4,0));
+ [[226,236,18,28],[238,248,18,28]].forEach(r=>bx(groups[4],r[0]+.5,r[1]-.5,r[2],r[3],TB,TB+6,MAT.ind,S(4,1)));
+ [[222,224],[242,244]].forEach(r=>[32,36,40,44,58,62].forEach(y=>bx(groups[4],r[0],r[1],y,y+1.4,TB,TB+1.6,MAT.mlcc,S(4,2))));
+ [134,171].forEach(x=>[22,28,34,40,46].forEach(y=>bx(groups[4],x,x+2,y,y+1.4,TB,TB+1.6,MAT.mlcc,S(4,2))));
+ [84,34].forEach(x=>[20,30,40,50].forEach(y=>bx(groups[4],x,x+1.4,y,y+2,TB,TB+1.2,MAT.res,S(4,2))));
+ /* ⑥ 앞면 라벨 */
+ bx(groups[5],30,232,6,WD-6,TB+HN,TB+HN+HL,topOnly(MAT.lab,MAT.mold),S(5,0));
+ const EX=[0,14,30,30,44,66];/* 분해 때 층마다 올라가는 높이 */
+ groups.forEach(g=>g.traverse(o=>{if(o.isMesh){o.material=[].concat(o.material).map(m=>m.clone());if(o.material.length===1)o.material=o.material[0];}}));
+ const mats=g=>{const a=[];g.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>a.push(m));});return a;};
+ const gm=groups.map(mats);
+ const ray=new T.Raycaster(),mp=new T.Vector2();let hov=null,down=null;
+ const el=renderer.domElement;
+ function hit(e){const r=el.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(pick,false);return h.length?h[0].object.userData:null;}
+ el.addEventListener('pointermove',e=>{const u=hit(e);const k=u?u.li+':'+u.si:null;if(k===hov)return;hov=k;el.style.cursor=u?'pointer':'grab';
+  if(u){const s=LAYERS[u.li].subs[u.si];tip(s.name,s.spec);}else resetTip();});
+ el.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});el.addEventListener('click',e=>e.stopPropagation());
+ el.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const u=hit(e);if(u)select(u.li+1,-1);else if(state.sel)select(0,-1);});
+ function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;const k=Math.min(2.8,Math.max(1,1.55/cam.aspect));const d=cam.position.clone().sub(ctl.target).normalize();cam.position.copy(ctl.target).addScaledVector(d,363*k);cam.updateProjectionMatrix();}
+ const ro=new ResizeObserver(size);ro.observe(host);size();
+ const cur=groups.map(()=>0);let raf=0;
+ function frame(){raf=requestAnimationFrame(frame);
+  groups.forEach((g,i)=>{const t=state.ex?EX[i]:0;cur[i]+=(t-cur[i])*.12;g.position.y=cur[i];
+   const dim=state.sel&&state.sel!==i+1;gm[i].forEach(m=>{const op=dim?.18:1;if(m.opacity!==op){m.transparent=op<1;m.opacity=op;m.depthWrite=op===1;m.needsUpdate=true;}
+    if(m.emissive){m.emissive.setHex(state.sel===i+1?0x0d3b66:0);m.emissiveIntensity=state.sel===i+1?.35:0;}});});
+  ctl.update();renderer.render(scene,cam);}
+ return{start(){size();if(!raf)frame();},stop(){cancelAnimationFrame(raf);raf=0;}};
+}
+}
+</script>
+</body>
+</html>

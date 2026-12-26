@@ -1,0 +1,147 @@
+---
+layout: none
+permalink: /ai-cpu.html
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>칩렛 서버 CPU 분해 구조도 · AI 공급망 · WhatsMadeOf</title>
+<meta name="description" content="연산 코어 칩렛과 입출력 다이를 기판에서 연결하는 프로세서입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+
+
+
+<link rel="stylesheet" href="assets/ai.css">
+</head>
+<body>
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#ai" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#ai" style="color:var(--ink2)">AI 공급망</a><span class="bc-g">/ 연산 반도체 /</span><b>칩렛 서버 CPU 분해 구조도</b>
+    </div>
+<div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+
+
+
+
+
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">칩렛 서버 CPU · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="80 230 560 710" preserveAspectRatio="xMidYMid meet" role="img" aria-label="칩렛 서버 CPU 분해도">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>AI-CPU</span><span>VIEW</span><span>등각 · 분해</span><span>SCALE</span><span>개념도 · 비례 아님</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호를 누르면 설명이 열립니다</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품 확대 등각도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">칩렛 서버 CPU</b><span id="ts">마우스를 올리면 부품 이름이, 누르면 하위 소재가 펼쳐집니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+
+  <aside class="side right">
+    <div class="ph"><span class="tab on">구조와 공급망</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid #bfe3ff;border-radius:8px;background:#f2f9ff">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+
+ <div class="panel on" data-p="0">
+ <div class="ihead"><b>칩렛 서버 CPU</b><span class="k">연산 반도체 · 일반 구조</span></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">연산 코어 칩렛과 입출력 다이를 기판에서 연결하는 프로세서입니다.</p></div>
+
+ <div class="sec"><div class="st">왜 필요할까?</div><p class="easy">연산과 입출력을 다른 공정으로 만들 수 있어 같은 설계를 다양한 코어 구성에 재사용하기 좋습니다.</p></div>
+
+ <div class="sec"><div class="st">관련 기업 예시</div><p class="easy">칩렛 CPU · AMD EPYC 계열</p><div class="scope">제품군 예시이며 특정 고객사와의 납품 관계를 뜻하지 않습니다.</div></div>
+
+ </div>
+ 
+ <div class="panel" data-p="1">
+ <div class="ihead"><b>① 소켓 접속부</b></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">칩 아래의 많은 선을 소켓에 맞게 분산합니다.</p></div>
+
+ <div class="sec"><div class="st">구성 요소</div><details><summary>LGA 접점</summary><p>소켓의 스프링 핀에 닿습니다.</p></details><details><summary>패키지 기판</summary><p>다이 사이 신호와 전원을 전달합니다.</p></details></div>
+
+ <div class="sec"><div class="st">단면 보기</div><div class="fills"></div></div>
+
+ </div>
+
+ <div class="panel" data-p="2">
+ <div class="ihead"><b>② 프로세서 다이</b></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">공유 입출력 다이 양옆에 코어 칩렛을 배치한 예입니다.</p></div>
+
+ <div class="sec"><div class="st">구성 요소</div><details><summary>입출력 다이</summary><p>메모리와 확장 장치에 연결합니다.</p></details><details><summary>CPU 칩렛</summary><p>명령을 처리하고 가까운 캐시에 데이터를 저장합니다.</p></details></div>
+
+ <div class="sec"><div class="st">단면 보기</div><div class="fills"></div></div>
+
+ </div>
+
+ <div class="panel" data-p="3">
+ <div class="ihead"><b>③ 상부 보호부</b></div>
+ <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">여러 다이의 열을 한 면으로 모읍니다.</p></div>
+
+ <div class="sec"><div class="st">구성 요소</div><details><summary>열 접합재</summary><p>다이와 뚜껑 사이 열 저항을 줄입니다.</p></details><details><summary>히트스프레더</summary><p>냉각기가 닿는 평평한 면입니다.</p></details></div>
+
+ <div class="sec"><div class="st">단면 보기</div><div class="fills"></div></div>
+
+ </div>
+ <div class="sec"><div class="st">상위 제품</div><div class="related"><a href="ai-motherboard.html">서버 메인보드 ↗</a></div></div>
+<div class="sec"><div class="st">연결 장비 · 관련 구조도</div><div class="related"><a href="semiconductor-ddr5-rdimm.html">DDR5 메모리 모듈 (RDIMM) ↗</a><a href="ai-substrate.html">AI 서버용 FC-BGA 기판 ↗</a><a href="ai-wafer.html">실리콘 웨이퍼 ↗</a><a href="ai-socket.html">AI 칩 테스트 소켓 ↗</a><a href="ai-vrm.html">다상 전압 조정 모듈 · VRM ↗</a><a href="ai-tim.html">열전달 소재 · TIM ↗</a></div></div>
+
+ <div class="sec"><div class="st">도면 범위</div><p class="scope">기능별 대표 구성을 그린 개념도입니다. 반복 부품과 배선은 일부만 표시하며 수량·위치·두께는 모델마다 다릅니다. 단면은 대표 재료와 접합 구조를 보여 줍니다.</p></div>
+
+ <div class="sec"><div class="st">참고 문헌과 자료</div><div class="scope">학술·특허 자료는 초록 기준입니다. 기업·업계 자료는 기존 구조도에서 인용한 참고 링크입니다.</div><div class="refs"><a href="https://scispace.com/papers/2-2-amd-chiplet-architecture-for-high-performance-server-and-24vl8gue34" target="_blank" rel="noopener">[학회 · 2020] 2.2 AMD Chiplet Architecture for High-Performance Server and Desktop Products ↗</a><a href="https://scispace.com/papers/high-density-organic-substrates-for-chiplet-technologies-067k62irv8s9" target="_blank" rel="noopener">[저널 · 2025] High Density Organic Substrates for Chiplet Technologies ↗</a></div></div>
+
+ </aside></main>
+<script>const MODEL={"title":"칩렛 서버 CPU","layers":[{"name":"① 소켓 접속부","tip":"칩 아래의 많은 선을 소켓에 맞게 분산합니다.","parts":[{"name":"LGA 접점","spec":"소켓의 스프링 핀에 닿습니다.","cut":"port","shapes":[{"type":"grid","x":6,"y":6,"z":0,"w":246,"d":200,"h":1}],"level":"m"},{"name":"패키지 기판","spec":"다이 사이 신호와 전원을 전달합니다.","cut":"pcb","shapes":[{"type":"pcb","x":0,"y":0,"z":1,"w":259,"d":211,"h":7}],"level":"m"}]},{"name":"② 프로세서 다이","tip":"공유 입출력 다이 양옆에 코어 칩렛을 배치한 예입니다.","parts":[{"name":"입출력 다이","spec":"메모리와 확장 장치에 연결합니다.","cut":"die","shapes":[{"type":"die","x":92,"y":54,"z":8,"w":75,"d":103,"h":14}],"level":"m"},{"name":"CPU 칩렛","spec":"명령을 처리하고 가까운 캐시에 데이터를 저장합니다.","cut":"die","shapes":[{"type":"dram","x":18,"y":13,"z":8,"w":62,"d":42,"h":14},{"type":"dram","x":18,"y":60,"z":8,"w":62,"d":42,"h":14},{"type":"dram","x":18,"y":107,"z":8,"w":62,"d":42,"h":14},{"type":"dram","x":18,"y":154,"z":8,"w":62,"d":42,"h":14},{"type":"dram","x":180,"y":13,"z":8,"w":62,"d":42,"h":14},{"type":"dram","x":180,"y":60,"z":8,"w":62,"d":42,"h":14},{"type":"dram","x":180,"y":107,"z":8,"w":62,"d":42,"h":14},{"type":"dram","x":180,"y":154,"z":8,"w":62,"d":42,"h":14}],"level":"m"}]},{"name":"③ 상부 보호부","tip":"여러 다이의 열을 한 면으로 모읍니다.","parts":[{"name":"열 접합재","spec":"다이와 뚜껑 사이 열 저항을 줄입니다.","cut":"tim","shapes":[{"type":"pad","x":92,"y":54,"z":22,"w":75,"d":103,"h":3},{"type":"pad","x":18,"y":13,"z":22,"w":62,"d":42,"h":3},{"type":"pad","x":18,"y":60,"z":22,"w":62,"d":42,"h":3},{"type":"pad","x":18,"y":107,"z":22,"w":62,"d":42,"h":3},{"type":"pad","x":18,"y":154,"z":22,"w":62,"d":42,"h":3},{"type":"pad","x":180,"y":13,"z":22,"w":62,"d":42,"h":3},{"type":"pad","x":180,"y":60,"z":22,"w":62,"d":42,"h":3},{"type":"pad","x":180,"y":107,"z":22,"w":62,"d":42,"h":3},{"type":"pad","x":180,"y":154,"z":22,"w":62,"d":42,"h":3}],"level":"m"},{"name":"히트스프레더","spec":"냉각기가 닿는 평평한 면입니다.","cut":"metal","shapes":[{"type":"lid","x":12,"y":9,"z":25,"w":235,"d":194,"h":17}],"level":"m"}]}]}</script>
+<script src="assets/ai.js"></script>
+<script>(function(){var d=document.documentElement,b=document.createElement('button');b.type='button';b.id='thm';
+function cur(){var t=d.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function paint(){var dk=cur()==='dark';b.textContent=dk?'☀ 라이트':'☾ 다크';b.setAttribute('aria-label',dk?'라이트 테마로 바꾸기':'다크 테마로 바꾸기');}
+b.onclick=function(){var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('pxTheme',n);}catch(e){}paint();};
+var h=document.querySelector('header>div[style*="height:48px"]')||document.querySelector('header');h.appendChild(b);paint();})();</script>
+</body></html>

@@ -1,0 +1,813 @@
+---
+layout: none
+permalink: /space-starship.html
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스페이스X 스타십 분해 구조도 · 우주 · WhatsMadeOf</title>
+<meta name="claude:search" content="두 단을 모두 발사탑으로 되받는 로켓, 스페이스X 스타십 V3의 속 구조. 랩터 3 엔진 33기와 추력판, 산소와 메탄 탱크, 지름 3m 이송관, 격자 날개, 핫스테이지 고리, 우주선 엔진 6기, 위성 배출기, 노즈의 착륙용 탱크, 열차폐 타일과 플랩까지 9개 층과 단면 상세도">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/diagram.css">
+<!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer-kit.css"><!-- /explorer -->
+</head>
+<body>
+<!-- data/pages/starship 에서 만든 페이지입니다. 직접 고치지 말고 node scripts/page/build.mjs starship 를 돌립니다 -->
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#space" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#space" style="color:var(--ink2);text-decoration:none">우주</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">발사체</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">스페이스X 스타십 분해 구조도</b>
+    </div>
+    <div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 메탄 이송관)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">Starship V3 · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="0 220 620 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="스페이스X 스타십 층별 분해 등각 투영 그림">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>Starship V3</span><span>VIEW</span><span id="shV">등각 · 분해</span><span>SCALE</span><span id="shS">1칸 = 0.2m · 따로 세운 랩터 둘은 3.4배로 키움</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품의 단면 상세도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">스페이스X 스타십 (V3, 3세대)</b><span id="ts">마우스를 올리면 이름이 뜹니다. 누르면 그 층이, 한 번 더 누르면 단면 상세도가 열립니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid var(--sel);border-radius:8px;background:var(--selbg)">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>스페이스X 스타십</b><span class="k">프레임 · 9개 층</span></div><!-- understand --><div class="sec" id="und"><div class="st">이것만 이해하면 됩니다</div><ol class="why" style="color:var(--ink)"><li style="margin:0 0 6px">스타십은 부스터(1단) 위에 우주선(2단)을 얹은 로켓입니다. 메탄과 산소를 태운 가스를 아래로 뿜어 그 반작용으로 올라갑니다. <b>왜 무게의 거의 전부가 연료와 산소일까요?</b> 로켓은 싣고 간 것을 뒤로 뿜어서만 빨라지기 때문입니다. 뿜을 것을 실으면 그것을 들어 올릴 연료가 또 들어, 통은 크고 화물은 작아집니다.<br><span style="color:var(--ink2)">무게: 화물 (되찾아 쓸 때의 회사 목표) 100t 넘게, 추진제 (연료와 산소) 5,250t</span></li><li style="margin:0 0 6px">다 쓴 통을 끝까지 들고 가면 손해라, 부스터는 2분 20초쯤 밀어 준 뒤 갈라져 발사장으로 돌아갑니다. 우주선만 궤도로 갑니다. <b>왜 갈라지기 전에 우주선의 엔진을 먼저 켤까요?</b> 아무 엔진도 밀지 않는 동안에는 중력이 속도를 깎기 때문입니다. 불길은 두 단 사이의 트러스(기둥을 V자로 엮은 고리) 틈으로 빠집니다. 그 밑의 차폐판이 부스터 탱크의 둥근 뚜껑(돔)을 지킵니다.<br><span style="color:var(--ink2)">미는 힘: 우주선, 엔진 6기 (공기가 없는 곳에서) 1,614tf, 부스터, 엔진 33기 (땅에서) 8,240tf</span></li><li style="margin:0 0 6px">우주선은 궤도에서 위성을 내보내고 대기로 돌아옵니다. <b>왜 옆으로 누워 떨어질까요?</b> 넓은 면으로 공기를 막을수록, 공기가 옅은 높은 하늘에서부터 속도가 줄기 때문입니다. 그 면은 약 1,400도까지 달아올라 타일로 덮습니다. 땅에 가까워지면 노즈의 작은 탱크(헤더 탱크)에 따로 담아 둔 추진제로 엔진 세 기를 켭니다. 그 힘으로 몸을 세우고, 발사탑의 두 팔에 걸립니다.<br><span style="color:var(--ink2)">온도 (머스크, 2019년): 강판이 버티는 한계 870도, 타일 겉을 시험한 온도 1,377도</span></li><li style="margin:0 0 6px">바꿔 보면: 메탄을 수소로 바꾸면 연비가 좋아져 추진제의 무게는 거의 반(0.55배)으로 줄어듭니다. 그래도 밀도가 낮아 탱크는 오히려 커집니다(계산). <b>그런데 왜 메탄을 골랐을까요?</b> 수소는 영하 253도로 산소보다 70도쯤 더 차가워 단열이 두꺼워지고, 잘 샙니다. 메탄은 산소와 끓는 온도가 비슷해 강판 한 겹으로 두 탱크를 나눌 수 있습니다.<br><span style="color:var(--ink2)">같은 일을 하는 데 드는 탱크의 부피 (계산): 메탄 1배, 수소 1.26배</span></li></ol><div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--selbg)"><p style="margin:0"><b>확인 질문</b><br>헤더 탱크를 없애거나, 타일을 반대 면으로 옮기거나, 트러스를 막힌 통으로 바꾸면 각각 무엇이 곤란해질까요?</p><details><summary style="cursor:pointer;color:var(--sel)">답 보기</summary><p style="margin:0">헤더 탱크가 없으면 몸을 세울 때 남은 추진제가 큰 탱크의 벽으로 쏠려 엔진이 헛돕니다. 타일을 반대 면으로 옮기면 바람을 맞는 면의 강판이 버티는 온도를 넘습니다. 트러스가 막히면 불길이 빠질 곳이 없어, 붙은 채로 엔진을 켤 수 없습니다.</p></details></div></div><!-- /understand -->
+      <div class="sec"><div class="st">함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="space-sat.html">지구 관측 위성 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="space-wing.html">위성 전개식 태양전지판 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="space-wheel.html">위성 반작용 휠 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="power-gas-turbine.html">발전용 가스터빈 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="automotive-tesla-model-y.html">테슬라 모델 Y ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-dgx-spark.html">책상 위의 AI 컴퓨터 (DGX 스파크) ↗</a></div>
+      <div class="sec"><div class="st">핵심 수치 (기준 모델: 스타십 V3 (3세대, 16번째 비행의 부스터 23호와 우주선 43호))</div><div class="props"><div class="pf"><span>전체 높이, 지름</span><b>124 m, 9 m</b></div><div class="pf"><span>이륙 추력 (33기 합. 1tf는 1t을 드는 힘)</span><b>8,240 tf</b></div><div class="pf"><span>추진제 (연료와 산소. 1단 부스터 3,650 + 2단 우주선 1,600)</span><b>5,250 t</b></div><div class="pf"><span>엔진 (부스터 33 + 우주선 6)</span><b>랩터 3, 39기</b></div><div class="pf"><span>저궤도(낮은 궤도)로 나를 화물 (되찾아 쓸 때, 회사 목표)</span><b>100 t 넘게</b></div><div class="pf"><span>랩터 3 한 기의 추력, 무게</span><b>250 tf, 1,525 kg</b></div><div class="pf"><span>부스터 회수 (16번째 비행 시간표)</span><b>이륙 6분 29초 뒤</b></div><div class="pf"><span>우주선 회수 (16번째 비행 시간표)</span><b>이륙 22시간 32분 뒤</b></div><div class="pf"><span>2026년에 궤도에 올린 스타링크 통신위성 (세 번의 합)</span><b>76기</b></div><div class="pf"><span>스타십과 관련 시설에 들인 돈 (회사, 2026년 11월)</span><b>150억 달러 넘게</b></div><div class="pf w"><span>외부 고객의 발사 1회 계약 금액 (스타랩 우주정거장, 발사 전)</span><b>9,000만 달러</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">위성과 화물을 궤도로 나르는, 지금까지 비행한 것 가운데 가장 큰 로켓입니다. 부스터(1단)와 우주선(2단)을 모두 발사탑으로 되받아 다시 쓰려고 만들었습니다. 2026년 12월에 처음으로 둘 다 되찾았습니다.</p><ol class="why"><li>무게의 거의 전부가 연료와 산소입니다. 왜? 로켓은 싣고 간 것을 태워 뒤로 뿜어야만 빨라지고, 공기가 없는 곳까지 가려면 산소도 들고 가야 합니다. 그 무게를 들어 올릴 연료가 또 듭니다. 그래서 추진제가 5,250t인데, 화물은 100t을 넘기는 것이 목표입니다.</li><li>두 단으로 나눕니다. 왜? 다 쓴 빈 통을 끝까지 밀고 가면 손해입니다. 부스터(1단, 슈퍼헤비)는 2분 20초쯤 밀어 준 뒤 갈라져 발사장으로 돌아갑니다. 우주선(2단)만 궤도로 갑니다.</li><li>메탄을 태웁니다. 왜? 등유보다 그을음이 적어 엔진을 여러 번 쓰기 좋습니다. 머스크는 연료 가운데 값이 가장 싸고 화성에서도 만들 수 있다는 점을 들었습니다(2012년). 끓는 온도가 산소와 비슷해 단열 없이 강판 한 겹으로 두 탱크를 나눌 수도 있습니다. 수소는 연비가 더 좋지만 밀도가 낮아 탱크가 커집니다.</li><li>몸체를 스테인리스강으로 만듭니다. 왜? 보통 강은 아주 차가워지면 유리처럼 깨지기 쉽습니다. 크롬과 니켈이 많은 스테인리스강은 오히려 세지고, 뜨거워도 오래 버팁니다. 그래서 영하 180도 안팎의 추진제를 담을 때 가장 셉니다. 돌아올 때는 바람을 등진 면에 열을 막는 타일을 붙이지 않아도 됩니다. 대신 같은 두께의 알루미늄보다 세 배쯤 무겁습니다.</li><li>착륙 다리가 없습니다. 왜? 다리는 무겁고, 그 무게를 우주까지 들고 갔다 와야 합니다. 발사탑의 두 팔이 공중에서 받으면 그 무게가 빠지고 기체가 발사대로 바로 돌아옵니다. 대신 팔 사이로 정확히 들어와야 합니다.</li><li>3세대는 크기를 거의 그대로 두고 엔진과 부품을 바꿨습니다. 왜? 두 단을 모두, 빨리 다시 쓰려는 것입니다(회사). 엔진 한 기의 힘은 230tf에서 250tf로 늘었고, 엔진마다 기체가 약 1t씩 가벼워졌습니다. 격자 날개는 넷에서 셋으로 줄었습니다. 한 번 쓰고 버리던 핫스테이지 고리는 부스터에 붙어 함께 돌아옵니다.</li></ol></div>
+      <div class="sec"><div class="st">수출과 AI 수요</div><p class="easy"><b>확정된 것과 아닌 것</b>: 한국 공시에서 스페이스X의 이름과 금액이 함께 적힌 계약은, 살펴본 회사 가운데 <b>스피어</b>의 니켈·특수합금 공급 하나인데, 2035년까지의 10억 5,414만 달러는 계약액이 아니라 수요예측입니다. 2026년 몫으로 미리 확정된 금액은 5,548만 달러(772억원)이고 나머지는 주문서마다 정해지며, 1~9월 우주용 합금 매출은 1,665억원이었습니다(고객별 값은 없고, 2025년에 받은 주문도 들어 있음). 상대 이름을 가린 주문 가운데 가장 큰 3,503만 달러는 11월 13일까지 나간 것이 없는 데다 상대가 일방으로 취소할 수 있고, 141만 달러는 2025년 12월에 실제로 취소됐습니다.</p><p class="easy"><b>헷갈리기 쉬운 것</b>: 스피어의 합금이 스타십에 들어가는지 다른 로켓(팰컨 9)에 들어가는지는 공시에 없습니다. <b>에이치브이엠</b>은 스피어와 10년 공급계약을 맺은 합금 제조사라(회사 발표, 2026년 5월), 두 회사의 매출을 더하면 같은 합금을 두 번 셀 수 있습니다(해석). <b>세아베스틸지주</b>가 2027년 1분기에 가동할 특수합금 공장은 미국 텍사스에 있어 한국 수출로 잡히지 않고, 고객도 아직 밝히지 않았습니다(보도, 2026년 9월).</p><p class="easy"><b>수출과 이어지는 길</b>: 스페이스X로 간 몫만 떼어 낸 수출 통계는 없고, 니켈합금 봉과 판의 전체 수출은 2026년 1~11월 6,334만 달러입니다(1년 전보다 59% 증가, 관세청 값으로 계산). 스피어 한 곳의 1~9월 매출이 이보다 큰데, 해외에서 조달한 소재도 대므로 그 매출을 모두 한국 수출로 읽으면 안 됩니다. 로켓을 다시 쓸수록 발사 한 번에 드는 새 합금은 줄어들므로, 발사 횟수가 그보다 빨리 늘어야 합금 수요도 늘어납니다(해석).</p><p class="easy"><b>AI와의 고리</b>: 2026년에 스타십이 궤도에 올린 것은 스타링크 통신위성 76기이고, AI 위성(AI 계산용 칩을 실은 위성)은 아직 없습니다. 미국 연방통신위원회가 11월 25일 AI 위성 100만 기를 조건부로 승인했고, 스페이스X의 숏웰 사장은 첫 발사가 2027년이라고 말했습니다(2026년 10월. 6월 증권신고서는 이르면 2028년). 한국 공장에서 나간 것이 확인되는 실물은 스페이스X의 AI 회사(옛 xAI)가 땅 위 데이터센터에 쓸 <b>두산에너빌리티</b>의 가스터빈이고(회사 발표, 2026년 10월), 삼성전자와 SK하이닉스의 궤도용 칩 계약은 찾지 못했습니다(삼성전자가 스타링크에 쓸 ST마이크로일렉트로닉스의 칩을 미국 공장에서 위탁 생산할 계획이라는 보도는 있으나, 가동 목표가 2030년이고 한국 수출은 아님).</p></div>
+      <div class="sec"><div class="st">누가 만드나</div><p class="easy" style="margin:0">스타십은 약 80%를 <b>스페이스X</b>가 직접 만듭니다(2026년 6월 증권신고서. 무엇으로 센 비율인지는 적지 않음). 기체는 텍사스 스타베이스의 공장에서, 열차폐 타일은 플로리다의 공장에서 만듭니다. 랩터 엔진은 텍사스 맥그리거에서 시험합니다. 밖에서 사는 소재 가운데 계약 금액까지 공시로 확인한 곳은 한국의 스피어(니켈·특수합금)입니다. 스타십에 쓰이는지는 공시에 없습니다. 스테인리스강판과 고압 용기, 배터리 셀을 대는 회사는 찾지 못했습니다.<br><br><b>성적</b>: 3세대는 2026년에 다섯 번 날았습니다. 부스터 넷은 바다에 떨어졌고 다섯 번째를 처음으로 되찾았습니다. 우주선은 11월과 12월에 연달아 되찾았습니다. 되찾은 3세대 기체를 다시 쏜 적은 아직 없습니다(2026년 12월).</p></div>
+      <div class="sec"><div class="st">왜 이 모델인가</div><p class="easy" style="margin:0">2026년 5월부터 비행하는 3세대이고, 12월의 16번째 비행에서 처음으로 두 단을 모두 되찾았습니다. 회사가 360도 회전 영상과 제원을 공개해 겉모습을 잴 수 있습니다. 2세대는 자료가 더 많지만 이제 비행하지 않습니다. 그래서 3세대 자료가 없는 속 부품에만 <b>앞 세대 값</b>을 빌리고, 그 자리에 적었습니다.</p></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links"><li><span>제조사 문서</span><a href="https://www.spacex.com/updates#starship-v3" target="_blank" rel="noopener">스페이스X: 스타십 V3 소개 (바뀐 점, 엔진의 추력과 무게. 2026-05-12)</a></li><li><span>제조사 문서</span><a href="https://www.spacex.com/vehicles/starship/" target="_blank" rel="noopener">스페이스X: 스타십 제원표와 360도 회전 영상 (크기, 추진제, 추력)</a></li><li><span>제조사 문서</span><a href="https://www.spacex.com/launches/starship-flight-16/" target="_blank" rel="noopener">스페이스X: 16번째 비행 (두 단 회수, 시간표, 위성 24기. 2026-12-22)</a></li><li><span>제조사 문서</span><a href="https://www.spacex.com/launches/starship-flight-15/" target="_blank" rel="noopener">스페이스X: 15번째 비행 (우주선 첫 회수, 위성 26기. 2026-11-14)</a></li><li><span>제조사 문서</span><a href="https://www.spacex.com/launches/starship-flight-14/" target="_blank" rel="noopener">스페이스X: 14번째 비행 (첫 궤도, 위성 26기, 엔진 하나 꺼짐. 2026-09-28)</a></li><li><span>제조사 문서</span><a href="https://www.spacex.com/launches/starship-flight-12/" target="_blank" rel="noopener">스페이스X: 12번째 비행 (3세대의 첫 비행. 2026-05-22)</a></li><li><span>제조사 문서</span><a href="https://www.spacex.com/updates#starship-catch" target="_blank" rel="noopener">스페이스X: 우주선을 발사장으로 되받는 법 (엔진 3기, 2기, 1기. 2026-11-07)</a></li><li><span>제조사 문서</span><a href="https://www.spacex.com/updates#orbital-starship" target="_blank" rel="noopener">스페이스X: 궤도로 가는 스타십 (2026-09-15)</a></li><li><span>제조사 문서</span><a href="https://www.spacex.com/updates#flight-9-report" target="_blank" rel="noopener">스페이스X: 9번째 비행과 우주선 36호 보고 (전방 돔의 가압 장치. 2025-08-15)</a></li><li><span>제조사 문서</span><a href="https://www.spacex.com/updates#building-the-future" target="_blank" rel="noopener">스페이스X: 투자 계획 (누적 150억 달러 초과. 2026-11-12)</a></li><li><span>공시</span><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/0001628280-26-042639-index.htm" target="_blank" rel="noopener">스페이스X: 증권신고서 (직접 만드는 비율 약 80%. 2026-06-12)</a></li><li><span>공시</span><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/0001628280-26-066880-index.htm" target="_blank" rel="noopener">스페이스X: 2026년 3분기 보고서 (부품 계약의 성격. 2026-10-22)</a></li><li><span>공시</span><a href="https://www.sec.gov/Archives/edgar/data/1788060/000162828026016543/voyg-20251231.htm" target="_blank" rel="noopener">보이저: 2025년 사업보고서 (스타랩의 스타십 발사 계약 9,000만 달러. 2026-03-10)</a></li><li><span>정부</span><a href="https://www.faa.gov/space/stakeholder_engagement/spacex_starship/DraftTieredEAandAppendices_July2026.pdf" target="_blank" rel="noopener">미국 연방항공청: 재진입 환경평가 초안 (착륙 때 남는 추진제. 2026-07)</a></li><li><span>정부</span><a href="https://www.faa.gov/sites/faa.gov/files/space/stakeholder_engagement/spacex_starship/Appendix_G_Exhaust_Plume_Calculations.pdf" target="_blank" rel="noopener">미국 연방항공청: 랩터의 배기 계산 (목의 모양, 혼합비. 2019-06-18)</a></li><li><span>정부</span><a href="https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf" target="_blank" rel="noopener">미국 연방통신위원회: AI 위성 100만 기 조건부 승인 (2026-11-25)</a></li><li><span>정부</span><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation" target="_blank" rel="noopener">미국 항공우주국: 로켓 방정식 (추진제의 비율)</a></li><li><span>정부</span><a href="https://ntrs.nasa.gov/api/citations/19720022812/downloads/19720022812.pdf" target="_blank" rel="noopener">미국 항공우주국: 스테인리스강 301 소재 편람 (온도별 강도. 1972-04)</a></li><li><span>논문</span><a href="https://elib.dlr.de/206596/1/s12567-024-00564-w.pdf" target="_blank" rel="noopener">독일 항공우주센터: 메탄, 수소, 등유 엔진의 비교 (2024-08-19)</a></li><li><span>관찰</span><a href="https://www.nasaspaceflight.com/2026/05/super-heavy-block-3-booster-future/" target="_blank" rel="noopener">나사스페이스플라이트: 3세대 부스터의 구조 (추력판, 이송관, 날개. 2026-05-18)</a></li><li><span>관찰</span><a href="https://www.nasaspaceflight.com/2026/05/fligth12-debut-spacex-ship-evolution/" target="_blank" rel="noopener">나사스페이스플라이트: 3세대 우주선의 구조 (탱크, 엔진부, 고압 용기. 2026-05-15)</a></li><li><span>관찰</span><a href="https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/" target="_blank" rel="noopener">나사스페이스플라이트: 16번째 비행의 기록 (2026-12-23)</a></li><li><span>관찰</span><a href="https://www.nasaspaceflight.com/2025/11/starship-block-3-path-moon/" target="_blank" rel="noopener">나사스페이스플라이트: 3세대의 바뀐 점 (넷째 날개를 뺀 까닭. 2025-11-01)</a></li><li><span>관찰</span><a href="https://www.nasaspaceflight.com/2025/08/starbase-pad-2-advancements-pad-1/" target="_blank" rel="noopener">나사스페이스플라이트: 2번 발사대의 두 팔 (2025-08-19)</a></li><li><span>관찰</span><a href="https://ringwatchers.com/article/s39-b19-history" target="_blank" rel="noopener">링워처스: 우주선 39호와 부스터 19호의 기록 (고리 단수, 돔의 자리. 2026-05-21)</a></li><li><span>관찰</span><a href="https://ringwatchers.com/article/s33-tanks" target="_blank" rel="noopener">링워처스: 앞 세대 우주선의 탱크와 배관 (2024-12-24)</a></li><li><span>관찰</span><a href="https://ringwatchers.com/article/s33-nose" target="_blank" rel="noopener">링워처스: 앞 세대 우주선의 노즈와 플랩 (2024-12-23)</a></li><li><span>관찰</span><a href="https://ringwatchers.com/article/s33-pez" target="_blank" rel="noopener">링워처스: 앞 세대의 위성 배출기 (2024-12-26)</a></li><li><span>관찰</span><a href="https://ringwatchers.com/article/s33-tps" target="_blank" rel="noopener">링워처스: 앞 세대의 열차폐 (2024-12-27)</a></li><li><span>관찰</span><a href="https://teslamotorsclub.com/tmc/threads/super-heavy-starship-technical-development-discussion.101390/page-218" target="_blank" rel="noopener">테슬라모터스클럽: 터진 부스터 18호의 속을 찍은 항공사진 (2025-11-23)</a></li><li><span>대담</span><a href="https://rosetta.to/u/everydayastronaut/elon-musk-explains-spacex-s-raptor-engine" target="_blank" rel="noopener">에브리데이애스트로넛: 머스크의 랩터 2 설명, 받아 적은 글 (펌프, 분사기. 2022-07-09)</a></li><li><span>대담</span><a href="https://rosetta.to/u/everydayastronaut/how-spacex-is-upgrading-raptor-to-be-the-ultimate-rocket-engine" target="_blank" rel="noopener">에브리데이애스트로넛: 랩터를 고쳐 온 길, 받아 적은 글 (바깥 20기를 고정한 까닭. 2022-07-14)</a></li><li><span>대담</span><a href="https://newatlas.com/spacex-methane-mars/25158/" target="_blank" rel="noopener">뉴아틀라스: 머스크, 메탄을 고른 까닭 (2012-11-27)</a></li><li><span>대담</span><a href="https://www.popularmechanics.com/space/rockets/a25953663/elon-musk-spacex-bfr-stainless-steel/" target="_blank" rel="noopener">파퓰러메카닉스: 머스크, 스테인리스강을 고른 까닭 (2019-01-22)</a></li><li><span>보도</span><a href="https://www.space.com/spacex-starship-hexagon-heat-shield-tile-test.html" target="_blank" rel="noopener">스페이스닷컴: 육각 타일을 쓰는 까닭과 1,377도 시험 (2019-03-22)</a></li><li><span>보도</span><a href="https://spaceflightnow.com/2023/06/25/musk-outlines-major-upgrades-for-starship-rocket/" target="_blank" rel="noopener">스페이스플라이트나우: 핫스테이징으로 화물이 약 10% 늘어난다 (2023-06-25)</a></li><li><span>보도</span><a href="https://techcrunch.com/2020/12/30/elon-musk-says-spacex-will-attempt-to-recover-super-heavy-rocket-by-catching-it-with-launch-tower/" target="_blank" rel="noopener">테크크런치: 다리 대신 발사탑으로 받는 까닭 (2020-12-30)</a></li><li><span>보도</span><a href="https://www.teslarati.com/spacex-superalloys-raptor-rocket-engine-elon-musk/" target="_blank" rel="noopener">테슬라라티: 랩터의 니켈 합금 (2018-06-18)</a></li><li><span>보도</span><a href="https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/" target="_blank" rel="noopener">스페이스플라이트나우: 두 단을 되찾은 16번째 비행 (43호의 타일 약 19,000장. 2026-12-22)</a></li><li><span>보도</span><a href="https://hackaday.com/2024/02/14/how-different-are-spacex-thermal-tiles-from-the-space-shuttles/" target="_blank" rel="noopener">해커데이: 타일 조각의 성분 분석 (2024-02-14)</a></li><li><span>자료집</span><a href="https://space.skyrocket.de/doc_sdat/starlink-v3.htm" target="_blank" rel="noopener">건터의 우주 자료집: 스타링크 V3의 무게 (짐작값)</a></li><li><span>대담</span><a href="https://singjupost.com/jp-morgans-jamie-dimon-interviews-elon-musk-transcript/" target="_blank" rel="noopener">싱주포스트: 머스크와 다이먼의 대담, 받아 적은 글 (스타링크 V3의 길이. 2026-06-04)</a></li><li><span>보도</span><a href="https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/" target="_blank" rel="noopener">SpacePolicyOnline: 두 단을 모두 되찾음 (2026-12-22)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731900568" target="_blank" rel="noopener">스피어: 2026년 몫 공급계약 (2025-07-31)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251231900362" target="_blank" rel="noopener">스피어: 주문 하나의 해지 (141만 달러. 2025-12-31)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731900721" target="_blank" rel="noopener">스피어: 장기 공급 계약, 수요예측 (2025-07-31 정정)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000465" target="_blank" rel="noopener">스피어: 2026년 3분기 보고서 (2026-11-16)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116002147" target="_blank" rel="noopener">에이치브이엠: 2026년 3분기 보고서 (2026-11-16)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260803901070" target="_blank" rel="noopener">스피어: 가장 큰 주문, 전액 조건부 (2026-08-03 정정)</a></li><li><span>보도</span><a href="https://core.asiae.co.kr/article/2026052813370786617" target="_blank" rel="noopener">아시아경제: 스피어와 에이치브이엠의 10년 공급계약 (2026-05-28)</a></li><li><span>보도</span><a href="https://teslanorth.com/2026/11/15/samsung-austin-starlink-chips-expansion/" target="_blank" rel="noopener">테슬라노스: 삼성전자의 미국 증설 계획과 스타링크용 칩 (서울경제 인용. 2026-11-15)</a></li><li><span>보도</span><a href="https://biz.sbs.co.kr/amp/article/20000334967" target="_blank" rel="noopener">SBS비즈: 세아의 미국 특수합금 공장 (2026-09-16)</a></li><li><span>정부</span><a href="https://tradedata.go.kr/cts/index.do" target="_blank" rel="noopener">관세청: 수출입무역통계 (니켈합금 봉과 판, 2026-12-25 조회)</a></li><li><span>보도</span><a href="https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation" target="_blank" rel="noopener">비아새틀라이트: 연방통신위원회의 AI 위성 승인과 숏웰의 말 (2026-11-25)</a></li><li><span>보도</span><a href="https://news.mtn.co.kr/news-detail/2026100615331271381" target="_blank" rel="noopener">머니투데이방송: 두산에너빌리티 가스터빈 첫 출하 (2026-10-06)</a></li></ul></div>
+      <div class="sec"><p class="src">겉모습의 높이와 각도는 회사의 회전 영상과 실물 사진에서 쟀습니다. 둘의 높이는 대개 0.5m 안에서 맞고, 크게 어긋난 곳(격자 날개, 긴 측면 덮개, 산소 가압관)은 실물 사진을 따랐습니다. 타일이 덮는 폭만 회사 모형의 값이고, 우주선 43호의 사진에서는 140~150도로 보입니다. 우주선의 배관과 헤더 탱크, 위성 배출기, 고압 용기의 자리, 플랩의 골조는 앞 세대의 값입니다. 타일과 탱크 벽의 두께, 착륙용 산소 탱크의 크기도 앞 세대의 값입니다. 엔진의 속, 추력판의 두께, 위성의 폭, 측면 덮개의 속은 자료가 없어 일반적인 꼴로 그린 <b>대표 배치</b>입니다.<br><br>조립 그림은 두 단을 나란히 세우고 앞쪽을 세로로 잘라 속을 보였습니다. 가운데의 작은 그림이 두 단을 쌓은 실제 모습이고(124m), 크기는 본 그림의 절반입니다. 얇은 강판은 보이도록 두껍게 그렸고, 잘라 낸 자리에 있던 바깥의 관은 뺐습니다.<br><br>상세도의 화살표는 파랑이 산소, 보라가 메탄, 주황이 펌프를 돌리는 뜨거운 가스입니다. 빨강은 불길과 열과 힘, 회색은 움직이는 방향입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 부스터 엔진부</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>1 / 9</b></div><div class="pf"><span>엔진</span><b>33기 (20 + 10 + 3)</b></div><div class="pf"><span>한 기의 크기 (지름 × 높이)</span><b>1.3 × 2.9 m</b></div><div class="pf"><span>이륙 추력</span><b>8,240 tf</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">로켓의 맨 아래에서 엔진 33기가 한꺼번에 밀어 올리는 자리입니다.</p><ol class="why"><li>작은 엔진을 33기나 씁니다. 왜? 하나가 꺼져도 나머지가 계속 밀어 올립니다. 16번째 비행에서는 착륙할 때 중앙 3기 중 하나가 꺼졌지만, 나머지 둘로 탑에 걸렸습니다(보도). 내려올 때는 몇 기만 켜서 힘을 줄일 수 있습니다.</li><li>엔진마다 씌우던 열 덮개를 없앴습니다. 왜? 랩터 3은 센서와 제어기를 몸 안에 넣어 덮개 없이도 열을 견딥니다. 엔진 하나마다 기체에서 약 1t이 빠졌습니다. 대신 엔진 사이의 바닥을 금속 타일로 막아야 합니다.</li><li>바깥 20기는 고정하고 안쪽 13기만 기울입니다. 왜? 방향은 안쪽 엔진만으로 잡을 수 있습니다. 바깥 엔진은 기울이는 장치를 떼어 가벼워졌고, 움직일 틈이 필요 없어 노즐끼리 5cm쯤만 띄우고 촘촘히 세웠습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>랩터 3 배열 33기</summary><p>반지름 4.3m, 2.6m, 1.0m의 세 겹으로 둘러섭니다. 안쪽 13기는 전기 모터로 기울어 방향을 잡습니다. 니켈 초내열 합금과 구리, 강철을 씁니다(보도).</p></details>
+        <details><summary>랩터 3 해면용</summary><p>공기가 있는 땅 가까이(해면)에서 쓰도록 만든 엔진입니다. 한 기가 250t을 들 만한 힘을 냅니다(공기가 없는 곳에서는 약 264t, 계산). 산소가 많은 뜨거운 가스가 닿는 곳은 직접 만든 니켈 초내열 합금(SX500)입니다(머스크, 2018년). 분해 그림에서 3.4배로 키웠습니다.</p></details>
+        <details><summary>추력판</summary><p>강판 하나에 엔진이 모두 붙습니다. 가운데가 0.5m쯤 낮은 얕은 깔때기 꼴이고 산소 탱크의 바닥을 겸합니다. 앞 세대에 있던 후방 돔은 없어졌습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 스페이스X의 V3 소개와 제원표(추력, 크기, 덮개), 나사스페이스플라이트(미국 항공우주국과 관계없는 전문 매체)의 사진 판독(추력판). 엔진이 놓인 반지름은 회사 그림에서 쟀습니다. 추력판의 두께는 공개되지 않았습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 부스터 산소 탱크</b><span class="k">그룹 · 7</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>2 / 9</b></div><div class="pf"><span>산소 (계산)</span><b>약 2,860 t</b></div><div class="pf"><span>놓인 높이 (노즐 끝부터, 사진에서 잼)</span><b>3.5~47.4 m</b></div><div class="pf"><span>메탄 이송관 (길이는 계산)</span><b>지름 3 m, 길이 약 41 m</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">연료를 태울 산소를 액체로 담는, 부스터에서 가장 큰 탱크입니다.</p><ol class="why"><li>한가운데로 굵은 관이 지나갑니다. 왜? 메탄은 위에 있고 엔진은 아래에 있어 산소 탱크를 뚫고 내려와야 합니다. 관이 지름 3m로 굵어 메탄이 한꺼번에 많이 흐르고, 그 속에만 약 130t이 담깁니다(계산). 회사는 이 덕에 33기를 함께 켜고, 두 단이 갈라진 뒤 몸을 더 빨리 뒤집는다고 설명합니다.</li><li>탱크의 벽이 곧 로켓의 몸통입니다. 왜? 통을 따로 넣으면 그만큼 무거워집니다. 얇은 강판은 세게 누르면 접히므로, 안쪽에 보강재 약 100줄을 세우고 속을 가스로 눌러 팽팽하게 합니다.</li><li>착륙에 쓸 산소를 따로 담습니다. 왜? 거의 빈 큰 탱크에서는 산소가 출렁여 기포가 섞입니다. 옆벽의 작은 통에 담아 두면 마지막까지 고르게 나옵니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>산소 탱크 몸체</summary><p>스테인리스강판 고리를 24단 쌓았습니다. 안쪽에 모자 꼴 보강재가 28cm마다 서 있습니다. 벽 두께는 1세대가 약 4mm였고 3세대 값은 공개되지 않았습니다.</p></details>
+        <details><summary>후방 배관 고리</summary><p>고리 모양 관 네 줄과 연결함 40개가 아래쪽 둘레를 감쌉니다. 시동 가스와 전기를 엔진마다 나눕니다(보도). 겉은 검게 칠했습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>메탄 이송관</summary><p>팰컨 9 로켓의 1단만 한 관입니다(회사). 길이 약 41m는 돔과 추력판의 높이로 셈한 값입니다(보도는 50m). 바깥의 산소가 누르는 힘에 찌그러지지 않게 테를 60cm쯤마다 둘렀습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>메탄 가지관</summary><p>이송관의 밑동에서 18도마다 하나씩 나가 외곽 엔진 20기로 갑니다. 터진 부스터 18호의 항공사진에서 앞쪽 11갈래를 세어 전체를 셈했습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>착륙용 산소 탱크</summary><p>옆벽에 묶인 통이고 관 13갈래가 안쪽 엔진으로 갑니다(보도). 지름 1.6m와 길이 17m는 1세대 시험기의 값입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>공통 돔</summary><p>스테인리스강판 한 겹이 두 탱크를 나눕니다. 아래로 볼록해 메탄이 가운데 구멍으로 저절로 모입니다. 깊이 약 2.6m는 전방 돔과 같다고 본 값입니다(사진으로는 2.4m).</p></details>
+        <details><summary>측면 덮개 (차인)</summary><p>부스터의 아래쪽에 세로로 네 줄 붙습니다. 긴 것이 약 30m, 짧은 것이 약 23m입니다. 안에 고압 용기, 배터리, 전자 장치가 들어 있습니다(보도). 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 스페이스X의 V3 소개(이송관), 링워처스(스타베이스를 지켜보는 관찰 매체)에 실린 회사 사진(고리와 돔의 자리), 부스터 18호의 항공사진(가지관). 산소의 양은 전체 추진제를 랩터 1의 혼합비(무게로 메탄 1에 산소 3.6)로 나눈 계산입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 부스터 메탄 탱크</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>3 / 9</b></div><div class="pf"><span>메탄 (계산)</span><b>약 790 t</b></div><div class="pf"><span>격자 날개</span><b>3장 (앞 세대 4장)</b></div><div class="pf"><span>날개 한 장 (사진에서 잼)</span><b>폭 3.5 m, 길이 3.6 m</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">부스터 위쪽의 액체메탄 탱크와, 내려올 때 방향을 잡는 날개입니다.</p><ol class="why"><li>날개의 축과 모터를 탱크 벽 안쪽의 칸에 넣었습니다. 왜? 두 단이 갈라질 때 위에서 우주선의 불길이 쏟아집니다. 바깥에 있던 장치를 벽 안으로 들이면 불길이 바로 닿지 않습니다. 대신 벽에 지름 1.3m의 구멍을 뚫어야 해서 둘레를 덧대고, 칸의 벽이 메탄을 막습니다.</li><li>날개를 네 장에서 세 장으로 줄였습니다. 왜? 부스터가 비스듬히 누워 미끄러지듯 내려오면, 위쪽에 놓이는 넷째 날개는 몸통에 가려 바람을 거의 받지 못합니다(보도). 그 무게를 떼고 남은 세 장을 50% 키웠습니다. 양쪽 두 장에는 발사탑의 팔에 걸리는 받침 막대가 있습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>메탄 탱크 몸체</summary><p>스테인리스강판 고리 12단이고, 산소 탱크와 한 통으로 이어집니다. 그림에서는 날개가 붙은 맨 위 네 단을 자르지 않고 남겼습니다.</p></details>
+        <details><summary>전방 돔</summary><p>스테인리스강판 약 16장을 꽃잎처럼 이었습니다. 높이는 약 2.6m입니다. 우주선의 불길이 바로 위에서 쏟아집니다. 그래서 차폐판이 덮어 막고, 탱크 속의 압력이 안에서 떠받칩니다.</p></details>
+        <details><summary>격자 날개</summary><p>스테인리스강판을 용접해 만듭니다(보도). 한 변 36cm의 칸 약 90개가 위아래로 뚫려 있습니다. 받침 막대는 양쪽 두 장의 뿌리에 있습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 스페이스X의 V3 소개(날개의 수와 자리), 나사스페이스플라이트와 링워처스의 사진(날개의 크기, 돔). 메탄의 양은 산소와 같은 방법의 계산입니다. 탱크 속 작동기의 모양은 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 핫스테이지 고리</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>4 / 9</b></div><div class="pf"><span>기둥</span><b>40개 (V자 20쌍)</b></div><div class="pf"><span>높이 (사진에서 잼)</span><b>3.0 m</b></div><div class="pf"><span>열린 옆면 (계산)</span><b>약 70%</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">두 단이 만나는 자리로, 우주선의 불길이 옆으로 빠져나가는 고리입니다.</p><ol class="why"><li>붙은 채로 우주선의 엔진을 먼저 켭니다. 이것이 핫스테이징입니다. 왜? 부스터를 끄고 떨어질 때까지 기다리면 그동안 중력이 속도를 깎습니다. 먼저 켜고 밀어내면 화물이 약 10% 늘어난다고 머스크가 말했습니다(2023년). 대신 부스터의 머리가 불길을 맞습니다.</li><li>고리를 버리지 않습니다. 왜? 앞 세대는 한 번 쓰고 바다에 버렸습니다. 3세대는 몸통에 붙여 함께 돌아옵니다. 그래야 다시 날 때 새로 만들 것이 없습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>돔 차폐판</summary><p>전방 돔 위에 덮은 강판입니다. 넓은 판 위에 여섯 장을 더 얹었습니다(보도). 셋은 진공용 엔진의 밑, 셋은 해면용 엔진의 밑입니다. 두께는 공개되지 않았습니다.</p></details>
+        <details><summary>트러스 기둥</summary><p>두 개씩 V자로 짝을 지어 20쌍이 섭니다. 양 끝이 원뿔로 가늘어지고, 아래는 검은 받침 20개로 탱크 벽에 붙습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>상부 고리</summary><p>높이 35~40cm의 테이고 겉에 가로 홈이 열 줄쯤 있습니다. 우주선을 붙잡는 장치는 갈라진 뒤에 물러나 불길을 피합니다(회사). 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 스페이스X의 V3 소개(차폐판, 물러나는 작동기), 링워처스에 실린 회사 사진(기둥의 수와 크기). 작동기의 수는 공개되지 않아 그리지 않았습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 우주선 엔진부</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>5 / 9</b></div><div class="pf"><span>엔진</span><b>진공용 3기, 해면용 3기</b></div><div class="pf"><span>추력 (공기가 없는 곳에서)</span><b>1,614 tf</b></div><div class="pf"><span>진공용 랩터 (지름 × 높이)</span><b>2.3 × 4.4 m</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">우주선을 궤도까지 밀고, 돌아와서는 속도를 줄이는 엔진 여섯 기입니다.</p><ol class="why"><li>엔진을 두 종류 씁니다. 왜? 공기가 없는 우주에서는 노즐을 크게 벌릴수록 가스를 더 빨리 뿜습니다. 공기가 있는 곳에서 그렇게 벌리면 흐름이 벽에서 떨어져 엔진이 떨립니다. 그래서 우주에서 쓰는 셋(진공용)은 크게, 착륙에도 쓰는 셋(해면용)은 작게 만듭니다.</li><li>착륙할 때 엔진을 세 기에서 한 기로 줄입니다. 왜? 거의 빈 우주선은 가벼워서 힘이 조금만 남아도 다시 떠오릅니다. 세 기로 몸을 세우고, 두 기로 팔 사이에 들어가고, 한 기로 멈춥니다. 시간표로는 18초 동안 켭니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>우주선 엔진 6기</summary><p>진공용은 중심에서 3.1m, 해면용은 0.88m에 서고 두 삼각형이 60도 어긋납니다(회사 영상에서 잼). 해면용은 공기가 없는 곳에서 한 기가 약 264t을 드는 힘을 냅니다(계산). 니켈 초내열 합금과 구리, 강철을 씁니다(보도).</p></details>
+        <details><summary>랩터 3 진공용</summary><p>275t을 들 만한 힘을 냅니다. 목 위쪽은 해면용과 같고 노즐만 다릅니다. 은색 연장 노즐은 앞 세대에서 강철 관을 땜질해 만들었습니다(머스크, 2021년). 분해 그림에서 3.4배로 키웠습니다.</p></details>
+        <details><summary>후방 돔</summary><p>강판을 원뿔 꼴로 이은 바닥입니다. 3세대에서 1m쯤 내려와 탱크가 커졌고 가운데가 납작해졌습니다. 진공용 엔진의 머리가 돔으로 살짝 파고듭니다(보도).</p></details></div>
+      <div class="sec"><p class="src">출처: 스페이스X의 제원표(추력, 크기)와 회수 설명, 16번째 비행의 시간표. 엔진의 자리는 회사의 위성 배출 영상에서, 돔의 높이는 우주선 39호의 사진에서 쟀습니다. 돔의 곡선은 앞 세대의 그림을 옮긴 것입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 우주선 탱크</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>6 / 9</b></div><div class="pf"><span>추진제</span><b>1,600 t</b></div><div class="pf"><span>산소와 메탄 (계산)</span><b>약 1,252 t, 348 t</b></div><div class="pf"><span>놓인 높이 (바닥부터, 사진에서 잼)</span><b>5.5~31.7 m</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">궤도까지 갈 추진제를 메탄은 위, 산소는 아래로 나눠 담는 탱크입니다.</p><ol class="why"><li>엔진 칸을 줄이고 탱크를 키웠습니다. 왜? 겉 크기를 그대로 두고 추진제를 더 담으려는 것입니다. 엔진 덮개와 아래쪽의 큰 빈 공간을 없애고 돔을 내렸습니다. 그만큼 추진제가 100t 늘었습니다(앞 세대는 1,500t, 보도). 돔이 내려간 몫은 그 가운데 약 68t이고(계산), 나머지가 어디서 났는지는 자료가 없습니다.</li><li>노즈(뾰족한 머리)에서 내려오는 관은 두 겹으로 감쌌습니다. 왜? 궤도에서 하루 가까이 머무는 동안 햇빛의 열이 관 속의 추진제를 끓입니다. 두 벽 사이의 공기를 빼면 열이 건너올 길이 거의 끊깁니다. 3세대는 이 관의 전 구간을 감쌌습니다.</li><li>공통 돔을 아래로 볼록하게 붙였습니다. 왜? 메탄이 가운데의 집액통(모으는 통)으로 모여 남기지 않고 쓸 수 있습니다. 엔진으로 가는 메탄 관 네 줄이 여기서 시작합니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>우주선 탱크 몸체</summary><p>스테인리스강판 고리를 쌓은 통이고 안쪽에 세로 보강재와 출렁임을 막는 고리판이 있습니다. 벽 두께 약 4mm와 보강재의 수는 앞 세대의 값입니다.</p></details>
+        <details><summary>우주선 공통 돔</summary><p>아래로 볼록한 강판입니다. 바닥에서 22.4m 높이에 용접돼 있습니다(사진에서 잼). 깊이 약 2.2m는 앞 세대의 값입니다.</p></details>
+        <details><summary>우주선 전방 돔</summary><p>위로 볼록한 돔이고, 강판 18장을 이었습니다(앞 세대 값). 앞 세대의 9번째 비행에서는 이 돔 위의 가압 장치가 망가져 자세를 잃었습니다(회사 보고, 2025년).</p></details>
+        <details><summary>메탄 하강관</summary><p>가운데 굵은 관(지름 66cm)은 해면용 셋으로, 가는 관 셋(35cm)은 진공용으로 하나씩 갑니다. 지름은 앞 세대의 그림에서 쟀습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>진공 이중 배관</summary><p>노즈의 헤더 탱크(착륙용 작은 탱크)에서 엔진까지 산소와 메탄이 한 줄씩 내려옵니다. 지름 31~33cm는 앞 세대의 값입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 스페이스X의 V3 소개(진공 이중 배관)와 제원표(추진제), 링워처스의 우주선 39호 사진(돔의 높이). 메탄 관과 집액통의 치수는 앞 세대의 그림에서 옮겼습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="7">
+      <div class="ihead"><b>⑦ 화물칸</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>7 / 9</b></div><div class="pf"><span>16번째 비행에 실은 것</span><b>스타링크 V3 24기</b></div><div class="pf"><span>화물 도어 (사진에서 잼)</span><b>높이 0.9 m, 폭 7.2 m</b></div><div class="pf"><span>놓인 높이 (바닥부터, 사진에서 잼)</span><b>32.9~38.4 m</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">위성을 눕혀 쌓아 두었다가 좁은 도어로 한 기씩 내보내는 칸입니다.</p><ol class="why"><li>뚜껑을 활짝 열지 않고 좁은 틈으로 내보냅니다. 왜? 화물칸의 벽은 돌아올 때 힘을 받는 몸통입니다. 크게 뚫을수록 약해져 높이 0.9m의 틈만 냈습니다. 틈이 작으면 속에 압력을 남겨 벽을 안에서 떠받칠 수도 있습니다(머스크, 2022년). 대신 납작하지 않은 화물은 이 도어로 내보낼 수 없습니다.</li><li>맨 아래 위성부터 내보냅니다. 왜? 도어가 한 곳뿐입니다. 위성은 두 더미로 쌓여 있어, 맨 아래 층의 두 기를 밀어내고 두 더미를 함께 한 층 내리면 다음 층이 도어의 높이에 옵니다(앞 세대의 관찰). 사탕 통 페즈(PEZ)처럼 움직여 페즈 배출기라고 부릅니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>화물칸 벽</summary><p>스테인리스강판 고리 세 단입니다. 안쪽 보강재가 한 바퀴 약 120줄로 탱크보다 촘촘합니다(앞 세대 값). 강판 면에 위로 미끄러지는 도어가 있습니다.</p></details>
+        <details><summary>위성 배출기</summary><p>기둥 넷과 바닥판 둘로 된 틀이고(앞 세대의 모양), 바닥의 체인이 맨 아래 위성을 밀어냅니다. 3세대는 작동기를 바꿔 더 빨라졌습니다(회사). 소재는 확인 못 함.</p></details>
+        <details><summary>스타링크 위성</summary><p>한 기가 약 2t이고(자료집의 짐작값) 길이는 약 7m입니다(머스크, 2026년 6월). 두께 약 33cm는 회사 영상에서 쟀습니다. 접은 태양전지와 둥근 안테나가 얹혀 있습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 스페이스X의 16번째 비행 기록(위성의 수)과 배출 영상, 링워처스의 앞 세대 배출기 관찰(틀의 모양). 도어는 우주선 39호의 사진에서 쟀습니다. 위성의 폭과 두 더미의 층수는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="8">
+      <div class="ihead"><b>⑧ 노즈콘</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>8 / 9</b></div><div class="pf"><span>높이 (계산)</span><b>13.7 m</b></div><div class="pf"><span>착륙용 추진제 (미국 연방항공청)</span><b>약 31 t</b></div><div class="pf"><span>고압 용기 (보도)</span><b>32개 이상</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">착륙할 때 쓸 산소와 메탄을 따로 담아 둔 뾰족한 머리입니다.</p><ol class="why"><li>착륙용 추진제를 작은 탱크에 따로 담습니다. 왜? 우주선은 옆으로 누워 떨어지다 벌떡 섭니다. 큰 탱크에 조금 남은 추진제는 이때 벽으로 쏠려 엔진이 헛돕니다. 꽉 찬 작은 탱크에서는 몸을 세워도 관으로 바로 들어갑니다.</li><li>노즈를 버리지 않습니다. 왜? 보통 로켓은 공기가 옅어지면 머리 덮개를 떼어 버립니다. 스타십의 노즈는 힘을 받는 몸통이라 그대로 돌아옵니다. 그래서 빈 뿔 대신 탱크와 고압 용기를 채워 씁니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>노즈콘 외피</summary><p>스테인리스강판입니다. 고리를 쌓지 않고 늘려 만든 판을 이어 붙였습니다(앞 세대). 곡선은 회사 회전 영상의 윤곽에서 쟀습니다.</p></details>
+        <details><summary>고압 용기</summary><p>엔진을 시동하고 밸브를 여닫고 관을 씻어 내는 가스를 담습니다(보도). 탱크를 누르는 가스는 엔진이 데워 보냅니다. 우주선 39호에서 32개 이상을 셌습니다(보도). 자리가 공개되지 않아 앞 세대에서 센 14개로 줄여서 그린 대표 배치입니다. 앞을 잘라 낸 그림에는 다섯 개가 보입니다.</p></details>
+        <details><summary>메탄 헤더 탱크</summary><p>강판으로 만든 공에 원뿔 바닥을 붙인 꼴이고 반지름은 약 1.55m입니다(앞 세대 값). 원뿔 받침으로 노즈의 벽에 매답니다.</p></details>
+        <details><summary>산소 헤더 탱크</summary><p>강판으로 만들고 높이는 약 4.2m입니다(앞 세대 값). 노즈 끝의 벽이 탱크의 벽을 겸합니다. 원뿔 바닥이 타일 면 쪽으로 치우쳐 있습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 미국 연방항공청의 재진입 평가 초안(남는 추진제), 나사스페이스플라이트(고압 용기의 수), 링워처스의 앞 세대 노즈 관찰(탱크의 모양). 고압 용기의 자리는 공개되지 않아 앞 세대에서 센 14개로 그렸습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="9">
+      <div class="ihead"><b>⑨ 열차폐와 플랩</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>9 / 9</b></div><div class="pf"><span>타일 (우주선 43호, 보도)</span><b>약 19,000장</b></div><div class="pf"><span>타일 한 장이 차지하는 폭 (사진에서 잼)</span><b>25 cm</b></div><div class="pf"><span>타일이 덮는 폭 (몸통, 회사 모형에서 잼)</span><b>360도 가운데 156도</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">대기로 돌아올 때의 열을 막는 타일과, 자세를 잡는 플랩(접었다 펴는 판) 네 장입니다.</p><ol class="why"><li>한쪽 면에만 타일을 붙입니다. 왜? 우주선은 옆으로 누워 한 면으로만 바람을 맞습니다. 그 면(타일 면)은 약 1,400도까지 달아오르지만, 반대 면(강판 면)은 바람을 등집니다. 스테인리스강은 800도가 넘어도 버티므로 강판 면에는 타일이 필요 없습니다(머스크, 2019년).</li><li>타일이 육각형입니다. 왜? 네모로 붙이면 틈이 한 줄로 이어져 뜨거운 가스가 그 길로 빨라집니다. 육각형은 틈이 자꾸 꺾여 곧은 길이 없습니다(머스크, 2019년).</li><li>날개 대신 플랩을 씁니다. 왜? 뜨려는 것이 아니라 몸으로 공기를 막아 속도를 줄이려는 것입니다. 네 장을 펴고 접어 앞뒤와 좌우의 저항을 바꾸면 자세가 잡힙니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>열차폐 타일</summary><p>실리카와 알루미나 섬유에 검은 유리질 겉을 입혔습니다(1세대 조각의 분석). 강철 핀 셋에 끼우고, 밑에 단열 펠트와, 타면서 열을 막는 삭마 시트를 깝니다.</p></details>
+        <details><summary>후방 플랩</summary><p>강철 골조의 바람을 맞는 면과 테두리에 타일을 붙였습니다. 뿌리의 길이가 12.1m입니다(회사 영상에서 잼). 작동기 하나에 모터 셋을 달아 하나가 멈춰도 움직입니다.</p></details>
+        <details><summary>전방 플랩</summary><p>강철 골조의 바람을 맞는 면과 테두리에 타일을 붙였습니다. 뿌리의 길이가 6.35m이고 경첩이 세 곳입니다(회사 영상에서 잼). 두 장이 바람을 덜 맞는 강판 면 쪽으로 모여 있습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 스페이스X의 V3 소개(플랩의 작동기)와 회전 영상(플랩의 크기, 타일의 폭), 스페이스플라이트나우(타일의 수), 링워처스와 해커데이의 앞 세대 타일(두께, 성분).</p></div>
+    </div>
+  </aside>
+</main>
+<script>
+const PAGE={"title":"스페이스X 스타십","scale":["실제 비율 · 1칸 = 0.2m · 두 단을 나란히 세움","1칸 = 0.2m · 따로 세운 랩터 둘은 3.4배로 키움"],"view":{"asm":[139.7,211.5,331.3,419.5]},"layers":[{"name":"① 부스터 엔진부","tip":"엔진 33기와 그 힘을 받는 강판","ex":[-11.5,11.5,-28],"lv":"l","parts":[{"name":"랩터 3 배열 33기","spec":"외곽 20기, 중간 10기, 중앙 3기","c":"#565b62","lv":"m","d":"e33"},{"name":"랩터 3 해면용","spec":"지름 1.3m, 높이 2.9m, 무게 1.5t","c":"#6b7178","lv":"m","d":"rap"},{"name":"추력판","spec":"33기의 힘을 벽으로 넘기는 강판","c":"#8b9299","lv":"l","d":"aft"}]},{"name":"② 부스터 산소 탱크","tip":"부스터(슈퍼헤비)의 아래쪽 3분의 2를 차지하는 탱크","ex":[-11.5,11.5,0],"lv":"l","parts":[{"name":"산소 탱크 몸체","spec":"1.83m 고리 24단을 쌓은 통","c":"#b9bfc5","lv":"l","d":"wall"},{"name":"후방 배관 고리","spec":"탱크 아래쪽을 감싼 가스관과 전선","c":"#8b9299","lv":"l","d":"aft"},{"name":"메탄 이송관","spec":"산소 탱크를 지나 메탄을 내리는 관","c":"#c3c8cd","lv":"l","d":"cdm"},{"name":"메탄 가지관","spec":"바큇살처럼 나가는 관 스무 갈래","c":"#d5d9dd","lv":"l","d":"aft"},{"name":"착륙용 산소 탱크","spec":"마지막 연소에 쓸 산소를 담은 통","c":"#bcc9d6","lv":"l","d":"aft"},{"name":"공통 돔","spec":"위의 메탄과 아래의 산소를 가름","c":"#d5d9dd","lv":"l","d":"cdm"},{"name":"측면 덮개 (차인)","spec":"고압 용기와 배터리를 감싼 덮개","c":"#aab0b6","lv":"l","d":"chi"}]},{"name":"③ 부스터 메탄 탱크","tip":"부스터의 위쪽 탱크와 격자 날개","ex":[-11.5,11.5,32],"lv":"l","parts":[{"name":"메탄 탱크 몸체","spec":"1.83m 고리 12단을 쌓은 통","c":"#b9bfc5","lv":"l","d":"wall"},{"name":"전방 돔","spec":"위로 볼록한 메탄 탱크의 뚜껑","c":"#c3c9cf","lv":"l","d":"hot"},{"name":"격자 날개","spec":"내려올 때 방향을 잡는 날개(그리드핀) 세 장","c":"#4a4f56","lv":"l","d":"fin"}]},{"name":"④ 핫스테이지 고리","tip":"핫스테이징 때 불길이 빠지는 트러스","ex":[-11.5,11.5,56],"lv":"l","parts":[{"name":"돔 차폐판","spec":"불길만 막고 힘은 받지 않는 강판","c":"#6f767d","lv":"l","d":"hot"},{"name":"트러스 기둥","spec":"지름 20cm, 길이 2.8m인 기둥 40개","c":"#c3c8cd","lv":"l","d":"hot"},{"name":"상부 고리","spec":"우주선을 얹고 붙잡는 둥근 테","c":"#d5d9dd","lv":"l","d":"hot"}]},{"name":"⑤ 우주선 엔진부","tip":"우주에서 쓰는 진공용 셋과 착륙에도 쓰는 해면용 셋","ex":[11.5,-11.5,-40],"lv":"l","parts":[{"name":"우주선 엔진 6기","spec":"바깥에 진공용 셋, 안에 해면용 셋","c":"#6b7178","lv":"m","d":"bay"},{"name":"랩터 3 진공용","spec":"우주에서 쓰는 큰 노즐의 엔진","c":"#b9bfc5","lv":"m","d":"vac"},{"name":"후방 돔","spec":"엔진의 힘을 받는 산소 탱크의 바닥","c":"#c6cbd0","lv":"l","d":"tank"}]},{"name":"⑥ 우주선 탱크","tip":"메탄은 위, 산소는 아래로 나눠 담는 통","ex":[11.5,-11.5,0],"lv":"l","parts":[{"name":"우주선 탱크 몸체","spec":"지름 9m인 강판 고리 18단","c":"#b9bfc5","lv":"l","d":"tank"},{"name":"우주선 공통 돔","spec":"산소와 메탄을 가르는 강판 한 겹","c":"#d5d9dd","lv":"l","d":"tank"},{"name":"우주선 전방 돔","spec":"메탄 탱크의 뚜껑, 화물칸의 바닥","c":"#c3c9cf","lv":"l","d":"tank"},{"name":"메탄 하강관","spec":"산소 탱크를 지나는 메탄 관 네 줄","c":"#a9afb5","lv":"l","d":"tank"},{"name":"진공 이중 배관","spec":"벽 사이의 공기를 뺀 두 겹 관","c":"#cfd4d9","lv":"l","d":"vj"}]},{"name":"⑦ 화물칸","tip":"위성을 눕혀 쌓아 두는 칸","ex":[11.5,-11.5,40],"lv":"l","parts":[{"name":"화물칸 벽","spec":"보강재를 촘촘히 세운 강판 통","c":"#b9bfc5","lv":"l","d":"pez"},{"name":"위성 배출기","spec":"위성을 한 기씩 밀어내는 틀","c":"#c9a23b","lv":"l","d":"pez"},{"name":"스타링크 위성","spec":"길이 약 7m의 납작한 통신위성","c":"#dfe3e6","lv":"m","d":"pez"}]},{"name":"⑧ 노즈콘","tip":"착륙용 헤더 탱크 둘을 담은 머리","ex":[11.5,-11.5,76],"lv":"l","parts":[{"name":"노즈콘 외피","spec":"헤더 탱크를 담은 뾰족한 머리","c":"#c3c8cd","lv":"l","d":"head"},{"name":"고압 용기","spec":"가스를 눌러 담은 탄소섬유 통","c":"#3a3d43","lv":"l","d":"head"},{"name":"메탄 헤더 탱크","spec":"착륙에 쓸 메탄을 담은 공 모양 통","c":"#c9ced3","lv":"l","d":"head"},{"name":"산소 헤더 탱크","spec":"착륙에 쓸 산소를 담은 노즈 끝 통","c":"#d5d9dd","lv":"l","d":"head"}]},{"name":"⑨ 열차폐와 플랩","tip":"돌아올 때 열을 막고 자세를 잡는 겉면","ex":[54.8,-54.8,0],"lv":"l","parts":[{"name":"열차폐 타일","spec":"맞변 약 24cm(1세대 값)인 검은 육각 타일","c":"#3d4147","lv":"l","d":"tile"},{"name":"후방 플랩","spec":"꼬리의 저항을 바꾸는 플랩 두 장","c":"#6d747c","lv":"l","d":"hinge"},{"name":"전방 플랩","spec":"노즈의 저항을 바꾸는 플랩 두 장","c":"#6d747c","lv":"l","d":"two"}]}],"detail":{"e33":{"name":"엔진 33기의 배열 (뒤집어 본 모습)","size":[196,196],"link":{"중앙 3기":"rap","추력판의 타일":"aft"}},"rap":{"name":"랩터 3의 외형","size":[112,112],"link":{"산소 펌프":"cyc","메탄 펌프":"cyc","가스 연결판":"cyc","노즐":"noz"}},"cyc":{"name":"랩터 3의 두 펌프와 연소실 단면 (내부는 대표 배치)","size":[136,66],"link":{"연소실":"noz","분사기":"inj"}},"noz":{"name":"연소실과 노즐의 냉각 단면 (메탄 흐름은 사진 추정)","size":[212,134],"link":{"상부 집합관":"rap"}},"inj":{"name":"분사기 단면 (대표 배치)","size":[180,104],"link":{"산소 가스":"cyc"}},"vac":{"name":"해면용 랩터와 진공용 랩터","size":[190,120],"link":{"같은 상부":"cyc","은색 연장 노즐":"vacn","해면용 랩터":"rap"}},"vacn":{"name":"진공용 연장 노즐의 벽 단면","size":[200,60]},"aft":{"name":"산소 탱크 하부 (전면 벽을 뗀 모습)","size":[170,170],"link":{"메탄 이송관":"cdm","세로 보강재":"wall","랩터 3 엔진":"e33"}},"wall":{"name":"탱크 벽 단면 (벽 두께만 3배)","size":[186,80]},"cdm":{"name":"공통 돔과 이송관 상부","size":[150,150],"link":{"메탄 이송관":"aft"}},"chi":{"name":"측면 덮개 단면 (내부는 대표 배치)","size":[172,118],"link":{"탱크 벽":"wall"}},"fin":{"name":"격자 날개와 탱크 내부의 축","size":[176,112],"link":{"격자 날개":"cat","메탄 탱크 벽":"wall"}},"cat":{"name":"발사탑이 부스터를 받는 모습","size":[196,108],"link":{"격자 날개":"fin","승강 대차":"stack"}},"hot":{"name":"핫스테이징 (붙은 채 2단이 점화)","size":[130,130],"link":{"우주선 엔진":"bay","부스터 메탄 탱크":"wall"}},"stack":{"name":"발사대에 쌓은 스타십","size":[158,158],"link":{"우주선 스타십":"two","부스터 슈퍼헤비":"fly","핫스테이지 고리":"hot","두 팔":"cat"}},"fly":{"name":"한 번의 비행 (16번째 비행 시간표, 비례 아님)","size":[190,190],"link":{"핫스테이징 (2분 20초)":"hot","부스터 회수 (6분 29초)":"cat","위성 배출 (궤도에서)":"pez","재진입 (약 22시간)":"ree"}},"bay":{"name":"우주선 엔진부 (뒤집어 본 모습)","size":[196,196],"link":{"진공용 랩터 3기":"vac","해면용 랩터 3기":"rap"}},"tank":{"name":"우주선 탱크 단면 (왼쪽은 하부, 오른쪽은 상부)","size":[200,200],"link":{"진공 이중 배관":"vj","후방 돔":"bay","탱크 벽":"wall"}},"vj":{"name":"진공 이중 배관 단면","size":[200,96]},"pez":{"name":"위성 배출기와 화물 도어 (배출기 틀은 앞 세대)","size":[210,150],"link":{"화물 도어":"two"}},"head":{"name":"노즈 내부의 헤더 탱크","size":[150,150],"link":{"진공 이중 배관":"vj","노즈 타일":"tile"}},"tile":{"name":"열차폐 타일의 겹 구조","size":[200,150],"link":{"검은 유리질 외층":"ree","강판 벽":"wall"}},"hinge":{"name":"후방 플랩의 경첩과 작동기 단면","size":[146,96],"link":{"플랩 타일":"tile"}},"ree":{"name":"대기권 재진입 자세","size":[190,110],"link":{"타일 면":"tile","강판 면":"two","후방 플랩":"hinge"}},"two":{"name":"우주선의 타일 면과 강판 면","size":[170,170],"link":{"타일 면":"tile","추진제 연결판":"dock","화물 도어":"pez"}},"dock":{"name":"궤도 추진제 이송 계획 (39·40호의 도킹 자리)","size":[190,190],"link":{"강판 면":"two"}}}};
+PAGE.draw=({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground,aside})=>{
+/* 스페이스X 스타십 V3. 치수와 자리의 근거는 research.md, 조사표는 research-booster.md, research-vessel.md, research-engine.md 에 있다 */
+const INK='#23262b';
+/* 1칸 = 0.2m(1m = 5칸). z 는 단마다 제 바닥에서 잰 높이(m), 각도는 화면 쪽이 45도, 왼쪽이 135도, 오른쪽이 -45도.
+   높이와 각도는 회사 사진과 회전 영상에서 쟀다(research.md 3절) */
+const U=5,RB=4.5,TW=.35;
+/* 부스터의 높이(m, 노즐 끝에서) */
+const BZ={skirt:3.45,paint:7.1,common:47.4,open:62.0,fwd:69.33,top:72.3,fin:65.6,catch:64.85,chL:34.9,chS:28.2,ch0:5.3};
+/* 부스터의 둘레: 방향키 날개(탑 반대쪽)가 0도이고 위에서 보아 반시계. 화면의 각도는 RUD-θ 다 */
+const RUD=5,baz=t=>RUD-t;
+/* 우주선의 높이(m, 바닥에서) */
+/* 우주선 탱크의 세로 보강재 [한 바퀴의 개수, 아래, 위]: 산소 쪽 48줄, 메탄 쪽 30줄 */
+const SSTR=[[48,0,22.35],[30,22.35,60]];
+const SZ={skirt:0,aft:5.45,common:22.35,fwd:31.66,door:34.95,nose:38.4,tip:52.1};
+const DCOM=2.6,DFWD=2.6,SCOM=2.25,SFWD=2.24;
+/* 자를 곳: 보는 쪽의 -20~45도를 떼어 낸다. 왼쪽 앞은 겉, 오른쪽은 속 */
+const ARC=[45,340],SG=60;
+const ST=MAT.stainless,ST2='#b9bfc5',INS='#aeb5bc',TILE='#3d4147',TILE2='#33363b';
+const cs=a=>Math.cos(a*RD),sn=a=>Math.sin(a*RD),pz=(r,a,z)=>[r*U*cs(a),r*U*sn(a),z*U];
+/* 점 사이를 넘치지 않게 부드럽게 잇는다 */
+const ip=q=>{const n=q.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((q[i+1][1]-q[i][1])/(q[i+1][0]-q[i][0]));for(let i=0;i<n;i++)m.push(!i?d[0]:i===n-1?d[n-2]:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));
+ return x=>{if(x<=q[0][0])return q[0][1];if(x>=q[n-1][0])return q[n-1][1];let i=0;while(x>q[i+1][0])i++;const h=q[i+1][0]-q[i][0],t=(x-q[i][0])/h,a=t*t,c=a*t;return q[i][1]*(2*c-3*a+1)+m[i]*h*(c-2*a+t)+q[i+1][1]*(3*a-2*c)+m[i+1]*h*(c-a);};};
+/* 앞뒤가 정해진 무리를 보는 방향으로 미리 떼어 놓는다. 화면의 자리는 그대로다 */
+const GP=600,gp=(b,n,f)=>b.move([n*GP,n*GP,n*GP],f);
+/* z축으로 a 도 돌린 틀 안에서 같은 일을 한다 */
+const gpT=(b,a,n,f)=>b.move([n*GP*(cs(a)+sn(a)),n*GP*(cs(a)-sn(a)),n*GP],f);
+/* 회전체의 벽: 높이 z0~z1(m), 바깥 반지름 r(m) */
+const wall=(b,z0,z1,r,c,o={})=>b.rev('z',0,0,[[z0*U,r*U-TW],[z1*U,r*U-TW],[z1*U,r*U],[z0*U,r*U]],c,{arc:ARC,n:SG,ins:o.ins||INS,gl:.45,...o});
+/* 돔: 테두리 높이 z, 깊이 d(m, 아래로 불룩하면 음수). 타원의 4분의 1 */
+const domeP=(z,d,r=RB,n=9)=>{const a=[];for(let i=0;i<=n;i++){const t=i/n*Math.PI/2;a.push([(z+d*Math.sin(t))*U,(r*U-TW)*Math.cos(t)]);}return a;};
+const dome=(b,z,d,c,o={})=>{const p=domeP(z,d,o.r||RB,o.k||6),q=p.map(([a,r])=>[a+(d<0?-1:1)*-.0,r]),t=.35,in2=p.map(([a,r],i)=>{const T=i/(p.length-1)*Math.PI/2;return[a-Math.sign(d)*t*Math.sin(T)-(i?0:0),Math.max(0,r-t*Math.cos(T))];}).reverse();
+ b.rev('z',0,0,q.concat(in2),c,{arc:ARC,n:o.n||44,smooth:40,ins:o.ins||c,gl:.35,...o});};
+/* 겉면 위의 선: 둘레 선(높이 z), 세로 선(각도 a) */
+const ringL=(b,zs,r,a0,a1,w,op,c)=>b.hatch(zs.map(z=>range(Math.ceil((a1-a0)/6)+1,i=>pz(r+.012,a0+(a1-a0)*i/Math.ceil((a1-a0)/6),z))),w,op,c);
+const vertL=(b,as,r,z0,z1,w,op,c)=>b.lines(as.map(a=>[pz(r+.012,a,z0),pz(r+.012,a,z1)]),w,op,c);
+/* 안쪽 벽의 보강재: 보이는 안벽(-45~-160도)에 세로로 */
+const strin=(b,n,r,z0,z1,o={})=>{const s=360/n;b.hatch(range(Math.ceil((120-s/2)/s),i=>{const a=-45-s/2-i*s;return[pz(r-.1,a,z0),pz(r-.1,a,z1)];}),o.w||.7,o.op||.5,o.c||'#6d747c');};
+/* 고리 단: 1.83m 마다 */
+const rings=(z0,z1,h=1.83)=>{const a=[];for(let z=z1-h;z>z0+.4;z-=h)a.push(z);return a;};
+/* ── 엔진(작은 그림용) ── (x,y,z) 는 노즐 끝의 가운데(m). a 는 메탄 펌프가 놓이는 방향, v 는 진공용 */
+const EN='#565b62',EN2='#7c838b',EN3='#4a4e55';
+const raptS=(b,x,y,z,o={})=>{const X=x*U,Y=y*U,Z=z*U,m=U*(o.k||1),L=o.lite,n=o.n||(L?9:12),v=o.v,h=v?1.5:0,c=o.c||EN,s=L?6:8;
+ const pr=v?[[0,1.15],[.95,1.0],[1.86,.8],[2.35,.53],[2.92,.2]]:L?[[0,.65],[.6,.54],[1.08,.38],[1.42,.2]]:[[0,.65],[.45,.57],[1.04,.385],[1.18,.4],[1.42,.2]];
+ b.rev('z',X,Y,pr.map(([a,r])=>[Z+a*m,r*m]),c,{open:1,n,smooth:60,gl:.25,cf:v?i=>i<2?'#b9bfc5':c:undefined});
+ if(v)for(const t of[.44,1.86])b.lines([range(Math.floor(n*2/3)+1,i=>{const a=-60+i*360/n,r=t===.44?1.1:.83;return[X+r*m*cs(a),Y+r*m*sn(a),Z+t*m];})],.6,.5);
+ const f=t=>Z+(t+h)*m;
+ b.cyl('z',X,Y,f(1.42),f(1.88),.26*m,EN3,{n:s});b.cyl('z',X,Y,f(1.88),f(2.02),.32*m,EN2,{n:s});b.cyl('z',X,Y,f(2.02),f(2.58),.2*m,EN3,{n:s});b.cyl('z',X,Y,f(2.58),f(2.92),.13*m,'#a9afb5',{n:s-1});
+ const A=o.a||0,px=X+.5*m*cs(A),py=Y+.5*m*sn(A);b.cyl('z',px,py,f(1.4),f(2.34),.16*m,EN2,{n:6});};
+/* 엔진 자리 [반지름 m, 각도, 노즐 끝 높이 m]: 부스터는 바깥 20(4.3), 중간 10(2.6), 가운데 3(1.0, 간격 108·108·144). 추력판이 얕은 깔때기라 가운데가 조금 낮다 */
+const E20=range(20,i=>[4.3,baz(9+18*i),.55]),E10=range(10,i=>[2.6,baz(18+36*i),.25]),E3=[180,72,-72].map(p=>[1.0,baz(p),0]),SL3=range(3,i=>[.88,60+i*120,.05]),VC3=range(3,i=>[3.1,i*120,.05]);
+const engs=(b,L,o={})=>L.map(([r,a,z])=>[r*cs(a),r*sn(a),a,z]).sort((p,q)=>p[0]+p[1]-q[0]-q[1]).forEach(([x,y,a,z],i)=>gp(b,i*.02,b=>raptS(b,x,y,z,{a:a+180,...o})));
+/* 돔을 용접한 자리를 두르는 바깥 보강재 띠. n: 한 바퀴의 개수 */
+const bandV=(b,z0,z1,A0,A1,n,R=0)=>{b.rev('z',0,0,[[z0*U,RB*U],[z1*U,RB*U],[z1*U,(RB+.07)*U],[z0*U,(RB+.07)*U]],'#d5d9dd',{arc:[A0,A1],n:SG,nocut:1,gl:.4});gpT(b,R,.02,b=>b.hatch(range(Math.floor((A1-A0)/360*n),i=>{const a=A0+(i+.5)*360/n;return[pz(RB+.09,a,z0+.03),pz(RB+.09,a,z1-.03)];}),.5,.6,'#6d747c'));};
+const BB=[[46.6,48,100]],SB=[[5.0,5.9,231],[22.05,22.66,106],[31.32,32.01,215]];
+/* ── 통 ── 뒤쪽 안벽(-1), 속(0), 앞쪽 겉벽(2)으로 나눠 놓는다 */
+const FR=[45,135],EDGE=[315,340],BK=[135,315];
+const barrel=(b,z0,z1,r,o={})=>{const c=o.c||ST,Z=(o.zs||rings(z0,z1)).filter(z=>z>z0+.3&&z<z1-.3);
+ if(o.back!==0)gp(b,-1,b=>{wall(b,z0,z1,r,c,{arc:BK,...o.w});gp(b,.05,b=>{ringL(b,Z,r-.1,-160,-45,.45,.28);if(o.str)for(const[n,p,q]of Array.isArray(o.str)?o.str:[[o.str,z0,z1]])if(Math.min(z1,q)-Math.max(z0,p)>.4)strin(b,n,r,Math.max(z0,p)+.15,Math.min(z1,q)-.15);});});
+ if(o.front!==0)gp(b,2,b=>{for(const A of[FR,EDGE])wall(b,z0,z1,r,c,{arc:A,nocut:A===FR,...o.w});gp(b,.05,b=>{ringL(b,Z,r,45,135,.5,.42);if(o.vw!==0)vertL2(b,Z,r,z0,z1);});gp(b,.06,b=>{for(const[a,c,n]of o.band||[]){const p=Math.max(a,z0),q=Math.min(c,z1);if(q-p>.1)for(const A of[FR,EDGE])bandV(b,p,q,A[0],A[1],n);}});});};
+/* 세로 용접선: 단마다 어긋나게 */
+const vertL2=(b,Z,r,z0,z1)=>{const q=[z0,...Z.slice().sort((a,b)=>a-b),z1];for(let i=0;i<q.length-1;i++)vertL(b,[58+(i*37)%70],r,q[i],q[i+1],.45,.34);};
+/* 돔: 깊이 d(m)가 음수면 아래로 불룩. 보는 쪽을 잘라 두께를 보인다. pl: 방사 이음선 */
+const domeB=(b,z,d,o={})=>{dome(b,z,d,o.c||'#bfc5cb',{ins:o.ins||'#c6cbd0',...o});if(o.pl!==0)gp(b,.05,b=>{const L=[],all=(o.arc===undefined&&('arc' in o)),a0=all?45:o.arc?o.arc[0]+11:60,a1=all?404:330;for(let a=a0;a<=a1;a+=22.5)L.push(range(7,i=>{const t=(.12+.8*i/6)*Math.PI/2;return[(RB*U-TW-.1)*Math.cos(t)*cs(a),(RB*U-TW-.1)*Math.cos(t)*sn(a),(z+d*Math.sin(t))*U+.12];}));b.lines(L,.4,.3);});};
+/* 메탄 이송관: 고리 살이 촘촘한 굵은 관 */
+const TUB=1.5;
+const tubeB=(b,z0,z1)=>{b.cyl('z',0,0,z0*U,z1*U,TUB*U,'#b7bdc3',{n:28,nl:1,gl:.5});gp(b,.05,b=>{for(let z=z0+.6;z<z1;z+=.92)ringL(b,[z],TUB,-45,135,.8,.5,'#4d545c');});};
+/* 옆 덮개(차인): 두 면이 바깥에서 만나는 세모기둥. 밑폭 약 2m, 0.95m 튀어나옴 */
+const chine=(b,a,z0,z1,o={})=>b.turn('z',a,[0,0,0],b=>{const e=.45*(cs(a)+sn(a)),d=sn(a)-cs(a),seen=[e+d>.03,e-d>.03],strip=(z,x)=>{const k=.07,h=1.0*U,x0=(RB-.12)*U,x1=5.45*U,q=[];if(seen[0])q.push([x0+.2,-h,z]);q.push([x1+x,-h*k,z],[x1+x,h*k,z]);if(seen[1])q.push([x0+.2,h,z]);return q;};const x0=(RB-.12)*U,x1=5.45*U,h=1.0*U,k=.07,c=o.c||'#aab0b6',Z0=z0*U,Z1=(z1-2.4)*U,Tz=z1*U;b.solid(f=>{const p=[[x0,-h],[x1,-h*k],[x1,h*k],[x0,h]];
+ f([[p[0][0],p[0][1],Z0],[p[1][0],p[1][1],Z0],[p[1][0],p[1][1],Z1],[p[0][0],p[0][1],Tz]],[.45,-1,0],c);f([[p[1][0],p[1][1],Z0],[p[2][0],p[2][1],Z0],[p[2][0],p[2][1],Z1],[p[1][0],p[1][1],Z1]],[1,0,0],c);f([[p[2][0],p[2][1],Z0],[p[3][0],p[3][1],Z0],[p[3][0],p[3][1],Tz],[p[2][0],p[2][1],Z1]],[.45,1,0],c);
+ f([[p[0][0],p[0][1],Tz],[p[1][0],p[1][1],Z1],[p[2][0],p[2][1],Z1],[p[3][0],p[3][1],Tz]],[1,0,1],'#bcc2c7');});
+ gpT(b,a,.05,b=>b.hatch(range(Math.floor((z1-2.6-z0)/.5),i=>strip((z0+.4+i*.5)*U,.04)),.4,.3));
+ gpT(b,a,.06,b=>{b.hatch(range(Math.floor((z1-2.7-z0)/1.83),i=>strip((z0+(i+1)*1.83)*U,.05)),.75,.6,'#5b6168');
+  /* 짧은 덮개의 위 빗면에 난 검은 네모 창 하나(0.5m). 무엇인지는 확인하지 못했다 */if(z1===BZ.chS){const q=(t,y)=>[x0+(x1-x0)*t+.35,y*U,Tz+(Z1-Tz)*t+.16];b.solid(f=>f([q(.27,-.25),q(.46,-.25),q(.46,.25),q(.27,.25)],[1,0,.45],'#2b2d31',{gl:.2}));}});});
+/* 후미 치마의 겉: 검은 칠 위에 고리관 네 줄, 연결함 마흔 개, 바깥 엔진의 머리를 덮는 반원 덮개 스무 개 */
+const BLK='#454a51',aftFit=(b,A0,A1,o={})=>{const on=a=>{const d=((a-A0)%360+360)%360;return d>=0&&d<=A1-A0;},R=RB,z0=BZ.skirt;
+ for(const[z,w]of[[4.14,.16],[4.46,.16],[5.12,.1],[5.42,.1]])b.wire(range(Math.ceil((A1-A0)/6)+1,i=>pz(R+.13,A0+(A1-A0)*i/Math.ceil((A1-A0)/6),z)),w*U,'#8b9299');
+ for(let i=0;i<40;i++){const a=baz(9*i);if(on(a))b.turn('z',a,[0,0,0],b=>b.box((R-.02)*U,(R+.2)*U,-.125*U,.125*U,4.42*U,4.88*U,'#a9afb5'));}
+ for(let i=0;i<20;i++){const a=baz(9+18*i);if(on(a))b.turn('z',a,[0,0,0],b=>b.cyl('z',(R-.02)*U,0,z0*U,4.0*U,.25*U,'#6b7178',{n:10}));const q=baz(18*i);if(on(q))b.turn('z',q,[0,0,0],b=>b.box((R-.02)*U,(R+.05)*U,-.08*U,.08*U,3.6*U,3.85*U,'#1f2226'));}};
+/* 검은 칠: 옆 덮개 사이마다 위로 좁아지는 사다리꼴 */
+const paint=(b,A0,A1)=>b.solid(f=>{const r=RB+.02,z0=BZ.skirt,mid=a=>{const t=((RUD-a)%360+360)%360,c=[0,107,253,360].reduce((m,c)=>Math.min(m,Math.abs(t-c)),999);return c;};for(let a=A0;a<A1;a+=3){const h=x=>{const c=mid(x);return c<16?BZ.paint:c<30?BZ.paint-(c-16)/14*1.9:BZ.paint-1.9;},h0=h(a),h1=h(a+3);f([pz(r,a,z0),pz(r,a+3,z0),pz(r,a+3,h1),pz(r,a,h0)],[cs(a+1.5),sn(a+1.5),0],BLK,{e:[false,false,false,false],gl:.3});}});
+const aftRing=(b,o={})=>{gp(b,2.05,b=>{paint(b,45,135);paint(b,-45,-21);});gp(b,2.1,b=>{aftFit(b,45,135);aftFit(b,-45,-21);});};
+/* 겉에 붙은 가는 관: 각도 a, 높이 z0~z1 */
+const extP=(b,a,z0,z1,r=.11,c='#b4bac0',st=1.83)=>{const R=RB+r+.03;b.wire([[R*U*cs(a),R*U*sn(a),z0*U],[R*U*cs(a),R*U*sn(a),z1*U]],r*2*U,c);if(st)b.lines(range(Math.floor((z1-z0)/st),i=>{const z=z0+st/2+i*st;return[pz(R+.12,a-2.6,z),pz(R+.12,a+2.6,z)];}),1,.6,'#4d545c');};
+/* ── 격자 날개 ── 뿌리(r0)에서 끝까지, 위에서 본 도형. 칸막이는 위아래로 뚫려 있다 */
+const port=(b,a,z,r,c='#3f454c')=>b.turn('z',a,[0,0,0],b=>{b.cyl('x',0,z*U,(RB-.04)*U,(RB+.04)*U,(r+.13)*U,'#c3c8cd',{n:16});b.cyl('x',0,z*U,(RB+.04)*U,(RB+.06)*U,r*U,c,{n:16});});const FIN={r0:4.85,len:3.65,w:3.5,h:.5,z:BZ.fin,c:.75,d:.509};
+const finPoly=()=>{const L=FIN.len,w=FIN.w/2,c=FIN.c;return[[0,-w+c],[c,-w],[L-c,-w],[L,-w+c],[L,w-c],[L-c,w],[c,w],[0,w-c]];};
+const gfin=(b,a,o={})=>b.turn('z',a,[0,0,0],b=>{const P0=finPoly().map(([u,v])=>[(FIN.r0+u)*U,v*U]),z0=(FIN.z-FIN.h/2)*U,z1=(FIN.z+FIN.h/2)*U;
+ b.prism('z',P0,z0,z1,'#3f444a',{t:'#2f3338',smooth:5});
+ /* 칸막이: 45도로 엇갈린 살 */
+ const inP=(x,y)=>{let s=false;for(let i=0,j=P0.length-1;i<P0.length;j=i++){const[xi,yi]=P0[i],[xj,yj]=P0[j];if(yi>y!==yj>y&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)s=!s;}return s;},st=FIN.d*U;
+ for(const g of[1,-1]){for(let c=-14;c<=14;c++){let run=null;const e=[];for(let t=-40;t<=40;t+=.5){const x=(FIN.r0+FIN.len/2)*U+t,y=g*t+c*st;if(inP(x,y)){if(!run)run=[x,y];e[0]=[x,y];}else if(run){b.lines([[[run[0],run[1],z1+.05],[e[0][0],e[0][1],z1+.05]]],o.mini?.45:.9,.85,'#6b727a');run=null;}}}}
+ b.box((RB+.1)*U,(FIN.r0+.25)*U,-.5*U,.5*U,(FIN.z-.35)*U,(FIN.z+.3)*U,'#7c838b');b.cyl('x',0,FIN.z*U,(RB-.04)*U,(RB+.12)*U,.72*U,'#a9afb5',{n:18});});
+/* ── 핫스테이지 고리: V 자 기둥 20쌍 ── */
+const truss=(b,z0,z1,o={})=>{const n=20,ft=RB*U-.2,L=[];for(let i=0;i<n;i++){const a=o.a0+i*18;for(const g of[-1,1])L.push([a,g]);}
+ L.map(([a,g])=>({a,g,d:cs(a-45)})).sort((p,q)=>p.d-q.d).forEach(({a,g,d})=>gp(b,d>0?1:-1,b=>{const P=t=>[ft*cs(a+g*(1.2+6.8*t)),ft*sn(a+g*(1.2+6.8*t)),z1*U-1+(z0*U-z1*U+1)*t],w=o.w||2;if(o.fine){b.wire([P(0),P(.14)],w*.5,'#aab0b7');b.wire([P(.86),P(1)],w*.5,'#aab0b7');b.wire([P(.13),P(.87)],w,'#c3c8cd');}else b.wire([P(0),P(1)],w,'#c3c8cd');}));
+ for(let i=0;i<n;i++){const a=o.a0+9+i*18;if(cs(a-45)>-.2)gp(b,1.2,b=>b.turn('z',a,[0,0,0],b=>{if(o.fine){for(const e of[-.13,.13])b.box((RB-.02)*U,(RB+.13)*U,(e-.055)*U,(e+.055)*U,(z0-.95)*U,(z0-.1)*U,'#565c63');b.box((RB-.02)*U,(RB+.16)*U,-.2*U,.2*U,(z0-.2)*U,(z0+.08)*U,'#4a4f56');}else b.box((RB-.02)*U,(RB+.14)*U,-.2*U,.2*U,(z0-.95)*U,(z0+.08)*U,'#565c63');}));}};
+const topRing=(b,z)=>b.rev('z',0,0,[[(z-.35)*U,(RB-.28)*U],[z*U,(RB-.28)*U],[z*U,RB*U],[(z-.35)*U,RB*U]],'#c9ced3',{n:SG,gl:.4});
+/* ── 우주선 ── 노즈의 반지름(m): 끝에서 잰 거리마다. 회사 회전 영상의 윤곽에서 쟀다 */
+const NR=ip([[0,0],[.12,.42],[.3,.65],[.6,.84],[1.1,1.16],[1.6,1.45],[2.1,1.73],[2.6,1.99],[3.1,2.24],[4.1,2.68],[5.1,3.08],[6.1,3.42],[7.1,3.72],[8.1,3.98],[9.1,4.18],[10.1,4.32],[12.1,4.45],[14.1,4.5]]),noseR=z=>NR(SZ.tip-z);
+const hullR=z=>z>SZ.nose?noseR(z):RB;
+/* 노즈 껍데기 */
+const noseP=(z0,n=12)=>range(n+1,i=>{const t=i/n,z=z0+(SZ.tip-z0)*(1-Math.pow(1-t,1.7));return[z*U,Math.max(0,noseR(z)*U)];});
+const noseS=(b,z0,c,o={})=>{const p=noseP(z0,o.k||9),q=p.map(([a,r])=>[a-.12,Math.max(0,r-TW)]).reverse();b.rev('z',0,0,p.concat(q),c,{arc:ARC,n:SG,smooth:40,ins:INS,gl:.45,...o});};
+/* 열차폐: 배 쪽(0도)에서 좌우로 덮는 각도. 회사 회전 영상을 펼친 지도에서 쟀다 */
+const TL=[[0,88],[12.4,88],[12.45,107],[14,107],[17.7,77.6],[36.9,77.6],[39.7,128],[42,128],[42.1,110],[47.8,110],[47.85,180],[53,180]],tileA=z=>{let i=0;while(i<TL.length-2&&z>TL[i+1][0])i++;const[a,p]=TL[i],[c,q]=TL[i+1];return p+(q-p)*Math.max(0,Math.min(1,(z-a)/(c-a)));};
+const heat=(b,z0,z1,A0,A1,o={})=>{const zs=[];for(const z of[z0,...TL.map(t=>t[0]),...range(15,i=>38+i*1.0),z1])if(z>=z0&&z<=z1&&!zs.some(q=>Math.abs(q-z)<.04))zs.push(z);zs.sort((a,b)=>a-b);const off=o.off==null?.06:o.off;
+ b.solid(f=>{for(let k=0;k<zs.length-1;k++){const h1=zs[k+1]-.001,h0=zs[k+1]-zs[k]<.1?h1:zs[k]+.001,r0=hullR(zs[k])+off,r1=hullR(zs[k+1])+off,sl=(r0-r1)/(zs[k+1]-zs[k]),ta=z=>{const a=tileA(z);return a>=180?180:Math.min(150,a+(o.ex?o.ex*(z>17.7&&z<37?1:.5):0));},lo=z=>Math.max(A0,-ta(z)),hi=z=>Math.min(A1,ta(z)),n=Math.max(1,Math.ceil((hi(h0)-lo(h0))/(o.da||9)));for(let i=0;i<n;i++){const g=(z,t)=>lo(z)+(hi(z)-lo(z))*t/n,a=g(h0,i),c=g(h0,i+1),d=g(h1,i+1),e=g(h1,i),m=(a+c+d+e)/4;if(c-a<.05&&d-e<.05)continue;f([pz(r0,a,zs[k]),pz(r0,c,zs[k]),pz(r1,d,zs[k+1]),pz(r1,e,zs[k+1])],[cs(m),sn(m),sl],o.c||TILE,{e:[false,false,false,false],gl:.5});}}});};
+/* 육각 타일의 이음선: 맞변 거리 w(m) */
+const hexL=(b,z0,z1,a0,a1,w,o={})=>{const off=.07,s=w/Math.sqrt(3),dz=1.5*s,L=[];let row=0;for(let z=z0;z<z1;z+=dz,row++){const r=hullR(z)+off;if(r<.5)continue;const da=w/r/RD,sh=row%2?da/2:0;const A=Math.min(a1,tileA(z)-da*.5),B=Math.max(a0,-tileA(z)+da*.5);for(let a=Math.ceil((B-sh)/da)*da+sh;a<=A;a+=da){const P=(u,v)=>pz(hullR(z+v)+off,a+u/r/RD,z+v);L.push([P(-w/2,s/2),P(0,s),P(w/2,s/2)],[P(w/2,s/2),P(w/2,-s/2)]);}}
+ return L;};
+/* 플랩: 배 쪽이 0도이므로 뒤 플랩은 ±90도, 앞 플랩은 ±110도에 선다. (축에서 거리, 높이) m */
+const AFT=[[4.8,.08],[8.2,.08],[8.2,7.36],[5.0,12.0],[4.8,12.15]],FWDF=()=>[[hullR(42.4)+.62,42.4],[7.63,41.8],[7.63,44.0],[hullR(48.4)+.25,48.4]];
+const flap=(b,a,P0,th,o={})=>b.turn('z',a,[0,0,0],b=>{const p=P0.map(([r,z])=>[r*U,z*U]),h=th/2*U,wind=a>0?-1:1;b.prism('y',p,-h,h,TILE,{t:wind>0?TILE:ST2,b:wind<0?TILE:ST2,smooth:5});
+ /* 배 쪽 면의 타일 */
+ const L=[],w=o.tw||.2525,s=w/Math.sqrt(3);const inP=(x,y)=>{let k=false;for(let i=0,j=P0.length-1;i<P0.length;j=i++){const[xi,yi]=P0[i],[xj,yj]=P0[j];if(yi>y!==yj>y&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)k=!k;}return k;},R0=Math.min(...P0.map(q=>q[0])),R1=Math.max(...P0.map(q=>q[0])),Z0=Math.min(...P0.map(q=>q[1])),Z1=Math.max(...P0.map(q=>q[1])),y=(wind*(h+.05)),Q=(u,v)=>[u*U,y,v*U];
+ let row=0;for(let z=Z0;z<Z1;z+=1.5*s,row++)for(let r=R0+(row%2)*w/2;r<R1;r+=w){if(!inP(r,z)||!inP(r+w/2,z+s/2)||!inP(r-w/2,z+s/2))continue;L.push([Q(r-w/2,z+s/2),Q(r,z+s),Q(r+w/2,z+s/2),Q(r+w/2,z-s/2)]);}
+ if(o.tile!==0)gpT(b,a+(o.R||0),.05,b=>b.hatch(L,.3,.5,'#6c737b'));});
+/* 플랩 뿌리를 덮는 고정 덮개 */
+const aeroC=(b,a)=>b.turn('z',a,[0,0,0],b=>{const z0=.05*U,z1=12.15*U,z2=13.9*U;b.solid(f=>{const x0=(RB-.1)*U,x1=5.0*U,h=.62*U;f([[x0,-h,z0],[x1,-h*.7,z0],[x1,-h*.7,z1],[x0,-h,z2]],[0,-1,0],'#4a4f56');f([[x0,h,z0],[x1,h*.7,z0],[x1,h*.7,z1],[x0,h,z2]],[0,1,0],'#4a4f56');f([[x1,-h*.7,z0],[x1,h*.7,z0],[x1,h*.7,z1],[x1,-h*.7,z1]],[1,0,0],'#4a4f56');f([[x0,-h,z2],[x1,-h*.7,z1],[x1,h*.7,z1],[x0,h,z2]],[1,0,1],'#5a6067');});});
+/* 전방 플랩의 뿌리와 굽은 노즈 사이를 메우는 고정 덮개(꼭대기 h 48.9) */
+const fwdC=(b,a)=>b.turn('z',a,[0,0,0],b=>b.prism('y',[...range(8,i=>{const z=42.2+i*.957;return[(hullR(z)-.08)*U,z*U];}),[(hullR(48.4)+.3)*U,48.55*U],[(hullR(42.4)+.66)*U,42.35*U]],-.2*U,.2*U,'#4a4f56',{smooth:20}));
+/* 경첩: 강판 면 쪽 뿌리에 앞 셋, 뒤 넷(높이는 회사 회전 모형) */
+const lugs=(b,a,L)=>b.turn('z',a,[0,0,0],b=>{const e=a>0?1:-1;for(const[r,z]of L)b.box((r-.35)*U,(r+.55)*U,Math.min(e*.18,e*.62)*U,Math.max(e*.18,e*.62)*U,(z-.14)*U,(z+.14)*U,'#5b6168');});
+const FRZ=z=>hullR(42.4)+.62+(z-42.4)/6*(hullR(48.4)+.25-hullR(42.4)-.62),LUGF=()=>[47.3,44.6,42.9].map(z=>[FRZ(z),z]),LUGA=[11.4,8.2,4.1,.8].map(z=>[4.8,z]);
+/* ── 자르지 않은 겉모습 ── 쌓은 그림과 상세도에 쓴다. 보이는 반쪽만 그린다.
+   R: 기준 면(부스터는 방향키 날개, 우주선은 배 쪽 가운데)이 향하는 각도. 화면 쪽이 45도 */
+const vis=a=>cs(a-45),VI1=[-45,135];
+const longP=(b,a,z0,z1,w,h,c)=>b.turn('z',a,[0,0,0],b=>b.box((RB-.05)*U,(RB+h)*U,-w/2*U,w/2*U,z0*U,z1*U,c));
+const boostX=(b,o={})=>{const R=o.R==null?RUD:o.R,D=R-RUD,az=t=>R-t,zb=o.z0||BZ.skirt,low=zb<8,turn=(n,f)=>gpT(b,D,n,f);
+ /* mini: 절반 크기의 곁그림에서는 보이는 엔진만, 노즐과 머리 두 덩이로 그린다 */
+ if(low&&o.mini)gp(b,-.4,b=>b.cyl('z',0,0,1.5*U,BZ.skirt*U,3.75*U,'#34383d',{n:24}));
+ if(low&&o.mini)b.turn('z',D,[0,0,0],b=>gpT(b,D,0,b=>E20.concat(E10).filter(([,a])=>vis(a+D)>-.25).sort((p,q)=>vis(p[1])*p[0]-vis(q[1])*q[0]).forEach(([r,a,z],i)=>gpT(b,D,i*.02,b=>{const X=r*cs(a)*U,Y=r*sn(a)*U;b.rev('z',X,Y,[[0,.65],[.6,.54],[1.42,.2]].map(([h,t])=>[(z+h)*U,t*U]),EN,{open:1,n:9,smooth:60,gl:.25});b.cyl('z',X,Y,(z+1.42)*U,(z+2.9)*U,.3*U,EN3,{n:6});}))));
+ else if(low)b.turn('z',D,[0,0,0],b=>gpT(b,D,0,b=>{E20.concat(E10,E3).map(([r,a,z])=>[r,a,z,vis(a+D)*r]).sort((p,q)=>p[3]-q[3]).forEach(([r,a,z],i)=>gpT(b,D,i*.02,b=>raptS(b,r*cs(a),r*sn(a),z,{a:a+180,...(o.eng||{})})));}));
+ gp(b,1.1,b=>wall(b,zb,BZ.fwd,RB,ST,{arc:VI1,nocut:1,n:o.mini?40:SG}));gp(b,1.2,b=>ringL(b,rings(BZ.skirt,BZ.fwd).filter(z=>z>zb+.3),RB,-45,135,.45,.4));if(zb<46)gp(b,1.25,b=>bandV(b,46.6,48,-45,135,o.mini?38:100));
+ if(low){b.turn('z',D,[0,0,0],b=>{gpT(b,D,1.3,b=>paint(b,-45-D,135-D));if(!o.mini)gpT(b,D,1.4,b=>aftFit(b,-45-D,135-D));});}
+ for(const[t,z1]of[[208,BZ.chL],[152,BZ.chL],[65,BZ.chS],[-65,BZ.chS]]){const v=vis(az(t));if(z1>zb)gp(b,v>-.1?2+v:-3,b=>chine(b,az(t),Math.max(BZ.ch0,zb),z1));}
+ for(const[t,z0,z1]of[[0,6.2,46.2],[180,6.2,67.9]])if(vis(az(t))>.05)gp(b,1.5,b=>extP(b,az(t),Math.max(z0,zb),z1,.11,'#b4bac0',o.mini?0:1.83));
+ if(vis(az(170))>0)gp(b,1.6,b=>longP(b,az(170),Math.max(28,zb),68,.7,.2,'#b4bac0'));if(!o.mini)gp(b,1.45,b=>{for(const t of[0,45,90,135,-45,-90,-135])if(vis(az(t))>.1)port(b,az(t),67.9,.2);for(const[t,z]of[[0,50.3],[-36,8.0]])if(z>zb&&vis(az(t))>.1)port(b,az(t),z,.35,'#9aa1a8');if(zb<45)for(const t of[73,107,-73,-107])if(vis(az(t))>.1)b.turn('z',az(t),[0,0,0],b=>b.cyl('x',0,45.7*U,(RB-.02)*U,(RB+.28)*U,.2*U,'#c3c8cd',{n:14,r1:.3*U}));});
+ if(low)for(const t of[-35,35])if(vis(az(t))>.1)gp(b,1.7,b=>b.turn('z',az(t),[0,0,0],b=>b.box((RB-.02)*U,(RB+.3)*U,-.5*U,.5*U,5.55*U,6.85*U,'#c3c8cd')));
+ gp(b,1.3,b=>domeB(b,BZ.fwd,DFWD,{arc:undefined,pl:0,...(o.mini?{c:'#5b626a',k:5,n:28}:{})}));gp(b,3.5,b=>truss(b,BZ.fwd,BZ.top-.35,{a0:((R-9)%18+18)%18,w:o.tw||1.2}));gp(b,4.8,b=>topRing(b,BZ.top));
+ if(o.fin!==0)for(const t of[0,90,-90]){const v=vis(az(t));gp(b,v>0?5+v:-4+v,b=>gfin(b,az(t),o));}};
+/* 우주선. 안쪽은 배 쪽이 0도인 틀이고 통째로 R 도 돌린다 */
+const shipX=(b,o={})=>{const R=o.R||0,zt=o.zt||SZ.tip,V=[-45-R,135-R],VV=[-360,0,360].map(d=>[V[0]+d,V[1]+d]).filter(([a,c])=>c>-180&&a<180);
+ b.turn('z',R,[0,0,0],b=>{const g=(n,f)=>gpT(b,R,n,f);o={...o,R};
+  for(const e of[-1,1]){const v=vis(R+90*e),n=v>0?4:-4;g(n,b=>{aeroC(b,90*e);flap(b,90*e,AFT,.4,o);if(!o.mini)lugs(b,90*e,LUGA);});if(zt>49)g(vis(R+112*e)>0?4.2:-3.8,b=>{fwdC(b,112*e);flap(b,112*e,FWDF(),.3,o);if(!o.mini)lugs(b,112*e,LUGF());});}
+  g(1,b=>{const n=o.mini?40:SG;wall(b,0,Math.min(zt,SZ.nose),RB,ST,{arc:V,nocut:1,n});if(zt>49)noseS(b,SZ.nose,ST,{arc:V,nocut:1,n,k:o.mini?6:9});else b.disc('z',zt*U,0,0,RB*U-.05,CUT,{ec:INK,ew:.5,n:60});});g(1.1,b=>ringL(b,rings(0,SZ.nose).filter(z=>z<zt-.2),RB,V[0],V[1],.45,.4));g(1.15,b=>{for(const[z0,z1,n]of SB)if(z1<zt)bandV(b,z0,z1,V[0],V[1],o.mini?Math.round(n/2.6):n,R);});
+  for(const[a,c]of VV){g(1.8,b=>heat(b,.05,Math.min(46,zt),Math.max(a,-180),Math.min(c,180),{ex:27,c:'#2d3035',off:.03,da:o.mini?18:9}));g(2,b=>heat(b,.05,zt,Math.max(a,-180),Math.min(c,180),{da:o.mini?13:9}));g(2.05,b=>{for(const[z0,z1]of SB)if(z1+.3<zt)heat(b,(z0+z1)/2-(z0===22.05?.35:.5),(z0+z1)/2+(z0===22.05?.35:.5),Math.max(a,-180),Math.min(c,180),{c:'#4d5259',off:.08,da:o.mini?13:9});});if(o.tile!==0)g(2.1,b=>b.hatch(hexL(b,.4,zt-.5,Math.max(a,-180)+2,Math.min(c,180)-2,o.tw||.2525),.28,.45,'#6c737b'));}
+  if(zt>40)for(const e of[-1,1]){const v=vis(R+87*e);g(v>-.2?3:-3,b=>b.turn('z',87*e,[0,0,0],b=>{b.box((RB-.05)*U,(RB+.42)*U,-.28*U,.28*U,38.35*U,39.5*U,TILE);b.box((RB-.05)*U,(RB+.55)*U,-.16*U,.16*U,38.0*U,38.35*U,'#c9a23b');}));}
+  /* 등 쪽: 화물 문, 배선 통로, 추진제 연결판 */
+  const on=a=>vis(R+a)>.12;g(1.5,b=>{for(const a of[162,198])if(on(a)){b.turn('z',a,[0,0,0],b=>{const q=(z0,z1,w,h)=>{if(z0<zt)b.box((RB-.05)*U,(RB+h)*U,-w/2*U,w/2*U,z0*U,Math.min(z1,zt)*U,'#b7bdc3');};q(3.4,6.1,.9,.32);q(6.1,20,.6,.2);q(20,22.9,.9,.32);q(22.9,28.1,.6,.2);q(28.1,34.1,.9,.32);});}for(const a of[175.4,184.6])if(on(a))b.turn('z',a,[0,0,0],b=>b.box((RB-.02)*U,(RB+.1)*U,-.23*U,.23*U,3.45*U,4.65*U,'#6d747c'));for(const[a,z]of[[147,40.15],[213,40.15],[125,40.9],[235,40.9]])if(on(a)&&zt>z+1)b.turn('z',a,[0,0,0],b=>b.box((hullR(z)-.2)*U,(hullR(z)+.1)*U,-.33*U,.33*U,(z-.45)*U,(z+.45)*U,'#2b2d31'));for(const[a,z,r]of[[176,33.8,.36],[225,24.4,.3],[134,8.1,.3]])if(on(a)&&zt>z)b.turn('z',a,[0,0,0],b=>{b.cyl('x',0,z*U,(RB-.04)*U,(RB+.04)*U,(r+.22)*U,'#b7bdc3',{n:8});b.cyl('x',0,z*U,(RB+.04)*U,(RB+.06)*U,r*U,'#4d545c',{n:18});});for(const[a,z,r]of[[150,30,.16],[210,30,.16],[136,30,.16],[224,30,.16],[137,21.15,.2],[128,21.15,.12],[241,21.15,.2],[232,21.15,.12]])if(on(a)&&zt>z)port(b,a,z,r);for(const a of[166,169,172,188,191,194,150,153,156,204,207,210])if(on(a))b.turn('z',a,[0,0,0],b=>b.box((RB-.02)*U,(RB+.04)*U,-.05*U,.05*U,4.05*U,4.71*U,'#3f454c'));if(on(180)&&zt>49)gpT(b,R,.9,b=>b.turn('z',180,[0,0,0],b=>b.box((hullR(48.8)-.3)*U,(hullR(48.8)+.22)*U,-.25*U,.25*U,48.5*U,49.0*U,'#8f969d')));const zd=SZ.door,L=[];for(const e of[-1,1]){let run=[];for(let i=0;i<=22;i++){const a=127+i*4.82;if(on(a))run.push(pz(RB+.03,a,zd+e*.435));else if(run.length){L.push(run);run=[];}}if(run.length>1)L.push(run);}for(const[a0,g]of[[127,-1],[233,1]])if(on(a0))L.push(range(9,i=>{const t=(-90+i*22.5)*RD;return pz(RB+.05,a0+g*5.5*Math.cos(t),zd+.435*Math.sin(t));}));if(L.length&&zt>40)b.lines(L,.9,.75);});});};
+/* ── 우주선 속 ── */
+/* 후미 돔: 가운데가 납작한 추력판이고 둘레가 원뿔꼴로 올라간다. 진공용 엔진의 머리가 살짝 파고든다 */
+const AD=[[4.5,5.45],[4.0,4.6],[3.0,3.85],[2.0,3.18],[1.65,3.02],[0,3.02]];
+const aftD=(b,o={})=>{const p=AD.map(([r,z])=>[z*U,Math.max(0,r*U-(r>4.4?TW:0))]),q=AD.map(([r,z])=>[z*U-(r<1.8?1.1:.5),Math.max(0,r*U-(r>4.4?TW:0)+.05)]).reverse();b.rev('z',0,0,p.concat(q),'#bfc5cb',{arc:ARC,n:40,smooth:26,ins:'#c6cbd0',gl:.35,...o});gp(b,.05,b=>{const L=[];for(let a=60;a<=330;a+=22.5)L.push(AD.slice(1,5).map(([r,z])=>[r*U*cs(a),r*U*sn(a),z*U+.15]));b.lines(L,.4,.3);b.lines([range(50,i=>{const a=48+i*6;return[1.65*U*cs(a),1.65*U*sn(a),3.02*U+.15];})],.6,.4);});};
+/* 공통 돔 가운데의 벌집 집수통과 메탄 관 넷: 가운데 굵은 관은 해면용 셋, 비스듬한 가는 관 셋은 진공용으로 간다 */
+const SBOT=SZ.common-SCOM;
+const downC=(b,o={})=>{const c='#aab0b7',P=[[SBOT+.12,1.0],[SBOT-.45,.86],[SBOT-.95,.66],[SBOT-1.4,.45],[SBOT-1.8,.36]];gp(b,.05,b=>{b.rev('z',0,0,[...P.map(([z,r])=>[z*U,r*U]),[(SBOT-1.8)*U,0],[(SBOT+.12)*U,0]],c,{n:24,smooth:40,gl:.4,arc:o.sarc});for(let i=1;i<9;i++){const z=SBOT+.1-i*.2,r=ip(P.slice().reverse())(z)+.03;b.wire(range(19,j=>[r*U*cs(-60+j*11),r*U*sn(-60+j*11),z*U]),.55,'#8b9299');}});
+ b.cyl('z',0,0,3.5*U,(SBOT-1.75)*U,.33*U,'#b7bdc3',{n:16,nl:1});b.lines(range(Math.floor((SBOT-2-3.8)/.62),i=>range(12,j=>{const a=-60+j*19;return[.34*U*cs(a),.34*U*sn(a),(3.9+i*.62)*U];})),.5,.45);
+ for(const a of[0,120,240]){const p=(r,z)=>[r*U*cs(a),r*U*sn(a),z*U];gp(b,vis(a)>0?.1:-.1,b=>{b.wire([p(1.2,SBOT+.22),p(1.3,SBOT-.4),p(2.4,4.9),p(2.62,4.35)],.35*U,'#a9afb5');b.wire([p(1.24,SBOT-.1),p(1.29,SBOT-.35)],.46*U,'#8b9299');});}};
+/* 착륙용 탱크 둘. 코끝의 산소 탱크는 코의 벽이 곧 탱크 벽이다. 바닥의 원뿔은 배 쪽(0도)으로 치우쳐 있다 */
+const HO={z:49.55,r:1.5,bot:47.99},HM={z:46.4,r:1.55,bot:44.05,top:47.9};
+const tankH=(b,L,zc,q,lv,liq,o)=>{const In=L.map(([a,r])=>[zc*U+(a-zc*U)*q,r*q]),cutL=[];for(let i=0;i<In.length;i++){const p=In[i],n=In[i+1];if(p[0]<=lv*U)cutL.push(p);if(n&&p[0]<lv*U&&n[0]>lv*U){const f=(lv*U-p[0])/(n[0]-p[0]);cutL.push([lv*U,p[1]+(n[1]-p[1])*f],[lv*U,0]);}}b.rev('z',0,0,[...L,...In.slice().reverse()],'#c3c9cf',{n:28,smooth:50,gl:.5,ins:'#aeb5bc',...o});b.rev('z',0,0,cutL.map(([a,r])=>[a,Math.max(0,r-.05)]),liq,{n:28,smooth:50,gl:.2,...o,cut:liq});};
+const headO=(b,o={})=>{const wallr=z=>noseR(z)-.09,L=[];L.push([(HO.bot)*U,0],[(HO.bot)*U,.1*U],[(HO.bot+.5)*U,.62*U],[(HO.bot+.95)*U,1.12*U],[(HO.bot+1.35)*U,1.42*U],[49.9*U,1.48*U]);for(const z of[50.35,50.7,51.0,51.3,51.6,51.8])L.push([z*U,Math.min(1.48,wallr(z))*U]);L.push([51.95*U,0]);if(o.arc)return tankH(b,L,49.9,.93,50.6,'#a9c6e4',o);b.rev('z',0,0,L,'#c3c9cf',{n:28,smooth:50,gl:.5,...o});};
+const headM=(b,o={})=>{const L=[[HM.bot*U,0],[HM.bot*U,.12*U],[(HM.bot+.75)*U,.8*U],[(HM.bot+1.2)*U,1.2*U],...range(8,i=>{const a=(-28+i*118/7)*RD;return[(HM.z+HM.r*Math.sin(a))*U,HM.r*Math.cos(a)*U];}),[HM.top*U,0]];if(o.arc)return tankH(b,L,46.2,.93,47.0,'#c9b9e6',o);b.rev('z',0,0,L,'#c3c9cf',{n:28,smooth:50,gl:.5,...o});};
+/* 메탄 탱크를 코 안벽에 매다는 원뿔 받침 */
+const headCone=(b,o={})=>{b.rev('z',0,0,[[46.2*U,1.6*U],[47.45*U,(noseR(47.45)-.1)*U],[47.52*U,(noseR(47.52)-.1)*U],[46.27*U,1.6*U]],'#a9afb5',{n:36,smooth:40,...o});};
+/* 고압 용기: 검은 탄소섬유 통. 자리는 앞 세대의 그림을 따른다(배 쪽 여섯씩 둘, 등 쪽 둘) */
+const copv=(b,x,y,z0,z1,r,o={})=>b.rev('z',x*U,y*U,[[z0*U,0],[(z0+r*.35)*U,r*.7*U],[(z0+r)*U,r*U],[(z1-r)*U,r*U],[(z1-r*.35)*U,r*.7*U],[z1*U,0]],o.c||'#3a3d43',{n:o.n||10,smooth:50,gl:.45});
+const COP=[...range(6,i=>22+i*11.5),...range(6,i=>-22-i*11.5),172,188];
+const copvN=(b,o={})=>{const L=COP.filter(a=>o.all||vis(a)<.3);for(const a of L)gp(b,vis(a)*.05,b=>copv(b,2.75*cs(a),2.75*sn(a),43.0,45.5,.2,o));};
+/* 헤더 탱크에서 엔진까지 내려가는 진공 이중관 둘: 배 쪽 안벽을 탄다 */
+const headP=(b,o={})=>{const p=(r,a,z)=>[r*U*cs(a),r*U*sn(a),z*U],w=.32*U,c='#cfd4d9',T=o.top,O=T?[p(4.12,-14,T)]:[p(.05,-14,HO.bot),p(1.9,-14,47.2),p(2.55,-14,45.6),p(3.55,-14,42.2),p(4.1,-14,38.4)],M=T?[p(4.12,-4,T)]:[p(.05,-4,HM.bot),p(1.5,-4,43.2),p(3.3,-4,41.6),p(4.05,-4,38.6)];gp(b,o.n||.8,b=>{b.wire([...O,p(4.15,-14,o.z||4.9)],w,c,{R:1.2});});gp(b,(o.n||.8)+.05,b=>{b.wire([...M,p(4.15,-4,Math.max(o.z||0,33.3)),...(o.z>33?[]:[p(3.3,-4,32.6),p(.6,-4,29.8),p(.35,-4,SBOT+.4)])],w,c,{R:1.2});});};
+/* 스타링크 V3: 길이 약 7m 의 납작한 판. 문 쪽과 안쪽으로 두 더미, 열두 층씩 */
+const SAT={z0:34.55,h:.3,p:.35,n:12,x:1.2,y:3.42,g:1.3};
+const sat1=(b,z,o={})=>{const{x,y,h}=SAT;b.box(-x*U,x*U,-y*U,y*U,z*U,(z+h)*U,o.c||'#d5d9dd',{g:0,eo:.4});if(o.top){const Z=(z+h)*U;b.box(-x*.55*U,x*.55*U,-y*.62*U,y*.62*U,Z,Z+.03*U,'#33435f');for(const e of[-1,1])for(const f of[-1,1])b.cyl('z',e*x*.55*U,f*y*.82*U,Z,Z+.05*U,.42*U,'#eef1f3',{n:18});}};
+const satS=(b,o={})=>{const{z0,p,n,x,y,h,g}=SAT;for(const e of[-1,1])gp(b,e*.3,b=>b.move([e*g*U,0,0],b=>{for(let i=(o.i0||0);i<n;i++)gp(b,i*.004,b=>sat1(b,z0+i*p,{top:i===n-1,c:i%2?'#cfd4d9':'#dfe3e6'}));gp(b,.1,b=>b.hatch(range(n,i=>[[x*U+.05,-y*.9*U,(z0+i*p+h*.5)*U],[x*U+.05,y*.9*U,(z0+i*p+h*.5)*U]]),.45,.7,'#3a4048'));}));};
+/* 배출기: 기둥 넷과 금색 바닥판 둘. 틀은 앞 세대에서 스물일곱 층까지 쌓게 돼 있었다 */
+const PZT=42.6,pezF=(b,o={})=>{const{z0,y}=SAT,zt=o.zt||PZT,post=(x,Y)=>b.solid(f=>{const a=.13,X0=(x-a)*U,X1=(x+a)*U,Y0=(Y-a)*U,Y1=(Y+a)*U,Z=(z0-.5)*U,Zt=zt*U,d=(x>0?-1:1)*.0;f([[X1,Y0,Z],[X1,Y1,Z],[X1,Y1,Zt],[X1,Y0,Zt]],[1,0,0],'#8b9299');f([[X0,Y1,Z],[X1,Y1,Z],[X1,Y1,Zt],[X0,Y1,Zt]],[0,1,0],'#8b9299');f([[X0,Y0,Zt],[X1,Y0,Zt],[X1,Y1,Zt],[X0,Y1,Zt]],[0,0,1],'#c3c8cd');});
+ const yy=Math.min(y+.2,3.35);gp(b,-.6,b=>{for(const g of[-1,1])post(g*2.05,-y-.18);});gp(b,-.5,b=>{for(const g of[-1,1])b.box((g*SAT.g-1.25)*U,(g*SAT.g+1.25)*U,(-y-.3)*U,(y+.3)*U,(z0-.5)*U,(z0-.08)*U,'#c9a23b');b.box(-2.75*U,2.75*U,-1.9*U,-1.6*U,(z0-.8)*U,(z0-.5)*U,'#9aa1a8');b.box(-2.75*U,2.75*U,1.6*U,1.9*U,(z0-.8)*U,(z0-.5)*U,'#9aa1a8');});gp(b,.7,b=>{for(const g of[-1,1])post(g*2.05,y+.18);});
+ if(o.top!==0)gp(b,.8,b=>{for(const g of[-1,1])b.wire([[g*2.05*U,(-y-.18)*U,(zt-.12)*U],[g*2.05*U,(y+.18)*U,(zt-.12)*U]],.2*U,'#8b9299');for(const g of[-1,1])b.wire([[-2.05*U,g*(y+.18)*U,(zt-.12)*U],[2.05*U,g*(y+.18)*U,(zt-.12)*U]],.2*U,'#8b9299');});};
+/* ── 부스터 바닥 ── 돔이 없다. 33기가 붙는 강판이 곧 산소 탱크의 바닥이다. 가운데로 갈수록 조금 낮은 얕은 깔때기 */
+const plZ=ip([[0,2.9],[1.0,2.9],[2.6,3.15],[4.5,3.45]]),PLR=[0,1.0,2.6,4.44];
+const plateB=(b,o={})=>{const t=.2;b.rev('z',0,0,[...PLR.map(r=>[plZ(r)*U,r*U]),...PLR.slice().reverse().map(r=>[(plZ(r)-t)*U,r*U])],'#8b9299',{arc:o.arc===undefined?ARC:o.arc||undefined,n:60,cut:'#c3c8cd',smooth:30});};
+/* 메탄 가지관 스무 갈래: 이송관 밑동에서 바큇살처럼 나가 바깥 엔진으로 간다. 꺾인 자리마다 주름관이 있다 */
+const FEED=range(20,i=>baz(9+18*i)),inW=a=>{const d=((a+20)%360+360)%360;return d<65;};
+const feedS=(b,o={})=>{const L=FEED.filter(a=>o.all||!inW(a)||o.win).sort((p,q)=>vis(p)-vis(q)),p=(r,a,z)=>[r*U*cs(a),r*U*sn(a),z*U],k=o.k||1;
+ L.forEach((a,i)=>gp(b,(vis(a)>0?.3:-.2)+i*.002,b=>{b.wire([p(TUB-.03,a,4.62),p(1.95,a,4.6),p(2.1,a,3.95),p(2.6,a,3.72),p(3.62,a,3.62),p(3.8,a,3.34)],(o.w||.11)*U*k,'#d5d9dd',{R:.2*U});if(o.bel)b.wire([p(1.99,a,4.42),p(2.08,a,4.05)],.19*U*k,'#8b9299');}));};
+/* 산소가 엔진으로 내려가는 입구 */
+const inlet=(b,o={})=>{for(const[r,a]of E20.concat(E10)){if(!o.all&&inW(a))continue;const z=plZ(r);b.cyl('z',r*U*cs(a),r*U*sn(a),z*U,(z+.13)*U,.2*U,'#a9afb5',{n:o.n||9,t:'#4d545c'});}};
+/* 착륙용 산소 탱크: 옆벽에 세워 묶은 통. 있음과 자리는 보도, 지름과 길이는 앞 세대의 값 */
+const LOT={r:3.62,R:.8,z0:4.3,z1:21.3},lotB=(b,o={})=>{const a=o.a==null?RUD:o.a,x=LOT.r*cs(a),y=LOT.r*sn(a),z1=o.z1||LOT.z1,cap=(z,d)=>range(5,i=>{const t=i/4*Math.PI/2;return[(z+d*Math.sin(t))*U,LOT.R*Math.cos(t)*U];});gp(b,-.05,b=>b.turn('z',a,[0,0,0],b=>{for(const z of[6.4,10.1,13.7,17.4])if(z<z1-.5)for(const e of[-1,1])b.wire([[(LOT.r+.3)*U,e*LOT.R*.7*U,z*U],[4.44*U,e*1.62*U,(z+.35)*U]],.16*U,'#8b9299');}));b.rev('z',x*U,y*U,[...cap(LOT.z0+.55,-.55).reverse(),...(o.open?[[z1*U,LOT.R*U]]:cap(z1-.55,.55))],'#bcc9d6',{n:26,smooth:50,gl:.5,...o.w});
+ gp(b,.03,b=>{for(let z=LOT.z0+1.8;z<z1-.6;z+=1.83)b.lines([range(19,i=>[x*U+LOT.R*U*1.01*cs(-45+i*10),y*U+LOT.R*U*1.01*sn(-45+i*10),z*U])],.6,.45);});};
+/* 전방 돔 위의 차폐판: 넓은 판 하나, 그 위에 여섯 장(진공용 밑 셋, 해면용 밑 셋). 우주선의 각도를 따른다 */
+const shieldB=(b,o={})=>{const q=(r0,r1,a0,a1,h,c)=>b.solid(f=>{const Z=r=>(BZ.fwd+DFWD*Math.sqrt(Math.max(0,1-(r/RB)**2))+h)*U,n=Math.ceil((a1-a0)/12);for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n,d=a0+(a1-a0)*(i+1)/n,m=(a+d)/2;if(o.cut&&inW(m))continue;f([[r0*U*cs(a),r0*U*sn(a),Z(r0)],[r1*U*cs(a),r1*U*sn(a),Z(r1)],[r1*U*cs(d),r1*U*sn(d),Z(r1)],[r0*U*cs(d),r0*U*sn(d),Z(r0)]],[cs(m)*.4,sn(m)*.4,1],c,{e:[false,true,false,false]});}});
+ q(.02,2.4,0,360,.1,'#8f969d');q(2.4,3.95,0,360,.1,'#8f969d');gp(b,.02,()=>{for(const a of[0,120,240])q(2.1,3.85,a-24,a+24,.2,'#6f767d');for(const a of[60,180,300])q(.25,1.5,a-40,a+40,.2,'#6f767d');});};
+/* ── 중간 크기의 랩터 ── 분해 그림에서 한 기를 키워 세울 때 쓴다. 자리는 상세도의 엔진과 같다(det0.js). m = 1m 의 칸 수 */
+const rapM=(b,m,o={})=>{const A=o.A,v=o.v,H=v?1.5:0,z=t=>(t+H)*m,at=(r,p,t)=>[r*m*cs(A-p),r*m*sn(A-p),z(t)],xy=(x,y,t)=>at(Math.hypot(x,y),Math.atan2(y,x)/RD,t),D='#50555c',D2='#434850',F=[.5*m*cs(A),.5*m*sn(A)],kw={smooth:34,gl:.35};
+ const S=[[1.3,.24],[1.43,.17],[1.525,.134],[1.6,.165],[1.72,.215],[1.885,.22]].map(([t,r])=>[t+H,r]),N=v?[[0,1.142],[.4,1.107],[.95,1.013],[1.4,.904],[1.786,.775]]:[[0,.65],[.25,.616],[.55,.549],[.85,.45],[1.1,.345]];
+ if(v){b.rev('z',0,0,N.map(([a,r])=>[a*m,r*m]),'#b9bfc5',{open:1,n:24,...kw,gl:.5});b.rev('z',0,0,[[1.786,.775],[2.1,.65],[2.47,.468],[2.7,.31],...S].map(([a,r])=>[a*m,r*m]),D,{n:22,...kw});b.lines(range(9,i=>range(16,j=>{const z=.1+i*.19,r=ip(N)(z)+.006,a=-45+j*12;return[r*m*cs(a),r*m*sn(a),z*m];})),.4,.45,'#4d545c');b.lines(range(30,i=>range(5,j=>{const z=.02+j*.44,r=ip(N)(z)+.006,a=-42+i*6;return[r*m*cs(a),r*m*sn(a),z*m];})),.4,.4,'#4d545c');}
+ else b.rev('z',0,0,[...N,...S].map(([a,r])=>[a*m,r*m]),D,{open:1,n:24,...kw});
+ const tor=(t,R,r)=>b.rev('z',0,0,range(5,i=>[(t+r*Math.sin(i*72*RD))*m,(R+r*Math.cos(i*72*RD))*m]),D2,{n:18,smooth:80,gl:.3});if(v)tor(1.786,.775,.05);else tor(1.157,.346,.044);tor(H+1.43,.197,.05);tor(H+1.82,.243,.045);
+ b.turn('z',A,[0,0,0],b=>b.prism('z',nutP0.map(([x,y])=>[x*m,y*m]),z(1.885),z(1.997),'#6b7178',{smooth:20}));
+ b.cyl('z',0,0,z(1.997),z(2.075),.253*m,MB0,{n:16});b.cyl('z',0,0,z(2.075),z(2.155),.212*m,MB0,{n:14});b.cyl('z',0,0,z(2.155),z(2.4),.178*m,D,{n:12});b.cyl('z',0,0,z(2.4),z(2.56),.218*m,D,{n:12});for(let i=0;i<9;i++)b.turn('z',A+10-i*40,[0,0,0],b=>b.cyl('x',0,z(2.45),.19*m,.262*m,.046*m,'#8b9299',{n:6}));
+ b.cyl('z',0,0,z(2.565),z(2.595),.25*m,'#d5d9dd',{n:9});b.pins('z',range(8,i=>[.185*m*cs(i*45+6),.185*m*sn(i*45+6)]),z(2.595),z(2.675),.012*m,'#c3c8cd');b.cyl('z',0,0,z(2.595),z(2.745),.135*m,D,{n:14});b.cyl('z',0,0,z(2.745),z(2.905),.115*m,'#d9dde0',{n:14});
+ b.cyl('z',...F,z(1.997),z(2.3),.188*m,D,{n:12});b.cyl('z',...F,z(2.3),z(2.405),.084*m,'#d5d9dd',{n:10});b.rev('z',...F,[[1.5,0],[1.5,.103],[1.61,.129],[1.7,.108],[1.78,.122],[1.885,.112],[1.885,0]].map(([a,r])=>[z(a),r*m]),D,{n:14,...kw});
+ b.wire([xy(.559,-.364,2.105),xy(.274,-.573,2.0),xy(.145,-.564,1.65),xy(.045,-.26,1.43)],.1*m,D2,{R:.11*m});b.wire([[F[0],F[1],z(1.52)],[F[0],F[1],z(1.33)],xy(.378,.25,1.33),xy(.238,.377,1.39),xy(.08,.465,1.5),xy(.006,.445,1.65),xy(-.04,.3,1.81)],.115*m,D,{R:.13*m});
+ for(const[p,r,L,w,z0,z1]of[[45,.41,.24,.27,1.945,2.245],[-51,.36,.25,.37,1.975,2.34]])b.turn('z',A-p,[0,0,0],b=>b.box((r-L/2)*m,(r+L/2)*m,-w/2*m,w/2*m,z(z0),z(z1),'#4b5057'));};
+const MB0='#c9ced3',NUT0=[[-.285,-.13],[-.21,-.27],[0,-.34],[.16,-.315],[.29,-.285],[.42,-.30],[.56,-.27],[.67,-.17],[.705,-.06]],nutP0=NUT0.concat(NUT0.slice().reverse().map(([x,y])=>[x,-y]));
+/* ── 부품을 층에 붙인다 ── */
+const DX=44,Bo=(b,f)=>b.move([-DX,DX,0],f),So=(b,f)=>b.move([DX,-DX,0],f);
+const far=(li,f)=>b=>b.move([li*20000,li*20000,li*20000],f),put=(li,name,ex,asm)=>part(name,{ex:far(li,ex),asm:asm===undefined?ex:asm});
+const pB=f=>b=>Bo(b,f),pS=f=>b=>So(b,f);
+put(0,'랩터 3 배열 33기',pB(b=>gp(b,-3,b=>engs(b,E20.concat(E10,E3),{lite:1}))));
+put(0,'랩터 3 해면용',b=>b.move([-4.6,4.6,0],b=>rapM(b,17,{A:100})),pB(b=>gp(b,-2.5,b=>raptS(b,E3[1][0]*cs(E3[1][1]),E3[1][0]*sn(E3[1][1]),0,{a:180}))));
+put(0,'추력판',pB(b=>gp(b,-.6,b=>{plateB(b);gp(b,.05,b=>inlet(b));})));
+put(1,'산소 탱크 몸체',pB(b=>barrel(b,BZ.skirt,BZ.common,RB,{str:100,band:BB})));
+put(1,'후방 배관 고리',pB(b=>aftRing(b)));
+put(1,'메탄 이송관',pB(b=>gp(b,.5,b=>tubeB(b,3.6,BZ.common-DCOM+.3))));
+put(1,'메탄 가지관',pB(b=>gp(b,.45,b=>feedS(b,{win:1,w:.16}))));
+put(1,'착륙용 산소 탱크',pB(b=>gp(b,.9,b=>lotB(b))));
+put(1,'공통 돔',pB(b=>gp(b,1,b=>domeB(b,BZ.common,-DCOM))));
+put(1,'측면 덮개 (차인)',pB(b=>{gp(b,3,b=>chine(b,baz(-65),BZ.ch0,BZ.chS));gp(b,-1.5,b=>chine(b,baz(208),BZ.ch0,BZ.chL));}));
+put(2,'메탄 탱크 몸체',pB(b=>{barrel(b,BZ.common,BZ.open,RB,{str:100,band:BB});gp(b,2,b=>wall(b,BZ.open,BZ.fwd,RB,ST,{arc:VI1,nocut:1}));gp(b,2.05,b=>ringL(b,rings(BZ.open,BZ.fwd).concat([BZ.open]),RB,-45,135,.5,.42));gp(b,-1.2,b=>wall(b,BZ.open,BZ.fwd,RB,ST,{arc:BK,nocut:1}));}));
+put(2,'전방 돔',pB(b=>gp(b,2.2,b=>domeB(b,BZ.fwd,DFWD,{arc:undefined}))));
+put(2,'격자 날개',pB(b=>{gp(b,2.1,b=>{for(const t of[0,45,90,-45,-90])if(vis(baz(t))>.1)port(b,baz(t),67.9,.2);});for(const t of[0,90,-90]){const a=baz(t),v=vis(a);gp(b,v>-.3?3.5+v:-3,b=>gfin(b,a));}}));
+put(3,'돔 차폐판',pB(b=>gp(b,2.6,b=>shieldB(b))));
+put(3,'트러스 기둥',pB(b=>gp(b,5,b=>truss(b,BZ.fwd,BZ.top-.35,{a0:((RUD-9)%18+18)%18,w:1.3}))));
+put(3,'상부 고리',pB(b=>gp(b,6.5,b=>topRing(b,BZ.top))));
+put(4,'우주선 엔진 6기',pS(b=>gp(b,-.6,b=>{engs(b,VC3,{v:1});engs(b,SL3);})),pS(b=>gp(b,-.6,b=>{engs(b,VC3.slice(1),{v:1});engs(b,SL3);})));
+put(4,'랩터 3 진공용',b=>b.move([3.9,-3.9,-7],b=>rapM(b,17,{A:100,v:1})),pS(b=>gp(b,-.55,b=>raptS(b,VC3[0][0],0,.05,{a:180,v:1}))));
+
+put(4,'후방 돔',pS(b=>gp(b,-.5,b=>aftD(b))));
+put(5,'우주선 탱크 몸체',pS(b=>{barrel(b,0,SZ.fwd+1.26,RB,{str:SSTR,band:SB});}));
+put(5,'우주선 공통 돔',pS(b=>gp(b,.6,b=>domeB(b,SZ.common,-SCOM))));
+put(5,'우주선 전방 돔',pS(b=>gp(b,1,b=>domeB(b,SZ.fwd,SFWD))));
+put(5,'메탄 하강관',pS(b=>gp(b,.3,b=>downC(b))));
+put(5,'진공 이중 배관',pS(b=>headP(b)));
+put(6,'화물칸 벽',pS(b=>barrel(b,SZ.fwd+1.26,SZ.nose,RB,{str:120})));
+put(6,'위성 배출기',pS(b=>gp(b,1.1,b=>pezF(b))));
+put(6,'스타링크 위성',pS(b=>gp(b,1.2,b=>satS(b))));
+put(7,'노즈콘 외피',pS(b=>{gp(b,-1,b=>{noseS(b,SZ.nose,ST,{arc:BK,n:44,k:7});gp(b,.03,b=>headCone(b,{arc:BK}));});gp(b,2,b=>{noseS(b,SZ.nose,ST,{arc:FR,nocut:1,n:44});noseS(b,SZ.nose,ST,{arc:EDGE});});}));
+put(7,'고압 용기',pS(b=>gp(b,1.45,b=>copvN(b))));
+put(7,'메탄 헤더 탱크',pS(b=>gp(b,1.5,b=>headM(b))));
+put(7,'산소 헤더 탱크',pS(b=>gp(b,1.6,b=>headO(b))));
+put(8,'열차폐 타일',pS(b=>{gp(b,2.9,b=>{heat(b,.1,46,45,135,{ex:27,c:'#2d3035',off:.03});});gp(b,3,b=>{heat(b,.1,SZ.tip,45,135);heat(b,.1,SZ.tip,-45,-20);});gp(b,3.05,b=>{for(const[z0,z1]of SB)for(const[A0,A1]of[[45,135],[-45,-20]])heat(b,(z0+z1)/2-(z0===22.05?.35:.5),(z0+z1)/2+(z0===22.05?.35:.5),A0,A1,{c:'#4d5259',off:.08});});gp(b,3.1,b=>b.hatch(hexL(b,.4,SZ.tip-.6,45,135,.2525),.28,.5,'#6c737b'));}));
+put(8,'후방 플랩',pS(b=>{gp(b,-4,b=>{aeroC(b,-90);flap(b,-90,AFT,.4);});gp(b,4,b=>{aeroC(b,90);flap(b,90,AFT,.4);lugs(b,90,LUGA);});}));
+put(8,'전방 플랩',pS(b=>{gp(b,-4,b=>{fwdC(b,-112);flap(b,-112,FWDF(),.3);});gp(b,4,b=>{fwdC(b,112);flap(b,112,FWDF(),.3);lugs(b,112,LUGF());});}));
+const rnd=(x,y)=>{for(const[p,q]of[[22,9],[16,16],[9,22]])ground(x-p,x+p,y-q,y+q,0);};rnd(-DX,DX);rnd(DX,-DX);for(const[p,q]of[[11,4.5],[8,8],[4.5,11]])ground(-p-3,p-3,-q-5,q-5,-6);
+/* ── 쌓은 전체 모습 ── 본 그림의 절반 크기. 두 단 사이의 빈자리에 두고, 누르면 발사대에 쌓은 상세도가 열린다 */
+{const k=.5,z0=-6,t=P(0,0,z0+124.4*U*k);aside({name:'두 단을 쌓은 모습',spec:'실제 높이 124m. 누르면 발사대에 쌓은 그림이 열립니다.',part:'상부 고리',d:'stack',ex:[0,-76],text:[[t[0],t[1]-6.5,'쌓은 높이'],[t[0],t[1]-6.5,'124m','s'],[t[0],t[1]-6.5,'그림은 절반','s']]},b=>b.move([0,0,z0],b=>b.grow(k,[0,0,0],b=>{boostX(b,{R:35,mini:1});gp(b,12,b=>b.move([0,0,BZ.top*U],b=>shipX(b,{R:35,tile:0,mini:1})));})));}
+/* ══ 상세도 ══ */
+/* 번호 점을 앞면의 가로 u, 높이 h 만큼 옮긴다(tune.cjs 가 적어 준 값) */
+const nud=(p,u,h)=>[p[0]+u*Math.cos(Math.PI/6),p[1]+u/2-h];
+/* 번호 점을 화면의 가로 x, 세로 y 만큼 옮긴다. 가려진 자리를 피할 때 쓴다 */
+const mv=(p,x,y)=>[p[0]+x,p[1]+y];
+/* 바닥 그림자를 물건의 크기에 맞춘다. 네모 그림자는 틀을 먹어 그림이 작아진다 */
+const sdw=(A,x,y,z,r)=>{A.zmin=null;A.disk(x+.08*r,y+.1*r,z,r*1.04,'rgba(0,0,0,.22)',false,{stroke:'none',filter:'url(#blur)'});};
+/* 움직임: 회색. 짙은 부품 위를 지나므로 흰 테두리를 먼저 깐다 */
+const mvP=(A,q,w)=>{const n=q.length,a=q[n-2],b=q[n-1],t=Math.atan2(b[1]-a[1],b[0]-a[0]),r=Math.max(6,3.06*w),e=(d,k)=>[b[0]-k*Math.cos(t+d),b[1]-k*Math.sin(t+d)],s=q.slice(0,-1).concat([e(0,r*.7)]),o={stroke:'#fff','stroke-linecap':'round','stroke-linejoin':'round',style:'vector-effect:none'};A.poly(s.concat(s.slice(1,-1).reverse()),'none',{...o,fill:'none','stroke-width':w*.9+2.6});A.poly([b,e(-.48,r),e(.48,r)],'#fff',{...o,'stroke-width':2.6});arrowP(A,q,'#565b62',w);};
+const HOT='#e0341b',LOX='#4f86c4',CH4='#8a63c9',GASC='#d9822b',MD='#565b62',MD2='#474c53',MB='#c9ced3';
+/* ── 랩터 3 ── 회사 회전 영상에서 잰 자리(research-engine.md 1~4절). 단위 m, k = 1m 의 칸 수.
+   A 는 메탄 펌프가 놓이는 각도. 조사표의 φ(위에서 보아 반시계)는 이 그림에서 A-φ 다(화면의 각도는 시계 방향으로 커진다) */
+const BELL=ip([[0,.65],[.027,.6485],[.116,.6375],[.205,.624],[.294,.6085],[.383,.5905],[.472,.5685],[.561,.546],[.65,.5195],[.739,.4905],[.828,.4585],[.917,.425],[1.006,.387],[1.085,.35],[1.185,.31],[1.365,.205]]);
+const VBEL=ip([[0,1.142],[.194,1.1325],[.401,1.1065],[.608,1.078],[.815,1.0415],[1.022,.999],[1.229,.95],[1.436,.893],[1.643,.831],[1.954,.713],[2.057,.669],[2.161,.6225],[2.265,.5745],[2.368,.523],[2.472,.4685],[2.585,.35+.02],[2.685,.31],[2.865,.205]]);
+/* 목 위쪽의 겉과 속(해면용 높이). 속은 공개된 랩터 1 의 목 모양에 안지름 234mm 를 맞춘 대표 배치 */
+const HEAD=[[1.365,.205],[1.43,.17],[1.48,.143],[1.525,.134],[1.575,.15],[1.6,.165],[1.69,.205],[1.74,.215],[1.885,.22]],HIN=[[1.885,.168],[1.72,.168],[1.63,.143],[1.57,.122],[1.525,.117],[1.49,.12],[1.43,.15],[1.36,.186]];
+const bellO=v=>v?range(17,i=>{const z=i*2.865/16;return[z,VBEL(z)];}):range(12,i=>{const z=i*1.3/11;return[z,BELL(z)];}),bellI=v=>bellO(v).map(([z,r])=>[z,r-.022]).reverse();
+const torus=(b,z,R,r,k,c,o={})=>b.rev('z',0,0,range(8,i=>[(z+r*Math.sin(i*45*RD))*k,(R+r*Math.cos(i*45*RD))*k]),c,{n:o.n||44,smooth:60,gl:.35,arc:o.arc,cut:o.cutc||'#9ea5ac'});
+/* 두 기둥을 묶는 땅콩 모양 판: x 가 메탄 쪽 */
+const NUT=[[-.285,-.13],[-.21,-.27],[0,-.34],[.16,-.315],[.29,-.285],[.42,-.30],[.56,-.27],[.67,-.17],[.705,-.06]],nutP=NUT.concat(NUT.slice().reverse().map(([x,y])=>[x,-y]));
+const rap3=(b,k,o={})=>{const nq=v=>Math.max(6,Math.round(v*(o.q||1))),A=o.A==null?120:o.A,v=o.v,H=v?1.5:0,z=t=>(t+H)*k,at=(r,p,t)=>[r*k*cs(A-p),r*k*sn(A-p),z(t)],xy=(x,y,t)=>at(Math.hypot(x,y),Math.atan2(y,x)/RD,t),F=[.5*k*cs(A),.5*k*sn(A)],kw={gl:.35,smooth:32},AR=o.arc;
+ const up=t=>t+H,prof=[...bellO(v),...HEAD.map(([t,r])=>[up(t),r])],inn=[...HIN.map(([t,r])=>[up(t),r]),...bellI(v)];
+ if(!AR){const q=bellO(v).map(([a,r])=>[a*k,Math.max(0,r-.012)*k]);gp(b,-1,b=>b.rev('z',0,0,[[q[0][0],0],...q,[q[q.length-1][0],0]],v?'#5b6067':MD,{n:24,smooth:60}));}
+ b.rev('z',0,0,prof.concat(inn).map(([a,r])=>[a*k,r*k]),v?'#5b6067':MD,{...kw,n:nq(52),arc:AR,cut:'#c9854f',ins:'#6d625a'});
+ if(!v){torus(b,1.157,.346,.044,k,MD2,{arc:AR,n:nq(44)});b.rev('z',0,0,[[1.03*k,.375*k],[1.035*k,.384*k],[1.05*k,.378*k],[1.055*k,.37*k]],MD2,{n:nq(44),arc:AR});}
+ torus(b,H+1.43,.197,.048,k,MD2,{arc:AR,n:nq(36)});torus(b,H+1.82,.243,.043,k,MD2,{arc:AR,n:nq(36)});b.rev('z',0,0,[[z(1.69),.2*k],[z(1.7),.225*k],[z(1.73),.225*k],[z(1.74),.2*k]],'#7c838b',{...kw,n:nq(36),arc:AR});b.rev('z',0,0,[[z(1.86),.2*k],[z(1.86),.25*k],[z(1.885),.25*k],[z(1.885),.2*k]],MB,{...kw,n:nq(36),arc:AR});
+ /* 땅콩 판 */b.turn('z',A,[0,0,0],b=>{b.prism('z',nutP.map(([x,y])=>[x*k,y*k]),z(1.885),z(1.94),'#6b7178',{smooth:16});b.prism('z',nutP.map(([x,y])=>[x*k,y*k]),z(1.945),z(1.997),'#767d85',{smooth:16});});
+ /* 산소 기둥 */b.rev('z',0,0,[[2.0,0],[2.0,.256],[2.075,.25],[2.078,.215],[2.155,.21],[2.16,.17],[2.2,.182],[2.235,.168],[2.275,.184],[2.31,.168],[2.35,.186],[2.385,.175],[2.4,.2],[2.5,.215],[2.56,.23],[2.56,0]].map(([a,r])=>[z(a),r*k]),MB,{...kw,n:nq(34),arc:AR,cf:i=>i<5?MB:'#5f656c'});
+ for(let i=0;i<9;i++){const p=-10+i*40;b.turn('z',A-p,[0,0,0],b=>{b.cyl('x',0,z(2.44),.18*k,.25*k,.043*k,'#7c838b',{n:nq(14)});b.cyl('x',0,z(2.44),.25*k,.265*k,.047*k,'#a9afb5',{n:nq(14)});});}
+ b.prism('z',range(18,i=>{const a=i*20,r=[.255,.235,.25,.225][i%4];return[r*k*cs(a),r*k*sn(a)];}),z(2.565),z(2.592),'#d5d9dd');b.pins('z',range(20,i=>[.185*k*cs(i*18+6),.185*k*sn(i*18+6)]),z(2.592),z(2.675),.0095*k,'#c3c8cd');
+ b.cyl('z',0,0,z(2.592),z(2.745),.135*k,'#5a6068',{n:nq(26)});b.cyl('z',0,0,z(2.745),z(2.838),.121*k,'#d9dde0',{n:nq(26)});b.cyl('z',0,0,z(2.838),z(2.905),.109*k,'#7c838b',{n:nq(26),t:'#2b2d31'});
+ for(const p of[135,225])b.turn('z',A-p,[0,0,0],b=>{for(const g of[-1,1])b.prism('y',[[.19*k,z(2.03)],[.225*k,z(2.06)],[.235*k,z(2.112)],[.215*k,z(2.15)],[.19*k,z(2.15)]],(g*.022-.008)*k,(g*.022+.008)*k,'#d5d9dd');});
+ /* 메탄 기둥: 위가 펌프, 판 아래가 예연소기 */
+ b.move([F[0],F[1],0],b=>{b.rev('z',0,0,[[1.997,0],[1.997,.163],[2.03,.163],[2.04,.185],[2.12,.195],[2.2,.185],[2.21,.175],[2.27,.19],[2.3,.185],[2.31,.1],[2.31,0]].map(([a,r])=>[z(a),r*k]),MD,{...kw,n:nq(30)});b.cyl('z',0,0,z(2.31),z(2.405),.0835*k,'#d5d9dd',{n:nq(20)});
+  b.rev('z',0,0,[[1.885,0],[1.885,.112],[1.85,.125],[1.815,.108],[1.78,.122],[1.74,.106],[1.67,.112],[1.61,.129],[1.56,.112],[1.5,.103],[1.5,0]].map(([a,r])=>[z(a),r*k]),MD,{...kw,n:nq(26)});});
+ b.cyl; /* 내보내는 목과 메탄 큰 관 */
+ b.pipe([xy(.52,-.2,2.105),xy(.559,-.364,2.105)],.105*k,'#50555c',{n:nq(18)});
+ b.pipe([xy(.553,-.345,2.105),xy(.47,-.5,2.09),xy(.274,-.573,2.0),xy(.145,-.564,1.65),xy(.1,-.5,1.47),xy(.045,-.26,1.43)],.0475*k,'#4e535a',{R:.11*k,n:nq(14)});
+ /* 굽은 큰 관: 위쪽 고리에서 예연소기 바닥으로 */
+ b.pipe([[F[0],F[1],z(1.52)],[F[0],F[1],z(1.33)],xy(.378,.25,1.33),xy(.238,.377,1.39),xy(.08,.465,1.5),xy(.006,.445,1.65),xy(-.04,.3,1.81)],.056*k,MD,{R:.13*k,n:nq(14)});
+ if(!v)b.pipe([xy(-.146,.361,1.157),xy(-.15,.45,1.24),xy(-.06,.47,1.42),xy(.05,.46,1.53)],.031*k,'#4e535a',{R:.06*k,n:nq(10)});
+ /* 덮개 상자 둘 */
+ for(const[p,r,L,w,z0,z1]of[[45,.41,.24,.27,1.945,2.245],[-51,.36,.25,.37,1.975,2.34]])b.turn('z',A-p,[0,0,0],b=>{b.rbox((r-L/2)*k,(r+L/2)*k,-w/2*k,w/2*k,z(z0),z(z1),.05*k,'#4b5057');const m=z((z0+z1)/2+.01);b.dots('x',(r+L/2)*k+.05,range(6,i=>[(-w/2+.05+i*(w-.1)/5)*k,m]),.013*k,'#9aa1a8');b.dots('y',w/2*k+.05,range(5,i=>[(r-L/2+.05+i*(L-.1)/4)*k,m]),.013*k,'#9aa1a8');});
+ /* 가는 관 둘: 예연소기마다 상대편 추진제를 조금씩 */
+ b.wire([at(.255,-50,2.44),at(.34,-50,2.42),at(.36,-51,2.32)],.033*k,'#a9afb5',{R:.04*k});b.wire([at(.36,45,2.24),at(.36,45,2.42),at(.22,45,2.51)],.034*k,'#a9afb5',{R:.05*k});b.wire([at(.39,-23.5,1.2),at(.42,20,1.5),at(.41,45,1.95)],.034*k,'#4e535a',{R:.06*k});
+ /* 진공용: 이음 고리, 옆 배관 둘 */
+ if(v){torus(b,1.786,.775,.05,k,MD2,{arc:AR,n:nq(48)});b.move([150,150,150],b=>b.rev('z',0,0,[[.3*k,1.11*k],[.3*k,1.18*k],[.35*k,1.177*k],[.35*k,1.1*k]],'#8b9299',{n:nq(80),smooth:30,arc:[-45,135],nocut:1}));
+  const q=(r,p,t)=>[r*k*cs(A-p),r*k*sn(A-p),t*k];b.wire([q(.82,-90,1.79),q(.95,-90,1.74),q(1.08,-90,1.1),q(1.12,-90,.8)],.072*k,'#a9afb5',{R:.08*k});b.wire([q(1.12,-90,.8),q(1.19,-90,.3)],.038*k,'#a9afb5');
+  b.move([150,150,150],b=>{b.wire([q(1.2,90,.02),q(1.19,90,.3),q(1.12,90,.8)],.045*k,'#a9afb5');b.wire([q(1.12,90,.8),q(.98,90,1.6),q(1.01,90,2.0),q(.958,90,2.16),q(.556,90,2.536),q(.4,88,2.8)],.072*k,'#a9afb5',{R:.1*k});});}
+};
+/* 진공용 은색 연장 노즐: 가로로 감은 관과 세로 띠 */
+const vacSk=(b,k,a0,a1)=>{b.rev('z',0,0,range(12,i=>{const z=i*1.71/11;return[z*k,(VBEL(z)+.006)*k];}).concat([[1.71*k,(VBEL(1.71)-.01)*k],[0,1.12*k]]),'#c3c8cd',{n:48,smooth:40,gl:.55,arc:[a0,a1],nocut:1});b.move([60,60,60],b=>{const L=[],S=[];for(let z=.03;z<1.7;z+=.036)L.push(range(Math.round((a1-a0)/5)+1,i=>{const a=a0+i*5,r=VBEL(z)+.01;return[r*k*cs(a),r*k*sn(a),z*k];}));for(let a=a0+2.5;a<a1;a+=5)S.push(range(9,i=>{const z=i*1.71/8,r=VBEL(z)+.012;return[r*k*cs(a),r*k*sn(a),z*k];}));b.hatch(L,.35,.5,'#4d545c');b.hatch(S,.9,.5,'#6d747c');});};
+/* ── 랩터 3 겉모습 ── 1m = 74칸 */
+detail('rap',A=>{const k=74,H=[A.W/2-6,A.D/2+2,0],B=95;sdw(A,H[0],H[1],-1,.66*k);A.body(b=>b.move(H,b=>rap3(b,k,{A:B,q:.8})));
+ const M=(r,p,z)=>A.Q(H[0]+r*k*cs(B-p),H[1]+r*k*sn(B-p),z*k),X=(x,y,z)=>M(Math.hypot(x,y),Math.atan2(y,x)/RD,z);
+ A.call(M(.12,B-45,2.79),'산소 입구','탱크의 산소가 곧장 들어오는 관');A.call(mv(M(.225,B-45,2.53),9,9),'산소 펌프','연소실 바로 위에 곧게 세운 기둥');A.call(mv(M(.66,B-60+22,2.12),-42.4,-14),'메탄 펌프','50cm 옆에 나란히 세운 둘째 기둥');A.call(mv(M(.31,B-30,1.94),12.5,-1),'가스 연결판','두 기둥을 묶고 뜨거운 가스를 넘김');A.call(mv(X(.27,-.62,1.98),-1.6,8.3),'메탄 주배관','차가운 메탄을 먼저 노즐 목으로 보냄');A.call(mv(X(.10,.53,1.52),.5,-17),'메탄 회수관','벽을 식힌 메탄을 예연소기(작은 연소실)로 보냄');A.call(M(.5+.0,B-45,.62),'노즐','끝 지름 1.3m. 벽 속으로 메탄이 돎');});
+/* ── 해면용과 진공용 ── 1m = 50칸 */
+detail('vac',A=>{const k=50,P=[A.W-1.24*k,1.24*k],S=[.74*k,A.D-.74*k];sdw(A,P[0],P[1],-1,1.18*k);sdw(A,S[0],S[1],-1,.66*k);A.body(b=>{b.move([P[0],P[1],0],b=>{rap3(b,k,{A:95,v:1,q:.55});b.move([90,90,90],b=>vacSk(b,k,-45,135));});b.move([S[0],S[1],0],b=>rap3(b,k,{A:95,q:.55}));});
+ const M=(P,r,a,z)=>A.Q(P[0]+r*k*cs(a),P[1]+r*k*sn(a),z*k);
+ A.call(M(P,.28,20,3.45),'같은 상부','목 위쪽은 두 엔진이 똑같음');A.call(M(P,.72,45,2.0),'검은 노즐','메탄이 벽 속을 돌며 식힘');A.call(M(P,1.08,45,.9),'은색 연장 노즐','관을 감은 벽. 소재(강철)는 앞 세대 값');A.call(M(S,.55,45,.6),'해면용 노즐','끝 지름 1.3m. 공기에 눌려 더 못 넓힘');A.call(M(S,.25,60,1.82),'해면용 랩터','높이 2.9m, 추력 250tf');});
+/* ── 엔진 속: 두 기둥의 축을 지나는 면으로 자른 모습 ── 1m = 104칸. 노즐 아래쪽은 생략 */
+detail('cyc',A=>{const k=104,X0=.42*k+8,Y=A.D-24,zb=1.0;sdw(A,X0+.24*k,Y,-2,.5*k);const z=t=>(t-zb)*k,HF=[180,360],F=.5*k;
+ const half=(b,x,L,c,o={})=>b.rev('z',x,0,L.map(([a,r])=>[z(a),r*k]),c,{arc:HF,n:56,smooth:30,gl:.3,cut:'#dfe3e6',ins:'#8b9299',...o});
+ const shell=(b,x,O,I,c,o)=>half(b,x,[...O,...I.slice().reverse()],c,o);
+ const imp=(b,x,t,r,h,c)=>{b.rev('z',x,0,[[z(t),.03*k],[z(t),r*k],[z(t+.012),r*k],[z(t+h*.45),r*.55*k],[z(t+h),r*.4*k],[z(t+h),.03*k]],c,{n:30,smooth:40,gl:.4});for(let i=0;i<9;i++){const a=i*40+10;b.wire([[x+r*.42*k*cs(a),r*.42*k*sn(a),z(t+h*.98)],[x+r*.62*k*cs(a+14),r*.62*k*sn(a+14),z(t+h*.45)],[x+r*.98*k*cs(a+34),r*.98*k*sn(a+34),z(t+.016)]],1.1,'#6d747c');}};
+ const turb=(b,x,t,r,c)=>{b.cyl('z',x,0,z(t),z(t+.045),r*.72*k,'#a9afb5',{n:28});for(let i=0;i<26;i++){const a=i*360/26;b.wire([[x+r*.72*k*cs(a),r*.72*k*sn(a),z(t+.004)],[x+r*k*cs(a+5),r*k*sn(a+5),z(t+.041)]],1.7,c);}};
+ A.body(b=>b.move([X0,Y,0],b=>{
+  /* 연소실과 노즐 */
+  const O=[[zb,BELL(zb)],[1.085,.35],[1.185,.31],[1.3,.245],...HEAD],I=[[zb,BELL(zb)-.022],[1.085,.328],[1.185,.288],[1.3,.222],...HIN.slice().reverse()];shell(b,0,O,I,MD,{cut:'#c9854f',ins:'#7b6552'});
+  for(const[t,R,r]of[[1.157,.346,.044],[1.43,.197,.048],[1.82,.243,.043]]){half(b,0,range(10,i=>[t+r*Math.sin(i*36*RD),R+r*Math.cos(i*36*RD)]),MD2,{cut:'#8f969d'});}
+  /* 냉각 홈: 자른 면의 벽 속 */
+  /* 땅콩 판: 가운데가 빈 통로 */
+  const P=nutP.filter(([x,y])=>y<=0).map(([x,y])=>[x*k,y*k]);b.prism('z',[[.705*k,0],[-.285*k,0],...P],z(1.885),z(1.905),'#8b7d6c',{smooth:12,t:'#c98a5a'});b.prism('z',[[.705*k,0],[-.285*k,0],...P],z(1.977),z(1.997),'#8b7d6c',{smooth:12});b.box(-.285*k,-.2*k,-.24*k,0,z(1.905),z(1.977),'#9a8b78');b.box(.62*k,.7*k,-.2*k,0,z(1.905),z(1.977),'#9a8b78');
+  /* 산소 기둥 */
+  shell(b,0,[[2.0,.256],[2.075,.25],[2.078,.215],[2.155,.21],[2.16,.17],[2.2,.182],[2.235,.168],[2.275,.184],[2.31,.168],[2.35,.186],[2.385,.175],[2.4,.2],[2.5,.215],[2.56,.23],[2.6,.23],[2.6,.135],[2.745,.135],[2.745,.121],[2.838,.121],[2.838,.109],[2.905,.109]],[[2.0,.19],[2.06,.17],[2.155,.15],[2.2,.14],[2.38,.14],[2.4,.165],[2.545,.165],[2.56,.1],[2.905,.092]],'#8f969d');
+  b.cyl('z',0,0,z(2.03),z(2.84),.026*k,'#eef1f3',{n:14});
+  /* 유도날 하나, 임펠러 둘 */for(let i=0;i<3;i++)b.wire(range(12,j=>{const a=i*120+j*22,t=2.68+j*.011;return[.082*k*cs(a),.082*k*sn(a),z(t)];}),1.6,'#4f86c4');b.cyl('z',0,0,z(2.67),z(2.82),.045*k,'#c3c8cd',{n:16,r1:.03*k});imp(b,0,2.5,.155,.07,'#b7c9de');imp(b,0,2.41,.155,.07,'#b7c9de');
+  /* 고리꼴 예연소기와 터빈 */half(b,0,[[2.2,.075],[2.38,.075],[2.38,.1],[2.2,.1]],'#c9854f',{ins:'#c9854f',cut:'#e8c3a0'});turb(b,0,2.1,.145,'#c98a5a');
+  /* 분사기 판 */b.rev('z',0,0,[[z(1.885),0],[z(1.885),.168*k],[z(1.9),.168*k],[z(1.9),0]],'#c3c8cd',{arc:HF,n:40});for(let i=0;i<9;i++)b.cyl('z',(-.14+i*.035)*k,-.02*k,z(1.845),z(1.93),.008*k,'#d5d9dd',{n:8});
+  /* 메탄 기둥 */
+  b.move([F,0,0],b=>{shell(b,0,[[1.997,.163],[2.03,.163],[2.04,.185],[2.12,.195],[2.2,.185],[2.21,.175],[2.27,.19],[2.3,.185],[2.31,.0835],[2.405,.0835]],[[1.997,.12],[2.03,.12],[2.04,.155],[2.2,.155],[2.27,.15],[2.29,.07],[2.405,.07]],MD,{});b.cyl('z',0,0,z(1.99),z(2.36),.024*k,'#eef1f3',{n:14});imp(b,0,2.17,.145,.075,'#cbbfe2');imp(b,0,2.06,.145,.075,'#cbbfe2');turb(b,0,1.93,.115,'#c98a5a');
+   shell(b,0,[[1.36,.1],[1.5,.103],[1.56,.112],[1.61,.129],[1.67,.112],[1.74,.106],[1.78,.122],[1.815,.108],[1.85,.125],[1.885,.112]],[[1.36,.075],[1.5,.075],[1.61,.09],[1.74,.085],[1.885,.088]],MD,{cut:'#c9854f',ins:'#7b6552'});});
+  /* 되돌아오는 굽은 관 */b.pipe([[F,0,z(1.42)],[F,-.0*k,z(1.3)],[.378*k,-.16*k,z(1.3)],[.2*k,-.36*k,z(1.42)],[.02*k,-.4*k,z(1.62)],[0,-.29*k,z(1.8)]],.056*k,MD,{R:.1*k,n:14});}));
+ const M=(x,t,y=0)=>A.Q(X0+x*k,Y+y*k+.5,z(t));
+ arrowP(A,[M(0,3.03),M(0,2.9),M(0,2.76)],LOX,3);arrowP(A,[M(-.105,2.36),M(-.105,2.22)],GASC,2.6);arrowP(A,[M(-.1,2.07),M(-.1,1.95)],GASC,2.6);arrowP(A,[M(.5,2.5),M(.5,2.38)],CH4,3);arrowP(A,[M(.44,1.48),M(.44,1.66),M(.44,1.82)],GASC,2.6);arrowP(A,[M(.4,1.94),M(.27,1.94),M(.15,1.94)],GASC,2.6);arrowP(A,[M(0,1.8),M(0,1.55),M(0,1.12)],HOT,3.6);
+ A.call(M(0,2.52,.155),'산소 펌프','날개바퀴 둘이 산소를 눌러 보냄');A.call(M(.088,2.27),'산소 예연소기','메탄을 조금 태워 펌프 돌릴 가스를 만듦');A.call(M(-.1,2.13,.05),'산소 터빈','예연소기의 가스로 돌며 위 펌프를 돌림');A.call(M(.6,2.15,.05),'메탄 펌프','노즐 벽을 돌고 와도 남게 세게 누름');A.call(M(.57,1.62),'메탄 예연소기','산소를 조금 넣어 펌프 돌릴 가스를 만듦');A.call(M(.3,1.94),'가스 통로','메탄 가스가 연결판 속을 건너감');A.call(M(.1,1.895),'분사기','두 가스를 소용돌이로 섞어 뿜음');A.call(M(-.1,1.74),'연소실','약 325기압에서 마저 탐 (계산)');});
+/* ── 연소실과 노즐의 냉각 ── 1m = 84칸. 앞쪽 4분의 1을 잘랐다. 벽 두께만 2.4배로 키웠다 */
+detail('noz',A=>{const k=84,H=[62,A.D-62,0],AR=[90,360];A.zmin=-2;const IX=146,IY=30;const P=[...range(12,i=>{const z=i*1.3/11;return[z,BELL(z)];}),...HEAD.map(([z,r])=>[z,r])],off=d=>P.map(([z,r])=>[z*k,(r-d)*k]),ly=(b,d0,d1,c,o)=>b.rev('z',0,0,[...off(d0),...off(d1).reverse()],c,{arc:AR,n:44,smooth:30,gl:.3,...o});
+ A.body(b=>{b.move(H,b=>{ly(b,0,.019,'#565b62',{cut:'#8f969d',ins:'#565b62'});ly(b,.0195,.036,'#b9a6dc',{cut:'#b9a6dc',ins:'#b9a6dc'});ly(b,.0365,.055,'#c9854f',{cut:'#d9955c',ins:'#8b6a50'});
+   torus(b,1.157,.375,.05,k,MD2,{arc:AR,n:32,cutc:'#b9a6dc'});torus(b,1.43,.2,.05,k,MD2,{arc:AR,n:32,cutc:'#b9a6dc'});torus(b,1.82,.255,.048,k,MD2,{arc:AR,n:32,cutc:'#b9a6dc'});
+   b.rev('z',0,0,[[1.885*k,0],[1.885*k,.26*k],[1.94*k,.26*k],[1.94*k,0]],'#6b7178',{arc:AR,n:50,cut:'#a9afb5'});
+   const p=(r,a,z)=>[r*k*cs(a),r*k*sn(a),z*k];b.wire([p(.235,150,1.43),p(.42,150,1.43),p(.47,150,1.52),p(.47,150,1.98)],.095*k,'#4e535a',{R:.08*k});b.wire([p(.29,300,1.82),p(.46,300,1.74),p(.47,300,1.5),p(.62,300,1.4)],.11*k,MD,{R:.1*k});b.wire([p(.39,300,1.16),p(.47,300,1.24),p(.47,300,1.5)],.062*k,MD2,{R:.06*k});});
+  /* 목의 벽을 크게: 1cm = 17칸 */b.move([IX,IY,0],b=>{const L=[[0,12,'#d9955c'],[25,34,'#8f969d']],w=62,h=66;b.box(0,w,0,9,0,h,'#d9955c',{t:'#e8b184'});b.box(0,w,23,32,0,h,'#7c838b',{t:'#c3c8cd'});for(let i=0;i<=5;i++)b.box(i*11.6,i*11.6+4,9,23,0,h,'#d9955c',{t:'#e8b184'});for(let i=0;i<5;i++)b.box(i*11.6+4,i*11.6+11.6,9.5,22.5,0,h-2,'#b9a6dc',{t:'#c9b9e6'});});});
+ const Q=(r,a,z)=>A.Q(H[0]+r*k*cs(a),H[1]+r*k*sn(a),z*k),w=(z,d=.028)=>(z<1.3?BELL(z):ip(HEAD)(z))-d;
+ arrowP(A,[1.38,1.2,1.0,.7,.4,.12].map(z=>Q(w(z),90,z)),CH4,2.6);arrowP(A,[.1,.4,.7,1.0,1.12].map(z=>Q(w(z),0,z)),CH4,2.6);for(const a of[90,0])arrowP(A,[1.48,1.6,1.7,1.79].map(z=>Q(w(z),a,z)),CH4,2.2);arrowP(A,[Q(0,0,1.75),Q(0,0,1.5),Q(0,0,.55)],HOT,4);for(const x of[7.8,30.6,53.8])arrowP(A,[A.Q(IX+x,IY+16,80),A.Q(IX+x,IY+16,62)],CH4,2);
+ A.call(Q(.235,152,1.45),'목 집합관','찬 메탄이 가장 먼저 닿는 자리');A.call(Q(w(1.53),90,1.53),'목','가장 뜨거운 곳. 안지름 23cm (계산)');A.call(Q(w(.55),90,.55),'노즐 벽','메탄이 끝까지 내려갔다 돌아옴');A.call(Q(.36,60-90,1.157),'하부 집합관','노즐을 식힌 메탄을 모음');A.call(mv(Q(.29,172,1.8),-2.4,6.4),'상부 집합관','연소실을 식힌 메탄을 모음');A.call(A.Q(IX+30.6,IY+14,64),'냉각 홈','벽 속의 세로 길 (대표 배치)');A.call(A.Q(IX+20,IY+4,66),'구리 내벽','열을 빨리 메탄으로 넘김 (대표 배치)');});
+/* ── 분사기 ── 치수는 공개되지 않아 꼴만 따랐다 */
+detail('inj',A=>{const R=11,r=7.4,pit=33,Y=A.D-30,z0=26,z1=34,z2=104,z3=112;A.zmin=-4;const cen=[];for(let j=0;j<3;j++)for(let i=0;i<5;i++)cen.push([24+i*pit+(j%2?pit/2:0),Y-j*pit*.87]);const ok=cen.filter(([x])=>x<A.W-14);
+ A.body(b=>{/* 연소실 쪽 판과 위쪽 판: 앞을 잘라 관을 보인다 */const hole=(h,F)=>F.map(([x,y])=>range(18,i=>[x+h*cs(i*20),y+h*sn(i*20)])),bk=ok.filter(([,y])=>y<Y-1);
+  const half=range(0),pl=(za,zb,h,c,t)=>{const P=[[4,4],[A.W-4,4],[A.W-4,Y]];const f=ok.filter(([,y])=>y>=Y-1).sort((p,q)=>q[0]-p[0]);for(const[x]of f)P.push(...range(11,i=>[x+h*cs(-i*18),Y+h*sn(-i*18)]));P.push([4,Y]);b.prism('z',P,za,zb,c,{t,holes:hole(h,bk),smooth:20});};
+  pl(z0,z1,r+.4,'#a9afb5','#c3c8cd');pl(z2,z3,r+.4,'#8b9299','#a9afb5');
+  for(const[x,y]of ok){const cut=y>=Y-1;b.rev('z',x,y,[[z0,r],[z3+6,r],[z3+6,R],[z1,R],[z1,r+.6],[z0,r+.6]],'#c3c8cd',{n:36,arc:cut?[180,360]:undefined,cut:'#eef1f3',ins:'#8b9299',smooth:30,gl:.5});for(const z of[50,62,74])for(let i=0;i<6;i++){const a=i*60+z*2;if(cut&&sn(a)>.1)continue;if(cs(a-45)<-.1)continue;b.wire([[x+R*cs(a),y+R*sn(a),z],[x+(R+.25)*cs(a+9),y+(R+.25)*sn(a+9),z-1.2]],3,'#3b4046');}
+   if(cut)for(const z of[50,62,74])b.dots('y',Y-R*.2,[[x-r*.7,z],[x+r*.72,z-2]],2.6,'#3b4046');}});
+ const F=ok.filter(([,y])=>y>=Y-1);for(const[x]of F){arrowP(A,[A.Q(x,Y,z3+30),A.Q(x,Y,z3+2),A.Q(x,Y,86)],LOX,2.8);arrowP(A,[A.Q(x,Y,24),A.Q(x+2,Y,10),A.Q(x,Y,-2)],HOT,3);}
+ for(const[x]of F.slice(0,3))arrowP(A,[A.Q(x+pit*.5+2,Y+2,67),A.Q(x+R*.9,Y+2,63),A.Q(x+r*.1,Y+2,59)],CH4,2.2);
+ for(const[x]of F)arrowP(A,range(15,i=>A.Q(x+r*.8*cs(i*40),Y+r*.25*sn(i*40),58-i*2.1)),CH4,1.6);
+ A.call(A.Q(F[0][0],Y,z3+16),'산소 가스','산소 예연소기를 지난 뜨거운 가스');A.call(A.Q(F[3][0]+R*.9,Y,90),'분사관','빨대 모양의 관을 촘촘히 세움');A.call(A.Q(F[1][0]+pit*.5+2,Y+2,67),'메탄 가스실','메탄 가스가 관 둘레를 채움');A.call(A.Q(F[2][0]-r*.7,Y-R*.2,74),'경사 분사공','메탄이 돌면서 관 안으로 들어감');A.call(A.Q(F[1][0],Y,8),'혼합 가스','연소실 앞에서 약 90% 섞임 (랩터 2)');A.call(A.Q(A.W-12,Y,30),'분사판','연소실의 천장. 불길을 마주 봄');});
+/* ── 진공용 연장 노즐의 벽 ── 1cm = 8칸 */
+detail('vacn',A=>{const c=8,p=1.75*c,R=p*.47,n=11,Y=26,X0=30,X1=A.W-8,zt=8+n*p;A.zmin=-3;
+ A.body(b=>{/* 가로 관: 뒤는 불길, 앞은 바깥 */for(let i=0;i<n;i++){const z=8+R+i*p;b.tube('x',Y,z,X0,X1,R*.72,R,'#c3c8cd',{n:22,gl:.6});}
+  /* 세로 띠 */for(let i=0;i<4;i++){const x=X0+26+i*42;gp(b,.1,b=>b.box(x,x+7,Y+R-.6,Y+R+1.2,8,zt,'#d5d9dd'));}
+  /* 보강 고리와 세로 배관 */gp(b,.2,b=>b.box(X0,X1,Y+R,Y+R+9,8+p*3-3,8+p*3+3,'#a9afb5'));
+  b.cyl('z',X0-14,Y,4,zt+16,13,'#a9afb5',{n:30,gl:.5});for(let i=0;i<n;i++)b.cyl('x',Y,8+R+i*p,X0-6,X0+1,R*.9,'#b4bac0',{n:14});});
+ for(let i=2;i<n;i+=4){const z=8+R+i*p;arrowP(A,[A.Q(X1-60,Y+R+2,z),A.Q(X1-18,Y+R+2,z)],CH4,2.4);}arrowP(A,[A.Q(X0-14,Y+14,zt+30),A.Q(X0-14,Y+14,zt-6),A.Q(X0-14,Y+14,zt-46)],CH4,3);
+ for(const x of[70,120,170])arrowP(A,[A.Q(x,4,zt+26),A.Q(x,4,zt+4)],HOT,3);
+ A.call(mv(A.Q(X0-14+9,Y+9,40),-5,-50),'분배관','위에서 온 메탄을 관마다 나눔');A.call(A.Q(X0+60,Y+R,8+R+p*6),'냉각관','가로로 약 130줄을 감아 벽을 만듦');A.call(A.Q(X0+26+84+3.5,Y+R+1.2,8+p*8.4),'고정 띠','5도마다 세로로 한 줄. 관을 묶어 줌');A.call(A.Q(X0+44,Y+R+9,8+p*3),'보강 고리','끝이 찌그러지지 않게 둘러 잡음');A.call(A.Q(X1,Y,8+R+p*9),'냉각관 단면','속으로 메탄이 돌며 벽을 식힘');});
+/* ── 엔진 33기의 배열: 뒤집어 놓고 본 모습 ── 1m = 20칸 */
+const nozU=(b,x,y,z0,s,o={})=>{const r=o.r||.65,h=o.h||1.3,pr=o.v?range(8,i=>{const z=1.5+(2.9-1.5)*0+i*0;return[0,0];}):null,q=range(5,i=>{const t=i/4;return[(z0-(1-t)*h)*s,(o.v?VBEL((1-t)*2.7):BELL((1-t)*h))*s];}),inn=q.filter((_,i)=>i%2===0).map(([a,t])=>[a,Math.max(.05,t-.03*s)]).reverse();b.rev('z',x*s,y*s,q.concat(inn),o.c||MD,{n:o.n||20,smooth:50,gl:.35,ins:'#33363b'});b.disc('z',(z0-h*.94)*s,x*s,y*s,.17*s,'#24262a');};
+detail('e33',A=>{const s=20,H=[A.W/2,A.D/2,0],Z=2.9;sdw(A,H[0],H[1],-34,4.6*s);const up=(r,z)=>Z-z;/* 뒤집었으므로 위가 노즐 끝: z → 2.9 - z */
+ A.body(b=>b.move(H,b=>{gp(b,-2,b=>{b.rev('z',0,0,[[(Z-3.9)*s,0],[(Z-3.9)*s,4.5*s],[(Z-3.45)*s,4.5*s],[(Z-3.15)*s,2.6*s],[(Z-2.9)*s,1.0*s],[(Z-2.9)*s,0]],'#a39a86',{n:72,smooth:22});b.rev('z',0,0,[[(Z-4.6)*s,0],[(Z-4.6)*s,4.5*s],[(Z-3.9)*s,4.5*s],[(Z-3.9)*s,0]],'#454a51',{n:72,smooth:22});for(const[z,w]of[[4.14,.16],[4.46,.16]])b.wire(range(31,i=>[4.63*s*cs(-45+i*6),4.63*s*sn(-45+i*6),(Z-z)*s]),w*s,'#8b9299');for(let i=0;i<20;i++){const a=9+18*i;if(vis(a)<-.1)continue;b.turn('z',a,[0,0,0],b=>b.cyl('z',4.48*s,0,(Z-4.0)*s,(Z-3.45)*s,.25*s,'#6b7178',{n:10}));}});
+  gp(b,-1.9,b=>{const dz=r=>(Z-plZ(r))*s+.1;b.lines([1.75,3.4].map(r=>range(73,i=>[r*s*cs(i*5),r*s*sn(i*5),dz(r)])),.9,.5,'#2b2e33');const D=[];for(let r=.5;r<4.4;r+=.42)for(let a=0;a<360;a+=24/r)D.push([r*s*cs(a),r*s*sn(a),dz(r)]);b.hatch(D.map(([x,y,z])=>[[x-.3,y,z],[x+.3,y,z]]),.9,.45,'#5b5444');});
+  const L=[...E20.map(([r,a,z])=>[r,a,z,'#4d5259',0]),...E10.map(([r,a,z],i)=>[r,a,z,'#767d85',0]),...E3.map(([r,a,z])=>[r,a,z,'#a9afb5',0])].map(([r,a,z,c])=>[r*cs(a),r*sn(a),z,c]).sort((p,q)=>p[0]+p[1]-q[0]-q[1]);L.forEach(([x,y,z,c],i)=>gp(b,i*.03,b=>{nozU(b,x,y,Z-z,s,{c,h:1.36});const A0=Math.atan2(-y,-x)/RD,up=(u,w,t0,t1,r,c,n)=>b.cyl('z',u*s,w*s,(Z-z-t1)*s,(Z-z-t0)*s,r*s,c,{n});up(x+.42*cs(A0),y+.42*sn(A0),1.55,2.5,.16,'#6b7178',12);up(x,y,1.34,1.7,.25,'#3f444a',14);up(x,y,1.7,1.86,.33,'#8b9299',14);up(x,y,1.86,2.7,.2,'#3f444a',12);}));}));
+ const q=(e,g,dz)=>{const[r,a,z]=e,x=r*cs(a)+g*cs(45),y=r*sn(a)+g*sn(45);return A.Q(H[0]+x*s,H[1]+y*s,(Z-z-dz)*s);},M=(r,a,z)=>A.Q(H[0]+r*s*cs(a),H[1]+r*s*sn(a),z*s),near=(L,a)=>L.slice().sort((p,q)=>Math.cos((q[1]-a)*RD)-Math.cos((p[1]-a)*RD))[0];
+ const m1=near(E10,95);for(const e of[m1,near(E10,0)])mvP(A,[-14,-7,0,7,14].map(d=>{const[r,a]=e;return M(r+.02,a+d*1.3,Z+.12);}),2.2);
+ A.call(q(near(E20,95),.58,.5),'외곽 20기','고정돼 있어 곧게 밀기만 함');A.call(q(near(E10,30),.58,.4),'중간 10기','노즐을 기울여 방향을 잡음');A.call(q(near(E3,45),.55,.3),'중앙 3기','착륙 끝까지 켜 둠. 16번째 비행은 두 기');A.call(M(3.45,42,(Z-3.3)),'추력판의 타일','엔진 사이 바닥을 금속 타일로 막음');A.call(mv(M(4.75,60,Z-3.75),-4,-3),'스커트 돌출부','외곽 엔진의 머리가 들어앉은 반원 자리');});
+/* ── 산소 탱크의 바닥 ── 1m = 16칸. 앞쪽 벽을 떼고 본다 */
+detail('aft',A=>{const s=16,g=s/U,H=[A.W/2,A.D/2,0],z1=9.6,LA=248;sdw(A,H[0],H[1],-2,4.9*s);A.body(b=>b.move(H,b=>b.grow(g,[0,0,0],b=>{
+  gp(b,-3,b=>{wall(b,BZ.skirt,z1,RB,ST,{arc:BK});gp(b,.05,b=>{for(let a=-46;a>-226;a-=3.6)b.turn('z',a,[0,0,0],b=>b.box((RB-.15)*U,(RB-.06)*U,-.05*U,.05*U,(BZ.skirt+.3)*U,(z1-.05)*U,'#9aa1a8'));});});
+  gp(b,-2.5,b=>engs(b,E20.concat(E10,E3),{n:14}));
+  gp(b,-1,b=>plateB(b,{arc:null}));gp(b,-.9,b=>{b.lines([1.8,3.4].map(r=>range(73,i=>[r*U*cs(i*5),r*U*sn(i*5),plZ(r)*U+.05])),.6,.45);inlet(b,{all:1,n:14});});
+  gp(b,-.7,b=>lotB(b,{a:LA,z1:z1-.1,open:1}));
+  /* 착륙용 탱크에서 안쪽 13기로 가는 산소 관: 중간 10기는 제자리에서 내려가고, 가운데 3기는 중간 엔진 사이로 한 번 더 들어간다 */gp(b,-.5,b=>{const p=(r,a,z)=>[r*U*cs(a),r*U*sn(a),z*U];E10.map(([r,a])=>[a,0]).concat(E3.map(([r,a])=>[a,1])).sort((p,q)=>vis(p[0])-vis(q[0])).forEach(([a,c],i)=>{const d=((a-LA+540)%360)-180,n=Math.max(2,Math.ceil(Math.abs(d)/24)),pts=range(n+1,j=>p(2.62-.25*Math.sin(j/n*Math.PI),LA+d*j/n,3.95+(i%3)*.17));pts[0]=p(3.1,LA+d*.05,4.05+(i%3)*.17);gp(b,i*.003,b=>b.wire([...pts,...(c?[p(2.1,a,3.75),p(1.05,a,3.35)]:[p(2.6,a,3.3)])],.15*U,'#9fb4c9',{R:.25*U}));});});
+  gp(b,1,b=>{b.rev('z',0,0,[[2.95*U,4.5*U],[3.52*U,4.5*U],[3.52*U,4.42*U],[2.95*U,4.42*U]],BLK,{arc:VI1,n:60,nocut:1});for(let i=0;i<20;i++){const a=baz(9+18*i);if(vis(a)>-.05)b.turn('z',a,[0,0,0],b=>b.cyl('z',4.48*U,0,2.95*U,3.5*U,.25*U,'#6b7178',{n:10}));}for(const[z,w]of[[3.06,.12],[3.36,.12]])b.wire(range(31,i=>pz(4.78,-45+i*6,z)),w*U,'#8b9299');});
+  gp(b,0,b=>{feedS(b,{all:1,bel:1});b.rev('z',0,0,[[2.95*U,(TUB-.04)*U],[z1*U,(TUB-.04)*U],[z1*U,TUB*U],[2.95*U,TUB*U]],'#b7bdc3',{n:48,gl:.5,ins:'#8f969d'});gp(b,.05,b=>{for(let z=4.95;z<z1;z+=z<7.6?.36:.61)b.wire(range(31,i=>pz(TUB+.05,-45+i*6,z)),z<7.6?.9:.6,'#8b9299');for(const z of[5.13,5.49,5.85])b.lines(range(21,i=>[pz(TUB+.03,-45+i*9,z-.12),pz(TUB+.03,-45+i*9,z+.12)]),.8,.6,'#4d545c');});});})));
+ const M=(r,a,z)=>A.Q(H[0]+r*s*cs(a),H[1]+r*s*sn(a),z*s);
+ arrowP(A,[M(0,0,12),M(0,0,9.9)],CH4,3);
+ A.call(M(TUB,60,8.4),'메탄 이송관','지름 3m. 41m 위의 메탄을 내려보냄');A.call(M(2.04,baz(9-18*5),4.25),'주름관','차가워져 줄어드는 길이를 받아 줌');A.call(M(3.3,baz(9+18*0),3.68),'메탄 가지관','스무 갈래로 나뉘어 외곽 엔진으로 감');A.call(M(3.75,78,plZ(3.75)),'추력판','33기의 힘을 받고 탱크 바닥을 겸함');A.call(mv(M(LOT.r+.55,LA+8,8.6),-12,12),'착륙용 산소 탱크','옆벽에 묶은 통. 착륙 때만 씀');A.call(M(RB-.1,-60,8.2),'세로 보강재','얇은 벽이 접히지 않게 버팀');A.call(M(4.95,45,1.35),'랩터 3 엔진','판 아래에 바로 매달림');A.call(M(4.84,30,3.36),'후방 배관 고리','시동 가스와 전기를 엔진마다 나눔');});
+/* ── 공통 돔과 이송관의 머리 ── 1m = 15칸 */
+detail('cdm',A=>{const s=15,g=s/U,H=[A.W/2,A.D/2,0],z0=41.6,z1=49.9,zb=BZ.common-DCOM;sdw(A,H[0],H[1],-2,4.5*s);A.body(b=>b.move([H[0],H[1],-z0*s],b=>b.grow(g,[0,0,0],b=>{barrel(b,z0,z1,RB,{str:100});
+  gp(b,.6,b=>domeB(b,BZ.common,-DCOM,{ins:'#d5d9dd',k:8,n:60}));
+  /* 바깥 보강재 띠 */gp(b,2.2,b=>{for(let a=46;a<135;a+=3.6)b.turn('z',a,[0,0,0],b=>b.box((RB-.01)*U,(RB+.07)*U,-.06*U,.06*U,46.6*U,48*U,'#c9ced3'));});
+  /* 이송관: 머리에 주름 두 단 */gp(b,.3,b=>{const P=[[z0,TUB]];for(let i=0;i<=40;i++){const z=zb-1.35+i*.0225*1.0;P.push([z,TUB+(i%2&&!(i>18&&i<22)?.07:0)]);}P.push([zb+.2,TUB]);b.rev('z',0,0,[...P.map(([z,r])=>[z*U,r*U]),[(zb+.2)*U,(TUB-.06)*U],[z0*U,(TUB-.06)*U]],'#b7bdc3',{n:44,gl:.5,arc:[90,360],cut:'#dfe3e6',ins:'#8f969d',smooth:20});});gp(b,.32,b=>{for(let z=z0+.4;z<zb-1.4;z+=.61)b.wire(range(8,i=>pz(TUB+.05,90+i*6.4,z)),1.2,'#8b9299');});
+  /* 와류 방지판 */gp(b,.7,b=>{for(const a of[150,240])b.turn('z',a,[0,0,0],b=>b.box(-.05*U,(TUB-.1)*U,-.035*U,.035*U,(zb+.08)*U,(zb+.75)*U,'#c9ced3'));});
+  /* 가압관이 드는 자리와 원뿔 분사구 */gp(b,2.4,b=>{b.turn('z',112,[0,0,0],b=>{b.cyl('x',0,45.7*U,(RB-.02)*U,(RB+.28)*U,.2*U,'#c3c8cd',{n:18,r1:.3*U});});});})));
+ const M=(r,a,z)=>A.Q(H[0]+r*s*cs(a),H[1]+r*s*sn(a),(z-z0)*s);
+ arrowP(A,[M(2.7,20,48.6),M(1.4,20,46.5),M(.75,30,44.9),M(.6,30,42.4)],CH4,3);
+ A.call(M(RB-.1,-60,49.1),'메탄 탱크','위쪽. 가벼운 메탄을 담음');A.call(M(3.1,-8,46.0),'공통 돔','강판 한 장으로 두 탱크를 나눔');A.call(mv(M(.75,195,zb+.72),11.4,2.5),'와류 방지판','소용돌이로 가스가 딸려 가지 않게 함');A.call(mv(M(TUB+.05,-30,zb-.55),-3.5,12),'상부 주름관','관이 먼저 식어 줄어도 돔을 당기지 않음');A.call(M(TUB,-28,42.3),'메탄 이송관','산소 탱크 한가운데를 41m 내려감');A.call(M(RB-.1,-62,43.2),'산소 탱크','아래쪽. 더 무거운 산소를 담음');A.call(M(RB+.07,82,47.2),'외부 보강 띠','돔을 용접한 자리를 덧대어 버팀');});
+/* ── 측면 덮개의 단면 ── 1m = 78칸 */
+detail('chi',A=>{const k=78,Y=34,H=104,X=A.W/2;A.zmin=-3;const tri=[[-1.0,0],[-.06,.93],[.06,.93],[1.0,0]],P=(d,h)=>tri.map(([x,y])=>[X+x*(1-d)*k,Y+(y*(1-d*1.1)+.0)*k]);
+ const TN=-20,tg=(b,n,f)=>gp(b,n,b=>b.turn('z',TN,[X,Y,0],f));A.body(b=>{/* 탱크 벽과 안쪽 보강재 */tg(b,-2,b=>{b.box(0,A.W,Y-1.4,Y,0,H+16,ST,{t:'#eef1f3'});for(let i=0;i<8;i++){const x=10+i*.283*k;b.prism('z',[[x-6,Y-1.4],[x-3.4,Y-6.4],[x+3.4,Y-6.4],[x+6,Y-1.4],[x+5,Y-1.4],[x+2.8,Y-5.6],[x-2.8,Y-5.6],[x-5,Y-1.4]],0,H+16,'#aab1b8',{smooth:3,t:'#d5d9dd'});}});
+  /* 속: 고압 용기 하나, 전선 다발, 가는 관 */tg(b,-1,b=>{b.rev('z',X-4,Y+.31*k,[[0,.24*k],[H-34,.24*k],[H-22,.2*k],[H-14,.12*k],[H-11,.05*k],[H-11,0]],'#3a3d43',{n:36,smooth:40,gl:.5});b.cyl('z',X-4,Y+.31*k,H-11,H-3,.045*k,'#d5d9dd',{n:14});b.hatch(range(26,i=>range(12,j=>{const a=-50+j*17,z=2+i*2.8+j*.9;return[X-4+.243*k*cs(a),Y+.31*k+.243*k*sn(a),Math.min(z,H-35)];})),.5,.35,'#8b9299');for(const[x,y,r,c]of[[-.55,.12,.05,'#c9ced3'],[-.42,.13,.035,'#c9ced3'],[.42,.14,.06,'#c4763f'],[.56,.11,.045,'#3f444a'],[.66,.09,.035,'#c9a23b']])b.cyl('z',X+x*k,Y+y*k,0,H+8,r*k,c,{n:16});for(const z of[22,H-46])b.prism('z',[[X-.62*k,Y+.02*k],[X-.3*k,Y+.02*k],[X-.3*k,Y+.2*k],[X-.62*k,Y+.2*k]],z,z+2,'#8b9299');});
+  /* 두 면이 만나는 덮개: 위쪽 앞을 잘랐다 */const face=(b,L,z0,z1)=>b.prism('z',L,z0,z1,'#aab0b6',{t:'#eef1f3',smooth:3});const O=P(0),I=P(.035);
+  tg(b,0,b=>{face(b,[O[0],O[1],[X,Y+.93*k],[X,I[1][1]],I[1],I[0]],0,46);face(b,[[X,Y+.93*k],O[2],O[3],I[3],I[2],[X,I[1][1]]],0,46);});
+  tg(b,.1,b=>{const L=[];for(let z=5;z<46;z+=6.5)L.push([[...O[0],z],[...O[1],z],[...O[2],z],[...O[3],z]].map(([x,y,z])=>[x,y+.15,z]));b.lines(L,.9,.45,'#5b636b');});});
+ const M=(x,y,z)=>A.Q(X+(x*cs(TN)-y*sn(TN))*k,Y+(x*sn(TN)+y*cs(TN))*k,z);
+ A.call(M(-.05+.17,.31+.17,H-46),'부스터 고압 용기','시동과 가압에 쓸 가스를 담은 통');A.call(M(.42+.04,.14+.04,H+4),'전선 다발','전자 장치와 배터리를 이음');A.call(M(-.55,.17,H-8),'가스 배관','밸브를 여닫는 질소가 지남');A.call(M(.5,.46,24),'측면 덮개','내려올 때 옆으로 미는 힘도 냄');A.call(mv(M(-1.12,0,H-20),69,20),'탱크 벽','덮개 뒤가 바로 산소 탱크임');});
+/* ── 격자 날개와 축 ── 1m = 25칸 */
+const clipP=(P,C)=>{let o=P;for(let i=0;i<C.length;i++){const a=C[i],c=C[(i+1)%C.length],I=o;o=[];const sd=p=>(c[0]-a[0])*(p[1]-a[1])-(c[1]-a[1])*(p[0]-a[0]);for(let j=0;j<I.length;j++){const p=I[j],q=I[(j+1)%I.length],s=sd(p),t=sd(q);if(s>=0)o.push(p);if(s*t<0){const k=s/(s-t);o.push([p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]);}}if(!o.length)break;}return o;};
+const areaP=P=>Math.abs(P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1];},0)/2);
+/* 큰 날개: 칸막이가 위아래로 뚫려 있고 아래 가장자리가 물결 모양이다 */
+const finBig=(b,k,z0,z1)=>{const P=finPoly().map(([u,v])=>[FIN.r0+u,v]),t=.07,n=P.length,ins=P.map((p,i)=>{const a=P[(i+n-1)%n],c=P[(i+1)%n],e1=[p[0]-a[0],p[1]-a[1]],e2=[c[0]-p[0],c[1]-p[1]],n1=[-e1[1],e1[0]].map(v=>v/Math.hypot(...e1)),n2=[-e2[1],e2[0]].map(v=>v/Math.hypot(...e2)),m=[n1[0]+n2[0],n1[1]+n2[1]],l=2/(m[0]*m[0]+m[1]*m[1])*t;return[p[0]+m[0]*l,p[1]+m[1]*l];});
+ const st=FIN.d,H=[];for(let i=-9;i<=9;i++)for(let j=-9;j<=9;j++){const cx=FIN.r0+FIN.len/2+(i+j)*st/2,cy=(i-j)*st/2,h=st/2-.03,q=clipP([[cx+h,cy],[cx,cy+h],[cx-h,cy],[cx,cy-h]],ins);if(q.length>2&&areaP(q)>.012)H.push(q);}const zm=z0+(z1-z0)*.45;
+ b.prism('z',P.map(([x,y])=>[x*k,y*k]),zm*k,z1*k,'#4a4f56',{t:'#666d75',smooth:3});b.flats('z',z1*k,H.map(h=>h.map(([x,y])=>[x*k,y*k])),'#33373d',{ec:'#23262b',ew:.35,eo:.7,gl:0});
+ b.solid(f=>{for(let i=0;i<n;i++){const a=P[i],c=P[(i+1)%n],nx=c[1]-a[1],ny=-(c[0]-a[0]);if(nx+ny<=0)continue;const L=Math.hypot(nx,ny),w=Math.max(1,Math.round(L/(st*.7)));for(let j=0;j<w;j++){const q=u=>[(a[0]+(c[0]-a[0])*u/w)*k,(a[1]+(c[1]-a[1])*u/w)*k];f([[...q(j),zm*k],[...q(j),(z0+.02)*k+.0],[...q(j+.25),(z0+(zm-z0)*.5)*k],[...q(j+.5),(z0+(zm-z0)*.72)*k],[...q(j+.75),(z0+(zm-z0)*.5)*k],[...q(j+1),(z0+.02)*k],[...q(j+1),zm*k]],[nx,ny,0],'#4a4f56');}}});};
+detail('fin',A=>{const k=25,H=[-1.45*k,A.D/2,0],zc=1.6,W=(b,a0,a1,z0,z1,o={})=>b.rev('z',0,0,[[z0*k,(RB-.045)*k],[z1*k,(RB-.045)*k],[z1*k,RB*k],[z0*k,RB*k]],ST,{arc:[a0,a1],n:120,ins:'#a3aab1',gl:.45,...o});A.zmin=-3;
+ A.body(b=>b.move(H,b=>{gp(b,-2,b=>{W(b,300,367,0,3.2);for(let a=302;a<364;a+=3.6)b.turn('z',a,[0,0,0],b=>b.box((RB-.12)*k,(RB-.05)*k,-.045*k,.045*k,.04*k,3.16*k,'#8f979f'));b.lines([range(34,i=>[(RB+.01)*k*cs(300+i*2),(RB+.01)*k*sn(300+i*2),1.35*k])],.8,.5);});
+  /* 탱크 속의 칸, 받침 구조와 작동기 */gp(b,-1,b=>{b.box(1.95*k,4.35*k,-.85*k,.85*k,(zc-1.0)*k,(zc-.8)*k,'#a9afb5');b.box(1.95*k,2.1*k,-.85*k,.85*k,(zc-.8)*k,(zc+.85)*k,'#b4bac0');b.box(2.1*k,4.35*k,-.85*k,-.72*k,(zc-.8)*k,(zc+.5)*k,'#9aa1a8');});
+  gp(b,-.5,b=>{b.cyl('x',0,zc*k,2.1*k,2.95*k,.56*k,'#6f767d',{n:34});b.cyl('x',0,zc*k,2.95*k,3.1*k,.64*k,'#8b9299',{n:34});b.pins('x',range(12,i=>[.6*k*cs(i*30),zc*k+.6*k*sn(i*30)]),3.1*k,3.14*k,.03*k,'#4d545c');b.cyl('x',0,zc*k,3.1*k,4.05*k,.42*k,'#c3c8cd',{n:32});b.cyl('x',0,zc*k,4.05*k,4.36*k,.64*k,'#8b9299',{n:34});b.box(2.3*k,2.8*k,-.3*k,.3*k,(zc+.5)*k,(zc+.86)*k,'#5b6168');});
+  /* 벽 구멍의 테와 뿌리 상자, 받침대 */gp(b,1,b=>{b.cyl('x',0,zc*k,4.5*k,4.6*k,.8*k,'#a9afb5',{n:44});b.pins('x',range(24,i=>[.73*k*cs(i*15),zc*k+.73*k*sn(i*15)]),4.6*k,4.63*k,.025*k,'#4d545c');b.box(4.6*k,5.05*k,-.52*k,.52*k,(zc-.4)*k,(zc+.3)*k,'#7c838b');b.box(4.68*k,4.92*k,-.12*k,.12*k,(zc-.62)*k,(zc-.4)*k,'#8b9299');b.box(4.66*k,4.94*k,-.33*k,.33*k,(zc-.75)*k,(zc-.62)*k,'#c9a23b');});
+  gp(b,2,b=>finBig(b,k,zc-.25,zc+.25));}));
+ const M=(x,y,z)=>A.Q(H[0]+x*k,H[1]+y*k,z*k);mvP(A,range(9,i=>M(4.35,.86*cs(150-i*13),zc+.98*sn(150-i*13))),2.4);
+ A.call(M(7.1,1.0,zc+.25),'격자 날개','칸막이 사이로 바람을 지나게 함');A.call(M(3.6,.2,zc+.37),'날개 축','벽을 지나 탱크 속의 칸까지 들어감');A.call(M(2.55,.25,zc+.5),'작동기','축을 돌려 날개의 각도를 바꿈');A.call(M(3.1,.85,zc-.9),'고정 구조','돌리는 힘을 탱크 벽으로 나눔');A.call(M(4.62,.1,zc+.73),'개구부 보강 테','벽의 지름 1.3m 구멍을 덧대어 버팀');A.call(M(RB*cs(-32),RB*sn(-32),2.5),'메탄 탱크 벽','장치를 벽 안쪽에 두어 불길을 가림');});
+/* ── 핫스테이지: 붙은 채로 2단이 불을 붙이는 순간 ── 1m = 13.5칸 */
+detail('hot',A=>{const s=13.5,g=s/U,H=[A.W/2,A.D/2,0],zb=66.1,gap=.06;sdw(A,H[0],H[1],-2,4.5*s);A.body(b=>{
+  b.move([H[0],H[1],-zb*s],b=>b.grow(g,[0,0,0],b=>{gp(b,0,b=>wall(b,zb,BZ.fwd,RB,ST,{arc:VI1,nocut:1}));gp(b,.05,b=>{const Z=rings(zb,BZ.fwd).filter(z=>z>zb+.3&&z<BZ.fwd-.3);ringL(b,Z,RB,-45,135,.5,.42);vertL2(b,Z,RB,zb,BZ.fwd);});
+   gp(b,.6,b=>domeB(b,BZ.fwd,DFWD,{c:'#c9ced3',arc:undefined,pl:0,k:8,n:60}));gp(b,.8,b=>shieldB(b));
+   gp(b,4,b=>truss(b,BZ.fwd,BZ.top-.35,{a0:((RUD-9)%18+18)%18,w:1.25,fine:1}));gp(b,5.5,b=>{topRing(b,BZ.top);gp(b,.05,b=>ringL(b,range(5,i=>BZ.top-.06-i*.06),RB,-45,135,.4,.45));});}));
+  b.move([H[0],H[1],(BZ.top-zb+gap)*s],b=>b.grow(g,[0,0,0],b=>{gp(b,8,b=>{barrel(b,0,8.0,RB,{str:156,band:SB});gp(b,-.5,b=>aftD(b));gp(b,-.3,b=>{engs(b,VC3,{v:1,n:22});engs(b,SL3,{n:18});});});}));});
+ const M=(r,a,z)=>A.Q(H[0]+r*s*cs(a),H[1]+r*s*sn(a),(z-zb)*s);
+ for(const[a,r]of[[72,1],[22,1],[-10,1]])arrowP(A,a>45?[M(4.3,a,71.75),M(5.4,a,71.4),M(7.2,a,70.7)]:[M(1.9,a,72.7),M(3.4,a,71.9),M(6.7,a,71.0)],HOT,2.6);
+ A.call(M(3.1+.6,0,74.2),'우주선 엔진','부스터를 거의 끄고 2초 뒤에 점화');A.call(mv(M(4.5,60,70.9),-13.7,1.8),'트러스 기둥','40개 사이로 불길을 옆으로 빼냄');A.call(M(4.5,78,72.15),'상부 고리','우주선을 얹고 작동기로 붙잡음');A.call(mv(M(2.9,58,71.35),17.8,-14.6),'돔 차폐판','힘은 받지 않고 불길만 막는 강판');A.call(mv(M(4.3,45+2,70.1),-6.5,.4),'전방 돔','안쪽 메탄 압력이 떠받쳐 버팀');A.call(M(4.5,100,66.9),'부스터 메탄 탱크','속을 가스로 눌러 단단하게 함');});
+/* ── 발사탑과 두 팔 ── 단위 m, k = 1m 의 칸 수. 탑은 +x 쪽, 팔은 -x 쪽으로 뻗는다.
+   굵기와 길이는 16번째 비행 때 부스터를 받는 사진에서 부스터 지름(9m)을 자로 삼아 쟀다 */
+const TWR={x:20.5,w:11.5,arm:25,y:4.8},ARMC='#4a5057',ARMD='#5b6168';
+const tower=(b,k,z0,z1,front)=>{const w=TWR.w,X=[TWR.x-w/2,TWR.x+w/2],Y=[-w/2,w/2],C='#b7bdc3',D='#8b9299',p=(x,y,z)=>[x*k,y*k,z*k],c=.62;const cor=front?[[X[0],Y[1]],[X[1],Y[0]],[X[1],Y[1]]]:[[X[0],Y[0]]];
+ const F=front?[[[X[0],Y[1]],[X[1],Y[1]]],[[X[1],Y[0]],[X[1],Y[1]]]]:[[[X[0],Y[0]],[X[1],Y[0]]],[[X[0],Y[0]],[X[0],Y[1]]]],N=Math.max(1,Math.round((z1-z0)/9.2)),dz=(z1-z0)/N;
+ for(let i=0;i<N;i++){const z=z0+i*dz;for(const[a,q]of F){const m=[(a[0]+q[0])/2,(a[1]+q[1])/2];b.wire([p(...a,z+dz),p(...q,z+dz)],.55*k,D);b.wire([p(...a,z+.2),p(...m,z+dz*.96),p(...q,z+.2)],.42*k,D);b.wire([p(a[0]*.5+m[0]*.5,a[1]*.5+m[1]*.5,z+dz*.5),p(q[0]*.5+m[0]*.5,q[1]*.5+m[1]*.5,z+dz*.5)],.3*k,D);}}
+ for(const[x,y]of cor)b.box((x-c)*k,(x+c)*k,(y-c)*k,(y+c)*k,z0*k,z1*k,C);};
+/* 팔 하나. g: 앞(+1) 뒤(-1). zt: 레일 윗면의 높이 */
+const armT=(b,k,g,zt)=>{const x0=TWR.x-TWR.w/2-1.2,L=TWR.arm,q=(x,y,z)=>[(x0-x)*k,y*k,(zt+z)*k],y0=g*(TWR.y+.02),y1=g*(TWR.y+1.75),lo=x=>x<4?-17+(x/4)*4.5:x<11?-12.5+(x-4)/7*5.2:-7.3+(x-11)/(L-11)*3.6,hi=-1.1;
+ for(const y of g>0?[y0,y1]:[y1,y0]){b.wire([q(0,y,hi-.3),q(L,y,hi-.3)],.62*k,ARMC);b.wire(range(9,i=>q(i*L/8,y,lo(i*L/8))),.5*k,ARMC);const n=9;for(let i=0;i<n;i++){const x=i*L/n,xx=(i+1)*L/n;b.wire([q(xx,y,hi-.3),q(xx,y,lo(xx))],.34*k,ARMD);b.wire(i%2?[q(x,y,hi-.3),q(xx,y,lo(xx))]:[q(x,y,lo(x)),q(xx,y,hi-.3)],.34*k,ARMD);}}
+ b.box((x0-L)*k,x0*k,Math.min(y0,y1)*k,Math.max(y0,y1)*k,(zt-1.1)*k,(zt-.62)*k,ARMC);b.box((x0-L+.6)*k,(x0-3)*k,(g*TWR.y+(g>0?-.1:-.5))*k,(g*TWR.y+(g>0?.5:.1))*k,(zt-.5)*k,zt*k,'#9aa1a8');for(let i=0;i<7;i++)b.box((x0-L+1.4+i*2.9)*k,(x0-L+2.0+i*2.9)*k,(g*TWR.y+(g>0?0:-.4))*k,(g*TWR.y+(g>0?.4:0))*k,(zt-.62)*k,(zt-.5)*k,'#5b6168');};
+/* 팔을 오르내리는 대차: 탑을 감싼 두 띠와 세로 관 */
+const carr=(b,k,zt,front)=>{const w=TWR.w/2+1.25,p=(x,y,z)=>[(TWR.x+x)*k,y*k,z*k];for(const z of[zt-1.4,zt-17]){const h=.75;if(front){b.box((TWR.x-w)*k,(TWR.x+w)*k,(w-.5)*k,(w+.5)*k,(z-h)*k,(z+h)*k,ARMC);b.box((TWR.x+w-.5)*k,(TWR.x+w+.5)*k,-w*k,(w-.5)*k,(z-h)*k,(z+h)*k,ARMC);}else b.box((TWR.x-w-.5)*k,(TWR.x-w+.5)*k,-w*k,w*k,(z-h)*k,(z+h)*k,ARMC);}if(!front)for(const y of[-5.6,-4.6,4.6,5.6])b.wire([p(-w,y,zt-1.4),p(-w,y,zt-17)],.55*k,ARMD);};
+/* ── 발사대에 쌓은 모습 ── 1m = 2.05칸 */
+detail('stack',A=>{const s=2.05,g=s/U,H=[84,92],Z0=25,B=Z0-3.2*s;A.zmin=-1;const zr=(72.3+37.9),TB=(b,n,f)=>gp(b,n,b=>b.turn('z',180,[0,0,0],f));
+ A.body(b=>{gp(b,-60,b=>b.box(4,A.W-4,4,A.D-4,-1,0,'#d3d0c8'));
+  /* 발사 받침: 가운데 마루에서 불길을 앞뒤로 가르는 길 */
+  gp(b,-40,b=>{const w=26,h=Z0-1,x=H[0],y=H[1],o=14;b.box(x-w,x-o,y-w,y+w,0,h-5,'#b9b5ab');b.box(x+o,x+w,y-w,y+w,0,h-5,'#b9b5ab');gp(b,-.5,b=>b.solid(f=>{f([[x-o,y+w,0],[x+o,y+w,0],[x+o,y,h-7],[x-o,y,h-7]],[0,1,1],'#8b9299');}));gp(b,.5,b=>{b.box(x-w,x+w,y-w,y+w,h-5,h,'#c9c5bb');b.box(x-w,x+w,y+w-.2,y+w+.3,h-2.6,h-1.8,'#8b9299');});});
+  gp(b,-38,b=>b.rev('z',H[0],H[1],[[Z0-1,5.2*s],[Z0+.6,5.2*s],[Z0+.6,6.2*s],[Z0-1,6.2*s]],'#8b9299',{n:40}));
+  b.move([H[0],H[1],B],b=>{TB(b,-59,b=>tower(b,s,-B/s,136,1));TB(b,-58,b=>carr(b,s,zr,1));TB(b,-57,b=>armT(b,s,1,zr));TB(b,-56,b=>carr(b,s,zr,0));TB(b,-55,b=>{tower(b,s,-B/s,136,0);});TB(b,-54,b=>b.box((TWR.x-TWR.w/2-.6)*s,(TWR.x+TWR.w/2+4)*s,-(TWR.w/2+.6)*s,(TWR.w/2+.6)*s,131*s,136.5*s,'#9aa1a8'));
+   gp(b,-45,b=>{const z=72.3+4.1,x1=-(TWR.x-TWR.w/2);for(const y of[-1.4,1.4])for(const h of[-1.6,1.6])b.wire([[-4.4*s,y*s,(z+h)*s],[x1*s,y*s,(z+h)*s]],.6*s,'#6b7178');for(let i=0;i<4;i++){const p=-4.4+i*(x1+4.4)/4,q=-4.4+(i+1)*(x1+4.4)/4;b.wire([[p*s,1.4*s,(z-1.6)*s],[q*s,1.4*s,(z+1.6)*s]],.45*s,'#8b9299');}});
+   gp(b,0,b=>b.grow(g,[0,0,0],b=>boostX(b,{R:0,eng:{lite:1}})));gp(b,12,b=>b.move([0,0,72.3*s],b=>b.grow(g,[0,0,0],b=>shipX(b,{R:0,tile:0}))));
+   TB(b,40,b=>armT(b,s,-1,zr));});
+  gp(b,45,b=>{b.cyl('z',H[0]+52,H[1]+44,0,1.35*s,.42*s,'#c4502f',{n:8});b.ball(H[0]+52,H[1]+44,1.72*s,.85,'#c8a878');});});
+ const P=(z,a=60,r=4.5)=>A.Q(H[0]+r*s*cs(a),H[1]+r*s*sn(a),B+z*s);
+ arrowP(A,[A.Q(H[0],H[1]+20,10),A.Q(H[0],H[1]+36,3.4),A.Q(H[0],H[1]+50,2)],HOT,2.6);
+ A.call(P(72.3+24,50),'우주선 스타십','높이 52m. 궤도까지 가는 2단');A.call(P(50,60),'부스터 슈퍼헤비','높이 72m. 1단이고 탑으로 돌아옴');A.call(P(70.8,45),'핫스테이지 고리','두 단이 만나는 자리');A.call(A.Q(H[0]-(TWR.x-TWR.w/2-.6)*s,H[1]+(TWR.w/2+.6)*s,B+60*s),'발사탑','두 팔로 기체를 쌓고 받음');A.call(A.Q(H[0]+4*s,H[1]+TWR.y*s+2,B+zr*s-1),'두 팔','돌아온 기체를 양쪽에서 받침');A.call(A.Q(H[0]-9.5*s,H[1]+1.4*s,B+(72.3+5.7)*s),'우주선 연결 팔','2단에 산소와 메탄을 넣음');A.call(A.Q(H[0]+20,H[1]+26.4,12),'발사 받침','가운데 솟은 턱이 불길을 앞뒤로 가름');A.call(mv(A.Q(H[0]+52,H[1]+44,1.4*s),0,-6.5),'사람','키 1.8m. 크기를 견주려고 세움');});
+/* ── 부스터를 받는 순간 ── 1m = 5.4칸. 아래쪽은 잘라 냈다 */
+detail('cat',A=>{const s=5.4,g=s/U,z0=44,H=[68,A.D/2],zr=BZ.catch;sdw(A,H[0],H[1],-1,4.8*s);sdw(A,H[0]+TWR.x*s,H[1],-1,7.5*s);A.body(b=>b.move([H[0],H[1],-z0*s],b=>{
+  gp(b,-5,b=>tower(b,s,z0+.5,z0+28,0));gp(b,-4.8,b=>carr(b,s,zr,0));gp(b,-2,b=>armT(b,s,-1,zr));
+  gp(b,0,b=>b.grow(g,[0,0,0],b=>boostX(b,{R:180,z0,fin:0})));gp(b,-3,b=>b.grow(g,[0,0,0],b=>gfin(b,180)));gp(b,-1.4,b=>b.grow(g,[0,0,0],b=>gfin(b,-90)));
+  gp(b,6,b=>armT(b,s,1,zr));const pad=(b,e)=>{b.box(-.12*s,.12*s,(e*4.8-.1)*s,(e*4.8+.1)*s,(zr+.12)*s,(BZ.fin-.3)*s,'#8b9299');b.box(-.33*s,.33*s,(e*4.8-.14)*s,(e*4.8+.14)*s,zr*s,(zr+.14)*s,'#c9a23b');};gp(b,-1.5,b=>pad(b,-1));gp(b,6.5,b=>pad(b,1));gp(b,7,b=>b.grow(g,[0,0,0],b=>gfin(b,90)));
+  gp(b,8,b=>carr(b,s,zr,1));gp(b,9,b=>tower(b,s,z0+.5,z0+28,1));}));
+ const P=(x,y,z)=>A.Q(H[0]+x*s,H[1]+y*s,(z-z0)*s);arrowP(A,[P(0,0,BZ.top+9),P(0,0,BZ.top+1.6)],'#565b62',2.8);
+ A.call(P(-.8,7.4,BZ.fin+.25),'격자 날개','양쪽 두 장의 받침 막대가 팔에 얹힘');A.call(P(-7,TWR.y+.3,zr),'받침 레일','팔 윗면을 따라 놓인 받침 길');A.call(mv(P(4.8,TWR.y+1.75,zr-6),-37.4,-22.6),'팔 트러스','검은 강관으로 짠 두 팔');A.call(mv(P(TWR.x-3,TWR.w/2+1.75,zr-1.4),13.6,9.6),'승강 대차','전기 모터로 팔을 움직임');A.call(mv(P(4.5*cs(70),4.5*sn(70),55),1.2,29.4),'부스터','착륙 다리가 없어 그만큼 가벼움');});
+/* ── 타일 면과 강판 면 ── 1m = 4.2칸 */
+detail('two',A=>{const s=4.2,g=s/U,P1=[36,A.D-36],P2=[A.W-36,36];sdw(A,P1[0],P1[1],-1,5.2*s);sdw(A,P2[0],P2[1],-1,5.2*s);A.body(b=>{gp(b,-20,b=>b.move([P2[0],P2[1],0],b=>b.grow(g,[0,0,0],b=>shipX(b,{R:225}))));gp(b,0,b=>b.move([P1[0],P1[1],0],b=>b.grow(g,[0,0,0],b=>shipX(b,{R:45}))));});
+ const M=(P,r,a,z)=>A.Q(P[0]+r*s*cs(a),P[1]+r*s*sn(a),z*s);
+ A.call(M(P1,RB,60,24),'타일 면','몸통 둘레의 156도를 타일로 덮음');A.call(M(P1,6.9,157,43.2),'전방 플랩','노즈의 자세를 잡음. 두 장');A.call(M(P1,6.8,135,3.5),'후방 플랩','꼬리의 자세를 잡음. 두 장');A.call(mv(M(P2,RB,60,24),6,-8),'강판 면','타일 없이 강판만으로 견딤');A.call(M(P2,RB,30,SZ.door+.43),'화물 도어','높이 0.9m. 위로 미끄러져 열림');A.call(M(P2,RB+.2,27,14),'배선 통로','탱크 겉으로 전선과 관을 올림');A.call(M(P2,RB+.1,49.6,4.1),'추진제 연결판','발사탑에서 산소와 메탄을 받음');});
+/* ── 궤도에서 연료를 옮길 때 ── 1m = 3.9칸. 도킹 자리 넷은 39·40호에 달린 것 */
+detail('dock',A=>{const s=9.2,g=s/U,gap=3.0,zt=21,H=[A.W/2,A.D/2,0],X=RB+gap/2,q=X/Math.SQRT2*s,G=[H[0]-q,H[1]+q],K=[H[0]+q,H[1]-q];A.zmin=null;
+ for(const C of[G,K])A.disk(C[0]+7,C[1]+7,-1,5*s,'rgba(0,0,0,.2)',false,{stroke:'none',filter:'url(#blur)'});
+ A.body(b=>{gp(b,-20,b=>b.move([...G,0],b=>b.grow(g,[0,0,0],b=>shipX(b,{R:135,zt}))));gp(b,-10,b=>b.move([...K,0],b=>b.grow(g,[0,0,0],b=>shipX(b,{R:315,zt}))));
+  /* 화면 가로(-45도)를 x 로 두는 틀: 꽂는 봉 둘과 추진제 연결관 둘 */
+  gp(b,0,b=>b.move(H,b=>b.turn('z',-45,[0,0,0],b=>{for(const y of[-.36,.36])gpT(b,-45,y,b=>{b.cyl('x',y*s,4.1*s,(-gap/2-.05)*s,(gap/2+.05)*s,.21*s,y<0?LOX:CH4,{n:18});for(const e of[-1,1])b.cyl('x',y*s,4.1*s,(e*(gap/2-.12)-.1)*s,(e*(gap/2-.12)+.1)*s,.33*s,'#8b9299',{n:18});});
+   for(const y of[-2.8,2.8])gpT(b,-45,y,b=>{const x0=-X+Math.sqrt(RB*RB-y*y);b.cyl('x',y*s,3.75*s,(x0-.1)*s,(-gap/2+.75)*s,.58*s,'#c3c8cd',{n:26});b.cyl('x',y*s,3.75*s,(-gap/2+.75)*s,(-gap/2+.95)*s,.42*s,'#2f3236',{n:26});b.cyl('x',y*s,3.75*s,(-gap/2+.95)*s,(-x0+.1)*s,.15*s,'#c9a23b',{n:16});});})));});
+ const M=(u,w,z)=>A.Q(H[0]+(u*cs(45)+w*cs(45))*s,H[1]+(-u*sn(45)+w*sn(45))*s,z*s);
+ A.call(M(-X-1.6,RB*.94,15),'공급 우주선','산소와 메탄을 싣고 올라와 옮겨 줌');A.call(M(-X+RB*sn(60),RB*cs(60),11),'강판 면','타일을 붙이지 않은 면끼리 마주함');A.call(M(X+1.6,RB*.94,15),'수령 우주선','달과 화성까지 갈 추진제를 채움');A.call(M(-gap/2+.3,2.8,3.9),'도킹 자리','네 곳을 꽂아 맞물림. 39·40호에 달렸음');A.call(M(.3,.36,4.1),'이송 연결관','산소와 메탄이 한 줄씩 따로 지남');});
+/* 돌린 틀 안에서 앞뒤 무리를 떼어 놓는다. T: [[축,도]…] 바깥 것부터 */
+const invD=(T,n)=>{let v=[n*GP,n*GP,n*GP];for(const[ax,deg]of T){const s=Math.sin(-deg*RD),q=Math.cos(deg*RD),[x,y,z]=v;v=ax==='x'?[x,q*y-s*z,s*y+q*z]:ax==='y'?[q*x+s*z,y,-s*x+q*z]:[q*x-s*y,s*x+q*y,z];}return v;},gpR=(b,T,n,f)=>b.move(invD(T,n),f),rot=(b,T,f)=>T.length?b.turn(T[0][0],T[0][1],[0,0,0],b=>rot(b,T.slice(1),f)):f(b);
+/* ── 재진입: 배를 앞으로 내밀고 떨어진다 ── 1m = 4.3칸. 오른쪽 아래로 날아간다 */
+detail('ree',A=>{const s=4.3,g=s/U,TILT=25,T=[['y',TILT]],H=[38,A.D/2,14];A.zmin=null;const R=(x,y,z)=>{const q=cs(TILT),p=sn(TILT);return[H[0]+(q*x+p*z)*s,H[1]+y*s,H[2]+(-p*x+q*z)*s];};
+ A.body(b=>b.move(H,b=>b.grow(g,[0,0,0],b=>rot(b,T,b=>{gpR(b,T,-4,b=>{aeroC(b,-90);flap(b,-90,AFT,.4,{tile:0});fwdC(b,-112);flap(b,-112,FWDF(),.3,{tile:0});});gpR(b,T,0,b=>{wall(b,0,SZ.nose,RB,ST,{arc:[-70,155],nocut:1});noseS(b,SZ.nose,ST,{arc:[-70,155],nocut:1});});gpR(b,T,.1,b=>ringL(b,rings(0,SZ.nose),RB,78,155,.4,.35));gpR(b,T,1,b=>heat(b,.05,46,-70,155,{ex:27,c:'#2d3035',off:.03}));gpR(b,T,1.05,b=>heat(b,.05,SZ.tip,-70,155));gpR(b,T,1.1,b=>b.hatch(hexL(b,.4,SZ.tip-.5,-22,150,.2525),.25,.45,'#6c737b'));gpR(b,T,4,b=>{aeroC(b,90);flap(b,90,AFT,.4,{tile:0});fwdC(b,112);flap(b,112,FWDF(),.3,{tile:0});});
+  /* 배 앞에 눌린 뜨거운 공기 */
+  for(let j=0;j<3;j++){const off=1.7+j*1.6;gpR(b,T,5+j*.1,b=>b.wire(range(15,i=>{const z=-1.5+i*3.95;return[(hullR(Math.min(Math.max(z,0),51.7))+off-(i<1?1.4:i>13?1.2:0))*U,0,z*U];}),[2.8,2.2,1.6][j],['#e0341b','#ee7a50','#f4b08c'][j],{R:4}));}
+  for(const z of[8,21,34])gpR(b,T,4.9,b=>b.wire(range(11,i=>{const a=-55+i*11,r=hullR(z)+1.7;return[r*U*cs(a),r*U*sn(a),z*U];}),1.4,'#ee7a50'));}))));
+ const P=(r,a,z)=>A.Q(...R(r*cs(a),r*sn(a),z));
+ arrowP(A,[A.Q(...R(9,0,58)),A.Q(R(9,0,58)[0]+46,R(9,0,58)[1],R(9,0,58)[2])],'#565b62',2.8);A.call(A.Q(R(9,0,58)[0]+20,R(9,0,58)[1],R(9,0,58)[2]),'비행 방향','넓은 타일 면을 앞세우고 날아감');
+ A.call(P(RB+.2,30,30),'타일 면','약 1,400도로 달아올라 열을 되쏨');A.call(mv(P(9.1,40,20),65,-104.6),'충격파','눌린 공기가 떠서 열을 멀리 밀어냄');A.call(mv(P(6.6,112,44.6),2,3.2),'전방 플랩','펴고 접어 노즈의 저항을 바꿈');A.call(P(7.2,90,5),'후방 플랩','펴고 접어 꼬리의 저항을 바꿈');A.call(P(RB,130,28),'강판 면','바람을 등져 타일 없이 견딤');});
+/* ── 한 번의 비행 ── 높이와 거리는 비율대로가 아니다. 가로는 화면과 나란한 대각선 면에 놓는다 */
+const shipS=(b,T,k,o={})=>{const prof=[[0,RB],...range(5,i=>[i?SZ.nose*(i/4):.01,RB]).slice(1),...[41,44,47,49.5,51,51.8].map(z=>[z,noseR(z)]),[SZ.tip,0]].map(([z,r])=>[z*k,r*k]),v=invD(T,1),va=Math.atan2(v[1],v[0])/RD,g=(n,f)=>b.move(invD(T,n),f);
+ const seg=(A0,A1,c,gl)=>{for(const d of[-360,0,360]){const a=Math.max(A0+d,va-95),e=Math.min(A1+d,va+95);if(e-a>2)b.rev('z',0,0,[[0,0],...prof],c,{arc:[a,e],nocut:1,n:26,smooth:50,gl});}};
+ g(0,()=>{seg(-90,90,TILE,.3);seg(90,270,ST,.4);});
+ for(const[a,P0,h]of[[-90,AFT,.22],[90,AFT,.22],[-112,FWDF(),.2],[112,FWDF(),.2]])g(Math.cos((a-va)*RD)>.1?2:-2,()=>b.turn('z',a,[0,0,0],b=>b.prism('y',P0.map(([r,z])=>[r*k,z*k]),-h*k,h*k,'#6d747c',a>0?{t:ST2,b:TILE}:{t:TILE,b:ST2})));
+ if(o.fire)g(-1,()=>{for(const[x,h,r]of o.fire===6?[[-1.6,24,1.7],[1.6,24,1.7],[0,30,1.9]]:[[0,16,1]])b.rev('z',x*k,0,[[-h*k,0],[-h*.55*k,r*.55*k],[-.2*k,r*k],[-.2*k,0]],'#ffb66b',{n:12,smooth:60,ec:'none',nl:1,raw:1});});};
+const boostS=(b,T,k,o={})=>{const H=BZ.top;b.move(invD(T,0),b=>{b.rev('z',0,0,[[0,0],[0,4.4*k],[5*k,4.5*k],[5*k,0]],'#4a4f56',{n:26,arc:[-60,240],nocut:1});b.rev('z',0,0,[[5*k,0],[5*k,RB*k],[69.2*k,RB*k],[72.3*k,RB*k],[72.3*k,0]],ST,{n:26,arc:[-60,240],nocut:1,gl:.4});b.lines(range(6,i=>range(13,j=>{const a=j*15;return[4.52*k*cs(a),4.52*k*sn(a),(14+i*10)*k];})),.4,.4);});
+ b.move(invD(T,1),b=>{b.wire(range(13,j=>[4.6*k*cs(j*15),4.6*k*sn(j*15),70*k]),.8,'#5b6168');for(const a of[0,90,180])b.turn('z',a,[0,0,0],b=>b.box(4.5*k,8.4*k,-2*k,2*k,66.4*k,67.4*k,'#3f444a'));for(const a of[25,155])b.turn('z',a,[0,0,0],b=>b.box(4.4*k,5.4*k,-.6*k,.6*k,5.3*k,28.2*k,'#a5abb1'));});
+ if(o.fire)b.move(invD(T,-1),b=>b.rev('z',0,0,[[-(o.fire)*k,0],[-(o.fire)*.6*k,2.6*k],[-.2*k,4.2*k],[-.2*k,0]],'#ffb66b',{n:16,smooth:60,ec:'none',nl:1,raw:1}));};
+detail('fly',A=>{const C=[A.W/2,A.D/2],k=.62,P=(t,z)=>[C[0]+t*.7071,C[1]-t*.7071,z],Q=(t,z)=>A.Q(...P(t,z)),T=a=>[['z',-45],['y',a]];A.zmin=-7;const bez=(p,q,r,s,n=14)=>range(n+1,i=>{const t=i/n,u=1-t,f=j=>u*u*u*p[j]+3*u*u*t*q[j]+3*u*t*t*r[j]+t*t*t*s[j];return Q(f(0),f(1));});
+ A.body(b=>{/* 바다와 뭍 */const S=A.W/190,g2=L=>L.map(([x,y])=>[x*S,y*S]);gp(b,-12,b=>{b.box(0,A.W,0,A.D,-5,0,'#a9c9e2',{t:'#bcd8ec'});});gp(b,-11.5,b=>b.prism('z',g2([[0,190],[0,30],[26,46],[40,34],[70,66],[92,78],[88,104],[118,128],[112,190]]),-.5,1.2,'#cfc8b4',{t:'#ddd6c2'}));
+  const at=(t,z,n,f)=>gp(b,n,b=>b.move(P(t,z),f)),o=(tt,f)=>b=>rot(b,tt,b=>f(b,tt));
+  at(10,1.2,-2,b=>{const w=5.7*k,h=146*k;for(const[x,y]of[[-w,-w],[w,-w],[-w,w],[w,w]])b.box(x-.55,x+.55,y-.55,y+.55,0,h,'#8b9299');const N=14;for(let i=0;i<N;i++){const z=i*h/N,z2=(i+1)*h/N;b.wire([[-w,w,z],[0,w,z2],[w,w,z]],.6,'#7d848b');b.wire([[w,w,z],[w,0,z2],[w,-w,z]],.6,'#7d848b');b.wire([[-w,w,z2],[w,w,z2],[w,-w,z2]],.55,'#7d848b');}b.box(-w-1,w+1,-w-1,w+1,h,h+2.4,'#9aa1a8');});
+  at(-12,26,0,o(T(0),(b,tt)=>{boostS(b,tt,k,{fire:38});b.move([0,0,72.3*k],b=>gpR(b,tt,3,b=>rot(b,[['z',90]],b=>shipS(b,[...tt,['z',90]],k))));}));
+  at(44,120,2,o(T(22),(b,tt)=>boostS(b,tt,k)));at(68,170,3,o([...T(30),['z',90]],(b,tt)=>shipS(b,tt,k,{fire:6})));
+  at(36,44,1,o(T(-5),(b,tt)=>boostS(b,tt,k,{fire:22})));
+  at(96,232,4,o([...T(74),['z',-90]],(b,tt)=>shipS(b,tt,k)));for(const[t,z]of[[104,262],[116,268],[128,272]])at(t,z,4.2,b=>b.box(-2,2,-4.2,4.2,-.35,.35,'#dfe3e6',{t:'#33435f'}));
+  at(-104,196,4,o(T(28),(b,tt)=>{shipS(b,tt,k);b.move(invD(tt,3),b=>{for(let j=0;j<3;j++)b.wire(range(9,i=>{const z=-1+i*6.8;return[(RB+2+j*2.2+(i<1||i>7?-1.6:0))*k,0,z*k];}),[2.2,1.7,1.2][j],['#e0341b','#ee7a50','#f4b08c'][j]);});}));
+  at(-50,96,2,o([...T(20),['z',60]],(b,tt)=>shipS(b,tt,k)));});
+ const W=(p,c,w)=>arrowP(A,p,c,w);W(bez([-12,112],[-10,140],[12,160],[36,168]),'#565b62',2.2);W(bez([80,206],[84,220],[86,226],[92,232]),'#565b62',2);W(bez([70,150],[92,128],[84,92],[50,84]),'#565b62',2);W(bez([-78,200],[-62,190],[-50,172],[-44,142]),'#565b62',2);W(bez([-34,108],[-24,104],[-14,104],[-4,100]),'#565b62',2);
+ A.call(Q(-12,40),'발사 (0초)','33기가 모두 점화해 떠오름');A.call(Q(56,146),'핫스테이징 (2분 20초)','2단이 붙은 채로 점화한 뒤 갈라짐');A.call(Q(34,66),'부스터 회수 (6분 29초)','탑이 1단을 받음');A.call(Q(110,238),'위성 배출 (궤도에서)','위성 24기를 한 기씩 내보냄');A.call(Q(-92,214),'재진입 (약 22시간)','타일 면으로 열을 받음');A.call(Q(-44,112),'우주선 회수 (22시간 32분)','탑이 2단도 받음');});
+/* ── 노즈 속의 착륙용 탱크 ── 1m = 15칸 */
+detail('head',A=>{const s=15,g=s/U,H=[A.W/2,A.D/2,0],zb=41.0;sdw(A,H[0],H[1],-2,4.3*s);A.body(b=>b.move([H[0],H[1],-zb*s],b=>b.grow(g,[0,0,0],b=>{const AR=[90,360],p=(r,a,z)=>[r*U*cs(a),r*U*sn(a),z*U];
+  gp(b,-1,b=>{noseS(b,zb,ST,{arc:[135,315],k:14});gp(b,.03,b=>headCone(b,{arc:[100,350]}));});gp(b,-.95,b=>{for(let a=-50;a>-140;a-=9)b.lines([range(10,i=>{const z=zb+.1+i*.68;return pz(noseR(z)-.1,a,z);})],.6,.4,'#6d747c');});
+  gp(b,0,b=>copvN(b,{n:14}));
+  /* 고압 용기를 붙드는 고리 둘(자리와 꼴은 대표 배치) */gp(b,-.3,b=>{for(const z of[43.4,45.05])for(const[a0,a1]of[[-84,-28],[166,194]])b.wire(range(9,i=>p(2.98,a0+(a1-a0)*i/8,z)),.8,'#8b9299');for(const a of[-79.5,-56.5,-33.5,172,188])b.wire([p(2.98,a,45.05),p(noseR(45.5)-.15,a,45.5)],.9,'#8b9299');});gp(b,.6,b=>headM(b,{arc:AR,cut:'#dfe3e6',n:40}));gp(b,.7,b=>headO(b,{arc:AR,cut:'#dfe3e6',n:40}));
+  gp(b,1,b=>{b.wire([p(.05,-30,HM.bot),p(1.3,-30,43.4),p(3.0,-30,42.2),p(3.6,-30,zb+.05)],.33*U,'#cfd4d9',{R:2});b.wire([p(.05,-46,HO.bot),p(1.75,-46,47.2),p(2.3,-46,46.0),p(3.3,-46,43.2),p(3.75,-46,zb+.05)],.31*U,'#cfd4d9',{R:2});});
+  gp(b,2,b=>{noseS(b,zb,ST,{arc:[100,135],nocut:0,k:14});noseS(b,zb,ST,{arc:[315,350],k:14});});
+  gp(b,3,b=>{heat(b,zb,SZ.tip,100,135);heat(b,zb,SZ.tip,-45,-10);});gp(b,3.1,b=>{b.hatch(hexL(b,zb+.2,SZ.tip-.5,101,135,.2525),.4,.5,'#7b828a');b.hatch(hexL(b,zb+.2,SZ.tip-.5,-45,-11,.2525),.4,.5,'#7b828a');});})));
+ const M=(r,a,z)=>A.Q(H[0]+r*s*cs(a),H[1]+r*s*sn(a),(z-zb)*s);
+ A.call(M(noseR(44.6)+.02,128,44.6),'노즈콘 외피','늘려 만든 강판. 그림에서는 타일을 벗김');A.call(mv(M(.85,60,HO.z+.25),0,-7),'산소 헤더 탱크','노즈 끝의 벽이 곧 탱크의 벽임');A.call(M(.95,60,HM.z-.2),'메탄 헤더 탱크','착륙 때 쓸 메탄만 따로 담음');A.call(mv(M(1.95,-52,46.75),-65.6,-10.2),'원뿔 받침','메탄 탱크를 노즈 벽에 매닮');A.call(mv(M(2.75+.2,COP.find(a=>a<0&&a<-50),44.2),-4,21),'고압 용기','시동과 밸브용 가스를 담은 탄소섬유 통');A.call(mv(M(3.55,-46,42.3),-36.5,-6),'진공 이중 배관','엔진까지 약 40m를 내려감');A.call(mv(M(noseR(44.2),120,44.2),29.5,-76),'노즈 타일','노즈 끝은 둘레 전체를 타일로 덮음');});
+/* ── 위성 배출기와 화물 도어 ── 1m = 15칸. 도어가 오른쪽 앞을 보게 돌려 그렸다 */
+detail('pez',A=>{const s=15,g=s/U,H=[A.W*.40,A.D*.5,0],zb=31.2,zt=43.2,zd=SZ.door,hd=.435,N=SAT.n,oz=zd-SAT.h/2;sdw(A,H[0]+.6*s,H[1],-2,4.9*s);const Rw=z=>hullR(z);A.body(b=>b.move([H[0],H[1],-zb*s],b=>b.grow(g,[0,0,0],b=>{
+  gp(b,-2,b=>{wall(b,zb,SZ.nose,RB,ST,{arc:[135,315]});b.rev('z',0,0,range(8,i=>{const z=SZ.nose+(zt-SZ.nose)*i/7;return[z*U,noseR(z)*U];}).concat(range(8,i=>{const z=zt-(zt-SZ.nose)*i/7;return[z*U,noseR(z)*U-TW];})),ST,{arc:[135,315],n:60,ins:INS,smooth:30});gp(b,.05,b=>{for(let a=-46;a>-226;a-=3)b.lines([[pz(RB-.1,a,zb+.1),pz(RB-.1,a,SZ.nose),pz(noseR(zt)-.1,a,zt)]],.7,.5,'#6d747c');});});
+  gp(b,-1.4,b=>domeB(b,SZ.fwd,SFWD,{arc:undefined,k:8}));
+  gp(b,0,b=>pezF(b,{zt:42.6}));
+  /* 안쪽 더미는 열두 층 그대로, 도어 쪽 더미는 맨 아래 한 기가 나가는 중 */
+  gp(b,.1,b=>b.move([-SAT.g*U,0,0],b=>{for(let i=0;i<N;i++)gp(b,i*.004,b=>sat1(b,SAT.z0+i*SAT.p,{top:i===N-1,c:i%2?'#cfd4d9':'#dfe3e6'}));}));
+  gp(b,.6,b=>b.move([SAT.g*U,0,0],b=>{for(let i=1;i<N;i++)gp(b,i*.004,b=>sat1(b,SAT.z0+i*SAT.p,{top:i===N-1,c:i%2?'#cfd4d9':'#dfe3e6'}));}));
+  /* 도어가 있는 벽: 왼쪽 앞은 잘라 냈다 */
+  gp(b,3,b=>{b.solid(f=>{const A0=-45,A1=62,zs=[zb,zd-hd,zd+hd,SZ.nose];for(let k=0;k<3;k++){if(k===1){for(let a=53;a<A1;a+=3)f([pz(RB,a,zs[1]),pz(RB,a+3,zs[1]),pz(RB,a+3,zs[2]),pz(RB,a,zs[2])],[cs(a+1.5),sn(a+1.5),0],ST,{e:[false,false,false,false],gl:.45});continue;}for(let a=A0;a<A1-.1;a+=5.35){const m=a+2.7;f([pz(RB,a,zs[k]),pz(RB,a+5.35,zs[k]),pz(RB,a+5.35,zs[k+1]),pz(RB,a,zs[k+1])],[cs(m),sn(m),0],ST,{e:[k===2,false,false,false],gl:.45});}}});gp(b,.05,b=>{ringL(b,rings(zb,SZ.nose).filter(z=>Math.abs(z-zd)>hd+.2),RB,-45,62,.5,.4);b.lines([-1,1].map(e=>range(20,i=>pz(RB+.03,-45+i*5.1,zd+e*hd))),1.4,.8);b.lines([range(9,i=>{const t=(-90+i*22.5)*RD;return pz(RB+.03,52+5.5*Math.cos(t),zd+hd*Math.sin(t));})],1.4,.8);});});
+  /* 나가는 위성: 벽 밖으로 나온 부분 */
+  gp(b,4,b=>{const x0=2.15,x1=x0+2.4*1.55,y=SAT.y,L=[];const arc=range(19,i=>{const Y=-y+2*y*i/18;return[Math.max(x0,Math.sqrt(RB*RB-Y*Y)+.02),Y];});const P=[...arc,[x1,y],[x1,-y]].map(([x,Y])=>[x*U,Y*U]);b.prism('z',P,oz*U,(oz+SAT.h)*U,'#dfe3e6',{smooth:12});const Z=(oz+SAT.h)*U;b.flats('z',Z+.02*U,[[[RB+.12,-y*.6],[x1-.5,-y*.6],[x1-.5,y*.6],[RB+.12,y*.6]].map(([x,Y])=>[x*U,Y*U])],'#33435f',{});for(const f of[-1,1])b.cyl('z',(x1-.5)*U,f*y*.82*U,Z,Z+.05*U,.36*U,'#eef1f3',{n:18});});})));
+ const M=(x,y,z)=>A.Q(H[0]+x*s,H[1]+y*s,(z-zb)*s);
+ arrowP(A,[M(6.2,0,zd+.3),M(9.4,0,zd+.3)],'#565b62',2.8);
+ A.call(M(5.6,-2.4,zd+.15),'배출 중인 위성','맨 아래 것부터 한 기씩 밀어냄');A.call(mv(M(SAT.g+SAT.x,1.6,SAT.z0+SAT.p*6.4),42.5,-47),'스타링크 위성','길이 약 7m. 두 더미로 24기를 실음');A.call(M(2.18,SAT.y+.31,41.6),'배출기 기둥','맨 아래 두 기가 나가면 한 층 내림');A.call(mv(M(-SAT.g-1.0,SAT.y+.3,SAT.z0-.25),15.4,6.4),'바닥판','체인이 위성을 도어 쪽으로 밂');A.call(mv(M(RB*cs(40),RB*sn(40),zd+hd),-19,6),'화물 도어','높이 0.9m, 폭 7.2m의 가로 틈');A.call(mv(M(RB*cs(20),RB*sn(20),zb+.9),-42,4),'화물칸 벽','도어가 좁아 벽이 힘을 이어 받음');});
+/* ── 우주선 엔진부: 뒤집어 본 모습 ── 1m = 20칸 */
+detail('bay',A=>{const s=20,H=[A.W/2,A.D/2,0],Z=4.6;sdw(A,H[0],H[1],-9,4.6*s);A.body(b=>b.move(H,b=>{const z=v=>(Z-v)*s;
+  gp(b,-3,b=>{b.rev('z',0,0,[[z(5.0),0],[z(5.0),4.45*s],[z(4.55),4.45*s],[z(3.75),1.9*s],[z(3.7),1.6*s],[z(3.7),0]],'#a9afb5',{n:72,smooth:20});b.lines([1.75,3.1,4.2].map(r=>range(73,i=>[r*s*cs(i*5),r*s*sn(i*5),z(r<1.9?3.7:3.75+(r-1.9)*.314)+.5])),.8,.45);b.lines(range(24,i=>[[1.95*s*cs(i*15),1.95*s*sn(i*15),z(3.75)+.6],[4.36*s*cs(i*15),4.36*s*sn(i*15),z(4.54)+.6]]),.5,.35);});
+  gp(b,-2,b=>{b.rev('z',0,0,[[z(5.0),4.42*s],[z(0),4.42*s],[z(0),4.5*s],[z(5.0),4.5*s]],ST,{n:90,arc:[135,315],ins:'#9aa1a8',smooth:30});gp(b,.02,b=>b.hatch(range(78,i=>{const a=-46-i*360/156;return[[4.4*s*cs(a),4.4*s*sn(a),z(4.5)],[4.4*s*cs(a),4.4*s*sn(a),z(.15)]];}),.7,.5,'#6d747c'));});
+  const L=[...VC3.map(([r,a])=>[r,a,1]),...SL3.map(([r,a])=>[r,a,0])].map(([r,a,v])=>[r*cs(a),r*sn(a),v]).sort((p,q)=>p[0]+p[1]-q[0]-q[1]);L.forEach(([x,y,v],i)=>gp(b,i*.05,b=>{const R=v?VBEL:BELL,h=v?2.75:1.36,q=range(9,i=>{const t=i/8;return[z(h*(1-t)),R(h*(1-t))*s];}),n=q.map(([a,r])=>[a,Math.max(.1,r-.03*s)]).reverse();b.rev('z',x*s,y*s,q.concat(n),v?'#c3c8cd':MD,{n:v?44:30,smooth:40,gl:.45,ins:'#3a3d42',cf:v?i=>i>2&&i<8?'#c3c8cd':'#565b62':undefined});const H0=v?1.5:0,A0=Math.atan2(-y,-x)/RD,up=(u,w,t0,t1,r,c,n)=>b.cyl('z',u*s,w*s,z(t1+H0),z(t0+H0),r*s,c,{n});up(x,y,1.36,1.88,.24,EN3,18);up(x,y,1.88,2.02,.33,EN2,18);up(x,y,2.02,2.58,.2,EN3,18);up(x+.5*cs(A0),y+.5*sn(A0),1.4,2.34,.17,EN2,14);if(!v)up(x,y,2.58,3.9,.13,'#a9afb5',14);}));
+  gp(b,2,b=>{b.rev('z',0,0,[[z(5.0),4.42*s],[z(3.6),4.42*s],[z(3.6),4.5*s],[z(5.0),4.5*s]],ST,{n:72,arc:[-45,135],smooth:30,ins:'#9aa1a8'});});}));
+ const q=(e,h,g)=>{const[r,a]=e,x=r*cs(a)+g*cs(45),y=r*sn(a)+g*sn(45);return A.Q(H[0]+x*s,H[1]+y*s,(Z-h)*s);};
+ A.call(q(VC3[0],1.0,1.0),'진공용 랩터 3기','끝 지름 2.3m. 방향이 고정됨');A.call(q(SL3[0],.7,.52),'해면용 랩터 3기','노즐을 기울여 방향을 잡음');A.call(A.Q(H[0]+3.4*s*cs(75),H[1]+3.4*s*sn(75),(Z-4.22)*s),'차폐 지붕','추력판과 돔을 열에서 가림');A.call(A.Q(H[0]+4.5*s*cs(60),H[1]+4.5*s*sn(60),.35*s),'스커트','엔진을 둘러싼 강판 통. 앞을 잘랐음');A.call(A.Q(H[0]+4.4*s*cs(-62),H[1]+4.4*s*sn(-62),(Z-1.2)*s),'세로 보강재','한 바퀴 약 156줄 (앞 세대 값)');});
+/* ── 우주선 탱크 속 ── 1m = 6.6칸 */
+const cutZ=(P,za,zb)=>{const o=[];for(let i=0;i<P.length-1;i++){const a=P[i],c=P[i+1],lo=Math.min(a[2],c[2]),hi=Math.max(a[2],c[2]);if(hi<=za||lo>=zb)continue;const at=z=>{const t=(z-a[2])/((c[2]-a[2])||1);return a.map((v,k)=>v+(c[k]-v)*t);},f=p=>p[2]<za?at(za):p[2]>zb?at(zb):p;if(!o.length)o.push(f(a));o.push(f(c));}return o;};
+/* 높이 za~zb(칸)만 남기는 그리기 도구: 두 토막으로 나눈 그림에 쓴다 */
+const zcut=(b,za,zb)=>{const K={...b},w=f=>q=>f(zcut(q,za,zb));K.move=(d,f)=>b.move(d,w(f));K.turn=(x,a,c,f)=>b.turn(x,a,c,w(f));K.wire=(P,t,c,o)=>{const q=cutZ(o&&o.R?bend(P,o.R):P,za,zb);if(q.length>1)b.wire(q,t,c);};K.cyl=(x,u,v,a0,a1,r,c,o)=>{const p=Math.max(a0,za),q=Math.min(a1,zb);if(q-p>.2)b.cyl(x,u,v,p,q,r,c,o);};K.rev=(x,u,v,L,c,o)=>{const z=L.map(p=>p[0]);if(Math.min(...z)>=za-1&&Math.max(...z)<=zb+1)b.rev(x,u,v,L,c,o);};K.lines=(L,...r)=>b.lines(L.filter(q=>q.every(p=>p[2]>=za&&p[2]<=zb)),...r);return K;};
+detail('tank',A=>{const s=11.4,g=s/U,ZC=17.4,z1=35.0,z0=.8,C1=[A.W/2-46,A.D/2+46],C2=[A.W/2+46,A.D/2-46];A.zmin=null;
+ for(const C of[C1,C2])A.disk(C[0]+8,C[1]+8,-1,5*s,'rgba(0,0,0,.2)',false,{stroke:'none',filter:'url(#blur)'});
+ const col=(b,C,za,zb,f)=>b.move([C[0],C[1],-za*s],b=>b.grow(g,[0,0,0],b=>{barrel(b,za,zb,RB,{str:SSTR,band:SB});const q=zcut(b,za*U,zb*U);gp(q,.3,b=>downC(b));headP(q,{top:35.6});
+  gp(b,-.6,b=>{for(const z of[8.6,11.2,13.8,25.2,27.4,29.6])if(z>za&&z<zb)b.rev('z',0,0,[[z*U,(RB-.42)*U],[z*U,(RB-.08)*U],[(z+.05)*U,(RB-.08)*U],[(z+.05)*U,(RB-.42)*U]],'#b4bac0',{arc:BK,n:50});});f(b);}));
+ A.body(b=>{gp(b,0,b=>col(b,C1,z0,ZC,b=>gp(b,-.5,b=>aftD(b))));gp(b,30,b=>col(b,C2,ZC,z1,b=>{gp(b,.6,b=>domeB(b,SZ.common,-SCOM,{k:8}));gp(b,1,b=>domeB(b,SZ.fwd,SFWD,{k:8}));}));});
+ const Mk=(C,za)=>(r,a,z)=>A.Q(C[0]+r*s*cs(a),C[1]+r*s*sn(a),(z-za)*s),L=Mk(C1,z0),R=Mk(C2,ZC);
+ A.call(R(2.0,-62,33.7),'우주선 전방 돔','맨 위. 볼록해 압력을 고르게 받음');A.call(R(RB,70,27.2),'탱크 벽','강판 고리 18단. 두께 약 4mm (앞 세대)');A.call(R(3.0,-50,20.9),'우주선 공통 돔','메탄 348t과 산소 1,252t을 나눔 (계산)');A.call(R(.62,34,SBOT-.8),'집액통','남은 메탄까지 네 관으로 흘려보냄');A.call(L(.33,30,11),'메탄 하강관 (중앙)','해면용 랩터 세 기로 내려감');A.call(L(1.85,0,11.5),'메탄 하강관 (측면)','진공용 랩터 한 기에 한 줄씩');A.call(L(4.15,-14,13),'진공 이중 배관','노즈의 헤더 탱크에서 바로 내려옴');A.call(L(3.0,-50,3.9),'후방 돔','맨 아래. 엔진 여섯 기의 힘을 받음');});
+/* ── 탱크 벽 ── 1m = 92칸. 벽의 두께만 3배로 키웠다. 안쪽(산소가 닿는 쪽)에서 본다 */
+detail('wall',A=>{const k=92,t=1.2,Y=34,sp=.28*k,ZS=70,Z1=128,X0=6,X1=A.W-6;A.zmin=-2;
+ const hat=(x,o=0)=>{const w=.062*k,f=.03*k,h=.05*k,q=.9;return[[x-w-f,Y+t],[x-w,Y+t],[x-w*.62,Y+t+h],[x+w*.62,Y+t+h],[x+w,Y+t],[x+w+f,Y+t],[x+w+f,Y+t+q],[x+w*1.0+q*.2,Y+t+q],[x+w*.62+q*.4,Y+t+h+q],[x-w*.62-q*.4,Y+t+h+q],[x-w-q*.2,Y+t+q],[x-w-f,Y+t+q]];};
+ A.body(b=>{/* 아래 단은 그대로, 위 단은 오른쪽을 잘라 용접선을 보인다 */gp(b,-2,b=>{b.box(X0,X1,Y,Y+t,0,ZS-.4,ST);b.box(X0,X1-34,Y,Y+t,ZS+.4,Z1,ST);b.box(X0,X1,Y-.5,Y+t+.5,ZS-.9,ZS+.9,'#8b9299');b.box(X1-52,X1-51,Y,Y+t+.1,ZS+.9,Z1,'#8b9299');});
+  const n=Math.floor((X1-X0-16)/sp)+1;for(let i=0;i<n;i++){const x=X0+13+i*sp;gp(b,i*.02,b=>{b.prism('z',hat(x),2.5,ZS-5,'#b9bfc5',{smooth:4,t:'#eef1f3'});if(x<X1-46)b.prism('z',hat(x),ZS+5,Z1-3.5-(i>3?0:0),'#b9bfc5',{smooth:4,t:'#eef1f3'});
+   b.dots('y',Y+t+1,[].concat(...range(26,j=>[-1,1].map(g=>[x+g*(.077*k),5+j*2.45]))).filter(([u,v])=>v<ZS-6),1.1,'#6d747c');if(x<X1-46)b.dots('y',Y+t+1,[].concat(...range(26,j=>[-1,1].map(g=>[x+g*(.077*k),ZS+7+j*2.2]))).filter(([u,v])=>v<Z1-5),1.1,'#6d747c');});}});
+ const Q=(x,y,z)=>A.Q(x,y,z);for(const[x,z]of[[34,30],[86,30],[138,30],[34,100],[86,100]])arrowP(A,[Q(x-.5,Y+40,z),Q(x-.5,Y+16,z)],HOT,2.4);
+ A.call(Q(X0+13+sp*2.5,Y+t,46),'강판 벽','두께 약 4mm (1세대 값). 그림은 3배');A.call(Q(X0+13+sp*4,Y+t+.05*k+1,20),'세로 보강재','모자 꼴. 안쪽에 약 100줄, 간격 28cm');A.call(Q(X1-18,Y+t+.5,ZS),'둘레 용접선','1.83m짜리 고리를 쌓아 이은 자리');A.call(Q(X0+13+sp+.077*k,Y+t+1,ZS+20),'점용접','보강재를 벽에 촘촘히 붙인 자국');A.call(Q(34-.5,Y+30,30),'추진제 압력','벽을 안에서 밀어 팽팽하게 세움');});
+/* ── 타일 한 장과 그 밑 ── 1cm = 3칸. 선체의 바깥이 위로 오게 눕혔다. 오른쪽부터 한 겹씩 벗겼다 */
+const hexA=(cx,cy,f,r=0)=>range(6,i=>{const a=(i*60+30+r)*RD,R=f/Math.sqrt(3);return[cx+R*Math.cos(a),cy+R*Math.sin(a)];});
+detail('tile',A=>{const c=3,P=25.25*c,F=24.1*c,row=P*Math.sqrt(3)/2,T=3.6*c,FT=3.3*c,z0=16,zs=z0+1.3,za=zs+1.1,zf=za+FT,zt=zf+T;A.zmin=-2;const W=A.W,D=A.D;
+ /* 자리: 줄은 y 방향으로 row 간격, 한 줄에서 x 방향으로 P 간격 */
+ const cen=[];for(let j=-1;j<5;j++)for(let i=-1;i<5;i++)cen.push([i*P+(j%2?P/2:0)+8,D-14-j*row]);
+ const box=[[0,0],[W,0],[W,D],[0,D]],cl=(q,X1,Y0=0)=>clipP(q,[[0,Y0],[X1,Y0],[X1,D],[0,D]]);
+ A.body(b=>{/* 안쪽 보강재와 강판 */for(const y of[40,111])b.prism('x',[[y-27,z0],[y-18,z0],[y-12,z0-15],[y+12,z0-15],[y+18,z0],[y+27,z0],[y+27,z0-1.4],[y+19,z0-1.4],[y+13,z0-16.6],[y-13,z0-16.6],[y-19,z0-1.4],[y-27,z0-1.4]],0,W,'#aab1b8',{smooth:3});
+  b.box(0,W,0,D,z0,zs,ST);b.box(0,W*.78,0,D,zs,za,'#2f3236',{t:'#3a3d42'});b.box(0,W*.60,0,D,za,zf,'#efeee9',{t:'#f6f5f1'});
+  /* 핀 셋: 강판에 용접 */
+  const pin=(x,y,h)=>{b.cyl('z',x,y,zs,zs+h,1.5,'#dfe3e6',{n:10});b.cyl('z',x,y,zs+h-2.2,zs+h,2.7,'#c3c8cd',{n:10});};
+  for(const[x,y]of cen)for(const a of[90,210,330]){const px=x+6.2*c*cs(a),py=y+6.2*c*sn(a);if(px>W*.62&&px<W-4&&py>3&&py<D-3)pin(px,py,za-zs+FT+T*.62);}
+  /* 타일: 흰 섬유 몸통에 검은 유리질 겉 */
+  for(const[x,y]of cen){if(x+P*.5>W*.47)continue;const q=cl(hexA(x,y,F),W);if(q.length<3||areaP(q)<20)continue;b.prism('z',q,zf,zt-1.6,'#e9e7e0',{t:'#e9e7e0',s:'#3a3d42'});b.prism('z',q,zt-1.6,zt,'#34373c',{t:'#44474d',s:'#34373c'});const fx=q.filter(p=>p[1]>D-.01).map(p=>p[0]);if(fx.length>1)b.flats('y',D+.02,[[[Math.min(...fx),zf],[Math.max(...fx),zf],[Math.max(...fx),zt-1.6],[Math.min(...fx),zt-1.6]]],'#efeee9',{ec:'#8b9299'});}
+  /* 하나는 들어 올려 뒤집힌 자리를 보인다 */
+  const[x,y]=[W*.515,D-14-1*row+2];for(const a of[90,210,330])pin(x+14+6.2*c*cs(a),y-14+6.2*c*sn(a),za-zs+FT+T*.62);b.move([44,-44,44],b=>{b.prism('z',hexA(x,y,F),zf,zt-1.6,'#e9e7e0',{s:'#3a3d42'});b.prism('z',hexA(x,y,F),zt-1.6,zt,'#34373c',{t:'#44474d',s:'#34373c'});});
+  /* 틈을 메운 펠트 */
+  b.lines([].concat(...cen.filter(([x])=>x+P*.5<W*.47).map(([x,y])=>{const q=cl(hexA(x,y,P-.6),W),on=(a,e,i,v)=>Math.abs(a[i]-v)<.01&&Math.abs(e[i]-v)<.01;return q.length<3?[]:q.map((p,i)=>[p,q[(i+1)%q.length]]).filter(([a,e])=>!on(a,e,0,0)&&!on(a,e,1,0)&&!on(a,e,1,D)).map(g=>g.map(([u,v])=>[u,v,zt-1.0]));})),1.2,.55,'#d8d5cc');});
+ /* 자른 면(앞) */
+ LF(A,0,W,z0,zs,'#c3c8cd');LF(A,0,W*.78,zs,za,'#26282c');LF(A,0,W*.60,za,zf,'#f3f1ea');
+ A.call(A.Q(P*.5+8,D-14-row,zt),'검은 유리질 외층','빛으로 열을 되쏘아 내보냄');A.call(A.F('L',30,zf+5),'섬유 타일','두께 약 3.6cm (앞 세대 값)');A.call(A.F('L',62,za+5),'단열 펠트','틈으로 샌 열을 한 번 더 막음');A.call(A.Q(W*.70,D-20,za),'삭마 시트','타일이 빠지면 대신 타서 버팀');A.call(A.Q(W*.88,D-34,zs),'강판 벽','약 4mm (앞 세대). 약 870도가 한계');});
+/* ── 진공 이중 배관 ── 1cm = 2.9칸 */
+detail('vj',A=>{const c=2.9,Y=A.D/2,Z=16.5*c,W=A.W,rO=15.7*c,rI=12.6*c;A.zmin=-3;const AR=[90,360];
+ A.body(b=>{const rv=(p,col,o={})=>b.rev('x',Y,Z,p,col,{n:44,arc:AR,smooth:24,gl:.4,...o});
+  /* 바깥 관: 가운데에 주름 한 토막 */const w=[];for(let i=0;i<=26;i++){const x=W*.44+i*1.7;w.push([x,rO+(i%2?3.2:0)]);}const op=[[4,rO],...w,[W-4,rO]];rv([...op,...op.slice().reverse().map(([x,r])=>[x,r-1.5])],'#c9ced3',{cut:'#dfe3e6',ins:'#aab0b7'});
+  for(const x of[4,W-16])rv([[x,rO-1],[x+12,rO-1],[x+12,rO+4.6],[x,rO+4.6]],'#a9afb5',{cut:'#dfe3e6'});
+  /* 안쪽 관 */const w2=[];for(let i=0;i<=18;i++){const x=W*.47+i*1.7;w2.push([x,rI+(i%2?2:0)]);}const ip2=[[0,rI],...w2,[W,rI]];rv([...ip2,...ip2.slice().reverse().map(([x,r])=>[x,r-1.4])],'#b7bdc3',{cut:'#e6e9ec',ins:'#8f969d'});
+  /* 띄워 잡는 받침 */for(const x of[W*.2,W*.8])rv([[x,rI+.2],[x+2.4,rI+.2],[x+2.4,rO-1.6],[x,rO-1.6]],'#d8c48a',{cut:'#e8dcb4'});});
+ const M=(x,r,a)=>A.Q(x,Y+r*cs(a),Z+r*sn(a));for(const r of[0,.45])arrowP(A,[M(16,rI*r,60),M(W*.4,rI*r,60)],LOX,3);for(const x of[.2,.34])arrowP(A,[M(W*x,rO+40,96),M(W*x,rO+6,96)],HOT,2.6);
+ A.call(M(W*.3,rO,100),'외부 관','지름 약 31cm (앞 세대 값)');A.call(M(W*.72,(rI+rO)/2-.5,90),'진공 틈','공기를 빼 열이 거의 건너오지 못함');A.call(M(W*.34,rI,88),'내부 관','영하 180도 안팎의 추진제가 지남');A.call(M(W*.55,rO+2,104),'주름관','차가워져 줄어드는 길이를 받아 줌');A.call(M(W*.8+1.2,(rI+rO)/2,0),'간격 받침','두 관이 닿지 않게 띄움 (대표 배치)');});
+/* ── 뒤 플랩의 경첩과 작동기: 높이 4.1m 에서 가로로 자른 면 ── 1m = 30칸 */
+detail('hinge',A=>{const k=30,X0=-3.45*k,Y0=58,H=66;A.zmin=-3;const P=(x,y)=>[X0+x*k,Y0+y*k],poly=L=>L.map(([x,y])=>P(x,y));
+ A.body(b=>{const arcs=(r0,r1,a0,a1,z0,z1,c,o={})=>b.rev('z',X0,Y0,[[z0,r0*k],[z1,r0*k],[z1,r1*k],[z0,r1*k]],c,{arc:[a0,a1],n:150,smooth:20,...o});
+  /* 선체 벽과 보강재 */gp(b,-2,b=>{arcs(4.47,4.5,-19,24,0,H,ST,{t:'#eef1f3',cut:'#eef1f3',ins:'#a3aab1'});for(let a=-18;a<24;a+=2.3)b.turn('z',a,[X0,Y0,0],b=>b.box(X0+4.39*k,X0+4.465*k,Y0-.045*k,Y0+.045*k,1,H,'#9aa1a8'));});
+  /* 선체의 타일 */gp(b,-1,b=>{arcs(4.5,4.53,9,24,0,H,'#efeee9');arcs(4.53,4.575,9,24,0,H,TILE,{t:'#5a5e64'});});const tl=(b,Q,u1)=>{const L=[],w=.2525*k,h=w/Math.sqrt(3),cz=v=>Math.min(Math.max(v,0),H);let row=0;for(let z=0;z<H;z+=1.5*h,row++)for(let u=(row%2)*w/2+w/2;u<=u1-w/2;u+=w)L.push([Q(u-w/2,cz(z+h/2)),Q(u,cz(z+h)),Q(u+w/2,cz(z+h/2)),Q(u+w/2,cz(z-h/2))]);b.hatch(L,.7,.5,'#7b828a');};gp(b,-.9,b=>tl(b,(u,v)=>{const a=9+u/(4.575*k)*57.3,r=4.575*k+.12;return[X0+r*cs(a),Y0+r*sn(a),v];},4.575*k*15/57.3));
+  /* 작동기: 통 하나에 모터 셋 */gp(b,-3,b=>{b.rbox(X0+3.62*k,X0+4.32*k,Y0-.72*k,Y0-.02*k,8,H-2,3,'#6f767d',{t:'#8b9299'});for(let i=0;i<3;i++)b.cyl('z',X0+3.76*k+i*.22*k,Y0-.37*k,H-2,H+13,.095*k,'#3f444a',{n:18,t:'#5b6168'});});
+  /* 경첩: 선체에서 나온 두 판이 핀을 잡는다 */gp(b,0,b=>{for(const z of[14,H-13])b.prism('z',poly([[4.5,.62],[4.5,-.1],[4.98,.12],[5.06,.22],[4.98,.32]]),z,z+5,'#a9afb5',{t:'#d5d9dd'});b.cyl('z',...P(4.98,.22),4,H-2,.075*k,'#eef1f3',{n:18});});
+  /* 작동 링크 */gp(b,-.5,b=>{b.prism('z',poly([[4.2,-.44],[4.2,-.28],[5.36,-.16],[5.42,-.24],[5.36,-.32]]),H*.70,H*.88,'#c9a23b',{t:'#dcb95a'});b.cyl('z',...P(5.36,-.24),H*.64,H*.94,.06*k,'#eef1f3',{n:16});});
+  /* 플랩: 배 쪽 타일, 속의 X 자 틀 */gp(b,1,b=>{const x0=5.12,x1=8.1,yA=x=>.42-(x-x0)/(x1-x0)*.22,yB=x=>-.34+(x-x0)/(x1-x0)*.26,n=5,t=.022,cells=[];for(let i=0;i<n;i++){const a=x0+.05+i*(x1-x0-.1)/n,c=x0+.05+(i+1)*(x1-x0-.1)/n,m=(a+c)/2,g=.03;cells.push([[a+g,yB(a)+t],[c-g,yB(c)+t],[m,(yA(m)+yB(m))/2-.03]],[[a+g,yA(a)-t],[m,(yA(m)+yB(m))/2+.03],[c-g,yA(c)-t]],[[a+t,yB(a)+t+.05],[m-.05,(yA(m)+yB(m))/2],[a+t,yA(a)-t-.05]],[[c-t,yB(c)+t+.05],[c-t,yA(c)-t-.05],[m+.05,(yA(m)+yB(m))/2]]);}
+   b.prism('z',poly([[x0,yB(x0)],[x1,yB(x1)],[x1,yA(x1)],[x0,yA(x0)]]),0,H,ST,{holes:cells.map(poly),t:'#e9ecee'});b.prism('z',poly([[x0,yA(x0)],[x1,yA(x1)],[x1,yA(x1)+.03],[x0,yA(x0)+.03]]),0,H,'#efeee9');b.prism('z',poly([[x0,yA(x0)+.03],[x1,yA(x1)+.03],[x1,yB(x1)],[x1+.05,yB(x1)],[x1+.05,yA(x1)+.08],[x0,yA(x0)+.08]]),0,H,TILE,{t:'#5a5e64'});
+   const L=[],w=.2525*k,s=w/Math.sqrt(3);let row=0;const Q=(u,v)=>{const x=X0+u,f=(u/k-x0)/(x1-x0);return[x,Y0+(.42-f*.22+.08)*k+.08,v];};for(let z=0;z<H;z+=1.5*s,row++)for(let u=x0*k+(row%2)*w/2+w/2;u<x1*k-w/2;u+=w){const cz=v=>Math.min(Math.max(v,0),H);L.push([Q(u-w/2,cz(z+s/2)),Q(u,cz(z+s)),Q(u+w/2,cz(z+s/2)),Q(u+w/2,cz(z-s/2))]);}b.hatch(L,.7,.5,'#7b828a');});
+  /* 고정 덮개: 틈으로 드는 바람을 막는다 */gp(b,1.4,b=>{b.prism('z',poly([[4.35,1.2],[4.42,1.24],[5.16,.62],[5.16,.54],[5.02,.52]]),0,H,TILE,{t:'#5a5e64',smooth:3});});gp(b,1.5,b=>tl(b,(u,v)=>{const f=u/(.9654*k);return[...P(4.424+.74*f,1.245-.62*f),v];},.9654*k));});
+ const M=(x,y,z)=>A.Q(...P(x,y),z);arrowP(A,[M(5.32,-.24,H*.88+7),M(4.62,-.36,H*.88+7)],HOT,2.6);
+ A.call(mv(M(4.06,-.37,H+12),-2.2,-.6),'작동기','통 하나에 전기 모터 셋을 묶음');A.call(M(4.52,-.31,H*.88),'작동 링크','당기면 플랩이 접힘 (대표 배치)');A.call(M(4.98,.22,H-2),'경첩 핀','플랩이 도는 축. 한 장에 네 곳');A.call(mv(M(4.5,-1.1,H),0,9),'선체 벽','판을 덧대어 경첩의 힘을 받음');A.call(M(6.6,.0,H),'플랩 골조','X자 살로 짠 강철 상자 (앞 세대)');A.call(M(7.2,.34,H*.45),'플랩 타일','바람을 맞는 면과 테두리에 붙임');A.call(M(4.8,.9,H*.55),'고정 덮개','경첩 틈으로 드는 열을 막음');});
+};
+</script>
+<script src="assets/diagram.js"></script>
+<!-- explorer --><script src="assets/explorer/starship.js"></script><script src="assets/explorer/explorer.js"></script><script>if(!window.__ic)document.getElementById("xcss").remove()</script><!-- /explorer -->
+</body></html>

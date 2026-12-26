@@ -1,0 +1,782 @@
+---
+layout: none
+permalink: /power-smr.html
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소형모듈원자로 (SMR) 분해 구조도 · 전력기기 · WhatsMadeOf</title>
+<meta name="claude:search" content="미국에서 설계 승인을 받은 77MW 소형모듈원자로 뉴스케일 파워 모듈의 속 구조. 수조와 격납용기, 노심, 제어봉, 나선 증기발생기, 가압기, 붕괴열 응축기, 상부 배관까지 8개 층과 단면 상세도">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/diagram.css">
+<!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer-kit.css"><!-- /explorer -->
+</head>
+<body>
+<!-- data/pages/smr 에서 만든 페이지입니다. 직접 고치지 말고 node scripts/page/build.mjs smr 를 돌립니다 -->
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#power" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#power" style="color:var(--ink2);text-decoration:none">전력기기</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">발전기</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">소형모듈원자로 (SMR) 분해 구조도</b>
+    </div>
+    <div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 나선 전열관)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">SMR-NPM-77 · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="0 220 620 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="소형모듈원자로 (SMR) 층별 분해 등각 투영 그림">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>SMR-NPM-77</span><span>VIEW</span><span id="shV">등각 · 분해</span><span>SCALE</span><span id="shS">1칸 = 50mm · 세 줄로 벌림</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품의 단면 상세도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">소형모듈원자로 (SMR) (뉴스케일 파워 모듈)</b><span id="ts">마우스를 올리면 이름이 뜹니다. 누르면 그 층이, 한 번 더 누르면 단면 상세도가 열립니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid var(--sel);border-radius:8px;background:var(--selbg)">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>소형모듈원자로 (SMR)</b><span class="k">프레임 · 8개 층</span></div><!-- understand --><div class="sec" id="und"><div class="st">이것만 이해하면 됩니다</div><ol class="why" style="color:var(--ink)"><li style="margin:0 0 6px">소형모듈원자로(SMR)는 원자로와 증기발생기를 용기 하나에 넣어 공장에서 만드는 작은 원전입니다. 노심(우라늄 연료가 모인 곳)의 열을 물이 증기발생기까지 날라야 증기가 생기고, 그 증기로 전기를 만듭니다. 그런데 이 모듈에는 물을 돌리는 펌프가 없습니다. <b>왜 펌프 없이도 물이 돌까요?</b> 데워진 물이 식은 물보다 가볍기 때문입니다. 뜨거운 물은 가운데 상승관으로 오르고, 증기발생기에서 식은 물은 가장자리로 내려갑니다. 이렇게 1초에 약 713kg이 저절로 돕니다(계산).<br><span style="color:var(--ink2)">물 1㎥의 무게 (138bar에서): 식은 물 (249℃) 811kg, 뜨거운 물 (316℃) 686kg</span></li><li style="margin:0 0 6px">모듈은 지름 4.6m에 높이 23.2m로 길쭉합니다. <b>왜 옆이 아니라 위로 키웠을까요?</b> 물을 돌리는 힘이 높이에 비례하기 때문입니다. 증기발생기를 노심보다 약 9m 위에 두어도 그 힘은 0.11기압뿐입니다(계산). 키를 줄이면 도는 물이 줄고, 만들 수 있는 전기도 줄어듭니다.</li><li style="margin:0 0 6px">사고가 나도 펌프 없이 식어야 합니다. 그래서 원자로용기를 격납용기로 한 겹 더 감싸 수조에 세우고, 두 용기 사이를 거의 진공으로 비웁니다. <b>왜 비워 둘까요?</b> 평소에는 열을 나를 공기가 없어 보온병처럼 열이 새지 않습니다. 사고가 나면 증기가 이 빈자리로 나옵니다. 증기는 수조 물에 닿은 찬 벽에서 물로 바뀌어 원자로로 돌아갑니다.</li><li style="margin:0 0 6px">바꿔 보면: 자연순환 대신 펌프로 물을 돌리면 물을 더 세게 밀어, 연료를 더 넣고도 식힐 수 있습니다. 우리나라가 개발하는 i-SMR은 원자로용기에 펌프 네 대를 붙이고 연료 다발 69개를 넣어 모듈 하나로 170MW를 냅니다(이 모듈은 37개). <b>왜 이 모듈은 펌프를 뺐을까요?</b> 펌프가 멈춰 물이 서는 사고가 없어지고, 펌프를 돌릴 전기와 손볼 일도 줄기 때문입니다. 대신 출력은 77MW에 그칩니다.<br><span style="color:var(--ink2)">모듈 하나의 전기 출력: 자연순환 (이 모듈) 77MW, 펌프 네 대 (i-SMR) 170MW</span></li></ol><div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--selbg)"><p style="margin:0"><b>확인 질문</b><br>대형 원전은 정전에 대비해 비상 발전기를 둡니다. 이 모듈은 왜 전기가 모두 끊겨도 식힐 수 있을까요?</p><details><summary style="cursor:pointer;color:var(--sel)">답 보기</summary><p style="margin:0">물을 돌리는 데 전기가 들지 않기 때문입니다. 데워진 물은 오르고 식은 물은 내려가 저절로 돕니다. 남은 열은 모듈을 둘러싼 수조 물이 받습니다. 핵분열을 멈추는 제어봉도 전자석으로 붙들고 있어, 전기가 끊기면 제 무게로 떨어집니다.</p></details></div></div><!-- /understand -->
+      <div class="sec"><div class="st">함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="power-steam-turbine.html">증기로 도는 터빈과 발전기 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="power-hrsg.html">가스터빈 뒤에서 증기를 만드는 보일러 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="power-gas-engine.html">데이터센터용 가스엔진 발전기 ↗</a></div>
+      <div class="sec"><div class="st">핵심 수치 (기준 모델: 뉴스케일 파워 모듈 77MW)</div><div class="props"><div class="pf"><span>전기 출력 (모듈 하나, 발전소가 쓸 몫을 빼기 전)</span><b>77 MW</b></div><div class="pf"><span>원자로가 내는 열</span><b>250 MW</b></div><div class="pf"><span>격납용기 (바깥 용기)</span><b>높이 23.2 × 지름 4.6 m</b></div><div class="pf"><span>원자로용기 (안쪽 용기)</span><b>높이 17.7 × 안지름 2.7 m</b></div><div class="pf"><span>모듈 무게 (회사 표기)</span><b>약 700톤</b></div><div class="pf"><span>물을 돌리는 펌프</span><b>0대 (자연순환)</b></div><div class="pf"><span>나선 전열관 (열을 받아 증기를 만드는 관, 앞선 50MW 설계의 값)</span><b>1,380개</b></div><div class="pf"><span>연료집합체 (연료봉 264개 다발)</span><b>37개</b></div><div class="pf"><span>제어봉</span><b>16개</b></div><div class="pf"><span>노심을 지나는 물의 온도 (들어갈 때 → 나올 때)</span><b>249 → 316 °C</b></div><div class="pf"><span>물을 누르는 압력</span><b>138 bar (대기압의 약 136배)</b></div><div class="pf"><span>연료 교체 주기</span><b>18~21개월</b></div><div class="pf w"><span>한국 기업의 제작 계약</span><b>두산에너빌리티, 상부 원자로 모듈 (2026-10, 금액 비공개)</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">열을 내는 원자로와 증기를 만드는 장치를 용기 하나에 넣어, 공장에서 만드는 작은 원전입니다.</p><ol class="why"><li>펌프 없이 물이 돕니다(자연순환). 왜 저절로 도나? 노심(우라늄 연료가 모인 곳)에서 데워진 물은 가벼워 오르고, 위에서 식은 물은 무거워 내려갑니다. 이 무게 차이만으로 1초에 약 713kg이 돕니다(계산).</li><li>모듈은 지름이 4.6m인데 높이는 23m가 넘습니다. 왜 길쭉한가? 저절로 도는 힘은 높이에 비례합니다. 그래서 물을 데우는 노심을 아래에, 식히는 증기발생기를 약 9m 위에 둡니다.</li><li>용기를 두 겹으로 씌우고 사이를 거의 진공으로 비웁니다. 왜? 평소에는 열을 나를 공기가 없어 식지 않습니다. 사고가 나면 증기가 이 빈자리로 퍼지고, 찬 바깥벽에 닿아 물로 돌아옵니다.</li><li>모듈을 수조에 세워 아래 16m를 물에 담급니다. 왜? 원자로는 멈춘 뒤에도 한동안 열을 냅니다. 전기가 모두 끊겨도 벽 바깥의 물이 그 열을 받습니다. 회사는 이 물만으로 30일 넘게 견디고, 그 뒤에는 물이 줄어도 공기로 식는다고 설명합니다(회사의 계산).</li><li>공장에서 만들어 세 조각으로 나릅니다. 왜? 현장에서 할 일을 공장으로 옮겨 공사 기간과 비용을 줄이려는 것입니다. 다만 이 모듈로 지은 발전소가 아직 없어 효과는 확인되지 않았습니다.</li></ol></div>
+      <div class="sec"><div class="st">수출과 AI 수요</div><p class="easy"><b>두산에너빌리티</b>는 2026년 10월 뉴스케일과 상부 원자로 모듈의 첫 제작 계약을 맺었습니다. 8월에는 미국의 다른 SMR 개발사 테라파워와 와이오밍 1호기의 보호용기와 구조물 제작 계약을 맺었습니다. <b>두 계약 모두 금액을 밝히지 않았고(뉴스케일은 대수와 납기도), 데이터센터 전용도 아닙니다.</b></p><p class="easy"><b>HD현대중공업</b>은 테라파워 1호기의 원자로 용기를 만들고, 다음 원자로들은 본계약 전의 우선협상 단계입니다. SMR 공장을 짓고 기존 공장을 손보는 데 두산에너빌리티는 8,068억 원, HD현대중공업은 2,386억 원을 들일 계획입니다(공시). 기자재만 따로 센 수출 통계는 찾지 못했습니다.</p><p class="easy">다만 뉴스케일에는 <b>구속력 있는 발전소 계약이 확인되지 않습니다.</b> 가장 앞서가던 루마니아의 발주처는 2026년 12월 9일 다른 미국 기술로 바꾸겠다고 밝혔습니다. 발주처는 위험을 나누는 계약이 기한을 넘겼다고, 뉴스케일은 요구가 한쪽에 치우쳤다고 말합니다.</p><p class="easy">AI 데이터센터의 전력 수요가 SMR 개발을 밀고 있습니다. 메타가 2026년 1월 테라파워와 발표한 최대 8기(2.8GW)는 확정 발주가 아니고, 첫 물량도 이르면 2032년입니다. 미국 전력회사 TVA에 뉴스케일 원전을 최대 6GW 짓는 계획도 전력 구매 계약 전입니다(11월 발표).</p></div>
+      <div class="sec"><div class="st">누가 만드나</div><p class="easy" style="margin:0">설계는 미국 <b>뉴스케일파워</b>, 상부 원자로 모듈은 <b>두산에너빌리티</b>가 맡습니다. 전열관은 스웨덴 <b>알레이마</b>, 연료는 프랑스 <b>프라마톰</b>이 맡습니다. 물 대신 액체 금속(소듐)으로 식히는 테라파워에는 두산에너빌리티와 <b>HD현대중공업</b>이 기자재를 공급합니다. 헬륨으로 식히는 엑스에너지와는 두산에너빌리티가 16기분 강재 예약 계약을 맺었습니다. 엑스에너지는 2026년 11월 텍사스 4기에 들어갈 증기발생기 관을 처음 주문했습니다. 이 관은 두산에너빌리티가 나선으로 감습니다. 두산에너빌리티, <b>삼성물산</b>, <b>GS에너지</b>는 뉴스케일에 투자했습니다.</p></div>
+      <div class="sec"><div class="st">왜 이 모델인가</div><p class="easy" style="margin:0">미국 규제기관이 2025년 5월 77MW 판의 설계를 승인했습니다. 공식 단면 그림과 부품 사진, 연구기관의 치수표가 있어 그릴 근거가 가장 많습니다. 격납용기까지 한 덩어리로 공장에서 만들어 「모듈」의 뜻도 잘 보입니다. 한국 기업이 제작 계약을 맺은 상부 원자로 모듈이 그림의 한가운데입니다. 액체 소듐으로 식히는 테라파워와 헬륨으로 식히는 엑스에너지의 원자로는 단면 자료가 모자라 비교로만 다뤘습니다.</p></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links"><li><span>기술 사양</span><a href="https://www.nuscalepower.com/hubfs/NPM-technical-specifications.pdf" target="_blank" rel="noopener">뉴스케일파워: 파워 모듈 기술 사양 (출력, 크기, 압력, 단면 그림, 2026)</a></li><li><span>제품 페이지</span><a href="https://www.nuscalepower.com/products/nuscale-power-module" target="_blank" rel="noopener">뉴스케일파워: 파워 모듈 (무게, 세 조각 운반, 겉모형 사진)</a></li><li><span>국제기구 책자</span><a href="https://aris.iaea.org/publications/SMR_Catalogue_2024.pdf" target="_blank" rel="noopener">국제원자력기구: SMR 목록 2024 (원자로용기, 제어봉, 비상 냉각)</a></li><li><span>논문</span><a href="https://www.frontiersin.org/articles/10.3389/fenrg.2023.1160150/full" target="_blank" rel="noopener">뉴스케일: 안전 설계와 인허가 (물길, 진공, 수조, 2023)</a></li><li><span>논문</span><a href="https://www.osti.gov/servlets/purl/1864258" target="_blank" rel="noopener">뉴스케일: 나선 증기발생기 진동 시험 (관 굵기, 소재, 지지대, 2022)</a></li><li><span>논문</span><a href="https://www.osti.gov/servlets/purl/1864294" target="_blank" rel="noopener">뉴스케일: 나선 관 속의 끓음 (관 안의 흐름, 입구 조임, 2022)</a></li><li><span>논문</span><a href="http://tvdt.vinatom.gov.vn/wp-content/uploads/2020/11/02.-Pham-Tuan-Nam_20200925.pdf" target="_blank" rel="noopener">베트남 원자력연구소: 저절로 도는 물 계산 (전열관 수와 넓이, 2020)</a></li><li><span>보고서</span><a href="https://publications.vtt.fi/julkaisut/muut/2022/VTT-R-00076-22.pdf" target="_blank" rel="noopener">핀란드 기술연구소: SMR 폐기물 관리 (연료, 반사체, 제어봉 치수표, 2022)</a></li><li><span>논문</span><a href="https://www.stackmet.com/wp-content/uploads/2020/08/small-modular-reactor-vessel-manufacture-stack-metallurgical-group-synertech.pdf" target="_blank" rel="noopener">미국 전력연구소: 뉴스케일 원자로용기 제작 (강재, 겉모양 그림, 2017)</a></li><li><span>연구개발</span><a href="https://www.nuscalepower.com/about/research" target="_blank" rel="noopener">뉴스케일파워: 부품 시험 (비상 밸브, 구동장치, 증기발생기 사진)</a></li><li><span>물성</span><a href="https://webbook.nist.gov/chemistry/fluid/" target="_blank" rel="noopener">미국 표준기술연구소: 물의 온도별 무게와 열</a></li><li><span>자료</span><a href="https://www-pub.iaea.org/MTCD/publications/PDF/P1500_CD_Web/htm/pdf/topic3/3S09_Hangon%20Kim.pdf" target="_blank" rel="noopener">한국수력원자력: 한국형 대형 원전 APR1400의 설계 (국제원자력기구 학회, 2009)</a></li><li><span>발표</span><a href="https://www.nuscalepower.com/press-releases/2026/nuscale-power-and-doosan-enerbility-sign-agreement-for-manufacturing-of-nuscale-power-module" target="_blank" rel="noopener">뉴스케일파워: 두산에너빌리티 제작 계약 (2026-10-29)</a></li><li><span>보도</span><a href="https://view.asiae.co.kr/en/article/2026081408424682376" target="_blank" rel="noopener">아시아경제: 두산에너빌리티·테라파워 제작 계약 (2026-08-14)</a></li><li><span>발표</span><a href="https://nuclearelectrica.ro/snn/en/2026/12/09/the-smr-investment-continues-with-usa-support/" target="_blank" rel="noopener">루마니아 원자력공사: SMR 사업을 다른 미국 기술로 계속 (2026-12-09)</a></li><li><span>보도</span><a href="https://www.ans.org/news/article-8658/nuclearelectrica-cuts-ties-with-nuscale-for-romanian-reactor-project/" target="_blank" rel="noopener">미국원자력학회: 루마니아 발주처의 결별과 뉴스케일의 답 (2026-12-11)</a></li><li><span>발표</span><a href="https://www.nuscalepower.com/press-releases/2026/nuscale-power-reports-third-quarter-2026-results" target="_blank" rel="noopener">뉴스케일파워: 2026년 3분기 실적 (TVA 협의 상황)</a></li><li><span>보도</span><a href="https://m.ceoscoredaily.com/page/view/2026052113462066005" target="_blank" rel="noopener">CEO스코어데일리: HD현대·테라파워 주기기 기본합의 (2026-05-21)</a></li><li><span>발표</span><a href="https://www.terrapower.com/terrapower-announces-deal-with-meta" target="_blank" rel="noopener">테라파워: 메타와 최대 8기 계약 (2026-01-09)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251217800832" target="_blank" rel="noopener">두산에너빌리티: SMR 전용 공장 투자 (2025-12-17)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260910800163" target="_blank" rel="noopener">HD현대중공업: SMR 전용 공장 투자 (2026-09-10)</a></li><li><span>발표</span><a href="https://x-energy.com/news/x-energy-doosan-enerbility-announce-16-unit-reservation-agreement-and-capacity-expansion-to-support-11-gw-pipeline/" target="_blank" rel="noopener">엑스에너지: 두산에너빌리티 16기분 강재 예약 계약 (2025-12-18)</a></li><li><span>발표</span><a href="https://x-energy.com/news/x-energy-alleima-doosan-enerbility-execute-first-order-for-nuclear-industrial-steam-generator-components/" target="_blank" rel="noopener">엑스에너지: 증기발생기 관 첫 주문, 두산에너빌리티가 감음 (2026-11-04)</a></li><li><span>협력사</span><a href="https://www.nuscalepower.com/about/strategic-partners" target="_blank" rel="noopener">뉴스케일파워: 전략 협력사와 투자사</a></li><li><span>보도</span><a href="https://www.world-nuclear-news.org/articles/second-nuscale-smr-steam-generator-tube-contract-for-alleima" target="_blank" rel="noopener">세계원자력뉴스: 두 번째 전열관 주문, 알레이마 (2025-01-27)</a></li><li><span>발표</span><a href="https://www.nuscalepower.com/press-releases/2026/framatome-and-nuscale-power-contract-to-support-global-supply-chain-and-accelerate-fuel-delivery" target="_blank" rel="noopener">뉴스케일파워: 프라마톰 연료 계약 (2026-03-10)</a></li><li><span>보도</span><a href="https://www.world-nuclear-news.org/articles/uprated-nuscale-smr-design-gets-us-approval" target="_blank" rel="noopener">세계원자력뉴스: 77MW 판 설계 승인 (2025-05-30)</a></li></ul></div>
+      <div class="sec"><p class="src">크기와 출력은 뉴스케일 기술 사양(2026)과 국제원자력기구 책자(2024)에 실린 77MW 판의 값입니다. 전열관의 수와 연료, 반사체, 제어봉의 치수는 <b>앞선 50MW 판</b>의 공개 자료에서 빌렸습니다. 부품의 높이는 뉴스케일 <b>공식 단면 그림</b>에서 쟀습니다(높이 오차 1% 안팎). 관 다발은 <b>네댓 가닥을 한 줄로 줄여</b> 그렸습니다. 급수실과 구동장치의 속, 히터와 응축기 관과 관 지지대의 수는 공개 자료에서 찾지 못해 <b>대표 배치</b>입니다. 붕괴열 제거 밸브를 비롯한 밸브의 종류와 속도 대표 배치입니다. 원자로 뚜껑의 안전밸브는 크기와 수를 찾지 못해 그리지 않았습니다. 보는 쪽 4분의 1을 잘라 속을 보였고, 조립한 그림에서는 잘라 낸 벽에 붙은 응축기 하나도 함께 뗐습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 수조 · 하부 격납용기</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>1 / 8</b></div><div class="pf"><span>수조 한 칸</span><b>약 6.1 m 네모</b></div><div class="pf"><span>물 깊이</span><b>약 16 m</b></div><div class="pf"><span>하부 지름 (그림에서 잼)</span><b>약 3.8 m</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">모듈의 아래쪽 3분의 2가 물에 잠겨 서는 자리입니다. 이 물이 마지막 냉각수입니다.</p><ol class="why"><li>모듈을 물속에 세웁니다. 왜? 격납용기 벽이 바로 물에 닿아야, 사고가 나도 펌프 없이 열이 빠지기 때문입니다. 식힐 물을 따로 끌어올 일이 없습니다.</li><li>격납용기는 허리에서 위아래로 나뉘고, 볼트로 잇습니다. 왜? 연료를 갈 때 볼트를 풀어 열어야 노심이 드러나기 때문입니다. 모듈을 수조 안의 교체 자리로 옮겨서 하므로 다른 모듈은 계속 전기를 만듭니다.</li><li>용기 속을 진공에 가깝게 비웁니다. 왜? 공기가 거의 없으면 열이 건너가지 못합니다. 보온병과 같은 원리입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>수조 바닥과 벽</summary><p>콘크리트 안쪽에 스테인리스강 판을 대어 물이 새지 않게 합니다. 모듈마다 한 칸씩 씁니다. 벽은 3m쯤에서 잘라 그렸습니다.</p></details>
+        <details><summary>수조 물</summary><p>남은 열을 마지막에 받아 내는 물입니다. 회사는 전기 없이도 모든 모듈의 열을 30일 넘게 받을 양이라고 설명합니다.</p></details>
+        <details><summary>지지 스커트 (받침 링)</summary><p>모듈을 수조 바닥에 세웁니다. 둘레에 줄지어 난 네모난 물구멍으로 물이 드나듭니다. 소재는 확인 못 함.</p></details>
+        <details><summary>하부 격납용기</summary><p>스테인리스강 용기입니다. 안쪽을 거의 진공으로 비워 열이 새지 않게 합니다. 벽 두께 약 75mm는 그림에서 쟀습니다.</p></details>
+        <details><summary>격납용기 플랜지와 볼트</summary><p>연료를 갈 때 이 볼트를 물속에서 풀어 위아래로 나눕니다. 볼트 수는 모형 사진의 간격으로 셈했습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 뉴스케일 안전 설계 논문 2023(수조 한 칸의 크기, 스테인리스강 용기, 진공, 물속에서 푸는 볼트), 기술 사양 2026(전체 크기), 공식 단면 그림과 겉모형 사진(하부 지름, 볼트 수), 국제원자력기구 책자 2024(연료 교체 순서). 콘크리트 벽과 바닥의 두께는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 하부 원자로용기 · 노심</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>2 / 8</b></div><div class="pf"><span>연료집합체</span><b>37개</b></div><div class="pf"><span>연료 높이</span><b>2.0 m</b></div><div class="pf"><span>노심 지름 (50MW 판)</span><b>1.51 m</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">우라늄이 쪼개지며 나는 열로 물을 데우는 자리입니다.</p><ol class="why"><li>연료가 대형 원전의 절반 길이입니다. 왜? 저절로 도는 물은 미는 힘이 약합니다. 연료가 짧아야 물이 지나며 잃는 압력이 작습니다.</li><li>노심 둘레를 두꺼운 스테인리스강(반사체)으로 채웁니다. 왜? 작은 노심에서는 중성자(우라늄을 쪼개는 알갱이)가 밖으로 많이 달아납니다. 되돌려 보내야 같은 연료로 열을 더 냅니다.</li><li>연료 일부에 가돌리늄을 섞습니다. 왜? 중성자를 흡수하는 물질이라, 자리를 골라 넣으면 열이 노심 한가운데로만 몰리지 않습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>하부 원자로용기</summary><p>노심을 아래에서 감싸는 용기입니다. 50MW 판의 시험 제작품은 저합금강이었습니다. 77MW 판의 소재는 확인 못 함.</p></details>
+        <details><summary>원자로 플랜지와 볼트</summary><p>두꺼운 고리 둘을 맞대고 긴 볼트로 죕니다. 연료를 갈 때 격납용기 다음으로 여기를 엽니다. 소재는 확인 못 함.</p></details>
+        <details><summary>반사체와 노심통</summary><p>스테인리스강 덩어리가 노심의 톱니 모양 테두리를 메웁니다. 바깥의 노심통은 오르는 물과 내리는 물을 나눕니다.</p></details>
+        <details><summary>연료집합체 37개</summary><p>산화우라늄 알갱이를 지르코늄 합금(M5) 관에 채운 다발입니다. 그림의 붉은색은 열을 내는 자리라는 표시이고, 실제 겉은 은회색입니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 핀란드 기술연구소 보고서 2022(앞선 50MW 판의 연료와 반사체 치수, 소재), 국제원자력기구 책자 2024(집합체 수, 지지격자), 미국 전력연구소 논문 2017(50MW 판 시험 제작품의 강재), 공식 단면 그림(용기와 플랜지의 크기). 볼트 수는 전력연구소 논문 그림의 간격으로 셈했습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 제어봉 · 하부 상승관</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>3 / 8</b></div><div class="pf"><span>제어봉</span><b>16개</b></div><div class="pf"><span>조절용 · 정지용</span><b>4개 · 12개</b></div><div class="pf"><span>제어봉 하나 (50MW 판)</span><b>막대 24가닥</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">제어봉을 넣고 빼서 반응을 조절하고, 급하면 떨어뜨려 멈추는 부분입니다.</p><ol class="why"><li>평소에는 16개 가운데 4개만 움직입니다. 왜? 급할 때 떨어뜨릴 몫을 늘 위에 남겨 두려는 것입니다. 12개는 들어 올려 두고 4개로만 출력을 조절합니다. 전기가 끊기면 열여섯 개가 모두 떨어집니다.</li><li>물에 붕산도 녹여 씁니다. 왜? 제어봉은 빠르지만 꽂은 자리의 반응만 줄입니다. 물에 녹인 붕산은 느리지만 노심 전체의 반응을 고르게 줄입니다.</li><li>노심 위에서 상승관이 좁아집니다. 왜? 가운데 관이 가늘어야 그 둘레에 증기발생기가 들어갈 자리가 생기기 때문입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>상부 노심판</summary><p>연료가 물살에 떠오르지 않게 위에서 잡고, 데워진 물을 구멍으로 올려 보냅니다. 구멍의 자리는 대표 배치, 소재는 확인 못 함.</p></details>
+        <details><summary>제어봉 집합체 16개</summary><p>탄화붕소와 은·인듐·카드뮴 합금을 스테인리스 관에 채운 막대입니다(50MW 판). 77MW 판은 책자에 탄화붕소만 나옵니다.</p></details>
+        <details><summary>하부 상승관</summary><p>노심을 나온 약 316도의 물을 모아 위로 올립니다. 빼 올린 제어봉이 머무는 자리이기도 합니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 국제원자력기구 책자 2024(제어봉의 수와 쓰임, 붕산), 핀란드 기술연구소 보고서 2022(50MW 판의 막대 수, 길이, 흡수체, 피복), 공식 단면 그림(상승관의 높이와 지름), 미국 전력연구소 논문 2017(뚜껑 그림에서 16개의 자리).</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 증기발생기</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>4 / 8</b></div><div class="pf"><span>전열관 (50MW 판)</span><b>1,380개</b></div><div class="pf"><span>관 하나 (50MW 판으로 계산)</span><b>약 24 m</b></div><div class="pf"><span>관 굵기</span><b>15.9 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">가운데로 오른 뜨거운 물이 둘레의 관을 스치며 내려가고, 관 속 물은 증기가 됩니다.</p><ol class="why"><li>관을 용수철처럼 감습니다(나선형 증기발생기). 왜? 곧게 세우면 높이 7m가 한계지만, 감으면 약 24m가 들어가기 때문입니다(50MW 판). 열을 받는 넓이가 늘어 물방울 없는 마른 증기가 나옵니다.</li><li>원자로 물이 관 바깥을, 증기가 될 물이 관 안을 지납니다. 왜? 바깥은 138bar이고 안쪽은 그 3분의 1도 안 되기 때문입니다. 밖에서 더 세게 누르니 관이 부풀어 터질 일이 적습니다. 대형 원전은 반대입니다.</li><li>관 다발 두 벌을 서로 엇갈려 감습니다. 왜? 한 벌이 멈춰도 다른 한 벌이 상승관 둘레 전체에서 고르게 열을 뺍니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>상부 상승관</summary><p>증기발생기 한가운데의 상승관입니다. 안쪽 물은 뜨겁고 바깥쪽 물은 식어, 둘의 무게 차이가 물을 돌립니다. 소재는 확인 못 함.</p></details>
+        <details><summary>나선 전열관</summary><p>녹에 강한 니켈 합금 690 관입니다. 아래에서 들어온 물이 감겨 오르며 끓어 증기로 나갑니다. 그림은 겹을 계단처럼 벗겼습니다.</p></details>
+        <details><summary>관 지지대</summary><p>얇은 판에서 혀를 잘라 세워 관을 받칩니다. 수와 자리는 대표 배치입니다. 시험품은 304L 스테인리스였고, 실물 소재는 확인 못 함.</p></details>
+        <details><summary>제어봉 구동축 16개</summary><p>꼭대기의 구동장치와 노심의 제어봉을 잇는 막대입니다. 군데군데 놓인 받침판이 떨림을 잡습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 베트남 원자력연구소 논문 2020(50MW 판의 전열관 수, 겹 수, 전열 넓이), 뉴스케일 시험 논문 2022(굵기와 두께, 니켈 합금 690, 지지대), 국제원자력기구 책자 2024(엇갈린 두 벌), 공식 단면 그림(다발의 높이와 지름). 관 하나의 길이는 전열 넓이에서 셈했습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 상부 원자로용기 · 가압기</b><span class="k">그룹 · 8</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>5 / 8</b></div><div class="pf"><span>용기 전체 높이</span><b>17.7 m</b></div><div class="pf"><span>안지름</span><b>2.7 m</b></div><div class="pf"><span>운전 압력</span><b>138 bar</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">증기발생기를 감싸고, 맨 위에 증기를 모아 물이 끓지 않게 압력을 지키는 용기입니다.</p><ol class="why"><li>압력을 지키는 가압기를 따로 두지 않고 맨 위에 넣었습니다. 왜? 한 용기에 넣으면 사고 때 끊어질 굵은 관이 없습니다. 대형 원전의 가압기는 굵은 관으로 이은 별도의 탱크입니다.</li><li>물을 138bar로 누릅니다. 왜? 316도의 물은 누르지 않으면 곧바로 끓기 때문입니다. 연료 겉면이 늘 물에 젖어 있어야 열이 잘 빠집니다.</li><li>제어봉을 위에서 매답니다. 왜? 전기가 끊기면 쥐고 있던 전자석이 풀려 막대가 제 무게로 떨어집니다. 사람이 누르지 않아도 멈춥니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>상부 원자로용기</summary><p>저합금강 용기의 안팎에 녹을 막는 금속을 입힙니다(50MW 판의 제작 논문). 두산에너빌리티가 첫 제작 계약을 맺은 부분입니다.</p></details>
+        <details><summary>급수실 4곳</summary><p>터빈을 돌고 온 물이 들어와 관 끝으로 갈라지는 방입니다. 뒤쪽과 잘린 쪽은 안 보입니다. 속은 대표 배치, 소재는 확인 못 함.</p></details>
+        <details><summary>증기실 4곳</summary><p>저합금강으로 만든 두꺼운 고리 속의 방입니다(50MW 판의 제작 논문). 옆 뚜껑을 열면 관 끝을 살필 수 있습니다.</p></details>
+        <details><summary>가압기 바닥판</summary><p>상승관을 오른 물을 아래로 꺾어 보내고, 위의 더 뜨거운 물과 섞이지 않게 막습니다. 구동축이 뚫고 지납니다. 소재는 확인 못 함.</p></details>
+        <details><summary>가압기 히터</summary><p>옆에서 꽂은 전기 히터가 물을 끓여 증기층을 키우면 압력이 오릅니다. 막대의 수는 대표 배치, 소재는 확인 못 함.</p></details>
+        <details><summary>비상 노심냉각 밸브 4개</summary><p>위의 둘이 증기를 격납용기로 빼면, 식어 고인 물이 아래 둘로 되돌아옵니다. 놓인 방향은 대표 배치, 소재는 확인 못 함.</p></details>
+        <details><summary>제어봉 구동장치 16개</summary><p>전자석이 걸쇠를 움직여 막대를 한 칸씩 올립니다. 전기가 끊기면 걸쇠가 벌어져 막대가 떨어집니다. 속은 대표 배치, 소재는 확인 못 함.</p></details>
+        <details><summary>원자로 받침</summary><p>원자로를 바닥에 세우지 않고 벽의 턱에 겁니다. 단면 그림에서 모양과 자리를 쟀습니다. 개수와 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 국제원자력기구 책자 2024(크기, 히터와 분무, 비상 밸브의 수), 미국 전력연구소 논문 2017(50MW 판의 용기 강재, 겉모양, 노즐의 자리), 뉴스케일 안전 설계 논문 2023(바닥판에서 꺾이는 물길, 밸브의 쓰임), 뉴스케일 연구개발 페이지(구동장치 방식, 밸브의 자리), 뉴스케일 2026-10-29 발표(제작 계약).</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 상부 격납용기</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>6 / 8</b></div><div class="pf"><span>바깥지름</span><b>4.6 m</b></div><div class="pf"><span>설계 압력</span><b>83 bar</b></div><div class="pf"><span>평소 속 압력</span><b>0.07 bar 아래</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">원자로를 한 번 더 감싸, 새어 나온 증기를 가두고 물로 되돌리는 용기입니다.</p><ol class="why"><li>대형 원전은 두꺼운 콘크리트 건물이 증기를 가둡니다. 여기서는 작은 강철 용기가 그 일을 합니다. 왜? 지름이 작을수록 같은 두께로 더 높은 압력을 버티기 때문입니다. 이 용기는 83bar까지 견디게 설계했습니다.</li><li>증기가 벽에 닿으면 물이 됩니다. 왜? 벽 바깥이 수조 물이라 늘 차갑습니다. 맺힌 물은 아래로 모여 재순환 밸브로 원자로에 돌아갑니다.</li><li>측면에 점검구 뚜껑을 여러 개 달았습니다. 왜? 용기를 위아래로 가르지 않고도 증기발생기의 관 끝과 히터를 손보기 위해서입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>상부 격납용기</summary><p>새어 나온 증기를 가두는 바깥 용기입니다. 모듈은 세 조각으로 나뉘어 트럭, 기차, 바지선으로 갑니다. 어깨부터는 자르지 않았습니다.</p></details>
+        <details><summary>점검구 뚜껑 8개</summary><p>측면의 여섯은 지름 약 0.9m이고 볼트 24개로 잠급니다. 수는 그림과 사진으로 셈했습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 뉴스케일 기술 사양 2026(크기, 설계 압력, 속 압력), 안전 설계 논문 2023(스테인리스강, 벽에서 식는 증기), 공식 단면 그림과 겉모형 사진(벽 두께, 뚜껑의 자리와 볼트 수), 제품 페이지(세 조각 운반).</p></div>
+    </div>
+
+    <div class="panel" data-p="7">
+      <div class="ihead"><b>⑦ 붕괴열 제거 계통</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>7 / 8</b></div><div class="pf"><span>계열</span><b>2벌</b></div><div class="pf"><span>한 벌의 능력</span><b>남은 열 100 %</b></div><div class="pf"><span>펌프</span><b>없음</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">원자로가 멈춘 뒤에도 나는 열을 수조 물에 버려 식히는 장치입니다.</p><ol class="why"><li>멈춘 원자로도 한동안 뜨겁습니다. 왜? 쪼개진 조각들이 계속 열을 냅니다. 이 남은 열을 붕괴열이라 부릅니다. 빼지 못하면 연료가 상합니다.</li><li>평소에는 밸브로 막아 둡니다. 왜? 늘 열려 있으면 증기가 터빈으로 가지 않고 수조에 열을 버리기 때문입니다. 사고가 나거나 전기가 끊기면 밸브가 열려 증기를 응축기로 보냅니다.</li><li>펌프 없이 돕니다. 왜? 증기발생기에서 올라온 증기가 찬 관에서 물이 되고, 무거워진 물이 제 무게로 내려가 다시 끓기 때문입니다.</li><li>두 벌을 답니다. 왜? 하나가 고장 나도 식어야 하기 때문입니다. 한 벌만으로도 남은 열을 모두 버릴 수 있습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>붕괴열 응축기 2대</summary><p>격납용기 바깥에 붙어 물에 잠겨 있습니다. 앞줄 관 10개는 모형 사진, 뒷줄은 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>응축기 배관</summary><p>상부에서 두 갈래로 나뉘어 밸브를 지난 뒤 다시 합쳐 내려옵니다. 식은 물은 하부에서 증기발생기로 돌아갑니다. 소재는 확인 못 함.</p></details>
+        <details><summary>붕괴열 제거 밸브 4개</summary><p>평소에는 닫혀 증기가 터빈으로만 갑니다. 사고 때 열려 증기를 응축기로 보냅니다. 종류와 크기는 대표 배치, 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 국제원자력기구 책자 2024(두 계열, 계열마다 100%), 뉴스케일 안전 설계 논문 2023(물의 흐름, 한 벌에 둘씩 나란한 밸브), 공식 단면 그림과 겉모형 사진(자리, 앞줄 관 10개, 배관의 굽은 모양). 밸브의 종류와 크기는 공개되지 않아 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="8">
+      <div class="ihead"><b>⑧ 상부 배관 · 작업대</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>8 / 8</b></div><div class="pf"><span>주증기관</span><b>2줄</b></div><div class="pf"><span>급수관</span><b>2줄</b></div><div class="pf"><span>터빈 입구 압력</span><b>33 bar</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">증기를 터빈으로 보내고 식은 물을 돌려받는 관이 모인 꼭대기입니다.</p><ol class="why"><li>관을 모두 꼭대기로 냅니다. 왜? 꼭대기는 물 위라서 사람이 손볼 수 있기 때문입니다. 연료를 갈 때는 관만 떼면 모듈을 그대로 옮길 수 있습니다.</li><li>관마다 격리밸브를 답니다. 왜? 사고가 나면 모듈을 바깥과 끊어야 증기가 응축기로만 돌며 식기 때문입니다.</li><li>모듈마다 터빈이 따로 있습니다. 왜? 한 모듈을 세우고 연료를 갈아도 나머지는 계속 전기를 만들 수 있어야 합니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>주증기관 2줄</summary><p>33bar 증기가 이 관으로 나가 터빈을 돌립니다. 굵기와 굽은 모양은 단면 그림과 모형 사진에서 쟀습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>급수관 2줄</summary><p>터빈을 돌고 물로 돌아온 물을 급수실로 보냅니다. 증기보다 부피가 훨씬 작아 관도 가늡니다. 소재는 확인 못 함.</p></details>
+        <details><summary>격리밸브 4개</summary><p>전기가 끊기면 안전한 쪽으로 저절로 움직입니다. 관마다 하나로 그린 수와 밸브의 속은 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>작업대와 난간</summary><p>관이 지나는 구멍이 난 바닥과 난간입니다. 난간의 노란색은 실물 크기 모형(2015)을 따랐습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>작업대 기둥</summary><p>격납용기의 둥근 어깨를 딛고 작업대를 받칩니다. 앞쪽에 빗대가 하나 있습니다. 굵기는 대표 배치, 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 공식 단면 그림과 겉모형 사진(관과 작업대의 자리와 크기), 뉴스케일 기술 사양 2026(터빈 입구 압력), 안전 설계 논문 2023(격리밸브의 움직임), 국제원자력기구 책자 2024(모듈마다 터빈, 연료 교체). 밸브의 종류와 관 굵기는 공개되지 않았습니다.</p></div>
+    </div>
+  </aside>
+</main>
+<script>
+const PAGE={"title":"소형모듈원자로 (SMR)","scale":["실제 비율 · 1칸 = 50mm","1칸 = 50mm · 세 줄로 벌림"],"view":{"asm":[28,19.7,562,712],"ex":[48.6,-42.6,611.5,774.6]},"layers":[{"name":"① 수조 · 하부 격납용기","tip":"모듈이 서는 물과 바깥 용기의 하부","ex":[0,0,0],"lv":"l","parts":[{"name":"수조 바닥과 벽","spec":"스테인리스강을 댄 콘크리트. 한 칸 약 6.1m 네모","c":"#d3cfc5","lv":"l","d":"pool"},{"name":"수조 물","spec":"모듈을 둘러싼 물. 깊이 약 16m","c":"#a9c8de","lv":"l","d":"pool"},{"name":"지지 스커트 (받침 링)","spec":"모듈이 딛고 서는 둥근 받침. 바깥지름 약 4.0m","c":"#b1b8be","lv":"m","d":"pool"},{"name":"하부 격납용기","spec":"노심 둘레를 감싸는 바깥 용기. 바깥지름 약 3.8m","c":"#c5cacf","lv":"l","d":"wall"},{"name":"격납용기 플랜지와 볼트","spec":"용기를 위아래로 가르는 이음매. 볼트 약 60개","c":"#8f979f","lv":"m","d":"cflg"}]},{"name":"② 하부 원자로용기 · 노심","tip":"열을 내는 연료와 그것을 담은 용기","ex":[121.8,-121.8,-62],"lv":"m","parts":[{"name":"하부 원자로용기","spec":"노심을 담는 용기. 바깥지름 약 2.65m(그림에서 잼)","c":"#a7b0b9","lv":"m","d":"rflg"},{"name":"원자로 플랜지와 볼트","spec":"원자로용기를 위아래로 가르는 이음매. 볼트 약 36개(50MW 판 그림)","c":"#98a1aa","lv":"s","d":"rflg"},{"name":"반사체와 노심통","spec":"두께 64~310mm의 스테인리스강(50MW 판)과 얇은 원통","c":"#9ba4ad","lv":"m","d":"core"},{"name":"연료집합체 37개","spec":"17 × 17칸, 연료봉 264개. 길이 2.44m(50MW 판)","c":"#c9563f","lv":"m","d":"fuel"}]},{"name":"③ 제어봉 · 하부 상승관","tip":"반응을 멈추는 막대와 뜨거운 물이 모이는 방","ex":[121.8,-121.8,36],"lv":"s","parts":[{"name":"상부 노심판","spec":"연료 위를 누르는 구멍 난 판","c":"#b3bbc2","lv":"s","d":"rod"},{"name":"제어봉 집합체 16개","spec":"막대 24가닥을 손잡이 하나에 묶은 것. 길이 2.4m(50MW 판)","c":"#7a838c","lv":"m","d":"rod"},{"name":"하부 상승관","spec":"노심 위의 넓은 관. 바깥지름 약 1.8m","c":"#cfc7ae","lv":"m","d":"loop"}]},{"name":"④ 증기발생기","tip":"뜨거운 물로 증기를 만드는 나선 관 다발","ex":[121.8,-121.8,98],"lv":"l","parts":[{"name":"상부 상승관","spec":"뜨거운 물이 오르는 관. 바깥지름 약 1.4m","c":"#d6cfb9","lv":"m","d":"loop"},{"name":"나선 전열관","spec":"50MW 판은 1,380개를 21겹으로 감음. 지름 15.9mm, 두께 1.27mm","c":"#8fa2b4","lv":"l","d":"coil"},{"name":"관 지지대","spec":"겹 사이에 끼운 세로 판. 혀를 세워 관을 받침","c":"#e6e9ec","lv":"s","d":"coil"},{"name":"제어봉 구동축 16개","spec":"상승관 속을 지나는 긴 막대","c":"#d3d8dc","lv":"s","d":"crdm"}]},{"name":"⑤ 상부 원자로용기 · 가압기","tip":"두산에너빌리티가 첫 제작 계약을 맺은 상부 원자로 모듈","ex":[67.5,-67.5,22],"lv":"l","parts":[{"name":"상부 원자로용기","spec":"증기발생기와 가압기를 담는 압력용기","c":"#a1abb5","lv":"l","d":"wall"},{"name":"급수실 4곳","spec":"찬물을 관마다 나누는 방(급수 플레넘). 수는 50MW 판 그림","c":"#96a1ab","lv":"s","d":"feed"},{"name":"증기실 4곳","spec":"관에서 나온 증기가 모이는 방(증기 플레넘). 수는 50MW 판 그림","c":"#8c98a3","lv":"s","d":"steam"},{"name":"가압기 바닥판","spec":"물길을 꺾고 가압기를 나누는 구멍 난 판","c":"#b5bdc4","lv":"s","d":"steam"},{"name":"가압기 히터","spec":"위쪽 물을 끓이는 전기 히터 묶음","c":"#a88467","lv":"s","d":"pzr"},{"name":"비상 노심냉각 밸브 4개","spec":"배기 밸브 2개(상부), 재순환 밸브 2개(하부)","c":"#d5dade","lv":"s","d":"valve"},{"name":"제어봉 구동장치 16개","spec":"전자석으로 제어봉을 쥐고 올리는 장치(CRDM)","c":"#535b64","lv":"m","d":"crdm"},{"name":"원자로 받침","spec":"원자로용기를 격납용기 벽의 턱에 거는 팔","c":"#8f99a3","lv":"s","d":"wall"}]},{"name":"⑥ 상부 격납용기","tip":"사고 때 증기를 가두고 식히는 바깥 용기","ex":[0,0,30],"lv":"l","parts":[{"name":"상부 격납용기","spec":"바깥지름 4.6m의 스테인리스강 압력용기","c":"#cdd2d6","lv":"l","d":"wall"},{"name":"점검구 뚜껑 8개","spec":"볼트로 잠근 뚜껑. 측면 6개, 어깨 아래 사람 출입구 1개, 꼭대기 1개","c":"#b1b8bf","lv":"s","d":"cover"}]},{"name":"⑦ 붕괴열 제거 계통","tip":"전기 없이 남은 열을 수조에 버리는 응축기 (DHRS)","ex":[-57,57,14],"lv":"m","parts":[{"name":"붕괴열 응축기 2대","spec":"굵은 통 둘 사이에 가는 세로 관을 세운 것","c":"#aeb6bd","lv":"m","d":"dhrs"},{"name":"응축기 배관","spec":"주증기관에서 갈라져 내려오는 관","c":"#c3c9cf","lv":"s","d":"dhrs"},{"name":"붕괴열 제거 밸브 4개","spec":"한 벌에 둘씩 나란히. 평소에는 닫혀 있음","c":"#9aa7b5","lv":"s","d":"msiv"}]},{"name":"⑧ 상부 배관 · 작업대","tip":"증기를 터빈으로 보내고 물을 돌려받는 자리","ex":[0,0,62],"lv":"m","parts":[{"name":"주증기관 2줄","spec":"증기를 터빈으로 보내는 굵은 관","c":"#c9ced3","lv":"s","d":"msiv"},{"name":"급수관 2줄","spec":"식은 물을 돌려받는 가는 관","c":"#bcc3ca","lv":"s","d":"msiv"},{"name":"격리밸브 4개","spec":"비상 때 모듈을 바깥과 끊는 주증기 · 급수 밸브","c":"#9aa7b5","lv":"s","d":"msiv"},{"name":"작업대와 난간","spec":"밸브를 손보는 자리. 폭 약 4.3m","c":"#d5d9dc","lv":"m","d":"plat"},{"name":"작업대 기둥","spec":"격납용기 어깨에 세운 받침","c":"#a4adb6","lv":"s","d":"plat"}]}],"detail":{"loop":{"name":"자연순환 물길의 세로 단면","size":[126,56],"link":{"노심":"core","나선 전열관":"coil","가압기":"pzr","꺾이는 자리":"steam","노심 하부":"rflg"}},"pool":{"name":"수조와 지지 스커트의 단면","size":[200,60],"link":{"격납용기 바닥":"wall","하부 원자로용기":"rflg"}},"wall":{"name":"두 겹 용기 벽의 단면","size":[190,50],"link":{"전열관":"coil"}},"cflg":{"name":"격납용기 플랜지의 단면","size":[150,56],"link":{"격납용기 벽":"wall"}},"rflg":{"name":"원자로용기 플랜지의 단면","size":[190,50],"link":{"노심통":"core","연료집합체":"fuel","재순환 밸브 자리":"valve","격납용기 벽":"wall"}},"core":{"name":"노심의 가로 단면","size":[190,190],"link":{"연료집합체":"fuel","제어봉 자리":"rod","내려오는 물":"loop","원자로용기 벽":"wall"}},"fuel":{"name":"연료집합체의 세로 단면","size":[156,54],"link":{"제어봉 안내관":"rod"}},"rod":{"name":"제어봉과 안내관의 단면","size":[150,60],"link":{"구동축":"crdm","연료의 안내관":"fuel"}},"coil":{"name":"나선 전열관 다발의 단면","size":[204,54],"link":{"전열관 한 가닥":"boil","상승관 벽":"loop","원자로용기 벽":"wall"}},"boil":{"name":"전열관 속에서 끓는 물의 단면","size":[106,30],"link":{"입구 조임":"feed","마른 증기":"steam"}},"feed":{"name":"급수실과 관판의 단면","size":[190,60],"link":{"입구 조임":"boil","전열관":"coil","원자로용기 벽":"wall"}},"steam":{"name":"증기실과 가압기 바닥판의 단면","size":[212,56],"link":{"전열관":"coil","점검 뚜껑":"cover","꺾이는 물":"loop","구동축":"crdm","가압기 물":"pzr","원자로용기 벽":"wall"}},"pzr":{"name":"가압기의 세로 단면","size":[200,90],"link":{"가압기 바닥판":"steam","구동축 관":"crdm","원자로용기 벽":"wall"}},"crdm":{"name":"제어봉 구동장치의 단면","size":[132,50],"link":{"제어봉으로":"rod"}},"valve":{"name":"비상 노심냉각 밸브의 단면","size":[204,56],"link":{"격납용기 벽":"wall"}},"dhrs":{"name":"붕괴열 응축기의 단면 (사고 때)","size":[204,50],"link":{"식은 물 나감":"feed","증기 들어옴":"msiv","격납용기 벽":"wall"}},"cover":{"name":"점검구 뚜껑의 단면","size":[196,80],"link":{"격납용기 벽":"wall","내부 뚜껑":"steam"}},"msiv":{"name":"주증기 격리밸브와 붕괴열 제거 밸브의 단면 (평소)","size":[176,50],"link":{"응축기로 가는 갈래":"dhrs","격납용기 상부":"wall"}},"plat":{"name":"작업대와 기둥의 단면","size":[190,66],"link":{"주증기관":"msiv"}}}};
+PAGE.draw=({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground})=>{
+/* 1칸 = 50mm. 축은 (0,0), z 는 받침 링 바닥에서 잰 높이. 보는 쪽 4분의 1(x>0, y>0)을 잘라 속을 보인다. 모듈의 앞은 +y 쪽.
+   높이와 지름은 뉴스케일 2026년 단면 그림에서, 원자로용기의 생김새는 EPRI 논문의 그림에서 쟀다 */
+const INK='#23262b',CNV='#c5cacf',RPV='#a7b0b9',CF='#e1e4e7',COIL='#8fa2b4',RIS='#cfc7ae',FUEL='#c9563f',SD='#8b949d',SK=MAT.steelD,WT=a=>'rgba(92,152,204,'+a+')',CONC='#d3cfc5';
+const Q=[90,360],BK=[142.5,307.5],FL=[[90,142.5],[307.5,360]],SB=[-1,1],N=48;
+const rc=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],pol=(r,a)=>[r*Math.cos(a*RD),r*Math.sin(a*RD)],cyl=(r,a,z)=>[...pol(r,a),z];
+/* 보는 방향(1,1,1)으로 밀면 화면 자리는 그대로이고 앞뒤만 벌어진다. 겹겹의 통이 서로를 자르지 않게 순서(k)를 매긴다 */
+const p2=(name,li,f)=>part(name,{asm:b=>f(b,(k,g)=>b.move([k*6e3,k*6e3,k*6e3],g),false),ex:b=>f(b,(k,g)=>{const d=li*3e5+k*6e3;b.move([d,d,d],g);},true)});
+/* 겹겹의 통: 뒤 절반을 먼저(k0), 앞의 두 조각을 나중에(k1) 놓는다 */
+const sh=(b,at,k0,k1,pr,c,o)=>{o=Object.assign({n:N,cut:CF},o||{});at(k0,()=>b.rev('z',0,0,pr,c,Object.assign({},o,{arc:BK,nocut:true})));at(k1,()=>FL.forEach(a=>b.rev('z',0,0,pr,c,Object.assign({},o,{arc:a}))));};
+/* 반지름 방향으로 누운 것: 방위각 a 로 돌려 놓는다. t 만큼 아래로 기울인다 */
+const rad=(b,a,z,t,f)=>b.turn('z',a,[0,0,0],()=>t?b.turn('y',t,[27,0,z],f):f());
+const PA=4.3,ROD=range(16,k=>[(k%4)-(k>>2),(k%4)+(k>>2)-3]).map(q=>[q[0]*PA,q[1]*PA]);
+const FA=range(49,i=>[i%7-3,(i/7|0)-3]).filter(([u,v])=>Math.abs(u)<=(Math.abs(v)===3?1:Math.abs(v)===2?2:3));
+
+/* ① 수조 · 격납용기 아래통 */
+const G0=95,G1=61,WZ=323,WH=58,LNR='#e4e7e9';
+p2('수조 바닥과 벽',0,(b,at)=>{at(-6,()=>{b.box(-G0,G0,-G0,G0,-15,0,CONC);b.rect('z',0,-G1,G1,-G1,G1,LNR);b.lines([-30.5,0,30.5].flatMap(u=>[[[u,-G1,.1],[u,G1,.1]],[[-G1,u,.1],[G1,u,.1]]]),.5,.3);
+  b.box(-G0,-G1,-G0,G0,0,WH,CONC,{t:'#ebe8e0'});b.box(-G1,G0,-G0,-G1,0,WH,CONC,{t:'#ebe8e0'});b.rect('x',-G1,-G1,G1,0,WH,LNR);b.rect('y',-G1,-G1,G1,0,WH,LNR);
+  b.lines([-30.5,0,30.5].flatMap(u=>[[[-G1,u,0],[-G1,u,WH]],[[u,-G1,0],[u,-G1,WH]]]).concat([[[-G1,G1,29],[-G1,-G1,29],[G1,-G1,29]]]),.5,.3);});
+ at(21,()=>{b.box(G1,G0,-G1,G0,0,5,CONC,{t:'#ebe8e0'});b.box(-G1,G1,G1,G0,0,5,CONC,{t:'#ebe8e0'});});});
+const WP=[[0,2.4,42,42],[2.4,31.2,39.85,39.85],[31.2,66.6,37.75,37.75],[66.6,83.4,37.75,45.72],[83.4,154.9,45.72,45.72],[154.9,157,47.5,53.8],[157,168.2,53.8,53.8],[168.2,170.3,53.8,47.5],[170.3,WZ,45.72,45.72]].map(([z0,z1,r0,r1])=>[[r0,z0],[G1,z0],[G1,z1],[r1,z1]]);
+p2('수조 물',0,(b,at)=>{const L='#4f86c4',W=a=>[WT(a),{raw:true,a:1}],arc=(a,c)=>range(13,i=>pol(45.9,a+(c-a)*i/12));
+ at(-5,()=>{b.rect('x',-G1+.3,-G1,G1,0,WZ,...W(.17));b.rect('y',-G1+.3,-G1,G1,0,WZ,...W(.13));b.rect('z',.3,-G1,G1,-G1,G1,...W(.2));b.flat('z',WZ,[[-G1,G1],[-G1,-G1],[G1,-G1],...arc(-45,-225)],...W(.3));
+  b.lines([[[-G1,G1,WZ],[-G1,-G1,WZ],[G1,-G1,WZ]],[[-G1,-G1,0],[-G1,-G1,WZ]]],.8,.5,L);});
+ at(20,()=>{b.rect('x',G1,-G1,0,0,WZ,...W(.1));b.rect('y',G1,-G1,0,0,WZ,...W(.13));b.flats('x',0,WP,...W(.4));b.flats('y',0,WP,...W(.33));
+  b.flat('z',WZ,[[0,G1],[-G1,G1],...arc(135,90)],...W(.3));b.flat('z',WZ,[[G1,-G1],[G1,0],...arc(0,-45)],...W(.3));
+  b.lines([[[0,G1,0],[0,G1,WZ],[-G1,G1,WZ],[-G1,G1,0]],[[G1,0,0],[G1,0,WZ],[G1,-G1,WZ],[G1,-G1,0]],[[0,G1,WZ],[0,46,WZ]],[[G1,0,WZ],[46,0,WZ]],[[0,G1,0],[-G1,G1,0]],[[G1,0,0],[G1,-G1,0]]],.8,.6,L);});});
+p2('지지 스커트 (받침 링)',0,(b,at)=>{const pr=[[0,38.2],[0,42],[2.4,42],[2.4,39.85],[31.2,39.85],[31.2,38.2]],o={n:N};at(-1,()=>b.rev('z',0,0,pr,'#b1b8be',Object.assign({arc:BK,nocut:true},o)));
+ at(9,()=>{b.rev('z',0,0,pr,'#b1b8be',Object.assign({arc:[-52.5,142.5],nocut:true},o));[6.5,26].forEach(z=>b.lines(range(7,i=>range(3,j=>cyl(40,-38+i*28+j*2+(z>9?14:0),z))),2,.75,'#4a525b'));b.lines([range(27,i=>cyl(39.95,-45+i*6.92,16))],.6,.45);});});
+const NB=[[31.2,36.25],[31.2,37.75],[18,37.75],[10,33],[5,24],[2.8,12],[2.6,0],[4.1,0],[4.3,12],[6.4,23.4],[11.2,32],[18.6,36.25]];
+p2('하부 격납용기',0,(b,at)=>{at(0,()=>b.rev('z',0,0,NB,CNV,{n:N,arc:[90,360],nocut:true}));at(.2,()=>b.rev('z',0,0,NB,CNV,{n:N,arc:[0,90],nocut:true}));
+ sh(b,at,.3,8,[[31.2,36.25],[31.2,37.75],[66.6,37.75],[83.4,45.72],[154.9,45.72],[154.9,44.22],[84,44.22],[67.2,36.25]],CNV,{ins:'#a9b0b7',smooth:15});});
+const CB=range(45,i=>90+6*(i+.5)),near=a=>a<143||a>307;
+p2('격납용기 플랜지와 볼트',0,(b,at,ex)=>{sh(b,at,.34,8.1,[[154.9,44.22],[154.9,47.5],[157,53.8],[162.6,53.8],[162.6,44.22]],'#b5bcc3',{ins:'#a9b0b7'});
+ const st=(k,L,z0,z1,r,c,o)=>at(k,()=>b.pins('z',L.map(a=>pol(50.4,a)),z0,z1,r,c,o)),V=CB.filter(near),H=CB.filter(a=>!near(a));
+ st(8.05,V,148,154.9,1.35,SK,{n:8});if(ex){st(.5,H,162.6,177,1.15,'#a2aab2',{n:8});st(8.2,V,162.6,177,1.15,'#a2aab2',{n:8});}else{st(8.7,V,170.3,174.4,1.75,SK,{hex:1});st(8.72,V,174.4,177,1.15,'#a2aab2',{n:8});}});
+
+/* ② 원자로 아래통 · 노심 */
+const RB=[[21,24.3],[21,26.6],[17.5,25.6],[14.8,21.5],[13,13],[12.6,0],[14.9,0],[15.3,12.5],[17,20.3],[19.4,23.6]];
+p2('하부 원자로용기',1,(b,at)=>{at(.9,()=>b.pins('z',[[0,0]],7.6,13,3,RPV));at(1,()=>b.rev('z',0,0,RB,RPV,{n:N,arc:[90,360],nocut:true}));at(1.1,()=>b.rev('z',0,0,RB,RPV,{n:N,arc:[0,90],nocut:true}));
+ sh(b,at,1.2,6,[[21,24.3],[21,26.6],[72.8,26.6],[72.8,24.3]],RPV,{ins:'#99a2ab'});});
+const RS=range(27,i=>90+10*(i+.5));
+p2('원자로 플랜지와 볼트',1,(b,at,ex)=>{sh(b,at,1.3,6.1,[[72.8,24.3],[72.8,31.5],[77.5,36.9],[84,36.9],[84,24.3]],'#b2bac1',{ins:'#99a2ab'});
+ const st=(k,L,z0,z1,r,c,o)=>at(k,()=>b.pins('z',L.map(a=>pol(33.6,a)),z0,z1,r,c,o)),V=RS.filter(near),H=RS.filter(a=>!near(a));
+ st(6.05,V,63,69.5,.95,'#b3bac1',{n:8});st(6.06,V,69.5,74,1.5,SK,{n:10});
+ if(ex){st(1.35,H,84,104,1,'#a2aab2',{n:8});st(6.3,V,84,104,1,'#a2aab2',{n:8});}else{st(6.6,V,94.4,101,1.7,SK,{hex:1});st(6.62,V,101,105,.95,'#a2aab2',{n:8});}});
+/* 연료가 놓인 톱니 모양 테두리의 바깥을 메우는 반사체 */
+const EDG=[[15.05,0],[15.05,-6.45],[10.75,-6.45],[10.75,-10.75],[6.45,-10.75],[6.45,-15.05],[-6.45,-15.05],[-6.45,-10.75],[-10.75,-10.75],[-10.75,-6.45],[-15.05,-6.45],[-15.05,6.45],[-10.75,6.45],[-10.75,10.75],[-6.45,10.75],[-6.45,15.05],[0,15.05]];
+p2('반사체와 노심통',1,(b,at)=>{sh(b,at,2,4,[[18,17.9],[18,18.6],[71,18.6],[71,17.9]],'#b9c0c7',{ins:'#858e97'});
+ at(3,()=>{b.prism('z',range(37,i=>pol(17.75,90+7.5*i)).concat(EDG),19,65.6,'#9ba4ad',{t:'#c3c9cf',smooth:15});b.flats('x',0,[rc(15.05,17.75,19,65.6)],CF,{ec:INK,eo:.4});b.flats('y',0,[rc(15.05,17.75,19,65.6)],CF,{ec:INK,eo:.4});b.lines(range(4,i=>28.3+i*9.3).flatMap(z=>[[[0,15.05,z],[0,17.75,z]],[[15.05,0,z],[17.75,0,z]]]),.6,.6);});});
+const GZ=[21.4,31.6,41.8,52,62.4];
+p2('연료집합체 37개',1,(b,at)=>at(3,()=>{const h=1.98;FA.forEach(([u,v])=>{const x=u*PA,y=v*PA;b.box(x-h,x+h,y-h,y+h,18.6,66.4,FUEL,{t:'#c5cad0',eo:.55});});
+ const has=(u,v)=>FA.some(q=>q[0]===u&&q[1]===v);
+ FA.forEach(([u,v])=>{const x=u*PA,y=v*PA;if(!has(u+1,v)&&v>=0){b.flats('x',x+h,GZ.map(z=>rc(y-h,y+h,z,z+1.7)),'#dcdfe2',{ec:INK,eo:.35});b.lines([-1.2,-.4,.4,1.2].map(d=>[[x+h,y+d,23.4],[x+h,y+d,62]]),.4,.42,'#5e1c10');}
+  if(!has(u,v+1)&&u>=0){b.flats('y',y+h,GZ.map(z=>rc(x-h,x+h,z,z+1.7)),'#dcdfe2',{ec:INK,eo:.35});b.lines([-1.2,-.4,.4,1.2].map(d=>[[x+d,y+h,23.4],[x+d,y+h,62]]),.4,.42,'#5e1c10');}
+  b.rect('z',66.42,x-1.2,x+1.2,y-1.2,y+1.2,'#7d868f');});}));
+
+/* ③ 제어봉 · 하부 상승관 */
+p2('상부 노심판',2,(b,at)=>at(3.4,()=>{b.rev('z',0,0,[[68.6,0],[68.6,18.2],[71,18.2],[71,0]],'#b3bbc2',{n:N,arc:Q,cut:CF});}));
+p2('제어봉 집합체 16개',2,(b,at)=>ROD.forEach(([x,y],i)=>at(3.6+(x+y)*.004,()=>{range(4).forEach(j=>b.pins('z',[[x,y]],72+j*11,82.2+j*11,1.72,'#7a838c',{n:10}));b.pins('z',[[x,y]],115.6,118.6,.9,'#c9ced3',{n:8});})));
+p2('하부 상승관',2,(b,at)=>sh(b,at,2,4,[[71,17.6],[71,18.1],[119,18.1],[128.8,14.25],[128.8,13.75],[118.8,17.6]],RIS,{ins:'#9f987f',smooth:15}));
+
+/* ④ 증기발생기 */
+const HA=[250,291],HB=[203,250],RO=24.65,RM=19.5,SL=.268;
+p2('상부 상승관',3,(b,at)=>{sh(b,at,2,4,[[128.8,13.75],[128.8,14.25],[203,14.25],[203,13.75]],RIS,{ins:'#9f987f'});[[135,315,5.75],[-45,135,5.78]].forEach(([a,c,k])=>at(k,()=>b.rev('z',0,0,[[286,13.75],[286,14.25],[292.4,14.25],[292.4,13.75]],RIS,{n:48,arc:[a,c],nocut:true})));});
+const hel=(r,s,a0,a1,z0,z1,d,n)=>range(Math.ceil((z1-z0+24)/d),i=>z0-12+i*d).map(z=>range(n+1,j=>{const a=a0+(a1-a0)*j/n;return cyl(r,a,z+s*r*SL*((a>200?a-360:a)-45)*RD);})).map(L=>L.filter(p=>p[2]>=z0&&p[2]<=z1)).filter(L=>L.length>1);
+p2('나선 전열관',3,(b,at)=>{const o={n:N,cut:'#6f8193',ins:'#5c6c7c'},F=(z0,z1,r)=>[[z0,14.6],[z0,r],[z1,r],[z1,14.6]];
+ at(1.5,()=>b.rev('z',0,0,F(157.4,291,RO),COIL,Object.assign({arc:BK,nocut:true},o)));at(5,()=>FL.forEach(a=>b.rev('z',0,0,F(157.4,291,RO),COIL,Object.assign({arc:a},o))));
+ at(5.1,()=>{FL.forEach(a=>b.lines(hel(RO+.05,1,a[1]>300?312:90,a[1]>300?360:135,157.4,291,2.4,4),.55,.62,'#2c3742'));
+  [['x',0],['y',0]].forEach(([ax])=>{b.dots(ax,.02,range(20).flatMap(j=>range(7,i=>[15.5+i*1.38,158.8+j*2.2])),1,'#d7dee5');b.dots(ax,.02,range(21).flatMap(j=>range(3,i=>[20.9+i*1.38,204.2+j*2.2])),1,'#d7dee5');});});
+ at(5.4,()=>b.rev('z',0,0,F(...HB,RM),'#a3b4c4',Object.assign({arc:[0,90],nocut:true},o)));at(5.42,()=>b.lines(hel(RM+.05,-1,0,90,...HB,2.4,8),.55,.62,'#2c3742'));
+ at(5.5,()=>b.rev('z',0,0,F(...HA,RO),COIL,Object.assign({arc:[0,90],nocut:true},o)));at(5.52,()=>{b.lines(hel(RO+.05,1,0,90,...HA,2.4,8),.55,.62,'#2c3742');b.lines(range(5,i=>range(25,j=>cyl(16.4+i*1.75,j*15,291.05))),.45,.5,'#2c3742');});});
+p2('관 지지대',3,(b,at)=>{const S=(k,r,a,z0,z1)=>at(k,()=>b.turn('z',a,[0,0,0],()=>{b.box(r,r+.5,-.8,.8,z0,z1,'#e6e9ec');b.dots('x',r+.5,range(Math.floor((z1-z0)/4.4),i=>[0,z0+2.4+i*4.4]),.9,'#5b646d');}));
+ S(5.2,RO,112.5,157.4,291);S(5.2,RO,337.5,157.4,291);[22.5,67.5].forEach(a=>{S(5.44,RM,a,...HB);S(5.56,RO,a,...HA);});});
+p2('제어봉 구동축 16개',3,(b,at)=>{at(2.5,()=>[139.4,177.8].forEach(z=>b.rev('z',0,0,[[z-.4,0],[z-.4,13.7],[z+.4,13.7],[z+.4,0]],'#868e95',{n:36,arc:Q,cut:CF})));
+ ROD.forEach(([x,y])=>at(3+(x+y)*.004,()=>{b.wire([[x,y,121],[x,y,204]],1.1,'#d3d8dc');}));at(5.76,()=>ROD.forEach(([x,y])=>{const u=(x-y)/Math.SQRT2,z=292.7-(Math.sqrt(13.75*13.75-u*u)-(x+y)/Math.SQRT2)*Math.SQRT1_2;b.wire([[x,y,z],[x,y,296.4]],1.1,'#d3d8dc');}));});
+
+/* ⑤ 원자로 위통 · 가압기 */
+p2('상부 원자로용기',4,(b,at)=>{sh(b,at,1.4,6.4,[[84,24.3],[84,36.9],[89.5,36.9],[95.8,31.8],[95.8,26.6],[119,26.6],[132,30],[163,30],[167,29],[266,29],[269,29.6],[328,29.6],[336,28.8],[342,25.9],[346,21.2],[347.8,16],[345.4,16],[343.8,20],[340,23.7],[334.8,26.2],[328,27],[132,27],[119,24.3]],RPV,{ins:'#99a2ab',smooth:14});
+ at(7,()=>b.rev('z',0,0,[[347.8,16],[350.4,9],[351.2,0],[348.8,0],[348,9],[345.4,16]],RPV,{n:N,smooth:30}));
+ at(6.5,()=>b.lines([200,233].map(z=>[range(8,i=>cyl(29.05,90+i*6.43,z)),range(8,i=>cyl(29.05,315+i*6.43,z))]).flat(),.6,.5));});
+p2('급수실 4곳',4,(b,at)=>[135,315].forEach(a=>at(6.7,()=>rad(b,a,149,24,()=>{b.rev('x',0,149,[[29.4,5.4],[36,5.4]],'#9aa4ae',{n:18,open:true});b.cyl('x',0,149,36,38.4,6.4,'#b6bdc4',{n:18});b.pins('x',range(12,i=>{const q=pol(5.5,i*30);return[q[0],149+q[1]];}),38.4,39.4,.55,SK,{hex:1});}))));
+p2('증기실 4곳',4,(b,at)=>[135,315].forEach(a=>at(6.8,()=>rad(b,a,281,0,()=>{b.rev('x',0,281,[[28.9,5],[37.6,5]],'#9aa4ae',{n:18,open:true});b.cyl('x',0,281,37.6,40.4,6.4,'#b6bdc4',{n:18});b.pins('x',range(12,i=>{const q=pol(5.5,i*30);return[q[0],281+q[1]];}),40.4,41.4,.55,SK,{hex:1});b.cyl('z',33,0,284,292,2.9,'#9aa4ae',{r1:2.3,n:12});b.cyl('z',33,0,292,299,2.1,'#b6bdc4',{n:12});b.wire([[33,0,298],[33,0,424],[28.6,3.2*(a>200?1:-1),441]],3.6,'#c3c9cf',{R:10});}))));
+p2('가압기 바닥판',4,(b,at)=>at(5.8,()=>{b.rev('z',0,0,[[293.4,0],[293.4,26.9],[297,26.9],[297,0]],'#b5bdc4',{n:N,arc:Q,cut:CF});b.dots('z',297,ROD.filter(q=>q[0]<.1||q[1]<.1),2.1,'#4a525b');b.dots('z',297,range(18,i=>pol(20.5,97.5+i*15)),1.1,'#4a525b');}));
+p2('가압기 히터',4,(b,at)=>{at(5.85,()=>[301,304.4].forEach((z,j)=>b.pins('x',range(6,i=>[-5+i*2,z]),-27,-6,.55,'#a88467',{n:8})));at(5.95,()=>[301,304.4].forEach((z,j)=>b.pins('x',range(3,i=>[-5+i*2,z]),6,30,.55,'#a88467',{n:8})));
+ at(6.85,()=>{const o={arc:[90,270],n:24,cut:CF};b.rev('x',0,302.6,[[28.6,5.6],[28.6,7.4],[33,7.4],[33,9],[36,9],[36,5.6]],'#9aa4ae',o);b.rev('x',0,302.6,[[36,0],[36,9],[38.6,9],[39.6,7.4],[39.6,0]],'#b6bdc4',o);b.pins('x',range(5,i=>{const q=pol(8,108+i*36);return[q[0],302.6+q[1]];}),38.6,39.8,.6,SK,{hex:1});});});
+p2('비상 노심냉각 밸브 4개',4,(b,at)=>[135,315].forEach(a=>{const[x,y]=pol(22,a);at(7.2,()=>b.rev('z',x,y,[[342,0],[342,2.5],[350.5,2.5],[350.5,4.3],[353,4.3],[353,3.7],[362,3.7],[365,2.2],[365.6,0]],'#d5dade',{n:16}));at(7.22,()=>b.turn('z',a,[0,0,0],()=>b.cyl('x',0,356.5,25.4,29.4,1.7,'#bfc5cb',{n:10})));
+ at(6.75,()=>rad(b,a,107,0,()=>{b.cyl('x',0,107,26,30.4,2.3,'#bfc5cb',{n:12});b.cyl('x',0,107,30.4,31.8,4.2,'#bfc5cb',{n:16});b.cyl('x',0,107,31.8,39.4,3.6,'#d5dade',{n:16});b.cyl('x',0,107,39.4,41.2,3.6,'#d5dade',{r1:1.6,n:16});}));}));
+p2('제어봉 구동장치 16개',4,(b,at)=>{const S=ROD.slice().sort((p,q)=>p[0]+p[1]-q[0]-q[1]);S.forEach(([x,y])=>{const r=Math.hypot(x,y),z=351-r*r*.0125;at(5.9+(x+y)*.001,()=>b.wire([[x,y,297.2],[x,y,z-2]],1.3,'#c3c9cf'));at(7.4+(x+y)*.004,()=>{b.pins('z',[[x,y]],z-.6,361.5,1.25,'#b9c0c7',{n:10});b.pins('z',[[x,y]],361.5,380,1.68,'#535b64',{n:12});b.pins('z',[[x,y]],380,449,.78,'#b9c0c7',{n:8});});});
+ at(7.395,()=>b.lines([]));});
+const LUG=[[29,252],[29,272],[31.4,272],[43.6,243.5],[43.6,240.2],[38.4,240.2]];
+p2('원자로 받침',4,(b,at)=>at(6.9,()=>{b.prism('y',LUG,-3.4,0,'#8f99a3',{t:CF});b.prism('x',LUG,-3.4,0,'#8f99a3',{t:CF});}));
+
+/* ⑥ 격납용기 위통 */
+p2('상부 격납용기',5,(b,at)=>{sh(b,at,.4,8.4,[[162.6,44.22],[162.6,53.8],[168.2,53.8],[170.3,47.5],[170.3,45.72],[424,45.72],[424,44.22]],CNV,{ins:'#a9b0b7',smooth:14});
+ at(9.4,()=>b.rev('z',0,0,[[424,45.72],[430,45.72],[437,45],[444,42.7],[450,38.3],[454.4,31.5],[458.2,22],[460.6,11],[461.2,0]],CNV,{n:N,smooth:12,open:true}));
+ at(8.45,()=>{b.lines([208,262,340,392].map(z=>[range(8,i=>cyl(45.77,90+i*6.43,z)),range(8,i=>cyl(45.77,315+i*6.43,z))]).flat(),.6,.45);const e=[[44.22,226],[44.22,240],[38.8,240],[38.8,236]];b.prism('y',e,-3.4,0,'#aab2b9',{t:CF});b.prism('x',e,-3.4,0,'#aab2b9',{t:CF});});});
+p2('점검구 뚜껑 8개',5,(b,at)=>{[135,315].forEach(a=>at(8.6,()=>rad(b,a,300,0,()=>{b.rev('x',0,300,[[45,8.1],[50.5,8.1]],CNV,{n:24,open:true});b.cyl('x',0,300,50.5,54.4,9.5,'#b1b8bf',{n:28});b.pins('x',range(24,i=>{const q=pol(8.6,i*15+7.5);return[q[0],300+q[1]];}).filter(q=>q[1]>294),54.4,55.7,.62,SK,{hex:1});b.cyl('x',0,300,54.4,55.4,6.4,CNV,{n:24});})));
+ at(8.6,()=>{const o={arc:[90,270],n:28,cut:CF};b.rev('x',0,302.6,[[45.72,6.8],[45.72,8.1],[50.5,8.1],[50.5,9.5],[52.4,9.5],[52.4,6.8]],CNV,o);b.rev('x',0,302.6,[[52.4,0],[52.4,9.5],[55,9.5],[56.8,6.6],[57.4,0]],'#b1b8bf',o);b.pins('x',range(8,i=>{const q=pol(8.7,101+i*22.5);return[q[0],302.6+q[1]];}),54.8,56.2,.62,SK,{hex:1});});
+ at(8.62,()=>{const o={arc:[90,270],n:28,cut:CF};b.rev('x',0,396.6,[[45.72,6.8],[45.72,8.1],[50.5,8.1],[50.5,9.5],[52.4,9.5],[52.4,6.8]],CNV,o);b.rev('x',0,396.6,[[52.4,0],[52.4,9.5],[55,9.5],[56.8,6.6],[57.4,0]],'#b1b8bf',o);b.pins('x',range(8,i=>{const q=pol(8.7,101+i*22.5);return[q[0],396.6+q[1]];}),54.8,56.2,.62,SK,{hex:1});});
+ at(9.6,()=>{b.cyl('z',0,0,460.6,462.6,16,'#b1b8bf',{n:32});b.cyl('z',0,0,462.6,465.2,13.8,CNV,{n:32});b.pins('z',range(20,i=>pol(14.9,i*18)),462.6,463.9,.62,SK,{hex:1});});});
+
+/* ⑦ 붕괴열 제거 계통: 앞(+y)에서 좌우 38도 자리. 조립한 그림에서는 잘라 낸 벽에 붙은 하나를 함께 뗀다 */
+const DR=51.6,arcR=(r,a,c,z,n)=>range(n+1,i=>cyl(r,a+(c-a)*i/n,z));
+p2('붕괴열 응축기 2대',6,(b,at,ex)=>(ex?[128,52]:[128]).forEach((c,m)=>at(10+m*.2,()=>{const s=m?-1:1;[269,199].forEach(z=>b.pipe(arcR(DR,c-30,c+30,z,8),2.9,'#b3bac1',{n:12,nl:1}));
+ [[DR-1.4,'#98a2ac'],[DR+1.5,'#cfd5da']].forEach(([r,k])=>range(10,i=>c-27+i*6).forEach(a=>b.wire([cyl(r,a,201.4),cyl(r,a,266.6)],1.5,k)));[c-30,c+30].forEach(a=>[269,199].forEach(z=>b.turn('z',a,[0,0,0],()=>b.box(DR-3.2,DR+3.2,-.7,.7,z-3.2,z+3.2,'#9aa3ac'))));})));
+p2('응축기 배관',6,(b,at,ex)=>(ex?[1,-1]:[1]).forEach((s,m)=>at(10.1+m*.2,()=>{const P=(r,a,z)=>cyl(r,90+s*a,z);
+ b.wire([[-s*22.7,20,468],[-s*22.3,25.5,468]],3.4,'#c3c9cf');[-4.8,4.8].forEach(d=>b.wire([[-s*22.3,24.8,468],[-s*22.3+d,26.4,468],[-s*22+d,41.2,468],[-s*21.2,43.4,468]],2.8,'#c3c9cf',{R:2.4}));
+ b.wire([[-s*21.4,42.4,468],P(49.6,25,468),P(49.6,25,412),P(49.6,16,388),P(49.6,16,319),...range(7,i=>P(49.8+i*.25,20+i*7,314)),P(DR,67,310),P(DR,67,270)],3.4,'#c3c9cf',{R:5});
+ b.wire([P(DR,10,199),P(DR,10,186),P(45,10,184)],2.4,'#c3c9cf',{R:6});})));
+/* 한 벌에 둘씩 나란히. 평소에는 닫혀 있다. 크기와 종류는 대표 배치 */
+p2('붕괴열 제거 밸브 4개',6,(b,at,ex)=>(ex?[1,-1]:[1]).forEach((s,m)=>[-4.8,4.8].forEach((d,k)=>at(10.14+m*.2+k*.01,()=>{const x=-s*22.15+d;b.cyl('y',x,468,30.6,31.8,3.3,'#7f8c9a',{n:12});b.cyl('y',x,468,31.8,36.4,2.9,'#9aa7b5',{n:12});b.cyl('y',x,468,36.4,37.6,3.3,'#7f8c9a',{n:12});b.cyl('z',x,34.1,470.6,473.4,1.2,'#aeb7c0',{n:8});b.cyl('z',x,34.1,473.4,479.6,2.2,'#7f8c9a',{n:12});}))));
+
+/* ⑧ 꼭대기 배관 · 작업대 */
+const PF=42.7,PZ=502;
+p2('주증기관 2줄',7,(b,at)=>SB.forEach(s=>{const x=22.7*s;at(11+s*.01,()=>{b.cyl('z',x,18,453,463,6.4,'#c9ced3',{r1:4,n:16});b.cyl('z',x,18,463,500.6,4,'#c9ced3',{n:16});});at(13+s*.01,()=>{b.pipe([[x,18,502],[x,18,524],[x,4,540]],4,'#c9ced3',{R:12,n:14});b.turn('x',49,[x,4,540],()=>b.cyl('z',x,4,539.4,541.6,5.6,'#aeb5bc',{n:16}));});}));
+p2('급수관 2줄',7,(b,at)=>SB.forEach(s=>{const x=13*s;at(10.9+s*.01,()=>b.cyl('z',x,-20,456,500.6,2.3,'#bcc3ca',{n:12}));at(12.9+s*.01,()=>{b.pipe([[x,-20,502],[x,-20,520],[x,-31,533]],2.3,'#bcc3ca',{R:9,n:12});b.turn('x',49,[x,-31,533],()=>b.cyl('z',x,-31,532.4,534.2,3.6,'#aeb5bc',{n:14}));});}));
+p2('격리밸브 4개',7,(b,at)=>SB.forEach(s=>{const x=22.7*s;at(11.1+s*.01,()=>{b.cyl('z',x,18,474,477,7,'#8a97a5',{n:18});b.cyl('z',x,18,477,489,6.2,'#9aa7b5',{n:18});b.cyl('z',x,18,489,492,7,'#8a97a5',{n:18});});at(11.14+s*.01,()=>b.turn('y',s*52,[x,18,483],()=>{b.cyl('z',x,22.6,487,494,2.4,'#aeb7c0',{n:12});b.cyl('z',x,22.6,494,501,3.6,'#7f8c9a',{n:14});}));
+ at(10.95+s*.01,()=>{b.cyl('z',13*s,-20,476,487,4,'#9aa7b5',{n:14});});}));
+p2('작업대와 난간',7,(b,at)=>{at(12,()=>{b.box(-PF,PF,-PF,PF,500.4,PZ,'#d5d9dc');b.lines(range(11,i=>-35.6+i*7.12).flatMap(u=>[[[u,-PF,PZ],[u,PF,PZ]],[[-PF,u,PZ],[PF,u,PZ]]]),.45,.33);[[-22.7,18,5.4],[22.7,18,5.4],[-13,-20,3.4],[13,-20,3.4]].forEach(([x,y,r])=>b.disc('z',PZ,x,y,r,'#59626b',{n:20}));});
+ const pt4=[[-PF,PF],[-PF,-PF],[PF,-PF],[PF,PF]],rail=(k,L)=>at(k,()=>L.forEach(([p,q])=>{[508.4,515].forEach(z=>b.wire([[...p,z],[...q,z]],1.15,'#c4ab55'));range(5).forEach(i=>{const t=i/5,u=p.map((v,j)=>v+(q[j]-v)*t);b.wire([[...u,PZ],[...u,515]],1.15,'#c4ab55');});}));
+ rail(12.5,[[pt4[0],pt4[1]],[pt4[1],pt4[2]]]);rail(14,[[pt4[2],pt4[3]],[pt4[3],pt4[0]]]);});
+p2('작업대 기둥',7,(b,at)=>{const c='#a4adb6',B=(x,y,z0)=>b.box(x-1.2,x+1.2,y-1.2,y+1.2,z0,500.4,c);at(10.8,()=>{B(-36,-26,440);B(36,-26,440);});at(11.3,()=>{B(-36,26,440);B(36,26,440);B(-11,41,442);B(11,41,442);b.wire([[-11,42.2,498],[11,42.2,446]],2,c);[-1,1].forEach(s=>b.wire([[36*s,26,470],[11*s,41,470]],1.6,c));});});
+ground(-G0,G0,-G0,G0,-15);
+
+/* ── 상세도 ── 가로 u, 높이 z 가 자른 면이고 y 는 깊이다(D 가 자른 면). 뜨거운 물은 붉은 쪽, 찬 물은 푸른 쪽 */
+const HOT=DC.hot,COLD=DC.cool,WH0='#f0c3b0',WC0='#b4d0e8',POOL='#a5c9e2',STM='#f7f5f0',CLD='#c9b98d',VAC='#eef0f1',DKV='#5c656e';
+const at2=(p,k,u,v)=>p.map(q=>[u+k*q[0],v+k*q[1]]),rq=(u0,u1,z0,z1)=>[[u0,z0],[u1,z0],[u1,z1],[u0,z1]],fl=(p,c)=>p.map(q=>[2*(c||0)-q[0],q[1]]);
+const kk=t=>Math.max(.6,.92+.17*t-.15*t*t)+.08*Math.exp(-Math.pow((t-.45)/.25,2)),nos=f=>({stroke:f,'stroke-width':.5}),NS={stroke:'none'};
+/* 두 색 사이 */
+const mix=(a,b,t)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),x=h(a),y=h(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');};
+/* 앞면이 y1 인 두꺼운 판 */
+const XT=(A,p,y0,y1,f,face,o)=>{let ar=0;p.forEach((a,i)=>{const b=p[(i+1)%p.length];ar+=a[0]*b[1]-b[0]*a[1];});const q=ar<0?p.slice().reverse():p;
+ backFirst(q.map((a,i)=>[a,q[(i+1)%q.length]]).filter(([a,b])=>(b[1]-a[1])-(b[0]-a[0])>.01).sort((s,t)=>(s[0][0]+s[1][0]-s[0][1]-s[1][1])-(t[0][0]+t[1][0]-t[0][1]-t[1][1]))).forEach(([a,b])=>{const nx=b[1]-a[1],nz=a[0]-b[0],L=Math.hypot(nx,nz);A.poly([A.Q(a[0],y1,a[1]),A.Q(b[0],y1,b[1]),A.Q(b[0],y0,b[1]),A.Q(a[0],y0,a[1])],shade(f,.76+.3*Math.max(0,nz/L)));});
+ A.poly(q.map(a=>A.Q(a[0],y1,a[1])),face||shade(f,.94),o);
+ q.map((a,i)=>[a,q[(i+1)%q.length]]).filter(([a,b])=>a[0]-b[0]>2&&Math.abs(b[1]-a[1])<(a[0]-b[0])*.6).forEach(([a,b])=>A.poly([A.Q(a[0],y1,a[1]),A.Q(b[0],y1,b[1])],'none',{stroke:'#fff','stroke-opacity':.55,'stroke-width':.8}));};
+/* 자른 면에 놓인 둥근 막대 */
+const RBR=(A,p0,p1,r0,c,o)=>{o=o||{};const r1=o.r1==null?r0:o.r1,n=o.n||7,dx=p1[0]-p0[0],dz=p1[1]-p0[1],L=Math.hypot(dx,dz);let nx=-dz/L,nz=dx/L;if(nz<-.01||(Math.abs(nz)<=.01&&nx>0)){nx=-nx;nz=-nz;}const q=(t,e)=>{const p=e?p1:p0,r=e?r1:r0;return[p[0]+nx*r*t,p[1]+nz*r*t];};
+ for(let i=0;i<n;i++){const a=-Math.cos(i/n*Math.PI),b=-Math.cos((i+1)/n*Math.PI),m=(a+b)/2,f=shade(c,o.in?kk(-m)*.88:kk(m));LP(A,[q(a,0),q(a,1),q(b,1),q(b,0)],f,nos(f));}
+ LP(A,[q(-1,0),q(-1,1),q(1,1),q(1,0)],'none',{stroke:'#23262b','stroke-opacity':.45,'stroke-width':.5});};
+/* y 방향으로 누운 원통. 앞면이 y1 */
+const CY=(A,u,z,r,y0,y1,c,o)=>{o=o||{};const n=o.n||9,m=o.m||28,q=(a,y,k)=>A.Q(u+(k||r)*Math.cos(a),y,z+(k||r)*Math.sin(a));if(y1>y0)for(let i=0;i<n;i++){const a=(-45+i*180/n)*RD,b=(-45+(i+1)*180/n)*RD,f=shade(c,.72+.36*Math.max(0,Math.sin((a+b)/2)));A.poly([q(a,y1),q(b,y1),q(b,y0),q(a,y0)],f,nos(f));}
+ A.poly(range(m,i=>q(i/m*2*Math.PI,y1)),o.face||shade(c,.98),{stroke:'#23262b','stroke-opacity':.42,'stroke-width':.5});if(o.r)A.poly(range(m,i=>q(i/m*2*Math.PI,y1,o.r)),o.hole||'#4a525b',{stroke:'#23262b','stroke-opacity':.4,'stroke-width':.4});};
+/* 1.8보다 굵은 선은 관이나 볼트이므로 그림과 함께 커지고 작아진다 */
+const SW=w=>w>=1.8?{'stroke-width':w*.75,style:'vector-effect:none'}:{'stroke-width':w||.7};
+const LN=(A,p,c,w,o)=>{const q=p.map(a=>A.F('L',a[0],a[1]));A.poly(q.concat(q.slice(1,-1).reverse()),'none',Object.assign({stroke:c,'stroke-linecap':'round','stroke-linejoin':'round'},SW(w),o||{}));};
+const LQ=(A,p,c,w,o)=>{const q=p.map(a=>A.Q(...a));A.poly(q.concat(q.slice(1,-1).reverse()),'none',Object.assign({stroke:c,'stroke-linecap':'round','stroke-linejoin':'round'},SW(w),o||{}));};
+const SPR=(A,p0,p1,r,n,w,c)=>{const dx=p1[0]-p0[0],dz=p1[1]-p0[1],L=Math.hypot(dx,dz),ex=dx/L,ez=dz/L,nx=-ez,nz=ex,q=(a,t)=>[p0[0]+ex*a+nx*r*t,p0[1]+ez*a+nz*r*t],s=L/n;for(let i=0;i<n;i++)LN(A,[q((i+.5)*s,-1),q((i+1)*s,1)],shade(c,.62),w);for(let i=0;i<n;i++){LN(A,[q(i*s,1),q((i+.5)*s,-1)],'#30353b',w+.9);LN(A,[q(i*s,1),q((i+.5)*s,-1)],c,w);}};
+/* 볼트: p0(머리 쪽)에서 p1 로. h 머리 두께, hw 머리 반폭, nut 이면 반대쪽에도 */
+const BT=(A,p0,p1,r,o)=>{o=o||{};const c=o.c||'#aeb5bc',dx=p1[0]-p0[0],dz=p1[1]-p0[1],L=Math.hypot(dx,dz),e=[dx/L,dz/L],n=[-e[1],e[0]],hw=o.hw||r*1.85,h=o.h||r*1.5,q=(p,a,t)=>[p[0]+e[0]*a+n[0]*t,p[1]+e[1]*a+n[1]*t];RBR(A,p0,p1,r,c,{n:5});for(let a=L*(o.th==null?.62:o.th);a<L-1;a+=2.4)LN(A,[q(p0,a,-r),q(p0,a+.9,r)],'#59616a',.45,{'stroke-opacity':.7});
+ const hd=(p,s)=>[[-1,-.45,.8],[-.45,.5,1.06],[.5,1,.72]].forEach(([a,b,k])=>LP(A,[q(p,0,a*hw),q(p,0,b*hw),q(p,-s*h,b*hw),q(p,-s*h,a*hw)],shade(c,k)));if(!o.nohead)hd(p0,1);if(o.nut)hd(q(p1,-o.nut,0),-1);};
+const AT=(A,u,z)=>A.F('L',u,z);
+/* 자른 면 뒤에 남은 반쪽 통. HV 는 세로축, HH 는 가로축 */
+const half=(A,q,r0,r1,l0,l1,c,o,vert)=>{const n=o.n||12,P4=Math.PI/4,bd=(r,a,b,f)=>{for(let i=0;i<n;i++){const s=a+(b-a)*i/n,e=a+(b-a)*(i+1)/n,g=shade(c,f((s+e)/2));A.poly([q(r,s,l0),q(r,e,l0),q(r,e,l1),q(r,s,l1)],g,nos(g));}},sq=v=>v*v;
+ if(r0>0)bd(r0,P4,Math.PI,m=>(m<Math.PI/2?.93*sq(Math.sin(m))+.58*sq(Math.cos(m)):.93*sq(Math.sin(m))+(vert?.8:1.02)*sq(Math.cos(m)))*(o.dim||.9));
+ bd(r1,0,P4,m=>vert?.8*sq(Math.cos(m))+.55*sq(Math.sin(m)):1.06*sq(Math.cos(m))+.8*sq(Math.sin(m)));
+ const a=range(25,i=>i/24*Math.PI);if(!o.noend)A.poly(a.map(t=>q(r1,t,l1)).concat(r0>0?a.slice().reverse().map(t=>q(r0,t,l1)):[]),shade(c,vert?1.05:.8));};
+const HV=(A,u,z0,z1,r0,r1,c,o)=>{o=o||{};half(A,(r,t,l)=>A.Q(u+r*Math.cos(t),A.D-r*Math.sin(t),l),r0,r1,z0,z1,c,o,true);const f=o.cut===undefined?CF:o.cut;if(f){if(r0>0){LP(A,rq(u-r1,u-r0,z0,z1),f);LP(A,rq(u+r0,u+r1,z0,z1),f);}else LP(A,rq(u-r1,u+r1,z0,z1),f);}};
+const HH=(A,z,u0,u1,r0,r1,c,o)=>{o=o||{};half(A,(r,t,l)=>A.Q(l,A.D-r*Math.sin(t),z+r*Math.cos(t)),r0,r1,u0,u1,c,o,false);const f=o.cut===undefined?CF:o.cut;if(f){if(r0>0){LP(A,rq(u0,u1,z+r0,z+r1),f);LP(A,rq(u0,u1,z-r1,z-r0),f);}else LP(A,rq(u0,u1,z-r1,z+r1),f);}};
+/* 자른 면 뒤에 남은 반쪽 돔. h 가 음수면 아래로 볼록한 바닥이다 */
+const EL=(u,z,rx,rz,a,c,n)=>range(n+1,i=>{const t=(a+(c-a)*i/n)*RD;return[u+rx*Math.cos(t),z+rz*Math.sin(t)];});
+const DOME=(A,u,z0,r,h,c,ci)=>{const n=14,m=6,q=(a,f)=>A.Q(u+r*Math.cos(a)*Math.cos(f),A.D-r*Math.sin(a)*Math.cos(f),z0+h*Math.sin(f)),I=[],O=[];for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=i/n*Math.PI,b=(i+1)/n*Math.PI,f=j/m*Math.PI/2,g=(j+1)/m*Math.PI/2,am=(a+b)/2,fm=(f+g)/2,N=[Math.cos(am)*Math.cos(fm)/r,-Math.sin(am)*Math.cos(fm)/r,Math.sin(fm)/h],L=Math.hypot(...N),s=(N[0]+N[1]+N[2])/L/1.732;(s>0?O:I).push([[q(a,f),q(b,f),q(b,g),q(a,g)],s]);}
+ I.forEach(([p,s])=>{const f=shade(ci||c,.66-.3*s);A.poly(p,f,nos(f));});O.forEach(([p,s])=>{const f=shade(c,.7+.36*s);A.poly(p,f,nos(f));});};
+/* 축이 c 에 있는 큰 통의 휜 면: s=1 이면 오른쪽 바깥 면, s=-1 이면 왼쪽 안쪽 면이 보인다. TA 는 그 윗면 */
+const arcA=(A,r,k)=>Math.min(k||Math.PI/4,Math.asin(Math.min(1,A.D/r)));
+const SV=(A,c,r,z0,z1,f,s,o)=>{o=o||{};const r1=o.r1==null?r:o.r1,n=8,m=arcA(A,Math.max(r,r1)),q=(a,R,z)=>A.Q(c+s*R*Math.cos(a),A.D-R*Math.sin(a),z);for(let i=0;i<n;i++){const a=m*i/n,b=m*(i+1)/n,t=(a+b)/2,g=shade(f,s>0?.62+.3*Math.cos(t)-.12*Math.sin(t):.66+.3*Math.sin(t));A.poly([q(a,r,z0),q(b,r,z0),q(b,r1,z1),q(a,r1,z1)],g,nos(g));}};
+const TA=(A,c,r0,r1,z,f,s,o)=>{const e=(r,rev)=>{const m=arcA(A,r,s<0?Math.PI/2:0),p=range(9,i=>{const a=m*i/8;return A.Q(c+s*r*Math.cos(a),A.D-r*Math.sin(a),z);});return rev?p.reverse():p;};A.poly(e(r1).concat(r0>0?e(r0,1):[A.Q(c,Math.max(0,A.D-r1),z),A.Q(c,A.D,z)]),f,o);};
+/* 끊어 그린 자리 */
+const CUTZ=(A,u0,u1,z,h)=>{const p=range(13,i=>[u0+(u1-u0)*i/12,z+(i%2?h:-h)*.5]);LP(A,p.concat(p.slice().reverse().map(q=>[q[0],q[1]+7])),'#fff',NS);LN(A,p,'#7d858d',.8);LN(A,p.map(q=>[q[0],q[1]+7]),'#7d858d',.8);};
+const ar=(A,p,c,w)=>arrow(A,p,c,w||2.2);
+
+/* 저절로 도는 물길: 폭을 2.5배 벌렸다 */
+detail('loop',A=>{const D=A.D,c=62,F=(p,f,o)=>LP(A,p,f,o),both=f=>SB.forEach(f),Zt=188;
+ DOME(A,c,22,50,-17,RPV,RPV);HV(A,c,22,64,0,50,RPV,{cut:null});HV(A,c,64,210,0,54,RPV,{cut:null,noend:true});DOME(A,c,210,54,26,RPV,RPV);
+ /* 자른 면: 벽, 물, 증기 */
+ F([...EL(c,22,50,17,180,360,20),[c+50,64],[c-50,64]],CF);F(rq(c-54,c+54,64,210),CF);F(EL(c,210,54,26,0,180,28),CF);
+ F([...EL(c,22,44,12,180,360,20),[c+44,66],[c-44,66]],WC0);F(rq(c-48,c+48,66,110),WC0);range(8,i=>F(rq(c-48,c+48,110+i*9.5,119.7+i*9.5),mix(WC0,WH0,(i+.5)/8),NS));F(rq(c-48,c+48,186,197),WH0,NS);
+ F([[c-48,202],[c+48,202],[c+48,216],[c-48,216]],'#f2b9a2');F([[c-48,216],[c+48,216],...EL(c,212,48,20,0,180,26)],STM);LN(A,[[c-48,216],[c+48,216]],'#fff',1);
+ /* 노심과 그 둘레 */
+ F(rq(c-33,c+33,20,66),'#9ba4ad');F(rq(c-26,c+26,20,66),'#e9ad97');range(9).forEach(i=>F(rq(c-25+i*5.7,c-21.4+i*5.7,24,60),i%2?FUEL:'#b84a35'));F(rq(c-33,c+33,17,20),'#b9c0c7');F(rq(c-33,c+33,62,65),'#b9c0c7');
+ /* 상승관 */
+ F([[c-31,65],[c+31,65],[c+31,90],[c+21,101],[c+21,Zt],[c-21,Zt],[c-21,101],[c-31,90]],RIS);F([[c-29,65],[c+29,65],[c+29,89.4],[c+19,100.4],[c+19,Zt],[c-19,Zt],[c-19,100.4],[c-29,89.4]],WH0);
+ [-9,-3,3,9].forEach(u=>LN(A,[[c+u,90],[c+u,212]],'#aab2ba',1.6));
+ /* 나선 전열관의 자른 구멍 */
+ both(s=>range(4).forEach(i=>range(13).forEach(j=>{const u=c+s*(25.6+i*6),z=113+j*6+(i%2?1.5:0);F(ringP(u,z,2.35,14),mix('#8db9dd','#ffffff',Math.min(1,j/9)),{stroke:'#4c5b69','stroke-opacity':1,'stroke-width':.75});})));
+ F(rq(c-48,c+48,197,202),'#c3cad0');[-9,-3,3,9].forEach(u=>F(rq(c+u-1.6,c+u+1.6,197,202),'#f2b9a2',NS));
+ range(5).forEach(i=>both(s=>F(rq(c+s*48-(s>0?26:0),c+s*48+(s>0?0:26),204+i*2.2,205.2+i*2.2),'#a88467',NS)));
+ both(s=>{ar(A,[[c+s*46,108],[c+s*46,70],[c+s*40,60],[c+s*40,34]],COLD,2.4);ar(A,[[c+s*39,24],[c+s*32,13],[c+s*17,12],[c+s*14,20]],COLD,2.4);ar(A,[[c+s*6,176],[c+s*7,190],[c+s*15,194],[c+s*28,193],[c+s*36,186]],HOT,2.4);});[-14,14].forEach(u=>ar(A,[[c+u*.9,66],[c+u*.9,86]],HOT,2.6));ar(A,[[c,104],[c,150]],HOT,3);
+ LN(A,[[c-60,40],[c-60,150]],'#4b5560',1);[40,150].forEach(z=>LN(A,[[c-63,z],[c-57,z]],'#4b5560',1));
+ const k=(u,z,n,s)=>A.call(AT(A,u,z),n,s);
+ k(c-19.6,44,'노심','249도로 들어온 물을 316도로 데움');k(c+20,168,'상부 상승관','뜨거운 물이 오르는 관. 물 1㎥에 686kg');k(c+30,78,'하부 상승관','노심을 나온 물을 모으는 넓은 통');k(c+31,194,'꺾이는 자리','바닥판에 막혀 둘레로 돌아 내려감');
+ k(c-37.6,149,'나선 전열관','물의 열을 넘겨받아 관 속 물을 끓임');k(c-46,92,'하강 유로','식어 무거워진 물이 내려감. 1㎥에 811kg');k(c+13,13.2,'노심 하부','벽을 타고 내려온 물이 돌아 노심으로 들어감');k(c-20,222,'가압기','맨 위의 증기층이 압력을 지킴');k(c-60,122,'높이 차 약 9m','무게 차이가 만드는 힘은 약 0.11기압(계산). 폭은 벌려 그림');});
+
+/* 수조와 받침 링: 1칸 = 20mm. 오른쪽 끝이 모듈의 가운데 */
+detail('pool',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),X=200,H=150,ST='#8d97a1';
+ XT(A,rq(0,X,-34,0),0,D,CONC,'#e2dfd6');XT(A,rq(0,42,0,H),0,D,CONC,'#e2dfd6');
+ range(6).forEach(i=>F(ringP(8,8+i*26,1.8,10),'#8b7a66'));range(6).forEach(i=>F(ringP(34,8+i*26,1.8,10),'#8b7a66'));range(8).forEach(i=>F(ringP(12+i*25,-26,1.8,10),'#8b7a66'));range(7).forEach(i=>F(ringP(44+i*25,-10,1.8,10),'#8b7a66'));
+ XT(A,rq(42,44.4,0,H),0,D,LNR,'#f4f6f7');XT(A,rq(42,X,0,2.4),0,D,LNR,'#f4f6f7');range(4).forEach(i=>LN(A,[[42,22+i*36],[36,22+i*36],[36,18+i*36]],'#6d757d',1.4));range(4).forEach(i=>LN(A,[[56+i*36,0],[56+i*36,-6],[60+i*36,-6]],'#6d757d',1.4));
+ /* 윗면: 수조 물, 격납용기 벽, 진공, 원자로 벽, 안쪽 물 */
+ A.poly([A.Q(44.4,0,H),A.Q(X,0,H),A.Q(X,D,H),A.Q(44.4,D,H)],shade(POOL,1.1),NS);TA(A,X,0,94,H,CNV,-1);TA(A,X,0,90.4,H,'#f6f7f8',-1,NS);TA(A,X,0,66.5,H,RPV,-1);TA(A,X,0,61,H,shade(WC0,1.06),-1,NS);
+ F(rq(44.4,X,2.4,H),POOL,NS);
+ /* 격납용기 바닥과 옆벽, 원자로용기 바닥 */
+ const E=(r,h,z)=>EL(X,z,r,h,180,270,14),O=E(94,26,34),I=E(90.4,22.6,34),O2=E(66.5,22,64),I2=E(61,17,64);
+ F([[X-94,H],...O,...I.slice().reverse(),[X-90.4,H]],CF);F([[X-90.4,H],...I,[X,H]],VAC);
+ F([[X-66.5,H],...O2,...I2.slice().reverse(),[X-61,H]],'#c9cfd5');F([[X-61,H],...I2,[X,H]],WC0);F(rq(X-15,X,33,43),'#c9cfd5');
+ F(rq(X-46,X,66,70),'#b9c0c7');range(5).forEach(i=>F(rq(X-44+i*9.4,Math.min(X,X-37+i*9.4),72,H),i%2?FUEL:'#b84a35'));ar(A,[[X-54,140],[X-54,78],[X-46,62],[X-24,54]],COLD,2.4);
+ A.poly([A.Q(X,0,2.4),A.Q(X,D,2.4),A.Q(X,D,H),A.Q(X,0,H)],shade(POOL,.84),{stroke:'none'});A.poly([A.Q(X,0,11.4),A.Q(X,D,11.4),A.Q(X,D,H),A.Q(X,0,H)],'#d5d8da',NS);A.poly([A.Q(X,0,42),A.Q(X,D,42),A.Q(X,D,H),A.Q(X,0,H)],shade(WC0,.86),NS);
+ /* 받침 링 */
+ F([[X-105,2.4],[X-94.5,2.4],[X-94.5,6],[X-95.2,6],[X-95.2,78],[X-99.8,78],[X-99.8,6],[X-105,6]],ST);[12,60].forEach(z=>F(rq(X-99.8,X-95.2,z,z+7),shade(POOL,.95)));F([[X-95.2,56],[X-94,62],[X-94,78],[X-95.2,78]],ST);
+ [[56,34,58],[72,84,108],[58,112,134]].forEach(([u,z,e])=>ar(A,[[u,z],[u,e]],'#3f7fb8',1.8));ar(A,[[82,15.5],[103,15.5]],'#3f7fb8',1.6);
+ const k=(u,z,n,s)=>A.call(AT(A,u,z),n,s);
+ k(20,94,'수조 벽','콘크리트. 한 칸은 약 6.1m 네모. 두께와 철근은 대표 배치');k(43.2,122,'스테인리스 안감','물이 새지 않게 댄 판. 고정쇠는 대표 배치');k(64,66,'수조 물','깊이 약 16m. 남은 열을 마지막에 받음');k(X-97.5,42,'지지 스커트','모듈의 무게를 바닥에 전하는 둥근 받침');k(X-97.5,15.5,'물구멍','스커트 안팎의 물이 이어지는 자리');
+ k(X-54,14.8,'격납용기 바닥','바깥이 바로 물이라 늘 차가움');k(X-34,34,'진공','공기를 빼 열이 건너가지 못하게 한 틈');k(X-63.6,112,'하부 원자로용기','노심을 담은 용기');k(172,-20,'수조 바닥','모듈이 딛고 서는 콘크리트');});
+
+/* 두 겹 통의 벽: 받침이 있는 높이. 1칸 = 8mm, 입힌 층만 두껍게 */
+detail('wall',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),H=196,U=[0,30,32.6,45.6,48.2,140,149.4,190];
+ A.poly([A.Q(0,0,H),A.Q(U[1],0,H),A.Q(U[1],D,H),A.Q(0,D,H)],shade(WC0,1.06),NS);
+ XT(A,rq(U[1],U[4],0,H),0,D,RPV,'#d3d8dc');F(rq(0,U[1],0,H),WC0,NS);
+ A.poly([A.Q(U[4],D-1,0),A.Q(U[5],D-1,0),A.Q(U[5],D-1,H),A.Q(U[4],D-1,H)],VAC,NS);
+ A.poly([A.Q(U[1],0,H),A.Q(U[2],0,H),A.Q(U[2],D,H),A.Q(U[1],D,H)],CLD);A.poly([A.Q(U[3],0,H),A.Q(U[4],0,H),A.Q(U[4],D,H),A.Q(U[3],D,H)],CLD);
+ F(rq(U[1],U[2],0,H),CLD);F(rq(U[3],U[4],0,H),CLD);A.poly([A.Q(U[4],0,0),A.Q(U[4],D,0),A.Q(U[4],D,H),A.Q(U[4],0,H)],shade(CLD,.82));
+ range(8).forEach(i=>CY(A,9,16+i*24,7,D,D,COIL,{r:5.4,hole:i>3?'#f3f6f8':'#9cc4e2'}));
+ ar(A,[[23,150],[23,100]],COLD,2.2);ar(A,[[23,72],[23,22]],COLD,2.2);
+ XT(A,[[U[5],22],[U[5],70],[104,70],[104,52]],14,D,'#aab2b9',CF);
+ XT(A,[[U[4],104],[U[4],186],[62,186],[134,86],[134,72],[104,72]],14,D,'#8f99a3',CF);LN(A,[[106,71],[132,71]],'#3b434b',1.1);
+ XT(A,rq(U[5],U[6],0,H),0,D,CNV,CF);A.poly([A.Q(U[6],0,H),A.Q(U[7],0,H),A.Q(U[7],D,H),A.Q(U[6],D,H)],shade(POOL,1.1),NS);F(rq(U[6],U[7],0,H),POOL,NS);A.poly([A.Q(U[7],0,0),A.Q(U[7],D,0),A.Q(U[7],D,H),A.Q(U[7],0,H)],shade(POOL,.84),NS);
+ [[162,30,62],[178,92,126],[164,140,172]].forEach(([u,z,e])=>ar(A,[[u,z],[u,e]],'#3f7fb8',1.8));
+ [20,48,76].forEach(z=>ar(A,[[50,z],[68,z]],HOT,1.8));
+ const k=(u,z,n,s)=>A.call(AT(A,u,z),n,s);
+ k(9,88,'전열관','원자로 물의 열을 받는 관');k(23,86,'내려오는 물','약 138bar로 눌린 원자로 물');k(39,146,'원자로용기 벽','저합금강(50MW 판). 두께 약 100mm는 그림에서 잼');k(31.3,176,'내부 피복','안쪽에 입힌 금속. 녹을 막음. 두께를 키워 그림');k(46.9,32,'외부 피복','바깥에 입힌 금속');
+ k(119,16,'진공 틈','0.07bar 아래로 비워 열이 건너가지 못함');k(125,86,'원자로 받침','벽의 턱에 거는 팔');k(128,58,'지지 턱','벽에서 나온 턱. 원자로의 무게를 받음');k(144.7,150,'격납용기 벽','스테인리스강. 두께 약 75mm는 그림에서 잼');k(172,60,'수조 물','벽을 늘 차갑게 지킴');});
+
+/* 격납용기 플랜지: 1칸 = 6mm. 너트 자리는 평평하게 깎았다 */
+detail('cflg',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),H=232,W1=152;
+ const lo=[[40,0],[52.5,0],[52.5,56],[68,56],[75,58.4],[75,70],[109,70],[120,74],[120,120],[40,120]],up=[[40,120],[120,120],[120,166],[109,170],[75,170],[75,181.6],[68,184],[52.5,184],[52.5,H],[40,H]];
+ A.poly([A.Q(0,0,H),A.Q(40,0,H),A.Q(40,D,H),A.Q(0,D,H)],'#f6f7f8',NS);F(rq(0,40,0,H),VAC,NS);
+ XT(A,lo,0,D,CNV,CF);XT(A,up,0,D,CNV,CF);LQ(A,[[120,0,120],[120,D,120]],'#2c3238',.9);LN(A,[[40,120],[120,120]],'#2c3238',1.1);
+ /* 뒤쪽 볼트와 너트의 윗부분 */
+ [9,37].forEach(y=>{A.cyl(92,y,170,174.6,15,'#c9ced3');A.cyl(92,y,174.6,195,12.4,'#969ea6');A.cyl(92,y,195,214,7.6,'#b4bbc2');range(5).forEach(i=>{const p=range(9,j=>{const a=(-45+j*22.5)*RD;return[92+7.7*Math.cos(a),y+7.7*Math.sin(a),198+i*3];});LQ(A,p,'#59616a',.5);});});
+ /* 밖의 물: 뒤가 비치게 */
+ const wt={stroke:'none','fill-opacity':.5};A.poly([A.Q(W1,0,0),A.Q(W1,D,0),A.Q(W1,D,H),A.Q(W1,0,H)],shade(POOL,.86),wt);A.poly([A.Q(52.5,0,H),A.Q(W1,0,H),A.Q(W1,D,H),A.Q(52.5,D,H)],shade(POOL,1.08),{stroke:'none','fill-opacity':.4});
+ F([[52.5,0],[W1,0],[W1,H],[52.5,H],[52.5,184],[68,184],[75,181.6],[75,170],[109,170],[120,166],[120,74],[109,70],[75,70],[75,58.4],[68,56],[52.5,56]],POOL,{stroke:'none','fill-opacity':.55});
+ /* 자른 볼트와 너트 */
+ F(rq(82.6,101.4,70,170),'#8b949d');RBR(A,[92,30],[92,216],7.6,'#b7bec5',{n:7});[[32,50],[196,215]].forEach(([a,b])=>{for(let z=a;z<b;z+=2.6)LN(A,[[84.4,z],[99.6,z+1]],'#59616a',.5);});
+ [[51,65.6],[174.6,194]].forEach(([a,b])=>{F(rq(78,86,a,b),'#8a929a');F(rq(86,99,a,b),'#c0c7cd');F(rq(99,106,a,b),'#7a828a');});F(rq(76,108,170,174.6),'#d9dde0');F(rq(76,108,65.6,70),'#d9dde0');
+ [57,70].forEach(u=>{F(rq(u-3.6,u+3.6,114.4,120),'#59616a');F(ringP(u,117.4,2.7,16),'#d8b24a');});
+ const k=(u,z,n,s)=>A.call(AT(A,u,z),n,s);
+ k(111,146,'상부 플랜지','상부 격납용기의 두꺼운 고리');k(111,92,'하부 플랜지','하부 격납용기의 고리. 맞닿으면 두께 약 770mm');k(92,134,'볼트','둘레에 약 60개. 물속에서 원격 공구로 풂');k(92.5,184,'너트','위아래에서 고리를 조임');k(57,117.4,'이중 밀봉','하나가 새도 하나가 막음. 모양은 대표 배치');
+ k(46,206,'격납용기 벽','두께 약 75mm. 그림에서 잼');k(20,60,'진공','평소 공기를 빼 둔 안쪽');k(138,34,'수조 물','연료를 갈 때도 물속에서 엶');});
+
+/* 원자로 아래통과 플랜지: 왼쪽 끝이 노심 가운데. 높이는 줄여 그렸다 */
+detail('rflg',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),R=111,RI=101.5,H=210,W=RPV;
+ /* 격납용기 벽(뒤로 휜 바깥 면)과 원자로용기의 바깥 면 */
+ SV(A,0,157,0,60,CNV,1);SV(A,0,157,60,112,CNV,1,{r1:186});SV(A,0,186,112,H,CNV,1);TA(A,0,179,186,H,shade(CNV,1.06),1);F([[150,0],[157,0],[157,60],[186,112],[186,H],[179,H],[179,114],[150,62]],CF);
+ SV(A,0,R,40,100,W,1);SV(A,0,R,100,112,W,1,{r1:144});SV(A,0,144,112,150,W,1);TA(A,0,R,144,150,shade(W,1.08),1);SV(A,0,144,150,172,W,1,{r1:126});TA(A,0,R,126,172,shade(W,1.06),1);SV(A,0,R,172,H,W,1);TA(A,0,RI,R,H,shade(W,1.08),1);
+ LQ(A,range(9,i=>{const a=arcA(A,144)*i/8;return[144*Math.cos(a),D-144*Math.sin(a),134];}),'#2c3238',.9);
+ [20,10].forEach(d=>{const x=127*Math.cos(d*RD),y=D-127*Math.sin(d*RD);A.cyl(x,y,163,186,7.6,'#8f979f');A.cyl(x,y,186,198,5,'#b7bec5');});
+ A.poly([A.Q(0,Math.max(0,D-RI),H),A.Q(0,D,H),A.Q(77,D,H),...range(7,i=>{const a=arcA(A,77)*i/6;return A.Q(77*Math.cos(a),D-77*Math.sin(a),H);}),],WH0,NS);TA(A,0,77.5,RI,H,shade(WC0,1.06),1,NS);TA(A,0,72,77.5,H,'#b9c0c7',1);
+ /* 자른 면 */
+ const O=EL(0,40,R,34,270,360,14),I=EL(0,40,RI,26,270,360,14),MT='#dde1e4';
+ F([...O,[R,100],[144,112],[144,134],[RI,134],[RI,40],...I.slice().reverse()],MT);F([[RI,134],[144,134],[144,150],[126,172],[R,172],[R,H],[RI,H]],MT);LN(A,[[RI,134],[144,134]],'#2c3238',1.1);
+ F([...I,[RI,H],[0,H]],WC0,NS);
+ F(rq(0,77,30,36),'#b9c0c7');F(rq(72,77.5,30,H),'#c4cad0');F(rq(60,72,40,116),'#9ba4ad');range(3).forEach(i=>LN(A,[[60,58+i*19],[72,58+i*19]],'#59616a',.7));
+ range(6).forEach(i=>F(rq(1+i*9.8,8+i*9.8,40,118),i%2?FUEL:'#b84a35'));[50,76,104].forEach(z=>F(rq(0,59.4,z,z+3),'#dcdfe2'));F(rq(0,72,118,123),'#b3bbc2');F(rq(0,72,123,H),WH0,NS);range(4).forEach(i=>RBR(A,[8+i*17,126],[8+i*17,204],4.4,'#7a838c',{n:5}));
+ F(rq(120.4,133.6,106,166),'#8b949d');RBR(A,[127,82],[127,198],5,'#b7bec5',{n:6});[[92,104],[163,187]].forEach(([a,b])=>{F(rq(118,123,a,b),'#8a929a');F(rq(123,131.6,a,b),'#c0c7cd');F(rq(131.6,136,a,b),'#7a828a');});for(let z=188;z<197;z+=2.4)LN(A,[[122,z],[132,z+.9]],'#59616a',.5);for(let z=83;z<91;z+=2.4)LN(A,[[122,z],[132,z+.9]],'#59616a',.5);
+ HH(A,191,R,R+18,5,9,'#bfc5cb');F(rq(98,R+18,186,196),WC0,NS);ar(A,[[R+17,191],[R-8,191]],COLD,2);
+ [[90,178,140],[90,122,74]].forEach(([u,a,b])=>ar(A,[[u,a],[u,b]],COLD,2.4));ar(A,[[90,52],[81,31],[58,23],[37,21],[32,29]],COLD,2.4);ar(A,[[33,128],[33,152]],HOT,2.4);
+ const k=(u,z,n,s)=>A.call(AT(A,u,z),n,s);
+ k(106,70,'하부 원자로용기','노심을 담는 용기. 77MW 판의 소재는 확인 못 함');k(139,122,'원자로 플랜지','두꺼운 고리 둘이 맞닿는 이음매');k(127,175,'긴 너트','긴 볼트를 위에서 조임. 볼트는 약 36개(50MW 판 그림)');k(90,158,'내려오는 물','식은 물이 벽과 노심통 사이로 내려감');k(44,21.7,'되돌아 오르는 물','둥근 바닥에서 돌아 노심으로 올라감');k(74.8,96,'노심통','오르는 물과 내리는 물을 나눔');k(24,92,'연료집합체','물을 데우는 다발. 높이는 줄여 그림');
+ k(182.5,152,'격납용기 벽','진공 틈 건너편의 바깥 통');k(R+12,191,'재순환 밸브 자리','비상 때 고인 물이 되돌아오는 구멍. 방향은 대표 배치');});
+
+/* 점무늬를 한 길로: 3차원 점 목록 */
+const DT=(A,pts,w,c,op)=>el('path',{d:pts.map(p=>{const q=A.Q(...p);return'M'+q[0].toFixed(2)+' '+q[1].toFixed(2)+'h.01';}).join(''),fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-opacity':op==null?1:op},A.g);
+/* 17 x 17 칸에서 제어봉이 드나드는 24자리(가운데는 계측관) */
+const GT=[[2,5],[2,8],[2,11],[3,3],[3,13],[5,2],[5,5],[5,8],[5,11],[5,14],[8,2],[8,5],[8,11],[8,14],[11,2],[11,5],[11,8],[11,11],[11,14],[13,3],[13,13],[14,5],[14,8],[14,11]];
+
+/* 노심 평면: 가로로 자르고 보는 쪽 4분의 1을 더 깎았다. 1칸 = 14.5mm */
+detail('core',A=>{const c=95,p=14.83,Z=52,L=10,cy=c,Q3=(x,y,z)=>A.Q(c+x,c+y,z),ring=(r0,r1,z,a0,a1,f,o)=>{const n=Math.round((a1-a0)/7.5),e=(r,rv)=>{const q=range(n+1,i=>{const t=(a0+(a1-a0)*i/n)*RD;return Q3(r*Math.cos(t),r*Math.sin(t),z);});return rv?q.reverse():q;};A.poly(e(r1).concat(r0?e(r0,1):[Q3(0,0,z)]),f,o);},
+  side=(r,z0,z1,a0,a1,f)=>{const n=Math.round((a1-a0)/7.5);for(let i=0;i<n;i++){const a=(a0+(a1-a0)*i/n)*RD,b=(a0+(a1-a0)*(i+1)/n)*RD,m=(a+b)/2,g=shade(f,.98*Math.max(0,Math.sin(m))**2+.74*Math.max(0,Math.cos(m))**2);A.poly([Q3(r*Math.cos(a),r*Math.sin(a),z0),Q3(r*Math.cos(b),r*Math.sin(b),z0),Q3(r*Math.cos(b),r*Math.sin(b),z1),Q3(r*Math.cos(a),r*Math.sin(a),z1)],g,nos(g));}};
+ const R=[52,61.4,64.2,84.3,92],isR=(u,v)=>ROD.some(q=>Math.abs(q[0]/PA-u)<.1&&Math.abs(q[1]/PA-v)<.1);
+ const level=(z,a0,a1,keep)=>{ring(R[3],R[4],z,a0,a1,'#d5dade');ring(R[2],R[3],z,a0,a1,WC0,NS);ring(R[1],R[2],z,a0,a1,'#c4cad0');ring(0,R[1],z,a0,a1,'#aab3bb');
+  const F=FA.map(([u,v])=>{const x0=u*p-p/2,y0=v*p-p/2;return keep(u,v,x0,y0);}).filter(Boolean),dt=[],gt=[];F.forEach(([x0,x1,y0,y1,u,v])=>{A.poly([Q3(x0+.5,y0+.5,z),Q3(x1-.5,y0+.5,z),Q3(x1-.5,y1-.5,z),Q3(x0+.5,y1-.5,z)],isR(u,v)?'#eccfc4':'#f3dcd3',{stroke:'#8d3a29','stroke-width':.5});
+   const ox=u*p-p/2+.95,oy=v*p-p/2+.95,q=(p-1.9)/16;range(289).forEach(k=>{const i=k%17,j=k/17|0,x=ox+i*q,y=oy+j*q;if(x<x0||x>x1||y<y0||y>y1)return;const g=GT.some(t=>t[0]===j&&t[1]===i)||(i===8&&j===8);(g?gt:dt).push([c+x,c+y,z,isR(u,v)]);});});
+  DT(A,dt,.62,'#b5462f');DT(A,gt.filter(t=>!t[3]),.62,'#8f979f');DT(A,gt.filter(t=>t[3]),1.15,'#2f353b');};
+ /* 아래: 깎은 자리의 바닥 */
+ side(R[4],-14,L,-45,135,'#c3cad1');level(L,0,90,(u,v,x,y)=>u<0||v<0?null:[Math.max(0,x),x+p,Math.max(0,y),y+p,u,v]);
+ /* 깎은 면 둘: x=c 면과 y=c 면 */
+ const cutF=f=>{const q=(a,b,z0,z1,col,o)=>A.poly([f(a,z0),f(b,z0),f(b,z1),f(a,z1)],col,o),dk=f===fx?.86:1;q(0,R[0],L,Z,shade('#f0c9bb',dk));range(31).forEach(i=>{const a=i*1.68+.3;if(a<R[0]-1)q(a,a+1.05,L,Z,shade(i%2?FUEL:'#b84a35',dk),NS);});range(4).forEach(i=>q((i+.5)*p-.35,(i+.5)*p+.35,L,Z,'#7d2f20',NS));q(0,R[0],22,25,shade('#dcdfe2',dk));q(R[0],R[1],L,Z,shade('#aab3bb',dk));LQ3([f(R[0],31),f(R[1],31)]);q(R[1],R[2],L,Z,shade('#c4cad0',dk));q(R[2],R[3],L,Z,shade(WC0,dk),NS);q(R[3],R[4],L,Z,shade('#dde1e4',dk));},LQ3=q=>A.poly(q,'none',{stroke:'#59616a','stroke-width':.6}),fx=(a,z)=>Q3(0,a,z),fy=(a,z)=>Q3(a,0,z);
+ cutF(fx);cutF(fy);side(R[4],L,Z,90,135,'#c3cad1');side(R[4],L,Z,-45,0,'#c3cad1');
+ level(Z,90,360,(u,v,x,y)=>u>0&&v>0?null:u===0&&v>0?[x,0,y,y+p,u,v]:v===0&&u>0?[x,x+p,y,0,u,v]:u===0&&v===0?[x,0,y,y+p,u,v]:[x,x+p,y,y+p,u,v]);
+ A.poly([Q3(0,-p/2+.5,Z),Q3(p/2-.5,-p/2+.5,Z),Q3(p/2-.5,0,Z),Q3(0,0,Z)],'#f3dcd3',{stroke:'#8d3a29','stroke-width':.5});
+ const dn=(a,s)=>{const x=74.5*Math.cos(a*RD),y=74.5*Math.sin(a*RD);LQ(A,[[c+x,c+y,Z+16],[c+x,c+y,Z+3]],COLD,2);A.poly([Q3(x,y,Z),Q3(x-2.6,y+2.6,Z+5),Q3(x+2.6,y-2.6,Z+5)],COLD,NS);};[150,205,250,300].forEach(a=>dn(a));
+ const k=(x,y,z,n,s)=>A.call(Q3(x,y,z),n,s);
+ k(-2*p,0,Z,'연료집합체','37다발. 붉은색은 열을 내는 표시. 17 × 17칸, 간격 215mm(50MW 판)');k(-p,2*p-1,Z,'제어봉 자리','굵은 점이 찍힌 16다발. 대각선으로 한 칸씩 건너뜀');k(-42,-30,Z,'반사체','스테인리스강. 두께 64~310mm(50MW 판)');k(62.8,0,38,'노심통','오르는 물과 내리는 물을 나눔');k(74.2,0,24,'내려오는 물','증기발생기에서 식은 물이 둘레로 내려감');k(88,0,46,'원자로용기 벽','바깥지름 약 2.65m. 그림에서 잼');
+ k(0,24,38,'연료봉','다발마다 264개. 물이 사이로 올라감');k(p,p,L,'외곽 다발','연료를 갈 때 3분의 1쯤을 새것으로 바꾸고 자리를 옮김');});
+
+/* 연료집합체: 앞면은 가운데 줄을 자른 면. 1칸 = 1.4mm, 가운데를 끊었다 */
+detail('fuel',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),P=9,W0=153,H1=184,CL='#c3cad1',PEL='#4b4440',u=i=>P/2+i*P,G=[2,5,8,11,14];
+ /* 아래 노즐 */
+ XT(A,[[0,0],[10,0],[10,7],[143,7],[143,0],[153,0],[153,22],[0,22]],0,D,'#aab3bb','#d0d5da');range(8).forEach(i=>F(rq(13+i*17,21+i*17,7,22),'#8d98a3'));
+ /* 다발의 옆면(줄지은 연료봉)과 윗면 */
+ const N0=6;range(N0).forEach(j=>{const y=D-P*(N0-j)+P/2-1;A.cyl(u(16),y,28,H1,3.4,CL);});
+ A.poly([A.Q(W0-1.2,0,28),A.Q(W0-1.2,D,28),A.Q(W0-1.2,D,30),A.Q(W0-1.2,0,30)],'#8d98a3',NS);
+ /* 위쪽: 연료봉 끝과 안내관 */
+ F(rq(0,W0,28,H1),'#7f98ad');
+ range(N0).forEach(j=>{const y=D-P*(N0-j)+P/2-1;range(17).forEach(i=>{const g=(j===3)&&G.includes(i);if(g)A.cyl(u(i),y,H1-4,212,4,'#dfe3e6');else A.cyl(u(i),y,H1-5,H1,3.4,CL);});});
+ /* 앞줄: 왼쪽 절반은 갈라 알갱이를 보이고 오른쪽 절반은 온전하다 */
+ range(17).forEach(i=>{const x=u(i);if(G.includes(i)){F(rq(x-4.2,x+4.2,24,212),i===8?'#e9edf0':CF);F(rq(x-3.4,x+3.4,24,212),'#bcd4e6');return;}
+  if(i<8){F(rq(x-3.4,x+3.4,28,H1),'#e3e7ea');F(rq(x-2.8,x+2.8,32,H1-4),'#c9b49a');range(20).forEach(j=>{const z=33+j*6.6;if(z<154)F(rq(x-2.75,x+2.75,z,Math.min(z+6,154.5)),PEL,{stroke:'#8d857f','stroke-width':.4});});SPR(A,[x,156],[x,H1-5],2.1,6,.8,'#b9c0c7');}
+  else RBR(A,[x,28],[x,H1],3.4,CL,{n:5});});
+ /* 지지격자 */
+ const gr=(z,h)=>{A.poly([A.Q(W0+1.4,0,z),A.Q(W0+1.4,D+1.4,z),A.Q(W0+1.4,D+1.4,z+h),A.Q(W0+1.4,0,z+h)],'#b4bcc4');range(17).forEach(i=>{const x=u(i);F(rq(x-P/2,x-P/2+.9,z,z+h),'#eef0f2');if(!G.includes(i)){F([[x-P/2+.9,z+h*.35],[x-3.4,z+h*.5],[x-P/2+.9,z+h*.65]],'#8f99a3');F([[x+P/2,z+h*.35],[x+3.4,z+h*.5],[x+P/2,z+h*.65]],'#8f99a3');}});F(rq(W0-.9,W0+1.4,z,z+h),'#eef0f2');[z,z+h-1.2].forEach(q=>F(rq(0,W0+1.4,q,q+1.2),'#dfe3e6'));};gr(38,13);gr(132,13);
+ CUTZ(A,-5,W0+6,86,6);
+ /* 위 노즐과 누르는 스프링 */
+ XT(A,rq(0,W0,204,211),0,D,'#aab3bb','#d0d5da');range(17).forEach(i=>{if(!G.includes(i)&&i%2)F(rq(u(i)-2.4,u(i)+2.4,204,211),'#8d98a3');});G.forEach(i=>F(rq(u(i)-3.4,u(i)+3.4,204,212),'#bcd4e6'));
+ XT(A,rq(0,8,211,232),0,D,'#aab3bb','#d0d5da');XT(A,rq(145,W0,211,232),0,D,'#aab3bb','#d0d5da');[5,D-15].forEach(y=>[0,3].forEach(d=>{const P3=[[8,227+d],[38,235+d],[72,238+d],[112-d*3,231+d]];P3.slice(1).forEach((q,i)=>{const a=P3[i];A.poly([A.Q(a[0],y,a[1]),A.Q(q[0],y,q[1]),A.Q(q[0],y+10,q[1]),A.Q(a[0],y+10,a[1])],shade(d?'#c3c9cf':'#8d959d',i>1?.92:1.06));});}));
+ ar(A,[[u(9)+4.5,60],[u(9)+4.5,76]],HOT,1.6);ar(A,[[u(12)+4.5,60],[u(12)+4.5,76]],HOT,1.6);
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ A.call(A.Q(60,D-10,240),'누름 스프링','다발이 물살에 떠오르지 않게 누름. 모양은 대표 배치');k(36,207.5,'상부 노즐','집어 옮기는 머리');k(u(14),194,'제어봉 안내관','제어봉이 드나드는 24자리 가운데 하나');k(u(3),166,'기체 플레넘','빈 칸과 스프링. 새어 나온 기체가 모이는 자리. 모양은 대표 배치');k(u(1),118,'연료 펠릿','산화우라늄 알갱이. 지름 8.1mm, 길이 10mm(50MW 판)');
+ k(u(4)-3.1,60,'피복관','지르코늄 합금(M5). 바깥지름 9.5mm(50MW 판)');k(u(12),160,'연료봉','다발마다 264개. 자르지 않은 모습');A.call(A.Q(W0+1.4,D-26,138.5),'지지격자','연료봉을 제자리에 잡음. 위아래로 다섯 곳');k(127.5,15,'하부 노즐','물이 들어오는 구멍. 구멍 모양은 대표 배치');});
+
+/* 제어봉과 안내관: 위로 빼 둔 모습. 가운데 줄을 자른 면 */
+const G5=[2,5,8,11,14];
+detail('rod',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),X=j=>15+(j-2)*10,Y=i=>D-(8-i)*10,CO='#c3cad1',one=(x,y,z0,z1)=>A.cyl(x,y,z0,z1,3.2,CO);
+ /* 아래: 노심 위 판과 연료의 안내관 */
+ F(rq(0,150,0,44),'#bcd0df',NS);G5.forEach(j=>{const x=X(j);F(rq(x-5,x+5,0,44),CF);F(rq(x-4,x+4,0,44),'#cfe0ec');});range(14).forEach(i=>{if(!G5.some(j=>Math.abs(X(j)-(5+i*10.7))<6))RBR(A,[5+i*10.7,0],[5+i*10.7,34],3.1,CO,{n:4});});
+ XT(A,rq(0,150,48,64),0,D,'#aab3bb','#d9dde1');G5.forEach(j=>F(rq(X(j)-5,X(j)+5,48,64),'#cfe0ec'));[30,60,90,120].forEach(u=>F(rq(u-5.5,u+5.5,48,64),WH0));
+ [[2,5],[2,8],[2,11]].forEach(([i,j])=>{A.disk(X(j),Y(i)+0,64,5,'#59636d');});[[5,2],[5,5],[5,8],[5,11],[5,14]].forEach(([i,j])=>A.disk(X(j),Y(i),64,5,'#59636d'));[30,60,90,120].forEach(u=>A.disk(u,Y(5)+15,64,5.5,'#7a5a4e'));
+ /* 뒤쪽 막대부터. 손잡이의 날개가 막대마다 이어진다 */
+ const BK2=[[2,5],[2,8],[2,11],[3,3],[3,13],[5,2],[5,5],[5,8],[5,11],[5,14]].sort((a,b)=>Y(a[0])+X(a[1])-Y(b[0])-X(b[1])),vane=(x,y)=>{const f=x>75?.86:1.02;A.poly([A.Q(75,D-4,196),A.Q(x,y,196),A.Q(x,y,203),A.Q(75,D-4,205)],shade('#9aa4ad',f));};
+ BK2.forEach(([i,j])=>one(X(j),Y(i),66,126));
+ XT(A,rq(0,150,126,131),0,D,'#9aa4ad','#c9cfd5');BK2.forEach(([i,j])=>{A.disk(X(j),Y(i),131,4.6,'#59636d');one(X(j),Y(i),131,196);A.cyl(X(j),Y(i),194,203.5,4.2,'#b9c0c7');vane(X(j),Y(i));});
+ /* 앞줄: 하나는 갈라 속을 보임 */
+ G5.filter(j=>j!==8).forEach(j=>{const x=X(j);F(rq(x-4.6,x+4.6,126,131),'#8d98a3');if(j===5){F(rq(x-3.6,x+3.6,66,196),'#e3e7ea');F(rq(x-2.9,x+2.9,68,96),'#aeb6bd');range(10).forEach(q=>F(rq(x-2.9,x+2.9,97+q*8,104.4+q*8),'#3d4248',{stroke:'#7b838a','stroke-width':.4}));SPR(A,[x,178],[x,193],2.2,5,.8,'#b9c0c7');}else RBR(A,[x,66],[x,196],3.6,CO,{n:6});LN(A,[[x-3.6,66],[x,62.5],[x+3.6,66]],'#8d959d',1.4);});
+ /* 손잡이 */
+ XT(A,[[12,196],[138,196],[138,202],[90,208],[60,208],[12,202]],D-7,D,'#9aa4ad','#cdd3d8');G5.filter(j=>j!==8).forEach(j=>F(rq(X(j)-4.6,X(j)+4.6,193,203),'#b9c0c7'));
+ RBR(A,[75,186],[75,222],10,'#b1b9c0',{n:8});RBR(A,[75,222],[75,240],5.4,'#d3d8dc',{n:6});F(rq(68,82,216,222),'#8d98a3');
+ [30,120].forEach(u=>ar(A,[[u,50],[u,84]],HOT,2));ar(A,[[143,186],[143,150]],'#59616a',2);
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ k(75,233,'구동축','꼭대기 구동장치에 매달린 막대');k(34,201,'스파이더','막대 24가닥을 한데 묶는 손잡이');k(X(2),156,'흡수 막대','길이 약 2.4m, 바깥지름 9.7mm(50MW 판)');k(X(5),150,'탄화붕소 알갱이','중성자를 흡수하는 검은 알갱이');k(X(5),82,'은·인듐·카드뮴','중성자를 흡수하는 합금. 끝에 놓은 자리는 대표 배치');
+ k(X(5)+3.2,112,'스테인리스 피복','304 스테인리스. 두께 약 0.5mm(50MW 판)');k(X(11)+10,128.5,'안내 판','긴 막대가 휘지 않게 잡음. 모양은 대표 배치');k(145,56,'상부 노심판','연료를 위에서 누르는 판');k(120,54,'물구멍','데워진 물이 오르는 길. 자리는 대표 배치');k(X(14),22,'연료의 안내관','막대가 떨어져 들어가는 관');});
+
+/* 나선 전열관 다발: 21겹 가운데 안쪽 두 겹과 바깥 다섯 겹만 그렸다. 1칸 = 1.14mm */
+detail('coil',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),r=6.95,ri=5.84,DU=22.2,DZ=24,H=208,U=j=>30+j*DU,NC2=7,UV=30+NC2*DU+5,S=.268,tq=j=>j%2?-1:1;
+ /* 상승관 벽과 뜨거운 물 */
+ A.poly([A.Q(0,0,H),A.Q(8,0,H),A.Q(8,D,H),A.Q(0,D,H)],shade(WH0,1.05),NS);F(rq(0,8,0,H),WH0,NS);XT(A,rq(8,15,0,H),0,D,RIS,'#e6dfc9');
+ /* 다발 사이의 물: 위가 뜨겁다 */
+ A.poly([A.Q(15,0,H),A.Q(UV,0,H),A.Q(UV,D,H),A.Q(15,D,H)],mix(WC0,WH0,.75),NS);range(8).forEach(i=>F(rq(15,UV,i*26,i*26+26.2),mix(WC0,WH0,.2+i*.075),NS));
+ /* 켜마다: 받침 띠와 관. 뒤로 가며 이웃 켜와 반대로 기운다 */
+ const tube=(u,z,s)=>{const n=7,q=(a,y,k)=>A.Q(u+k*Math.cos(a),y,z+k*Math.sin(a)+(D-y)*S*s);for(let i=0;i<n;i++){const a=(-52+i*186/n)*RD,b=(-52+(i+1)*186/n)*RD,f=shade(COIL,.7+.42*Math.max(0,Math.sin((a+b)/2)));A.poly([q(a,D,r),q(b,D,r),q(b,0,r),q(a,0,r)],f,nos(f));}
+  A.poly(range(22,i=>q(i/11*Math.PI,D,r)),'#dfe4e8',{stroke:'#33404c','stroke-opacity':.8,'stroke-width':.55});F(ringP(u,z,ri,22),'#9cc4e2',{stroke:'#33404c','stroke-opacity':.5,'stroke-width':.4});F(EL(u,z,ri,ri,12,168,10),'#f6f9fb',NS);};
+ range(NC2).forEach(j=>{const u=U(j),z0=(j%2?16:6),s=tq(j);
+  /* 띠: 관의 안쪽에 세워지고, 두 가닥마다 혀가 나온다 */
+  XT(A,rq(u-11,u-8.2,0,H),D-16,D,'#c9ced3','#eef0f2');
+  range(9).forEach(i=>{const z=z0+i*DZ;if(z>H-8)return;tube(u,z,s);if(i%2===0&&z+DZ/2<H-4){const b=z+DZ/2;F([[u-8.2,b-7],[u-6,b-2.4],[u+7,b-1.6],[u+7,b+1.6],[u-8.2,b+1.6]],'#eef0f2',{stroke:'#59616a','stroke-width':.5});}});});
+ /* 용기 벽 */
+ XT(A,rq(UV,UV+13,0,H),0,D,RPV,'#d9dde1');
+ [[41.3,150,96],[85.7,128,74],[174.5,170,110]].forEach(([u,a,b])=>ar(A,[[u,a],[u,b]],HOT,2));ar(A,[[4,60],[4,110]],HOT,2);
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ k(11.5,176,'상승관 벽','안쪽에서 뜨거운 물이 오름');k(U(0),6+5*DZ+3,'전열관 한 가닥','관 속 물이 끓으며 감겨 오름');k(U(2)-6.3,6+3*DZ,'관 벽','니켈 합금 690. 두께 1.27mm');k(U(1)-9.6,32,'관 지지대','둘레에 세운 얇은 판. 수와 자리는 대표 배치');k(U(3)+1,16+2*DZ+DZ/2,'받침 혀','판에서 잘라 세움. 관 두 가닥씩 받침');
+ k(85.7,116,'관 사이의 원자로 물','약 138bar. 관 바깥을 스치며 내려감');k(U(5),16+5*DZ+3,'인접 겹','감는 방향이 서로 반대');k(U(6),6+24,'외층 겹','21겹(50MW 판) 가운데 일곱 겹만 그림');k(UV+6.5,120,'원자로용기 벽','다발을 감싸는 통의 벽');});
+
+/* 끓는 관 한 가닥: 관을 곧게 펴 세우고 높이를 줄였다 */
+detail('boil',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),c=62,ri=17,ro=20.2,H=244,rn=rng(11);
+ const tc=z=>mix(WC0,'#efb39b',Math.min(1,Math.max(0,z/H)));A.poly([A.Q(18,0,H),A.Q(106,0,H),A.Q(106,D,H),A.Q(18,D,H)],shade(tc(H),1.05),NS);A.poly([A.Q(106,0,0),A.Q(106,D,0),A.Q(106,D,H),A.Q(106,0,H)],shade(tc(H*.5),.86),NS);
+ range(16).forEach(i=>F(rq(18,106,i*H/16,(i+1)*H/16+.2),tc((i+.5)*H/16),NS));
+ HV(A,c,0,H,ri,ro,COIL,{cut:'#cfd8e0',dim:.95});
+ /* 관 속: 물 → 거품 → 물막과 증기 → 마른 증기 */
+ const wat='#a9cdea',o={stroke:'none','fill-opacity':.82};
+ F(rq(c-ri,c+ri,12,96),wat,o);F([[c-ri,96],[c+ri,96],[c+ri,176],[c+ri-1.2,176],[c+ri-5,112],[c+3,104],[c-3,104],[c-ri+5,112],[c-ri+1.2,176],[c-ri,176]],wat,o);F([[c-ri+5,112],[c-3,104],[c+3,104],[c+ri-5,112],[c+ri-1.2,176],[c+ri,H],[c-ri,H],[c-ri+1.2,176]],STM,{stroke:'none','fill-opacity':.72});
+ range(26).forEach(i=>{const z=52+rn()*46,t=(z-52)/46,q=.8+t*3.2*rn();F(ringP(c+(rn()*2-1)*(ri-4),z,q,12),'#ffffff',{stroke:'#5d8fb8','stroke-width':.5,'fill-opacity':.9});});
+ range(20).forEach(i=>{const z=122+rn()*72;F(ringP(c+(rn()*2-1)*9,z,.7+rn()*.8,8),'#7fb0d6',NS);});
+ /* 입구 조임 */
+ F([[c-ri,2],[c-3.4,2],[c-3.4,18],[c-8,24],[c-ri,24]],'#8d98a3');F([[c+ri,2],[c+3.4,2],[c+3.4,18],[c+8,24],[c+ri,24]],'#8d98a3');F(rq(c-3.4,c+3.4,2,18),wat,NS);
+ ar(A,[[c,-14],[c,14]],COLD,2.4);ar(A,[[c,30],[c,46]],COLD,2);ar(A,[[c,206],[c,236]],'#8a7f70',2.4);
+ [[28,214,168],[28,120,74],[96,196,150],[96,96,50]].forEach(([u,a,b])=>ar(A,[[u,a],[u,b]],a>150?HOT:'#8a78a0',2));
+ [[36,190],[36,140],[36,92]].forEach(([u,z])=>ar(A,[[u,z],[45,z]],HOT,1.5));
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ k(c-10,14,'입구 조임','길을 좁혀 관마다 물이 고르게 들어가게 함');k(c-10,40,'데워지는 물','아래에서 들어와 데워지는 구간');k(c+5,91,'거품','끓기 시작해 거품이 늘어남');k(c+ri-2.2,128,'액막','벽에 얇은 물막, 가운데는 증기');k(c+8,222,'마른 증기','물방울까지 날려 터빈으로 보냄');
+ k(c+ri+1.6,176,'관 벽','두께 1.27mm. 열이 이 벽을 건너감');k(28,232,'뜨거운 원자로 물','위에서 316도로 와서 내려감');k(98,28,'식은 원자로 물','아래로 나갈 때 249도');});
+
+/* 급수실: 원자로용기 옆에 비스듬히 튀어나온 방. 속의 모양은 대표 배치 */
+detail('feed',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),t=-24*RD,O=[58,128],T=(a,b)=>[O[0]+a*Math.cos(t)-b*Math.sin(t),O[1]+a*Math.sin(t)+b*Math.cos(t)],B=(a0,a1,b0,b1)=>[T(a0,b0),T(a1,b0),T(a1,b1),T(a0,b1)],H=226;
+ /* 안쪽: 원자로 물과 전열관 */
+ A.poly([A.Q(0,0,H),A.Q(46,0,H),A.Q(46,D,H),A.Q(0,D,H)],shade(WC0,1.05),NS);F(rq(0,46,0,H),WC0,NS);
+ /* 용기 벽. 튀어나온 몸통은 뒤로 이어진다 */
+ XT(A,[[46,0],[62,0],[62,H],[46,H]],0,D,RPV,'#d9dde1');
+ const cylT=(a0,a1,r,f)=>{const n=12,q=(a,th)=>{const b=r*Math.cos(th),y=D-r*Math.sin(th),p=T(a,b);return A.Q(p[0],y,p[1]);};for(let i=0;i<n;i++){const u=i/n*Math.PI,v=(i+1)/n*Math.PI,m=(u+v)/2,N=[Math.sin(-t)*Math.cos(m),-Math.sin(m),Math.cos(t)*Math.cos(m)],s=N[0]+N[1]+N[2];if(s<=0)continue;const g=shade(f,.62+.36*s/1.4);A.poly([q(a0,u),q(a0,v),q(a1,v),q(a1,u)],g,nos(g));}A.poly(range(17,i=>q(a1,i/16*Math.PI)),shade(f,.86));};
+ cylT(2,72,48,'#a3adb7');cylT(72,88,56,'#b1b9c0');
+ /* 뒤쪽 뚜껑 볼트 */
+ [40,75,110].forEach(d=>{const b=50*Math.cos(d*RD),y=D-50*Math.sin(d*RD),p=T(88,b),q=T(95,b);if(y<0)return;LQ(A,[[p[0],y,p[1]],[q[0],y,q[1]]],'#7d858d',7);LQ(A,[[p[0],y,p[1]],[q[0],y,q[1]]],'#b4bbc2',5);});
+ /* 자른 면 */
+ const MT='#dfe3e6';F([T(0,48),T(72,48),T(72,36),T(0,36)],MT);F([T(0,-48),T(72,-48),T(72,-36),T(0,-36)],MT);F(rq(46,62,0,T(0,-48)[1]+4),'#d9dde1');F(rq(46,62,T(0,48)[1]-2,H),'#d9dde1');
+ F(B(-10,2,-38,38),WC0,NS);F(B(0,20,-37,37),'#c9cfd5');F(B(20,72,-36,36),'#bcd7ee',NS);
+ F(B(72,88,-56,56),'#d3d8dc');F(B(68,72,-36,36),'#aeb6bd');
+ /* 전열관: 관판을 지나 안으로 들어가 위로 감긴다 */
+ range(7).forEach(i=>{const b=-30+i*10,p0=T(20,b),p1=T(-2,b),x=5+i*5.7,z=p1[1]+(p1[0]-x)*.445,r=Math.min(5,(p1[0]-x)*.8),q=[p1,[x+r*.91,z-r*.41],[x+r*.35,z+r*.1],[x,z+r],[x,H-3]];A.wire(p1[0]-x<2?[p0,p1,[x,z+4],[x,H-3]]:[p0].concat(q),4.4,COIL);});
+ F(B(0,20,-37,37),'#c9cfd5');range(7).forEach(i=>{const b=-30+i*10;F(B(-3,20,b-2.5,b+2.5),'#8fa2b4');F(B(-3,20,b-1.7,b+1.7),'#a9cdea',NS);F(B(20,27,b-2.6,b+2.6),'#6d7883');F(B(20,27,b-.8,b+.8),'#a9cdea',NS);});
+ /* 급수관 */
+ const q0=T(48,48);HV(A,q0[0],q0[1]-6,H,11,15,'#b1b9c0');F(rq(q0[0]-11,q0[0]+11,q0[1]-14,H),'#bcd7ee',NS);
+ /* 뚜껑 볼트 */
+ [44,-44].forEach(b=>BT(A,T(96,b),T(58,b),3.2,{hw:6,h:6,th:.45}));
+ ar(A,[[q0[0],H-8],[q0[0],q0[1]+22]],COLD,2.4);ar(A,[T(50,24),T(34,20)],COLD,2);ar(A,[T(50,-14),T(34,-14)],COLD,2);ar(A,[[34,60],[34,18]],COLD,2.2);
+ const k=(p,n,s)=>A.call(AT(A,...p),n,s);
+ k([q0[0]+4,H-34],'급수관','터빈을 돌고 물로 돌아온 물이 들어옴');k(T(58,-4),'급수실','들어온 물이 관마다 갈라지는 방');k(T(10,5),'관판','관 끝을 단단히 붙든 두꺼운 판');k(T(24.5,-10),'입구 조임','길을 좁혀 관마다 고르게 나눔. 모양은 대표 배치');k([22.1,176],'전열관','안쪽으로 들어가 위로 감겨 오름');
+ k(T(80,-20),'점검 뚜껑','볼트를 풀면 관 끝이 보임');k([54,206],'원자로용기 벽','급수실이 뚫고 나온 통');k([22,34],'원자로 물','식어서 둘레로 내려가는 물');k(T(40,-42),'급수실 몸통','비스듬히 튀어나온 두꺼운 통');});
+
+/* 증기실과 가압기 바닥판: 왼쪽이 원자로 가운데, 오른쪽이 용기 바깥. 증기실의 속은 대표 배치 */
+detail('steam',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),H=224,W1=132,W2=148,MT='#dfe3e6';
+ /* 아래의 뜨거운 물과 위의 가압기 물 */
+ A.poly([A.Q(0,0,H),A.Q(W1,0,H),A.Q(W1,D,H),A.Q(0,D,H)],shade('#f2b9a2',1.05),NS);F(rq(0,W1,138,H),'#f2b9a2',NS);F(rq(0,W1,0,122),WH0,NS);range(5).forEach(i=>F(rq(52,W1,i*12,i*12+12.2),mix(WC0,WH0,.62+i*.08),NS));
+ /* 용기 벽과 옆으로 나온 몸통 */
+ XT(A,rq(W1,W2,0,H),0,D,RPV,MT);HH(A,92,W2,184,22,30,'#a3adb7',{cut:MT});HH(A,92,184,194,22,38,'#b1b9c0',{cut:MT});HH(A,92,194,204,0,38,'#b7bfc6',{cut:'#cfd5da'});
+ [50,85].forEach(d=>{const z=92+33.5*Math.cos(d*RD),y=D-33.5*Math.sin(d*RD);LQ(A,[[204,y,z],[211,y,z]],'#6d757d',7);LQ(A,[[204,y,z],[211,y,z]],'#b4bbc2',5);});
+ /* 바닥판과 증기실 */
+ F([[0,122],[W1,122],[W1,138],[0,138]],'#c3cad0');[10,30].forEach(u=>F(rq(u-5,u+5,122,138),'#f0c3b0'));[58,86,112].forEach(u=>F(rq(u-2.4,u+2.4,122,138),'#f0bda8'));
+ F([[62,46],[W1+1,46],[W1+1,122],[62,122]],MT);F([[72,64],[W2+36,70],[W2+36,114],[72,114]],STM,NS);F(rq(W1-2,W2+36,70,114),STM,NS);F(rq(72,W1+1,46,64),'#c9cfd5');
+ /* 전열관: 관판에 끝을 꽂는다 */
+ range(7).forEach(i=>{const u=79+i*8;A.wire([[u,2],[u,46]],4.8,COIL);F(rq(u-2.5,u+2.5,44,64),'#8fa2b4');F(rq(u-1.8,u+1.8,44,64.4),STM,NS);ar(A,[[u,66],[u,78]],'#8a7f70',1.4);});
+ /* 상승관과 꺾이는 물 */
+ F(rq(46,50,0,88),RIS);F(rq(0,46,0,88),WH0,NS);
+ [10,30].forEach(u=>{RBR(A,[u,0],[u,H-2],3,'#c3c9cf',{n:6});F(rq(u-5.4,u-3.6,118,150),'#9aa4ad');F(rq(u+3.6,u+5.4,118,150),'#9aa4ad');});
+ ar(A,[[20,18],[20,70]],HOT,2.6);ar(A,[[24,92],[34,106],[48,106],[56,92],[56,58]],HOT,2.6);ar(A,[[56,34],[56,8]],HOT,2.2);
+ /* 증기 노즐과 뚜껑 볼트 */
+ HV(A,170,120,H,10,14,'#b1b9c0',{cut:MT});F(rq(160,180,108,H),STM,NS);ar(A,[[120,92],[152,92],[168,98],[170,128]],'#8a7f70',2.4);ar(A,[[170,150],[170,196]],'#8a7f70',2.4);
+ F(rq(180,184,70,114),STM,NS);[92+30,92-30].forEach(z=>BT(A,[210,z],[176,z],3,{hw:5.6,h:6,th:.5}));
+ /* 히터 */
+ [152,162,172].forEach(z=>RBR(A,[86,z],[W1+6,z],2.6,'#a88467',{n:5}));
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ k(146,98,'증기실','관 끝에서 나온 증기가 모이는 방. 저합금강(50MW 판)');k(107,55,'관판','관 끝을 꽂아 붙인 두꺼운 판');k(79,24,'전열관','아래에서 끓어 오른 증기가 지남');k(170,210,'증기 노즐','격납용기 꼭대기로 올라가는 관');k(199,84,'점검 뚜껑','볼트를 풀면 관 끝이 보임');
+ k(68,130,'가압기 바닥판','물길을 꺾고 위아래 물을 나눔');k(41,106,'꺾이는 물','상승관을 오른 물이 둘레로 돌아 내려감');k(10,182,'구동축','바닥판의 대롱을 지나 노심까지 내려감');k(112,206,'가압기 물','아래보다 더 뜨거워 압력을 지키는 물');k(140,200,'원자로용기 벽','증기실을 안에 품은 두꺼운 고리');});
+
+/* 가압기: 용기 맨 위. 1칸 = 17mm */
+detail('pzr',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),c=100,R=86,RI=79,Z0=44,ZW=102,ZD=132,both=f=>SB.forEach(f),MT='#dfe3e6';
+ HH(A,72,c-R-17,c-R-10,0,37,'#a9b2bb',{cut:null});HV(A,c,0,ZD,0,R,RPV,{cut:null,noend:true});DOME(A,c,ZD,R,56,RPV,RPV);
+ F(rq(c-R,c+R,0,ZD),MT);F(EL(c,ZD,R,56,0,180,30),MT);
+ F(rq(c-RI,c+RI,0,34),WH0,NS);F(rq(c-RI,c+RI,Z0,ZW),'#f2b9a2',NS);F([[c-RI,ZW],[c+RI,ZW],[c+RI,ZD],...EL(c,ZD,RI,48,0,180,28),[c-RI,ZD]],STM,NS);LN(A,[[c-RI,ZW],[c+RI,ZW]],'#fff',1.4);
+ F(rq(c-RI,c+RI,34,Z0),'#c3cad0');[-56,-40,-24,24,40,56].forEach(u=>F(rq(c+u-1.8,c+u+1.8,34,Z0),'#f0bda8',NS));
+ /* 구동축 관 */
+ [-13.5,-4.5,4.5,13.5].forEach((u,i)=>{F(rq(c+u-3.4,c+u+3.4,34,Z0),'#f0bda8',NS);RBR(A,[c+u,0],[c+u,ZD+50],2.3,'#c3c9cf',{n:5});F(rq(c+u-3.6,c+u+3.6,ZD+45,ZD+56),'#aeb6bd');RBR(A,[c+u,ZD+54],[c+u,ZD+82],3.2,'#b9c0c7',{n:5});});
+ /* 히터 묶음: 옆 구멍으로 꽂는다 */
+ both(s=>{const X=v=>c+s*v,zz=[58,65,72,79,86];zz.forEach((z,i)=>{RBR(A,[X(24+(i%2)*4),z],[X(R+13),z],2.3,'#b58d6d',{n:5});range(5).forEach(j=>LN(A,[[X(34+j*7),z-1.4],[X(36+j*7),z+1.4]],'#7a5638',.6));});});
+ both(s=>{const X=v=>c+s*v,g=(a,b,z0,z1)=>rq(Math.min(X(a),X(b)),Math.max(X(a),X(b)),z0,z1);F(g(R-1,R+10,92,101),MT);F(g(R-1,R+10,43,52),MT);if(s<0)F(g(R+10,R+17,35,109),'#c9cfd5');else HH(A,72,X(R+10),X(R+17),0,37,'#a9b2bb',{cut:'#c9cfd5'});if(s>0)[35,75].forEach(d=>{const z=72+30*Math.cos(d*RD),y=D-30*Math.sin(d*RD);LQ(A,[[X(R+17),y,z],[X(R+23),y,z]],'#6d757d',5.4);LQ(A,[[X(R+17),y,z],[X(R+23),y,z]],'#b4bbc2',3.8);});[43,101].forEach(z=>F(g(R+17,R+21,z-3.4,z+3.4),'#8f979f'));[58,72,86].forEach(z=>LN(A,[[X(R+17),z],[X(R+25),z],[X(R+30),z-8]],'#4a4d53',1.8));});
+ /* 분무 노즐 */
+ both(s=>{const u=c+s*42,z=ZD+48;F(rq(u-5,u+5,z-12,z+4),MT);RBR(A,[u,z-20],[u,z+26],3.4,'#b9c0c7',{n:5});F([[u-3.4,z-20],[u+3.4,z-20],[u+5.4,z-26],[u-5.4,z-26]],'#8d98a3');range(7).forEach(i=>LN(A,[[u+(i-3)*1.4,z-27],[u+(i-3)*6.4,z-56]],'#5b9bd0',1.1,{'stroke-dasharray':'2.4 3'}));});
+ range(16).forEach(i=>{const a=(i*7.3)%1,u=c-70+((i*37)%141);if(Math.abs(u-c)<20)return;F(ringP(u,ZW-3-((i*13)%12),1.3+(i%3)*.6,10),'#fff',{stroke:'#c08a72','stroke-width':.4});});
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ k(c-62,122,'증기층','눌리면 줄고 풀리면 늘어 압력을 고르게 함');k(c-74,ZW,'수위','히터가 늘 물에 잠기게 지킴. 높이는 대표 배치');k(c-46,72,'전기 히터','물을 끓여 증기를 늘리면 압력이 오름');k(c+R+13.5,96,'히터 뚜껑','옆에서 통째로 꽂고 뺌. 볼트로 잠금');k(c+42,ZD+27,'분무 노즐','찬물로 증기를 물로 바꿔 압력을 내림. 수는 대표 배치');
+ k(c+60,39,'가압기 바닥판','아래의 도는 물과 나눔');k(c+13.5,ZD+18,'구동축 관','제어봉을 매단 축이 지나는 자리');k(c-R+3.5,30,'원자로용기 벽','증기발생기부터 가압기까지 용기 하나');k(c+70,18,'도는 물','바닥판 아래에서 꺾여 내려가는 물');});
+
+/* 제어봉 구동장치: 자기 잭. 걸쇠와 코일의 모양은 대표 배치 */
+detail('crdm',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),c=66,both=f=>SB.forEach(f),MT='#e1e4e7',CO='#b9713c';
+ /* 원자로 뚜껑 */
+ XT(A,[[0,6],[0,26],[c,34],[132,26],[132,6],[c,14]],0,D,RPV,'#d3d8dc');
+ /* 코일 통과 압력관의 뒤쪽 */
+ HV(A,c,34,64,8.6,13,'#b1b9c0',{cut:MT});HV(A,c,64,182,15,19,'#b1b9c0',{cut:null,noend:true});HV(A,c,66,176,21,46,'#4b535c',{cut:'#6a737c'});
+ F(rq(c-19,c-15,60,182),MT);F(rq(c+15,c+19,60,182),MT);F([[c-19,60],[c-13,54],[c-8.6,54],[c-15,64]],MT);F([[c+19,60],[c+13,54],[c+8.6,54],[c+15,64]],MT);
+ F(rq(c-15,c+15,60,182),'#f2d9cc',NS);F(rq(c-8.6,c+8.6,34,60),'#f2d9cc',NS);
+ HV(A,c,182,244,9,12.5,'#b1b9c0',{cut:MT});F([[c-19,182],[c-12.5,190],[c-9,190],[c-15,182]],MT);F([[c+19,182],[c+12.5,190],[c+9,190],[c+15,182]],MT);F(rq(c-9,c+9,182,244),'#f7efe9',NS);
+ /* 코일 셋 */
+ [[70,96],[104,130],[140,170]].forEach(([a,b])=>both(s=>{const u0=Math.min(c+s*23.5,c+s*43),u1=Math.max(c+s*23.5,c+s*43);F(rq(u0,u1,a,b),CO);range(4).forEach(i=>range(5).forEach(j=>F(ringP(u0+3+i*4.5,a+3.2+j*(b-a-6)/4,1.9,10),'#d99a68',{stroke:'#7c4722','stroke-width':.4})));}));
+ /* 구동축: 홈이 층층이 파였다 */
+ RBR(A,[c,4],[c,240],6.6,'#c9ced3',{n:7});range(24).forEach(i=>{const z=66+i*7.2;F([[c-6.6,z],[c+6.6,z],[c+5,z+2.6],[c-5,z+2.6]],'#6d757d');});
+ /* 걸쇠 두 벌 */
+ const latch=(z,on)=>both(s=>{const x=v=>c+s*v,t=on?0:3.4;F([[x(5.4+t),z],[x(10+t*.5),z-1],[x(13),z+13],[x(10),z+15],[x(8.6+t*.7),z+5],[x(5.4+t),z+3.4]],'#39424b');F(ringP(x(11.6),z+13,1.5,10),'#cfd5da');F(rq(Math.min(x(9.6),x(14.8)),Math.max(x(9.6),x(14.8)),z+15,z+25),'#8d98a3');});latch(74,false);latch(110,true);both(s=>F(rq(Math.min(c+s*8.4,c+s*14.8),Math.max(c+s*8.4,c+s*14.8),142,152),'#8d98a3'));both(s=>F(rq(Math.min(c+s*8.4,c+s*14.8),Math.max(c+s*8.4,c+s*14.8),158,168),'#8d98a3'));
+ both(s=>ar(A,[[c+s*11.8,152.5],[c+s*11.8,157.5]],HOT,1.8));
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ k(c-1,214,'구동축','홈이 층층이 파인 긴 막대');k(c-9.6,120,'움직이는 걸쇠','축을 물고 한 칸 올렸다가 놓고 내려옴');k(c-11,84,'붙드는 걸쇠','다른 걸쇠가 움직이는 동안 축을 붙듦');k(c+34,156,'인양 코일','전기를 넣으면 걸쇠 뭉치가 위로 붙음');
+ k(c+34,118,'상부 걸쇠 코일','전기가 끊기면 걸쇠가 벌어져 축이 떨어짐');k(c+34,84,'하부 걸쇠 코일','붙드는 걸쇠를 움직이는 전자석. 대표 배치');k(c-17,176,'압력관','원자로 물의 압력을 막는 통. 코일은 바깥에 있음');k(120,17,'원자로 뚜껑','구동장치 16개가 서는 자리');k(c+1,48,'제어봉으로','아래로 이어져 막대 24가닥을 매닮');});
+
+/* 비상 밸브: 배기 밸브(위)와 재순환 밸브(아래)가 열린 모습. 밸브의 속은 대표 배치 */
+detail('valve',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),H=236,MT='#dfe3e6',W0=40,W1=54,CV=176;
+ /* 고인 물의 윗면, 격납용기 벽, 수조 물 */
+ A.poly([A.Q(W1,0,78),A.Q(CV,0,78),A.Q(CV,D,78),A.Q(W1,D,78)],'#cfe2f0',NS);
+ A.poly([A.Q(W1,D-1,78),A.Q(CV,D-1,78),A.Q(CV,D-1,H),A.Q(W1,D-1,H)],'#f8f6f2',{stroke:'none','fill-opacity':.55});
+ XT(A,rq(CV,CV+12,0,H),0,D,CNV,CF);A.poly([A.Q(CV+12,0,H),A.Q(204,0,H),A.Q(204,D,H),A.Q(CV+12,D,H)],shade(POOL,1.1),NS);F(rq(CV+12,204,0,H),POOL,NS);A.poly([A.Q(204,0,0),A.Q(204,D,0),A.Q(204,D,H),A.Q(204,0,H)],shade(POOL,.84),NS);
+ /* 원자로용기: 옆벽과 뚜껑의 어깨 */
+ XT(A,[[W0,0],[W1,0],[W1,108],[48,122],[30,132],[0,136],[0,122],[26,119],[W0,108]],0,D,RPV,MT);F([[0,0],[W0,0],[W0,108],[26,119],[0,122]],WC0,NS);F([[0,72],[W0,72],[W0,108],[26,119],[0,122]],STM,NS);LN(A,[[0,72],[W0,72]],'#fff',1.2);
+ F(rq(W1,CV,0,78),'#b9d6ec',NS);LN(A,[[W1,78],[CV,78]],'#fff',1.2);
+ /* 배기 밸브: 뚜껑 위에 선다 */
+ const V=(T,o)=>{};
+ HV(A,16,128,146,8,12,'#bfc5cb',{cut:MT});HV(A,16,146,152,8,24,'#bfc5cb',{cut:MT});HV(A,16,152,206,17,23,'#d5dade',{cut:MT});F(rq(8,24,118,152),STM,NS);F(rq(-1,33,152,206),'#f3f1ec',NS);
+ HV(A,16,206,212,0,24,'#bfc5cb',{cut:'#c9cfd5'});F(rq(39-6,39,160,178),'#f3f1ec',NS);HH(A,169,39,56,9,13,'#d5dade',{cut:MT});F(rq(33,56,160,178),'#f3f1ec',NS);
+ SPR(A,[16,186],[16,206],10,4,2.4,'#b9c0c7');F(rq(4,28,180,186),'#8d98a3');F(rq(13,19,186,204),'#6d7883');F([[-1,152],[8,152],[8,156],[-1,156]],'#8d98a3');F([[24,152],[33,152],[33,156],[24,156]],'#8d98a3');
+ /* 재순환 밸브: 옆벽에 눕는다 */
+ F(rq(W0,W1,34,50),WC0,NS);HH(A,42,W1,66,8,12,'#bfc5cb',{cut:MT});HH(A,42,66,72,8,24,'#bfc5cb',{cut:MT});HH(A,42,72,122,17,23,'#d5dade',{cut:MT});F(rq(W1-1,72,34,50),'#b9d6ec',NS);F(rq(72,122,25,59),'#b9d6ec',NS);HH(A,42,122,128,0,24,'#bfc5cb',{cut:'#c9cfd5'});
+ SPR(A,[104,42],[122,42],10,4,2.4,'#b9c0c7');F(rq(98,104,30,54),'#8d98a3');F(rq(104,120,39,45),'#6d7883');F(rq(72,76,50,59),'#8d98a3');F(rq(72,76,25,34),'#8d98a3');F(rq(80,96,18.6,25),'#b9d6ec',NS);F(rq(80,96,59,65.4),'#b9d6ec',NS);
+ /* 증기의 길과 맺히는 물 */
+ ar(A,[[16,124],[16,150]],'#8a7f70',2.2);ar(A,[[22,166],[40,169],[62,169]],'#8a7f70',2.4);[[76,176,128,196],[78,166,142,164],[76,156,126,130]].forEach(q=>ar(A,[[q[0],q[1]],[q[2],q[3]]],'#8a7f70',2));
+ range(11).forEach(i=>F(ringP(CV-3-(i%2)*1.6,92+i*13,1.5+(i%3)*.5,10),'#6fa9d6',NS));ar(A,[[CV-9,150],[CV-9,96]],COLD,2);ar(A,[[150,60],[150,24],[100,10],[88,16]],COLD,2.2);ar(A,[[70,42],[30,42]],COLD,2.4);[120,170].forEach(z=>ar(A,[[CV+2,z],[CV+20,z]],HOT,1.8));
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ k(36,196,'배기 밸브','뚜껑 위에 두 개. 증기를 격납용기로 뺌');k(7.6,196,'여는 스프링','붙들던 힘이 빠지면 판을 밀어 엶. 대표 배치');k(10,183,'막는 판','평소에는 내려앉아 구멍을 막음. 대표 배치');k(125,143,'빠져나온 증기','진공이던 틈으로 퍼짐');k(CV-4,118,'맺히는 물','찬 벽에 닿은 증기가 물이 됨');
+ k(152,40,'고인 물','아래로 모여 노심보다 높이 차오름');k(118,62,'재순환 밸브','옆벽에 두 개. 고인 물을 되돌림');k(46,42,'되돌아가는 물','펌프 없이 물 높이 차로 들어감');k(CV+6,206,'격납용기 벽','바깥 수조가 열을 받아 감');});
+
+/* 붕괴열 응축기: 두 통의 축을 지나는 단면. 관 수와 굵기는 대표 배치 */
+detail('dhrs',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),H=214,MT='#dfe3e6',U0=34,U1=172,rn=rng(5),PC='#b9c1c8';
+ /* 수조 물과 뒤의 격납용기 벽 */
+ A.poly([A.Q(0,0,0),A.Q(204,0,0),A.Q(204,0,H),A.Q(0,0,H)],shade(CNV,.95));range(3).forEach(i=>LQ(A,[[0,0,40+i*66],[204,0,40+i*66]],'#8d959d',.6));
+ A.poly([A.Q(0,0,0),A.Q(204,0,0),A.Q(204,D,0),A.Q(0,D,0)],shade(POOL,.95),{stroke:'none','fill-opacity':.5});A.poly([A.Q(0,0,0),A.Q(204,0,0),A.Q(204,0,H),A.Q(0,0,H)],POOL,{stroke:'none','fill-opacity':.5});
+ /* 뒷줄 관 */
+ range(10).forEach(i=>A.cyl(U0+10+i*13.2,20,34,182,4.4,'#9fabb6'));
+ /* 위 통과 아래 통 */
+ HH(A,186,U0,U1,13,17,PC,{cut:MT});HH(A,30,U0,U1,13,17,PC,{cut:MT});
+ [[186,STM],[30,'#a9cdea']].forEach(([z,f])=>{F(rq(U0,U1,z-13,z+13),f,NS);F(rq(U0-6,U0,z-20,z+20),'#c9cfd5');XT(A,rq(U1,U1+6,z-20,z+20),D-20,D,PC,'#c9cfd5');});
+ /* 앞줄 관 열 가닥: 속이 보이게 갈랐다 */
+ range(10).forEach(i=>{const u=U0+10+i*13.2;HV(A,u,45,171,3.6,4.8,'#8fa2b4',{cut:'#dfe3e6',n:6,noend:true});F(rq(u-3.6,u+3.6,43,173),STM,NS);const zt=92-i*3;F(rq(u-3.6,u+3.6,43,zt),'#a9cdea',NS);[-1,1].forEach(s=>F([[u+s*3.6,zt],[u+s*3.6,162],[u+s*2.5,120],[u+s*1.7,zt]],'#a9cdea',NS));if(i%2)ar(A,[[u,166],[u,146]],'#8a7f70',1.3);F(ringP(u,112+rn()*30,.9,8),'#7fb0d6',NS);});
+ /* 들어오고 나가는 관 */
+ HV(A,U1-14,203,H+14,6.5,9.5,PC,{cut:MT});F(rq(U1-20.5,U1-7.5,196,H+14),STM,NS);HH(A,30,4,U0-6,6.5,9.5,PC,{cut:MT});F(rq(4,U0+2,23.5,36.5),'#a9cdea',NS);
+ ar(A,[[U1-14,H+10],[U1-14,192]],'#8a7f70',2.4);ar(A,[[U1-24,187],[96,187]],'#8a7f70',2);ar(A,[[120,30],[56,30]],COLD,2);ar(A,[[26,30],[8,30]],COLD,2.4);
+ /* 둘레의 물이 데워져 오름 */
+ [[24,60,96],[24,116,156],[188,60,100],[188,118,160]].forEach(([u,a,b])=>ar(A,[[u,a],[u,b]],'#3f7fb8',2));[70,100,130].forEach((z,i)=>ar(A,[[U1-2,z],[U1+10,z]],HOT,1.5));
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ k(U1-9,H+2,'증기 들어옴','붕괴열 제거 밸브가 열리면 주증기관에서 내려옴');k(74,193,'상부 헤더','증기를 관마다 나눔');k(U0+10+3*13.2,150,'세로 관','얇은 벽 너머로 열을 내보냄. 앞줄 10가닥은 모형 사진에서 셈');k(U0+10+5*13.2+2.8,104,'맺히는 물','찬 벽에 닿은 증기가 물이 되어 흘러내림');k(100,24,'하부 헤더','식은 물이 모이는 자리');
+ k(14,30,'식은 물 나감','증기발생기로 돌아가 다시 끓음');k(200,108,'수조 물','열을 받아 데워지며 오름');k(U0+10+9*13.2+6.6,108,'관 사이','수조 물이 스치며 식히는 틈');A.call(A.Q(16,0,170),'격납용기 벽','응축기가 붙어 있는 바깥 통');});
+
+/* 볼트 뚜껑: 옆 구멍의 축을 지나는 단면. 1칸 = 6mm */
+detail('cover',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),H=214,Z=104,MT='#dfe3e6';
+ /* 진공 틈과 안쪽 원자로의 뚜껑 */
+ F(rq(0,64,0,H),VAC,NS);A.poly([A.Q(0,0,H),A.Q(64,0,H),A.Q(64,D,H),A.Q(0,D,H)],'#f6f7f8',NS);
+ HH(A,Z,0,10,28,42,'#a3adb7',{cut:'#d3d8dc'});HH(A,Z,10,20,0,53,'#b1b9c0',{cut:'#d3d8dc'});HH(A,Z,20,28,0,53,'#b7bfc6',{cut:'#c9cfd5'});F(rq(0,10,Z-28,Z+28),STM,NS);
+ [30,62,94].forEach(d=>{const z=Z+47*Math.cos(d*RD),y=D-47*Math.sin(d*RD);if(y<0)return;LQ(A,[[28,y,z],[35,y,z]],'#6d757d',7.6);LQ(A,[[28,y,z],[35,y,z]],'#b4bbc2',5.4);});[47,-47].forEach(z=>BT(A,[34,Z+z],[6,Z+z],3.2,{hw:6,h:6,th:.5}));
+ /* 격납용기 벽과 구멍 목 */
+ XT(A,rq(64,76.5,Z+60,H),0,D,CNV,CF);XT(A,rq(64,76.5,0,Z-60),0,D,CNV,CF);HH(A,Z,64,118,56,67,CNV,{cut:MT});HH(A,Z,118,134,56,79,'#b1b8bf',{cut:MT});F(rq(64,134,Z-56,Z+56),VAC,NS);
+ F(rq(64,76.5,Z+56,H),CF);F(rq(64,76.5,0,Z-56),CF);
+ /* 둥근 뚜껑 */
+ const dm=(r,b,s)=>EL(152,Z,b,r,90,-90,18);HH(A,Z,134,152,0,79,'#b7bfc6',{cut:null});
+ (()=>{const n=10,m=5,q=(a,f)=>{const r=60*Math.cos(f);return A.Q(152+20*Math.sin(f),D-r*Math.sin(a),Z+r*Math.cos(a));};for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=i/n*Math.PI,b=(i+1)/n*Math.PI,f=j/m*Math.PI/2,g=(j+1)/m*Math.PI/2,am=(a+b)/2,fm=(f+g)/2,s=(Math.sin(fm)*3-Math.sin(am)*Math.cos(fm)+Math.cos(am)*Math.cos(fm))/3.3;const h=shade('#b7bfc6',.72+.3*Math.max(0,s));A.poly([q(a,f),q(b,f),q(b,g),q(a,g)],h,nos(h));}})();
+ F([[134,Z+79],[152,Z+79],[152,Z+60],...dm(60,20),[152,Z-60],[152,Z-79],[134,Z-79]],'#cfd5da');F([[134,Z+56],...EL(134,Z,16,50,90,-90,16),[134,Z-56]],VAC,NS);
+ /* 밀봉과 볼트 */
+ [61.5,67].forEach(r=>[1,-1].forEach(s=>{F(rq(130.6,134,Z+s*r-1.9,Z+s*r+1.9),'#59616a');F(ringP(132.4,Z+s*r,1.5,12),'#d8b24a');}));LN(A,[[134,Z+56],[134,Z+79]],'#2c3238',1);LN(A,[[134,Z-56],[134,Z-79]],'#2c3238',1);
+ range(9).forEach(i=>{const d=15+i*15,z=Z+72.5*Math.cos(d*RD),y=D-72.5*Math.sin(d*RD);LQ(A,[[152,y,z],[160,y,z]],'#59616a',7.4);LQ(A,[[152,y,z],[160,y,z]],'#b4bbc2',5.2);});[73.2,-73.2].forEach(z=>BT(A,[160,Z+z],[122,Z+z],3.1,{hw:5.8,h:7,th:.5}));
+ /* 바깥 물 */
+ const wt={stroke:'none','fill-opacity':.42};F([[76.5,H],[196,H],[196,0],[76.5,0],[76.5,Z-67],[118,Z-67],[118,Z-79],[167,Z-79],[167,Z-60],...EL(152,Z,20,60,-90,90,18),[167,Z+60],[167,Z+79],[118,Z+79],[118,Z+67],[76.5,Z+67]],POOL,wt);A.poly([A.Q(196,0,0),A.Q(196,D,0),A.Q(196,D,H),A.Q(196,0,H)],shade(POOL,.86),wt);
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ k(70,24,'격납용기 벽','뚜껑 구멍이 뚫린 바깥 통');k(98,Z+61.5,'노즐 목','벽에서 나온 짧은 통');k(164,Z+12,'둥근 뚜껑','볼록해서 안에서 미는 압력을 고르게 버팀');k(138,Z-73.2,'볼트','둘레에 24개. 꼭대기 뚜껑도 이렇게 잠금');k(132.4,Z-61.5,'이중 밀봉','하나가 새도 하나가 막음. 대표 배치');
+ k(52,198,'진공 틈','평소 공기를 빼 둔 자리');k(24,Z+18,'내부 뚜껑','증기실을 막는 원자로 쪽 뚜껑');k(186,24,'수조 물','뚜껑 바깥은 바로 수조의 물');});
+
+/* 차단 밸브: 격납용기 꼭대기를 지나는 관. 밸브의 종류와 속은 대표 배치 */
+detail('msiv',A=>{const D=A.D,F=(p,f,o)=>LP(A,p,f,o),H=244,c=58,MT='#dfe3e6',PC='#c9ced3',G='#8fa0b2';
+ /* 격납용기 머리 */
+ XT(A,[[0,20],[0,33],[90,26],[176,8],[176,-6],[90,12]],0,D,CNV,CF);
+ /* 급수관(뒤): 가는 관과 작은 밸브 */
+ A.cyl(146,14,16,96,11,'#bcc3ca');A.cyl(146,14,96,102,19,'#7f8c9a');A.cyl(146,14,102,134,16,G);A.cyl(146,14,134,140,19,'#7f8c9a');A.cyl(146,14,140,H-16,11,'#bcc3ca');ar(A,[[158,70],[158,44]],COLD,2);
+ /* 주증기관 */
+ HV(A,c,22,50,20,30,PC,{cut:MT});HV(A,c,50,92,20,25,PC,{cut:MT});F(rq(c-25,c+25,0,24),MT);F(rq(c-20,c+20,0,H),STM,NS);F([[c-30,22],[c-20,22],[c-20,62],[c-25,62]],MT);F([[c+30,22],[c+20,22],[c+20,62],[c+25,62]],MT);
+ /* 응축기로 가는 갈래 */
+ HH(A,72,-70,-46,7,10.5,PC,{cut:MT});F(rq(-70,-46,65,79),'#eef1f3',NS);HH(A,72,-46,-40,7,16,'#8d9aa8',{cut:'#c3cad1'});HH(A,72,-40,-14,12,16,G,{cut:'#c3cad1',dim:.8});HH(A,72,-14,-8,7,16,'#8d9aa8',{cut:'#c3cad1'});HH(A,72,-8,c-25,7,10.5,PC,{cut:MT});F(rq(-46,-27,65,79),'#eef1f3',NS);F(rq(-27,c-19,65,79),STM,NS);
+ /* 막는 판: 내려와 있다. 줄기와 여는 장치는 위쪽 */
+ F([[-40,60],[-14,60],[-14,65],[-40,65]],'#dfe3e6',NS);F([[-40,79],[-14,79],[-14,84],[-40,84]],'#dfe3e6',NS);F([[-31,61],[-23,61],[-22,83],[-32,83]],'#59636d');F(rq(-29,-25,83,106),'#c9ced3');HV(A,-27,88,96,3,7,'#8d9aa8',{cut:'#c3cad1',n:8});HV(A,-27,104,132,0,11,'#7f8c9a',{cut:'#aeb7c0',n:9});SPR(A,[-27,106],[-27,129],6,4,1.8,'#dfe3e6');
+ /* 밸브 몸통과 막는 공 */
+ HV(A,c,92,100,20,44,'#8d9aa8',{cut:'#c3cad1'});HV(A,c,100,172,38,44,G,{cut:'#c3cad1',dim:.8});HV(A,c,172,180,20,44,'#8d9aa8',{cut:'#c3cad1'});HV(A,c,180,H,20,25,PC,{cut:MT});F(rq(c-20,c+20,179,H),STM,NS);F(rq(c-38,c+38,100,172),'#e6e9ec');
+ F([[c-20,96],[c+20,96],[c+26,108],[c-26,108]],'#8d98a3');F([[c-20,176],[c+20,176],[c+26,164],[c-26,164]],'#8d98a3');[[-52.7,52.7],[127.3,232.7]].forEach(([p,q])=>F(EL(c,136,33,33,p,q,18),'#b1b9c1'));F(rq(c-20,c+20,92,180),STM,NS);[[-52.7,52.7],[127.3,232.7]].forEach(([p,q])=>LN(A,EL(c,136,33,33,p,q,18),'#59616a',.8));[-20,20].forEach(u=>LN(A,[[c+u,136-26.2],[c+u,136+26.2]],'#59616a',.8));
+ /* 구동부: 스프링이 닫고 기름이 연다 */
+ F(rq(c+31,c+62,130,142),'#7d8892');HH(A,136,c+44,c+56,7,14,'#8d9aa8',{cut:'#c3cad1'});HH(A,136,c+56,c+112,19,23,G,{cut:'#c3cad1',dim:.8});F(rq(c+56,c+112,117,155),'#e6e9ec');HH(A,136,c+112,c+118,0,24,'#8d9aa8',{cut:'#c3cad1'});F(rq(c+56,c+74,117,155),'#e8c9a0',NS);F(rq(c+74,c+80,117,155),'#59636d');F(rq(c+40,c+76,132,140),'#8d959d');SPR(A,[c+80,136],[c+112,136],13,5,2.6,'#b9c0c7');A.wire([[c+62,157],[c+62,176],[c+88,176],[c+88,196]],3,'#c98d4a');
+ ar(A,[[c,30],[c,60]],'#8a7f70',2.6);ar(A,[[c,196],[c,232]],'#8a7f70',2.6);
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ k(c+10,212,'주증기관','33bar 증기가 터빈으로 감');k(c+27,136,'격리밸브 볼','막는 공. 90도 돌리면 구멍이 막힘. 밸브 종류는 대표 배치');k(c-41,120,'주증기 격리밸브','격납용기 바로 바깥에서 관을 끊음. 평소 열림, 사고 때 닫힘');k(c+98,149,'격리밸브 스프링','전기나 기름이 끊기면 격리밸브를 닫음. 대표 배치');
+ k(16,69,'응축기로 가는 갈래','평소에는 밸브에 막혀 있음. 사고 때 증기가 감');k(-27,72,'붕괴열 제거 밸브','나란한 둘 가운데 하나만 그림. 평소 닫힘, 사고 때 열림. 종류와 크기는 대표 배치');k(12,28,'격납용기 상부','관이 뚫고 나오는 자리');A.call(A.Q(157,14,60),'급수관','뒤쪽의 가는 관. 식은 물이 들어옴');A.call(A.Q(157.9,5.7,140),'급수 격리밸브','사고 때 급수관을 끊는 작은 밸브');});
+
+/* 작업대: 귀퉁이 하나를 크게. 1칸 = 9mm */
+detail('plat',A=>{const D=A.D,W=A.W,F=(p,f,o)=>LP(A,p,f,o),Z=150,YL='#c4ab55',ST='#a4adb6',px=66,py=52;
+ /* 격납용기 어깨 */
+ XT(A,[[0,16],[0,28],[60,24],[120,10],[W,-14],[W,-26],[120,-2],[60,12]],0,D,CNV,CF);
+ /* 뒤 기둥과 받침보 */
+ const post=(x,y,z0,z1)=>{A.box(x-7,x+7,y-1.4,y+1.4,z0,z1,ST);A.box(x-7,x-4.6,y-6,y+6,z0,z1,ST);A.box(x+4.6,x+7,y-6,y+6,z0,z1,ST);};post(168,12,-6,Z-8);
+ A.box(0,W,8,12,Z-14,Z,ST);A.box(0,W,D-16,D-12,Z-14,Z,ST);range(4).forEach(i=>A.box(18+i*48,22+i*48,0,D,Z-10,Z,ST));
+ /* 관: 바닥 아래 */
+ HV(A,px,18,Z,19,24,'#c9ced3',{cut:CF});F(rq(px-19,px+19,18,Z),STM,NS);
+ /* 바닥 격자 */
+ A.poly([A.Q(0,0,Z+4),A.Q(W,0,Z+4),A.Q(W,D,Z+4),A.Q(0,D,Z+4)],'#d9dde0');range(27).forEach(i=>LQ(A,[[4+i*7,0,Z+4],[4+i*7,D,Z+4]],'#8d959d',1.5));range(7).forEach(i=>LQ(A,[[0,4+i*9.6,Z+4],[W,4+i*9.6,Z+4]],'#aab2b9',.7));A.poly([A.Q(W,0,Z),A.Q(W,D,Z),A.Q(W,D,Z+4),A.Q(W,0,Z+4)],'#8d959d');F(rq(0,W,Z,Z+4),'#c3cad0');range(27).forEach(i=>F(rq(3+i*7,5+i*7,Z,Z+4),'#7d858d',NS));
+ /* 관 구멍과 테 */
+ const hole=range(33,i=>{const a=i/32*Math.PI*2;return[px+31*Math.cos(a),D-31*Math.sin(a)];}).filter(q=>q[1]<=D+.01);A.poly(hole.map(q=>A.Q(q[0],q[1],Z+4.1)),'#5b646d');F(rq(px-31,px+31,Z,Z+4),'#f4f5f6',NS);F(rq(px-34,px-31,Z,Z+10),'#aab2b9');F(rq(px+31,px+34,Z,Z+10),'#aab2b9');A.poly(range(17,i=>{const a=i/16*Math.PI;return A.Q(px+34*Math.cos(a),D-34*Math.sin(a),Z+10);}).concat(range(17,i=>{const a=(16-i)/16*Math.PI;return A.Q(px+31*Math.cos(a),D-31*Math.sin(a),Z+10);})),'#c3cad0');
+ HV(A,px,Z,Z+78,19,24,'#c9ced3',{cut:CF});F(rq(px-19,px+19,Z-1,Z+78),STM,NS);F(rq(px-24,px-19,18,Z+78),CF);F(rq(px+19,px+24,18,Z+78),CF);
+ /* 난간: 뒤와 오른쪽 */
+ const rail=(p,q,n)=>{[Z+34,Z+68].forEach(z=>{LQ(A,[[...p,z],[...q,z]],'#5f5226',4.6);LQ(A,[[...p,z],[...q,z]],YL,3.4);});range(n+1).forEach(i=>{const u=p.map((v,j)=>v+(q[j]-v)*i/n);LQ(A,[[...u,Z+4],[...u,Z+68]],'#5f5226',4.6);LQ(A,[[...u,Z+4],[...u,Z+68]],YL,3.4);});};
+ rail([104,2],[W-3,2],2);A.poly([A.Q(104,2,Z+4),A.Q(W-3,2,Z+4),A.Q(W-3,2,Z+14),A.Q(104,2,Z+14)],shade(YL,1.02));rail([W-3,2],[W-3,D-2],1);A.poly([A.Q(W-3,2,Z+4),A.Q(W-3,D-2,Z+4),A.Q(W-3,D-2,Z+14),A.Q(W-3,2,Z+14)],shade(YL,.84));
+ /* 앞 기둥과 빗대 */
+ F(rq(148,151,-9,Z),'#c3cad0');F(rq(161,164,-11,Z),'#8d98a3');F(rq(151,161,-10,Z),ST);F([[140,-9],[172,-13.6],[172,-9.6],[140,-5]],'#7d858d');[144,168].forEach(u=>F(rq(u-1.6,u+1.6,-8,-2),'#59616a'));LN(A,[[W-4,Z-6],[156,60]],'#59616a',7);LN(A,[[W-4,Z-6],[156,60]],ST,5.4);F(rq(150,162,54,66),'#8d98a3');[56,63].forEach(z=>F(ringP(156,z,1.6,10),'#59616a'));
+ F(rq(0,W,Z-14,Z),'none',{stroke:'none'});ar(A,[[px,Z+20],[px,Z+62]],'#8a7f70',2.6);
+ const k=(a,z,n,s)=>A.call(AT(A,a,z),n,s);
+ k(116,Z+2,'바닥판','밸브를 손보는 발판. 격자는 대표 배치');A.call(A.Q(W-3,D/2,Z+68),'난간','노란색은 2015년 실물 크기 모형을 따름');A.call(A.Q(150,2,Z+9),'발막이판','공구가 굴러 떨어지지 않게 막음');A.call(A.Q(px+17.7,D-21.1,Z+4.1),'관 구멍','관이 지나는 자리. 틈과 테는 대표 배치');k(px-10,Z+46,'주증기관','바닥을 뚫고 터빈 쪽으로 올라감');
+ k(156,100,'기둥','격납용기 어깨를 딛고 바닥을 받침');k(170,99,'가새','비스듬한 버팀대. 옆으로 흔들리지 않게 버팀');A.call(A.Q(168,18,70),'후면 기둥','같은 기둥이 네 모서리와 앞쪽 가운데에 섬');k(30,20,'격납용기 어깨','둥글게 휜 통의 윗부분');});
+};
+</script>
+<script src="assets/diagram.js"></script>
+<!-- explorer --><script src="assets/explorer/smr.js"></script><script src="assets/explorer/explorer.js"></script><script>if(!window.__ic)document.getElementById("xcss").remove()</script><!-- /explorer -->
+</body></html>

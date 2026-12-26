@@ -1,0 +1,491 @@
+---
+layout: none
+permalink: /ai-silicon-capacitor.html
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실리콘 커패시터 분해 구조도 · AI 공급망 · WhatsMadeOf</title>
+<meta name="claude:search" content="AI 칩 패키지 속에서 순간 전류를 채우는 얇은 실리콘 커패시터의 속 구조. 실리콘 바탕, 공통 금속층, 구멍 산화막, 유전막과 상부 전극, 구리 배선 두 층, 단자판과 보호막, 범프 54개, 인터포저 하부까지 7개 층과 단면 상세도. 삼성전기 512nF 제품 기준">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/diagram.css">
+<!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer-kit.css"><!-- /explorer -->
+</head>
+<body>
+<!-- data/pages/sicap 에서 만든 페이지입니다. 직접 고치지 말고 node scripts/page/build.mjs sicap 를 돌립니다 -->
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#ai" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#ai" style="color:var(--ink2);text-decoration:none">AI 공급망</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">전력 반도체</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">실리콘 커패시터 분해 구조도</b>
+    </div>
+    <div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 유전막)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">SCBCAP514L95 · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="0 220 620 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="실리콘 커패시터 층별 분해 등각 투영 그림">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>SCBCAP514L95</span><span>VIEW</span><span id="shV">등각 · 분해</span><span>SCALE</span><span id="shS">1칸 = 4µm · 두께 과장</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품의 단면 상세도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">실리콘 커패시터 (삼성전기 512nF)</b><span id="ts">마우스를 올리면 이름이 뜹니다. 누르면 그 층이, 한 번 더 누르면 단면 상세도가 열립니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid var(--sel);border-radius:8px;background:var(--selbg)">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>실리콘 커패시터</b><span class="k">프레임 · 7개 층</span></div><!-- understand --><div class="sec" id="und"><div class="st">이것만 이해하면 됩니다</div><ol class="why" style="color:var(--ink)"><li style="margin:0 0 6px">실리콘 커패시터는 전기를 담아 두었다가 AI 칩이 모자랄 때 바로 내주는 얇은 부품입니다. <b>왜 칩 바로 밑에 둘까요?</b> 전류가 갑자기 늘 때, 길이 길수록 전기가 늦게 닿아 전압이 더 많이 내려갑니다. 인터포저(칩을 올려 잇는 실리콘 판)의 바닥에 붙이면 그 판만 지나 바로 칩에 닿습니다.</li><li style="margin:0 0 6px">칩 밑은 틈이 좁아 부품의 두께가 0.1mm도 안 됩니다. <b>왜 산화막에 구멍을 수천만 개 뚫을까요?</b> 담기는 전기는 두 전극이 마주 보는 넓이에 비례합니다. 구멍의 벽까지 전극으로 쓰면 바닥은 그대로인데 넓이가 크게 늘어납니다. 그래도 용량은 512nF로, 47µF짜리 세라믹 커패시터(MLCC) 하나의 90분의 1쯤입니다.<br><span style="color:var(--ink2)">같은 넓이에 담는 전기 (삼성전자 2024년 발표, 평평한 막을 1로): 평평한 막 1, 구멍을 뚫은 막 7.5</span></li><li style="margin:0 0 6px">단자 54개는 전원 줄, 접지 줄(전류가 되돌아오는 쪽), 전원 줄의 순서로 섞여 있습니다. <b>왜 번갈아 놓을까요?</b> 전류가 흐르면 둘레에 자기장이 생기고, 자기장은 전류가 빨리 바뀌는 것을 막습니다. 이웃한 줄의 전류가 반대로 흐르면 자기장이 서로 지워져 전기가 빨리 나갑니다.<br><span style="color:var(--ink2)">전류를 늦추는 성분 ESL (2025년 12월 삼성전기 카탈로그, 작을수록 빠름): MLCC 60~80pH, 실리콘 커패시터 2~3pH 이하</span><br><span style="color:var(--ink2)">세라믹을 실리콘으로 바꿨을 때 전압이 내려가는 폭 (2020년 삼성전자 발표, 저인덕턴스 세라믹을 100으로): 저인덕턴스 세라믹 100, 실리콘 커패시터 68</span></li><li style="margin:0 0 6px">바꿔 보면: 유전막(두 전극 사이의 절연막)을 지금보다 더 얇게 만들면 같은 넓이에 더 많이 담는 대신 견디는 전압이 낮아집니다. <b>왜 그럴까요?</b> 두 전극이 가까우면 서로 세게 끌어당겨 전하가 많이 모입니다. 그러나 같은 전압에서 막이 받는 전기장도 세져, 더 낮은 전압에 절연이 깨집니다. 삼성전기의 견본도 그렇습니다. 크기가 같은 두 제품의 정격이 1,000nF는 1.35V, 3,000nF는 1.2V입니다. 다만 용량을 늘린 방법은 밝히지 않았습니다.<br><span style="color:var(--ink2)">1mm²에 담는 용량 (삼성전자가 2023년에 밝힌 계획, 전기로 따진 두께(EOT) 기준): 얇게 하기 전 1,350nF, 얇게 한 뒤 2,200nF</span></li></ol><div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--selbg)"><p style="margin:0"><b>확인 질문</b><br>실리콘 커패시터가 훨씬 빠릅니다. 그러면 GPU 둘레의 MLCC를 모두 뺄 수 있을까요?</p><details><summary style="cursor:pointer;color:var(--sel)">답 보기</summary><p style="margin:0">뺄 수 없습니다. 담는 양이 MLCC의 90분의 1쯤이라 금세 바닥나기 때문입니다. 빠르고 작은 전압의 출렁임은 실리콘 커패시터가, 느리고 큰 출렁임은 MLCC가 맡습니다. 같은 용량이면 값도 MLCC가 쌉니다.</p></details></div></div><!-- /understand -->
+      <div class="sec"><div class="st">함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-mlcc.html">함께 쓰는 적층 세라믹 커패시터 (MLCC) ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="semiconductor-cowos.html">이런 부품이 놓이는 AI 가속기 패키지 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-substrate.html">속에 커패시터를 묻기도 하는 패키지 기판 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="semiconductor-npu-card.html">인터포저 속에 깊은 홈 커패시터를 둔 NPU 카드 ↗</a></div>
+      <div class="sec"><div class="st">핵심 수치 (기준 모델: 삼성전기 SCBCAP514L95AGNNNT (512nF, 1.26 × 1.03mm))</div><div class="props"><div class="pf"><span>용량 (47µF 세라믹 커패시터의 약 90분의 1)</span><b>512 nF (±20%)</b></div><div class="pf"><span>크기</span><b>1.26 × 1.03 mm</b></div><div class="pf"><span>두께 (단자 빼고)</span><b>70 µm (±10)</b></div><div class="pf"><span>정격 전압</span><b>1.35 V</b></div><div class="pf"><span>파괴 전압 (절연이 깨지는 전압)</span><b>4 V</b></div><div class="pf"><span>따로 맡는 전원 (서로 나뉜 회로)</span><b>4개</b></div><div class="pf"><span>단자 (사진에서 셈)</span><b>54개</b></div><div class="pf"><span>면적당 용량 (계산)</span><b>393 nF/mm²</b></div><div class="pf"><span>ESL (전류를 늦추는 성분, 제품군 값)</span><b>2~3 pH 이하</b></div><div class="pf"><span>상태</span><b>양산</b></div><div class="pf w"><span>삼성전기 공급계약 (2026년 5월 공시, 제품 이름 비공개)</span><b>1조 5,570억 원</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">전기를 담아 두었다가 AI 칩이 모자랄 때 바로 내주는, 머리카락 굵기의 얇은 부품입니다.</p><ol class="why"><li>AI 칩은 계산이 몰리는 순간 전류를 갑자기 늘립니다. 왜 칩 바로 밑에 두나? 전류가 지나는 길이 길수록 전기가 늦게 닿고, 그사이 전압이 내려가 계산이 틀릴 수 있기 때문입니다.</li><li>전기는 실리콘이 아니라 그 위에 입힌 두 전극에 담깁니다. 왜 구멍을 수천만 개 뚫나? 담는 양이 전극의 넓이에 비례하기 때문입니다. 산화막에 구멍을 뚫고 벽까지 전극으로 쓰면 평평한 막의 7.5배를 담습니다(삼성전자 2024년 발표).</li><li>적층 세라믹 커패시터(MLCC)도 그대로 씁니다. 왜 함께 쓰나? 이 제품의 용량은 47µF짜리 MLCC의 90분의 1쯤입니다. 빠르고 작은 전압의 출렁임은 실리콘 커패시터가, 느리고 큰 출렁임은 MLCC가 맡습니다.</li><li>D램을 만드는 방법에서 나온 부품입니다. 왜 D램인가? D램은 칸마다 아주 작은 커패시터를 하나씩 둡니다. 삼성전기는 그 커패시터를 만드는 기술만 가져와 다시 개발했다고 설명합니다.</li></ol></div>
+      <div class="sec"><div class="st">수출과 AI 수요</div><p class="easy"><b>삼성전기</b>는 2026년 5월 20일 실리콘 커패시터 <b>1조 5,570억 원</b>어치의 공급계약을 공시했습니다. 기간은 2027년부터 2028년까지이고, 상대는 「글로벌 대형기업」이라고만 적었습니다. 같은 날 보도자료는 이 부품이 AI 서버용 GPU와 고대역폭메모리(HBM) 패키지에 들어간다고 소개했습니다. 계약 물량의 쓰임은 따로 적지 않았습니다.</p><p class="easy">이름이 알려진 AI 고객은 둘입니다. 2025년부터 미국 <b>마벨</b>의 AI 가속기용을 양산한다고 보도됐습니다. 2026년 10월에는 <b>엔비디아</b>에 공급할 패키지 기판 속에 MLCC와 함께 넣는다고 발표했습니다. 5월 계약의 상대가 누구인지는 밝히지 않았습니다. 7월에 추가 공급을 협의 중이라고 했지만, 12월 25일까지 새 계약 공시는 찾지 못했습니다.</p><p class="easy">5월 계약은 2027년부터 매출이 됩니다. 2026년 3분기 보고서에는 이 품목의 매출이 따로 나오지 않습니다. 실리콘 커패시터만 센 수출 통계도 찾지 못했습니다. 회사가 6월에 인용한 시장 전망은 2031년까지 해마다 18% 성장입니다.</p></div>
+      <div class="sec"><div class="st">누가 만드나</div><p class="easy" style="margin:0"><b>삼성전기</b>가 설계하고, 웨이퍼 가공은 협력 파운드리(위탁생산 회사)가 맡습니다. 일본 <b>무라타</b>와 대만 <b>TSMC</b>는 실리콘 자체에 깊은 홈을 파는 방식(딥 트렌치)을 씁니다. 국내에서는 <b>엘스패스</b>가 설계하고 <b>DB하이텍</b>이 위탁생산합니다. 2025년 10월 첫 주문을 받았다고 보도됐습니다.</p></div>
+      <div class="sec"><div class="st">왜 이 모델인가</div><p class="easy" style="margin:0">한국 회사의 양산품이고 크기와 정격이 공개돼 있습니다. 회사가 그린 단면, 단면 모형, 제품 사진도 있어 겉과 속을 한 회사의 자료로 맞출 수 있습니다. 회사는 2026년 6월 이 제품 등 양산품 네 종을 고성능 반도체 패키지와 AI 서버용으로 소개했습니다. 어느 칩의 패키지에 들어가는지는 밝히지 않았습니다. 5월 계약의 제품 이름도 공개되지 않아, 이 제품의 계약이라는 뜻은 아닙니다.</p></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links"><li><span>제품 페이지</span><a href="https://product.samsungsem.com/sicap/SCBCAP514L95AGNNNT.do" target="_blank" rel="noopener">삼성전기: SCBCAP514L95AGNNNT (크기, 용량, 정격)</a></li><li><span>카탈로그</span><a href="https://samsungsem.com/resources/file/kr/support/product_catalog/Silicon_Capacitor.pdf" target="_blank" rel="noopener">삼성전기: 실리콘 커패시터 (쓰임별 규격, ESL, 단자 배치, 놓는 자리, 2025-12)</a></li><li><span>제품 소식</span><a href="https://product.samsungsem.com/product-news/view.do?idx=3902&amp;language=en" target="_blank" rel="noopener">삼성전기: 9종 소개 (ESL 1pH 미만, 2026-06-17)</a></li><li><span>제품 사진</span><a href="https://dealsite.co.kr/articles/162219" target="_blank" rel="noopener">딜사이트: 삼성전기가 찍은 앞면과 뒷면 (단자의 수와 자리)</a></li><li><span>단면 그림</span><a href="https://view.asiae.co.kr/article/2026061216273622953" target="_blank" rel="noopener">아시아경제: 삼성전기가 그린 구조, 시장 전망 (2026-06-14)</a></li><li><span>모형 사진</span><a href="https://news.bizwatch.co.kr/article/industry/2026/06/12/0017" target="_blank" rel="noopener">비즈워치: 단면을 파낸 확대 모형, 두께 (2026-06-14)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US20250140476A1/en" target="_blank" rel="noopener">삼성전기: US20250140476A1 (구멍 깊이, 막과 배선의 재료)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/US20240222263A1/en" target="_blank" rel="noopener">삼성전기: US20240222263A1 (도체 기둥의 지름, 하부 전극의 소재)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/JP2025105453A/en" target="_blank" rel="noopener">삼성전기: JP2025105453A (구리 기둥, 니켈, 땜납)</a></li><li><span>제품 페이지</span><a href="https://product.samsungsem.com/sicap/SCBCAP105L95AGNNNT.do" target="_blank" rel="noopener">삼성전기: 1,000nF 견본 (1.35V)</a></li><li><span>제품 페이지</span><a href="https://product.samsungsem.com/sicap/SCBCAP305L95EGNNWT.do" target="_blank" rel="noopener">삼성전기: 3,000nF 견본 (1.2V)</a></li><li><span>발표자료</span><a href="https://imapsource.org/article/116687.pdf" target="_blank" rel="noopener">삼성전자 파운드리: 낱개 실리콘 커패시터와 저인덕턴스 세라믹의 비교 (2020)</a></li><li><span>발표자료</span><a href="https://imapsource.org/article/129076.pdf" target="_blank" rel="noopener">삼성전자: 평평한 막, 딥 트렌치, 적층 방식의 용량과 높이 비교 (2024)</a></li><li><span>발표자료</span><a href="https://r6.ieee.org/scv-eps/wp-content/uploads/sites/58/2023/02/D2-3-kang.pdf" target="_blank" rel="noopener">삼성전자 파운드리: 넓이당 용량 계획 (2023)</a></li><li><span>카탈로그</span><a href="https://go.murata.com/rs/382-MEZ-125/images/Comm%20Silicon%20Capacitors.pdf" target="_blank" rel="noopener">무라타: 딥 트렌치 실리콘 커패시터 (2020)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260520800239" target="_blank" rel="noopener">삼성전기: 실리콘 커패시터 공급계약 (2026-05-20)</a></li><li><span>보도자료</span><a href="https://m.samsungsem.com/kr/newsroom/news/view.do?id=10309" target="_blank" rel="noopener">삼성전기: 공급계약 발표와 실리콘 커패시터 소개 (2026-05-20)</a></li><li><span>보도자료</span><a href="https://m.samsungsem.com/kr/newsroom/news/view.do?id=10613" target="_blank" rel="noopener">삼성전기: 엔비디아와 패키지 기판 파트너십 (2026-10-21)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001915" target="_blank" rel="noopener">삼성전기: 2026년 3분기 보고서</a></li><li><span>보도</span><a href="https://ceoscoredaily.com/page/view/2025061917423450878" target="_blank" rel="noopener">CEO스코어데일리: 마벨 AI 가속기용 양산 (2025-06-19)</a></li><li><span>보도</span><a href="https://www.ddaily.co.kr/page/view/2026073015150006055" target="_blank" rel="noopener">디지털데일리: 추가 공급 협의 (2026-07-30)</a></li><li><span>보도</span><a href="https://www.dailian.co.kr/news/view/1655039" target="_blank" rel="noopener">데일리안: 전체 높이, 만드는 방식, MLCC와의 관계 (2026-06-14)</a></li><li><span>보도</span><a href="https://dealsite.co.kr/articles/163527" target="_blank" rel="noopener">딜사이트: 2025년 양산 시작, 용량당 값 (2026-06-14)</a></li><li><span>보도</span><a href="https://zdnet.co.kr/view/?no=20260613044123" target="_blank" rel="noopener">지디넷코리아: 기판 내장형의 비중 (2026-06-14)</a></li><li><span>시장 자료</span><a href="https://www.trendforce.com/news/2026/06/15/news-samsung-electro-mechanics-sees-18-annual-silicon-capacitor-market-growth-boosts-mlcc-fc-bga-integration/" target="_blank" rel="noopener">트렌드포스: 만드는 회사와 방식, 300mm 웨이퍼 (2026-06-15)</a></li><li><span>보도</span><a href="https://news.mtn.co.kr/news-detail/2025111411330755524" target="_blank" rel="noopener">MTN: 엘스패스와 DB하이텍의 첫 주문 (2025-11-16)</a></li></ul></div>
+      <div class="sec"><p class="src">크기와 정격은 제품 페이지, 단자의 수와 자리는 제품 사진, 층의 순서는 회사가 그린 단면을 따랐습니다. 구멍의 수와 크기, 막의 두께, 구리 배선의 모양은 공개되지 않아 <b>대표 배치</b>입니다. 실제 구멍은 훨씬 작아 수를 줄이고 키워 그렸습니다. 인터포저는 카탈로그의 그림을 따른 예입니다. 겉의 색은 사진을 따랐고, 두 전극은 구분하려고 다른 색으로 칠했습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 실리콘 바탕</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>1 / 7</b></div><div class="pf"><span>두께</span><b>70 µm (±10)</b></div><div class="pf"><span>단자까지 (양산품, 보도)</span><b>100 µm 미만</b></div><div class="pf"><span>웨이퍼 지름 (보도)</span><b>300 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">얇은 막과 전극을 받치는 바닥입니다. 웨이퍼의 뒷면을 갈아 머리카락 굵기만큼 얇게 만듭니다.</p><ol class="why"><li>뒷면을 갈아 얇게 만듭니다. 왜? 인터포저(칩을 올려 잇는 판)나 패키지의 바닥은 틈이 좁아, 얇지 않으면 들어가지 않습니다.</li><li>많이 갈아도 용량은 줄지 않습니다. 왜? 전기는 위쪽 10µm 안에만 담기고, 실리콘은 받치기만 합니다.</li><li>공통 금속층을 한 장으로 깝니다. 왜? 구멍마다 선을 따로 뽑지 않아도 모든 구멍의 바닥이 한 번에 이어집니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>실리콘 바탕</summary><p>단단하고 평평해서 그 위에 아주 가는 구조를 새길 수 있습니다. 전기를 담는 일은 하지 않습니다.</p></details>
+        <details><summary>하부 산화막</summary><p>공통 금속층의 전기가 실리콘으로 새지 않게 막습니다. 유리와 같은 성분의 절연막입니다.</p></details>
+        <details><summary>공통 금속층</summary><p>네 전원이 이 한 장을 접지(전류가 되돌아오는 쪽)로 함께 씁니다. 소재는 같은 회사 특허의 예입니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 삼성전기 제품 페이지(크기, 두께), 카탈로그(뒷면을 갈아 100µm 아래로 얇게 함), 데일리안(단자까지의 높이), 비즈워치(막의 두께 10µm 이하), 트렌드포스(300mm 웨이퍼), 회사 단면 그림(층의 순서). 공통 금속층의 소재는 같은 회사 특허에서 빌렸습니다. 하부 산화막과 공통 금속층의 두께는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 구멍 산화막</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>2 / 7</b></div><div class="pf"><span>구멍 깊이 (특허의 값)</span><b>1.8~2.2 µm</b></div><div class="pf"><span>구멍 간격 (삼성전자 그림에서 셈)</span><b>약 0.2 µm</b></div><div class="pf"><span>구멍 수 (빌린 값으로 계산)</span><b>수천만 개</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">전극을 입힐 벽을 늘리려고 구멍을 빽빽하게 뚫은 막입니다. 구멍마다 컵 모양의 하부 전극이 들어갑니다.</p><ol class="why"><li>구멍을 수천만 개 뚫습니다. 왜? 평평한 막만으로는 전극의 넓이가 모자랍니다. 벽까지 쓰면 같은 바닥에 담는 전기가 7.5배로 늘어납니다(삼성전자 발표).</li><li>웨이퍼가 아니라 그 위의 산화막에 뚫습니다. 왜? 막의 두께가 곧 구멍의 깊이라서 수천만 개의 깊이가 고릅니다. 실리콘 바탕도 마음대로 얇게 갈 수 있습니다.</li><li>깊은 비아(산화막을 꿰뚫는 구리 기둥)를 단자 사이에 줄지어 세웁니다. 왜? 바닥의 공통 금속층(접지)을 위쪽 단자까지 가장 짧은 길로 잇기 위해서입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>구멍 산화막</summary><p>플라스마로 위에서 아래로 곧게 뚫습니다. 그림의 구멍 648개는 수를 줄이고 크게 그린 대표 배치입니다.</p></details>
+        <details><summary>하부 전극</summary><p>컵의 바닥이 공통 금속층에 닿아 접지 쪽 극이 됩니다. 소재는 같은 회사 특허에서 빌린 것입니다.</p></details>
+        <details><summary>깊은 비아</summary><p>접지 단자와 공통 금속층을 잇습니다. 구멍을 피해 단자 사이에 섭니다. 그림의 72개는 대표 배치입니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 회사 단면 그림과 모형 사진(구멍과 비아의 자리), 삼성전기 특허(구멍의 깊이와 지름, 소재), 삼성전자 2024년 발표(평평한 막의 7.5배. 구멍의 간격은 그림의 기둥을 센 값). 회사 소개 글과 기사들은 실리콘에 구멍을 판다고 적었습니다. 그러나 회사가 그린 단면과 모형, 특허에서는 모두 웨이퍼 위의 산화막에 구멍이 있어 그림을 따랐습니다. 구멍과 비아의 수와 크기는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 유전막 · 상부 전극</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>3 / 7</b></div><div class="pf"><span>유전막 (특허의 예)</span><b>세 겹</b></div><div class="pf"><span>정격 전압</span><b>1.35 V</b></div><div class="pf"><span>상부 판</span><b>4장 (전원마다 하나)</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">두 전극 사이에 끼운 아주 얇은 절연막입니다. 전기는 이 막의 양쪽에 마주 보고 모입니다.</p><ol class="why"><li>유전막을 아주 얇게 입힙니다. 왜? 두 전극이 가까울수록 서로 세게 끌어당겨 전하가 많이 모입니다. 대신 높은 전압을 걸면 절연이 깨집니다.</li><li>유전막을 세 겹으로 겹칩니다. 왜? 전하를 많이 모으는 막은 전기가 조금씩 새기 쉽습니다. 그래서 가운데에 잘 새지 않는 막을 끼웁니다.</li><li>상부 판을 넉 장으로 나눕니다. 왜? AI 칩은 부분마다 전원 회로를 나눠 씁니다. 판을 나누면 부품 하나가 전원 넷을 따로 맡습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>유전막</summary><p>두 전극을 갈라 놓는 절연막입니다. 재료는 같은 회사 특허의 예이고, 양산품의 재료는 공개되지 않았습니다.</p></details>
+        <details><summary>상부 전극</summary><p>유전막을 사이에 두고 하부 전극과 마주 봅니다. 빈 곳이 남으면 금이 갈 수 있어 속을 꽉 채웁니다(특허).</p></details>
+        <details><summary>상부 판 4장</summary><p>구멍마다 든 상부 전극을 한 장으로 잇습니다. 깊은 비아가 지나는 자리는 뚫려 있습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 삼성전기 제품 페이지(정격, 전원 4개), 회사 단면 그림(전극과 막의 순서), 삼성전기 특허(막의 재료, 구멍 속을 메우는 까닭). 막의 두께는 공개되지 않았습니다. 세 겹의 구실은 D램 커패시터의 일반적인 설명입니다. 상부 판은 전원 수에 맞춰 넉 장으로 보았고, 갈라지는 자리는 제품 사진을 따랐습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 구리 배선</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>4 / 7</b></div><div class="pf"><span>구리</span><b>2층</b></div><div class="pf"><span>구멍에서 상부 구리 배선까지 (특허의 값)</span><b>7~8 µm</b></div><div class="pf"><span>층간 비아 (두 층을 잇는 기둥)</span><b>여러 곳</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">구멍 속 전극에서 나온 전기를 위쪽 단자까지 넓은 구리로 올려 보냅니다.</p><ol class="why"><li>구리를 두 층으로 넓게 깝니다. 왜? 길이 넓고 짧을수록 저항이 작고, 전류를 늦추는 성질(인덕턴스)도 작아집니다.</li><li>두 층을 층간 비아 여럿으로 잇습니다. 왜? 전류가 지나는 길이 하나뿐이면 좁아서 저항이 큽니다. 여러 곳으로 나누면 저항이 낮아집니다.</li><li>중앙 틈에도 더미 구리를 놓습니다. 왜? 구리가 없는 넓은 자리는 표면을 갈 때 움푹 파여 위층이 울퉁불퉁해집니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>하부 구리 배선</summary><p>구멍에서 올라온 전기를 모아 위로 보내는 구리 줄입니다. 줄의 수와 폭은 대표 배치입니다.</p></details>
+        <details><summary>층간 비아</summary><p>촘촘히 늘어서서 전류를 나눠 나릅니다. 그림의 수는 줄여서 그린 대표 배치입니다.</p></details>
+        <details><summary>상부 구리 배선</summary><p>단자판 바로 밑을 넓은 구리로 받칩니다. 넓을수록 전류가 고르게 퍼집니다. 두께는 공개되지 않았습니다.</p></details>
+        <details><summary>층간 절연막</summary><p>전원 쪽 구리와 접지 쪽 구리가 닿지 않게 떼어 놓습니다. 소재는 같은 회사 특허의 예입니다.</p></details>
+        <details><summary>더미 구리</summary><p>전기를 나르지 않고 표면을 고르게 갈려고 넣는 조각입니다. 자리는 회사 모형을 따랐고 수는 대표 배치입니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 회사 단면 그림과 모형 사진(구리 두 층, 비아, 중앙 틈의 네모 조각), 삼성전기 특허(소재, 높이). 구리의 폭과 두께, 비아의 수는 대표 배치입니다. 더미 구리를 넣는 까닭은 반도체 공정의 일반적인 설명입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 단자판 · 보호막</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>5 / 7</b></div><div class="pf"><span>전원</span><b>4개</b></div><div class="pf"><span>단자판 (사진으로 읽음)</span><b>전원 8장, 접지 2장</b></div><div class="pf"><span>패드 지름</span><b>60 µm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">구리 배선 위에 알루미늄 판을 넓게 깔고, 범프(작은 금속 돌기)가 설 자리만 남긴 채 막으로 덮습니다.</p><ol class="why"><li>전원 줄과 접지 줄을 번갈아 놓습니다. 왜? 이웃한 줄의 전류가 반대로 흐르면 둘이 만드는 자기장이 서로 지워집니다. 그만큼 전기가 빨리 나갑니다.</li><li>전원 줄은 가운데에서 끊고 접지 줄은 끝까지 잇습니다. 왜? 전원은 넷으로 나눠야 하지만 접지는 모두 함께 쓰기 때문입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>전원 단자판 8장</summary><p>판 두 장에 범프 아홉 개가 앉아 한 전원을 맡습니다. 전원 분리부는 제품 사진에서 읽었습니다.</p></details>
+        <details><summary>접지 단자판 2장</summary><p>전원 줄 사이에서 되돌아오는 전류를 받습니다. 한 장에 범프 아홉 개가 앉습니다.</p></details>
+        <details><summary>보호막</summary><p>습기와 긁힘을 막습니다. 색과 밝은 띠는 제품 사진을 따랐습니다. 두 모서리 띠의 쓰임과 막의 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 삼성전기 제품 페이지(전원 4개, 패드 60µm), 카탈로그(「+, −, +」로 놓은 단자 그림, ESL), 제품 사진(띠가 끊긴 자리, 색), 회사 단면 그림(알루미늄). 단자마다의 전원 이름은 공개되지 않아, 사진과 카탈로그의 그림으로 읽은 배치입니다. 이 제품의 ESL도 공개되지 않았습니다. 카탈로그는 스마트폰 칩(AP)용을 2pH 이하, AI 서버용을 3pH 이하로 적었습니다. 2026년 6월 소개 글은 제품을 가리지 않고 1pH 미만이라고 적었습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 범프</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>6 / 7</b></div><div class="pf"><span>수 (사진에서 셈)</span><b>54개 (9 × 6)</b></div><div class="pf"><span>간격 (사진에서 잼)</span><b>약 133 µm</b></div><div class="pf"><span>높이 (회사 규격)</span><b>10 µm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">커패시터를 패키지에 붙이고 전기를 주고받는 작은 기둥들입니다.</p><ol class="why"><li>단자를 54개나 둡니다. 왜? 전류가 여러 길로 나뉘어 흐르면 인덕턴스가 작아집니다. 보통의 MLCC는 단자가 양 끝의 둘뿐입니다.</li><li>기둥은 구리로, 끝만 땜납으로 만듭니다. 왜? 붙일 때 땜납만 녹고 구리는 굳은 채로 남습니다. 이웃한 단자가 들러붙지 않고 높이도 고릅니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>구리 기둥 54개</summary><p>땜납이 녹을 때도 굳은 채로 남아 높이를 지킵니다. 지름은 패드 크기인 60µm에 맞춰 그렸습니다.</p></details>
+        <details><summary>땜납 54개</summary><p>녹였다 굳혀 인터포저 패드에 붙입니다. 합금의 종류는 같은 회사 특허에서 빌린 것입니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 삼성전기 제품 사진(수와 간격), 카탈로그(구리 기둥형 단자, 높이 10µm, 지름 45µm 이상), 제품 페이지(패드 60µm), 같은 회사 특허(니켈 접합층, 땜납의 재료). 기준 제품의 단자 높이는 공개되지 않아, 단자까지 100µm 미만이라는 보도에 맞춘 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="7">
+      <div class="ihead"><b>⑦ 인터포저 하부</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>7 / 7</b></div><div class="pf"><span>기준 제품</span><b>하부 부착형 (랜드사이드, LSC)</b></div><div class="pf"><span>다른 방식</span><b>칩 측면 배치형 (다이사이드), 기판 내장형 (임베디드)</b></div><div class="pf"><span>그림</span><b>한 귀퉁이만</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">커패시터가 붙는 맞은편입니다. 그림은 칩을 올려 잇는 실리콘 인터포저의 바닥에 붙인 예입니다.</p><ol class="why"><li>칩의 반대편 바닥에 붙입니다. 왜? 인터포저를 꿰뚫은 구리 기둥만 지나면 바로 칩이라, 기판을 돌아가는 길보다 훨씬 짧습니다.</li><li>기판 내장형도 있습니다. 왜? 바닥에 자리가 모자라도 쓸 수 있고, 크게 만들어 용량을 늘릴 수 있습니다. 2 × 2mm 제품은 8,800nF입니다. 개발을 맡은 그룹장은 2026년 6월에 이 방식의 생산 비중이 조금 더 많은 것 같다고 말했습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>인터포저 하부 (일부)</summary><p>구리로 채운 구멍이 위아래를 꿰뚫어 칩까지 곧장 이어집니다. 앞쪽을 잘라 속을 보였습니다.</p></details>
+        <details><summary>인터포저 패드</summary><p>범프와 같은 자리에 놓입니다. 인터포저를 한 귀퉁이만 그려서 54개 가운데 12개가 보입니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 삼성전기 카탈로그(배치 방식 세 가지의 그림, 기판 내장형의 크기와 용량), 지디넷코리아(기판 내장형의 비중. 숫자는 밝히지 않음). 하부 부착형의 자리를 카탈로그의 그림은 「실리콘 인터포저의 바닥」, 한국어 제품 페이지는 「Package 하단면」이라고 적었습니다. 같은 카탈로그의 쓰임 표는 AI 서버용을 패키지 기판(PCB) 쪽으로 적어, 그림의 인터포저 하부는 한 예입니다. 인터포저의 두께와 속 배선은 대표 배치입니다. 기준 제품이 어느 회사의 패키지에 들어가는지는 공개되지 않았습니다.</p></div>
+    </div>
+  </aside>
+</main>
+<script>
+const PAGE={"title":"실리콘 커패시터","scale":["실제 비율 · 1칸 = 4µm","1칸 = 4µm · 두께 과장"],"layers":[{"name":"① 실리콘 바탕","tip":"얇은 막들을 받치는, 얇게 간 웨이퍼 조각","ex":[0,0,0],"lv":"m","parts":[{"name":"실리콘 바탕","spec":"뒷면을 갈아 얇게 만든 웨이퍼 조각","c":"#8d95a3","lv":"m","d":"whole"},{"name":"하부 산화막","spec":"실리콘 바탕과 공통 금속층을 떼어 놓는 SiO₂ 막","c":"#d3dce2","lv":"s","d":"base"},{"name":"공통 금속층","spec":"모든 구멍의 바닥을 잇는 질화티타늄 판","c":"#c6ad74","lv":"s","d":"base"}]},{"name":"② 구멍 산화막","tip":"구멍을 촘촘히 뚫어 전극의 넓이를 늘린 막","ex":[0,0,64],"lv":"m","parts":[{"name":"구멍 산화막","spec":"구멍의 틀(몰드)이 되는 SiO₂ 막","c":"#ebe4d3","lv":"m","d":"etch"},{"name":"하부 전극","spec":"구멍 벽에 입힌 컵 모양의 질화티타늄","c":"#b59a5e","lv":"s","d":"hole"},{"name":"깊은 비아","spec":"구멍 산화막을 꿰뚫는 구리 기둥","c":"#c17b52","lv":"s","d":"via"}]},{"name":"③ 유전막 · 상부 전극","tip":"두 전극을 갈라 놓는 얇은 막과 반대쪽 극","ex":[0,0,154],"lv":"m","parts":[{"name":"유전막","spec":"산화지르코늄 사이에 산화알루미늄을 끼운 막","c":"#2f6fb5","lv":"s","d":"film"},{"name":"상부 전극","spec":"구멍 속을 메운 질화티타늄 기둥","c":"#7f8a95","lv":"s","d":"hole"},{"name":"상부 판 4장","spec":"한 전원에 딸린 구멍을 묶는 금속판","c":"#97a2ad","lv":"m","d":"split"}]},{"name":"④ 구리 배선","tip":"구멍 속 전극과 단자를 잇는 구리 두 층","ex":[0,0,220],"lv":"m","parts":[{"name":"하부 구리 배선","spec":"상부 판과 깊은 비아에 닿는 첫 층","c":"#c17b52","lv":"s","d":"wiring"},{"name":"층간 비아","spec":"하부와 상부 구리 배선을 잇는 짧은 기둥","c":"#a9693f","lv":"s","d":"wiring"},{"name":"상부 구리 배선","spec":"단자판과 같은 넓이로 편 둘째 층","c":"#d1906a","lv":"s","d":"wiring"},{"name":"층간 절연막","spec":"구리 사이를 메운 SiO₂ 막","c":"#cbd3d9","lv":"m","d":"wiring"},{"name":"더미 구리","spec":"중앙 틈의 빈자리를 채우는 네모난 조각","c":"#b98360","lv":"s","d":"split"}]},{"name":"⑤ 단자판 · 보호막","tip":"범프가 앉는 알루미늄 판과 겉을 덮는 막","ex":[0,0,288],"lv":"m","parts":[{"name":"전원 단자판 8장","spec":"전원 넷이 두 장씩 쓰는 알루미늄 판","c":"#d3d7db","lv":"s","d":"rail"},{"name":"접지 단자판 2장","spec":"끝에서 끝까지 이어진 알루미늄 판","c":"#aeb7bf","lv":"s","d":"loop"},{"name":"보호막","spec":"범프 자리만 열어 둔 겉막","c":"#a78d7e","lv":"m","d":"pad"}]},{"name":"⑥ 범프","tip":"패키지에 붙는 단자 54개","ex":[0,0,306],"lv":"s","parts":[{"name":"구리 기둥 54개","spec":"단자판 위에 세운 짧은 구리 기둥","c":"#c17b52","lv":"s","d":"bump"},{"name":"땜납 54개","spec":"기둥 끝에 얹은 주석·은 합금","c":"#c9cdd2","lv":"s","d":"joint"}]},{"name":"⑦ 인터포저 하부","tip":"커패시터가 매달리는 맞은편","ex":[0,0,384],"lv":"l","parts":[{"name":"인터포저 하부 (일부)","spec":"칩과 메모리를 올려 잇는 실리콘 판","c":"#9aa2ae","lv":"l","d":"place"},{"name":"인터포저 패드","spec":"범프가 붙는 구리 자리","c":"#c17b52","lv":"s","d":"joint"}]}],"detail":{"whole":{"name":"칩 전체 단면","size":[290,92],"link":{"실리콘 바탕":"grind","공통 금속층":"base","구멍":"hole","깊은 비아":"via","구리 배선":"wiring","알루미늄 단자판":"pad","범프":"bump","중앙 틈":"split"}},"grind":{"name":"웨이퍼 후면 연삭 전후","size":[262,104],"link":{"회로면":"whole"}},"base":{"name":"공통 금속층과 컵형 하부 전극","size":[244,112],"link":{"하부 전극":"hole","깊은 비아":"via","구멍 산화막":"etch","실리콘 바탕":"grind"}},"etch":{"name":"구멍 식각 순서","size":[276,76],"link":{"구멍 산화막":"trench","넷째, 하부 전극":"hole","셋째, 식각 정지면":"base"}},"trench":{"name":"구멍 형성 방식 비교 (산화막과 실리콘)","size":[262,70],"link":{"산화막 구멍":"hole","실리콘 바탕":"grind","구리 배선":"wiring"}},"hole":{"name":"구멍 하나의 단면","size":[212,104],"link":{"유전막":"film","상부 판":"split","공통 금속층":"base","구멍 산화막":"etch","구리 비아":"wiring"}},"film":{"name":"유전막 확대 단면","size":[214,92],"link":{"하부 전극":"hole"}},"via":{"name":"깊은 비아 단면","size":[222,96],"link":{"접지 구리 배선":"wiring","상부 판":"split","구멍":"hole","공통 금속층":"base"}},"split":{"name":"전원 분리부 단면","size":[256,96],"link":{"공통 금속층":"base","구리 배선":"wiring","단자판":"rail"}},"wiring":{"name":"구리 배선 2층 단면","size":[236,112],"link":{"단자판":"pad","상부 판":"split"}},"rail":{"name":"단자 배치 평면도","size":[240,197],"link":{"접지":"loop","중앙 틈":"split"}},"loop":{"name":"전류 고리의 크기 비교 (MLCC와 실리콘 커패시터)","size":[300,72],"link":{"전원 단자":"bump","접지 단자":"via"}},"pad":{"name":"단자판과 보호막 단면","size":[216,112],"link":{"구리 기둥":"bump","상부 구리 배선":"wiring"}},"bump":{"name":"범프 하나의 단면","size":[206,104],"link":{"보호막":"pad","땜납":"joint","단자판":"pad"}},"joint":{"name":"접합 후 땜납 단면","size":[226,92],"link":{"구리 기둥":"bump","실리콘 커패시터":"whole","인터포저":"place"}},"place":{"name":"패키지 내부 배치 방식 세 가지","size":[310,104],"link":{"하부 부착형 (랜드사이드)":"gap"}},"gap":{"name":"인터포저 하부 틈 단면","size":[312,84],"link":{"땜납 단자":"joint","실리콘 커패시터":"whole"}}}};
+PAGE.draw=({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground})=>{
+/* 1칸 = 4µm. x 는 긴 변(1,260µm), y 는 짧은 변(1,034µm). 단자의 자리와 간격은 삼성전기 제품 사진을 네모로 펴서 쟀다 */
+const LX=315,LY=258.5,BX=range(9,i=>157.5+(i-4)*33.2),BY=[27.3,61,94.7,163.8,197.5,231.2],VSS=j=>j===1||j===4,SPLIT=j=>j===0||j===3?141:174,HW=j=>VSS(j)?19:12.6;
+/* 같은 물건은 분해, 조립, 상세도, 견본에서 같은 색으로 그린다 */
+const SI='#8d95a3',SIT='#a7afbb',OXB='#d3dce2',OXH='#ebe4d3',OXHT='#f3eee1',ILD='#cbd3d9',ILDT='#d9e0e4',TIN='#b59a5e',TINT='#c6ad74',ZAZ='#2f6fb5',TE='#7f8a95',TET='#97a2ad',CU='#c17b52',CUT1='#d1906a',AL='#d3d7db',ALG='#aeb7bf',PAS='#a78d7e',PAST='#b39a8b',SOL='#c9cdd2',NIK='#cfc8b8',IPO='#9aa2ae',IPT='#b4bbc5';
+/* 앞 귀퉁이를 벗긴 판의 꼴. a 는 x 쪽, c 는 y 쪽으로 물린 거리. m 은 가장자리 여백 */
+const ell=(a,c,m=0)=>{const X=LX-m,Y=LY-m,p=m;return a?[[p,p],[X,p],[X,LY-c],[LX-a,LY-c],[LX-a,Y],[p,Y]]:[[p,p],[X,p],[X,Y],[p,Y]];};
+const inEll=(a,c)=>(x,y)=>!(x>LX-a&&y>LY-c);
+const rc=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+/* 구멍의 자리: 단자 한 칸의 너비에 구멍 세 줄, 단자 사이에 깊은 비아 한 줄. 수를 줄이고 키워 그린 대표 배치 */
+const HX=range(36,k=>157.5+(k-17.5)*8.3),HY=BY.flatMap(y=>[y-8.4,y,y+8.4]),HOLE=HY.flatMap(y=>HX.map(x=>[x,y])),VY=[44.15,77.85,180.65,214.35],VX=range(18,k=>157.5+(k-8.5)*16.6),DV=VY.flatMap(y=>VX.map(x=>[x,y]));
+/* 단자판 열 장: 전원 여덟(칸마다 둘로 갈라짐), 접지 둘 */
+const PADS=BY.flatMap((y,j)=>VSS(j)?[{j,g:1,r:[7,LX-7,y-19,y+19]}]:[{j,r:[9,SPLIT(j)-1.6,y-12.6,y+12.6]},{j,r:[SPLIT(j)+1.6,LX-9,y-12.6,y+12.6]}]),PV=PADS.filter(p=>!p.g),PG=PADS.filter(p=>p.g);
+/* 상부 판 넉 장. 접지 칸 밑에서 한 번 꺾여 갈라진다 */
+const plates=(b0)=>{const y0=b0-13.4,m=b0+33.7,y1=b0+80.8;return[[[8,y0],[139.4,y0],[139.4,m],[172.4,m],[172.4,y1],[8,y1]],[[142.6,y0],[307,y0],[307,y1],[175.6,y1],[175.6,m-3.2],[142.6,m-3.2]]];},PLATE=[...plates(27.3),...plates(163.8)];
+/* 도형을 귀퉁이 벗긴 판에 맞춰 자른다 (네모와 벗긴 자리의 겹침만 뺀다) */
+const clipR=([x0,x1,y0,y1],a,c)=>{const X=LX-a,Y=LY-c;if(x1<=X||y1<=Y)return[[x0,x1,y0,y1]];const r=[];if(x0<X)r.push([x0,X,y0,y1]);if(y0<Y)r.push([Math.max(x0,X),x1,y0,Y]);return r;};
+/* 조립한 모습(실제 두께)에서 벗기는 크기와 높이. 막 전체가 10µm(2.6칸)라 거의 납작하다 */
+const AC={ox:[14,14],me:[30,30],ho:[52,50],pl:[76,72],m1:[98,92],m2:[118,110],al:[142.4,126],pa:[150,138]};
+const AZ={si:[0,15],ox:[15,15.2],me:[15.2,15.4],ho:[15.4,15.9],pl:[15.9,16.05],m1:[16.05,16.65],m2:[16.65,17.2],al:[17.2,17.45],pa:[17.45,17.6],cu:[17.6,20.1],so:[20.1,23.6],pd:[23.6,24.4],ip:[24.4,49.4]};
+/* 분해한 모습의 두께 */
+const EZ={si:[0,24],ox:[24,28],me:[28,33],ho:[33,61],fi:[61,63.4],pl:[63.4,69],il:[69,88],m1:[70,75],vi:[75,83],m2:[83,88],al:[88,94],pa:[94,98],cu:[98,107],so:[107,114.6],pd:[118,121],ip:[121,146]};
+const LN={ec:'#4a5058',ew:.35,eo:.5};
+const slab=(b,k,z,c,t,o)=>b.prism('z',ell(...k),z[0],z[1],c,Object.assign({t},o||{}));
+const band=(k0,k1)=>(x,y)=>{const o=x>LX-k1[0]&&y>LY-k1[1],i=x>LX-k0[0]&&y>LY-k0[1];return o&&!i;};
+const octo=(x,y,r,n=9)=>ringUV(x,y,r,n);
+
+/* ── ① 실리콘 바탕 ── */
+part('실리콘 바탕',{asm:b=>b.box(0,LX,0,LY,...AZ.si,SI,{t:SIT}),ex:b=>b.box(0,LX,0,LY,...EZ.si,SI,{t:SIT})});
+part('하부 산화막',{asm:b=>slab(b,AC.ox,AZ.ox,OXB,'#dde5ea'),ex:b=>slab(b,[30,28],EZ.ox,OXB,'#dde5ea')});
+part('공통 금속층',{asm:b=>slab(b,AC.me,AZ.me,TIN,TINT),ex:b=>{const k=[66,60];slab(b,k,EZ.me,TIN,TINT);const on=inEll(k[0]+3,k[1]+3),z=EZ.me[1];b.dots('z',z,HOLE.filter(p=>on(...p)),2.6,'#a88d50',{raw:true});b.dots('z',z,DV.filter(p=>on(...p)),4.6,'#c98a63',{raw:true});}});
+
+/* ── ② 구멍 산화막 ── 벗긴 안쪽 면은 구멍의 한가운데를 지나게 잘라 컵의 단면을 보인다 */
+const HC=[LX-HX[27],LY-BY[4]],hz=EZ.ho,cupPts=(c,r,q)=>[[c-r,hz[1]],[c-r*.72,hz[0]+q],[c+r*.72,hz[0]+q],[c+r,hz[1]]];
+part('구멍 산화막',{asm:b=>slab(b,AC.ho,AZ.ho,OXH,OXHT),ex:b=>{slab(b,HC,hz,OXH,OXHT);const on=inEll(HC[0]-1,HC[1]-1);b.flats('z',hz[1],HOLE.filter(p=>on(p[0]+2,p[1]+2)).map(p=>octo(p[0],p[1],3,8)),'#8c8676');}});
+part('하부 전극',{asm:b=>b.dots('z',AZ.ho[1],HA(AC.ho,AC.pl),3.6,TIN,{raw:true}),ex:b=>{const on=inEll(HC[0]-1,HC[1]-1),z=hz[1];
+ b.flats('z',z,HOLE.filter(p=>on(p[0]+2,p[1]+2)).map(p=>octo(p[0],p[1],3,8)),'#6d6452',{ec:TINT,ew:1.05,eo:1});
+ const X=LX-HC[0],Y=LY-HC[1];b.flats('y',Y,HX.filter(x=>x>X+3).map(x=>cupPts(x,3,1.4)),'#9a8f74',{ec:TIN,ew:1.3,eo:1});b.flats('x',X,HY.filter(y=>y>Y+3).map(y=>cupPts(y,3,1.4)),'#8d8369',{ec:TIN,ew:1.3,eo:1});}});
+part('깊은 비아',{asm:b=>{b.dots('z',AZ.ho[1],DV.filter(p=>band(AC.ho,AC.pl)(...p)),4.4,CU,{raw:true});const L=DV.filter(p=>band(AC.pl,AC.m1)(...p));b.dots('z',AZ.pl[1],L,6,'#4c545d',{raw:true});b.dots('z',AZ.pl[1]+.02,L,3.8,CU,{raw:true});},ex:b=>{const on=inEll(HC[0]-2,HC[1]-2);b.pins('z',DV.filter(p=>on(...p)),hz[1],hz[1]+7,2.9,CU,{t:CUT1,n:10});const X=LX-HC[0];b.flats('x',X,VY.filter(y=>y>LY-HC[1]+2).map(y=>[[y-3,hz[1]],[y-2.2,hz[0]+.3],[y+2.2,hz[0]+.3],[y+3,hz[1]]]),CU,LN);}});
+function HA(k0,k1){return HOLE.filter(p=>band(k0,k1)(...p)&&!(p[0]>LX-k0[0]-2&&p[1]>LY-k0[1]-2));}
+
+/* ── ③ 유전막 · 상부 전극 ── 구멍에서 뽑아 올린 모양. 기둥의 겉은 유전막, 속은 상부 전극 */
+const FC=[LX-HX[29]-3.4,LY-BY[5]+12.2],PC=[LX-HX[25]-4,LY-BY[4]+4],fz=EZ.fi,pz=EZ.pl;
+const front=n=>{const Y=[...HY].slice(-n),X=[...HX].slice(-n);return HOLE.filter(([x,y])=>Y.includes(y)||X.includes(x));};
+part('유전막',{asm:b=>b.dots('z',AZ.ho[1]+.02,HA(AC.ho,AC.pl),2.7,ZAZ,{raw:true}),ex:b=>{const k=FC;[[12.5,109.5],[149,246]].forEach(([y0,y1])=>{const Y=LY-k[1],X=LX-k[0];b.prism('z',y1>Y?[[6,y0],[309,y0],[309,Y],[X,Y],[X,y1],[6,y1]]:rc(6,309,y0,y1),fz[0],fz[1],ZAZ,{t:'#4a85c4'});});
+ const on=inEll(k[0]+1,k[1]+1);b.pins('z',front(3).filter(p=>on(...p)),EZ.ho[0]+7,fz[0],2.75,ZAZ,{t:ZAZ,n:10});}});
+part('상부 전극',{asm:b=>b.dots('z',AZ.ho[1]+.04,HA(AC.ho,AC.pl),1.6,'#c3cad1',{raw:true}),ex:b=>{const on=inEll(FC[0]+1,FC[1]+1),up=inEll(PC[0]-1,PC[1]-1);b.pins('z',front(3).filter(p=>on(...p)),EZ.ho[0]+1.5,EZ.ho[0]+7,1.9,TE,{t:TET,n:10});
+ b.flats('z',fz[1],HOLE.filter(p=>on(...p)&&!up(...p)).map(p=>octo(p[0],p[1],2.3,8)),'#b9c2ca',{ec:'#39424b',ew:.4,eo:.7});}});
+part('상부 판 4장',{asm:b=>slab(b,AC.pl,AZ.pl,TE,TET),ex:b=>{const Y=LY-PC[1],X=LX-PC[0];PLATE.forEach((p,i)=>{let q=p;if(i===3)q=[[142.6,150.4],[307,150.4],[307,Y],[X,Y],[X,244.6],[175.6,244.6],[175.6,194.3],[142.6,194.3]];b.prism('z',q,pz[0],pz[1],TE,{t:TET});});
+ const on=inEll(PC[0]+2,PC[1]+2);b.flats('z',pz[1],DV.filter(p=>on(...p)).map(p=>octo(p[0],p[1],3.7,10)),'#4c545d',{ec:'#e3e7ea',ew:.45,eo:.8});}});
+
+/* ── ④ 구리 배선 ── 앞 귀퉁이는 절연막을 걷어 내 배선을 드러낸다 */
+const IC=[128,104],lines1=()=>PADS.flatMap(({g,r:[x0,x1,y0,y1]})=>{const n=g?4:3,w=g?7:6.4,s=(y1-y0-w)/(n-1);return range(n,i=>[x0,x1,y0+i*s,y0+i*s+w]);}),DUM=range(21,i=>12+i*14.55).flatMap(x=>[115.5,129.2,142.9].map(y=>[x-4.2,x+4.2,y-4.2,y+4.2])),VI=PADS.flatMap(({g,r:[x0,x1,y0,y1]})=>{const n=g?4:3,s=(y1-y0-7)/(n-1);return range(Math.floor((x1-x0-6)/8.3)+1,i=>x0+3.5+i*8.3).flatMap(x=>range(n,j=>[x,y0+3.5+j*s]));});
+part('하부 구리 배선',{asm:b=>b.flats('z',AZ.m1[1],lines1().flatMap(r=>clipR(r,...AC.m1)).filter(r=>r[1]>LX-AC.m2[0]&&r[3]>LY-AC.m2[1]).map(r=>rc(...r)),CU,LN),ex:b=>lines1().forEach(([x0,x1,y0,y1])=>{if(y1>LY-IC[1])b.box(x0<LX-IC[0]?LX-IC[0]:x0,x1,Math.max(y0,LY-IC[1]),y1,...EZ.m1,CU,{t:CUT1});})});
+part('층간 비아',{asm:b=>b.dots('z',AZ.m1[1],VI.filter(p=>band(AC.m1,AC.m2)(...p)),1.8,'#8a5230',{raw:true}),ex:b=>b.pins('z',VI.filter(([x,y])=>x>LX-IC[0]+2&&y>LY-IC[1]+2),EZ.vi[0],EZ.vi[1],1.7,'#a9693f',{t:'#b97a50',n:8})});
+part('상부 구리 배선',{asm:b=>b.flats('z',AZ.m2[1],PADS.flatMap(p=>clipR(p.r,...AC.m2)).filter(r=>r[1]>LX-AC.al[0]&&r[3]>LY-AC.al[1]).map(r=>rc(...r)),CUT1,LN),ex:b=>{const k=[IC[0]-40,IC[1]-34];PADS.forEach(({r})=>clipR(r,...k).forEach(([x0,x1,y0,y1])=>{const out=clipR([x0,x1,y0,y1],...IC);b.flats('z',EZ.il[1],out.map(q=>rc(...q)),CUT1,LN);if(x1>LX-IC[0]&&y1>LY-IC[1])b.box(Math.max(x0,LX-IC[0]),x1,Math.max(y0,LY-IC[1]),y1,...EZ.m2,CU,{t:CUT1});}));
+ b.flats('z',EZ.il[1]+.02,VI.filter(([x,y])=>inEll(...IC)(x+1,y+1)).map(([x,y])=>octo(x,y,1.5,6)),'#a9693f');b.flats('z',EZ.m2[1]+.01,VI.filter(([x,y])=>x>LX-IC[0]+2&&y>LY-IC[1]+2&&inEll(...k)(x+2,y+2)).map(([x,y])=>octo(x,y,1.5,6)),'#a9693f');}});
+part('층간 절연막',{asm:b=>{slab(b,AC.m1,AZ.m1,ILD,ILDT);slab(b,AC.m2,AZ.m2,ILD,ILDT);},ex:b=>slab(b,IC,EZ.il,ILD,ILDT)});
+part('더미 구리',{asm:b=>b.flats('z',AZ.m2[1],DUM.filter(r=>band(AC.m2,AC.al)(r[1],r[3])).map(r=>rc(...r)),'#b98360',LN),ex:b=>b.flats('z',EZ.il[1],DUM.map(r=>rc(...r)),'#b98360',LN)});
+
+/* ── ⑤ 알루미늄 단자판 · 보호막 ── */
+const SC=[112,90],BMP=BX.flatMap(x=>BY.map(y=>[x,y])),pad=(b,L,k,z,c,t)=>L.forEach(p=>clipR(p.r,...k).forEach(([x0,x1,y0,y1])=>b.box(x0,x1,y0,y1,z[0],z[1],c,{t,m:1})));
+part('전원 단자판 8장',{asm:b=>pad(b,PV,AC.al,AZ.al,'#b9bec4',AL),ex:b=>pad(b,PV,[0,0],EZ.al,'#b9bec4',AL)});
+part('접지 단자판 2장',{asm:b=>pad(b,PG,AC.al,AZ.al,'#98a2ab',ALG),ex:b=>pad(b,PG,[0,0],EZ.al,'#98a2ab',ALG)});
+/* 보호막의 밝은 띠와 두 귀퉁이의 비스듬한 띠는 제품 사진을 따랐다 */
+const film=(b,k,z,hole)=>{slab(b,k,z,PAS,PAS);const on=(x,y)=>inEll(...k)(x,y),Z=z[1];const L=PADS.flatMap(({g,r:[x0,x1,y0,y1]})=>g?[[x0,x1,y0,y0+11],[x0,x1,y1-11,y1]]:[[x0+4,x1-4,y0,y0+5.5]].concat([[x0+4,x1-4,y1-5.5,y1]]));
+ b.flats('z',Z,L.flatMap(r=>clipR(r,...k)).filter(r=>r[1]-r[0]>1&&r[3]-r[2]>1).map(r=>rc(...r)),PAST);
+ b.flats('z',Z+.01,[[[3,LY-22],[22,LY-3],[17,LY-3],[3,LY-17]],[[LX-22,3],[LX-3,22],[LX-3,17],[LX-17,3]]],'#d9b8a4');
+ b.lines([[[4,4,Z],[LX-4,4,Z],[LX-4,LY-k[1]-1,Z]],[[4,4,Z],[4,LY-4,Z],[LX-k[0]-1,LY-4,Z]]],.6,.55,'#7d6558');
+ hole(on,Z);};
+part('보호막',{asm:b=>film(b,AC.pa,AZ.pa,()=>{}),ex:b=>film(b,SC,EZ.pa,(on,Z)=>{const H=BMP.filter(p=>on(p[0]+8,p[1]+8));b.flats('z',Z+.02,H.map(p=>octo(p[0],p[1],8,20)),'#6f5c51');b.flats('z',Z+.03,H.map(p=>octo(p[0]+.9,p[1]+.9,6.9,20)),'#d6dade');})});
+
+/* ── ⑥ 범프 ── */
+const AB=BMP.filter(p=>inEll(...AC.pa)(p[0]+7.4,p[1]+7.4)),dome=(b,x,y,z0,z1,r)=>{const h=z1-z0;b.rev('z',x,y,[[z0,0],[z0,r],...[.45,.78,.96].map(t=>[z0+h*t,r*Math.sqrt(1-t*t)]),[z1,0]],SOL,{n:18,smooth:70,nl:true,eo:0,ew:.01});};
+part('구리 기둥 54개',{asm:b=>b.pins('z',AB,...AZ.cu,7.5,CU,{t:CUT1,n:20}),ex:b=>b.pins('z',BMP,...EZ.cu,7.5,CU,{t:CUT1,n:20})});
+part('땜납 54개',{asm:b=>AB.forEach(p=>dome(b,p[0],p[1],AZ.so[0],AZ.so[1],7.5)),ex:b=>BMP.forEach(p=>dome(b,p[0],p[1],EZ.so[0],EZ.so[1],7.5))});
+
+/* ── ⑦ 인터포저 바닥 ── 단자의 한가운데를 지나게 자른 조각. 두께와 속 배선은 대표 배치 */
+const IX=[-30,BX[3]],IY=[-30,BY[2]],ipo=(b,z,pz)=>{const[z0,z1]=z,h=z1-z0;b.box(...IX,...IY,z0,z1,IPO,{t:IPT});
+ const cut=(ax,a,us)=>{b.flats(ax,a,[[[-30,z0+h*.1],[us[1],z0+h*.1],[us[1],z0+h*.24],[-30,z0+h*.24]]],'#dfe5e9');b.flats(ax,a,[[[-30,z1-h*.14],[us[1],z1-h*.14],[us[1],z1],[-30,z1]]],'#dfe5e9');us[0].forEach(u=>{const L=u-3,R=Math.min(us[1],u+3);b.flats(ax,a+.02,[[[L,z0+h*.1],[R,z0+h*.1],[R,z1-h*.05],[L,z1-h*.05]]],CU,LN);b.flats(ax,a+.03,[[[u-8,z0+h*.14],[Math.min(us[1],u+8),z0+h*.14],[Math.min(us[1],u+8),z0+h*.2],[u-8,z0+h*.2]]],CUT1,LN);});};
+ cut('y',IY[1],[BX.slice(0,4),IX[1]]);cut('x',IX[1],[BY.slice(0,3),IY[1]]);
+ b.dots('z',z1,grid(-24,IX[1]-5,9.4,-24,IY[1]-5,9.4),3.4,'#7c8591',{raw:true});b.dots('z',z1+.02,grid(-24,IX[1]-5,9.4,-24,IY[1]-5,9.4),2.3,'#d9b08e',{raw:true});};
+part('인터포저 하부 (일부)',{asm:b=>ipo(b,AZ.ip),ex:b=>ipo(b,EZ.ip)});
+const ipad=(b,z)=>BX.slice(0,4).forEach(x=>BY.slice(0,3).forEach(y=>{const r=8.5;b.prism('z',octo(x,y,r,20).map(([u,v])=>[Math.min(u,IX[1]),Math.min(v,IY[1])]).filter((p,i,a)=>!i||Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])>.01),z[0],z[1],CU,{t:CUT1});}));
+part('인터포저 패드',{asm:b=>ipad(b,AZ.pd),ex:b=>ipad(b,EZ.pd)});
+ground(0,LX,0,LY,0);
+/* ══ 상세도 ══ 막의 두께는 모두 과장이다. 구멍은 수를 줄이고 키웠다 */
+const NS={stroke:'none'},TS={stroke:'rgba(25,30,36,.4)','stroke-width':.35},BAR='#5c3a22',INK2='#2b3138';
+/* 면 f(L 자른 면, R 옆면)에 그린다. 옆면은 조금 어둡다 */
+const fp=(A,f,p,c,o)=>A.poly(p.map(q=>A.F(f,q[0],q[1])),f==='R'?shade(c,.86):c,o),fr=(A,f,u0,u1,z0,z1,c,o)=>fp(A,f,[[u0,z0],[u1,z0],[u1,z1],[u0,z1]],c,o),tz=(A,f,c,z0,z1,rb,rt,k,o)=>fp(A,f,[[c-rb,z0],[c+rb,z0],[c+rt,z1],[c-rt,z1]],k,o||TS);
+const line=(A,f,p,c,w,o)=>{const q=p.map(a=>A.F(f,a[0],a[1]));A.poly(q.concat(q.slice(1,-1).reverse()),'none',Object.assign({stroke:c,'stroke-width':w||.8,'stroke-linejoin':'round','stroke-linecap':'round'},o||{}));};
+const tline=(A,p,c,w,o)=>{const q=p.map(a=>A.Q(...a));A.poly(q.concat(q.slice(1,-1).reverse()),'none',Object.assign({stroke:c,'stroke-width':w||.8,'stroke-linejoin':'round','stroke-linecap':'round'},o||{}));};
+/* 공간 속의 화살표 */
+const arr=(A,p,c='#e0341b',w=1.9)=>arrowP(A,p.map(a=>A.Q(...a)),c,w);
+/* 구멍 한 무리의 단면: C 가운데들, g 무리의 양 끝, z0 바닥, z1 산화막 윗면, rt·rb 위아래 반지름, t 막 두께 [하부 전극, 유전막], tp 상부 판 두께. o.n 이면 상부 판을 뺀다 */
+const wells=(A,f,C,[g0,g1],z0,z1,rt,rb,[t1,t2],tp,o={})=>{const tr=(c,i,zt,k)=>fp(A,f,[[c-rt+i,zt],[c-rb+i*.85,z0+i],[c+rb-i*.85,z0+i],[c+rt-i,zt]],k,NS);
+ fr(A,f,g0,g1,z1,z1+t1,TIN,NS);C.forEach(c=>tr(c,0,z1+t1,TIN));fr(A,f,g0,g1,z1+t1,z1+t1+t2,ZAZ,NS);C.forEach(c=>tr(c,t1,z1+t1+t2,ZAZ));
+ if(!o.n)fr(A,f,g0,g1,z1+t1+t2,z1+t1+t2+tp,TE,TS);C.forEach(c=>tr(c,t1+t2,z1+t1+t2+(o.n?0:.6),TE));if(o.n!==2)C.forEach(c=>line(A,f,[[c-rt,z1],[c-rb,z0],[c+rb,z0],[c+rt,z1]],'rgba(40,32,16,.45)',.4));};
+/* 회전체를 원판을 쌓아 그린다. half 면 자른 면(y=D) 뒤쪽 절반만 */
+const lathe=(A,x,y,P,c,half,o={})=>{const n=P.length;for(let i=0;i<n;i++){const[z,r]=P[i],e=i===n-1;A.disk(x,y,z,Math.max(.1,r),shade(c,(o.a||.74)+(o.b||.42)*i/(n-1)),half,e&&!o.ns?{stroke:'rgba(0,0,0,.18)','stroke-width':.3}:NS);}};
+const domeP=(z0,z1,r,n=11)=>range(n,i=>{const t=i/(n-1);return[z0+(z1-z0)*t,r*Math.sqrt(Math.max(0,1-t*t*.985))];}),post=(A,x,y,z0,z1,r,c,half)=>{if(half){lathe(A,x,y,range(5,i=>[z0+(z1-z0)*i/4,r]),c,true);A.disk(x,y,z1,r,shade(c,1.12),true,TS);}else A.cyl(x,y,z0,z1,r,c);};
+/* 온전한 범프와 반으로 자른 범프. z 는 [보호막 위, 구리 끝, 니켈 끝, 땜납 끝] */
+const bump=(A,x,y,z,r)=>{A.disk(x,y,z[0],r*1.12,'rgba(40,30,25,.35)',false,NS);A.cyl(x,y,z[0],z[1],r,CU);if(z[2]>z[1])A.cyl(x,y,z[1],z[2],r,NIK);lathe(A,x,y,domeP(z[2],z[3],r),SOL);},
+ bumpCut=(A,u,z,r,o={})=>{lathe(A,u,A.D,domeP(z[2],z[3],r),SOL,true);LF(A,u-r,u+r,o.b==null?z[0]:o.b,z[1],CU,TS);if(z[2]>z[1])LF(A,u-r,u+r,z[1],z[2],NIK,TS);LP(A,[[u-r,z[2]],...range(17,i=>{const a=Math.PI-i/16*Math.PI;return[u+r*Math.cos(a),z[2]+(z[3]-z[2])*Math.sin(a)];}),[u+r,z[2]]],'#dfe2e6',TS);};
+/* 구리 덩어리 두 층과 비아: X 는 [x0,x1], V 비아의 가운데들 */
+const cu2=(A,f,[x0,x1],[a,b,c,d],V,w=2.6)=>{V.forEach(v=>tz(A,f,v,b-.3,c+.3,w*.8,w,shade(CU,.93),NS));fr(A,f,x0,x1,a,b,CU,TS);fr(A,f,x0,x1,c,d,CU,TS);line(A,f,[[x0+.8,b-.7],[x1-.8,b-.7]],'rgba(255,240,225,.55)',.5);line(A,f,[[x0+.8,d-.7],[x1-.8,d-.7]],'rgba(255,240,225,.55)',.5);};
+const vias=(A,f,V,z0,z1,w,c)=>V.forEach(v=>tz(A,f,v,z0,z1,w*.78,w,c||shade(CU,.93),TS));
+/* 실리콘의 자른 면: 옅은 결 */
+const si=(A,f,u0,u1,z0,z1,n,sd)=>{const r=rng(sd);range(n,()=>{const u=u0+3+r()*(u1-u0-14),z=z0+3+r()*(z1-z0-6),l=4+r()*9;line(A,f,[[u,z],[Math.min(u1-2,u+l),z]],f==='R'?'rgba(255,255,255,.16)':'rgba(255,255,255,.28)',.5);});};
+const spread=(a,b,n)=>range(n,i=>a+(b-a)*(i+.5)/n);
+
+/* ── 칩 전체 단면 ── 짧은 변 쪽으로 자른 앞 절반. 순서는 회사 모형(전원, 접지, 전원, 빈틈)과 같다 */
+detail('whole',A=>{const W=290,D=92,zT=134;A.strata(0,W,0,D,[[0,46,SI],[46,51,OXB],[51,57,TIN],[57,83,OXH],[83,129,ILD],[129,zT,PAS]]);si(A,'L',0,W,0,46,26,5);si(A,'R',0,D,0,46,9,8);
+ const G=[[45,0],[125,1],[205,0]],M=[99,105,113,119];
+ ['L','R'].forEach(f=>{if(f==='R'){[14,30,46,62,78].forEach(u=>{fr(A,f,u-5,u+5,M[0],M[1],'#b98360',TS);fr(A,f,u-5,u+5,M[2],M[3],'#b98360',TS);});return;}
+  G.forEach(([c,g])=>{const C=[-22.5,-7.5,7.5,22.5].map(d=>c+d);wells(A,f,C,[c-31,c+31],57,83,5.6,3.6,[1.4,1.2],4);if(g){[c-38.5,c+38.5].forEach(v=>tz(A,f,v,57,M[0]+.5,3,4.4,CU));cu2(A,f,[c-44,c+44],M,spread(c-42,c+42,6));vias(A,f,spread(c-42,c+42,6),M[3],123,2.6,'#b8bec4');fr(A,f,c-44,c+44,123,129,ALG,TS);}
+   else{vias(A,f,C,89.5,M[0]+.3,2.4);cu2(A,f,[c-31.5,c+31.5],M,spread(c-30,c+30,4));vias(A,f,spread(c-30,c+30,4),M[3],123,2.6,'#c3c9ce');fr(A,f,c-31.5,c+31.5,123,129,AL,TS);}});
+  [250,268].forEach(c=>{fr(A,f,c-6,c+6,M[0],M[1],'#b98360',TS);fr(A,f,c-6,c+6,M[2],M[3],'#b98360',TS);});});
+ A.trect(0,W,0,D,zT+.05,PAST);[[14,76],[81,169],[174,236]].forEach(([p,q],i)=>[[p,p+(i===1?16:7)],[q-(i===1?16:7),q]].forEach(([a,b])=>A.trect(a,b,0,D,zT+.1,'#bfa798',NS)));
+ const z=[zT,144,144,158];[8,50].forEach(y=>G.forEach(([c])=>bump(A,c,y,z,14)));G.forEach(([c])=>{LF(A,c-14,c+14,129,zT,CU,NS);bumpCut(A,c,z,14,{b:129.2});});
+ A.call(A.F('L',96,22),'실리콘 바탕','두께 70µm의 대부분을 차지함');A.call(A.F('L',268,54),'공통 금속층','모든 구멍의 바닥을 하나로 묶음');A.call(A.F('L',37.5,72),'구멍','깊이 약 2µm (특허에서 빌린 값)');A.call(A.F('L',86.5,76),'깊은 비아','접지 단자를 공통 금속층까지 이음');A.call(A.F('L',205,116),'구리 배선','두 층이 구멍과 단자를 이음');A.call(A.F('L',100,126),'알루미늄 단자판','넓게 펴서 범프 여럿을 받침');A.call(A.F('L',45,150),'범프','인터포저에 붙는 단자. 모두 54개');A.call(A.F('L',258,72),'중앙 틈','구멍 없이 두 무리를 갈라 놓음');});
+
+/* ── 웨이퍼 뒷면 갈기 ── 왼쪽은 갈기 전, 오른쪽은 간 뒤. 두께의 비는 줄여 그렸다 */
+detail('grind',A=>{const W=262,D=104;A.zmin=-22;A.box(0,W,0,D,-22,-5,'#b9bec4');const r=rng(4);range(110,()=>{const u=3+r()*(W-6),z=-20+r()*13,p=A.F('L',u,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:(.5+r()*.5).toFixed(2),fill:'#8a9198'},A.g);});
+ A.trect(0,W,0,D,-4.9,'#c6cbd0');A.box(4,W-4,4,D-4,-5,-1,'#9fc0cf');
+ const blk=(x0,x1,h)=>{A.box(x0,x1,8,D-8,-1,1.4,PAS);A.box(x0,x1,8,D-8,1.4,5,CU);A.box(x0,x1,8,D-8,5,7,OXH);A.box(x0,x1,8,D-8,7,9,TIN);A.box(x0,x1,8,D-8,9,9+h,SI);const F=(u,z)=>A.Q(u,D-8,z);range(9,i=>{const u=x0+8+i*((x1-x0-16)/8);A.poly([F(u-3,.2-1),F(u+3,.2-1),F(u+3,1.2),F(u-3,1.2)],AL,NS);});range(Math.round(h/3.4),i=>{const z=12+i*3.4,u=x0+6+r()*(x1-x0-40),p=F(u,z),q=F(u+8+r()*20,z);if(z<8+h)A.poly([p,q,p],'none',{stroke:'rgba(255,255,255,.3)','stroke-width':.55});});};
+ blk(10,118,86);A.trect(10,118,8,D-8,95.1,'#a3abb7');tline(A,[[14,D-12,95.4],[114,D-12,95.4],[114,12,95.4]],'rgba(255,255,255,.6)',.7);
+ blk(142,252,9);const cx=197,cy=52,zt=18.1;A.trect(142,252,8,D-8,zt,'#b7bec8');
+ range(15,k=>{const R=24+k*9,p=range(24,i=>{const a=(-160+i*9)*RD;return[cx+30+R*Math.cos(a),cy+34+R*Math.sin(a)];}).filter(([x,y])=>x>143&&x<251&&y>9&&y<D-9);if(p.length>3)tline(A,p.map(q=>[...q,zt+.1]),'rgba(90,100,112,.4)',.5);});
+ const seg=(a0,a1,front)=>range(20,i=>i*18).filter(a=>{const s=Math.cos((a-45)*RD);return front?s>=-.05:s<-.05;}).sort((p,q)=>Math.cos((p-45)*RD)-Math.cos((q-45)*RD)).forEach(a=>{const R=k=>[cx+k*Math.cos(a*RD),cy+k*Math.sin(a*RD)],R2=k=>[cx+k*Math.cos((a+13)*RD),cy+k*Math.sin((a+13)*RD)],o=R(42),p=R2(42);A.poly([A.Q(...o,zt+.4),A.Q(...p,zt+.4),A.Q(...p,30),A.Q(...o,30)],front?'#6b7178':'#4e545b',TS);});
+ seg(0,360,false);seg(0,360,true);A.cyl(cx,cy,30,44,45,'#c3c8cd');A.disk(cx,cy,44.1,45,'#d5d9dd');A.cyl(cx,cy,44,54,27,'#b3b9bf');A.cyl(cx,cy,54,92,11,'#cfd3d7');range(6,i=>{const a=i*60*RD;A.disk(cx+36*Math.cos(a),cy+36*Math.sin(a),44.3,2.3,'#7c848c',false,TS);});
+ const ar=range(18,i=>{const a=(-30+i*9)*RD;return[cx+19*Math.cos(a),cy+19*Math.sin(a),70];});tline(A,ar,'#e0341b',1.8);{const a=A.Q(...ar[17]),b=A.Q(...ar[15]),t=Math.atan2(a[1]-b[1],a[0]-b[0]);A.poly([[a[0]+4*Math.cos(t),a[1]+4*Math.sin(t)],[a[0]-3.4*Math.cos(t-.6),a[1]-3.4*Math.sin(t-.6)],[a[0]-3.4*Math.cos(t+.6),a[1]-3.4*Math.sin(t+.6)]],'#e0341b',NS);}
+ A.call(A.Q(64,D-8,56),'연삭 전','약 775µm (300mm 웨이퍼의 일반 두께)');A.call(A.Q(168,D-8,13.5),'연삭 후','70µm쯤만 남김 (기준 제품)');A.call(A.Q(cx+30,cy+30,24),'연삭 숫돌','다이아몬드 알갱이로 깎아 냄');A.call(A.Q(96,D-8,3.2),'회로면','막을 입힌 쪽. 아래로 뒤집어 붙임');A.call(A.Q(30,D-4,-3),'보호 테이프','회로면이 긁히지 않게 덮음');A.call(A.F('L',206,-13),'진공 척','웨이퍼를 빨아들여 붙잡음');});
+
+/* ── 하부 산화막과 공통 금속층 ── 오른쪽은 구멍 산화막을 걷어 내 컵 모양 전극만 남긴 모습 */
+detail('base',A=>{const W=244,D=112,zm=44,zo=88,X=126;A.strata(0,W,0,D,[[0,30,SI],[30,38,OXB],[38,zm,TIN]]);si(A,'L',0,W,0,30,20,11);si(A,'R',0,D,0,30,9,12);
+ A.trect(0,W,0,D,zm+.05,TINT);const cup=(x,y,cut)=>{const r0=6.4,r1=9.6;lathe(A,x,y,range(30,i=>[zm+(zo-zm)*i/29,r0+(r1-r0)*i/29]),TIN,cut,{a:.72,b:.36,ns:1});A.disk(x,y,zo+.1,r1,shade(TIN,1.18),cut,TS);A.disk(x,y,zo+.2,r1-2,'#4b4029',cut,NS);if(cut){tz(A,'L',x,zm,zo,r0,r1,TIN);tz(A,'L',x,zm+2.4,zo,r0-1.7,r1-2,'#5d5135',NS);}};
+ A.box(0,X,0,D,zm,zo,OXH);A.trect(0,X,0,D,zo+.05,OXHT);[16,46,76].forEach(y=>[17,43,69,95].forEach(x=>{A.disk(x,y,zo+.1,9.6,TINT,false,TS);A.disk(x,y,zo+.2,7.6,'#5a4f37',false,NS);}));
+ [17,43,69,95].forEach(x=>{A.disk(x,D,zo+.1,9.6,TINT,true,TS);A.disk(x,D,zo+.2,7.6,'#4b4029',true,NS);tz(A,'L',x,zm,zo,6.4,9.6,TIN);tz(A,'L',x,zm+2.4,zo+.2,4.7,7.6,'#6a5d40',NS);});
+ [16,46,76].flatMap(y=>[146,172,224].map(x=>[x,y])).concat([[199,30,1]]).sort((a,b)=>a[0]+a[1]-b[0]-b[1]).forEach(([x,y,v])=>v?A.cyl(x,y,zm,zo+16,6.4,CU):cup(x,y));[146,172].forEach(x=>cup(x,D,true));LF(A,199-6.4,199+6.4,zm,zo+16,CU,TS);A.disk(199,D,zo+16,6.4,CUT1,true,TS);cup(224,D,true);
+ arrow(A,[[108,41],[14,41]],'#e0341b',1.9);arrow(A,[[190,41],[118,41]],'#e0341b',1.9);arrow(A,[[208,41],[240,41]],'#e0341b',1.9);arrow(A,[[199,zo+34],[199,zm+3]],'#e0341b',1.9);
+ A.call(A.F('L',60,15),'실리콘 바탕','전기를 담지 않고 받치기만 함');A.call(A.F('L',150,34),'하부 산화막','실리콘으로 전기가 새지 않게 막음');A.call(A.F('L',232,42.6),'공통 금속층','모든 구멍의 바닥을 하나로 묶음');A.call(A.F('L',178.4,70),'하부 전극','컵 모양. 바닥이 공통 금속층에 닿음');A.call(A.F('L',199,zo+4),'깊은 비아','칩을 돌고 온 전류가 내려옴');A.call(A.F('L',96,41),'전류 경로','공통 금속층을 따라 구멍마다 퍼짐');A.call(A.F('L',56,64),'구멍 산화막','왼쪽만 남기고 오른쪽은 걷어 냄');});
+
+/* ── 구멍을 뚫는 차례 ── 왼쪽부터 가림막, 파는 중, 금속층에 닿음, 하부 전극을 입힌 뒤 */
+detail('etch',A=>{const W=276,D=76,w=60,gp=12,zt=26,zo=92,zm=106,MK='#8f9bb0',H=[15,45];A.zmin=0;const X=k=>k*(w+gp),wide=z=>5.2+(z-zt)/(zo-zt)*3.4;
+ range(4,k=>{const x=X(k),x1=x+w,top=k===3?zo:zm;A.strata(x,x1,0,D,[[0,12,SI],[12,17,OXB],[17,zt,TIN],[zt,zo,OXH],...(k<3?[[zo,zm,MK]]:[])]);A.zmin=0;si(A,'L',x,x1,0,12,3,40+k);
+  const bot=k===0?null:k===1?58:zt,open=k===0?zo:bot,Y=[14,45,76];
+  Y.forEach((y,j)=>H.forEach(h=>{const u=x+h,cut=j===2,r=9;if(k<3){A.disk(u,y,top+.1,r,k===0?shade(OXH,.86):'#5b543f',cut,TS);if(cut){LP(A,[[u-r,zm],[u-wide(zo),zo],[u+wide(zo),zo],[u+r,zm]],'#6f6751',NS);if(bot!==null)LP(A,[[u-wide(zo),zo],[u-wide(bot),bot],[u+wide(bot),bot],[u+wide(zo),zo]],'#857a5c',TS);if(k===0)LP(A,[[u-r,zm],[u-wide(zo),zo],[u+wide(zo),zo],[u+r,zm]],shade(OXH,.8),TS);else if(k===1)LF(A,u-wide(bot),u+wide(bot),bot,bot+1.6,'#c9bd9d',NS);else LF(A,u-wide(zt),u+wide(zt),zt,zt+1.6,TINT,NS);}}
+   else{A.disk(u,y,zo+.1,wide(zo)+2.6,TINT,cut,TS);A.disk(u,y,zo+.2,wide(zo)-1,'#4b4029',cut,NS);if(cut){const R=wide(zo),B=wide(zt);LP(A,[[u-R,zo],[u-B,zt],[u+B,zt],[u+R,zo]],TIN,TS);LP(A,[[u-R+2.2,zo+.2],[u-B+2,zt+2.4],[u+B-2,zt+2.4],[u+R-2.2,zo+.2]],'#6a5d40',NS);}}}));
+  if(k===3){LF(A,x,x1,zo,zo+2.2,TIN,NS);H.forEach(h=>{const R=wide(zo)-2.2;LF(A,x+h-R,x+h+R,zo-.2,zo+2.4,'#6a5d40',NS);});RF(A,0,D,zo,zo+2.2,shade(TIN,.86),NS);}});
+ [1,2].forEach(k=>[14,45].forEach(y=>H.forEach(h=>arr(A,[[X(k)+h,y,zm+30],[X(k)+h,y,zm+9]],'#8a5fc0',1.7))));[1].forEach(k=>H.forEach(h=>arr(A,[[X(k)+h,D,zm+22],[X(k)+h,D,66]],'#8a5fc0',1.7)));
+ A.call(A.F('L',30,zo+7),'첫째, 식각 마스크','구멍을 뚫을 자리만 열어 둔 막');A.call(A.F('L',X(1)+30,72),'구멍 산화막','웨이퍼가 아니라 이 막에 뚫음');A.call(A.Q(X(1)+15,14,zm+24),'둘째, 플라스마','위에서 아래로 곧게 파고듦');A.call(A.F('L',X(2)+15,zt+1),'셋째, 식각 정지면','공통 금속층이 드러나면 깎기를 멈춤');A.call(A.F('L',X(2)+45+6.8,58),'경사 측벽','깊이 들어갈수록 조금씩 좁아짐');A.call(A.F('L',X(3)+45-6.1,52),'넷째, 하부 전극','벽과 바닥에 얇고 고르게 입힘');A.call(A.F('L',X(0)+30,48),'산화막 두께','1.8~2.2µm (같은 회사 특허)');});
+
+/* ── 구멍을 뚫는 두 방식 ── 1칸 = 0.33µm 로 두 그림의 배율이 같다 */
+detail('trench',A=>{const W=262,D=70,x1=116,x2=146,H=126,K=3;A.zmin=0;
+ A.strata(0,x1,0,D,[[0,H-8,SI],[H-8,H-7,OXB],[H-7,H-6,TIN],[H-6,H,OXH],[H,H+18,ILD]]);si(A,'L',0,x1,0,H-10,34,61);si(A,'R',0,D,0,H-10,1,62);
+ LF(A,2,x1-2,H-6,H+.6,ZAZ,NS);range(75,i=>{const u=3+i*1.5;LF(A,u,u+.62,H-5.6,H,OXH,NS);});LF(A,2,x1-2,H+.2,H+1.4,TE,NS);[8,45,82].forEach(u=>cu2(A,'L',[u,u+27],[H+5,H+8,H+11,H+14],spread(u+2,u+25,4),1.4));
+ A.strata(x2,W,0,D,[[0,H,SI],[H,H+18,ILD]]);A.zmin=0;si(A,'L',x2,W,0,30,12,63);
+ range(12,i=>{const u=x2+8+i*9.1,b=H-90;LP(A,[[u-3.2,H],[u-3,b+3],[u-2,b+.6],[u,b],[u+2,b+.6],[u+3,b+3],[u+3.2,H]],TIN,TS);LP(A,[[u-2.4,H],[u-2.2,b+3.2],[u,b+1.2],[u+2.2,b+3.2],[u+2.4,H]],ZAZ,NS);LP(A,[[u-1.4,H],[u-1.2,b+4],[u,b+2.6],[u+1.2,b+4],[u+1.4,H]],TE,NS);});
+ range(7,j=>{const v=6+j*9.6,b=H-90;fp(A,'R',[[v-3.2,H],[v-3,b+3],[v,b],[v+3,b+3],[v+3.2,H]],TIN,TS);fp(A,'R',[[v-2.4,H],[v-2.2,b+3.2],[v,b+1.2],[v+2.2,b+3.2],[v+2.4,H]],ZAZ,NS);fp(A,'R',[[v-1.4,H],[v-1.2,b+4],[v,b+2.6],[v+1.2,b+4],[v+1.4,H]],TE,NS);});
+ LF(A,x2+2,W-2,H,H+1.6,TE,NS);[x2+6,x2+43,x2+80].forEach(u=>cu2(A,'L',[u,u+27],[H+5,H+8,H+11,H+14],spread(u+2,u+25,4),1.4));
+ [[0,x1],[x2,W]].forEach(([p,q])=>[14,52].forEach(y=>[.2,.5,.8].forEach(s=>{const x=p+(q-p)*s;A.disk(x,y,H+18.1,9,AL,false,TS);A.disk(x,y,H+18.2,6,'#b9bfc5',false,NS);})));
+ [[8,8],[x2+8,8]].forEach(([u,z])=>{line(A,'L',[[u,z],[u+30,z]],'#fff',1.6);[u,u+30].forEach(a=>line(A,'L',[[a,z-3],[a,z+3]],'#fff',1.2));});
+ A.call(A.F('L',60,H-3),'산화막 구멍','깊이 약 2µm (삼성전기 특허)');A.call(A.F('L',x2+44.4,H-52),'실리콘 홈 (딥 트렌치)','깊이 약 30µm에 용량은 비슷 (삼성전자)');A.call(A.F('L',70,58),'실리콘 바탕','받치기만 하므로 얇게 갈 수 있음');A.call(A.F('L',x2+58,20),'홈 하부 실리콘','홈보다 얇게는 갈 수 없음');A.call(A.F('L',x2+94,H+12.5),'구리 배선','두 방식 모두 그 위에 얹음');A.call(A.F('L',23,8),'눈금','10µm. 두 그림의 배율이 같음');});
+
+/* ── 구멍 하나의 속 ── 가운데 구멍을 반으로 자르고 뒤쪽 절반은 상부 판을 걷어 냈다 */
+detail('hole',A=>{const W=212,D=104,z0=14,z1=118,rt=33,rb=20,t1=5.5,t2=4.5,zf=z1+t1+t2,zp=zf+13,C=[0,106,212],yb=20,ym=54;A.strata(0,W,0,D,[[0,z0,TIN],[z0,z1,OXH]]);
+ fr(A,'R',0,D,z1,z1+t1,TIN,NS);fr(A,'R',0,D,z1+t1,zf,ZAZ,NS);A.trect(0,W,0,ym,zf,'#4a85c4');
+ /* 뒤쪽 구멍: 상부 판을 걷어 낸 윗면 */
+ const ring=(x,y,a)=>{[[rt,TINT],[rt-t1,ZAZ],[rt-t1-t2,TET]].forEach(([r,c],i)=>{const p=range(41,k=>{const g=k/40*2*Math.PI;return[Math.max(0,Math.min(W,x+r*Math.cos(g))),Math.max(0,Math.min(ym,y+r*Math.sin(g)))];});A.top(p,zf+.1+i*.05,c,i?NS:TS);});};
+ C.forEach(x=>ring(x,yb));
+ [[0,ym,D]].forEach(([x0,y0,y1])=>{A.poly([A.Q(0,y0,zf),A.Q(W,y0,zf),A.Q(W,y0,zp),A.Q(0,y0,zp)],shade(TE,.7),NS);A.trect(0,W,y0,y1,zp,TET);});fr(A,'R',ym,D,zf,zp,TE,TS);
+ const cl=(f,p,c,o)=>fp(A,f,p.map(([u,z])=>[Math.max(0,Math.min(W,u)),z]),c,o);
+ LF(A,0,W,z1,z1+t1,TIN,NS);C.forEach(c=>cl('L',[[c-rt,z1+t1],[c-rb,z0],[c+rb,z0],[c+rt,z1+t1]],TIN,NS));LF(A,0,W,z1+t1,zf,ZAZ,NS);C.forEach(c=>cl('L',[[c-rt+t1,zf],[c-rb+t1*.9,z0+t1],[c+rb-t1*.9,z0+t1],[c+rt-t1,zf]],ZAZ,NS));
+ LF(A,0,W,zf,zp,TE,NS);C.forEach(c=>cl('L',[[c-rt+t1+t2,zp-1],[c-rb+(t1+t2)*.9,z0+t1+t2],[c+rb-(t1+t2)*.9,z0+t1+t2],[c+rt-t1-t2,zp-1]],TE,NS));
+ C.forEach(c=>{[[0,'rgba(70,52,16,.5)'],[t1,'rgba(12,38,74,.55)'],[t1+t2,'rgba(20,28,36,.45)']].forEach(([i,k])=>{const p=[[c-rt+i,i?zf:z1],[c-rb+i*.9,z0+i],[c+rb-i*.9,z0+i],[c+rt-i,i?zf:z1]].map(([u,z])=>[Math.max(0,Math.min(W,u)),z]);line(A,'L',p,k,.55);});});
+ LF(A,0,W,zp-.01,zp,TE,TS);crysL(A,'L',[[106-16,z0+16],[106+16,z0+16],[106+21,zp-2],[106-21,zp-2]],7,16,5);
+ [30,106,182].forEach(u=>{const x=u;A.cyl(x,80,zp,zp+20,8,CU);});
+ A.call(A.F('L',106-24,72),'하부 전극','구멍 벽과 바닥을 따라 입힘');A.call(A.F('L',106+17.4,62),'유전막','두 전극을 갈라 놓는 얇은 막');A.call(A.F('L',106,60),'상부 전극','남은 속을 꽉 메운 반대쪽 극');A.call(A.Q(60,76,zp),'상부 판','이웃한 구멍의 상부 전극을 묶음');A.call(A.F('L',150,7),'공통 금속층','하부 전극의 바닥이 닿는 접지 판');A.call(A.F('L',56,62),'구멍 산화막','구멍의 깊이와 모양을 정하는 틀');A.call(A.Q(30,80,zp+20),'구리 비아','상부 판의 전기를 배선으로 올림');});
+/* 금속 속 알갱이의 경계선 */
+function crysL(A,f,q,nx,nz,sd,c='rgba(255,255,255,.3)'){const r=rng(sd),[a,b,d,e]=q,P=(s,t)=>{const x0=a[0]+(e[0]-a[0])*t,x1=b[0]+(d[0]-b[0])*t,z=a[1]+(e[1]-a[1])*t;return[x0+(x1-x0)*s,z];};const G=range(nz+1,j=>range(nx+1,i=>P((i+(i&&i<nx?(r()-.5)*.7:0))/nx,(j+(j&&j<nz?(r()-.5)*.7:0))/nz)));for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){if(i<nx&&j&&j<nz&&r()<.8)line(A,f,[G[j][i],G[j][i+1]],c,.45);if(j<nz&&i&&i<nx&&r()<.8)line(A,f,[G[j][i],G[j+1][i]],c,.45);}}
+
+/* ── 유전막 확대 ── 막을 눕혀 옆에서 본 모습. 두께는 공개되지 않았다 */
+detail('film',A=>{const W=214,D=92,H=112,L=[[0,62,TIN],[62,92,'#6fa3d8'],[92,106,'#dbe8f6'],[106,136,'#6fa3d8'],[136,W,TE]];A.zmin=0;L.forEach(([x0,x1,c])=>A.box(x0,x1,0,D,0,H,c));const r=rng(31);
+ crysL(A,'L',[[0,0],[62,0],[62,H],[0,H]],5,8,3,'rgba(60,44,12,.3)');crysL(A,'L',[[136,0],[W,0],[W,H],[136,H]],6,8,9,'rgba(20,28,36,.28)');fp(A,'R',[[0,0],[D,0],[D,H],[0,H]],TE,NS);crysL(A,'R',[[0,0],[D,0],[D,H],[0,H]],7,8,13,'rgba(20,28,36,.3)');
+ [[62,92],[106,136]].forEach(([a,b],k)=>{crysL(A,'L',[[a,0],[b,0],[b,H],[a,H]],3,11,17+k,'rgba(12,44,88,.42)');});range(70,()=>{const u=93+r()*12,z=2+r()*(H-4),p=A.F('L',u,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:.7,fill:'#8fb0d4'},A.g);});
+ [[62,92],[106,136]].forEach(([a,b],k)=>{const g=rng(50+k);range(26,()=>{const x=a+2+g()*(b-a-4),y=2+g()*(D-4);A.disk(x,y,H+.05,1.7+g()*2.2,shade('#6fa3d8',.92+g()*.24),false,NS);});});tline(A,[[0,D,H],[W,D,H],[W,0,H]],'rgba(255,255,255,.7)',.8);[62,92,106,136].forEach(u=>{line(A,'L',[[u,0],[u,H]],'rgba(20,40,70,.5)',.5);tline(A,[[u,D,H],[u,0,H]],'rgba(20,40,70,.4)',.5);});
+ const sign=(u,z,plus,c)=>{const p=A.F('L',u,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:4.6,fill:'#fff',stroke:c,'stroke-width':1.1},A.g);const s=2.3;A.poly([[p[0]-s,p[1]],[p[0]+s,p[1]],[p[0]-s,p[1]]],'none',{stroke:c,'stroke-width':1.3,'stroke-linecap':'round'});if(plus)A.poly([[p[0],p[1]-s],[p[0],p[1]+s],[p[0],p[1]-s]],'none',{stroke:c,'stroke-width':1.3,'stroke-linecap':'round'});};
+ range(6,i=>{const z=11+i*18;sign(54,z,false,'#2b5f9e');sign(144,z,true,'#d0402a');});range(5,i=>{const z=20+i*18;arrow(A,[[132,z],[67,z]],'#23436b',1.5);});
+ A.call(A.F('L',26,74),'하부 전극','질화티타늄 (같은 회사 특허의 예)');A.call(A.F('L',77,88),'산화지르코늄','전하를 많이 끌어모으는 막');A.call(A.F('L',99,63),'산화알루미늄','새는 전류를 줄이는 가운데 막');A.call(A.F('L',186,60),'상부 전극','전원 쪽 극. 반대 전하가 모임');A.call(A.F('L',54,11),'축적 전하','마주 보는 넓이가 넓을수록 많음');A.call(A.F('L',118,20),'전기장','막이 얇을수록 세짐. 지나치면 절연이 깨짐');});
+
+/* ── 깊은 비아 ── */
+detail('via',A=>{const W=222,D=96,z0=16,z1=78,cv=111,M=[104,118];A.strata(0,W,0,D,[[0,z0,TIN],[z0,z1,OXH],[z1,136,ILD]]);const gl=[14,76],gr=[146,208],CL=[26,45,64],CR=[158,177,196];
+ ['L'].forEach(f=>{wells(A,f,CL,gl,z0,z1,7.6,5,[2,1.7],6);wells(A,f,CR,gr,z0,z1,7.6,5,[2,1.7],6);vias(A,f,CL,87.7,M[0]+.4,3);fr(A,f,8,82,M[0],M[1],CU,TS);fr(A,f,92,W,M[0],M[1],CU,TS);tz(A,f,cv,z0,M[0]+.4,8.2,13,CU);line(A,f,[[cv-8.2,z0],[cv-13,M[0]]],BAR,.9);line(A,f,[[cv+8.2,z0],[cv+13,M[0]]],BAR,.9);line(A,f,[[cv-8.2,z0+.4],[cv+8.2,z0+.4]],BAR,.9);
+  vias(A,f,[20,45,70],M[1]-.3,136,4);vias(A,f,spread(98,W-4,6),M[1]-.3,136,4);});
+ fr(A,'R',0,D,M[0],M[1],CU,TS);vias(A,'R',[16,48,80],M[1]-.3,136,4);
+ A.trect(0,W,0,D,136.05,ILDT);[16,48].forEach(y=>[20,45,70,...spread(98,W-4,6)].forEach(x=>A.disk(x,y,136.1,4.2,CUT1,false,TS)));[20,45,70,...spread(98,W-4,6)].forEach(x=>A.disk(x,D,136.1,4.2,CUT1,true,TS));tline(A,[[87,D,136.2],[87,0,136.2]],'rgba(40,60,75,.35)',.7);
+ arrow(A,[[122,8],[176,8]],'#e0341b',1.9);arrow(A,[[100,8],[46,8]],'#e0341b',1.9);arrow(A,[[cv,98],[cv,24]],'#e0341b',2);arrow(A,[[190,111],[cv+8,111]],'#e0341b',1.9);
+ A.call(A.F('L',cv+6,60),'깊은 비아','구리를 채워 산화막을 꿰뚫음');A.call(A.F('L',cv-5,z0+1),'접촉부','공통 금속층과 바로 이어지는 곳');A.call(A.F('L',206,111),'접지 구리 배선','되돌아온 전류를 비아로 모음');A.call(A.F('L',72,84.8),'상부 판','비아에 닿지 않게 둘레를 비움');A.call(A.F('L',86,70),'절연 틈','닿으면 두 극이 합선됨');A.call(A.F('L',177,46),'구멍','비아를 사이에 두고 갈라 놓음');A.call(A.F('L',26,8),'공통 금속층','전류를 구멍마다 나눠 보냄');});
+
+/* ── 전원이 갈라지는 자리 ── 중앙 틈. 구멍도 상부 판도 없고 네모난 구리 조각만 있다 */
+detail('split',A=>{const W=256,D=96,z=[20,66],zt=132,M=[82,90,102,110],CL=[16,32,48,64],CR=[192,208,224,240];A.strata(0,W,0,D,[[0,10,SI],[10,14,OXB],[14,20,TIN],[20,66,OXH],[66,122,ILD],[122,zt,PAS]]);si(A,'L',0,W,0,10,6,81);
+ wells(A,'L',CL,[6,74],20,66,5.8,3.8,[1.5,1.3],5);wells(A,'L',CR,[182,250],20,66,5.8,3.8,[1.5,1.3],5);
+ [[CL,[4,78]],[CR,[178,252]]].forEach(([C,x])=>{vias(A,'L',C,73.8,M[0]+.3,2.5);cu2(A,'L',x,M,spread(x[0],x[1],5));vias(A,'L',spread(x[0],x[1],5),M[3],114,2.8,'#c3c9ce');});LF(A,4,92,114,122,AL,TS);LF(A,164,252,114,122,AL,TS);
+ [95,111.6,128.2,144.8,161.4].forEach(u=>[[M[0],M[1]],[M[2],M[3]]].forEach(([a,b])=>{if(u<166)LF(A,u-5.4,u+5.4,a,b,'#b98360',TS);}));
+ wells(A,'R',[12,28,44,60,76],[4,86],20,66,5.8,3.8,[1.5,1.3],5);vias(A,'R',[12,28,44,60,76],73.8,M[0]+.3,2.5);cu2(A,'R',[2,D-2],M,spread(2,D-2,6));vias(A,'R',spread(2,D-2,6),M[3],114,2.8,'#c3c9ce');fr(A,'R',2,D-2,114,122,AL,TS);
+ A.trect(0,W,0,D,zt+.05,PAST);[[4,92],[164,252]].forEach(([a,b])=>[[a+2,a+9],[b-9,b-2]].forEach(([p,q])=>A.trect(p,q,0,D,zt+.1,'#bfa798',NS)));const zb=[zt,142,142,156];[[36,12],[220,12],[36,60],[220,60]].forEach(([x,y])=>bump(A,x,y,zb,14));
+ arrow(A,[[100,17],[156,17]],'#e0341b',1.9);arrow(A,[[156,17],[100,17]],'#e0341b',1.9);
+ A.call(A.F('L',70,71.3),'상부 판 (전원 1)','이쪽 무리의 구멍만 묶음');A.call(A.F('L',186,71.3),'상부 판 (전원 3)','옆 전원과 이어지지 않음');A.call(A.F('L',128,44),'중앙 틈','구멍을 뚫지 않고 비워 둔 자리');A.call(A.F('L',128.2,86),'더미 구리','전기를 나르지 않는 네모 조각');A.call(A.F('L',136,17),'공통 금속층','전원이 달라도 접지는 함께 씀');A.call(A.F('L',228,106),'구리 배선','전원마다 따로 단자까지 이어짐');A.call(A.F('L',84,118),'단자판','틈 위까지 조금 넓게 덮음');});
+
+/* ── 구리 두 층 ── 앞 오른쪽은 절연막을 걷어 내 배선을 드러냈다 */
+detail('wiring',A=>{const W=236,D=112,xc=128,yc=52,Z={p:[0,8],m1:[24,38],m2:[62,78],al:[100,112]};A.zmin=0;
+ const F=[[8,56,3],[64,120,4]],rows=[8,30,58,80,102];
+ /* 뒤와 왼쪽: 절연막이 남은 덩어리 */
+ A.box(0,W,0,D,0,8,TE);A.box(0,W,0,yc,8,100,ILD);A.trect(0,W,0,yc,100.05,ILDT);
+ [[10,46],[56,124],[134,170],[180,232]].forEach(([a,b],i)=>{A.box(a,b,4,yc,100,107,i%2?ALG:AL);});
+ /* 앞 오른쪽: 드러난 배선. 뒤에서 앞으로, 아래에서 위로 */
+ [[134,170],[180,232]].forEach(([a,b],k)=>{const n=k?3:2,s=(b-a-12)/(n-1);[62,84,104].forEach(y=>range(n,i=>A.cyl(a+6+i*s,y,8,24,2.8,CU)));});
+ [[134,146],[158,170],[180,192],[200,212],[220,232]].forEach(([a,b])=>A.box(a,b,yc,D,...Z.m1,CU));
+ [58,72,86,100].forEach(y=>[140,164,186,206,226].forEach(x=>A.cyl(x,y,Z.m1[1],Z.m2[0],3.2,CU)));
+ [[134,170],[180,232]].forEach(([a,b])=>{A.box(a,b,yc,86,...Z.m2,CU);[64,78].forEach(y=>range(b-a>40?3:2,i=>A.cyl(a+8+i*(b-a-16)/(b-a>40?2:1),y,Z.m2[1],Z.m2[1]+9,3.4,'#c3c9ce')));});
+ [[134,146],[158,170],[180,192],[200,212],[220,232]].forEach(([a,b])=>{[93,104].forEach(y=>A.cyl((a+b)/2,y,Z.m1[1],Z.m1[1]+15,3.2,CU));});
+ /* 앞 왼쪽: 자른 면 */
+ A.strata(0,xc,yc,D,[[0,8,TE],[8,100,ILD]]);A.zmin=0;const V=(us,z0,z1,w,c)=>vias(A,'L',us,z0,z1,w,c);V([15,41],7.6,24.4,3.4);[[10,22],[34,46]].forEach(([a,b])=>LF(A,a,b,...Z.m1,CU,TS));V([64,90,116],7.6,24.4,3.4);LF(A,58,122,8,13,ILD,NS);V([64,90,116],13,24.4,3.4);[[58,72],[83,97],[108,122]].forEach(([a,b])=>LF(A,a,b,...Z.m1,CU,TS));V([16,40],38,62.4,4);V([65,90,115],38,62.4,4);LF(A,10,46,...Z.m2,CU,TS);LF(A,56,124,...Z.m2,CU,TS);V([18,38],78,100,4.4,'#c3c9ce');V([66,90,114],78,100,4.4,'#b8bec4');
+ [[10,22],[34,46],[58,72],[83,97],[108,122]].forEach(([a,b])=>{line(A,'L',[[a,Z.m1[1]],[a,Z.m1[0]],[b,Z.m1[0]],[b,Z.m1[1]]],BAR,.9);});[[10,46],[56,124]].forEach(([a,b])=>line(A,'L',[[a,Z.m2[1]],[a,Z.m2[0]],[b,Z.m2[0]],[b,Z.m2[1]]],BAR,.9));
+ A.box(10,46,yc,D,100,107,AL);A.box(56,124,yc,D,100,107,ALG);fp(A,'R',[],ILD,NS);
+ arrow(A,[[40,12],[40,58]],'#e0341b',1.9);arrow(A,[[28,74],[28,104]],'#e0341b',1.9);
+ A.call(A.F('L',116,31),'하부 구리 배선','구멍에서 올라온 전류를 모음');A.call(A.F('L',76,70),'상부 구리 배선','단자판만큼 넓게 펴 저항을 낮춤');A.call(A.F('L',90,50),'층간 비아','여러 곳을 이어 전류를 나눔');A.call(A.Q(W,22,72),'층간 절연막','이웃한 구리가 닿지 않게 메움');A.call(A.Q(231,94,8),'상부 판','짧은 비아로 하부 구리 배선과 이어짐');A.call(A.F('L',116,103.5),'단자판','비아 여럿으로 상부 구리 배선과 이어짐');A.call(A.Q(192,D,31),'절연막 제거부','절연막을 빼고 구리만 본 모습');});
+
+/* ── 위에서 본 단자 배치 ── 색은 전원을 나눠 보이려고 입혔다. 자리는 제품 사진에서 쟀다 */
+detail('rail',A=>{const s=.76,W=240,D=197,X=x=>x*s,T=14,RC=['#dcb489','#cfc489','#a9c4a4','#c6b3d3'];A.strata(0,W,0,D,[[0,10,SI],[10,11,TIN],[11,T,ILD]]);si(A,'L',0,W,0,10,14,91);si(A,'R',0,D,0,10,10,92);A.trect(0,W,0,D,T+.05,PAST);tline(A,[[3,3,T+.1],[W-3,3,T+.1],[W-3,D-3,T+.1],[3,D-3,T+.1],[3,3,T+.1]],'#8d7568',.7);
+ A.top([[2,D-17],[17,D-2],[13,D-2],[2,D-13]],T+.1,'#e4c6b3',NS);A.top([[W-17,2],[W-2,17],[W-2,13],[W-13,2]],T+.1,'#e4c6b3',NS);
+ PADS.forEach(({j,g,r:[x0,x1,y0,y1]})=>{const k=g?ALG:RC[(j>2?2:0)+(x0<20?0:1)];A.trect(X(x0),X(x1),X(y0),X(y1),T+.2,k,TS);});
+ const zb=[T+.2,T+4,T+4,T+10];BMP.slice().sort((p,q)=>p[0]+p[1]-q[0]-q[1]).forEach(([x,y])=>{const u=X(x),v=X(y),r=5.4;A.disk(u,v,T+.3,r*1.1,'rgba(40,30,25,.3)',false,NS);A.cyl(u,v,T+.2,T+4,r,CU);lathe(A,u,v,domeP(T+4,T+10,r,5),SOL);});
+ A.call(A.Q(X(41.3),X(27.3-9),T),'전원 1 (주황)','단자 9개. 접지 줄의 양쪽에 놓임');A.call(A.Q(X(273.7),X(27.3-9),T),'전원 2 (노랑)','단자 9개. 전원 1과 줄을 나눠 씀');A.call(A.Q(X(41.3),X(231.2+9),T),'전원 3 (초록)','단자 9개. 중앙 틈의 건너편');A.call(A.Q(X(273.7),X(231.2+9),T),'전원 4 (보라)','단자 9개. 전원 3과 줄을 나눠 씀');A.call(A.Q(X(174.1),X(197.5-15),T),'접지','무리마다 가운데 줄. 모두 18개');A.call(A.Q(X(174),X(231.2+4),T),'전원 분리부','여기서 전원이 나뉨. 색은 구분하려고 입힘');A.call(A.Q(X(107),X(129.2),T),'중앙 틈','두 무리 사이 277µm (사진에서 잼)');A.call(A.Q(W-9.5,8.5,T),'모서리 띠','사진에 보임. 쓰임은 확인 못 함');});
+
+/* ── 번갈아 놓은 단자와 전류의 고리 ── 왼쪽 실리콘 커패시터, 오른쪽 MLCC. 크기의 비는 맞추지 않았다 */
+detail('loop',A=>{const W=300,D=72,x1=156,zt=84;A.zmin=0;A.strata(0,x1,0,D,[[0,20,SI],[20,23,OXB],[23,29,TIN],[29,47,OXH],[47,79,ILD],[79,zt,PAS]]);si(A,'L',0,x1,0,20,9,71);si(A,'R',0,D,0,20,4,72);
+ const G=[[27,0],[78,1],[129,0]],M=[59,64,69,74];G.forEach(([c,g])=>{const C=[-10.5,0,10.5].map(d=>c+d);wells(A,'L',C,[c-15.5,c+15.5],29,47,3.6,2.3,[1.1,.9],3);if(g){[c-21,c+21].forEach(v=>tz(A,'L',v,29,M[0]+.3,2.4,3.6,CU));cu2(A,'L',[c-24.5,c+24.5],M,spread(c-22,c+22,4),2);vias(A,'L',spread(c-22,c+22,4),M[3],76,2,'#b8bec4');LF(A,c-24.5,c+24.5,76,79,ALG,TS);}else{vias(A,'L',C,52,M[0]+.3,1.8);cu2(A,'L',[c-19,c+19],M,spread(c-17,c+17,3),2);vias(A,'L',spread(c-17,c+17,3),M[3],76,2,'#c3c9ce');LF(A,c-19,c+19,76,79,AL,TS);}});
+ A.trect(0,x1,0,D,zt+.05,PAST);const zb=[zt,91,91,102];[20,46].forEach(y=>G.forEach(([c])=>bump(A,c,y,zb,10)));G.forEach(([c])=>{LF(A,c-10,c+10,79,zt,CU,NS);bumpCut(A,c,zb,10,{b:79.2});});
+ /* 전기를 내주는 순간의 전류: 구멍에서 전원 단자로 올라가고, 칩을 돌아 접지 단자와 깊은 비아로 내려온다 */
+ const R='#e0341b';[[27,57,72],[129,99,84]].forEach(([a,v,b])=>{arrow(A,[[a,40],[a,114]],R,2);arrow(A,[[v+(v>a?-2:2),26],[a+(v>a?4:-4),26]],R,1.8);arrow(A,[[b,114],[b,75],[v,68],[v,31]],R,2);});
+ const flux=(u,z,out)=>{const p=A.F('L',u,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:5,fill:'#eaf2fb',stroke:'#2b67a8','stroke-width':1.2},A.g);if(out)el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:1.7,fill:'#2b67a8'},A.g);else[[1,1],[1,-1]].forEach(([a,b])=>A.poly([[p[0]-2.6*a,p[1]-2.6*b],[p[0]+2.6*a,p[1]+2.6*b],[p[0]-2.6*a,p[1]-2.6*b]],'none',{stroke:'#2b67a8','stroke-width':1.2}));};/* 오른손 법칙: 왼쪽 고리는 시계 방향이라 면 안쪽(가위표), 오른쪽 고리와 MLCC 는 반대라 면 바깥쪽(점) */flux(42.5,66.5,false);flux(113.5,66.5,true);
+ /* MLCC: 양 끝에 단자, 전극은 옆으로 길게 눕는다. 왼쪽 단자, 몸통, 오른쪽 단자 순서로 그린다 */
+ const a=182,b=W,CE='#e4dcc8',h=84,end=(p,q,k)=>{A.box(p,q,0,D,0,h+1.5,'#cfd3d8');LF(A,p,q,0,h+1.5,'#c3c8cd',TS);LF(A,k?p:p+3.4,k?q-3.4:q,3.4,h-2,'#b98158',NS);};
+ end(a,a+16,0);A.box(a+16,b-16,0,D,0,h,CE);LF(A,a+16,b-16,0,h,'#ece5d3',TS);end(b-16,b,1);range(12,k=>{const z=6+k*6.3;LF(A,k%2?a+16:a+27,k%2?b-27:b-16,z,z+2.2,'#85878d',NS);});line(A,'L',[[a+16,h],[b-16,h]],'rgba(255,255,255,.7)',.7);
+ arrow(A,[[a+7,h+24],[a+7,h-8]],R,2);arrow(A,[[a+7,h-10],[a+7,43],[b-34,43]],R,2);arrow(A,[[b-34,43],[b-7,43],[b-7,h+24]],R,2);flux(241,64,true);
+ A.call(A.F('L',27,94),'전원 단자','칩으로 전류를 내보내는 쪽');A.call(A.F('L',84,94),'접지 단자','칩을 돌고 온 전류가 들어오는 쪽');A.call(A.F('L',57,44),'작은 전류 고리','실리콘 커패시터의 ESL은 2~3pH 이하 (카탈로그)');A.call(A.F('L',113.5,66.5),'상쇄되는 자기장','점은 나오는 쪽, 가위표는 들어가는 쪽. 반대라서 지워짐');A.call(A.F('L',236,43),'큰 전류 고리','MLCC의 ESL은 60~80pH (같은 카탈로그)');A.call(A.F('L',b-7,62),'MLCC의 단자','양 끝에만 있어 몸통을 가로지름');});
+
+/* ── 단자판과 보호막 ── */
+detail('pad',A=>{const W=216,D=112,z={m2:[12,26],al:[52,68],pa:84},cu=108,ro=44;A.strata(0,W,0,D,[[0,52,ILD],[52,z.pa,PAS]]);
+ LF(A,12,204,...z.m2,CU,TS);line(A,'L',[[12,26],[12,12],[204,12],[204,26]],BAR,.9);vias(A,'L',spread(20,196,7),26,52,5,'#c3c9ce');LF(A,12,204,52,68,AL,TS);line(A,'L',[[12.8,67.2],[203,67.2]],'rgba(255,255,255,.8)',.7);range(16,i=>line(A,'L',[[18+i*12,54],[21+i*12,66]],'rgba(90,100,110,.22)',.5));
+ RF(A,0,D,...z.m2,shade(CU,.86),TS);vias(A,'R',spread(8,D-8,4),26,52,5,shade('#c3c9ce',.9));RF(A,4,D-4,52,68,shade(AL,.88),TS);
+ A.trect(0,W,0,D,z.pa+.05,PAST);
+ /* 뒤쪽: 범프를 세우기 전의 열린 자리 */
+ const hole=(x,y,cut)=>{A.disk(x,y,z.pa+.1,ro*.62+3,'#8a7365',cut,TS);A.disk(x+(cut?0:1.2),y+(cut?0:1.2),z.pa+.2,ro*.62-1,'#dfe3e6',cut,NS);A.disk(x+1.2,y+1.2,z.pa+.25,ro*.62-7,'#e9ecee',cut,NS);};hole(48,34);hole(168,34);
+ /* 앞쪽: 자른 면에서 본 열린 자리와 기둥 */
+ A.disk(cu,D,z.pa+.1,ro+3,'#8a7365',true,TS);LP(A,[[cu-ro-3,z.pa],[cu-ro+4,68],[cu+ro-4,68],[cu+ro+3,z.pa]],'#5e4d43',NS);const T=z.pa+34;lathe(A,cu,D,range(5,i=>[z.pa+i*(T-z.pa)/4,ro-6]),CU,true);A.disk(cu,D,T,ro-6,CUT1,true,TS);
+ LP(A,[[cu-ro+4,68],[cu-ro+1,74],[cu-ro+6,74],[cu-ro+6,T],[cu+ro-6,T],[cu+ro-6,74],[cu+ro-1,74],[cu+ro-4,68]],CU,TS);LP(A,[[cu-ro+4,68],[cu+ro-4,68],[cu+ro-3.2,70.6],[cu-ro+3.2,70.6]],'#6d757d',NS);crysL(A,'L',[[cu-ro+6,71],[cu+ro-6,71],[cu+ro-6,T],[cu-ro+6,T]],7,5,33,'rgba(255,235,215,.2)');
+ LP(A,[[0,68],[cu-ro+4,68],[cu-ro-3,z.pa],[0,z.pa]],shade(PAS,.94),NS);LP(A,[[W,68],[cu+ro-4,68],[cu+ro+3,z.pa],[W,z.pa]],shade(PAS,.94),NS);line(A,'L',[[cu-ro+4,68],[cu-ro-3,z.pa],[0,z.pa]],'rgba(60,44,36,.5)',.5);line(A,'L',[[cu+ro-4,68],[cu+ro+3,z.pa],[W,z.pa]],'rgba(60,44,36,.5)',.5);
+ const dim=z.pa+44;line(A,'L',[[cu-ro+2,dim],[cu+ro-2,dim]],INK2,.8);[cu-ro+2,cu+ro-2].forEach(u=>line(A,'L',[[u,dim-3],[u,dim+3]],INK2,.8));
+ A.call(A.F('L',30,60),'알루미늄 단자판','범프 여럿이 함께 앉는 넓은 판');A.call(A.F('L',188,77),'보호막','습기와 긁힘을 막는 겉막');A.call(A.F('L',cu-14,dim),'개구부','지름 60µm (제품 규격)');A.call(A.F('L',cu+10,69.3),'범프 하부 금속 (UBM)','기둥이 잘 붙게 하는 얇은 막 (특허)');A.call(A.F('L',cu+18,98),'구리 기둥','보호막의 개구부에 세움');A.call(A.F('L',spread(20,196,7)[6],38),'비아','상부 구리 배선에서 올라옴');A.call(A.F('L',150,19),'상부 구리 배선','단자판과 같은 넓이로 받침');});
+
+/* ── 범프 하나 ── */
+detail('bump',A=>{const W=206,D=104,z=[26,60,67,108],r=40,c=104;A.strata(0,W,0,D,[[0,10,ILD],[10,18,AL],[18,z[0],PAS]]);A.trect(0,W,0,D,z[0]+.05,PAST);
+ const full=(x,y,q)=>{A.disk(x,y,z[0]+.1,q*1.1,'rgba(40,30,25,.28)',false,NS);A.cyl(x,y,z[0],z[1],q,CU);A.cyl(x,y,z[1],z[2],q,NIK);lathe(A,x,y,domeP(z[2],z[3],q,20),SOL,false,{ns:1});};full(c,6,r*.92);
+ lathe(A,c,D,range(6,i=>[z[0]+i*(z[1]-z[0])/5,r]),CU,true);lathe(A,c,D,domeP(z[2],z[3],r,20),SOL,true,{ns:1});LP(A,[[c-r-4,z[0]],[c-r+3,18],[c+r-3,18],[c+r+4,z[0]]],'#5e4d43',NS);
+ LP(A,[[c-r+3,18],[c+r-3,18],[c+r,24],[c+r,z[1]],[c-r,z[1]],[c-r,24]],CU,TS);LP(A,[[c-r+3,18],[c+r-3,18],[c+r-2,20.4],[c-r+2,20.4]],'#6d757d',NS);crysL(A,'L',[[c-r,21],[c+r,21],[c+r,z[1]],[c-r,z[1]]],9,5,21,'rgba(255,235,215,.2)');LF(A,c-r,c+r,z[1],z[2],NIK,TS);
+ const cap=range(25,i=>{const a=Math.PI-i/24*Math.PI;return[c+r*Math.cos(a),z[2]+(z[3]-z[2])*Math.sin(a)];});LP(A,cap,'#e2e5e8',TS);const g=rng(77);range(46,()=>{const a=g()*Math.PI,q=Math.sqrt(g())*.9,u=c+r*q*Math.cos(a),v=z[2]+2+(z[3]-z[2]-3)*q*Math.sin(a),p=A.F('L',u,v);el('ellipse',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),rx:(1+g()*1.6).toFixed(1),ry:(.6+g()*.8).toFixed(1),fill:'#aab1b8','fill-opacity':.75},A.g);});
+ line(A,'L',cap.slice(3,12).map(([u,v])=>[c+(u-c)*.93,z[2]+(v-z[2])*.93]),'rgba(255,255,255,.85)',1.1);
+ LP(A,[[0,18],[c-r+3,18],[c-r-4,z[0]],[0,z[0]]],shade(PAS,.94),NS);LP(A,[[W,18],[c+r-3,18],[c+r+4,z[0]],[W,z[0]]],shade(PAS,.94),NS);line(A,'L',[[0,17.4],[W,17.4]],'rgba(255,255,255,.7)',.6);[[c-r+3,c-r-4,0],[c+r-3,c+r+4,W]].forEach(([p,q,e])=>line(A,'L',[[p,18],[q,z[0]],[e,z[0]]],'rgba(60,44,36,.5)',.5));
+ const ux=c+r+14;line(A,'L',[[ux,z[0]],[ux,z[1]]],INK2,.8);[z[0],z[1]].forEach(v=>line(A,'L',[[ux-3,v],[ux+3,v]],INK2,.8));line(A,'L',[[c-r,z[1]+58],[c+r,z[1]+58]],INK2,.8);[c-r,c+r].forEach(u=>line(A,'L',[[u,z[1]+55],[u,z[1]+61]],INK2,.8));
+ A.call(A.F('L',c-14,44),'구리 기둥','굳은 채로 남아 높이를 지킴');A.call(A.F('L',c+22,63.5),'니켈 접합층','구리와 땜납이 섞이지 않게 막음');A.call(A.F('L',c-8,88),'땜납','주석·은 합금 (같은 회사 특허의 예)');A.call(A.F('L',c+16,19.2),'범프 하부 금속 (UBM)','단자판과 기둥을 붙드는 막');A.call(A.F('L',24,22),'보호막','기둥이 설 자리만 열려 있음');A.call(A.F('L',ux,50),'높이','10µm (회사 규격)');A.call(A.F('L',c+26,z[1]+58),'지름','45µm부터 (회사 규격)');A.call(A.F('L',182,14),'단자판','알루미늄. 기둥을 아래에서 받침');});
+
+/* ── 붙인 뒤의 땜납 ── */
+detail('joint',A=>{const W=226,D=92,y0=0,zc=[0,16,22,30],zg=[30,86],C=[58,168],r=27,UF='#d9c9a4';A.strata(0,W,0,D,[[0,22,ILD],[22,30,PAS],[30,86,UF],[86,94,'#dfe5e9'],[94,134,IPO]]);
+ const g=rng(8);[['L',W],['R',D]].forEach(([f,w])=>range(f==='L'?150:60,()=>{const u=3+g()*(w-6),z=33+g()*50;const p=A.F(f,u,z);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:(.8+g()*1.5).toFixed(1),fill:f==='L'?'#f4ecd8':'#cfc09c',stroke:'rgba(90,70,30,.3)','stroke-width':.25},A.g);}));
+ RF(A,8,D-8,16,22,shade(AL,.86),TS);C.forEach(c=>{vias(A,'L',[c-26,c-9,c+9,c+26],0,16,4,'#c3c9ce');LF(A,c-44,c+44,16,22,AL,TS);LP(A,[[c-r-3,30],[c-r+3,22],[c+r-3,22],[c+r+3,30]],'#5e4d43',NS);LP(A,[[c-r+3,22],[c+r-3,22],[c+r,27],[c+r,50],[c-r,50],[c-r,27]],CU,TS);LP(A,[[c-r+3,22],[c+r-3,22],[c+r-2,24],[c-r+2,24]],'#6d757d',NS);LF(A,c-r,c+r,50,54,NIK,TS);
+  LP(A,[[c-r,54],[c+r,54],[c+r+4,61],[c+r+5,67],[c+r+4,73],[c+r,79],[c-r,79],[c-r-4,73],[c-r-5,67],[c-r-4,61]],'#dfe2e6',TS);range(16,()=>{const u=c-r+4+g()*(2*r-8),z=57+g()*19,p=A.F('L',u,z);el('ellipse',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),rx:(1+g()*1.8).toFixed(1),ry:(.6+g()).toFixed(1),fill:'#aab1b8','fill-opacity':.7},A.g);});line(A,'L',[[c-r-2,72],[c-r-3,66],[c-r-2,61]],'rgba(255,255,255,.9)',1.2);
+  LF(A,c-r,c+r,79,87,CU,TS);LF(A,c-6,c+6,87,134,CU,TS);LF(A,c-7.6,c-6,94,134,'#dfe5e9',NS);LF(A,c+6,c+7.6,94,134,'#dfe5e9',NS);LF(A,c-34,c+34,89,92,CU,TS);crysL(A,'L',[[c-r,28],[c+r,28],[c+r,50],[c-r,50]],7,3,c,'rgba(255,235,215,.2)');});
+ LF(A,C[0]+34,C[1]-34,89,92,CU,NS);{const v=46;RPf(A,[[v-r,30],[v+r,30],[v+r,50],[v-r,50]],shade(CU,.84),TS);RF(A,v-r,v+r,50,54,shade(NIK,.86),TS);RPf(A,[[v-r,54],[v+r,54],[v+r+5,67],[v+r,79],[v-r,79],[v-r-5,67]],'#c3c8cd',TS);RF(A,v-r,v+r,79,87,shade(CU,.84),TS);RF(A,v-6,v+6,87,134,shade(CU,.84),TS);RF(A,4,D-4,89,92,shade(CU,.84),TS);}
+ A.trect(0,W,0,D,134.05,IPT);grid(12,W-6,18,12,D-6,18).forEach(([x,y])=>{A.disk(x,y,134.1,4,'#7c8591',false,NS);A.disk(x,y,134.15,2.8,'#d9b08e',false,NS);});
+ arrow(A,[[C[0],40],[C[0],128]],'#e0341b',2);
+ A.call(A.F('L',C[1]-12,83),'인터포저 패드','인터포저 바닥의 구리 자리');A.call(A.F('L',C[1]+4,68),'접합된 땜납','한 번 녹았다 굳어 둘을 붙듦');A.call(A.F('L',C[1]+16,40),'구리 기둥','녹지 않아 둘 사이를 벌려 둠');A.call(A.F('L',113,58),'언더필','틈을 메워 땜납이 갈라지지 않게 함');A.call(A.F('L',113,8),'실리콘 커패시터','단자가 위를 보고 매달림');A.call(A.F('L',C[1]+2,114),'실리콘 관통 전극 (TSV)','인터포저를 꿰뚫어 칩까지 이어짐');A.call(A.F('L',24,112),'인터포저','칩들을 받치는 얇은 실리콘 판');});
+
+/* ── 패키지 속 놓이는 자리 셋 ── 회사 카탈로그의 그림을 따랐다. 크기의 비는 맞추지 않았다 */
+detail('place',A=>{const W=310,D=104,SB='#4f8a6d',SB2='#6fa287',ip=[24,286],zi=[70,84];A.zmin=-12;
+ [18,44,70].forEach(y=>A.ball(W-8,y,-6,8.4,SOL));range(12,i=>A.ball(13.8+i*26.2,D-8,-6,8.4,SOL));
+ A.box(0,W,0,D,2,48,SB);LF(A,0,W,16,34,'#c9b98f',NS);RF(A,0,D,16,34,shade('#c9b98f',.86),NS);[5,10,38,43].forEach((z,k)=>{range(20,i=>LF(A,6+i*15.2+(k%2)*4,14+i*15.2+(k%2)*4,z,z+1.6,CU,NS));range(7,i=>RF(A,4+i*14.6,12+i*14.6,z,z+1.6,shade(CU,.86),NS));});range(13,i=>{const u=16+i*24;if(u<196||u>256)LF(A,u-1.6,u+1.6,14,36,CU,NS);});
+ /* 기판에 묻은 것 */
+ LF(A,198,254,11,40,'#e9e3d2',TS);LF(A,202,250,13,36,SI,TS);LF(A,202,250,33.4,36,OXH,NS);range(14,i=>LF(A,204.4+i*3.4,205.6+i*3.4,33.4,36,ZAZ,NS));LF(A,202,250,36,37.4,CU,NS);[208,220,232,244].forEach(u=>LF(A,u-2,u+2,37,46,CU,NS));
+ A.trect(0,W,0,D,48.05,SB2);
+ /* 칩을 인터포저에 붙인 돌기와 바닥에 붙이는 형 */
+ const cb=range(11,i=>36+i*23.8),lsc=[118,192];[20,60].forEach(y=>cb.forEach(x=>{if(x<lsc[0]-8||x>lsc[1]+8)A.ball(x,y,59,10.6,SOL);}));cb.forEach(x=>{if(x<lsc[0]-8||x>lsc[1]+8)A.ball(x,96,59,10.6,SOL);});
+ A.box(lsc[0],lsc[1],58,100,53,62,SI);const F=(u,z)=>A.Q(u,100,z),q4=(a,b,c,d,k)=>A.poly([F(a,c),F(b,c),F(b,d),F(a,d)],k,NS);q4(lsc[0],lsc[1],59.6,62,OXH);range(21,i=>q4(lsc[0]+2+i*3.5,lsc[0]+3.3+i*3.5,59.8,62,ZAZ));q4(lsc[0],lsc[1],62,63.6,PAS);range(6,i=>{const u=lsc[0]+7+i*12;q4(u-3,u+3,63.6,66.4,CU);q4(u-3,u+3,66.4,70,'#dfe2e6');});
+ A.box(ip[0],ip[1],4,D-2,...zi,IPO);{const G=(u,z)=>A.Q(u,D-2,z),r4=(a,b,c,d,k)=>A.poly([G(a,c),G(b,c),G(b,d),G(a,d)],k,NS);r4(ip[0],ip[1],80.6,84,'#dfe5e9');r4(ip[0],ip[1],70,71.8,'#dfe5e9');range(26,i=>r4(29+i*10,30.8+i*10,70.4,83,CU));range(16,i=>r4(28+i*16,40+i*16,81.6,82.7,CU));}
+ /* 위의 칩들 */
+ const mb=(a,b)=>range(Math.floor((b-a-4)/6),i=>{const p=A.Q(a+5+i*6,D-10,86);el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:2,fill:'#c6b08c'},A.g);});
+ const chip=(a,b,y1,z1,c)=>{A.box(a,b,14,y1,88,z1,c);};
+ chip(34,80,D-10,112,SI);{const G=(u,z)=>A.Q(u,D-10,z),r4=(a,b,c,d,k)=>A.poly([G(a,c),G(b,c),G(b,d),G(a,d)],k,NS);r4(34,80,88,91,OXH);range(13,i=>r4(36+i*3.4,37.2+i*3.4,88.2,91,ZAZ));mb(34,80);chip(92,206,D-10,116,'#a9b0bd');r4(92,206,88,92,'#7d8592');range(18,i=>r4(95+i*6.2,98+i*6.2,89,90.4,CU));mb(92,206);A.trect(98,200,20,D-16,116.1,'#b9c0cb',NS);
+  chip(218,276,D-10,124,'#6f7681');range(8,i=>r4(218,276,92+i*4,93+i*4,'#c9ced6'));range(6,i=>r4(226+i*8.6,227.4+i*8.6,90,122,CU));mb(218,276);}
+ arrow(A,[[155,66],[155,92]],'#e0341b',2);
+ A.call(A.Q(138,100,56),'하부 부착형 (랜드사이드)','기준 제품. 인터포저 바닥에 매달림');A.call(A.Q(60,54,112),'칩 측면 배치형 (다이사이드)','AI 칩 옆. 전원 198개짜리도 있음');A.call(A.F('L',226,24),'기판 내장형 (임베디드)','두께 750µm. 기판 속에 통째로 넣음');A.call(A.Q(150,50,116),'AI 칩','전류를 순간순간 크게 바꿈');A.call(A.Q(248,54,124),'HBM','칩 옆에 놓는 고대역폭메모리');A.call(A.Q(272,D-2,76),'인터포저','칩과 메모리를 잇는 실리콘 판');A.call(A.F('L',92,25),'패키지 기판','칩의 배선을 보드 간격으로 넓힘');});
+
+/* ── 인터포저 밑의 틈 ── */
+detail('gap',A=>{const W=312,D=84,zs=22,zi=[90,126],bx=[36,276],c0=88,c1=224,SB='#4f8a6d';A.zmin=0;A.box(0,W,0,D,0,zs,SB);LF(A,0,W,4,6,CU,NS);LF(A,0,W,11,13,CU,NS);range(15,i=>LF(A,8+i*21,11+i*21,6,11,CU,NS));RF(A,0,D,4,6,shade(CU,.86),NS);RF(A,0,D,11,13,shade(CU,.86),NS);A.trect(0,W,0,D,zs+.05,'#6fa287');
+ const c4=(x,y)=>{A.disk(x,y,zs+.1,18,CU,false,TS);lathe(A,x,y,range(34,i=>{const t=i/33,z=zs+1+(zi[0]-zs-1)*t;return[z,17+9.5*Math.sqrt(Math.sin(Math.PI*(.04+.92*t)))];}),SOL,false,{a:.66,b:.5,ns:1});},xf=(x,y0,y1,z0,z1,c,o)=>A.poly([A.Q(x,y0,z0),A.Q(x,y1,z0),A.Q(x,y1,z1),A.Q(x,y0,z1)],c,o||NS);c4(bx[0],6);c4(bx[0],62);
+ /* 커패시터: 단자가 위를 본다 */
+ const zb=34,zt=74;A.box(c0,c1,6,D,zb,zt,SI);si(A,'L',c0,c1,zb,zt-12,18,88);[[62,63.4,OXB],[63.4,65,TIN],[65,69.4,OXH],[70,72.4,ILD],[72.4,zt,PAS]].forEach(([p,q,c])=>{LF(A,c0,c1,p,q,c,NS);xf(c1,6,D,p,q,shade(c,.82));});wells(A,'L',spread(c0+3,c1-3,38),[c0+3,c1-3],65,68.6,1.2,.8,[.3,.3],.9,{n:0});range(9,i=>LF(A,c0+4+i*14.7,c0+14.4+i*14.7,70.5,72.2,CU,NS));A.trect(c0,c1,6,D,zt+.05,PAST);
+ const xs=spread(c0+2,c1-2,9);[24,52].forEach(y=>xs.forEach(x=>{A.cyl(x,y,zt,zt+7,5.4,CU);A.cyl(x,y,zt+7,zi[0],5.4,SOL);}));xs.forEach(x=>{LF(A,x-5.4,x+5.4,zt,zt+7,CU,TS);LF(A,x-5.8,x+5.8,zt+7,zi[0]-2,'#dfe2e6',TS);LF(A,x-5.4,x+5.4,zi[0]-2,zi[0],CU,NS);});c4(bx[1],6);c4(bx[1],62);
+ A.box(0,W,0,D,...zi,IPO);[[zi[0],zi[0]+5],[zi[1]-6,zi[1]]].forEach(([p,q])=>{LF(A,0,W,p,q,'#dfe5e9',NS);RF(A,0,D,p,q,shade('#dfe5e9',.86),NS);});xs.forEach(x=>LF(A,x-1.8,x+1.8,zi[0]+1,zi[1]-2,CU,TS));bx.forEach(x=>[-9,0,9].forEach(d=>LF(A,x+d-1.8,x+d+1.8,zi[0]+1,zi[1]-2,CU,TS)));LF(A,c0+4,c1-4,zi[0]+2,zi[0]+3.6,CU,NS);bx.forEach(x=>LF(A,x-16,x+16,zi[0]+2,zi[0]+3.6,CU,NS));LF(A,6,W-6,zi[1]-4,zi[1]-2.4,CU,NS);A.trect(0,W,0,D,zi[1]+.05,IPT);grid(10,W-5,13,8,D-5,13).forEach(([x,y])=>{A.disk(x,y,zi[1]+.1,3.4,'#7c8591',false,NS);A.disk(x,y,zi[1]+.15,2.3,'#d9b08e',false,NS);});
+ line(A,'L',[[c1+7,zb],[c1+7,zi[0]]],INK2,.8);[zb,zi[0]].forEach(z=>line(A,'L',[[c1+4,z],[c1+10,z]],INK2,.8));[xs[2],xs[6]].forEach(x=>arrow(A,[[x,78],[x,zi[1]+4]],'#e0341b',2));
+ A.call(A.Q(36,84,56),'C4 범프','인터포저를 기판에 붙이는 큰 돌기');A.call(A.F('L',156,48),'실리콘 커패시터','C4 범프 사이의 빈자리에 들어감');A.call(A.F('L',c1+7,42),'높이','단자까지 합쳐 100µm 미만 (보도)');A.call(A.F('L',150,28),'잔여 틈','기판에 닿지 않게 비워 둠');A.call(A.F('L',xs[7],84),'땜납 단자','인터포저 바닥에 바로 붙음');A.call(A.F('L',250,110),'인터포저','AI 칩으로 곧장 올라가는 길');A.call(A.F('L',170,8.5),'패키지 기판','전원 모듈의 전기가 들어오는 쪽');});
+};
+</script>
+<script src="assets/diagram.js"></script>
+<!-- explorer --><script src="assets/explorer/sicap.js"></script><script src="assets/explorer/explorer.js"></script><script>if(!window.__ic)document.getElementById("xcss").remove()</script><!-- /explorer -->
+</body></html>

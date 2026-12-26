@@ -1,0 +1,547 @@
+---
+layout: none
+permalink: /ai-socket.html
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 칩 테스트 소켓 분해 구조도 · AI 공급망 · WhatsMadeOf</title>
+<meta name="claude:search" content="패키징까지 끝난 AI 칩을 납땜 없이 검사 보드에 잇는 테스트 소켓의 속 구조. 검사 보드와 후면 받침판, 핀을 가두는 고정판, 스프링이 든 포고핀 9,797개, 정렬 프레임과 외부 프레임, 캠 뚜껑과 수랭 블록까지 9개 층과 단면 상세도">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/diagram.css">
+<!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer-kit.css"><!-- /explorer -->
+</head>
+<body>
+<!-- data/pages/socket 에서 만든 페이지입니다. 직접 고치지 말고 node scripts/page/build.mjs socket 를 돌립니다 -->
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#ai" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#ai" style="color:var(--ink2);text-decoration:none">AI 공급망</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">후공정 · 검사</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">AI 칩 테스트 소켓 분해 구조도</b>
+    </div>
+    <div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 포고핀)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <!-- memory navigation --><nav aria-label="디램 탐색" style="display:flex;flex-wrap:wrap;gap:10px;padding:10px 16px;border-bottom:1px solid var(--bd);font-size:12px"><span style="color:var(--ink2)">디램 공정에서 보기</span><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#structure/ddr-3">구조도</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#ddr-3">공정도</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#supply/ddr-3">공급망</a><a style="color:var(--ink);text-decoration:underline;text-underline-offset:3px" href="memory-process.html#trade/ddr-3">무역 흐름</a></nav><!-- end memory navigation -->
+    <ul class="tree" id="tree"></ul>
+  </aside>
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">TS-9797 · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="0 220 620 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="AI 칩 테스트 소켓 층별 분해 등각 투영 그림">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>TS-9797</span><span>VIEW</span><span id="shV">등각 · 분해</span><span>SCALE</span><span id="shS">1칸 = 0.5mm · 두께 과장</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품의 단면 상세도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">AI 칩 테스트 소켓 (리노공업 9,797핀)</b><span id="ts">마우스를 올리면 이름이 뜹니다. 누르면 그 층이, 한 번 더 누르면 단면 상세도가 열립니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid var(--sel);border-radius:8px;background:var(--selbg)">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>AI 칩 테스트 소켓</b><span class="k">프레임 · 9개 층</span></div><!-- understand --><div class="sec" id="und"><div class="st">이것만 이해하면 됩니다</div><ol class="why" style="color:var(--ink)"><li style="margin:0 0 6px">테스트 소켓은 패키징까지 끝난 칩을 납땜하지 않고 검사 보드에 잠깐 잇는 부품입니다. <b>왜 딱딱한 핀이 아니라 스프링 핀을 쓸까요?</b> 9천 핀급 칩은 약 0.24mm 휩니다(세미퀄). 핀마다 눌리는 깊이가 달라야 칩 밑의 솔더볼 9,797개에 모두 닿습니다.<br><span style="color:var(--ink2)">칩이 휘는 양과 핀이 눌리는 깊이: 9천 핀급 칩의 휨 (세미퀄 발표) 약 0.24mm, 핀이 눌리는 깊이 (스미스 제품) 0.85mm</span></li><li style="margin:0 0 6px">검사할 때는 칩 하나를 약 300kg으로 누릅니다(계산). <b>왜 그렇게 세게 누를까요?</b> 핀 하나는 31g이면 되지만(아이언우드 제품), 9,797개가 모이면 그만큼이 되기 때문입니다. 힘이 모자라면 핀 몇 개가 떠서 멀쩡한 칩도 불량으로 나옵니다. 보드가 휘지 않게 뒤에서도 금속판이 받칩니다.<br><span style="color:var(--ink2)">칩을 누르는 힘: 약 7,300접점 소켓 (암페어 발표) 200kg 이상, 9,797핀 소켓 (31g으로 계산) 약 300kg</span></li><li style="margin:0 0 6px">빠른 신호를 재는 소켓은 신호 핀을 금속 블록의 구멍 한가운데에 띄워 세웁니다(리노공업 특허). 이 제품도 그런지는 회사가 밝히지 않아, 그림은 특허를 따랐습니다. <b>왜 금속 속에 띄울까요?</b> 핀 사이가 1mm뿐이라 빠른 신호가 옆 핀으로 샙니다. 둘레의 금속을 접지로 만들면 새는 신호가 거기서 막힙니다. 안테나선(동축케이블)과 같은 구조입니다.</li><li style="margin:0 0 6px">바꿔 보면: 포고핀 대신 고무 속에 금속 알갱이를 세로로 세운 러버 소켓을 쓰면 신호가 지나는 길이 짧아져 빠른 신호가 덜 흐려집니다. 대신 눌리는 깊이가 0.3~0.4mm로 얕아져, 칩이 크게 휠수록 따라가기 어렵습니다. <b>왜 고무는 얕게 눌릴까요?</b> 두께 0.3~1.4mm의 얇은 판이라 눌릴 자리가 적기 때문입니다. 큰 칩용은 고무를 두껍게 만들어 더 깊이 눌리게 하지만, 그만큼 신호 길이는 다시 길어집니다. 이렇게 만든 러버 소켓은 이미 서버 CPU와 AI 칩 검사에 쓰입니다(ISC, 암페어).<br><span style="color:var(--ink2)">신호가 지나는 길이: 포고핀 (스미스 제품) 4.90mm, 러버 소켓 (리노공업 제품) 0.3~1.4mm</span><br><span style="color:var(--ink2)">눌리는 깊이: 포고핀 (스미스 제품) 0.85mm, 러버 소켓 (암페어 발표) 0.3~0.4mm</span></li></ol><div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--selbg)"><p style="margin:0"><b>확인 질문</b><br>칩의 핀 수가 두 배가 되면 소켓만 바꾸면 될까요?</p><details><summary style="cursor:pointer;color:var(--sel)">답 보기</summary><p style="margin:0">아닙니다. 핀 하나를 누르는 힘이 같다면 모두 누르는 힘도 두 배가 됩니다. 뚜껑, 검사 보드, 후면 받침판을 함께 바꿔야 합니다. 칩이 커지면 더 휘므로 핀이 눌리는 깊이도 늘려야 합니다.</p></details></div></div><!-- /understand --><!-- AI links --><div class="sec"><div class="st">AI 공급망 · 함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-cpu.html">칩렛 서버 CPU ↗</a></div>
+<!-- /AI links -->
+      <div class="sec"><div class="st">함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="semiconductor-cowos.html">검사받는 AI 칩 패키지 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-probe.html">웨이퍼 상태에서 검사하는 프로브 카드 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-switch-asic.html">네트워크 칩 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-substrate.html">칩을 받치는 패키지 기판 ↗</a></div>
+      <div class="sec"><div class="st">핵심 수치 (기준 모델: 리노공업 대형 칩용 소켓, 네트워크 칩용 1.00mm 간격)</div><div class="props"><div class="pf w"><span>핀</span><b>9,797개 (가로 99 × 세로 99, 네 모서리 뺌)</b></div><div class="pf"><span>핀 간격</span><b>1.00 mm</b></div><div class="pf"><span>검사하는 칩</span><b>100 × 100 mm</b></div><div class="pf"><span>소켓 크기 (사진에서 잼)</span><b>약 150 × 128 mm</b></div><div class="pf"><span>신호 속도 (컴퓨터 해석값)</span><b>112 · 224 Gbps</b></div><div class="pf w"><span>냉각 뚜껑 (같은 회사의 다른 제품)</span><b>물 700W, 공기 400W · 500W</b></div><div class="pf"><span>리노공업의 소켓 전체 생산 (2026년 1~9월)</span><b>162,851개</b></div><div class="pf"><span>리노공업의 소켓 전체 수출 (2026년 1~9월)</span><b>2,092억원</b></div><div class="pf w"><span>리노공업 전체 수출 (2026년 1~9월)</span><b>2,724억원, 매출의 83.6%</b></div><div class="pf w"><span>1만 핀급 소켓 하나의 값 (암페어 발표, 2025년)</span><b>12,000달러 초과</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">패키징까지 끝난 AI 칩을 납땜하지 않고 검사 보드에 잠깐 이어, 제대로 작동하는지 가려내는 부품입니다.</p><ol class="why"><li>칩은 서버에 붙이기 전에 전기를 넣어 검사합니다. 왜 소켓이 필요한가? 납땜하면 다시 떼기 어렵습니다. 소켓은 누르면 이어지고, 힘을 빼면 떨어집니다.</li><li>칩 밑의 땜납 구슬(솔더볼) 9,797개마다 스프링이 든 핀을 하나씩 세웁니다. 왜 스프링인가? 9천 핀급 칩은 가운데와 가장자리의 높이가 0.2mm 넘게 벌어집니다(세미퀄). 핀마다 다른 깊이로 눌려야 모두 닿습니다.</li><li>보드 뒤에도 금속판을 댑니다. 왜 필요한가? 핀 하나에 31g(아이언우드 제품)이면 모두 약 300kg입니다. 그 힘에 보드가 휘면 핀이 칩에서 떨어집니다.</li><li>빠른 신호를 보내는 핀은 금속 구멍 한가운데에 띄웁니다(리노공업 특허. 이 제품의 속은 비공개). 왜 띄우나? 핀 사이가 1mm뿐이라 신호가 옆으로 샙니다. 둘레의 금속을 접지로 만들어 막되, 핀이 그 금속에 닿으면 합선되기 때문입니다.</li></ol></div>
+      <div class="sec"><div class="st">수출과 AI 수요</div><p class="easy">리노공업은 2026년 1~9월에 테스트 소켓 <b>2,092억원</b>어치를 수출했습니다(분기보고서). 7월 23일부터 두 달 이어진 파업으로 3분기 매출은 1년 전보다 14.6% 줄었습니다. 노사는 11월 19일 첫 단체협약을 맺었습니다.</p><p class="easy">2025년 7월부터 2026년 6월까지 <b>ISC</b>는 1억 2,805만 달러, <b>티에스이</b>는 2억 369만 달러를 수출했습니다. 티에스이 금액에는 웨이퍼를 검사하는 프로브 카드와 검사 보드도 들어 있습니다.</p><p class="easy">AI 몫은 회사마다 다릅니다. ISC는 2026년 3분기 매출의 87%인 <b>626억원</b>이 AI용이라고 밝혔습니다(2026년 10월). 리노공업은 매출의 60% 이상이 스마트폰용 칩에서 나온다는 추정이 있습니다(메리츠증권, 2026년 5월). 시장조사회사 욜그룹은 AI 칩이 검사용 소켓 시장의 절반을 넘는다고 봤습니다(2026년 3월).</p><p class="easy">테스트 소켓만 따로 센 관세청 통계는 없습니다. 같은 품목 번호에 일반 커넥터가 함께 들어갑니다.</p></div>
+      <div class="sec"><div class="st">누가 만드나</div><p class="easy" style="margin:0">한국에서는 <b>리노공업</b>이 포고핀과 소켓을, <b>ISC</b>가 고무로 만든 러버 소켓을, <b>티에스이</b>가 소켓과 검사 보드를 만듭니다. 해외에는 <b>윈웨이</b>(대만), <b>스미스 인터커넥트</b>(몰렉스 계열), <b>야마이치</b>와 <b>요코오</b>(일본)가 있습니다. 2025년 세계 점유율은 리노공업 약 12%, ISC 약 10%로 보도됐습니다(업계 추정, 2026년 4월 기사).</p></div>
+      <div class="sec"><div class="st">왜 이 모델인가</div><p class="easy" style="margin:0">한국의 수출 회사가 지금 파는 대형 칩용 제품입니다. 정면 사진이 선명해 핀 수와 간격, 칩 크기, 볼트 자리를 직접 셀 수 있습니다. 사진 파일 이름에 적힌 9,797이 사진에서 센 99 × 99 − 4와 맞습니다.</p></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links"><li><span>제품 페이지와 사진</span><a href="https://leeno.com/products/large-device-test-socket/" target="_blank" rel="noopener">리노공업: Large Device Test Socket (핀 수, 간격, 치수를 잰 사진)</a></li><li><span>제품 페이지와 사진</span><a href="https://leeno.com/products/high-power-cooling-lid/" target="_blank" rel="noopener">리노공업: High Power Cooling Lid (수랭 뚜껑)</a></li><li><span>제품 페이지</span><a href="https://leeno.com/products/spring-contact-probe/" target="_blank" rel="noopener">리노공업: 스프링 핀의 모양과 길이</a></li><li><span>제품 페이지</span><a href="https://leeno.com/products/elastomer-socket/" target="_blank" rel="noopener">리노공업: 러버 소켓 (두께와 눌림)</a></li><li><span>카탈로그</span><a href="https://www.smithsinterconnect.com/getattachment/0a602f7c-5e12-45be-9e75-1d5a79ccf42b/DaVinci-Gen-V-catalogue-US-Web.pdf" target="_blank" rel="noopener">스미스 인터커넥트: DaVinci Gen V (층 구성, 높이, 저항, 수명)</a></li><li><span>카탈로그</span><a href="https://www.smithsinterconnect.com/getattachment/870d380e-e301-4174-9cb8-639bb2376ccd/DaVinci-112-catalogue-A4-WEB.pdf" target="_blank" rel="noopener">스미스 인터커넥트: DaVinci 112 (눌렸을 때 판이 휘는 양)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/KR20260056018A/ko" target="_blank" rel="noopener">리노공업: 검사장치 (신호 핀을 띄우는 고정판, 2026-04-24 공개)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/KR102805950B1/ko" target="_blank" rel="noopener">리노공업: 검사소켓 (블록 밑의 홈, 2025-05-13 등록)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/WO2025173984A1/ko" target="_blank" rel="noopener">리노공업: 테스트 소켓 (떠 있는 받침, 안내 구멍, 2025-08-21 공개)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/WO2026160631A1/ko" target="_blank" rel="noopener">리노공업: 테스트 소켓 (열을 빼는 판, 비탈진 가이드, 2026-07-30 공개)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/KR102456449B1/ko" target="_blank" rel="noopener">리노공업: 검사 프로브 (핀의 소재와 도금, 2022-10-20 등록)</a></li><li><span>특허</span><a href="https://patents.google.com/patent/KR103033323B1/ko" target="_blank" rel="noopener">ISC: 디바이스 검사용 리드 장치 (걸쇠와 푸셔, 2026-10-14 등록)</a></li><li><span>발표 자료</span><a href="https://www.swtest.org/library/2026proc/pdf/W08_02_FURNITUREWALA_SWTest-2026.pdf" target="_blank" rel="noopener">어드반테스트: 검사 보드 90층, 보강 틀과 받침판 (2026-06)</a></li><li><span>발표 자료</span><a href="https://testconx.org/premium/wp-content/uploads/2025/TestConX2025s5p2Divakar_1832.pdf" target="_blank" rel="noopener">암페어: 약 7,300접점 소켓의 힘과 값 (2025-03)</a></li><li><span>발표 자료</span><a href="https://www.testconx.org/premium/wp-content/uploads/2026/TestConX2026posterKimn_2273.pdf" target="_blank" rel="noopener">세미퀄 · 스노우: 큰 칩의 휨과 핀 수 (2026-03)</a></li><li><span>발표 자료</span><a href="https://www.testconx.org/premium/wp-content/uploads/2026/TestConX2026s5p2Edenfeld_7782.pdf" target="_blank" rel="noopener">테라다인: 핸들러의 구성 (2026-03)</a></li><li><span>발표 자료</span><a href="https://www.testconx.org/premium/wp-content/uploads/2026/TestConX2026s4p1West_1233.pdf" target="_blank" rel="noopener">욜그룹: AI 칩과 소켓 시장 (2026-03)</a></li><li><span>기사</span><a href="https://www.electronicdesign.com/home/article/21208805/stamped-spring-pin-socket-for-08mm-pitch-infineons-lfbga" target="_blank" rel="noopener">일렉트로닉디자인: 아이언우드 스프링 핀, 볼 하나에 31g (2018-10-15)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000396" target="_blank" rel="noopener">리노공업: 분기보고서 (2026년 1~9월)</a></li><li><span>증권사 보고서</span><a href="https://file.alphasquare.co.kr/media/pdfs/company-report/261117%20%EB%A6%AC%EB%85%B8%EA%B3%B5%EC%97%85_%EC%98%A8%EB%9D%BC%EC%9D%B8%20-%203Q26%20Review.pdf" target="_blank" rel="noopener">LS증권: 리노공업 3분기 실적과 파업 (2026-11-17)</a></li><li><span>정부 자료</span><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=290812" target="_blank" rel="noopener">고용노동부: 리노공업 첫 단체협약과 상생협약 (2026-12-05)</a></li><li><span>증권사 보고서</span><a href="https://file.alphasquare.co.kr/media/pdfs/company-report/20260510181334170K_02.pdf" target="_blank" rel="noopener">메리츠증권: 리노공업 (스마트폰용 비중, 2026-05-11)</a></li><li><span>보도</span><a href="https://news.mtn.co.kr/article/2026102714353694168" target="_blank" rel="noopener">머니투데이방송: ISC 3분기 AI용 매출 비중 (2026-10-27)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000017" target="_blank" rel="noopener">ISC: 분기보고서 (러버 소켓이 쓰이는 곳, 2026년 1~9월)</a></li><li><span>보도</span><a href="https://www.hankyung.com/article/2026120618391" target="_blank" rel="noopener">한국경제: ISC 1억불 수출의 탑 (2026-12-06)</a></li><li><span>보도</span><a href="https://www.hankyung.com/article/2026120618461" target="_blank" rel="noopener">한국경제: 티에스이 2억불 수출의 탑 (2026-12-06)</a></li><li><span>보도</span><a href="https://v.daum.net/v/20260423060238327" target="_blank" rel="noopener">조선비즈: 리노공업과 소켓 시장 점유율 (2026-04-23)</a></li></ul></div>
+      <div class="sec"><p class="src">핀의 수와 간격, 틀과 볼트의 자리는 리노공업의 정면 사진에서 쟀습니다(오차 1mm 안팎). 검사 높이 4.90mm와 눌림 0.85mm는 스미스 인터커넥트 제품에서, 필름 · 시트 · 블록 · 가이드판의 순서는 리노공업 특허에서 빌렸습니다. 회사는 이 소켓이 신호 핀을 금속 속에 띄우는 동축형인지 밝히지 않아 속은 <b>대표 배치</b>입니다. 뚜껑의 겉모습은 리노공업 수랭 뚜껑의 사진을 따랐고, 크기는 이 소켓에 맞춘 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 후면 받침판</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>1 / 9</b></div><div class="pf"><span>놓이는 곳</span><b>보드 뒤</b></div><div class="pf"><span>볼트 자리</span><b>8개</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">앞에서 칩을 누르는 힘을 검사 보드 뒤에서 받아 내는 금속판입니다.</p><ol class="why"><li>보드 뒤에도 판을 댑니다. 왜? 칩 하나를 누르는 힘이 약 300kg입니다(계산). 보드만으로 버티면 가운데가 아래로 휘고, 그 위의 핀이 칩에서 떨어집니다.</li><li>볼트가 보드를 뚫고 이 판까지 내려옵니다. 왜? 소켓과 판을 볼트로 곧장 묶어야, 누르는 힘이 볼트를 타고 돌아와 보드를 휘게 하지 않기 때문입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>후면 받침판 (스티프너)</summary><p>누르는 힘을 넓게 나눠 받습니다. 어드반테스트의 연구 보드에는 약 218 × 202mm인 판이 붙습니다. 크기는 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>볼트 받이 8개</summary><p>볼트가 여기에 물려 소켓, 보드, 후면 받침판을 한 덩어리로 조입니다. 자리는 사진 속 볼트를 따랐고 모양은 대표 배치입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 어드반테스트의 연구 보드 그림(받침판과 보강 틀이 있는 자리), ISC 특허(회로 기판 아래의 스티프너), 리노공업 사진(볼트 8개의 자리). 판의 크기와 두께는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 검사 보드</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>2 / 9</b></div><div class="pf"><span>두께 (어드반테스트)</span><b>10.2 mm</b></div><div class="pf"><span>층 (어드반테스트)</span><b>90층</b></div><div class="pf"><span>접점</span><b>9,797개</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">검사 장비와 소켓을 잇는 두꺼운 기판입니다. 업계에서는 로드 보드라고 부릅니다.</p><ol class="why"><li>두께가 10mm나 됩니다. 왜? 접점 9,797개의 배선을 서로 닿지 않게 내보내고, 수천 암페어를 나르는 두꺼운 전원층도 쌓아야 하기 때문입니다. 어드반테스트가 6.5kW용으로 만든 연구 보드는 90층입니다.</li><li>소켓 둘레에 커패시터를 깝니다. 왜? 칩이 갑자기 전기를 많이 쓰면 멀리 있는 전원이 따라오지 못합니다. 가까이 담아 둔 전기로 먼저 메웁니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>검사 보드 (일부)</summary><p>유리섬유를 굳힌 판 사이에 구리 배선을 넣어 쌓습니다. 옆면은 90층(어드반테스트)을 10줄로 줄여 그렸습니다. 실제 보드는 열 배쯤 넓습니다.</p></details>
+        <details><summary>보드 접점 9,797개</summary><p>구리 위에 금을 입혀 여러 번 눌려도 녹이 슬지 않습니다. 핀과 똑같이 1.00mm 간격으로 놓입니다. 금도금은 이런 보드의 일반적인 방식입니다.</p></details>
+        <details><summary>보드 실장 커패시터</summary><p>세라믹과 금속 막을 번갈아 쌓은 작은 부품입니다. 발표 그림에 있는 것을 확인했고, 개수와 자리는 대표 배치입니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 어드반테스트 발표(두께 0.400인치, 90층, 초록색 보드). 가로세로 약 630 × 525mm는 그림의 눈금으로 잰 값이고, 여기서는 소켓 둘레 180 × 156mm만 잘라 그렸습니다. 커패시터의 배치는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 하부 고정판</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>3 / 9</b></div><div class="pf"><span>쌓인 순서 (특허의 구조)</span><b>필름, 시트, 금속 블록</b></div><div class="pf"><span>크기 (사진에서 잼)</span><b>약 105 × 105 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">핀이 똑바로 서 있도록 아래쪽을 붙잡는 판 묶음입니다.</p><ol class="why"><li>핀을 금속 블록에 세웁니다(특허의 구조). 왜? 플라스틱보다 덜 휘고, 핀 사이로 새는 신호를 막는 벽도 되기 때문입니다. 스미스의 4,096핀 비교에서 금속은 0.050mm, 플라스틱은 0.168~0.210mm 휘었습니다.</li><li>금속 아래에 플라스틱 시트를 댑니다. 왜? 신호 핀이 금속에 닿으면 합선됩니다. 핀의 끝은 전기가 안 통하는 시트가 잡고, 금속 구멍 속에서는 떠 있게 합니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>하부 가압 필름</summary><p>노란 폴리이미드 필름입니다. 핀이 아래로 미는 힘에 시트가 들뜨지 않게 밑에서 붙듭니다. 두께는 특허에 적혀 있지 않습니다.</p></details>
+        <details><summary>하부 지지 시트</summary><p>전기가 통하지 않는 수지 판입니다. 작은 구멍이 핀의 목을 붙들어 금속 블록에 닿지 않게 가운데로 세웁니다.</p></details>
+        <details><summary>하부 블록</summary><p>특허의 예에서는 황동을 씁니다. 스미스 제품은 절연막을 입힌 금속입니다. 이 소켓에 쓴 금속이 무엇인지는 회사가 밝히지 않았습니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 리노공업 특허 KR20260056018A(필름, 시트, 황동 블록의 순서), 스미스 DaVinci 112 카탈로그(휨 비교). 이 제품이 같은 순서인지는 회사가 밝히지 않아 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 포고핀</b><span class="k">그룹 · 2</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>4 / 9</b></div><div class="pf"><span>수</span><b>9,797개</b></div><div class="pf"><span>간격</span><b>1.00 mm</b></div><div class="pf"><span>누르는 깊이 (스미스)</span><b>0.85 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">솔더볼과 보드 접점을 하나씩 잇는 핀으로, 누르면 짧아지고 힘을 빼면 다시 늘어납니다.</p><ol class="why"><li>핀마다 스프링을 넣습니다. 왜? 9천 핀급 칩은 약 0.24mm 휩니다(세미퀄). 딱딱한 핀이면 먼저 닿은 핀에 걸려 나머지가 뜹니다.</li><li>핀을 하나씩 갈 수 있게 만든 제품도 있습니다(스미스). 왜? 1만 핀급 소켓은 하나에 12,000달러가 넘습니다(암페어, 2025년). 핀 몇 개가 닳을 때마다 통째로 바꾸면 검사 비용이 크게 늘기 때문입니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>포고핀 9,797개</summary><p>황동 통에 금도금을 하고 속에 코일 스프링을 넣습니다(리노공업 특허의 예). 같은 회사의 큰 핀은 길이 약 5mm, 지름 약 0.4~0.65mm입니다.</p></details>
+        <details><summary>접지 핀</summary><p>상부 블록에 일부러 닿게 세워 블록 전체를 접지로 만듭니다(특허). 겉에는 신호 핀처럼 금도금을 합니다. 셋에 하나꼴로 진하게 칠한 것은 대표 배치입니다.</p></details></div>
+      <div class="sec"><p class="src">출처: 리노공업 사진(9,797개의 배열), 리노공업 핀 그림(큰 핀의 길이 약 5mm), 세미퀄 발표(칩의 휨), 스미스 DaVinci Gen V(눌림 0.85mm, 핀을 갈 수 있음). 신호 핀과 접지 핀의 나눔은 공개되지 않아 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 상부 고정판</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>5 / 9</b></div><div class="pf"><span>구멍</span><b>9,797개</b></div><div class="pf"><span>중앙 돌출부</span><b>29 × 29 = 841개</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">핀의 위쪽을 붙잡고, 칩의 솔더볼이 핀 위에 정확히 앉게 하는 판입니다.</p><ol class="why"><li>상부 블록과 하부 블록 사이에 가이드판을 끼웁니다. 왜? 핀의 허리에는 굵은 턱이 있습니다. 가이드판의 구멍이 턱보다 작아, 스프링이 밀어도 핀이 위로 빠지지 않습니다.</li><li>맨 위에는 크림색 판을 덮습니다. 왜? 칩의 볼이나 신호 핀이 금속 블록에 닿으면 합선됩니다. 전기가 안 통하는 판(특허)으로 사이를 막고, 구멍으로 볼을 핀 끝에 이끕니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>가이드판</summary><p>두 금속 블록 사이에 끼우는 얇은 수지 판입니다. 구멍이 핀의 통보다 크고 턱보다 작아, 핀이 위로 빠지지 않고 옆으로도 덜 흔들립니다(특허).</p></details>
+        <details><summary>상부 블록</summary><p>하부 블록과 함께 핀 사이를 가로막는 벽이 됩니다. 특허의 예에서는 황동입니다. 신호 핀은 구멍 벽에 닿지 않고, 접지 핀은 닿습니다.</p></details>
+        <details><summary>핀 판</summary><p>사진에서 보이는 맨 윗면입니다. 바깥쪽 구멍은 지름 약 0.45mm로 핀 끝만 보입니다. 플라스틱으로 보이나 소재는 확인 못 함.</p></details>
+        <details><summary>중앙 돌출부</summary><p>가로세로 약 29mm가 한 단 솟아 있고 구멍이 약 0.75mm로 큽니다. 솟은 까닭은 회사가 밝히지 않았습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 리노공업 사진(크림색 판의 구멍 배열과 중앙 돌출부), 리노공업 특허(가이드판과 블록의 순서). 판마다의 두께는 스미스 제품의 높이 4.90mm에 맞춰 나눈 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 정렬 프레임 · 외부 프레임</b><span class="k">그룹 · 6</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>6 / 9</b></div><div class="pf"><span>외부 프레임</span><b>약 150 × 128 mm</b></div><div class="pf"><span>육각 볼트</span><b>8개</b></div><div class="pf"><span>안내 부싱</span><b>2개</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">금색 정렬 프레임은 칩의 자리를 잡고, 은색 외부 프레임은 소켓 전체를 보드에 묶습니다.</p><ol class="why"><li>정렬 프레임의 안쪽 벽이 비스듬합니다. 왜? 칩을 조금 비껴 놓아도 비탈을 타고 미끄러져 제자리에 앉습니다. 볼과 핀이 1mm 간격이라 눈과 손만으로는 맞추기 어렵습니다.</li><li>안내 부싱을 양쪽에 하나씩 둡니다. 왜? 누르는 장치의 핀 두 개가 먼저 들어가면 자리와 돌아간 각도가 함께 맞습니다. 놓는 방향은 외부 프레임의 세모 표시로 맞춥니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>정렬 프레임</summary><p>바깥 약 110 × 109mm입니다. 변 가운데는 더 넓게 파여 칩을 집는 자리가 되고, 모서리는 둥글게 파여 칩 귀퉁이가 닿지 않습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>일자 나사 8개</summary><p>한 변에 두 개씩 박혀 있습니다. 머리 지름은 약 2.3mm입니다. 이 나사를 풀면 정렬 프레임을 다른 칩에 맞는 것으로 바꿀 수 있어 보입니다(추론).</p></details>
+        <details><summary>외부 프레임</summary><p>네 모서리를 둥글린 금속 틀입니다. 왼쪽 위의 세모는 칩을 놓는 방향을, 아래의 100 x 100은 맞는 칩의 크기를 알립니다. 소재는 확인 못 함.</p></details>
+        <details><summary>육각 볼트 8개</summary><p>네 귀퉁이와 네 변 가운데에 하나씩 있습니다. 사방에서 고르게 조여야 핀이 고르게 닿습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>나사 심 4개 (인서트)</summary><p>바깥 지름 약 5.2mm인 나사 통입니다. 자주 풀고 조여도 틀의 나사산이 닳지 않습니다. 쓰임은 자리를 보고 짐작했습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>안내 부싱 2개</summary><p>안쪽 지름 약 7.1mm인 금색 통으로, 누르는 장치의 핀이 먼저 들어갑니다. 둘을 조금 어긋나게 놓은 까닭은 회사가 밝히지 않았습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 리노공업 사진(크기, 볼트와 부싱의 자리, 색), 리노공업 특허(비탈진 가이드, 푸셔의 안내 구멍). 높이 10mm와 걸쇠가 걸리는 홈은 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="7">
+      <div class="ihead"><b>⑦ 검사할 칩</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>7 / 9</b></div><div class="pf"><span>크기</span><b>100 × 100 mm</b></div><div class="pf"><span>솔더볼</span><b>9,797개</b></div><div class="pf"><span>9천 핀급의 휨 (세미퀄)</span><b>약 0.24 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">소켓 위에 잠깐 올려 검사하고, 끝나면 내리는 물건입니다.</p><ol class="why"><li>칩을 다 만든 뒤에 또 검사합니다. 왜? 웨이퍼 때 멀쩡했던 칩도 패키지에 담는 동안 망가질 수 있습니다. 비싼 서버 보드에 붙이기 전 마지막으로 걸러 냅니다.</li><li>칩이 커질수록 검사가 어렵습니다. 왜? 핀이 늘어 더 세게 눌러야 하고, 넓을수록 더 휩니다. 2만 5천 핀급은 휨이 약 0.6mm로 늘어납니다(세미퀄).</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>솔더볼 9,797개</summary><p>주석이 주성분인 땜납 구슬입니다. 검사 때는 녹이지 않고 핀 끝으로 찍기만 합니다. 나중에 서버 보드에 붙일 때 녹습니다.</p></details>
+        <details><summary>패키지 기판</summary><p>유리섬유 판에 구리 배선을 여러 겹 쌓은 기판입니다. 가로세로 100mm이고, 위의 촘촘한 단자를 1mm 간격으로 넓힙니다. 두께는 대표 배치입니다.</p></details>
+        <details><summary>실리콘 칩</summary><p>네트워크 신호를 나눠 보내는 실리콘 조각입니다. 켜면 열이 나므로 검사하는 동안에도 식혀야 합니다. 크기는 대표 배치입니다.</p></details>
+        <details><summary>금속 덮개</summary><p>실리콘 칩을 덮어 지키고 열을 넓게 퍼뜨립니다. 검사할 때 누름판이 직접 닿는 면입니다. 금속의 종류는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 리노공업 사진의 각인(100 x 100)과 제품 페이지(네트워크 칩용), 세미퀄 발표(크기별 휨. 그래프에서 읽은 값). 어느 회사의 칩인지는 밝히지 않아, 칩 속의 크기와 배치는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="8">
+      <div class="ihead"><b>⑧ 캠 뚜껑</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>8 / 9</b></div><div class="pf"><span>걸쇠</span><b>2개</b></div><div class="pf"><span>암페어의 캠 뚜껑</span><b>200 kg 이상</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">손잡이를 눕히면 중심이 어긋난 둥근 발(캠)이 돌며 칩을 누르는 뚜껑입니다.</p><ol class="why"><li>양산 검사에서는 이 뚜껑 대신 기계(핸들러)가 누릅니다. 왜? 뚜껑은 사람이 칩마다 여닫아야 합니다. 그래서 칩을 개발하고 검증할 때 씁니다.</li><li>손잡이가 깁니다. 왜? 팔이 길수록 작은 힘으로 캠을 세게 돌릴 수 있기 때문입니다. 암페어의 캠 뚜껑은 사람 손으로 200kg 넘게 누릅니다.</li><li>걸쇠를 양쪽에 둡니다. 왜? 아래로 누르면 뚜껑은 위로 밀려 올라갑니다. 걸쇠가 외부 프레임을 붙들어야 그 힘이 칩으로 갑니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>뚜껑 몸체</summary><p>가운데가 뚫려 있어 냉각 블록이 위아래로 움직입니다. 겉은 검게 처리한 금속으로 보입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>걸쇠 2개</summary><p>갈고리가 두 갈래입니다. 위쪽의 골진 자리를 손가락으로 누르면 풀립니다. 걸리는 턱의 모양은 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>손잡이</summary><p>베이지색 팔 두 개를 은색 봉이 잇습니다. 팔의 끝이 몸체의 홈 속에서 축을 돕니다. 뚜껑을 들 때도 잡습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>캠 받침 2개</summary><p>손잡이 팔의 끝 바로 아래에 보입니다. 캠과 금속이 직접 긁히지 않게 사이에 둔 것으로 보입니다(추론). 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 리노공업 수랭 뚜껑 사진(몸체, 손잡이, 걸쇠, 주황색 받침), ISC 특허(걸쇠가 소켓 쪽에 걸리는 방식), 암페어 발표(캠 뚜껑의 힘). 캠으로 누른다는 것은 사진을 보고 짐작한 것이고, 크기는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="9">
+      <div class="ihead"><b>⑨ 냉각 블록</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>9 / 9</b></div><div class="pf"><span>식히는 양 (같은 회사의 수랭 뚜껑)</span><b>700 W</b></div><div class="pf"><span>호스</span><b>바깥 8, 안쪽 6 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">칩의 윗면을 누르면서, 속으로 물을 흘려 검사 중에 나는 열을 빼냅니다.</p><ol class="why"><li>누르는 판과 식히는 판이 하나입니다. 왜? 칩의 열은 윗면으로 나옵니다. 세게 눌러 붙어 있는 면이 열을 가장 잘 옮깁니다.</li><li>공기 대신 물을 씁니다. 왜? 리노공업의 공랭 뚜껑은 500W까지입니다. 그보다 뜨거운 칩은 물로 식혀야 온도를 지킵니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>누름판</summary><p>냉각 블록의 바닥이 칩 쪽으로 튀어나온 자리입니다. 평평해야 휜 칩을 고르게 펴 누릅니다. 모양은 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>냉각판</summary><p>물이 구불구불한 길을 지나며 열을 가져갑니다. 길이 좁고 길수록 물이 벽에 많이 닿습니다. 물길의 모양은 대표 배치입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>냉각판 덮개</summary><p>둘레의 나사로 조여 물이 새지 않게 합니다. 가운데가 길쭉하게 솟아 호스 이음 두 개를 받습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>호스 이음 2개</summary><p>하나로 찬 물이 들어가고 하나로 데워진 물이 나옵니다. 너트를 조이면 속의 고리가 호스를 뭅니다. 소재는 확인 못 함.</p></details>
+        <details><summary>온도선</summary><p>두 이음 사이의 구멍으로 들어가 칩 가까이의 온도를 잽니다. 검사 온도가 흔들리면 결과도 달라집니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: 리노공업 냉각 뚜껑 페이지(물 700W, 공기 400W와 500W)와 사진(은색 블록, 호스 이음의 8x6 각인, 파란 온도선). 블록 속 물길의 모양은 대표 배치입니다.</p></div>
+    </div>
+  </aside>
+</main>
+<script>
+const PAGE={"title":"AI 칩 테스트 소켓","scale":["실제 비율 · 1칸 = 0.5mm · 뚜껑은 대표 크기","1칸 = 0.5mm · 두께 과장"],"layers":[{"name":"① 후면 받침판","tip":"검사 보드 뒤에서 누르는 힘을 받는 금속판","ex":[-87,87,60],"lv":"m","parts":[{"name":"후면 받침판 (스티프너)","spec":"보드가 휘지 않게 뒤에서 받치는 금속판","c":"#a9afb6","lv":"m","d":"bolt"},{"name":"볼트 받이 8개","spec":"외부 프레임의 육각 볼트가 물리는 나사 구멍","c":"#c3c8cd","lv":"s","d":"bolt"}]},{"name":"② 검사 보드","tip":"검사 장비의 신호와 전기를 소켓으로 넘기는 기판","ex":[-87,87,130],"lv":"l","parts":[{"name":"검사 보드 (일부)","spec":"로드 보드. 유리섬유 판에 구리 배선을 여러 층 쌓은 기판","c":"#2f7550","lv":"l","d":"board"},{"name":"보드 접점 9,797개","spec":"핀의 아래 끝이 닿는 금도금 자리","c":"#e8bf58","lv":"s","d":"pad"},{"name":"보드 실장 커패시터","spec":"전기를 잠깐 담아 두는 작은 부품","c":"#c8a67a","lv":"s","d":"cap"}]},{"name":"③ 하부 고정판","tip":"핀의 아래쪽 절반을 가두는 판 세 장","ex":[-87,87,236],"lv":"m","parts":[{"name":"하부 가압 필름","spec":"시트가 들뜨지 않게 누르는 얇은 막","c":"#d99a45","lv":"s","d":"stack"},{"name":"하부 지지 시트","spec":"신호 핀의 아래 끝을 잡는 절연 판","c":"#ebe4d2","lv":"s","d":"stack"},{"name":"하부 블록","spec":"접지를 겸하는 금속 판. 구멍 9,797개","c":"#c2a878","lv":"m","d":"stack"}]},{"name":"④ 포고핀","tip":"속에 스프링이 든 핀 9,797개","ex":[-87,87,338],"lv":"s","parts":[{"name":"포고핀 9,797개","spec":"통 속에 스프링과 플런저(밀대)가 든 핀","c":"#dcb052","lv":"s","d":"pin"},{"name":"접지 핀","spec":"금속 블록에 닿아 접지를 잇는 핀","c":"#a9742f","lv":"s","d":"coax"}]},{"name":"⑤ 상부 고정판","tip":"핀의 위쪽 절반을 가두고 칩의 볼을 맞추는 판","ex":[-87,87,432],"lv":"m","parts":[{"name":"가이드판","spec":"핀이 위로 빠지지 않게 막는 판","c":"#d8d3c4","lv":"s","d":"stack"},{"name":"상부 블록","spec":"핀의 위쪽을 감싸는 금속 판","c":"#c2a878","lv":"m","d":"coax"},{"name":"핀 판","spec":"핀 끝이 솟는 크림색 판","c":"#ecdac0","lv":"m","d":"crown"},{"name":"중앙 돌출부","spec":"구멍이 더 큰 29 × 29 핀 자리","c":"#e6d0b1","lv":"s","d":"island"}]},{"name":"⑥ 정렬 프레임 · 외부 프레임","tip":"칩을 제자리에 앉히고 소켓을 보드에 묶는 틀","ex":[107,-107,146],"lv":"m","parts":[{"name":"정렬 프레임","spec":"얼라인먼트 프레임. 칩을 비탈로 이끌어 앉히는 금색 틀","c":"#e2a233","lv":"m","d":"align"},{"name":"일자 나사 8개","spec":"정렬 프레임을 고정하는 작은 나사","c":"#949ba2","lv":"s","d":"align"},{"name":"외부 프레임","spec":"소켓을 보드에 묶고 뚜껑을 받는 은색 틀","c":"#c3c8cd","lv":"l","d":"bolt"},{"name":"육각 볼트 8개","spec":"외부 프레임을 보드와 후면 받침판에 조이는 볼트","c":"#c3c8cd","lv":"s","d":"bolt"},{"name":"나사 심 4개 (인서트)","spec":"누르는 장치를 묶는 암나사 통","c":"#aab1b8","lv":"s","d":"insert"},{"name":"안내 부싱 2개","spec":"가이드 부싱. 누르는 장치의 안내 핀이 들어가는 통","c":"#d9b13f","lv":"s","d":"bush"}]},{"name":"⑦ 검사할 칩","tip":"검사받는 대형 AI 칩. 소켓의 부품은 아님","ex":[107,-107,262],"lv":"m","parts":[{"name":"솔더볼 9,797개","spec":"핀 끝이 닿는 땜납 구슬","c":"#c4c8cd","lv":"s","d":"crown"},{"name":"패키지 기판","spec":"칩을 받치고 배선을 넓히는 기판","c":"#2f7550","lv":"m","d":"chip"},{"name":"실리콘 칩","spec":"계산을 하는 반도체 조각","c":"#a7abb5","lv":"s","d":"chip"},{"name":"금속 덮개","spec":"히트스프레더. 열을 넓게 퍼뜨리는 금속 뚜껑","c":"#c9ccd1","lv":"s","d":"chip"}]},{"name":"⑧ 캠 뚜껑","tip":"사람 손으로 칩을 누르는 힘을 만드는 뚜껑","ex":[107,-107,347],"lv":"m","parts":[{"name":"뚜껑 몸체","spec":"손잡이와 걸쇠를 붙드는 검은 틀","c":"#4b4e54","lv":"m","d":"lid"},{"name":"걸쇠 2개","spec":"래치. 외부 프레임의 턱을 무는 갈고리","c":"#5a5d63","lv":"s","d":"latch"},{"name":"손잡이","spec":"눕히면 캠이 도는 ㄷ자 손잡이","c":"#d3c7b8","lv":"m","d":"lid"},{"name":"캠 받침 2개","spec":"캠이 미끄러지며 미는 주황색 조각","c":"#c27a3a","lv":"s","d":"lid"}]},{"name":"⑨ 냉각 블록","tip":"칩을 누르면서 물로 식히는 블록","ex":[107,-107,376],"lv":"m","parts":[{"name":"누름판","spec":"푸셔. 칩의 윗면에 닿아 고르게 누르는 면","c":"#b9bfc5","lv":"m","d":"warp"},{"name":"냉각판","spec":"콜드플레이트. 물길을 파 놓은 은색 블록","c":"#cfd3d8","lv":"m","d":"cool"},{"name":"냉각판 덮개","spec":"물길을 덮고 호스를 받는 판","c":"#cfd3d8","lv":"s","d":"cool"},{"name":"호스 이음 2개","spec":"피팅. 바깥 8mm, 안쪽 6mm 호스를 무는 이음","c":"#c3c8cd","lv":"s","d":"cool"},{"name":"온도선","spec":"칩 윗면의 온도를 재는 선","c":"#4f8fdc","lv":"s","d":"cool"}]}],"detail":{"bolt":{"name":"볼트 체결부 단면","size":[200,88],"link":{"검사 보드":"board"}},"board":{"name":"검사 보드 단면","size":[210,120],"link":{"보드 접점":"pad","커패시터":"cap"}},"cap":{"name":"보드 실장 커패시터 단면","size":[200,84]},"pad":{"name":"보드 접점과 하부 플런저 단면","size":[190,110],"link":{"하부 플런저":"pin","금도금":"plating","검사 보드":"board"}},"stack":{"name":"고정판 묶음 단면","size":[220,100],"link":{"신호 핀":"coax","핀 판":"crown","보드 접점":"pad"}},"coax":{"name":"신호 핀과 접지 핀의 동축 구조 단면","size":[200,110],"link":{"신호 핀":"pin","가이드판":"stack"}},"pin":{"name":"포고핀 내부 단면","size":[200,80],"link":{"왕관 끝":"crown","도금한 통":"plating","스프링":"press"}},"crown":{"name":"왕관 끝과 솔더볼의 접촉 단면","size":[180,90],"link":{"포고핀":"pin"}},"press":{"name":"포고핀의 압축 전후 단면","size":[200,100],"link":{"보드 접점":"pad"}},"plating":{"name":"금도금 단면","size":[180,110]},"island":{"name":"중앙 돌출부 단면","size":[189,118],"link":{"핀 끝":"crown"}},"align":{"name":"정렬 프레임 단면","size":[200,84],"link":{"솔더볼":"crown","외부 프레임":"bolt"}},"insert":{"name":"나사 심 단면","size":[190,80],"link":{"누르는 장치":"handler","외부 프레임":"bolt"}},"bush":{"name":"안내 부싱 단면","size":[190,78],"link":{"누르는 장치":"handler"}},"handler":{"name":"핸들러 가압부 단면","size":[220,110],"link":{"소켓":"stack","안내 핀":"bush"}},"chip":{"name":"검사할 칩 단면","size":[210,120],"link":{"솔더볼":"crown"}},"warp":{"name":"휜 칩과 핀의 눌림 단면","size":[220,90],"link":{"포고핀":"press"}},"lid":{"name":"캠 뚜껑 단면","size":[220,100],"link":{"걸쇠":"latch","냉각 블록":"cool","검사할 칩":"chip"}},"latch":{"name":"걸쇠 단면","size":[180,84],"link":{"외부 프레임":"bolt"}},"cool":{"name":"냉각 블록 단면","size":[220,96],"link":{"검사할 칩":"chip"}}}};
+PAGE.draw=({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground})=>{
+/* 1칸 = 0.5mm. x 는 제품 사진의 오른쪽, y 는 사진의 아래쪽. 자리는 사진에서 잰 mm 에 2를 곱했다. 조립한 모습은 보드 윗면이 z=0 */
+const rc=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+/* 모서리를 둥글린다. r 은 하나이거나 꼭짓점마다 하나씩 */
+const fil=(p,r,n=4)=>p.flatMap((b,i)=>{const R=Array.isArray(r)?r[i]:r;if(!R)return[b];const a=p[(i+p.length-1)%p.length],c=p[(i+1)%p.length],g=q=>{const l=Math.hypot(q[0]-b[0],q[1]-b[1]);return[b[0]+(q[0]-b[0])/l*R,b[1]+(q[1]-b[1])/l*R];},A=g(a),B=g(c),m=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];return range(n+1,k=>m(m(A,b,k/n),m(b,B,k/n),k/n));});
+const full=(x,y,r)=>fil(rc(-x,x,-y,y),r);
+/* 앞 귀퉁이를 c 부터 떼어 낸 판. 조립한 그림에서 켜마다 조금씩 물려 벗긴다 */
+const cutP=(x,y,r,c)=>fil([[-x,-y],[x,-y],[x,c[1]],c,[c[0],y],[-x,y]],[r,r,0,0,0,r]);
+/* 앞 귀퉁이가 떨어진 네모 틀 */
+const cutF=(x,y,r,u,v,q,c)=>fil([[c[0],y],[-x,y],[-x,-y],[x,-y],[x,c[1]],[u,c[1]],[u,-v],[-u,-v],[-u,v],[c[0],v]],[0,r,r,r,0,0,q,q,q,0]);
+const past=(c,p)=>p[0]>c[0]&&p[1]>c[1];
+
+/* 핀 자리: 한 줄에 99개, 간격 1mm, 네 모서리는 비어 9,797개. 가운데 29 × 29 는 구멍이 크다 */
+const PIN=range(99).flatMap(i=>range(99,j=>[(i-49)*2,(j-49)*2,i,j])).filter(p=>!(Math.abs(p[0])===98&&Math.abs(p[1])===98));
+const MID=p=>Math.abs(p[0])<=28&&Math.abs(p[1])<=28,GNDP=p=>(p[2]+p[3])%3===0;
+/* 볼트, 나사 심, 부싱의 자리 */
+const BOLT=[[-125,-101],[125,-101],[-125,101],[125,101],[0,-118],[0,118],[-139,0],[139,0]],INS=[[-125,-69],[125,-69],[-125,69],[125,69]],BUSH=[[-124,-16],[124,15]],SCR=[[-60,-103.6],[60,-103.6],[-60,103.6],[60,103.6],[-104.6,-59],[104.6,-59],[-104.6,59],[104.6,59]];
+/* 켜마다 벗기는 자리(조립) */
+const K={lid:[24,28],frm:[28,34],gold:[32,38],ihs:[28,34],sub:[36,42],ball:[45,51],plate:[57,61],up:[62,66],guide:[63.5,67.5],low:[80,83],sheet:[84,87],film:[88,91],board:[138,116]};
+/* 같은 물건은 어느 그림에서나 같은 장수로 그린다. 패키지 기판은 구리 4층(높이 비율), 검사 보드는 구리 10줄 */
+const CUK=[.17,.32,.685,.835],BDK=range(10,k=>(k+.7)/10.4);
+const C={brass:'#c2a878',film:'#d99a45',sheet:'#ebe4d2',plate:'#ecdac0',hole:'#8d6c50',gold:'#e2a233',black:'#565960',blackD:'#474a51',beige:'#d3c7b8'};
+
+/* ── ① 후면 받침판 ── */
+const back=(b,z0,z1)=>{b.prism('z',full(160,138,6),z0,z1,MAT.aluD,{m:1});b.lines([full(154,132,4).concat([full(154,132,4)[0]]).map(p=>[p[0],p[1],z1])],.5,.35);};
+part('후면 받침판 (스티프너)',{asm:b=>back(b,-36.4,-20.4),ex:b=>back(b,-60,-44)});
+const nuts=(b,z)=>BOLT.forEach(p=>{b.tube('z',p[0],p[1],z,z+.8,3.4,6.2,MAT.steel);b.disc('z',z,p[0],p[1],3.4,'#2c3137',{raw:true});});
+part('볼트 받이 8개',{asm:b=>nuts(b,-20.4),ex:b=>nuts(b,-44)});
+
+/* ── ② 검사 보드 ── */
+const BD={x:180,y:156},capsAt=(()=>{const L=[];for(let i=0;i<34;i++){const x=-165+i*10;L.push([x,-146,1],[x,-137,1]);if(x<120)L.push([x,146,1],[x,137,1]);}for(let j=0;j<24;j++){const y=-122+j*10;L.push([-169,y,0],[-160,y,0]);if(y<100)L.push([169,y,0],[160,y,0]);}return L;})();
+const board=(b,z0,z1,P,cx)=>{const g='#2f7550';b.prism('z',P,z0,z1,'#c3ad72',{t:g});const X=BD.x,Y=BD.y;
+ BDK.forEach((f,k)=>{const z=z0+(z1-z0)*f,w=k%4===1?1.1:.75;b.lines([[[-X,Y,z],[cx?cx[0]:X,Y,z]],[[X,-Y,z],[X,cx?cx[1]:Y,z]]].concat(cx?[[[cx[0],cx[1],z],[cx[0],Y,z]],[[cx[0],cx[1],z],[X,cx[1],z]]]:[]),w,.85,'#c2702b');});
+ const o=full(152,130,18).concat([full(152,130,18)[0]]);b.lines([o.filter(p=>!cx||!past([cx[0]-8,cx[1]-8],p)).map(p=>[p[0],p[1],z1])].flatMap(q=>q.slice(1).map((p,i)=>[q[i],p]).filter(([a,c])=>Math.hypot(a[0]-c[0],a[1]-c[1])<290)),.7,.75,'#dfe9e2');
+ b.dots('z',z1,range(40).flatMap(i=>[[-156+i*8,-151],[-156+i*8,151]]).filter(p=>!cx||!past([cx[0]-4,cx[1]-4],p)),1.5,'#cfa04a');
+ BOLT.filter(p=>!cx||!past(cx,p)).forEach(p=>{b.disc('z',z1,p[0],p[1],5.6,'#d2ab55',{raw:true});b.disc('z',z1+.02,p[0],p[1],3.8,'#1d2a24',{raw:true});});};
+part('검사 보드 (일부)',{asm:b=>board(b,-20.4,0,[[-180,-156],[180,-156],[180,K.board[1]],K.board,[K.board[0],156],[-180,156]],K.board),ex:b=>board(b,-40,-14,rc(-180,180,-156,156))});
+part('보드 접점 9,797개',{asm:b=>b.dots('z',0,PIN.filter(p=>past([84,87],p)),1.35,'#e8bf58'),ex:b=>b.dots('z',-14,PIN,1.3,'#e8bf58')});
+const caps=(b,z,L)=>L.forEach(([x,y,v])=>b.cap(x,y,z,6.4,3.4,3.2,{y:v}));
+part('보드 실장 커패시터',{asm:b=>caps(b,0,capsAt.filter(p=>!past([130,108],p))),ex:b=>caps(b,-14,capsAt)});
+
+/* ── ③ 하부 고정판 ── */
+const dots=(b,z,L,c,k=1)=>{b.dots('z',z,L.filter(p=>!MID(p)),1.1*k,c);const m=L.filter(MID);if(m.length)b.dots('z',z,m,1.45*k,c);};
+part('하부 가압 필름',{asm:b=>b.prism('z',cutP(105,105,3,K.film),0,.35,C.film),ex:b=>{b.prism('z',full(105,105,3),0,2,C.film);b.dots('z',2,PIN.filter(p=>past([85,87],p)),1.1,'#7a4a1c');}});
+part('하부 지지 시트',{asm:b=>b.prism('z',cutP(105,105,3,K.sheet),.35,.8,C.sheet),ex:b=>{b.prism('z',cutP(105,105,3,[88,90]),3,6,C.sheet);b.dots('z',6,PIN.filter(p=>past([71,75],p)&&!past([87,89],p)),1.1,C.hole);}});
+const pegs=(b,z)=>[[-101,-101],[101,-101],[-101,101]].forEach(p=>{b.disc('z',z,p[0],p[1],2.3,'#5b4c2c',{raw:true});b.disc('z',z+.02,p[0],p[1],1.6,'#cfd3d7',{raw:true});});
+part('하부 블록',{asm:b=>b.prism('z',cutP(105,105,3,K.low),.8,4.5,C.brass,{m:1}),ex:b=>{b.prism('z',cutP(105,105,3,[72,76]),7,19,C.brass,{m:1});dots(b,19,PIN.filter(p=>!past([70,74],p)),'#574524');pegs(b,19);}});
+
+/* ── ④ 포고핀 ── */
+const RIM=PIN.filter(p=>p[0]>94||p[1]>94);
+part('포고핀 9,797개',{asm:b=>{const L=PIN.filter(p=>past(K.up,p)&&!past(K.low,p));b.field('pin',L.filter(p=>!GNDP(p)),{z0:4.5,z1:9.8,r:.62,c:'#dcb052',t:'#f6dc97'});},
+ ex:b=>{b.box(-98.6,95,-98.6,95,20,45,'#6f5526',{t:'#8f6f37',e:null});b.dots('z',45.6,PIN.filter(p=>!GNDP(p)),1.35,'#f2d284');b.field('pin',RIM.filter(p=>!GNDP(p)),{z0:20,z1:46,r:.6,c:'#dfb558',t:'#f6dc97'});}});
+part('접지 핀',{asm:b=>b.field('pin',PIN.filter(p=>past(K.up,p)&&!past(K.low,p)&&GNDP(p)),{z0:4.5,z1:9.8,r:.62,c:'#a9742f',t:'#d3a254'}),
+ ex:b=>{b.dots('z',45.7,PIN.filter(GNDP),1.35,'#bb8840');b.field('pin',RIM.filter(GNDP),{z0:20,z1:46,r:.6,c:'#a9742f',t:'#d3a254'});}});
+
+/* ── ⑤ 상부 고정판 ── */
+part('가이드판',{asm:b=>b.prism('z',cutP(105,105,3,K.guide),4.5,5.1,'#d8d3c4'),ex:b=>{b.prism('z',full(105,105,3),48,51,'#d8d3c4');b.dots('z',51,PIN.filter(p=>past([85,87],p)),1.1,'#6f6552');}});
+part('상부 블록',{asm:b=>{b.prism('z',cutP(105,105,3,K.up),5.1,8.5,C.brass,{m:1});b.dots('z',8.5,PIN.filter(p=>past([55,59],p)&&!past(K.up,p)),1.1,'#574524');},ex:b=>{b.prism('z',cutP(105,105,3,[88,90]),52,64,C.brass,{m:1});b.dots('z',64,PIN.filter(p=>past([71,75],p)&&!past([87,89],p)),1.1,'#574524');}});
+const plate=(b,z0,z1,P,L)=>{b.prism('z',P,z0,z1,C.plate);b.lines([full(100.6,100.6,1).concat([full(100.6,100.6,1)[0]]).map(p=>[p[0],p[1],z1])].flatMap(q=>q.slice(1).map((p,i)=>[q[i],p])).filter(([a,c])=>!(a[0]>60&&a[1]>60)&&!(c[0]>60&&c[1]>60)),.6,.45,'#9a7f63');b.dots('z',z1,L,1.05,C.hole);};
+part('핀 판',{asm:b=>plate(b,8.5,9.3,cutP(105,105,3,K.plate),PIN.filter(p=>past([34,40],p)&&!past([56,60],p))),ex:b=>plate(b,65,70,cutP(105,105,3,[72,76]),PIN.filter(p=>!MID(p)&&!past([70,74],p)))});
+const isl=(b,z,h)=>{b.prism('z',full(29.4,29.4,3),z,z+h,'#e6d0b1');b.dots('z',z+h,PIN.filter(MID),1.55,'#7b5a3f');};
+part('중앙 돌출부',{asm:b=>isl(b,9.3,.5),ex:b=>isl(b,70,2.4)});
+
+/* ── ⑥ 정렬 프레임 · 외부 프레임 ── */
+/* 정렬 프레임의 안쪽 테두리: 변 가운데는 더 넓고, 모서리는 둥글게 파였다. d 변까지의 거리, w 가운데가 더 넓은 만큼, R 모서리 도피홈 */
+const inner=(d,w,R)=>{const f=Math.asin((d-98)/R)/RD,arc=range(9,i=>{const a=(180-f-(270-2*f)*i/8)*RD;return[98+R*Math.cos(a),98+R*Math.sin(a)];}),side=[[-46-w,d],[-46,d+w],[46,d+w],[46+w,d]],q=side.concat(arc);
+ return range(4).flatMap(k=>q.map(([x,y])=>{for(let i=0;i<k;i++)[x,y]=[y,-x];return[x,y];}));};
+const IT=inner(103.8,2.4,9),IB=inner(100.4,2.4,6);
+const goldEx=(b,z0,zs,z1)=>{const O=full(110,109,7);b.prism('z',O,z1-1.2,z1,C.gold,{holes:[IT],m:1});b.solid(f=>{O.forEach((p,i)=>{const q=O[(i+1)%O.length];f([[...p,z0],[...q,z0],[...q,z1-1.2],[...p,z1-1.2]],[q[1]-p[1],p[0]-q[0],0],'#cf8f28',{e:null});});
+ IT.forEach((p,i)=>{const j=(i+1)%IT.length,q=IT[j];f([[...IB[i],zs],[...IB[j],zs],[...q,z1-1.2],[...p,z1-1.2]],[-(p[0]+q[0]),-(p[1]+q[1]),60],'#c07a1c',{e:null});});});b.lines([IT,IB].flatMap((L,k)=>L.map((p,i)=>[[...p,k?zs:z1],[...L[(i+1)%L.length],k?zs:z1]])).filter(([p,q])=>p[0]+p[1]<120),.5,.4);};
+part('정렬 프레임',{asm:b=>{const z=19.4,G=C.gold;b.prism('x',[[109,4],[109,z],[104,z],[100.4,9],[100.4,4]],-108,K.gold[0],G,{t:CUT});b.prism('y',[[110,4],[110,z],[104,z],[100.4,9],[100.4,4]],-107,K.gold[1],G,{t:CUT});},ex:b=>goldEx(b,118,126,138)});
+const flat=(b,x,y,z,h)=>{b.cyl('z',x,y,z,z+h,2.3,MAT.steelD);b.flat('z',z+h,rc(x-1.9,x+1.9,y-.4,y+.4),'#3b4046',{raw:true});};
+part('일자 나사 8개',{asm:b=>SCR.filter(p=>!past([20,26],p)).forEach(p=>flat(b,p[0],p[1],18.6,.9)),ex:b=>SCR.forEach(p=>{b.disc('z',138,p[0],p[1],2.6,'#5a3a10',{raw:true});b.cyl('z',p[0],p[1],152,164,1.4,MAT.steelD);flat(b,p[0],p[1],164,3);})});
+const mark=(b,z,cut)=>{b.flat('z',z,[[-126,-114],[-117,-114],[-121.5,-126]],'#a77a5a',{raw:true});if(!cut)b.text('z',z,-86,124,'100 x 100',9.5,'#a77a5a',{w:500});
+ [[-118,120],[115,-119]].forEach(p=>{b.disc('z',z,p[0],p[1],1.7,'#3f454b',{raw:true});});b.lines([[[-122,120,z],[-149,120,z]],[[119,-119,z],[149,-119,z]]],.7,.9,'#a77a5a');
+ [[-120,-84],[120,-84],[-120,84],[120,84]].filter(p=>!cut||!past(K.frm,p)).forEach(p=>b.disc('z',z,p[0],p[1],2.1,'#30353b',{raw:true}));};
+const sink=(b,z,L,r,k)=>L.forEach(p=>{b.disc('z',z,p[0],p[1],r,'#7f868d',{raw:true});b.disc('z',z+.02,p[0],p[1],k,'#2c3137',{raw:true});});
+part('외부 프레임',{asm:b=>{b.prism('z',cutF(150,128,17,111,109.6,6,K.frm),0,20,MAT.steel,{m:1});b.rect('x',K.frm[0],109.8,127.8,.2,19.8,CUT);b.rect('y',K.frm[1],111.2,149.8,.2,19.8,CUT);b.rect('x',150,-32,26,3,9,'#4a5057',{raw:true});mark(b,20,true);},
+ ex:b=>{b.prism('z',full(150,128,17),74,104,MAT.steel,{holes:[full(111,109.6,6)],m:1});b.rect('x',150,-32,26,80,87,'#4a5057',{raw:true});mark(b,104);sink(b,104,BOLT,6.4,3.4);sink(b,104,INS,5.6,3.6);sink(b,104,BUSH,10.6,8);}});
+const boltAt=(b,z,L,len)=>L.forEach(p=>b.screw(p[0],p[1],z,5.5,6,{drive:'hex',len,d:3,c:MAT.steel}));
+part('육각 볼트 8개',{asm:b=>{boltAt(b,12.5,BOLT.filter(p=>past(K.frm,p)),12.5);BOLT.filter(p=>!past(K.frm,p)).forEach(p=>{b.disc('z',20,p[0],p[1],6.2,'#3b4147',{raw:true});b.disc('z',20.02,p[0],p[1],5.3,MAT.steel);});},ex:b=>boltAt(b,146,BOLT,26)});
+part('나사 심 4개 (인서트)',{asm:b=>INS.filter(p=>!past(K.frm,p)).forEach(p=>{b.disc('z',20,p[0],p[1],5.2,MAT.steel,{e:true});b.disc('z',20.02,p[0],p[1],3,'#2c3137',{raw:true});}),ex:b=>INS.forEach(p=>{b.tube('z',p[0],p[1],128,146,3,5.2,MAT.steel);b.lines(range(4,k=>[[p[0]+4.4,p[1]-2.6,131+k*4],[p[0]+3.7,p[1]+3.7,131+k*4],[p[0]-2.6,p[1]+4.4,131+k*4]]),.5,.5);})});
+part('안내 부싱 2개',{asm:b=>BUSH.forEach(p=>{b.tube('z',p[0],p[1],20,21,7.1,10.3,'#d9b13f');b.disc('z',20,p[0],p[1],7.1,'#23272c',{raw:true});}),ex:b=>BUSH.forEach(p=>{b.tube('z',p[0],p[1],124,140,7.1,9.2,'#cfa638');b.tube('z',p[0],p[1],140,144,7.1,10.8,'#d9b13f');})});
+
+/* ── ⑦ 검사할 칩 ── */
+part('솔더볼 9,797개',{asm:b=>b.field('ball',PIN.filter(p=>past([35,41],p)&&!past(K.ball,p)),{z0:10.3,r:.62,c:MAT.solder}),ex:b=>{b.dots('z',156,PIN.filter(p=>!(p[0]>94||p[1]>94)),1.6,'#a4aab2');b.field('ball',RIM,{z0:155.2,r:.86,c:MAT.solder});}});
+const subst=(b,z0,z1,P,c)=>{b.prism('z',P,z0,z1,'#c3ad72',{t:'#2f7550'});CUK.forEach(k=>{const z=z0+(z1-z0)*k;b.lines(c?[[[-100,100,z],[c[0],100,z]],[[100,-100,z],[100,c[1],z]],[[c[0],c[1],z],[c[0],100,z]],[[c[0],c[1],z],[100,c[1],z]]]:[[[-100,100,z],[100,100,z]],[[100,-100,z],[100,100,z]]],.7,.85,'#c2702b');});};
+const subCaps=(b,z,c)=>range(18).forEach(i=>[[-95,-85+i*10,0],[95,-85+i*10,0],[-85+i*10,-95,1],[-85+i*10,95,1]].filter(p=>!c||!past([c[0]-5,c[1]-5],p)).forEach(([x,y,v])=>b.cap(x,y,z,4.4,2.4,2,{y:!v})));
+part('패키지 기판',{asm:b=>{subst(b,10.9,16,cutP(100,100,1,K.sub),K.sub);subCaps(b,16,K.sub);},ex:b=>{subst(b,182,192,full(100,100,1));subCaps(b,192);}});
+part('실리콘 칩',{asm:b=>b.box(-45,45,-45,45,16,17.4,MAT.die),ex:b=>{b.box(-45,45,-45,45,192.6,197,MAT.die);}});
+const ihs=(b,z0,z1,P)=>{b.prism('z',P,z0,z1,'#c9ccd1',{m:1});};
+part('금속 덮개',{asm:b=>{ihs(b,16,21,cutP(91,91,6,K.ihs));b.rect('x',K.ihs[0],K.ihs[1]+.2,90.8,16.2,20.8,CUT);b.rect('y',K.ihs[1],K.ihs[0]+.2,90.8,16.2,20.8,CUT);},ex:b=>{const P=cutP(91,91,6,[-6,2]);ihs(b,198,210,P);b.rect('x',-6,2.4,90.6,198.4,209.6,CUT);b.rect('y',2,-5.6,90.6,198.4,209.6,CUT);}});
+
+/* ── ⑧ 뚜껑 몸체 ── */
+/* 손잡이 팔: (x,z) 중심선을 두께 w 로 벌린다 */
+const strip=(q,t)=>{const N=q.map((p,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[-(b[1]-a[1])/l,(b[0]-a[0])/l];});return q.map((p,i)=>[p[0]+N[i][0]*t/2,p[1]+N[i][1]*t/2]).concat(q.map((p,i)=>[p[0]-N[i][0]*t/2,p[1]-N[i][1]*t/2]).reverse());};
+const lidBody=(b,z,cut)=>{const c=C.black,s=C.blackD,F=(x,y,r,z0,z1,o)=>b.prism('z',cut?cutF(x,y,r,104,104,6,K.lid):full(x,y,r),z0,z1,s,Object.assign({t:c},cut?{}:{holes:[full(104,104,6)]},o));
+ F(150,128,10,z,z+18);F(138,128,8,z+18,z+42);
+ if(cut){[[128,z+.2,z+41.8]].forEach(([y,a,d])=>b.rect('x',K.lid[0],104.2,y-.2,a,d,CUT));b.rect('y',K.lid[1],104.2,149.8,z+.2,z+17.8,CUT);b.rect('y',K.lid[1],104.2,137.8,z+18,z+41.8,CUT);}
+ [1,-1].forEach(k=>{const Y=(a,d)=>k>0?[a,d]:[-d,-a],x1=cut&&k>0?K.lid[0]:26,[p,q]=Y(119,128),[u,v]=Y(104,108.5),[g,h]=Y(108.5,119);b.box(-26,x1,p,q,z+42,z+54,s,{t:c});b.box(-20,cut&&k>0?x1:20,u,v,z+42,z+50,s,{t:c});b.rect('z',z+42,-24,cut&&k>0?x1-.4:24,g,h,'#25282c',{raw:true});if(k>0){b.disc('y',128,-6,z+48,2.6,'#b9bfc5',{e:true});b.rect('y',128.02,-8,-4,z+47.7,z+48.3,'#3b4046',{raw:true});}
+  /* 걸쇠를 받는 튀어나온 자리 */
+  const [m,n]=k>0?[138,161]:[-161,-138];b.box(m,n,-32,26,z+7,z+42,s,{t:c});});
+ [[-128,-116],[128,-116],[-128,116],[-122,-60],[122,-60],[-122,60]].forEach(p=>{b.disc('z',z+42,p[0],p[1],2.6,'#c2c7cc',{e:true});b.rect('z',z+42.02,p[0]-2.1,p[0]+2.1,p[1]-.4,p[1]+.4,'#3b4046',{raw:true});});};
+part('뚜껑 몸체',{asm:b=>lidBody(b,20,true),ex:b=>lidBody(b,220,false)});
+const latch=(b,z)=>[1,-1].forEach(k=>{const X=(a,d)=>k>0?[a,d]:[-d,-a],[p,q]=X(161,167);b.box(p,q,-28,22,z+4,z+36,'#45484e',{t:'#5a5d63'});b.prism('y',k>0?[[161,z+36],[167,z+36],[170,z+54],[163,z+54]]:[[-161,z+36],[-167,z+36],[-170,z+54],[-163,z+54]],-28,22,'#45484e',{t:'#4f5258'});
+ [[-28,-12],[6,22]].forEach(([y0,y1])=>{b.box(p,q,y0,y1,z-17,z+4,'#45484e');const[m,n]=X(147,161);b.box(m,n,y0,y1,z-16.6,z-12,'#5a5d63');});if(k>0)b.lines(range(4,i=>[[167.6+i*.75,-28,z+39.5+i*4],[167.6+i*.75,22,z+39.5+i*4]]),1,.8,'#22252a');
+ b.cyl('y',k*158,z+22,22,30,2,MAT.steel,{r1:1});});
+part('걸쇠 2개',{asm:b=>latch(b,20),ex:b=>latch(b,220)});
+const handle=(b,z)=>{const L=strip([[1,z+34],[-3,z+62],[-26,z+80],[-206,z+166]],13);[[109.4,118],[-118,-109.4]].forEach(([p,q])=>b.prism('y',L,p,q,C.beige));b.cyl('y',-206,z+166,-122,122,5.6,MAT.steel,{m:1});[[118,122.5],[-122.5,-118]].forEach(([p,q])=>b.cyl('y',-206,z+166,p,q,7.4,C.beige));};
+part('손잡이',{asm:b=>handle(b,20),ex:b=>handle(b,220)});
+const cam=(b,z,cut)=>[1,-1].forEach(k=>{const[p,q]=k>0?[109.6,118]:[-118,-109.6];b.box(9,cut&&k>0?23.4:24,p,q,z+42,z+45.4,'#c27a3a');});
+part('캠 받침 2개',{asm:b=>cam(b,20,true),ex:b=>cam(b,220,false)});
+
+/* ── ⑨ 냉각 블록 ── */
+const FIT=[[-22,36],[22,-36]],boss=(()=>{const d=[.52,-.855],n=[.855,.52],R=25,L=48,o=[];for(let i=0;i<=12;i++){const a=(-90+180*i/12)*RD;o.push([d[0]*(L+R*Math.cos(a))+n[0]*R*Math.sin(a),d[1]*(L+R*Math.cos(a))+n[1]*R*Math.sin(a)]);}for(let i=0;i<=12;i++){const a=(90+180*i/12)*RD;o.push([d[0]*(-L+R*Math.cos(a))+n[0]*R*Math.sin(a),d[1]*(-L+R*Math.cos(a))+n[1]*R*Math.sin(a)]);}return o;})();
+const CC=K.lid;
+part('누름판',{asm:b=>{b.prism('z',cutP(93,93,4,CC),21,30,'#b9bfc5',{m:1});b.rect('x',CC[0],CC[1]+.2,92.8,21.2,29.8,CUT);b.rect('y',CC[1],CC[0]+.2,92.8,21.2,29.8,CUT);},ex:b=>b.prism('z',full(93,93,4),300,310,'#b9bfc5',{m:1})});
+const WAY=(z,b)=>{const L=[];for(let i=0;i<10;i++){const x=-81+i*18;L.push(rc(x-5,x+5,-84,84));if(i<9)L.push(rc(x+5,x+13,i%2?-84:74,i%2?-74:84));}b.flats('z',z,L,'#7fb0d6',{eo:.35,ec:INKB});},INKB='#33536e';
+part('냉각판',{asm:b=>{b.prism('z',cutP(100,100,8,CC),30,76,MAT.alu,{m:1});b.rect('x',CC[0],CC[1]+.2,99.8,30.2,75.8,CUT);b.rect('y',CC[1],CC[0]+.2,99.8,30.2,75.8,CUT);b.rect('x',CC[0]+.02,CC[1]+.4,84,44,75.8,'#7fb0d6',{e:true,eo:.35});b.flats('y',CC[1]+.02,[[24.4,32],[40,50],[58,68],[76,86]].map(([p,q])=>rc(p,q,44,75.8)),'#7fb0d6',{e:true,eo:.35});},
+ ex:b=>{b.prism('z',full(100,100,8),310,348,MAT.alu,{m:1});b.prism('z',full(92,92,5),348,348.4,'#aeb4bb');WAY(348.4,b);}});
+const cover=(b,z,P)=>{b.prism('z',P,z,z+15,MAT.alu,{m:1});b.prism('z',boss,z+15,z+34,MAT.alu,{m:1,smooth:40});b.disc('z',z+34,0,0,7,'#2a2f35',{raw:true});[[-90,-90],[90,-90],[-90,90],[90,90],[0,-92],[0,92],[-92,0],[92,0]].filter(p=>P.length>20||!past([14,20],p)).forEach(p=>{b.disc('z',z+15,p[0],p[1],4.2,'#8f969d',{e:true});b.disc('z',z+15.02,p[0],p[1],2.2,'#3b4046',{raw:true,n:6});});};
+part('냉각판 덮개',{asm:b=>{const P=cutP(100,100,8,CC);b.prism('z',P,76,91,MAT.alu,{m:1});b.rect('x',CC[0],CC[1]+.2,99.8,76.2,90.8,CUT);b.rect('y',CC[1],CC[0]+.2,99.8,76.2,90.8,CUT);b.prism('z',boss,91,110,MAT.alu,{m:1,smooth:40});b.disc('z',110,0,0,7,'#2a2f35',{raw:true});[[-90,-90],[90,-90],[-90,90],[0,-92],[0,92],[-92,0],[92,0]].forEach(p=>{b.disc('z',91,p[0],p[1],4.2,'#8f969d',{e:true});b.disc('z',91.02,p[0],p[1],2.2,'#3b4046',{raw:true,n:6});});},ex:b=>cover(b,388,full(100,100,8))});
+const fitting=(b,z)=>FIT.forEach(([x,y])=>{b.cyl('z',x,y,z,z+4,13,MAT.steel);b.prism('z',ringUV(x,y,15,6,20,380),z+4,z+15,MAT.steel,{m:1});b.cyl('z',x,y,z+15,z+21,11,MAT.steelD);b.prism('z',ringUV(x,y,14.5,6,8,368),z+21,z+36,MAT.steel,{m:1});b.tube('z',x,y,z+36,z+42,6,10,MAT.steel);b.disc('z',z+37,x,y,6,'#2a2f35',{raw:true});});
+part('호스 이음 2개',{asm:b=>fitting(b,110),ex:b=>fitting(b,422)});
+const wire=(b,z)=>{const c='#4f8fdc',lay=z-19,loop=(cx,cy,r,h,a0)=>range(17,i=>{const a=(a0+i*22.5)*RD;return[cx+r*Math.cos(a),cy+r*.62*Math.sin(a),h+Math.sin(a*2)*1.6];});b.wire([[0,0,z],[3,-2,z+22],[14,-12,z+30],[36,-34,z+16],[58,-52,z-6],[74,-66,lay+3]],2.2,c,{R:12});[0,1,2].forEach(k=>b.wire(loop(84+k*2,-78-k*1.5,24-k*3,lay+3.4+k*2.6,150),2.2,c));b.wire([[74,-66,lay+3],[66,-60,lay+3]],2.2,c);b.cyl('y',64,lay+6,-86,-78,5,'#2b2d31');b.box(-94,-76,16,28,lay,lay+10,'#e3b93c');b.disc('x',-76,22,lay+5,2.6,'#b5523f',{raw:true});b.wire([[-76,22,lay+5],[-64,14,lay+3],[-48,-8,lay+8],[-34,-14,z+5],[-14,-6,z+12],[0,0,z]],2,c,{R:10});};
+part('온도선',{asm:b=>wire(b,110),ex:b=>wire(b,422)});
+ground(-180,180,-156,156,-21);
+
+/* ── 상세도 ── */
+const FR4='#c3ad72',BU='#b9a368',CU=DC.cu,AU='#e8bf58',BR=C.brass,SHT=C.sheet,PLT=C.plate,GD='#d8d3c4',STL=MAT.steel,SBL=MAT.solder,GRN='#2f7550',LIDC='#c9ccd1',PRS='#b9bfc5',ALU=MAT.alu,WAT='#7fb0d6',PIN1='#dcb052',PIN2='#a9742f',NIK='#a7a9a4',DK='rgba(40,32,18,.72)';
+/* 패키지 기판(구리 4층)과 검사 보드(구리 10줄)의 켜 */
+const SUB=(a,b)=>{const H=b-a,g=H*.045,h=Math.max(H*.036,.45),L=[[a,a+g,GRN]];let z=a+g;CUK.forEach((k,i)=>{const c=a+H*k;L.push([z,c-h/2,i===2?FR4:BU],[c-h/2,c+h/2,CU]);z=c+h/2;});L.push([z,b-g,BU],[b-g,b,GRN]);return L;};
+const BRD=(a,b)=>{const H=b-a,g=H*.04,h=H*.026,L=[[a,a+g,GRN]];let z=a+g;BDK.forEach((k,i)=>{const c=a+H*k,w=i%4===1?h*1.5:h;L.push([z,c-w/2,i%2?FR4:BU],[c-w/2,c+w/2,CU]);z=c+w/2;});L.push([z,b-g,FR4],[b-g,b,GRN]);return L;};
+/* 접지 핀은 셋 가운데 하나: 본 그림의 GNDP 와 같은 규칙 */
+const PC=(i,j)=>(i+j)%3===0?PIN2:PIN1;
+/* 확대해도 함께 굵어지는 선 */
+const PLN=(A,f,p,c,w,o)=>el('polyline',Object.assign({points:p.map(q=>A.F(f,q[0],q[1]).map(v=>v.toFixed(1)).join(',')).join(' '),fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'},o||{}),A.g);
+/* 코일 스프링의 앞모습. u 가운데, z0~z1, 반지름 R, 선 굵기 w, 감은 수 n */
+const coil=(A,u,z0,z1,R,w,n,c)=>{const p=(z1-z0-w)/n,z=i=>z0+w/2+i*p,s=(a,b,k,hi)=>{PLN(A,'L',[a,b],DK,w+1);PLN(A,'L',[a,b],k,w);if(hi)PLN(A,'L',[[a[0]+1,a[1]+w*.24],[b[0]-1,b[1]+w*.24]],'rgba(255,255,255,.6)',w*.26);};for(let i=0;i<n;i++)s([u+R,z(i)+p/2],[u-R,z(i)+p],shade(c,.6));for(let i=0;i<=n;i++)s([u-R,z(i)],[u+R,Math.min(z(i)+p/2,z1-w/2)],c,true);};
+/* 판을 자른 자리에 보이는 구멍: 뒤쪽 벽이 어둡게 보인다 */
+const bore=(A,f,u,w,z0,z1,c)=>{A.rect(f,u-w,u+w,z0,z1,shade(c,.62));A.rect(f,u-w,u+w,z0,z1,'url(#gC)',{stroke:'none'});};
+/* 반으로 자른 둥근 막대의 뒤쪽 절반: 옆으로 휘어 보이는 면과 윗면 */
+const half=(A,u,z0,z1,r,c,o={})=>{const D=A.D,E=range(9,i=>i*45/8*RD),q=(a,z)=>A.Q(u+r*Math.cos(a),D-r*Math.sin(a),z);for(let i=0;i<8;i++)A.poly([q(E[i],z0),q(E[i+1],z0),q(E[i+1],z1),q(E[i],z1)],shade(c,.88-i*.035),{stroke:'none'});A.poly([q(E[8],z0),q(E[8],z1),q(E[0],z1)],'none',{'stroke-opacity':.6});if(!o.open)A.disk(u,D,z1,r,shade(c,1.06),true);};
+/* 자르지 않은 둥근 막대 */
+const rod=(A,f,u,w,z0,z1,c,o)=>{A.rect(f,u-w,u+w,z0,z1,c,o);A.rect(f,u-w,u+w,z0,z1,'url(#gC)',{stroke:'none'});};
+const crownP=(u,w,z,h)=>[[u-w,z],[u-w,z+h],[u-w*.52,z+h*.3],[u,z+h*.94],[u+w*.52,z+h*.3],[u+w,z+h],[u+w,z]];
+/* 자르지 않은 포고핀: 통 zb~zt, 플런저 끝 tip */
+const whole=(A,f,u,w,tip,zb,zt,c,o={})=>{const h=o.h||w*.75;rod(A,f,u,w*.44,tip,zb,shade(c,1.06));rod(A,f,u,w,zb,zt,c);if(o.col)rod(A,f,u,w*1.3,o.col,o.col+w*.45,c);const p=crownP(u,w,zt,h).map(q=>A.F(f,q[0],q[1]));A.poly(p,shade(c,1.08));A.poly(p,'url(#gC)',{stroke:'none'});};
+/* 길이로 자른 포고핀. tip 플런저 끝, head 플런저 머리 윗면, zb~zt 통, w 통의 반폭 */
+const cutPin=(A,u,w,tip,head,zb,zt,n,o={})=>{const t=w*.24,g=w*.42,h=o.h||w*.75,c=PIN1,wall='#d9b866',L=q=>LP(A,q,wall),cap=zt-w*.7;
+ LF(A,u-w,u+w,zb,zt,'#6f5829');LF(A,u-w,u+w,zb,zt,'url(#gC)',{stroke:'none'});
+ coil(A,u,head+.6,cap-.6,w-t-w*.2,w*.17,n,'#c3c9cf');
+ const pl=[[u-g,tip+g*.7],[u-g*.45,tip],[u+g*.45,tip],[u+g,tip+g*.7],[u+g,head-w*.62],[u+w-t-.7,head-w*.5],[u+w-t-.7,head],[u-w+t+.7,head],[u-w+t+.7,head-w*.5],[u-g,head-w*.62]];LP(A,pl,'#ead091');LP(A,pl,'url(#gC)',{stroke:'none','fill-opacity':.6});
+ [-1,1].forEach(k=>{L([[u+k*w,zb],[u+k*w,cap],[u+k*(w-t),cap],[u+k*(w-t),zb+t],[u+k*(g+1),zb+t],[u+k*(g+1),zb]]);if(o.col)L([[u+k*w,o.col],[u+k*w*1.32,o.col],[u+k*w*1.32,o.col+w*.5],[u+k*w,o.col+w*.5]]);PLN(A,'L',[[u+k*w,zb],[u+k*w,zt+h]],'#f7dd92',w*.07);});
+ const q=[[u-w,cap],...crownP(u,w,zt,h).slice(1,6),[u+w,cap]];LP(A,q,wall);};
+
+detail('pin',A=>{const W=200,D=80;A.strata(0,W,0,D,[[0,12,FR4],[12,15,GRN]]);A.strata(0,W,0,D,[[23,26,'#d99a45'],[26,37,SHT],[37,86,BR],[86,95,GD],[95,146,BR],[146,157,PLT]]);A.zmin=0;
+ for(let j=0;j<2;j++)for(let i=0;i<3;i++){const x=34+i*66,y=14+j*33;A.disk(x,y,157.2,16,shade(PLT,.6));A.disk(x,y,157.4,12.6,PC(i,j+2));for(let k=0;k<4;k++){const a=(45+k*90)*RD;A.disk(x+7.6*Math.cos(a),y+7.6*Math.sin(a),157.6,2.8,'#f6e2a8');}}
+ [[18,0],[60,1]].forEach(([v,j])=>{const s=PC(3,j+2)===PIN1;bore(A,'R',v,17,37,86,BR);bore(A,'R',v,12.4,86,95,GD);bore(A,'R',v,s?17:11.6,95,146,BR);A.rect('R',v-13,v+13,146,157,shade(PLT,.6));whole(A,'R',v,10.8,15,42,158,PC(3,j+2),{col:81});});
+ [[34,0],[166,2]].forEach(([u,i])=>{const s=PC(i,4)===PIN1;LF(A,u-12,u+12,23,37,shade(SHT,.62));bore(A,'L',u,27,37,86,BR);bore(A,'L',u,19.5,86,95,GD);bore(A,'L',u,s?27:17.6,95,146,BR);LF(A,u-20,u+20,146,157,shade(PLT,.62));LF(A,u-14,u+14,15,18,AU);whole(A,'L',u,17,18,43,158,PC(i,4),{col:78.3});});
+ LF(A,88,112,23,37,shade(SHT,.62));bore(A,'L',100,27,37,86,BR);bore(A,'L',100,19.5,86,95,GD);bore(A,'L',100,27,95,146,BR);LF(A,80,120,146,157,shade(PLT,.62));LF(A,86,114,15,18,AU);
+ cutPin(A,100,17,18,68,43,158,8,{col:77.5});
+ A.call(A.F('L',100,166),'왕관 끝','솔더볼을 네 갈래로 무는 끝');A.call(A.F('L',85.4,128),'도금한 통','황동 통에 금을 입힘 (특허의 예)');A.call(A.F('L',100,108),'스프링','눌린 만큼 되밀어 양 끝을 붙임');A.call(A.F('L',80.4,81.8),'허리 턱','가이드판 밑에 걸려 핀이 빠지지 않음');A.call(A.F('L',77,60),'빈틈','신호 핀이 금속에 닿지 않게 비운 자리');A.call(A.F('L',100,33),'하부 플런저','눌리면 통 속으로 들어가는 막대');A.call(A.F('L',166,120),'인접 접지 핀','상부 블록의 벽에 닿아 접지를 이음');});
+
+detail('crown',A=>{const W=180,D=90,X=112;A.strata(0,W,0,D,[[0,8,BR],[8,32,PLT]]);A.zmin=0;
+ A.disk(X-84,34,32.3,24,shade(PLT,.8));A.disk(X-84,34,32.5,19,shade(PLT,.55));A.disk(X-84,34,32.7,14,PIN1);for(let k=0;k<4;k++){const a=(45+k*90)*RD;A.disk(X-84+8.4*Math.cos(a),34+8.4*Math.sin(a),33,3,'#f6e2a8');}
+ const hp=[[X-28,0],[X-28,24],[X-36,32],[X+36,32],[X+28,24],[X+28,0]];LP(A,hp,shade(PLT,.62));LP(A,hp,'url(#gC)',{stroke:'none'});
+ LF(A,X-19,X+19,0,30,'#6f5829');coil(A,X,1,20,12,3.4,2,'#c3c9cf');[-1,1].forEach(k=>LF(A,k<0?X-19:X+14.5,k<0?X-14.5:X+19,0,20,'#d9b866'));LP(A,[[X-19,20],[X-19,43],[X-10,33],[X,43],[X+10,33],[X+19,43],[X+19,20]],'#d9b866');PLN(A,'L',[[X-19,0],[X-19,43],[X-10,33],[X,43],[X+10,33],[X+19,43],[X+19,0]],'#f7dd92',1.5);
+ const R=32,cz=69,cl=p=>p.map(([a,b])=>[a,Math.min(94,b)]);LP(A,cl(ringP(X,cz,R,56)),'#858b93');LP(A,cl(ringP(X,cz,R-2.2,56)),SBL);
+ const r=rng(11);for(let i=0;i<16;i++){const a=r()*6.28,d=r()*22,u=X+d*Math.cos(a),z=cz+d*Math.sin(a),n=6;if(z>88)continue;LP(A,range(n,k=>{const b=k/n*6.28+r()*.5,s=4+r()*3.4;return[u+s*Math.cos(b),z+s*Math.sin(b)*.8];}),i%3?'#b4b9c0':'#d3d7dc',{'stroke-opacity':.5});}
+ LP(A,cl(ringP(X,cz,R-2.2,56)),'url(#gC)',{stroke:'none','fill-opacity':.55});
+ [[X-19,43],[X,43],[X+19,43]].forEach(([u,z])=>{LP(A,[[u-6,z-7],[u,z+1],[u+6,z-7]],'#e6c679');PLN(A,'L',[[u-6,z-7],[u,z+1],[u+6,z-7]],'#8b6d2a',.9);});
+ A.strata(0,W,0,D,SUB(94,153));LF(A,X-26,X+26,94,98,CU);LF(A,X-24,X+24,92.6,94.4,'#8f969e',{stroke:'none'});[[X-5,98,103],[X-5,105,112],[150,135.4,142.4],[34,105,112],[20,135.4,142.4]].forEach(([u,a,b])=>LP(A,[[u,a],[u+9,a],[u+11,b],[u-2,b]],CU));LF(A,58,68,114,133.4,CU);LF(A,60.5,65.5,114,133.4,'#e7dcc0');for(let i=0;i<24;i++)(i<7||i>8)&&LF(A,4+i*7.4,7+i*7.4,117+i%3*5,118.6+i%3*5,'#e7dcb0',{stroke:'none'});for(let i=0;i<11;i++)RF(A,4+i*7.8,7+i*7.8,117+i%3*5,118.6+i%3*5,'#d2c594',{stroke:'none'});
+ for(let i=0;i<5;i++)A.top([[16+i*34,D],[21+i*34,D],[21+i*34,44+i%2*14],[30+i*34,34+i%2*14],[30+i*34,8],[25+i*34,8],[25+i*34,32+i%2*14],[16+i*34,42+i%2*14]],153.3,'#4a9a70',{stroke:'none'});
+ arrow(A,[[150,188],[150,160]],'#e0341b',2.4);
+ A.call(A.F('R',40,127),'패키지 기판','볼까지 배선을 내려보내는 판');A.call(A.F('L',100,78),'솔더볼','주석이 주성분인 땜납. 녹이지 않고 찍음');A.call(A.F('L',X+30.6,66),'산화막','볼 겉에 생긴 얇은 녹. 전기를 막음');A.call(A.F('L',X-19,42),'뾰족한 끝','산화막을 뚫고 속의 깨끗한 금속에 닿음');A.call(A.F('L',X-32,28),'비탈진 구멍','비껴 내려온 볼을 핀 한가운데로 이끎');A.call(A.F('L',X-16.8,12),'포고핀','아래에서 스프링이 되밀고 있음');A.call(A.F('L',150,176),'누르는 힘','핀 하나에 31g (아이언우드 제품)');});
+
+detail('press',A=>{const W=200,D=100;A.strata(0,W,0,D,[[0,9,FR4],[9,12,GRN]]);A.zmin=0;[50,150].forEach(u=>LF(A,u-16,u+16,12,14.6,AU));A.strata(0,W,0,D,[[22,30,SHT],[30,84,BR],[84,92,PLT]]);
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++){const x=50+i*100,y=16+j*42;A.disk(x,y,92.3,15,shade(PLT,.6));A.cyl(x,y,92.4,i?93:105,12.4,j?PIN1:PIN2);}
+ [50,150].forEach(u=>{LF(A,u-10,u+10,22,30,shade(SHT,.62));bore(A,'L',u,21,30,84,BR);LF(A,u-15,u+15,84,92,shade(PLT,.62));});
+ cutPin(A,50,13,14.6,46,36,100,9,{h:9});cutPin(A,150,13,14.6,46,24,88,7,{h:9});
+ const chip=(x0,x1,z,u)=>{A.ball(u,D,z+14,14.6,SBL);A.strata(x0,x1,0,D,SUB(z+25,z+52));LF(A,u-9,u+9,z+25,z+27,CU);};chip(8,92,132,50);chip(108,192,93,150);
+ [[4,109],[104,97]].forEach(([u,z])=>PLN(A,'L',[[4,z],[u===4?98:196,z]],'#4d545b',.8,{'stroke-dasharray':'3 2.4'}));PLN(A,'L',[[102,97],[102,109]],'#1e1e1e',1.1);[97,109].forEach(z=>PLN(A,'L',[[99.6,z],[104.4,z]],'#1e1e1e',1.1));PLN(A,'L',[[190,14.6],[190,97]],'#1e1e1e',1.1);[14.6,97].forEach(z=>PLN(A,'L',[[187.6,z],[192.4,z]],'#1e1e1e',1.1));
+ arrow(A,[[154,188],[154,152]],'#e0341b',2.6);
+ A.call(A.F('L',50,70),'가압 전','스프링이 펴져 끝이 위로 나와 있음');A.call(A.F('L',102,103),'눌리는 깊이','0.85mm (스미스 제품)');A.call(A.F('L',161,60),'가압 후','통이 내려오며 스프링이 줄어듦');A.call(A.F('L',190,40),'검사 높이','누른 뒤 4.90mm (스미스 제품)');A.call(A.F('L',154,172),'뚜껑의 힘','볼 9,797개가 모두 닿을 때까지 누름');A.call(A.F('L',58,13.4),'보드 접점','눌리는 동안 플런저 끝은 제자리');});
+
+detail('plating',A=>{const W=180,D=110,r=rng(5);A.strata(0,W,0,D,[[0,54,'#d4b05a'],[54,63,'#c5c0b6'],[63,74,AU]]);
+ for(let i=0;i<46;i++){const u=6+r()*166,z=4+r()*44,s=4+r()*5,n=6;LP(A,range(n,k=>{const b=k/n*6.28+r()*.6;return[Math.max(1,Math.min(179,u+s*Math.cos(b))),Math.max(1,Math.min(53,z+s*.8*Math.sin(b)))];}),['#dcbc6d','#c9a24a','#d9b661'][i%3],{'stroke-opacity':.55});}
+ for(let i=0;i<22;i++)LF(A,2+i*8,2+i*8+.9,54.5,62.5,'rgba(255,255,255,.28)',{stroke:'none'});for(let i=0;i<30;i++)LF(A,1+i*6,1+i*6+.7,63.5,73.6,'rgba(120,80,0,.2)',{stroke:'none'});
+ for(let i=0;i<14;i++){const v=6+i*7.4;RF(A,v,v+.9,54.5,73,'rgba(255,255,255,.2)',{stroke:'none'});}
+ A.top(range(17,i=>{const a=Math.PI*(1+i/16);return[120+24*Math.cos(a),D+52*Math.sin(a)];}),74.2,'#d7a93c',{stroke:'none'});LP(A,[[96,74.4],[104,68],[116,65],[128,66.5],[138,70],[144,74.4]],'#b5862a',{stroke:'none'});PLN(A,'L',[[96,74],[104,68],[116,65],[128,66.5],[138,70],[144,74]],'#8b6d2a',1);
+ for(let i=0;i<9;i++)A.top([[92+i*6,20+i%3*8],[94.4+i*6,20+i%3*8],[90+i*6,104],[87.6+i*6,104]],74.2,'#c99a2e',{stroke:'none','fill-opacity':.65});
+ [[30,40,7],[46,70,5],[66,28,6],[160,60,6],[150,88,4.4],[24,84,4.6]].forEach(([x,y,s],i)=>{A.top(range(9,k=>{const a=k/9*6.28;return[x+s*(1+.3*Math.sin(k*2.3+i))*Math.cos(a),y+s*(1+.3*Math.cos(k*1.7+i))*Math.sin(a)];}),75,'#aeb4bb');A.top(range(9,k=>{const a=k/9*6.28;return[x-1+s*.55*Math.cos(a),y-1+s*.55*Math.sin(a)];}),75.6,'#d3d7dc',{stroke:'none'});});
+ A.call(A.F('L',40,68.5),'금','녹슬지 않아 닿기만 해도 통함 (특허의 예)');A.call(A.F('L',64,58.5),'밑도금','금을 황동에 잘 붙이는 금속막 (일반적인 방식)');A.call(A.F('L',84,26),'황동','깎기 쉽고 전기가 잘 통하는 바탕 (특허의 예)');A.call(A.F('L',116,66),'닳은 자리','볼을 찍을 때마다 조금씩 벗겨짐');A.call(A.Q(160,60,75.4),'묻어난 주석','볼에서 옮아 붙은 찌꺼기. 저항을 키움');A.call(A.Q(150,30,74.4),'접촉 저항','평균 55mΩ (스미스 제품)');});
+
+detail('coax',A=>{const W=200,D=110;A.strata(0,W,0,D,[[0,12,GD],[12,92,BR],[92,102,PLT]]);
+ for(let j=0;j<2;j++)for(let i=0;i<3;i++){const x=36+i*64,y=22+j*46;A.disk(x,y,102.3,15,shade(PLT,.58));A.disk(x,y,102.5,11.6,PC(i,j));for(let k=0;k<4;k++){const a=(45+k*90)*RD;A.disk(x+7*Math.cos(a),y+7*Math.sin(a),102.7,2.4,'#f6e2a8');}}
+ const sig=(f,u)=>{bore(A,f,u,24,12,92,BR);A.rect(f,u-13.8,u+13.8,0,12,shade(GD,.62));A.rect(f,u-15,u+15,92,102,shade(PLT,.6));whole(A,f,u,12,-14,-13.9,102,PIN1,{col:-6.2});},gnd=(f,u)=>{A.rect(f,u-13,u+13,0,102,shade(BR,.58));whole(A,f,u,12.6,-14,-13.9,102,PIN2,{col:-6.4});};
+ sig('L',36);gnd('L',100);sig('L',164);gnd('R',22);sig('R',68);
+ [36,164].forEach(u=>[-1,1].forEach(k=>range(8,i=>PLN(A,'L',[[u+k*12.6,20+i*9.4],[u+k*23.4,20+i*9.4]],'#4f86c4',1.1,{'stroke-opacity':.9}))));
+ [[60,74],[60,54],[60,34]].forEach(([u,z])=>{arrow(A,[[u,z],[u+20,z]],'#4f86c4',1.5);});PLN(A,'L',[[87,84],[87,20]],'#fff',1.1,{'stroke-opacity':.7});
+ A.call(A.F('L',36,84),'신호 핀','구멍 한가운데에 떠서 금속에 닿지 않음');A.call(A.F('L',181,44),'빈틈','공기가 절연을 맡아 합선을 막음');A.call(A.F('L',100,46),'접지 핀','상부 블록의 벽에 닿아 블록을 접지로 만듦');A.call(A.F('L',126,78),'상부 블록','핀과 핀 사이를 가로막는 접지 벽');A.call(A.F('L',72,54),'새는 신호','벽에 부딪혀 접지로 빠져나감');A.call(A.F('L',132,6),'가이드판','핀은 지나가고 턱은 못 지나가는 절연 판');A.call(A.F('R',45,97),'핀 판','볼과 금속 블록이 닿지 않게 덮음');});
+
+detail('stack',A=>{const W=220,D=100,Z=[0,10,13,16,20,31,67,75,113,124];A.strata(0,W,0,D,[[0,10,FR4],[10,13,GRN]]);A.zmin=0;for(let k=1;k<4;k++){LF(A,0,W,k*2.5,k*2.5+.9,CU,{stroke:'none'});RF(A,0,D,k*2.5,k*2.5+.9,'#a85c22',{stroke:'none'});}
+ const P=range(9,i=>12+i*24),Y=[16,40,64,88],pad=(x,y)=>A.disk(x,y,13.3,6,AU),dot=(x,y,z,c)=>{A.disk(x,y,z+.2,6.4,shade(c,.55));A.disk(x,y,z+.4,4.8,((x-12)/24+(y-16)/24+2)%3===1?PIN2:PIN1);};
+ P.forEach(u=>LF(A,u-7,u+7,13,15.4,AU));Y.forEach(y=>pad(204,y));
+ [[[16,20,'#d99a45']],[[20,31,SHT]],[[31,67,BR]],[[67,75,GD]],[[75,113,BR]],[[113,124,PLT]]].forEach((s,i)=>{const x1=[212,196,172,148,130,106][i];A.strata(0,x1,0,D,s);const n=[0,196,172,148,130,106][i]||0;P.filter(u=>u<x1-4).forEach(u=>{const last=[196,172,148,130,106,0][i];if(u>last)Y.forEach(y=>dot(u,y,s[0][1],s[0][2]));const g=(u-12)/24%3===1,z0=s[0][0],z1=s[0][1];if(i===2||i===4)LF(A,u-(g&&i===4?6:9.4),u+(g&&i===4?6:9.4),z0,z1,shade(BR,.58));else LF(A,u-6.4,u+6.4,z0,z1,shade(s[0][2],.6));});});
+ A.zmin=0;P.forEach((u,i)=>{const top=[106,130,148,172,196,212].findIndex(x=>u<x-4),zt=[124,113,75,67,31,20][top];if(zt===undefined)return;const g=i%3===1;whole(A,'L',u,5.6,15.4,24,Math.max(zt+3,40),g?PIN2:PIN1,{col:zt>67?64.4:0});});
+ A.call(A.F('L',24,119),'핀 판','칩의 볼을 받아 핀 끝으로 이끄는 판');A.call(A.F('L',48,94),'상부 블록','핀의 위쪽을 감싸 새는 신호를 막음');A.call(A.F('L',72,71),'가이드판','턱보다 작은 구멍이 핀을 못 빠지게 막음');A.call(A.F('L',96,50),'하부 블록','핀을 세우고 접지를 겸하는 금속 판');A.call(A.F('L',60,38),'신호 핀','금속 블록에 닿지 않고 구멍을 지나감');A.call(A.F('L',168,26),'하부 지지 시트','신호 핀을 가운데 세우는 판');A.call(A.Q(204,28,20.1),'하부 가압 필름','핀이 밀어도 시트가 들뜨지 않게 붙듦');A.call(A.F('L',208.8,14.2),'보드 접점','핀마다 하나씩, 1.00mm 간격');});
+const scr=(A,u,z0,z1,w,c)=>{LF(A,u-w,u+w,z0,z1,c);LF(A,u-w,u+w,z0,z1,'url(#gC)',{stroke:'none'});for(let z=z0+1.6;z<z1-1.6;z+=3.4)[-1,1].forEach(k=>LP(A,[[u+k*w,z],[u+k*(w+2),z+1.6],[u+k*w,z+3.2]],c));};
+/* 검사 보드: 구리 10줄 가운데 셋은 넓은 전원층이다 */
+detail('board',A=>{const W=210,D=120,L=[],Z=[];let z=0;for(let i=0;i<10;i++){const h=i%4===1?3:1.9;L.push([z,z+6.6,i%2?BU:FR4]);z+=6.6;L.push([z,z+h,i%4===1?CU:'#c9a86a']);Z.push([z,h]);z+=h;}L.push([z,z+6.6,FR4]);z+=6.6;L.push([z,z+2,GRN]);const T=z+2;A.strata(0,W,0,D,L);
+ Z.forEach(([q,h],i)=>{for(let u=(i*5)%11;u<W-4;u+=11)LF(A,u,u+4,q-4.4,q-3.2,'#e7dcb0',{stroke:'none'});if(i%4===1)return;const s=i%2?9:13;for(let u=(i*5)%s;u<W-6;u+=s)LF(A,u,u+(i%2?4.6:6.4),q,q+h,CU,{stroke:'none'});for(let v=(i*3)%11;v<D-5;v+=11)RF(A,v,v+5,q,q+h,'#a85c22',{stroke:'none'});});
+ [38,92,146].forEach((u,i)=>{const b=i===2?33.2:0;LF(A,u-8,u+8,b,T,CU);LF(A,u-5,u+5,b,T,'#e9dfc6');LF(A,u-5,u-2.6,b,T,'rgba(90,60,20,.25)',{stroke:'none'});if(b)LF(A,u-10,u+10,0,b,shade(FR4,.72));[u-13,u+8].forEach(x=>[Z[1],Z[4],Z[7],Z[9]].forEach(([q,h])=>q>b&&LF(A,x,x+5,q,q+h,CU,{stroke:'none'})));});
+ RF(A,30,44,0,T,CU);RF(A,33.6,40.4,0,T,'#d8cba8');
+ for(let j=0;j<3;j++)for(let i=0;i<5;i++){const x=16+i*22,y=22+j*34;A.disk(x,y,T+.3,8,CU);A.disk(x,y,T+.6,7,AU);}
+ [[134,14],[134,48],[134,82],[170,14],[170,48],[170,82]].forEach(([x,y])=>{A.trect(x-3,x+31,y-3,y+17,T+.3,'#d5b25e');A.box(x,x+7,y,y+14,T,T+13,'#d6d9dc');A.box(x+7,x+21,y,y+14,T,T+13,'#c8a67a');A.box(x+21,x+28,y,y+14,T,T+13,'#d6d9dc');});
+ A.call(A.Q(60,56,T+.6),'보드 접점','핀이 닿는 금도금 자리 9,797개');A.call(A.Q(184,89,T+13),'커패시터','전기를 잠깐 담아 급한 요구를 메움');A.call(A.F('L',31.6,60),'도금 구멍','떨어진 층을 세로로 잇는 구리 통');A.call(A.F('L',62,16.6),'전원층','넓은 구리 판으로 큰 전류를 나름');A.call(A.F('L',111,60.7),'신호층','가는 배선이 검사 장비까지 이어짐');A.call(A.F('L',146,18),'파낸 구멍 (백드릴)','쓰지 않는 구멍 토막을 깎아 신호가 되돌아오지 않게 함');A.call(A.F('R',84,47),'유리섬유 층','90층을 쌓은 두께가 10.2mm (어드반테스트)');});
+
+detail('pad',A=>{const W=190,D=110;A.strata(0,W,0,D,[[0,10,BU],[10,14,CU],[14,44,FR4],[44,48,BU],[48,54,GRN]]);const S=[34,95,156];
+ for(let i=0;i<26;i++)LF(A,3+i*7.3,6.4+i*7.3,18+i%3*8,20+i%3*8,'#e7dcb0',{stroke:'none'});for(let i=0;i<15;i++)RF(A,3+i*7.2,6+i*7.2,20+i%3*8,22+i%3*8,'#d8cc9c',{stroke:'none'});
+ S.forEach(u=>{LP(A,[[u-6,14],[u+6,14],[u+9,44],[u-9,44]],CU);LP(A,[[u-6,14],[u+6,14],[u+9,44],[u-9,44]],'url(#gC)',{stroke:'none','fill-opacity':.5});LF(A,u-22,u+22,48,54,'#fdfdfb',{stroke:'none'});LF(A,u-20,u+20,44,54,CU);LF(A,u-20,u+20,54,58,NIK);LF(A,u-20,u+20,58,61,AU);});
+ for(let j=0;j<2;j++)S.forEach((x,i)=>{const y=20+j*42;A.disk(x,y,54.2,23,'#e9e4d2');A.disk(x,y,61,20,AU);A.disk(x,y,61.2,20,'url(#gT)',false,{stroke:'none'});if(!(j&&i===1)){A.disk(x+2,y-1,61.5,7,'#b98a26');A.disk(x+1.4,y-1.6,61.8,5,'#d9a93a',false,{stroke:'none'});for(let k=0;k<5;k++)A.top([[x-5+k*2.4,y-5],[x-4+k*2.4,y-5],[x-2+k*2.4,y+4],[x-3+k*2.4,y+4]],62,'rgba(110,75,10,.5)',{stroke:'none'});}});
+ S.forEach((u,i)=>{const g=9;if(i===2){LP(A,[[u-6,61.4],[u-2,58.6],[u+3,58.6],[u+6,61.4]],'#8b6d2a',{stroke:'none'});return;}const y=D-3;A.cyl(u,y,61.4,65,5.4,'#dfc27c');A.cyl(u,y,65,69,7.6,'#e4c984');A.cyl(u,y,69,102,g,'#ead091');A.cyl(u,y,98,103,15,i?'#c99d3f':'#96662a');A.cyl(u,y,103,142,17,i?PIN1:PIN2);A.disk(u,y,142.2,12.6,'#6f5829');A.disk(u,y,142.4,9,'#c3c9cf');A.disk(u,y,142.6,5.4,'#5a4720');});
+ A.call(A.F('L',34,86),'하부 플런저','둥근 끝이 접점 한가운데를 누름');A.call(A.F('L',95,124),'핀의 통','속에 든 스프링이 아래로 되밂');A.call(A.F('L',110,59.6),'금도금','닳고 녹스는 것을 막는 맨 위 금속막');A.call(A.F('L',170,56),'니켈','구리가 금 속으로 번지지 않게 함');A.call(A.F('L',156,49),'구리 패드','보드 배선으로 이어지는 바닥');A.call(A.Q(158,61,61.8),'눌린 자국','같은 자리를 되풀이해 찍은 흔적');A.call(A.F('L',178,28),'검사 보드','구리 기둥을 타고 90층 배선으로 이어짐');});
+
+/* 핀은 어디서나 25칸(1mm) 간격이다. i 는 가로줄, j 는 세로줄 */
+detail('island',A=>{const W=189,D=118,X=102,U=i=>14+i*25,V=j=>18+j*25;A.strata(0,W,0,D,[[-52,-44,GD],[-44,10,BR],[10,38,PLT]]);
+ const tip=(x,y,z,R,r,c)=>{A.disk(x,y,z,R,shade(PLT,.5));A.disk(x-.8,y-.8,z+.2,R-1.2,shade(PLT,.64),false,{stroke:'none'});A.disk(x,y,z+.3,r,c);for(let k=0;k<4;k++){const a=(45+k*90)*RD;A.disk(x+r*.62*Math.cos(a),y+r*.62*Math.sin(a),z+.5,r*.24,'#f6e2a8',false,{stroke:'none'});}};
+ for(let j=0;j<4;j++)for(let i=0;i<4;i++)tip(U(i),V(j),38.2,5.8,5,PC(i,j));
+ A.strata(X,W,0,D,[[38,48,'#e6d0b1']]);A.zmin=0;for(let j=0;j<4;j++)for(let i=4;i<7;i++)tip(U(i),V(j),48.2,9.4,5,PC(i,j));
+ range(7).forEach(i=>{const u=U(i),g=PC(i,4)===PIN2,k=i>3,r=k?9.4:5.8,b=g?5.4:8.6;LF(A,u-r,u+r,k?14:22,k?48:38,shade(PLT,.56));LF(A,u-7.4,u+7.4,10,k?14:22,shade(PLT,.56));LF(A,u-b,u+b,-52,10,shade(BR,.58));whole(A,'L',u,5,-58,-40,k?38:30,PC(i,4),{h:5});});
+ range(4).forEach(j=>{const v=V(j),g=PC(7,j)===PIN2,b=g?5.4:8.6;RF(A,v-9.4,v+9.4,14,48,shade(PLT,.5));RF(A,v-7.4,v+7.4,10,14,shade(PLT,.5));RF(A,v-b,v+b,-52,10,shade(BR,.5));whole(A,'R',v,5,-58,-40,38,PC(7,j),{h:5});});
+ PLN(A,'L',[[X,38],[X,48],[W,48]],'#fff',1.1,{'stroke-opacity':.8});PLN(A,'L',[[14,-65],[39,-65]],'#1e1e1e',1);[14,39].forEach(u=>PLN(A,'L',[[u,-68],[u,-62]],'#1e1e1e',1));A.zmin=-60;
+ A.call(A.Q(39,68,38.4),'외부 구멍','지름 약 0.45mm. 핀 끝만 드러남');A.call(A.Q(139,68,48.4),'돌출부 구멍','지름 약 0.75mm로 큼');A.call(A.F('L',X+.6,43),'돌출부 단차','가로세로 약 29mm. 까닭은 비공개');A.call(A.F('L',164,41),'핀 끝','가운데에도 핀이 841개 있음');A.call(A.F('L',51.5,30),'핀 판','크림색 플라스틱으로 보임 (확인 못 함)');A.call(A.F('L',26.5,-65),'간격','어디서나 똑같이 1.00mm');A.call(A.F('R',55.5,-20),'상부 블록','솟은 자리 아래에도 똑같이 이어짐');});
+
+detail('align',A=>{const W=200,D=84;A.strata(0,W,0,D,[[0,8,FR4],[8,11,GRN]]);A.strata(62,W,0,D,[[14,18,'#d99a45'],[18,24,SHT],[24,40,BR],[40,54,BR],[54,62,PLT]]);A.zmin=0;LF(A,62,W,39.4,40.6,GD,{stroke:'none'});
+ ext(A,[[2,14],[52,14],[52,122],[2,122]],D,STL);for(let i=0;i<8;i++)LF(A,4+i*6,4+i*6+.8,16,120,'rgba(255,255,255,.3)',{stroke:'none'});
+ range(6,i=>122+i*15).forEach(u=>{LF(A,u-3.6,u+3.6,14,62,shade(BR,.6));whole(A,'L',u,3.4,11,18,62,(u-122)/15%3===1?PIN2:PIN1,{h:3});A.ball(u,D,69,5,SBL);});
+ A.strata(112,W,0,D,SUB(74,108));A.strata(130,W,0,D-14,[[108,122,LIDC]]);A.zmin=0;
+ const G=[[58,62],[58,118],[84,118],[108,78],[108,62]];ext(A,G,D,'#e2a233');LP(A,G,CUT);LP(A,[[84,118],[108,78],[108,72],[82,115]],'rgba(200,140,40,.35)',{stroke:'none'});
+ LF(A,66,76,30,62,'#8e959d');scr(A,71,30,62,3.6,'#aab1b8');LF(A,62.6,79.4,104,118,'#f3f3f0');LF(A,64,78,104,115,MAT.steelD);LF(A,69.6,72.4,110,115,'#3b4046');LF(A,67.4,74.6,62,104,'#aab1b8');LF(A,67.4,74.6,62,104,'url(#gC)',{stroke:'none'});
+ const gh=[[74,140],[166,140],[166,158],[74,158]].map(([u,z])=>[u-2,z+8]);LP(A,gh,'rgba(120,190,150,.18)',{stroke:'#3c7f5c','stroke-dasharray':'4 3','stroke-width':.9});arrow(A,[[84,142],[92,124],[106,102],[110,96]],'#5d656e',2);
+ A.call(A.F('L',97,98),'비탈진 벽','비껴 내려온 칩을 안쪽으로 미끄러뜨림');A.call(A.F('L',64.4,84),'정렬 프레임','변마다 턱이 둘이라 칩이 돌지 않음');A.call(A.F('L',71,100),'일자 나사','정렬 프레임을 고정함 (물리는 자리는 대표 배치)');A.call(A.F('L',26,70),'외부 프레임','보드와 후면 받침판에 볼트로 묶인 틀');A.call(A.F('L',178,91),'검사할 칩','가로세로 100mm. 아래로 볼 9,797개');A.call(A.F('L',182,69),'솔더볼','제자리에 앉으면 핀과 딱 맞음');A.call(A.F('L',152,157),'처음 놓인 자리','조금 비껴 놓아도 비탈을 타고 내려감');});
+
+detail('bolt',A=>{const W=200,D=88;A.strata(0,W,0,D,[[0,30,MAT.aluD]]);A.strata(0,W,0,D,BRD(34,83));A.strata(0,110,0,D,[[84,140,STL]]);A.zmin=0;[[34]].forEach(([y])=>{A.disk(55,y,140.3,17,'#7f868d');A.disk(55,y,140.5,14.4,STL);A.top(ringUV(55,y,7.4,6,0,360).slice(0,6),140.8,'#2c3137');});
+ A.strata(120,W,0,D,[[86,89,'#d99a45'],[89,94,SHT],[94,108,BR],[108,111,GD],[111,124,BR],[124,130,PLT]]);
+ A.zmin=0;for(let i=0;i<5;i++){const u=130+i*15;LF(A,u-3.6,u+3.6,86,130,shade(BR,.6));whole(A,'L',u,3.4,83,90,130,i%3===1?PIN2:PIN1,{h:3});A.ball(u,D,137,5,SBL);}A.strata(122,W,0,D,SUB(142,164));
+ LF(A,37,73,118,140,'#e3e5e6');LF(A,45,65,30,118,'#e3e5e6');LF(A,40,70,119,137,'#aeb5bc');LF(A,40,70,119,137,'url(#gC)',{stroke:'none'});LF(A,49,61,127,137,'#3b4046');LF(A,47.5,62.5,30,119,'#b9bfc6');LF(A,47.5,62.5,30,119,'url(#gC)',{stroke:'none'});LF(A,39.5,70.5,2,32,STL);LF(A,39.5,70.5,2,32,'url(#gT)',{stroke:'none'});LF(A,45.6,64.4,2,32,'#7f868d');scr(A,55,4,32,7,'#b9bfc6');
+ for(let i=0;i<7;i++)LF(A,4+i*4.6,4.8+i*4.6,86,138,'rgba(255,255,255,.28)',{stroke:'none'});
+ arrow(A,[[160,196],[160,168]],'#e0341b',2.6);arrow(A,[[160,24],[160,14],[78,14]],'#e0341b',2.2);arrow(A,[[30,20],[30,100]],'#e0341b',2.2);
+ A.call(A.F('L',66,130),'육각 볼트','머리를 묻어 뚜껑과 부딪히지 않음');A.call(A.F('L',94,112),'외부 프레임','소켓을 둘러싸고 보드에 눌러 묶음');A.call(A.F('L',176,60.5),'검사 보드','앞뒤 금속판 사이에 끼인 기판');A.call(A.F('L',182,22),'후면 받침판','보드가 휘어 핀이 뜨지 않게 받침');A.call(A.F('L',42.6,12),'볼트 받이','볼트의 나사산이 물리는 자리');A.call(A.F('L',160,186),'누르는 힘','칩, 핀, 보드를 지나 후면 받침판에 닿음');A.call(A.F('L',30,66),'반력 (되돌아오는 힘)','볼트를 타고 외부 프레임과 뚜껑으로 올라감');});
+detail('bush',A=>{const W=190,D=78;A.strata(0,W,0,D,[[0,8,FR4],[8,11,GRN]]);A.strata(0,W,0,D,[[14,92,STL]]);A.zmin=0;for(let i=0;i<20;i++){const u=4+i*9.4;if(u<44||u>144)LF(A,u,u+.9,16,90,'rgba(255,255,255,.3)',{stroke:'none'});}
+  LF(A,49,141,14,92,'#d8dcdf');LF(A,62,128,14,96,'#8f7426');LF(A,62,128,14,96,'url(#gC)',{stroke:'none'});[[49,62],[128,141]].forEach(([a,b])=>{LF(A,a,b,16,92,'#d9b13f');LF(A,a,b,16,92,'url(#gT)',{stroke:'none'});});half(A,95,92,99,54,'#e0b944');A.disk(95,D,99.2,33,'#8f7426',true);[[41,62],[128,149]].forEach(([a,b])=>LF(A,a,b,92,99,'#e0b944'));half(A,95,99,150,29,'#c3c8ce',{open:true});
+ const pin=[[67,150],[67,44],[73,34],[85,24],[105,24],[117,34],[123,44],[123,150]];LP(A,pin,'#c3c8ce');LP(A,pin,'url(#gC)',{stroke:'none'});LF(A,67,123,60,62,'rgba(255,255,255,.5)',{stroke:'none'});
+ A.strata(20,170,6,D,[[150,176,'#8e959d']]);A.zmin=0;LF(A,67,123,150,176,'#c3c8ce');LF(A,67,123,150,176,'url(#gC)',{stroke:'none'});scr(A,95,156,176,9,'#aab1b8');[[40,40],[150,40]].forEach(([x,y])=>{A.disk(x,y,176.3,8,'#6c747c');A.disk(x,y,176.6,5,'#3b4046');});
+ PLN(A,'L',[[62,6],[128,6]],'#1e1e1e',1);[62,128].forEach(u=>PLN(A,'L',[[u,2.4],[u,9.6]],'#1e1e1e',1));arrow(A,[[182,166],[182,122]],'#5d656e',2);
+ A.call(A.F('L',95,118),'안내 핀','누르는 장치 아래로 나온 강한 핀');A.call(A.F('L',80,29),'좁아지는 끝','조금 비껴 내려와도 구멍을 찾아 들어감');A.call(A.F('L',55,60),'안내 부싱','바깥 약 10.3mm. 닳으면 이것만 바꿈');A.call(A.F('L',95,6),'내경','사진에서 재면 약 7.1mm');A.call(A.F('L',168,50),'외부 프레임','부싱을 제자리에 붙드는 틀');A.call(A.F('L',125.5,70),'좁은 틈','이만큼만 놀아 볼과 핀이 안 어긋남');A.call(A.F('L',148,164),'누르는 장치','캠 뚜껑이나 검사 기계(핸들러)의 머리');});
+
+detail('handler',A=>{const W=220,D=110;A.strata(0,W,0,D,[[0,16,'#9aa19f'],[16,20,'#bfc6c2']]);A.zmin=0;
+ const tray=(x,y,full)=>{A.box(x,x+50,y,y+70,20,28,'#5b6068');for(let i=0;i<2;i++)for(let j=0;j<3;j++){const a=x+4+i*23,b=y+4+j*22;A.trect(a,a+19,b,b+18,28.2,'#3f444b');if(full(i,j)){A.box(a+2,a+17,b+2,b+16,28,31,GRN);A.box(a+4,a+15,b+4,b+14,31,34,'#c9ccd1');}}};
+ tray(6,8,(i,j)=>i+j*2<5);A.box(74,146,14,D,20,30,GRN);LF(A,74,146,22,23.4,CU,{stroke:'none'});LF(A,74,146,25.6,27,CU,{stroke:'none'});A.box(82,138,24,D,30,46,STL);LF(A,92,128,30,43,BR);range(7,i=>95+i*5).forEach((u,i)=>{LF(A,u-1.3,u+1.3,30,45,i%3===1?PIN2:PIN1);});LF(A,92,96,43,48,'#e2a233');LF(A,124,128,43,48,'#e2a233');A.trect(88,132,34,104,46.3,'#e2a233');A.trect(93,127,39,99,46.5,PLT);
+ LF(A,97,123,47,50,GRN);LF(A,100,120,50,54,'#c9ccd1');
+ A.strata(88,132,44,D,[[56,62,PRS],[62,92,ALU],[92,98,'#8e959d']]);A.zmin=0;for(let i=0;i<4;i++){LF(A,92+i*10,98+i*10,68,86,i%2?'#e8a08f':'#9cc3e2');}LF(A,108,112,54,68,'#f3f3f0');A.strata(78,142,34,D,[[98,112,'#5d656e']]);A.zmin=0;[[82,86],[134,138]].forEach(([a,b])=>{LP(A,[[a,98],[a,52],[a+2,48],[b,52],[b,98]],'#c3c8ce');});
+ A.box(102,118,50,72,112,150,'#aab1b8');A.box(4,W,54,68,150,164,'#bfc6c2');for(let i=0;i<9;i++)A.trect(14+i*23,24+i*23,59,63,164.3,'#7f868d');
+ tray(162,8,(i,j)=>i+j*2<2);
+ PLN(A,'L',[[34,40],[34,128],[96,128]],'#5d656e',1.6,{'stroke-dasharray':'5 4'});arrow(A,[[84,128],[98,128]],'#5d656e',2);PLN(A,'L',[[126,128],[186,128]],'#5d656e',1.6,{'stroke-dasharray':'5 4'});arrow(A,[[186,122],[186,46]],'#5d656e',2);arrow(A,[[148,104],[148,74]],'#e0341b',2.4);
+ A.call(A.F('L',98,105),'누르는 머리','칩을 물고 내려와 그대로 누름');A.call(A.F('L',115,78),'온도 조절','뜨겁거나 차게 맞춘 채로 검사함');A.call(A.F('L',84,70),'안내 핀','칩보다 먼저 부싱에 들어가 자리를 맞춤');A.call(A.Q(138,80,42),'소켓','칩만 바뀌고 소켓은 그 자리에 있음');A.call(A.Q(19.5,65,34.2),'검사 전 트레이','검사할 칩을 기계가 하나씩 집어 감');A.call(A.Q(186,30,34),'검사 후 트레이','검사 결과에 따라 다른 트레이에 놓음');A.call(A.F('L',148,92),'누르는 힘','큰 칩은 자리마다 힘을 따로 맞춤');});
+
+detail('chip',A=>{const W=210,D=120;A.zmin=-24;range(8,i=>14+i*26).forEach(u=>A.ball(u,D-4,-10,10.4,SBL));range(3,i=>20+i*34).forEach(v=>A.ball(W-4,v,-10,10.4,'#aeb4bb'));
+ const L=[[0,3,GRN]];let z=3;[BU,BU,FR4,BU,BU].forEach((c,i)=>{const h=i===2?26:9;L.push([z,z+h,c]);z+=h;L.push([z,z+2.6,CU]);z+=2.6;});L[L.length-1]=[z-2.6,z,GRN];const T=z;A.strata(0,W,0,D,L);
+ [14.6,26.2,54.8].forEach((q,k)=>{for(let i=0;i<9;i++)LF(A,8+i*23+k*5,16+i*23+k*5,q,q+2.6,k===1?FR4:BU,{stroke:'none'});});for(let i=0;i<12;i++){const u=10+i*17;LP(A,[[u,3],[u+5,3],[u+7,12],[u-2,12]],CU);}[40,96,152].forEach(u=>{LF(A,u,u+9,26.2,54.8,CU);LF(A,u+2.4,u+6.6,28.6,52.4,'#e7dcc0');});for(let i=0;i<14;i++){const u=48+i*8.4;LP(A,[[u,T-11.6],[u+3,T-11.6],[u+4.4,T-2.6],[u-1.4,T-2.6]],CU);}
+ A.poly([A.Q(24,28,T),A.Q(186,28,T),A.Q(186,28,T+35),A.Q(24,28,T+35)],shade(LIDC,.72));A.poly([A.Q(24,28,T),A.Q(24,D,T),A.Q(24,D,T+35),A.Q(24,28,T+35)],shade(LIDC,.62));[40,68,96].forEach((y,i)=>A.box(26,32,y,y+5,T,T+4,i%2?'#c8a67a':'#d6d9dc'));
+ ext(A,[[34,T],[176,T],[168,T+9],[42,T+9]],D-24,'#c79a4e');for(let i=0;i<17;i++){const u=46+i*7.4;LF(A,u-1.8,u+1.8,T,T+8.4,SBL);LF(A,u-2.2,u+2.2,T+6.8,T+9,CU);}
+ A.strata(42,168,26,D,[[T+9,T+13,'#7f8595'],[T+13,T+31,MAT.die]]);A.zmin=-24;for(let i=0;i<30;i++)LF(A,44+i*4.1,46.4+i*4.1,T+9.6,T+11.6,'#c5cbe0',{stroke:'none'});
+ A.strata(42,168,26,D,[[T+31,T+35,'#a9b7c6']]);A.strata(6,204,10,D,[[T+35,T+54,'#c9ccd1']]);A.zmin=-24;[[T,T+3,'#4a4d55'],[T+3,T+35.4,LIDC]].forEach(([a,b,c])=>A.poly([A.Q(204,10,a),A.Q(204,D,a),A.Q(204,D,b),A.Q(204,10,b)],shade(c,.8)));[[6,24],[186,204]].forEach(([a,b])=>{LF(A,a,b,T+3,T+36,'#d9dcdf');LF(A,a,b,T,T+3,'#4a4d55');});LF(A,6,204,T+35,T+54,CUT);LF(A,6,204,T+35,T+37,'#cfa04a',{stroke:'none'});LF(A,6,204,T+52,T+54,'#aeb4bb',{stroke:'none'});
+ arrow(A,[[106,T+22],[106,T+72]],'#e0341b',2.4);
+ A.call(A.F('L',190,T+45),'금속 덮개','누름판이 닿는 면. 열을 넓게 퍼뜨림');A.call(A.F('L',66,T+33),'열 전달재 (TIM)','칩과 덮개 사이의 틈을 메워 열을 넘김');A.call(A.F('L',70,T+22),'실리콘 칩','네트워크 신호를 나눠 보내는 본체');A.call(A.F('L',90.4,T+4.4),'범프','칩과 기판을 잇는 아주 작은 땜납');A.call(A.F('R',50,42),'패키지 기판','촘촘한 단자를 1mm 간격으로 넓힘');A.call(A.Q(66,D-4,-10),'솔더볼','소켓의 핀이 닿는 9,797개');A.call(A.F('L',106,T+66),'열','검사하는 동안에도 위로 빼내야 함');});
+
+/* 휜 칩: 기판(구리 4층), 실리콘 칩, 덮개가 함께 휜다. 휨은 크게 과장했다 */
+detail('warp',A=>{const W=220,D=90,n=11,bow=u=>13*Math.pow((u-110)/104,2);A.strata(0,W,0,D,[[0,8,FR4],[8,11,GRN]]);A.strata(0,W,0,D,[[20,26,SHT],[26,62,BR],[62,69,PLT]]);A.zmin=0;
+ for(let j=0;j<3;j++)for(let i=0;i<n;i++){const x=15+i*19,y=12+j*26,c=PC(i,j);A.disk(x,y,69.2,6.2,shade(PLT,.6));A.disk(x,y,71+bow(x)*.5,4.6,c);}
+ range(n,i=>[15+i*19,PC(i,3)]).forEach(([u,c])=>{const h=bow(u),w=shade(c,1.04);LF(A,u-6.4,u+6.4,20,69,shade(BR,.58));LF(A,u-4.6,u+4.6,30,74+h,'#6f5829');coil(A,u,38,68+h,2.8,1.1,Math.round(9-h*.18),'#c3c9cf');LF(A,u-1.8,u+1.8,11,38,'#ead091');[-1,1].forEach(k=>LF(A,k<0?u-4.6:u+3.4,k<0?u-3.4:u+4.6,30,74+h,w));LP(A,crownP(u,4.6,74+h,3.4),w);A.ball(u,D,82.4+h,6.4,SBL);});
+ const slab=(a,b,c,u0=4,u1=216,y0=6)=>{const N=22,p=i=>u0+i*(u1-u0)/N,lo=range(N+1,i=>[p(i),a+bow(p(i))]),hi=range(N+1,i=>[p(i),b+bow(p(i))]);for(let i=0;i<N;i++){const s=hi[i],q=hi[i+1];A.poly([A.Q(s[0],D,s[1]),A.Q(q[0],D,q[1]),A.Q(q[0],y0,q[1]),A.Q(s[0],y0,s[1])],shade(c,1.04+(q[1]-s[1])*.03),{stroke:'none'});}A.poly([A.Q(u1,D,a+bow(u1)),A.Q(u1,y0,a+bow(u1)),A.Q(u1,y0,b+bow(u1)),A.Q(u1,D,b+bow(u1))],shade(c,.78));LP(A,lo.concat(hi.slice().reverse()),c);};
+ SUB(89,121).forEach(([a,b,c])=>slab(a,b,c));slab(121,132,'#7d8187');slab(121,130,MAT.die,64,156);slab(130,132,'#a9b7c6',64,156);[[4,18],[202,216]].forEach(([p,q])=>slab(121,132,LIDC,p,q));slab(132,143,LIDC);
+ A.strata(14,206,8,D,[[158,170,PRS],[170,184,ALU]]);A.zmin=0;[40,82,138,180].forEach(u=>arrow(A,[[u,220],[u,188]],'#e0341b',2.2));PLN(A,'L',[[4,89.4+bow(4)],[4,89.4]],'#1e1e1e',1);PLN(A,'L',[[-3,89.4],[110,89.4]],'#1e1e1e',.8,{'stroke-dasharray':'3 2.4'});PLN(A,'L',[[-3,89.4+bow(4)],[6,89.4+bow(4)]],'#1e1e1e',.8);
+ A.call(A.F('L',180,164),'누름판','평평한 면으로 휜 칩을 고르게 누름');A.call(A.F('L',60,137+bow(60)),'휜 칩','재료마다 늘어나는 정도가 달라 생김');A.call(A.F('L',4,96),'휨 (9천 핀급)','약 0.24mm (세미퀄 발표). 그림은 과장함');A.call(A.F('L',15,52),'외곽 핀','스프링이 덜 눌려도 닿아 있음');A.call(A.F('L',110,52),'중앙 핀','가장 깊이 눌려 휜 만큼을 받아 냄');A.call(A.F('L',186,46),'포고핀','0.85mm까지 눌림 (스미스 제품)');A.call(A.F('L',82,206),'고른 힘','한쪽만 세면 반대쪽 핀이 뜸');});
+
+detail('lid',A=>{const W=220,D=100,BK='#565960';A.strata(0,W,0,D,[[0,8,FR4],[8,11,GRN]]);A.zmin=0;ext(A,[[2,14],[30,14],[30,44],[2,44]],D,STL);A.strata(40,180,0,D,[[14,32,BR],[32,37,PLT]]);A.zmin=0;for(let i=0;i<14;i++){LF(A,45+i*10,48+i*10,11,40,i%3===1?PIN2:PIN1);}
+ A.strata(46,174,4,D,SUB(41,50).concat([[50,58,LIDC]]));A.strata(54,166,8,D,[[58,66,PRS]]);A.strata(46,174,4,D,[[66,104,ALU],[104,120,ALU]]);A.zmin=0;for(let i=0;i<10;i++){const u=110+(-81+i*18)*.64;LF(A,u-3.2,u+3.2,76,103.6,WAT);}
+ ext(A,[[2,44],[40,44],[40,92],[2,92]],D,BK);ext(A,[[190,14],[218,14],[218,44],[190,44]],D,STL);ext(A,[[180,44],[218,44],[218,92],[180,92]],D,BK);[[2,40],[180,218]].forEach(([a,b])=>{LF(A,a,b,44,92,'#dfe2e4');for(let i=0;i<5;i++)PLN(A,'L',[[a+3+i*7,47],[a+9+i*7,89]],'rgba(120,130,140,.35)',.7);});
+ /* 캠: 축보다 아래가 불룩한 발 */
+ const cam=(c)=>{const P=range(25,i=>{const a=(i/24*360)*RD,r=15+8*Math.max(0,Math.cos(a+Math.PI*.62));return[c+r*Math.cos(a),149+r*Math.sin(a)];});return P;};
+ A.box(78,146,D-42,D-28,120,164,BK);ext(A,[[92,120],[146,120],[146,126],[92,126]],22,'#c27a3a');const P=cam(110);ext(A,[[104,153],[122,151],[60,221],[46,215]],16,'#d3c7b8');ext(A,P,16,'#d3c7b8');LP(A,ringP(110,149,6,20),MAT.steelD);LP(A,ringP(110,149,2.6,14),'#3b4046',{stroke:'none'});ext(A,ringP(52,219,9,20),16,'#c3c8cd');LP(A,ringP(52,219,5,16),'#aab1b8');
+ /* 걸쇠 */
+ [1,-1].forEach(k=>{const P=[[218,30],[212,30],[212,24],[226,24],[226,96],[232,118],[224,118],[218,96]].map(([u,z])=>[k>0?u:220-u,z]);ext(A,k>0?P:P.reverse(),34,'#45484e');LP(A,P,'#5a5d63');});LP(A,ringP(222,70,2.6,12),'#c3c8cd');LP(A,ringP(-2,70,2.6,12),'#c3c8cd');
+ arrow(A,[[68,231],[96,236],[126,229],[146,215]],'#5d656e',2);arrow(A,[[110,116],[110,72]],'#e0341b',2.6);arrow(A,[[199,52],[199,84]],'#e0341b',2);
+ A.call(A.F('L',74,197),'손잡이 팔','길수록 작은 힘으로 크게 누름');A.call(A.F('L',110,149),'축','팔이 도는 중심. 몸체에 끼워져 있음');A.call(A.F('L',103,132),'캠','중심에서 벗어난 둥근 발이 아래를 밂');A.call(A.F('L',138,123),'캠 받침','캠에 긁히는 자리를 대신 받음');A.call(A.F('L',168,112),'냉각 블록','캠에 밀려 칩을 누르면서 물로 식힘');A.call(A.F('L',161,54),'검사할 칩','금속 덮개의 윗면이 고르게 눌림');A.call(A.F('L',207,70),'뚜껑 몸체','누르는 힘만큼 위로 밀려 올라감');A.call(A.F('L',225,50),'걸쇠','외부 프레임의 턱을 물어 뜨는 힘을 버팀');});
+
+detail('latch',A=>{const W=180,D=84;A.strata(0,W,0,D,[[0,8,FR4],[8,11,GRN]]);A.zmin=0;const F=[[0,14],[118,14],[118,24],[100,24],[100,40],[118,40],[118,66],[0,66]];ext(A,F,D,STL);for(let i=0;i<12;i++)LF(A,5+i*8,5.9+i*8,16,64,'rgba(255,255,255,.3)',{stroke:'none'});LF(A,100,118,24,40,'#6c747c');
+ ext(A,[[0,68],[126,68],[126,150],[84,150],[84,130],[0,130]],D-16,'#565960');LP(A,[[0,68],[126,68],[126,150],[84,150],[84,130],[0,130]],'#dfe2e4');for(let i=0;i<14;i++)PLN(A,'L',[[4+i*8.6,71],[10+i*8.6,127]],'rgba(120,130,140,.35)',.7);
+ LP(A,[[98,120],[126,120],[126,136],[98,136]],'#eceeef');
+ const S=(u0,u1,z,n)=>{for(let i=0;i<n;i++){const a=u0+(u1-u0)*i/n,b=u0+(u1-u0)*(i+.5)/n,c=u0+(u1-u0)*(i+1)/n;PLN(A,'L',[[b,z+6],[c,z-6]],DK,3.4);PLN(A,'L',[[b,z+6],[c,z-6]],'#8f969e',2.4);PLN(A,'L',[[a,z-6],[b,z+6]],DK,3.4);PLN(A,'L',[[a,z-6],[b,z+6]],'#d3d7dc',2.4);}};
+ const lev=[[130,150],[130,92],[128,44],[104,40],[102,27],[146,25],[148,92],[158,152],[162,182],[148,184],[142,160]];ext(A,lev,60,'#4a4d54');LP(A,lev,'#6a6e75');for(let i=0;i<4;i++)ext(A,[[157+i*.9,154+i*5.4],[164+i*.9,155+i*5.4],[164.4+i*.9,158+i*5.4],[157.4+i*.9,157+i*5.4]],60,'#2f3237');
+ S(100,131,128,6);LP(A,ringP(138,94,8,24),MAT.steel);LP(A,ringP(138,94,8,24),'url(#gC)',{stroke:'none'});LP(A,ringP(138,94,3,14),'#7f868d');
+ arrow(A,[[196,176],[168,176]],'#e0341b',2.4);arrow(A,[[50,84],[50,120]],'#e0341b',2.6);
+ A.call(A.F('L',110,32),'갈고리','외부 프레임의 턱 밑에 걸려 버팀');A.call(A.F('L',60,23),'외부 프레임','옆면을 파서 턱을 냄 (대표 배치)');A.call(A.F('L',138,94),'축','걸쇠가 앞뒤로 흔들리는 중심');A.call(A.F('L',114,128),'스프링','늘 걸린 쪽으로 밀어 둠 (ISC 특허)');A.call(A.F('L',152,170),'누르는 자리','손가락으로 누르면 갈고리가 벌어짐');A.call(A.F('L',50,102),'뚜껑 몸체','칩을 누른 만큼 위로 밀려 올라감');});
+
+/* 냉각 블록: 물길 열 줄. 이음 두 개를 잇는 선을 따라 자른 모습 */
+detail('cool',A=>{const W=220,D=96;A.strata(20,200,0,D,SUB(0,10).concat([[10,24,LIDC]]));A.zmin=0;A.strata(28,192,6,D,[[24,38,PRS]]);A.strata(8,212,0,D,[[38,98,ALU]]);A.zmin=0;LF(A,8,212,38,98,CUT);LF(A,28,192,24,38,CUT);
+ for(let i=0;i<10;i++){const u=110+(-81+i*18)*1.02;LF(A,u-5.1,u+5.1,50,98,WAT);LF(A,u-5.1,u+5.1,50,98,'url(#gL)',{stroke:'none'});PLN(A,'L',[[u-3,93],[u+3,93]],'rgba(255,255,255,.7)',1);}
+ A.strata(8,212,0,D,[[98,124,ALU]]);A.zmin=0;LF(A,8,212,98,124,CUT);A.strata(36,184,18,D,[[124,146,ALU]]);A.zmin=0;LF(A,36,184,124,146,CUT);
+ [[20,20],[200,20]].forEach(([x,y])=>{A.disk(x,y,124.3,5.4,'#8f969d');A.top(ringUV(x,y,3,6,0,360).slice(0,6),124.6,'#3b4046');});
+ const fit=u=>{half(A,u,146,152,16,STL);half(A,u,152,164,17,STL);half(A,u,166,190,17,STL);half(A,u,190,226,10,'#eceeef');A.disk(u,D,226.2,7,shade(WAT,.9),true);LF(A,u-7,u+7,98,146,WAT);LF(A,u-16,u+16,146,152,STL);[[-17,-7],[7,17]].forEach(([a,b])=>{LF(A,u+a,u+b,132,164,CUT);LF(A,u+a,u+b,166,190,CUT);});for(let i=0;i<4;i++)[-1,1].forEach(k=>LP(A,[[u+k*13,134+i*4],[u+k*17,136+i*4],[u+k*13,138+i*4]],'#7f868d'));
+  LF(A,u-7,u+7,146,226,WAT);[[-10,-7],[7,10]].forEach(([a,b])=>LF(A,u+a,u+b,150,226,'#eceeef'));[-1,1].forEach(k=>LP(A,[[u+k*10,166],[u+k*13.4,164],[u+k*13.4,172],[u+k*10,177]],'#c9a552'));};fit(62);fit(158);
+ LF(A,105.6,114.4,24,146,'#2a2f35');A.wire([[110,27],[110,152],[112,176],[122,194],[134,200],[142,198]],3,'#4f8fdc');
+ arrow(A,[[62,222],[62,160]],'#4f86c4',2.4);arrow(A,[[158,164],[158,222]],'#e0341b',2.4);arrow(A,[[86,12],[86,44]],'#e0341b',2);arrow(A,[[134,12],[134,44]],'#e0341b',2);
+ A.call(A.F('L',62,206),'찬 물','바깥 냉각기에서 식혀 다시 들어옴');A.call(A.F('L',163.6,206),'데워진 물','열을 700W까지 싣고 나감 (같은 회사 제품)');A.call(A.F('L',82.5,72),'물길','벽이 많을수록 열을 빨리 넘겨받음');A.call(A.F('L',49,178),'호스 이음','너트를 조이면 속의 고리가 호스를 뭄');A.call(A.F('L',198,111),'냉각판 덮개','물길을 위에서 막고 이음을 받음');A.call(A.F('L',110,132),'온도선','칩 바로 위까지 내려와 온도를 잼');A.call(A.F('L',178,31),'누름판','칩 쪽으로 튀어나와 덮개에 닿는 바닥');A.call(A.F('L',188,17),'검사할 칩','금속 덮개로 열이 올라오는 자리');});
+
+/* 보드 실장 커패시터의 세로 단면: 금속 막이 번갈아 양 끝으로 이어진다 */
+detail('cap',A=>{const W=200,D=84,B='#c8a67a',E='#d6d9dc';A.strata(0,W,0,D,[[0,14,FR4],[14,17,CU],[17,24,BU],[24,28,GRN]]);A.zmin=0;for(let i=0;i<18;i++)LF(A,4+i*11,8+i*11,4+i%3*3.4,5.6+i%3*3.4,'#e7dcb0',{stroke:'none'});
+ [[14,62],[138,186]].forEach(([a,b])=>{A.trect(a,b,8,D,28.2,'#e8bf58');LF(A,a,b,24,28.4,CU);LP(A,[[(a+b)/2-7,17],[(a+b)/2+7,17],[(a+b)/2+10,24],[(a+b)/2-10,24]],CU);});
+ A.box(24,44,14,D,30,104,E);A.box(44,156,14,D,32,102,B);A.box(156,176,14,D,30,104,E);
+ LF(A,30,170,32,102,shade(B,1.12));for(let i=0;i<15;i++){const z=37+i*4.2,l=i%2;LF(A,l?46:30,l?170:154,z,z+1.5,'#6f757c',{stroke:'none'});}
+ for(let i=0;i<40;i++)LF(A,34+i*3.4,35.4+i*3.4,39.4+(i*7%15)*4.2,40.2+(i*7%15)*4.2,'rgba(255,255,255,.35)',{stroke:'none'});
+ [[24,30,44],[170,176,156]].forEach(([a,b,c])=>{LF(A,a,b,30,104,E);const l=Math.min(a,c),r=Math.max(b,c);LF(A,l,r,102,104.6,E);LF(A,l,r,29.6,32,E);});
+ [[24,12],[176,188]].forEach(([u,v])=>LP(A,[[u,28.4],[v,28.4],[(u*1.5+v)/2.5,38],[u,66]],SBL));[[24,46],[154,176]].forEach(([a,b])=>LF(A,a,b,28.4,30,SBL));
+ arrow(A,[[36,118],[36,150],[84,150]],'#e0341b',2.2);PLN(A,'L',[[92,150],[128,150]],'#e0341b',2.2,{'stroke-dasharray':'5 4'});arrow(A,[[128,150],[164,150],[164,118]],'#e0341b',2.2);
+ A.call(A.F('L',100,60.5),'세라믹 층','전기를 담는 아주 얇은 절연층');A.call(A.F('L',62,46.2),'금속 막','한 장씩 번갈아 양 끝에 이어짐');A.call(A.F('L',173,84),'끝 전극','금속 막을 한쪽 끝에서 모두 모음');A.call(A.F('L',181,38),'땜납','커패시터를 보드에 붙이고 전기를 이음');A.call(A.F('L',30,26),'구리 패드','보드 속 전원층으로 이어지는 자리');A.call(A.F('L',68,150),'급한 전기','칩이 갑자기 쓰면 여기서 먼저 나감');});
+
+/* 외부 프레임에 박힌 나사 심의 세로 단면 */
+detail('insert',A=>{const W=190,D=80,SS='#aab1b8';A.strata(0,W,0,D,[[0,8,FR4],[8,11,GRN]]);A.strata(0,W,0,D,[[14,100,STL]]);A.zmin=0;for(let i=0;i<22;i++){const u=3+i*8.6;if(u<66||u>122)LF(A,u,u+.9,16,98,'rgba(255,255,255,.35)',{stroke:'none'});}
+ LF(A,71,119,30,100,SS);LF(A,71,119,30,100,'url(#gT)',{stroke:'none'});for(let z=32;z<97;z+=5)[-1,1].forEach(k=>LP(A,[[95+k*23.6,z],[95+k*27.6,z+2.5],[95+k*23.6,z+5]],SS));half(A,95,99.4,100.4,24,SS,{open:true});
+ LF(A,82,108,20,100,'#4a5057');LF(A,82,108,20,30,'#6c747c');for(let z=32;z<97;z+=4)[-1,1].forEach(k=>LP(A,[[95+k*13.4,z],[95+k*10.4,z+2],[95+k*13.4,z+4]],SS));
+ A.strata(26,164,6,D,[[110,132,'#8e959d']]);A.zmin=0;LF(A,82,108,110,132,'#4a5057');
+ LF(A,85,105,44,132,'#c3c8ce');LF(A,85,105,44,132,'url(#gC)',{stroke:'none'});for(let z=46;z<96;z+=4)[-1,1].forEach(k=>LP(A,[[95+k*10,z],[95+k*12.6,z+2],[95+k*10,z+4]],'#c3c8ce'));
+ half(A,95,132,150,20,'#c3c8ce');LF(A,75,115,132,150,'#d9dcdf');LF(A,75,115,132,150,'url(#gC)',{stroke:'none'});LF(A,87,103,139,150,'#3b4046');[[46,30],[146,30]].forEach(([x,y])=>{A.disk(x,y,132.3,8,'#6c747c');A.disk(x,y,132.6,5,'#3b4046');});
+ PLN(A,'L',[[71,22],[119,22]],'#1e1e1e',1);[71,119].forEach(u=>PLN(A,'L',[[u,18.6],[u,25.4]],'#1e1e1e',1));arrow(A,[[176,150],[176,116]],'#5d656e',2);
+ A.call(A.F('L',76.4,64),'나사 심','외부 프레임에 따로 박은 나사 통');A.call(A.F('L',79,22),'외경','사진에서 재면 약 5.2mm');A.call(A.F('L',120.6,54.5),'외부 나사산','틀을 물어 심이 안 빠짐');A.call(A.F('L',83.6,54),'내부 나사산','풀고 조일 때 여기만 닳음');A.call(A.F('L',95,86),'장치의 나사','내려온 장치를 외부 프레임에 묶음 (추론)');A.call(A.F('L',146,121),'누르는 장치','캠 뚜껑이나 검사 기계(핸들러)의 바닥판');A.call(A.F('L',160,58),'외부 프레임','심이 없으면 틀의 나사산이 먼저 닳음');});
+};
+</script>
+<script src="assets/diagram.js"></script>
+<!-- explorer --><script src="assets/explorer/socket.js"></script><script src="assets/explorer/explorer.js"></script><script>if(!window.__ic)document.getElementById("xcss").remove()</script><!-- /explorer -->
+</body></html>

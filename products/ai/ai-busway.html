@@ -1,0 +1,588 @@
+---
+layout: none
+permalink: /ai-busway.html
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터센터 버스덕트 분해 구조도 · AI 공급망 · WhatsMadeOf</title>
+<meta name="claude:search" content="전기실에서 서버실까지 큰 전류를 나르는 샌드위치 버스덕트(버스웨이)의 속 구조. 알루미늄 부스바 네 장과 에폭시 절연막, 압출 외함, 이음판과 절연판이 번갈아 끼는 이음부, 이중머리 볼트와 접시 스프링, 옆면에 꽂는 분기함과 차단기, 행어까지 7개 층과 단면 상세도">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/diagram.css">
+<!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer-kit.css"><!-- /explorer -->
+</head>
+<body>
+<!-- data/pages/busway 에서 만든 페이지입니다. 직접 고치지 말고 node scripts/page/build.mjs busway 를 돌립니다 -->
+<header>
+  <div style="height:48px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;border-bottom:1px solid var(--bd);background:var(--ui)">
+    <a href="explore.html#scene/return" style="font-size:12px;color:var(--ink);white-space:nowrap;text-decoration:none">← 풍경</a><a href="explore.html#ai" style="font-size:12px;color:var(--ink2);white-space:nowrap">목록</a>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;overflow:hidden">
+      <a class="bc-g" href="explore.html#ai" style="color:var(--ink2);text-decoration:none">AI 공급망</a><span style="color:var(--ink3)">/</span><span class="bc-g" style="color:var(--ink2)">수전 · 비상전원</span><span class="bc-g" style="color:var(--ink3)">/</span><b style="font-weight:600">데이터센터 버스덕트 분해 구조도</b>
+    </div>
+    <div id="sw" style="position:relative;margin-left:12px;flex:0 1 240px;min-width:120px">
+      <input id="sq" type="search" placeholder="부품 검색 (예: 이중머리 볼트)" autocomplete="off" style="width:100%;height:30px;padding:0 10px 0 28px;border:1px solid var(--bd);border-radius:6px;background:var(--hover) no-repeat 9px center/12px url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%223.6%22 fill=%22none%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M8 8l3 3%22 stroke=%22%23757575%22 stroke-width=%221.3%22/%3E%3C/svg%3E');font:13px 'Pretendard Variable','Pretendard',sans-serif;color:var(--ink);outline:none">
+      <div id="sr" style="display:none;position:absolute;top:34px;left:0;right:0;z-index:50;background:var(--ui);border:1px solid var(--bd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto"></div>
+    </div>
+    <div style="flex:1"></div>
+    <button id="tEx" type="button" style="height:32px;padding:0 16px;border:0;border-radius:6px;background:#0d99ff;color:#fff;font:600 13px 'Pretendard Variable','Pretendard',sans-serif;cursor:pointer">조립하기</button>
+  </div>
+</header>
+<main class="app">
+  <aside class="side left">
+    <div class="ph"><span class="tab on">레이어</span></div>
+    <ul class="tree" id="tree"></ul>
+  </aside>
+  <section class="cv" id="cv">
+    <div class="frame" id="frame">
+      <div class="flabel">EX-WAY-2000A · 등각 분해도</div>
+      <div class="zw" id="zw">
+        <svg id="fig" viewBox="0 220 620 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="데이터센터 버스덕트 층별 분해 등각 투영 그림">
+          <defs><radialGradient id="gs" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e4e7"/><stop offset="1" stop-color="#a1a1aa"/></radialGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+            <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <g id="stack"></g>
+          <g id="ov" class="ov" pointer-events="none"></g>
+        </svg>
+      </div>
+      <div class="sheet"><span>DWG</span><span>EX-WAY-2000A</span><span>VIEW</span><span id="shV">등각 · 분해</span><span>SCALE</span><span id="shS">1칸 = 3mm · 두께 과장</span></div>
+    </div>
+    <div class="frame f2" id="frame2">
+      <div class="flabel" id="f2l" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">상세</div>
+      <div class="f2nav"><button type="button" id="f2p" aria-label="이전 상세도">‹</button><button type="button" id="f2f" aria-label="다음 상세도">›</button><span>번호 설명 중 파란 글씨를 누르면 그 부품으로 이동</span></div>
+      <svg id="fig2" preserveAspectRatio="xMidYMid meet" role="img" aria-label="선택한 부품의 단면 상세도"></svg>
+      <div class="sheet"><span>DETAIL</span><span id="f2n">-</span><span>SCALE</span><span id="f2s">-</span></div>
+      <button type="button" id="f2x" class="f2x" aria-label="상세 닫기">×</button>
+    </div>
+    <div class="tip"><small style="display:block;font-size:11px;color:#0d99ff;font-weight:600">가리키는 부품</small><b id="tn">데이터센터 버스덕트 (LS전선 Ex-way 2,000A)</b><span id="ts">마우스를 올리면 이름이 뜹니다. 누르면 그 층이, 한 번 더 누르면 단면 상세도가 열립니다.</span></div>
+    <div class="tb">
+      <button type="button" id="bAll" class="on">전체</button>
+      <button type="button" id="bEx">분해</button>
+      <button type="button" id="bCo">조립</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="축소">−</button>
+      <span class="z" id="zv">100%</span>
+      <button type="button" id="zIn" aria-label="확대">+</button>
+    </div>
+  </section>
+  <aside class="side right">
+    <div class="ph"><span class="tab on">디자인</span><span class="tab">설명</span></div>
+    <div id="ci" style="display:none;margin:12px 12px 4px;padding:12px 14px;border:1px solid var(--sel);border-radius:8px;background:var(--selbg)">
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:600;color:#0d99ff">선택한 부분</span><div style="flex:1"></div><button id="cix" type="button" aria-label="닫기" style="border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1">×</button></div>
+      <b id="cin" style="display:block;font-size:14px;margin-top:4px">-</b>
+      <div id="ciw" style="font-size:11px;color:var(--ink2);margin-top:2px"></div>
+      <p id="cis" style="font-size:12.5px;line-height:1.6;margin:8px 0 0;color:var(--ink)"></p>
+    </div>
+
+    <div class="panel on" data-p="0">
+      <div class="ihead"><b>데이터센터 버스덕트</b><span class="k">프레임 · 7개 층</span></div><!-- understand --><div class="sec" id="und"><div class="st">이것만 이해하면 됩니다</div><ol class="why" style="color:var(--ink)"><li style="margin:0 0 6px">버스덕트는 전기실에서 서버실까지 큰 전류를 나르는 통로입니다. AI 서버 랙 하나의 전력이 20여 년 전 1.5kW에서 200kW 수준까지 커져(LS전선 설명), 보내야 할 전류도 함께 커졌습니다. <b>왜 굵은 전선 대신 넓적한 판을 쓸까요?</b> 교류는 금속의 겉으로 몰려 흐르고 열도 겉으로 나갑니다. 같은 양의 금속이라도 판은 둥근 봉보다 겉이 3.3배 넓어, 속까지 다 쓰면서 덜 뜨거워집니다.<br><span style="color:var(--ink2)">같은 양의 알루미늄이 드러내는 겉둘레 (계산값): 둥근 봉 129mm, 납작한 판 433mm</span></li><li style="margin:0 0 6px">그 판 네 장을 얇은 절연막만 사이에 두고 바짝 쌓습니다. <b>왜 떨어뜨리지 않을까요?</b> 사이에 공기가 있으면 열이 갇힙니다. 붙여야 가운데 판의 열도 옆 판을 지나 알루미늄 외함까지 바로 나갑니다.</li><li style="margin:0 0 6px">이렇게 만든 토막을 현장에서 이어 붙입니다. <b>왜 이음부가 가장 중요할까요?</b> 덜 조이면 닿는 자리의 저항이 커져 그곳만 뜨거워집니다. 그래서 볼트의 외부 머리가 정한 힘에서 끊어지게 만들었습니다. 외부 머리에는 빨간 표지가 달려 있어, 다 조이면 함께 떨어집니다.</li><li style="margin:0 0 6px">바꿔 보면: 415V 교류 대신 800V 직류로 보내면 1MW를 보낼 때 판 세 장에 1,391A씩 흐르던 것이 판 두 장에 1,250A씩으로 줄어듭니다. <b>왜 아직 다 바꾸지 않았을까요?</b> 전기를 끊으면 접점 사이에 불꽃이 이어집니다. 교류는 1초에 100번 넘게 0이 되어 그때 불꽃이 꺼집니다. 직류는 그런 때가 없어 사고가 났을 때 끊기가 훨씬 어렵습니다. 차단기부터 새로 갖춰야 합니다. 이 제품은 북미 정격이 교류 600V라 그대로 쓸 수 없고, 같은 회사의 직류용 버스덕트는 아직 개발 중입니다.<br><span style="color:var(--ink2)">1MW를 보낼 때 판 하나에 흐르는 전류 (계산값, 역률 1): 415V 교류 1,391A × 3장, 800V 직류 1,250A × 2장</span><br><span style="color:var(--ink2)">같은 굵기의 도체로 보내는 전력 (엔비디아 발표, 415V 교류를 100으로): 415V 교류 100, 800V 직류 185</span></li></ol><div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--selbg)"><p style="margin:0"><b>확인 질문</b><br>이음부의 빨간 표지가 그대로 붙어 있다면 무슨 뜻일까요?</p><details><summary style="cursor:pointer;color:var(--sel)">답 보기</summary><p style="margin:0">볼트가 정한 힘까지 조여지지 않았다는 뜻입니다. 그대로 전기를 넣으면 닿는 자리가 뜨거워질 수 있습니다.</p></details></div></div><!-- /understand --><!-- AI links --><div class="sec"><div class="st">AI 공급망 · 함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-ups.html">이중변환 무정전전원장치 · UPS ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-shelf.html">랙 전원 선반 · 파워 셸프 ↗</a></div>
+<!-- /AI links -->
+      <div class="sec"><div class="st">함께 보기</div><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-switchgear.html">버스덕트에 전기를 넣는 배전반 ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-pdu.html">서버실에서 전기를 나누는 PDU(전원 분배 장치) ↗</a><a style="display:block;padding:4px 0;color:var(--sel)" href="ai-rack.html">전기를 받는 AI 서버 랙 ↗</a></div>
+      <div class="sec"><div class="st">핵심 수치 (기준 모델: LS전선 Ex-way(UL) 알루미늄 2,000A)</div><div class="props"><div class="pf"><span>정격 전류</span><b>2,000 A</b></div><div class="pf"><span>정격 전압</span><b>교류 600 V</b></div><div class="pf"><span>구성 (외함이 접지)</span><b>세 갈래 교류(3상) + 중성선</b></div><div class="pf"><span>폭 × 높이</span><b>276 × 115 mm</b></div><div class="pf"><span>도체 판 (부스바) 4장</span><b>6.35 × 210 mm</b></div><div class="pf"><span>무게</span><b>1 m에 25.2 kg</b></div><div class="pf"><span>먼지와 물 튐을 막는 등급</span><b>IP54</b></div><div class="pf"><span>합선(단락) 때 버티는 전류 (표준형, 0.05초)</span><b>85 kA</b></div><div class="pf"><span>이음부 볼트를 조이는 힘</span><b>78~98 N·m</b></div><div class="pf"><span>전기를 꺼내는 자리 (250A 이하)</span><b>최소 650 mm 간격</b></div><div class="pf"><span>열 (계산)</span><b>1 m에 약 370 W</b></div><div class="pf"><span>100m 가는 동안 줄어드는 전압 (역률 0.9)</span><b>11.1 V</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">전기실에서 서버실까지 큰 전류를 나르는 통로로, 납작한 알루미늄 판(부스바) 네 장을 붙여 만듭니다.</p><ol class="why"><li>AI 서버 랙 하나의 전력은 20여 년 전 1.5kW에서 200kW 수준까지 커졌습니다(LS전선 설명). 그만큼 큰 전류를 서버실까지 보내야 합니다. 왜 굵은 전선 대신 판인가? 교류는 금속의 겉으로 몰려 흐르고(표피 효과) 열도 겉으로 나갑니다. 같은 양의 금속이라도 판은 둥근 봉보다 겉이 3.3배 넓습니다.</li><li>그 판 네 장을 얇은 절연막만 사이에 두고 바짝 쌓습니다(판 사이 약 1mm). 왜 떨어뜨리지 않나? 사이에 공기가 있으면 열이 갇힙니다. 붙여야 가운데 판의 열도 옆 판을 지나 알루미늄 외함까지 바로 나갑니다.</li><li>공장에서 만든 토막을 현장에서 이어 붙입니다. 왜 이음부가 가장 중요한가? 덜 조이면 닿는 자리의 저항이 커져 그곳만 뜨거워집니다. 그래서 볼트의 외부 머리가 정한 힘에서 끊어지게 만들었습니다.</li><li>서버가 늘면 옆면의 구멍에 분기함(전기를 나눠 꺼내는 상자)을 꽂습니다. 왜 케이블보다 쉬운가? 케이블은 전기를 쓰는 장비마다 배전반에서 새로 끌어와야 합니다. 버스덕트는 주문할 때 정한 자리마다(가까우면 650mm 간격) 구멍이 있어 바로 전기를 꺼냅니다.</li></ol></div>
+      <div class="sec"><div class="st">수출과 AI 수요</div><p class="easy">LS전선은 2026년 5월 AI 데이터센터용 버스덕트 <b>장기 공급계약</b>을 맺었습니다(2030년 말까지, 고객은 이름을 밝히지 않은 글로벌 테크 기업). 공시는 총액을 <b>약 2조~4조 원대(추정)</b>로 적었고, 확정 금액은 주문서마다 정해집니다. 2025년 11월에도 미국 빅테크와 3년 계약을 맺었습니다(물량 미정, 회사 전망 5,000억 원 이상).</p><p class="easy">금액을 정한 계약 가운데 큰 것은 둘이고, 모두 가온전선의 미국 자회사 LSCUS가 맺었습니다(고객 이름 비공개). 8월에는 미국 AI 클라우드 회사의 사업에 2027년까지 모두 합쳐 <b>약 2,000억 원</b>어치를 공급하기로 했습니다. 12월에는 1단계만 약 800MW인 미국 AI 데이터센터에 <b>약 1,340억 원</b>어치를 공급하기로 했고, 회사는 계약 한 건으로는 역대 가장 크다고 밝혔습니다.</p><p class="easy">버스덕트만의 실적은 LSCUS의 2026년 상반기 매출 약 1,100억 원(1년 전의 약 2.5배)과 LS전선 구미 공장의 가동률 96.0%(2026년 9월까지)입니다. 버스덕트만 따로 센 수출 통계는 찾지 못했습니다. 가온전선이 되판 수출은 2024년 398억 원에서 2026년 9월까지 3,136억 원으로 늘었지만, 케이블이 섞인 값입니다.</p><p class="easy">빅테크에 나가는 제품의 형식과 정격은 공개되지 않았습니다. 서버실이 800V 직류로 바뀌면 교류 600V용인 이 제품은 쓸 수 없고, 직류용은 아직 개발 중입니다.</p></div>
+      <div class="sec"><div class="st">누가 만드나</div><p class="easy" style="margin:0"><b>LS전선</b>이 구미와 중국, 베트남에서 만들고, 멕시코에 공장을 짓고 있습니다. 미국에서는 가온전선의 자회사 <b>LSCUS</b>가 팝니다. 분기함의 차단기는 <b>LS일렉트릭</b> 제품입니다. 해외에서는 <b>이튼</b>, <b>슈나이더 일렉트릭</b>, <b>르그랑</b>, <b>지멘스</b>가 만듭니다.</p></div>
+      <div class="sec"><div class="st">왜 이 모델인가</div><p class="easy" style="margin:0">수출이 확인된 회사의 북미 규격품이고, 정격마다 치수와 단면 도면이 공개돼 있습니다. 2,000A는 알루미늄 한 줄로 끝나는 가장 큰 정격입니다. 4,000A는 같은 줄을 둘, 6,000A는 셋 나란히 놓은 것이라 하나를 알면 큰 것도 읽힙니다. 빅테크에 실제로 나가는 제품은 고객마다 모양과 용량이 다르고 공개되지 않았습니다. 그래서 카탈로그의 표준품을 그렸습니다.</p></div>
+      <div class="sec"><div class="st">참고 자료</div><ul class="links"><li><span>카탈로그</span><a href="https://www.lscns.co.kr/_lib/download.asp?aDir=prod/AA001/en&amp;file=20201029154046900.pdf" target="_blank" rel="noopener">LS전선: Ex-way(UL) 버스덕트 (정격표, 단면 도면, 이음부, 분기함, 2020-07)</a></li><li><span>카탈로그</span><a href="https://lsbusway.com/literature-details/catalog-ls-ex-way" target="_blank" rel="noopener">LS Busway: EX-WAY 북미판 (단락 강도, 고조파, 광섬유의 길, 잠금 갈고리와 죔쇠, 2025)</a></li><li><span>제품 페이지</span><a href="https://lsbusway.com/products/ex-way" target="_blank" rel="noopener">LS Busway: Ex-Way (IP54, 두 조각 알루미늄 외함)</a></li><li><span>카탈로그</span><a href="https://www.lscns.co.kr/_lib/download.asp?aDir=prod/AA001/en&amp;file=20201029154046693.pdf" target="_blank" rel="noopener">LS전선: 버스덕트 온도 감시 장치 (광섬유로 재는 원리, 2020-07)</a></li><li><span>카탈로그</span><a href="https://wolfautomation.com/content/ls-electric-susol-ul-mccb-catalog.pdf" target="_blank" rel="noopener">LS일렉트릭: Susol UL 배선용 차단기 (UTS250의 크기와 겉모습, 유통사 사본)</a></li><li><span>사진</span><a href="https://view.asiae.co.kr/article/2026061208283589517" target="_blank" rel="noopener">아시아경제: LS전선 제공 이음 키트 사진 (2026-06-12)</a></li><li><span>카탈로그</span><a href="https://iportal2.schneider-electric.com/Contents/docs/BUSWAY%20SYSTEMS%20CATALOG.PDF" target="_blank" rel="noopener">슈나이더 일렉트릭: I-Line (볼트가 누르는 힘과 스프링의 소재, 2018-03)</a></li><li><span>기술자료</span><a href="https://eatonarabia.com/wp-content/uploads/2022/03/pow-r-way-iii-ul-tech-data-TD01701001E.pdf" target="_blank" rel="noopener">이튼: Pow-R-Way III (같은 정격의 치수 대조, 2018-12)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260518800593" target="_blank" rel="noopener">LS: AI 데이터센터용 버스덕트 장기 공급계약 (2026-05-18)</a></li><li><span>보도</span><a href="https://biz.sbs.co.kr/article/20000270078" target="_blank" rel="noopener">SBS Biz: LS전선, 미국 빅테크와 3년 공급계약 (2025-11-05)</a></li><li><span>보도</span><a href="https://ceoscoredaily.com/page/view/2026082010465965536" target="_blank" rel="noopener">CEO스코어데일리: 미국 AI 클라우드 회사 2,000억 원 공급 (2026-08-20)</a></li><li><span>보도</span><a href="https://www.ceoscoredaily.com/page/view/2026120910132021739" target="_blank" rel="noopener">CEO스코어데일리: 미국 AI 데이터센터 1,340억 원 공급 (2026-12-09)</a></li><li><span>인터뷰</span><a href="https://www.mt.co.kr/en/industry/2026/08/27/2026082614412425350" target="_blank" rel="noopener">머니투데이: LSCUS 상반기 버스덕트 매출 (2026-08-27)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000241" target="_blank" rel="noopener">가온전선: 2026년 3분기 보고서 (전력케이블과 버스덕트 수출, 2026-11-16)</a></li><li><span>공시</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000922" target="_blank" rel="noopener">LS: 2026년 3분기 보고서 (구미 버스덕트 가동률, 2026-11-16)</a></li><li><span>인터뷰</span><a href="https://www.fnnews.com/news/202607191802074684" target="_blank" rel="noopener">파이낸셜뉴스: 랙 전력 1.5kW에서 200kW로, 만드는 곳 (2026-07-19)</a></li><li><span>기술 글</span><a href="https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/" target="_blank" rel="noopener">엔비디아: 800V 직류 전력 구조 (2025-05-20)</a></li><li><span>기술 글</span><a href="https://www.vertiv.com/en-us/insights/articles/blog-posts/engineering-problems-that-stand-between-ai-and-800-vdc-power/" target="_blank" rel="noopener">버티브: 직류를 끊기 어려운 까닭 (2026-11-05)</a></li><li><span>제품 페이지</span><a href="https://lsbusway.com/products/dc-way" target="_blank" rel="noopener">LS Busway: 직류용 DC-Way (개발 중)</a></li></ul></div>
+      <div class="sec"><p class="src">폭 276mm와 높이 115mm, 판의 크기, 무게, 분기함과 끝단의 치수는 카탈로그 값입니다. 외함의 벽 두께, 판 사이 틈, 이음부의 간격, 너트 받침의 크기는 카탈로그의 단면 도면에서 쟀습니다. 이음판 8장과 절연판 5장은 세 선짜리 단면 그림을 네 선으로 셈한 값입니다. 광섬유가 이음부를 넘는 길, 잠금 갈고리와 후면 죔쇠의 자리는 2025년 카탈로그의 그림을 따랐습니다. 토막의 길이는 짧게 줄였습니다. 외함 볼트의 간격, 갈고리와 죔쇠의 크기, 분기함 속의 배선, 차단기의 속은 <b>대표 배치</b>입니다. 볼트와 스프링의 소재는 슈나이더 제품에서 빌렸습니다. 절연판의 빨강은 카탈로그를 따랐고, 보도 사진에는 검은 제품도 있습니다. 조립한 그림은 속이 보이도록 외함과 덮개의 앞쪽을 잘랐습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="1">
+      <div class="ihead"><b>① 행어</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>1 / 7</b></div><div class="pf"><span>간격</span><b>1.5 m마다</b></div><div class="pf"><span>봉</span><b>지름 12 mm</b></div><div class="pf"><span>한 자리 무게 (계산)</span><b>약 38 kg</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">천장에서 내려온 봉 두 개가 채널을 들고, 그 위에 덕트를 얹어 누릅니다.</p><ol class="why"><li>1.5m마다 매답니다. 왜 이렇게 촘촘한가? 1m에 25.2kg이라 한 자리가 약 38kg을 듭니다. 간격이 넓으면 덕트가 처지고 이음부에 힘이 걸립니다.</li><li>봉의 너트로 높이를 맞춥니다. 왜? 이웃한 토막의 높이가 어긋나면 판 끝이 이음판 사이로 곧게 들어가지 않습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>받침 채널</summary><p>덕트보다 양쪽으로 100mm쯤 길어 그 끝을 봉이 듭니다. 트인 위쪽에서 너트가 미끄러집니다. 소재는 확인 못 함.</p></details>
+        <details><summary>행어 봉 2개</summary><p>천장에서 내려와 채널을 위아래 너트로 뭅니다. 너트를 돌리면 덕트의 높이가 바뀝니다. 소재는 확인 못 함.</p></details>
+        <details><summary>누름쇠 · 사각 너트</summary><p>볼트를 조이면 누름쇠가 외함의 날개를 채널에 누릅니다. 사각 너트는 채널의 턱에 걸립니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: LS전선 카탈로그(간격, 봉의 지름, 누름쇠와 사각 너트의 그림). 채널의 높이와 길이는 도면 비율로 쟀습니다. 봉의 길이는 짧게 줄인 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="2">
+      <div class="ihead"><b>② 하부 외함</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>2 / 7</b></div><div class="pf"><span>폭</span><b>276 mm</b></div><div class="pf"><span>벽 두께 (도면에서 잼)</span><b>약 2.5 mm</b></div><div class="pf"><span>겹친 길이 (도면에서 잼)</span><b>약 32 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">판 네 장을 밑에서 받치는 알루미늄 통입니다. 상부 외함과 맞물려 한 몸이 됩니다.</p><ol class="why"><li>외함을 알루미늄으로 만듭니다. 왜? 열을 잘 내보내고 전기도 잘 통합니다. 단면적이 상 도체보다 넓어, 접지선(새는 전기를 땅으로 보내는 선)을 따로 넣지 않아도 됩니다.</li><li>외함 끝에 틀과 블록을 답니다. 왜? 이음부에서는 외함이 끊깁니다. 틀이 그 끝을 막고, 블록이 덮개의 나사를 받습니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>하부 외함</summary><p>측벽이 상부 외함의 안쪽으로 들어갑니다. 빈 홈과 날개가 열을 내보냅니다. 회색으로 도장한 압출 알루미늄입니다.</p></details>
+        <details><summary>끝 틀 2개</summary><p>외함 끝을 막고 판이 나올 창만 남깁니다. 얇은 알루미늄 판이 이음부에 겹쳐 접지를 잇는 듯합니다(그림 해석).</p></details>
+        <details><summary>끝단 블록 4개</summary><p>외함 옆의 빈 홈에 끼우고 볼트 둘로 조입니다. 이음 덮개의 나사가 박힙니다. 주물로 보이고 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: LS전선 카탈로그(소재, 폭, 접지). 벽 두께와 겹친 길이는 단면 도면에서 쟀고, 끝단 블록의 모양은 회사가 언론에 준 사진을 따랐습니다. 볼트가 지나는 구멍의 자리는 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="3">
+      <div class="ihead"><b>③ 도체</b><span class="k">그룹 · 5</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>3 / 7</b></div><div class="pf"><span>판 한 장</span><b>6.35 × 210 mm</b></div><div class="pf"><span>1㎟에 흐르는 전류 (계산)</span><b>1.5 A</b></div><div class="pf"><span>판 사이 틈 (도면에서 잼)</span><b>약 1 mm</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">전기가 흐르는 알루미늄 판(부스바) 네 장입니다. 절연막만 입혀 바짝 붙여 쌓습니다.</p><ol class="why"><li>판을 얇고 넓게 만듭니다. 왜? 60Hz 교류는 이 알루미늄의 겉에서 약 11mm 깊이까지만 몰려 흐릅니다(계산). 두께 6.35mm면 속까지 다 쓰고, 열이 나갈 겉도 넓습니다.</li><li>세 상(때를 달리한 세 갈래 교류)의 판을 붙여 둡니다. 왜? 어긋난 세 전류가 만드는 자기장을 서로 지워 전압이 덜 떨어집니다. 2,000A로 100m를 가도 11.1V만 줄어듭니다(역률 0.9, 전류의 90%가 일을 할 때).</li><li>중성선도 상 도체와 같은 크기로 넣습니다. 왜? 랙마다 쓰는 전기가 달라 세 상이 똑같이 걸리지 않습니다. 남는 만큼이 중성선으로 돌아옵니다. 전류의 물결을 찌그러뜨리는 장비가 많으면(고조파) 최대 두 배까지 몰릴 수 있습니다. 그런 곳에는 중성선을 두 배로 넣은 형식을 씁니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>상 도체 3장 (부스바)</summary><p>때를 3분의 1주기씩 달리한 세 갈래 교류(3상)를 한 장씩 나릅니다. 순도 99.6% 이상의 알루미늄 판입니다.</p></details>
+        <details><summary>중성선 (N)</summary><p>세 상의 전류가 고르지 않으면 남는 만큼이 이 판으로 돌아갑니다. 맨 아래에 놓이고, 같은 알루미늄 판입니다.</p></details>
+        <details><summary>에폭시 절연막</summary><p>판의 겉을 빈틈없이 감싸 전기가 새지 않게 합니다. 130℃까지 견디는 에폭시입니다. 두께는 찾지 못했습니다.</p></details>
+        <details><summary>주석 도금한 끝</summary><p>이음판에 물리는 자리입니다. 알루미늄은 공기에 닿으면 전기를 막는 산화막이 생기므로, 겉에 주석을 입혀 둡니다.</p></details>
+        <details><summary>분기용 탭</summary><p>판마다 하나씩 나와 꽂이 구멍 안에서 분기함의 집게에 물립니다. 겉은 주석 도금이고, 바탕 금속은 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: LS전선 카탈로그(판의 크기와 순도, 절연 등급, 저항과 전압 강하), LS Busway 카탈로그(고조파와 중성선). 판 사이 틈은 단면 도면에서 쟀습니다. 깊이 11mm는 이 판의 저항으로 계산했습니다. 절연막의 두께는 찾지 못했습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="4">
+      <div class="ihead"><b>④ 상부 외함</b><span class="k">그룹 · 4</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>4 / 7</b></div><div class="pf"><span>높이</span><b>115 mm</b></div><div class="pf"><span>보호 등급</span><b>IP54</b></div><div class="pf"><span>꽂이 구멍 (250A 이하)</span><b>최소 650 mm 간격</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">판 묶음을 위에서 덮어 누르는 알루미늄 외함입니다. 옆면에 분기함을 꽂는 구멍이 있습니다.</p><ol class="why"><li>가로판을 깊이 넣고 날개를 세웁니다. 왜? 판의 열이 가로판에서 측벽과 날개로 퍼져 넓은 면으로 나갑니다. 2,000A를 다 흘리면 1m에서 약 370W의 열이 납니다(계산).</li><li>구멍을 옆면에 냅니다. 왜? 판이 납작하게 쌓여 있어 위에서는 맨 위의 판만 만날 수 있습니다. 옆 모서리에서는 네 장을 모두 만납니다.</li><li>중앙 홈에 광섬유를 끼웁니다. 왜? 긴 덕트의 온도를 사람이 자리마다 잴 수는 없습니다. 유리 줄 하나면 1m마다 온도를 잽니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>상부 외함</summary><p>측벽이 하부 외함을 바깥에서 덮고, 가로판이 판 묶음을 위에서 누릅니다. 회색으로 도장한 압출 알루미늄입니다.</p></details>
+        <details><summary>체결 볼트</summary><p>공장에서 누른 채로 상부와 하부 외함을 묶어, 판 네 장이 계속 붙어 있게 합니다. 도금한 강철로 보입니다(사진).</p></details>
+        <details><summary>온도 감지 광섬유 (DTS)</summary><p>되돌아온 빛의 세기로 온도를, 시간으로 자리를 압니다. 이음부는 덮개 위로 넘습니다. 선택 사양인 유리 줄입니다.</p></details>
+        <details><summary>꽂이 구멍 · 뚜껑</summary><p>플라스틱 칸막이가 탭을 하나씩 감싸 손가락이 닿지 않습니다. 쓰지 않는 구멍은 뚜껑을 닫아 둡니다.</p></details></div>
+      <div class="sec"><p class="src">출처: LS전선 카탈로그(크기, 보호 등급, 구멍 간격, 광섬유 홈), 같은 회사의 온도 감시 장치 자료(재는 간격), LS Busway 카탈로그(광섬유가 이음부를 넘는 그림). 구멍의 최소 간격은 400A면 900mm, 800A면 1,000mm, 1,000A부터 1,300mm입니다. 370W는 카탈로그의 저항으로 계산했습니다. 볼트의 간격은 그림 비율로 잰 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="5">
+      <div class="ihead"><b>⑤ 이음 키트</b><span class="k">그룹 · 6</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>5 / 7</b></div><div class="pf"><span>이음판</span><b>8장</b></div><div class="pf"><span>절연판</span><b>5장</b></div><div class="pf"><span>볼트를 조이는 힘</span><b>78~98 N·m</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">두 토막의 판 끝을 위아래에서 물고, 볼트 둘로 한꺼번에 조이는 이음매입니다.</p><ol class="why"><li>판 하나를 이음판 두 장이 위아래에서 뭅니다. 왜? 전류가 건너갈 면이 두 배가 되어 닿는 자리의 저항이 줄어듭니다.</li><li>볼트의 머리를 둘로 만듭니다. 왜? 덜 조인 이음부는 겉으로 티가 나지 않습니다. 정한 힘에서 외부 머리가 떨어지게 하면, 누가 조여도 정한 범위 안의 힘이 걸립니다. 아래 너트는 받침이 붙잡고 있어 위에서만 조이면 됩니다.</li><li>넓은 접시 스프링을 깝니다. 왜? 볼트만 조이면 볼트 둘레만 눌립니다. 지름 75mm 스프링이 힘을 넓게 펴고, 금속이 늘고 줄어도 계속 누릅니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>이음판 8장</summary><p>전류는 이 판을 타고 두 토막 사이의 빈틈(약 42mm)을 건넙니다. 겉은 주석 도금이고, 바탕 금속은 확인 못 함.</p></details>
+        <details><summary>절연판 5장</summary><p>이음판보다 사방으로 넓어, 가장자리를 돌아가는 방전을 막습니다. 유리섬유 강화 플라스틱입니다.</p></details>
+        <details><summary>눌림판 2장</summary><p>볼트가 누르는 힘을 이음부 전체로 폅니다. 골을 내어 잘 휘지 않게 한 압출 알루미늄입니다.</p></details>
+        <details><summary>접시 스프링 (벨빌 와셔) 4개</summary><p>납작한 접시 모양의 강철 스프링입니다(소재는 슈나이더 제품 값). 볼트마다 위아래에 하나씩 들어갑니다.</p></details>
+        <details><summary>이중머리 볼트 2개</summary><p>강철 볼트(슈나이더 제품 값)에 검은 절연관을 씌웠습니다. 빨간 표지가 머리와 함께 떨어지면 다 조인 것입니다.</p></details>
+        <details><summary>너트 받침 2개</summary><p>볼트 끝의 너트가 헛돌지 않게 붙잡습니다. 그래서 위에서 렌치 하나로 조일 수 있습니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: LS전선 카탈로그의 이음부 단면(쌓인 순서, 소재, 조임, 너트 받침), 회사가 언론에 준 사진(생김새). 이음판과 절연판의 수는 세 선짜리 단면을 네 선으로 셈한 값입니다. 너트 받침은 볼트마다 하나로 그렸습니다(대표 배치). 볼트와 스프링의 소재는 슈나이더 제품에서 빌렸습니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="6">
+      <div class="ihead"><b>⑥ 이음 덮개</b><span class="k">그룹 · 3</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>6 / 7</b></div><div class="pf"><span>덮개</span><b>위아래 2장</b></div><div class="pf"><span>점검 마개 (대표 배치)</span><b>볼트마다 1개</b></div><div class="pf"><span>보호 등급</span><b>IP54</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">이음부를 감싸는 덮개입니다. 덮은 뒤에도 볼트가 제대로 조여졌는지 들여다볼 수 있습니다.</p><ol class="why"><li>하부 덮개에 점검 마개를 답니다. 왜? 끝까지 조인 볼트는 아래로 빨간 선이 드러납니다. 덮개를 뜯지 않고 그 선만 확인하면 됩니다.</li><li>이음부를 따로 덮습니다. 왜? 외함이 끊긴 자리라 먼지와 물이 들어올 수 있습니다. 덮개까지 씌워야 IP54를 지킵니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>상부 덮개</summary><p>양쪽 토막의 끝단 블록에 나사로 조입니다. 옆자락을 접어 이음부의 옆까지 가립니다. 소재는 확인 못 함.</p></details>
+        <details><summary>하부 덮개</summary><p>이음부를 밑에서 막습니다. 볼트 바로 밑에 구멍을 뚫어 마개를 끼웁니다. 소재는 확인 못 함.</p></details>
+        <details><summary>점검 마개</summary><p>덮개를 씌운 채로 볼트 끝을 들여다보는 마개입니다. 빨간 선이 보이면 제대로 조인 것입니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: LS전선 카탈로그(점검 마개로 빨간 선을 본다는 설명, 윗면의 나사 여덟 자리, 보호 등급), 회사가 언론에 준 사진. 덮개의 두께와, 마개를 볼트마다 하나씩 둔 것은 대표 배치입니다.</p></div>
+    </div>
+
+    <div class="panel" data-p="7">
+      <div class="ihead"><b>⑦ 분기함</b><span class="k">그룹 · 8</span></div>
+      <div class="sec"><div class="st">레이어</div><div class="props"><div class="pf"><span>순서</span><b>7 / 7</b></div><div class="pf"><span>정격</span><b>250 A</b></div><div class="pf"><span>크기</span><b>360 × 230 × 200 mm</b></div><div class="pf"><span>끊을 수 있는 합선 전류 (480V)</span><b>최대 100 kA</b></div></div></div>
+      <div class="sec"><div class="st">쉽게 말하면</div><p class="easy">덕트 옆면에 꽂아 전기를 나눠 받는 상자입니다. 속에 차단기가 들어 있습니다.</p><ol class="why"><li>상자마다 차단기를 넣습니다. 왜? 한쪽 장비에서 난 사고를 그 자리에서 끊어야 줄기 전체가 꺼지지 않습니다.</li><li>접지 접점을 더 길게 만듭니다. 왜? 꽂을 때 가장 먼저 닿고 뺄 때 가장 늦게 떨어져야, 상자에 전기가 새어도 땅으로 빠집니다.</li><li>켜진 채로는 뺄 수 없게 잠급니다(인터록). 왜? 전류가 흐르는 접점을 억지로 벌리면 그 사이에 불꽃이 이어집니다.</li></ol></div>
+      <div class="sec"><div class="st">채우기 · 소재</div><div class="fills"></div></div>
+      <div class="sec"><div class="st">구성 요소</div><details open><summary>분기함 외함</summary><p>안내 핀을 구멍에 맞춰 덕트 옆에 붙입니다. 속이 보이게 문과 윗판 앞쪽을 떼고 그렸습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>스프링 접점 (집게)</summary><p>상과 중성선에 넷, 접지에 하나 있습니다. 나사 없이 스프링 힘으로 탭을 뭅니다. 소재는 확인 못 함.</p></details>
+        <details><summary>배선용 차단기 (MCCB)</summary><p>전류가 지나치면 회로를 끊습니다. 검은 수지 몸체에 접점 세 쌍이 들어 있습니다(105 × 190 × 87.5mm).</p></details>
+        <details><summary>내부 연결판</summary><p>집게가 받은 전기를 차단기의 들어오는 단자로 넘깁니다. 구리로 그렸고, 모양과 자리는 대표 배치입니다.</p></details>
+        <details><summary>나가는 전선</summary><p>차단기를 거친 전기를 서버실로 보냅니다. 피복을 씌운 구리 전선으로 그렸고, 굵기와 색은 대표 배치입니다.</p></details>
+        <details><summary>외부 손잡이</summary><p>차단기의 손잡이와 함께 움직입니다. 문을 열지 않고 켜고 끄며, 잠금 갈고리도 함께 움직입니다. 소재는 확인 못 함.</p></details>
+        <details><summary>잠금 갈고리</summary><p>손잡이를 켜면 오므려 날개를 물고, 끄면 벌어집니다. 그래서 켠 채로는 상자를 뺄 수 없습니다. 소재는 확인 못 함.</p></details>
+        <details><summary>후면 죔쇠</summary><p>상자의 다른 쪽 끝에서 덕트 날개를 걸어 당깁니다. 조립한 그림에서는 상자 뒤에 가립니다. 소재는 확인 못 함.</p></details></div>
+      <div class="sec"><p class="src">출처: LS전선 카탈로그(크기, 꽂는 접점의 단면), LS Busway 카탈로그(차단기 이름, 끊는 능력, 잠금 갈고리와 후면 죔쇠의 그림), LS일렉트릭 카탈로그(차단기의 크기와 겉모습). 접지 접점이 8mm쯤 더 깊은 것은 도면에서 쟀습니다. 접점의 구릿빛은 2020년 카탈로그의 그림을 따랐습니다(2025년 카탈로그는 주석을 입힌다고 적음). 속의 배선, 갈고리와 죔쇠의 크기는 대표 배치입니다.</p></div>
+    </div>
+  </aside>
+</main>
+<script>
+const PAGE={"title":"데이터센터 버스덕트","scale":["실제 비율 · 1칸 = 3mm","1칸 = 3mm · 두께 과장"],"layers":[{"name":"① 행어","tip":"덕트를 천장에 매다는 받침","ex":[0,0,-34],"lv":"m","parts":[{"name":"받침 채널","spec":"덕트를 밑에서 받치는 ㄷ자 막대","c":"#b6bcc1","lv":"m","d":"hang"},{"name":"행어 봉 2개","spec":"지름 12mm, 나사를 낸 봉","c":"#9aa1a8","lv":"s","d":"hang"},{"name":"누름쇠 · 사각 너트","spec":"덕트 날개를 무는 쇠 두 쌍","c":"#a9b0b6","lv":"s","d":"hang"}]},{"name":"② 하부 외함","tip":"판 네 장을 밑에서 받치는 알루미늄 통","ex":[0,0,0],"lv":"l","parts":[{"name":"하부 외함","spec":"밑면과 측벽이 한 몸인 압출 알루미늄","c":"#c1bfb4","lv":"l","d":"lap"},{"name":"끝 틀 2개","spec":"판이 나오는 창을 남긴 테두리","c":"#cdd2d7","lv":"m","d":"end"},{"name":"끝단 블록 4개","spec":"덮개의 나사를 받는 회색 덩어리","c":"#767d83","lv":"s","d":"end"}]},{"name":"③ 도체","tip":"2,000A를 나르는 알루미늄 판 (부스바) 네 장","ex":[0,0,72],"lv":"l","parts":[{"name":"상 도체 3장 (부스바)","spec":"R · S · T 세 상. 두께 6.35mm, 폭 210mm","c":"#c3c9cf","lv":"l","d":"bar"},{"name":"중성선 (N)","spec":"상 도체와 크기가 같은 네 번째 판","c":"#c3c9ce","lv":"l","d":"sec"},{"name":"에폭시 절연막","spec":"가루를 입혀 굳힌 검은 막","c":"#565a60","lv":"mat","d":"bar"},{"name":"주석 도금한 끝","spec":"막을 벗긴 끝 45mm","c":"#dfe2e5","lv":"s","d":"contact"},{"name":"분기용 탭","spec":"판의 옆 모서리에서 나온 짧은 판","c":"#d3d8dc","lv":"s","d":"plug"}]},{"name":"④ 상부 외함","tip":"판 묶음을 덮어 누르는 윗부분","ex":[0,0,206],"lv":"l","parts":[{"name":"상부 외함","spec":"전체 폭 276mm, 전체 높이 115mm","c":"#cfcdc3","lv":"l","d":"sec"},{"name":"체결 볼트","spec":"외함 옆에 줄지은 금빛 볼트","c":"#c9a552","lv":"s","d":"lap"},{"name":"온도 감지 광섬유 (DTS)","spec":"중앙 홈에 끼운 가는 유리 줄","c":"#e9edf0","lv":"s","d":"fiber"},{"name":"꽂이 구멍 · 뚜껑","spec":"분기함을 꽂는 옆면의 자리","c":"#5e646b","lv":"s","d":"plug"}]},{"name":"⑤ 이음 키트","tip":"두 토막의 판을 물어 잇는 묶음 (조인트 키트)","ex":[0,44,-152],"lv":"m","parts":[{"name":"이음판 8장","spec":"길이 약 126mm, 두께 약 3.2mm","c":"#b4bbc2","lv":"m","d":"joint"},{"name":"절연판 5장","spec":"이웃한 상을 나누는 빨간 판","c":"#b5523f","lv":"m","d":"joint"},{"name":"눌림판 2장","spec":"맨 위와 맨 아래의 골진 판","c":"#cdd2d7","lv":"m","d":"joint"},{"name":"접시 스프링 (벨빌 와셔) 4개","spec":"지름 약 75mm, 노란 표지","c":"#d9b24a","lv":"s","d":"bolt"},{"name":"이중머리 볼트 2개","spec":"정한 힘에서 외부 머리가 떨어짐","c":"#aeb5bb","lv":"s","d":"bolt"},{"name":"너트 받침 2개","spec":"너트를 붙잡는 세모꼴 쇠","c":"#b6bcc1","lv":"s","d":"bolt"}]},{"name":"⑥ 이음 덮개","tip":"이음부를 위아래에서 감싸는 판","ex":[34,-34,276],"lv":"m","parts":[{"name":"상부 덮개","spec":"나사 여덟 개로 조이는 판","c":"#cfcdc3","lv":"m","d":"cover"},{"name":"하부 덮개","spec":"마개 구멍을 뚫은 판","c":"#c1bfb4","lv":"m","d":"cover"},{"name":"점검 마개","spec":"볼트 끝의 빨간 선을 보는 창","c":"#eceeee","lv":"s","d":"cover"}]},{"name":"⑦ 분기함","tip":"덕트 옆에 꽂아 전기를 꺼내는 상자 (탭오프)","ex":[0,84,-92],"lv":"m","parts":[{"name":"분기함 외함","spec":"길이 360 × 높이 230 × 깊이 200mm","c":"#a4adb0","lv":"m","d":"plug"},{"name":"스프링 접점 (집게)","spec":"탭을 양쪽에서 무는 금속 두 장","c":"#d9a273","lv":"s","d":"plug"},{"name":"배선용 차단기 (MCCB)","spec":"LS일렉트릭 UTS250, 3극 250A","c":"#4b5056","lv":"m","d":"mccb"},{"name":"내부 연결판","spec":"집게와 차단기를 잇는 구리 띠","c":"#c9804c","lv":"s","d":"plug"},{"name":"나가는 전선","spec":"세 상, 중성선, 접지","c":"#3f4349","lv":"s","d":"mccb"},{"name":"외부 손잡이","spec":"밖에서 켜고 끄는 빨간 손잡이","c":"#c9483a","lv":"s","d":"mccb"},{"name":"잠금 갈고리","spec":"켜 둔 동안 덕트 날개를 무는 빨간 갈고리","c":"#c9483a","lv":"s","d":"grip"},{"name":"후면 죔쇠","spec":"손잡이 반대쪽 끝을 붙잡는 쇠 둘","c":"#b9c0c4","lv":"s","d":"grip"}]}],"detail":{"sec":{"name":"덕트 전체 단면","size":[226,84],"link":{"상 도체 R · S · T":"bar","중앙 홈":"fiber","겹친 측벽":"lap","날개":"heat","한 줄 2,000A":"rows"}},"bar":{"name":"판과 절연막의 단면","size":[214,104],"link":{"알루미늄 판":"skin","맞닿은 면":"heat","막을 벗긴 자리":"contact","외함 측벽":"lap"}},"skin":{"name":"표피 효과 (둥근 봉과 판의 비교)","size":[230,64]},"heat":{"name":"열이 나가는 길","size":[214,54],"link":{"측벽과 날개":"lap"}},"lap":{"name":"외함 체결부 단면","size":[142,74],"link":{"중성선 판":"bar","하부 날개":"hang"}},"joint":{"name":"이음 키트 측면 단면","size":[244,70],"link":{"이음판":"contact","이중머리 볼트":"bolt","끝 틀":"end","이어지는 토막":"flange"}},"bolt":{"name":"이중머리 볼트 단면","size":[188,86],"link":{"빨간 선":"cover"}},"contact":{"name":"조임 전후의 접촉면","size":[226,64],"link":{"볼트가 누르는 힘":"bolt"}},"plug":{"name":"꽂이 구멍 단면","size":[208,72],"link":{"판 네 장":"bar","내부 연결판":"mccb","잠금 갈고리":"grip"}},"grip":{"name":"잠금 갈고리와 후면 죔쇠 단면","size":[140,78],"link":{"판 네 장":"sec"}},"mccb":{"name":"차단기 내부 구조","size":[236,74],"link":{"들어오는 단자":"plug"}},"hang":{"name":"행어 단면","size":[196,48],"link":{"덕트 외함":"sec"}},"flange":{"name":"배전반 접속 단자 (플랜지)","size":[212,112],"link":{"덕트 토막":"sec"}},"rows":{"name":"정격별 도체 배열","size":[251,62],"link":{"같은 판":"bar"}},"fiber":{"name":"광섬유 홈 단면","size":[190,92],"link":{"외함 가로판":"heat","R상 판":"bar"}},"end":{"name":"끝단 블록과 끝 틀 단면","size":[198,62],"link":{"상부 덮개":"cover"}},"cover":{"name":"이음 덮개 단면","size":[232,62],"link":{"이중머리 볼트":"bolt","절연판":"joint"}}}};
+PAGE.draw=({part,detail,MAT,CUT,DC,P,PP,lit,shade,grid,range,rng,ringUV,bend,hull,RD,LF,RF,LP,RPf,ringP,ext,backFirst,arrow,arrowP,dcylx,dprism,el,ground})=>{
+/* 1칸 = 3mm. 아래 숫자는 모두 mm 이고, 그리는 순간에만 3으로 나눈다.
+   x 는 덕트의 길이, y 는 폭(가운데가 0), z 는 높이(덕트 바닥이 0). 단면 치수는 카탈로그 도면에서 쟀다 */
+const q=1/3,S2=p=>p.map(a=>a.map(v=>v*q)),RC=(u0,u1,v0,v1)=>[[u0,v0],[u1,v0],[u1,v1],[u0,v1]];
+const Q=b=>({b,
+ box:(x0,x1,y0,y1,z0,z1,c,o)=>b.box(x0*q,x1*q,y0*q,y1*q,z0*q,z1*q,c,o),
+ prism:(ax,p,a0,a1,c,o)=>b.prism(ax,S2(p),a0*q,a1*q,c,o&&o.holes?Object.assign({},o,{holes:o.holes.map(S2)}):o),
+ cyl:(ax,u,v,a0,a1,r,c,o)=>b.cyl(ax,u*q,v*q,a0*q,a1*q,r*q,c,o&&o.r1!=null?Object.assign({},o,{r1:o.r1*q}):o),
+ tube:(ax,u,v,a0,a1,r0,r1,c,o)=>b.tube(ax,u*q,v*q,a0*q,a1*q,r0*q,r1*q,c,o),
+ rev:(ax,u,v,p,c,o)=>b.rev(ax,u*q,v*q,S2(p),c,o),
+ pins:(ax,l,a0,a1,r,c,o)=>b.pins(ax,S2(l),a0*q,a1*q,r*q,c,o),
+ lines:(l,w,op,c)=>b.lines(l.map(S2),w,op,c),flats:(ax,a,l,c,o)=>b.flats(ax,a*q,l.map(S2),c,o),
+ rect:(ax,a,u0,u1,v0,v1,c,o)=>b.rect(ax,a*q,u0*q,u1*q,v0*q,v1*q,c,o),disc:(ax,a,u,v,r,c,o)=>b.disc(ax,a*q,u*q,v*q,r*q,c,o),
+ wire:(p,w,c,o)=>b.wire(S2(p),w,c,o&&o.R?{R:o.R*q}:o),pipe:(p,r,c,o)=>b.pipe(S2(p),r*q,c,o&&o.R?Object.assign({},o,{R:o.R*q}):o),
+ text:(ax,a,u,v,s,z,c,o)=>b.text(ax,a*q,u*q,v*q,s,z*q,c,o),screw:(x,y,z,r,h,o)=>b.screw(x*q,y*q,z*q,r*q,h*q,Object.assign({},o,o&&o.len?{len:o.len*q,d:o.d*q}:{})),
+ move:(d,f)=>b.move(d.map(v=>v*q),()=>f())});
+const P1=(n,f)=>part(n,typeof f==='function'?b=>f(Q(b)):{asm:b=>f.asm(Q(b)),ex:b=>f.ex(Q(b))});
+
+/* 길이 방향 자리: 토막 A 0~560 · 이음부 560~810 · 토막 B 810~1190(끝은 켜마다 물려 벗김) */
+const A1=560,B0=810,BE=1190,XC=685,X0=-70,HX=-35,UPE=975;
+/* 판 네 장. 위에서 R S T N. zc 외함 속 가운데 높이, zj 이음부에서 벌어진 높이 */
+const ZC=[68.6,61.2,53.9,46.55],ZJ=[81.05,65.35,49.65,33.95],EPO=[1000,1055,1105,1155],BAR=[1035,1085,1135,1185];
+const C={up:'#cfcdc3',lo:'#c1bfb4',cast:'#767d83',alu:'#cdd2d7',epo:'#565a60',bar:'#c3c9cf',tin:'#dfe2e5',red:'#b5523f',jp:'#b4bbc2',yel:'#d9b24a',tag:'#c9483a',bolt:'#c9a552',steel:'#9aa1a8',strut:'#b6bcc1',box:'#a4adb0',boxi:'#c6cccd',brk:'#4b5056',brkf:'#cfd2d5',cu:'#c9804c'};
+
+/* 외함 단면(오른쪽 절반을 적고 거울처럼 뒤집는다) */
+const mir=p=>p.concat(p.slice().reverse().map(a=>[-a[0],a[1]]));
+const UP=t=>mir([[106.4,74.8],[106.4,102.7],[112,107.3],[112,115-t],[106.7,115-t],[106.7,115],[138,115],[138,110],[138-t,110],[138-t,115-t],[112.4+t,115-t],[112.4+t,105.4],[106.4+t,101.4],[106.4+t,11.2],[106.4,11.2],[106.4,74.8-t]]);
+const LO=t=>mir([[106.3,42.9],[106.3,10.9],[112.8,10.9],[114.9,8.5],[114.9,t],[138-t,t],[138-t,4.8],[138,4.8],[138,0],[106.7,0],[106.7,t],[112.4,t],[112.4,7.6],[106.3-t,7.6+t*.4],[106.3-t,42.9-t]]);
+
+/* ① 매다는 쇠붙이 */
+const STR=[[-20.5,-43],[20.5,-43],[20.5,0],[11,0],[11,-7],[8.6,-7],[8.6,-2.4],[18,-2.4],[18,-40.6],[-18,-40.6],[-18,-2.4],[-8.6,-2.4],[-8.6,-7],[-11,-7],[-11,0],[-20.5,0]].map(a=>[a[0]+HX,a[1]]);
+P1('받침 채널',b=>{b.prism('y',STR,-238,238,C.strut);b.rect('x',HX+20.5,-228,-170,-30,-14,'#8d949a',{e:true});for(let i=0;i<9;i++){const y=-150+i*37.5;b.rect('x',HX+20.5,y-9,y+9,-28,-17,'#8d949a',{e:true,eo:.35});}});
+const rod=(b,h)=>[-212,212].forEach(y=>{b.cyl('z',HX,y,-66,h,6,C.steel);b.box(HX-20,HX+20,y-22,y+22,0,3.5,C.strut);b.pins('z',[[HX,y]],3.5,14,11,'#a7adb3',{hex:1});b.pins('z',[[HX,y]],-56,-46,11,'#a7adb3',{hex:1});b.box(HX-20,HX+20,y-20,y+20,-46,-43,C.strut);});
+P1('행어 봉 2개',{asm:b=>rod(b,470),ex:b=>rod(b,150)});
+P1('누름쇠 · 사각 너트',b=>[-1,1].forEach(s=>{const y=v=>s*v;b.prism('x',[[118,5.2],[142,8.5],[142,3.5],[178,3.5],[178,7],[145.5,7],[145.5,12],[118,8.8]].map(a=>[y(a[0]),a[1]]),HX-16,HX+16,'#a9b0b6');b.cyl('z',HX,y(160),7,9.5,13,'#bfc5ca');b.pins('z',[[HX,y(160)]],9.5,19,9.5,'#8f979e',{hex:1});}));
+
+/* 외함을 조이는 볼트의 자리(간격 110mm쯤, 그림 비율로 잼) */
+const BX=[75,295,405,930];
+/* ② 하부 외함 · 끝단 */
+const low=(b,t)=>{b.prism('x',LO(t),X0,A1-3,C.lo);b.prism('x',LO(t),B0+3,BE,C.lo,{t:CUT});};
+P1('하부 외함',{asm:b=>low(b,2.6),ex:b=>{low(b,4.2);BX.forEach(x=>b.disc('y',106.5,x,27,5,'#4b5157',{raw:true,e:true}));}});
+const frame=(b,xe,d,L0)=>{const a=d>0?xe-3:xe,e=a+3,L=d>0?[xe,xe+25]:[xe-25,xe];b.prism('x',RC(-138.5,138.5,0,115),a,e,C.alu,{holes:[RC(-112,112,28,87)]});b.box(L[0],L[1],-138.5,138.5,112,115,C.alu);b.box(L[0],L[1],-138.5,138.5,0,3,C.alu);
+ const g=(z0,z1,u)=>{const X=v=>xe+d*v,p=[[0,z0],[6,z0],[34,z1],[L0,z1],[L0,z1+1.8*u],[33,z1+1.8*u],[5,z0+1.8*u],[0,z0+1.8*u]].map(a=>[X(a[0]),a[1]]);b.prism('y',p,-112,112,'#d8dcdf');};g(80,90.4,1);g(35,24.6,-1);
+ if(d>0)b.pins('x',[[124,99],[124,70],[124,46],[124,16],[-124,99],[-124,70],[-124,46],[-124,16]],e,e+3,4,C.bolt);};
+P1('끝 틀 2개',{asm:b=>{frame(b,A1,1,47);frame(b,B0,-1,47);},ex:b=>{frame(b,A1,1,105);frame(b,B0,-1,105);}});
+const block=(b,xe,d)=>{const x0=d>0?xe-78:xe+3,x1=x0+75;[1,-1].forEach(s=>{if(s<0){b.box(x0,x1,-136,-109.5,5,110,C.cast);[x0+10,x1-10].forEach(x=>b.disc('z',110,x,-123,4,'#3b4046',{raw:true}));return;}
+ b.box(x0,x1,109.5,113,5,110,C.cast);b.box(x0,x1,113,136,103,110,C.cast);b.box(x0,x1,113,136,5,12,C.cast);b.box(x0,x0+6,113,136,12,103,C.cast);b.box(x1-6,x1,113,136,12,103,C.cast);
+ const m=d>0?[x1-38,x1-6]:[x0+6,x0+38];b.box(m[0],m[1],113,133,63,75,C.cast);b.box(m[0],m[1],113,133,40,52,C.cast);
+ const c=d>0?x0+26:x1-26;b.pins('y',[[c,89],[c,25]],113,115.5,10,'#d8bd74');b.pins('y',[[c,89],[c,25]],115.5,124,8,C.bolt,{hex:1});
+ [[x0+13,96],[x1-13,96],[x0+13,19],[x1-13,19]].forEach(p=>b.disc('y',113,p[0],p[1],3.6,'#3b4046',{raw:true}));});};
+P1('끝단 블록 4개',b=>{block(b,A1,1);block(b,B0,-1);});
+
+/* ③ 도체 판 네 장 */
+const TH=6.35;
+/* 판의 옆모습 [x,z]. k 번째 판, x0~x1, 두께 h, 분해할 때 띄우는 높이 dz */
+const zAt=(k,x)=>x<A1+24||x>B0-24?ZC[k]:x<A1+48?ZC[k]+(ZJ[k]-ZC[k])*(x-A1-24)/24:x>B0-48?ZC[k]+(ZJ[k]-ZC[k])*(B0-24-x)/24:ZJ[k];
+const strip=(k,x0,x1,h,dz)=>{const X=[x0,A1+24,A1+48,B0-48,B0-24,x1].filter((x,i,a)=>i===0||i===a.length-1||(x>x0&&x<x1)),z=x=>zAt(k,x)+dz;return X.map(x=>[x,z(x)-h/2]).concat(X.slice().reverse().map(x=>[x,z(x)+h/2]));};
+const DZ=66,lift=(k,ex)=>ex?(3-k)*DZ:0,hB=ex=>ex?13:TH,hE=ex=>ex?15.4:7.2;
+const cut=(k,b,ex)=>b.prism('y',strip(k,EPO[k],BAR[k],hB(ex),lift(k,ex)),-105,105,C.bar);
+const mark=(b,k)=>b.text('z',ZC[k]+TH/2,BAR[k]-25,-9,'RSTN'[k],20,'#5b636b');
+P1('상 도체 3장 (부스바)',{asm:b=>[2,1,0].forEach(k=>{cut(k,b);mark(b,k);}),ex:b=>[2,1,0].forEach(k=>{cut(k,b,1);b.text('z',ZC[k]+lift(k,1)+6.6,BAR[k]-29,-14,'RST'[k],26,'#5b636b');})});
+P1('중성선 (N)',{asm:b=>{cut(3,b);mark(b,3);},ex:b=>{cut(3,b,1);b.text('z',ZC[3]+6.6,BAR[3]-29,-14,'N',26,'#5b636b');}});
+const epo=(b,ex)=>[3,2,1,0].forEach(k=>{b.prism('y',strip(k,X0,A1+60,hE(ex),lift(k,ex)),-105.6,105.6,C.epo);b.prism('y',strip(k,B0-60,EPO[k],hE(ex),lift(k,ex)),-105.6,105.6,C.epo);});
+P1('에폭시 절연막',{asm:b=>epo(b),ex:b=>epo(b,1)});
+const tin=(b,ex)=>[3,2,1,0].forEach(k=>{b.prism('y',strip(k,A1+60,A1+104,hB(ex),lift(k,ex)),-105,105,C.tin);b.prism('y',strip(k,B0-104,B0-60,hB(ex),lift(k,ex)),-105,105,C.tin);});
+P1('주석 도금한 끝',{asm:b=>tin(b),ex:b=>tin(b,1)});
+/* 탭: 판의 옆 모서리에서 나와 두 줄로 벌어진다. x 자리마다 두 장 */
+const TAB=[[0,163,82],[2,163,46],[1,213,82],[3,213,46]];
+const tab=(b,ex)=>TAB.forEach(([k,x,z])=>{const a=ZC[k]+lift(k,ex),d=(z-ZC[k])*(ex?.6:1),h=ex?6:3.2;b.prism('x',[[104,a-h/2],[109,a-h/2],[117,a+d-h/2],[134,a+d-h/2],[134,a+d+h/2],[116,a+d+h/2],[108,a+h/2],[104,a+h/2]],x-13,x+13,'#d3d8dc');});
+P1('분기용 탭',{asm:b=>tab(b),ex:b=>tab(b,1)});
+
+/* ④ 상부 외함 */
+const up=(b,t)=>{b.prism('x',UP(t),X0,A1-3,C.up);b.prism('x',UP(t),B0+3,UPE,C.up,{t:CUT});
+ [[X0,A1-3],[B0+3,UPE]].forEach(([a,e])=>{[-5.4,2.9].forEach(y=>b.box(a,e,y,y+2.5,74.8,80,C.up));
+  b.lines([[[a,122,115],[e,122,115]],[[a,-122,115],[e,-122,115]],[[a,106.4+t,88],[e,106.4+t,88]],[[a,106.4+t,85],[e,106.4+t,85]],[[a,106.4+t,52],[e,106.4+t,52]]],.45,.4);});
+ [A1-18,A1-62,B0+18,B0+62].forEach(x=>[122,-122].forEach(y=>b.disc('z',115,x,y,5,'#4b5157',{raw:true,e:true})));
+ [[A1-52],[B0+52]].forEach(([x])=>b.pins('y',[[x,89]],-106.4,-98,8,C.bolt,{hex:1}));};
+const plate=(b,x,y)=>{b.rect('y',y,x,x+66,56,82,'#e4e6e4',{e:true,eo:.35});b.text('y',y,x+4,71,'AL 2000A',11,'#4a5058');b.text('y',y,x+4,60,'600V 3P4W',8,'#6b7279',{w:500});};
+P1('상부 외함',{asm:b=>{up(b,2.6);plate(b,897,109);},ex:b=>{up(b,4.2);BX.forEach(x=>b.disc('y',110.8,x,27,5,'#4b5157',{raw:true,e:true}));plate(b,897,110.6);plate(b,400,110.6);}});
+const side=(b,d)=>{b.pins('y',BX.map(x=>[x,27]),109+d,111+d,10.5,'#dcc68a');b.pins('y',BX.map(x=>[x,27]),111+d,119+d,8,C.bolt,{hex:1});if(d)b.pins('y',BX.map(x=>[x,27]),90+d,109+d,4,'#b8954a');};
+P1('체결 볼트',{asm:b=>side(b,0),ex:b=>side(b,34)});
+const fib=(b,dz)=>{const m=121-(dz?14:0);b.pipe([[X0+4,0,78+dz],[A1-92,0,78+dz],[A1-44,0,m+dz],[B0+44,0,m+dz],[B0+92,0,78+dz],[UPE-3,0,78+dz]],2.6,'#e9edf0',{R:26});for(let x=X0+94;x<A1-110;x+=190)b.box(x-13,x+13,-7,7,dz?74+dz:79,82+dz,'#f4f5f5');[B0+118].forEach(x=>b.box(x-13,x+13,-7,7,dz?74+dz:79,82+dz,'#f4f5f5'));};
+P1('온도 감지 광섬유 (DTS)',{asm:b=>fib(b,0),ex:b=>fib(b,40)});
+const SK=[130,246],sock=(b)=>{b.box(SK[0],SK[1],109,133,10,106,'#5e646b',{l:'#6d747b'});TAB.forEach(([k,x,z])=>b.rect('y',133,x-16,x+16,z-5,z+5,'#23272c',{e:true}));b.rect('y',133,172,204,19,28,'#23272c',{e:true});[[SK[0]+6,99],[SK[1]-6,99]].forEach(p=>b.disc('y',133,p[0],p[1],3,'#c5cace',{raw:true}));b.box(SK[0]-4,SK[1]+4,133,136,4,9,'#7f868d');b.b.turn('x',-28,[0,133*q,8*q],()=>{b.box(SK[0]-2,186,133,135.5,-52,8,'#8d949b');b.box(190,SK[1]+2,133,135.5,-52,8,'#8d949b');});};
+P1('꽂이 구멍 · 뚜껑',{asm:b=>b.box(SK[0],SK[1],109,135,10,106,'#5e646b'),ex:sock});
+
+/* ⑤ 이음 키트 */
+const YB=[-52.5,52.5],press=(b,z,s)=>{const g=(x,d)=>[[x-8*d,3],[x-3.5*d,4.5],[x-1.6*d,8],[x-1.6*d,17],[x+3*d,17],[x+3*d,14.6],[x+1.6*d,14.6],[x+1.6*d,3]],l=g(XC-48,1),r=g(XC+48,-1).reverse();b.prism('y',[[XC-83,0],[XC-83,3],...l,...r,[XC+83,3],[XC+83,0]].map(a=>[a[0],z+s*a[1]]),-115,115,C.alu,{smooth:30});};
+const ins=(b,z,h)=>{b.box(XC-87,XC+87,-117,117,z,z+h,C.red);b.lines([[[XC-80,-110,z+h],[XC+80,-110,z+h],[XC+80,110,z+h],[XC-80,110,z+h],[XC-80,-110,z+h]]],.6,.35,'#fff');};
+const Zi=i=>i<4?ZJ[i]+6.4:ZJ[3]-9.3,ZX=i=>(2-i)*62;
+P1('이음판 8장',{asm:b=>[3,2,1,0].forEach(k=>{b.box(XC-63,XC+63,-104,104,ZJ[k]-6.4,ZJ[k]-3.2,C.jp);b.box(XC-63,XC+63,-104,104,ZJ[k]+3.2,ZJ[k]+6.4,C.jp);}),ex:b=>[3,2,1,0].forEach(k=>[-44,-22].forEach(d=>{const z=57+ZX(k)+d;b.prism('z',RC(XC-63,XC+63,-104,104),z,z+6,C.jp,{holes:YB.map(y=>ringUV(XC,y,14,18))});}))});
+P1('절연판 5장',{asm:b=>[4,3,2,1,0].forEach(i=>ins(b,Zi(i),2.9)),ex:b=>[4,3,2,1,0].forEach(i=>{const z=57+ZX(i);b.prism('z',RC(XC-87,XC+87,-117,117),z,z+6,C.red,{holes:YB.map(y=>ringUV(XC,y,11,18))});b.lines([[[XC-80,-110,z+6],[XC+80,-110,z+6],[XC+80,110,z+6],[XC-80,110,z+6],[XC-80,-110,z+6]]],.6,.35,'#fff');})});
+P1('눌림판 2장',{asm:b=>{press(b,20,-1);press(b,92.2,1);},ex:b=>{press(b,57+ZX(4)-16,-1);press(b,57+ZX(0)+26,1);}});
+const disc=(b,z,s)=>YB.forEach(y=>{if(s<0)return b.cyl('z',XC,y,z-5,z,37,C.yel);b.cyl('z',XC,y,z,z+2,37.5,C.yel);b.cyl('z',XC,y,z+2,z+5.4,37.5,C.yel,{r1:21,nl:1});b.lines([ringUV(XC,y,30,30).concat([[XC+30,y]]).map(a=>[a[0],a[1],z+4])],.4,.3);});
+P1('접시 스프링 (벨빌 와셔) 4개',{asm:b=>{disc(b,95.4,1);disc(b,16.8,-1);},ex:b=>{disc(b,57+ZX(0)+62,1);disc(b,57+ZX(4)-36,-1);}});
+const bolt=(b,z,len)=>YB.forEach(y=>{if(len){b.cyl('z',XC,y,z-len,z-12,8.5,'#3f444a');b.cyl('z',XC,y,z-len-14,z-len,6,C.steel);b.cyl('z',XC,y,z-12,z,6,C.steel);}b.pins('z',[[XC,y]],z,z+5.6,9.4,'#aeb5bb',{hex:1});b.cyl('z',XC,y,z+5.8,z+6.8,20.5,C.tag);b.cyl('z',XC,y,z+6.8,z+8,4,C.steel);b.pins('z',[[XC,y]],z+8,z+14,7.8,'#bcc2c7',{hex:1});});
+P1('이중머리 볼트 2개',{asm:b=>bolt(b,101,0),ex:b=>bolt(b,57+ZX(0)+190,104)});
+
+/* 너트 받침: 아래 접시 스프링 밑에서 두 레일 사이에 걸친 세모꼴. 가운데 통이 너트를 붙잡는다 */
+const NH=[[-40.5,12.4],[40.5,12.4],[40.5,10.8],[13.5,2.6],[13.5,0],[-13.5,0],[-13.5,2.6],[-40.5,10.8]],nut=(b,z)=>YB.forEach(y=>{b.prism('y',NH.map(a=>[XC+a[0],a[1]+z]),y-20,y+20,C.strut);b.disc('z',12.45+z,XC,y,13,'#5d656c',{raw:true,e:true});b.pins('z',[[XC,y]],12.5+z,13.5+z,9.6,'#a7adb3',{hex:1});b.disc('z',13.55+z,XC,y,5.4,'#3b4046',{raw:true});});
+P1('너트 받침 2개',{asm:b=>{nut(b,0);YB.forEach(y=>{b.cyl('z',XC,y,-11.5,0,5.6,C.steel);b.cyl('z',XC,y,-8.5,-5.5,5.8,C.tag);});},ex:b=>b.move([176,-176,-96],()=>nut(b,0))});
+
+/* ⑥ 이음 덮개 */
+const cvX=[530,840],capR=20,CX=[542,637,733,828],top=(b,y0,o)=>{b.box(cvX[0],cvX[1],y0,140.5,115.2,118,C.up,o);};
+P1('상부 덮개',{asm:b=>{b.box(cvX[0],cvX[1],-140.5,-74,115.2,118,C.up,{l:CUT});b.box(cvX[0],cvX[1],-143,-140.5,62,118,C.up);b.pins('z',[[542,-122],[828,-122]],118,122,6.5,C.bolt,{hex:1});},
+ ex:b=>b.move([0,0,92],()=>{b.box(cvX[0],cvX[1],-140.5,140.5,115.2,119,C.up);b.box(cvX[0],cvX[1],140.5,144,62,119,C.up);b.box(cvX[0],cvX[1],-144,-140.5,62,119,C.up);b.lines([[[cvX[0]+22,-128,119],[cvX[0]+22,128,119]],[[cvX[1]-22,-128,119],[cvX[1]-22,128,119]]],.5,.35);b.pins('z',[[542,-122],[828,-122],[542,0],[828,0]].concat(CX.map(x=>[x,122])),119,125,7,C.bolt,{hex:1});})});
+P1('하부 덮개',{asm:b=>{b.box(cvX[0],cvX[1],-140.5,140.5,-3,-.3,C.lo);},
+ ex:b=>{const D=0;b.prism('z',RC(cvX[0],cvX[1],-140.5,140.5),-3,1,C.lo,{holes:YB.map(y=>ringUV(XC,y,capR,22))});b.box(cvX[0],cvX[1],140.5,144,-3,54,C.lo);b.box(cvX[0],cvX[1],-144,-140.5,-3,54,C.lo);}});
+P1('점검 마개',{asm:b=>YB.forEach(y=>{b.cyl('z',XC,y,-16,-6,capR,'#e8eaea');b.cyl('z',XC,y,-6,-3,capR+4,'#e8eaea');}),ex:b=>b.move([-100,62,2],()=>YB.forEach(y=>{b.cyl('z',XC,y,-196,-190,capR+7,'#e3e6e7');b.cyl('z',XC,y,-190,-181,capR-1,'#eef0f0');b.tube('z',XC,y,-180.8,-180.6,7,12,'#c9483a');}))});
+
+/* ⑦ 분기함: 앞문은 떼고, 위판은 앞쪽을 잘라 속을 보인다 */
+const G={x0:110,x1:470,y0:142,y1:342,z0:-57.5,z1:172.5},w=3.2,WN=[138,238,12,103];
+P1('분기함 외함',b=>{const{x0,x1,y0,y1,z0,z1}=G;b.prism('y',RC(x0,x1,z0,z1),y0,y0+w,C.boxi,{holes:[RC(...WN)]});b.box(x0,x0+w,y0+w,y1,z0,z1,C.boxi);b.box(x0+w,x1-w,y0+w,y1,z0,z0+w,C.boxi);b.box(x1-w,x1,y0+w,y1,z0,z1,C.box);b.box(x0,x1,y0,y0+58,z1,z1+w,C.box,{l:CUT});
+ b.prism('y',RC(x0,x1,z0,z1),y1,y1+w,C.box,{holes:[RC(x0+13,x1-13,z0+13,z1-13)]});b.lines([[[x0+17,y1+w,z0+17],[x1-17,y1+w,z0+17],[x1-17,y1+w,z1-17]]],.7,.6,'#3d4247');[[x0+7,z0+7],[x1-7,z0+7],[x0+7,z1-7],[x1-7,z1-7]].forEach(p=>b.disc('y',y1+w,p[0],p[1],3,'#5d656c',{raw:true}));
+ [z0+34,z1-34].forEach(z=>b.cyl('z',x0+1,y1+w+4,z-15,z+15,4.5,'#8a9298'));[x0+12,x1-12].forEach(x=>b.pins('z',[[x,y0+16]],z1+w,z1+w+3,5,'#8a9298'));});
+const FG=TAB.concat([[4,188,23.5]]);
+const finger=(b,dy)=>FG.forEach(([k,x,z])=>{const c=k===4?'#a9c08f':'#d9a273';[-1,1].forEach(s=>b.prism('x',[[126+dy,z+s*2],[108+dy,z+s*4],[96+dy,z+s*5.5],[86+dy,z+s*2.6],[80+dy,z+s*6],[80+dy,z+s*8],[86+dy,z+s*5],[96+dy,z+s*8],[109+dy,z+s*6.5],[126+dy,z+s*4.5]],x-11,x+11,c));b.box(x-13,x+13,112+dy,116+dy,z-9,z+9,'#8f979e');});
+const fbase=(b)=>{b.box(142,234,126,142,14,101,'#5b6269');FG.forEach(([k,x,z])=>b.rect('y',142,x-12,x+12,z-6,z+6,k===4?'#a9c08f':'#d9a273',{e:true}));};
+P1('스프링 접점 (집게)',{asm:b=>{finger(b,0);fbase(b);},ex:b=>b.move([428,70,-46],()=>{finger(b,-66);fbase(b);})});
+/* 차단기 105 × 190 × 87.5mm (카탈로그). 길게 눕혀 단다: 왼쪽 끝이 들어오는 쪽, 오른쪽 끝이 나가는 쪽 */
+const K0=174,K1=364,KY=222;
+P1('배선용 차단기 (MCCB)',b=>{const z0=5,z1=110,y=KY;b.box(K0-10,K1+8,y-8,y-4,-8,123,'#b9bfc2');[[K0-6,K0+4],[K1-6,K1+4]].forEach(([a,e])=>b.box(a,e,145.2,y-8,40,75,'#b9bfc2'));
+ b.box(K0,K1,y,y+62,z0,z1,C.brk);b.box(K0+41,K0+134,y+62,y+72,z0,z1,'#e3e4e2');b.box(K0+134,K0+159,y+62,y+68,z0,z1,'#3e434a');b.box(K0+159,K0+167,y+62,y+63.5,z0+8,z0+40,C.tag);
+ b.box(K0+62,K0+116,y+72,y+76,z0+38,z1-38,'#eff0ee');b.rect('y',y+76,K0+68,K0+110,z0+43,z1-43,'#4b5056',{e:true});b.box(K0+72,K0+86,y+76,y+87.5,z0+44,z1-44,'#767c83');
+ [35,70].forEach(d=>{b.disc('y',y+68,K0+146.5,z0+d,7.5,'#dfe2e4',{e:true});b.rect('y',y+68.1,K0+141,K0+152,z0+d-1.2,z0+d+1.2,'#4b5056');});b.text('y',y+72,K0+46,z0+80,'250A',15,'#33383d');b.rect('y',y+72,K0+46,K0+58,z0+8,z0+70,'#cfd2d3');b.rect('y',y+72,K0+119,K0+130,z0+8,z0+70,'#cfd2d3');
+ [35,70].forEach(d=>b.lines([[[K0,y+62,z0+d],[K0+41,y+62,z0+d]],[[K0+168,y+62,z0+d],[K1,y+62,z0+d]],[[K0,y+62,z0+d],[K0,y+40,z0+d]]],1,.85,'#23272b'));[0,1,2].forEach(i=>{const z=z0+17.5+i*35;[K0+22,K1-14].forEach(x=>{b.disc('y',y+62,x,z,8.5,'#2b2f34',{e:true});b.disc('y',y+62.2,x,z,4.6,'#a9b0b6',{raw:true});});});});
+/* 구리 띠 셋(상 R S T), 중성선과 접지는 전선으로 */
+P1('내부 연결판',b=>{const z=i=>22.5+35*i-8,h=16;[[163,82,2,163],[213,82,1,146],[163,46,0,130]].forEach(([x,zf,i,X],n)=>{const a=z(i),e=a+h,yb=[0,176,162][n];if(!n){b.box(x-2.5,x+2.5,143,KY+42,a,e,C.cu);}else{b.box(x-2.5,x+2.5,143,yb,Math.min(zf-8,a),Math.max(zf+8,e),C.cu);b.box(X-2.5,x+2.5,yb,yb+5,a,Math.max(zf+8,e),C.cu);b.box(X-2.5,X+2.5,yb+5,KY+42,a,e,C.cu);}b.box(X-2.5,K0+3,KY+37,KY+42,a,e,C.cu);});b.box(205,221,143,158,40,52,'#c9ccce');b.box(180,196,143,158,18,29,'#a9c08f');});
+P1('나가는 전선',b=>{[0,1,2].forEach(i=>b.pipe([[K1-2,KY+34+i*8,22.5+i*35],[K1+10+i*5,KY+38+i*13,22.5+i*35],[K1+12+i*9,KY+50+i*17,-34],[K1+14+i*9,KY+52+i*17,-72]],6.8,'#454a50',{R:16}));b.pipe([[213,158,46],[213,204,34],[300,214,-38],[356,262,-44],[366,276,-72]],5.4,'#cfd2d4',{R:24});b.pipe([[188,158,23],[188,204,6],[290,226,-46],[352,290,-49],[364,304,-72]],4.6,'#6d9a5c',{R:24});b.tube('z',386,290,-54.3,-48,31,42,'#aab1b6');b.disc('z',-54.2,386,290,31,'#3b4046',{raw:true});b.cyl('z',386,290,-140,-57.5,35,'#b7bdc2');b.cyl('z',386,290,-82,-74,39,'#a4abb0');});
+P1('외부 손잡이',b=>{const X=G.x1;b.prism('x',RC(190,266,52,146),X,X+3,'#b9c0c4');[[198,60],[258,60],[198,138],[258,138]].forEach(p=>b.pins('x',[p],X+3,X+5,3.4,'#7f878d'));b.cyl('x',230,100,X+3,X+14,17,'#9aa2a8');b.prism('x',[[222,92],[236,86],[316,136],[330,150],[318,164],[300,152],[224,110]],X+14,X+20,'#aeb5ba');b.tube('x',326,158,X+12,X+22,12,22,C.tag);});
+/* 켠 상태로 그린다: 갈고리의 끝이 날개 안쪽 턱 너머로 내려가(올라가) 걸린다 */
+P1('잠금 갈고리',b=>{const X=G.x1;b.prism('x',[[98,117],[146,117],[146,-2],[98,-2],[98,-10],[186,-10],[186,125],[98,125]],X+.5,X+6,'#b9c0c4');b.prism('x',[[98,12],[103,12],[103,-2],[114,-2],[114,-10.6],[98,-10.6]],X-14,X+6.4,C.tag);b.prism('x',[[98,104],[105.6,104],[105.6,117],[114,117],[114,125.6],[98,125.6]],X-14,X+6.4,C.tag);});
+/* 손잡이 반대쪽 끝에서 덕트의 위하부 날개를 무는 쇠 한 쌍. 볼트로 조이면 턱이 날개의 안쪽 턱을 문다 */
+const JU=[[90,103],[103.5,103],[110.8,108.6],[110.8,112.2],[90,112.2]],JL=[[90,2.8],[111,2.8],[111,7],[103,7.6],[103,11],[90,11]];
+const rear=b=>{b.pins('z',[[96,97]],-11,-4.4,8,'#8f979e',{hex:1});b.box(80,110,88,186,-4.4,-.4,'#b9c0c4');b.box(106,110,150,186,-34,-4.4,'#b9c0c4');b.prism('x',JL,86,106,'#a9b0b6');b.cyl('z',96,97,11,16,4,C.steel);
+ b.cyl('z',96,97,98,103,4,C.steel);b.prism('x',JU,86,106,'#a9b0b6');b.box(80,110,88,186,115.3,119.3,'#b9c0c4');b.box(106,110,150,186,119.3,148,'#b9c0c4');b.pins('z',[[96,97]],119.3,126,8,'#8f979e',{hex:1});};
+P1('후면 죔쇠',{asm:b=>rear(b),ex:b=>b.move([-128,32,116],()=>rear(b))});
+ground(X0*q,1190*q,-138*q,138*q,-150*q,'air');ground(110*q,470*q,142*q,342*q,-150*q,'air');
+
+/* ── 상세도 ── 색은 큰 그림과 같게 쓴다 */
+const H1=C.up,H2=C.lo,EP=C.epo,AL=C.bar,TN=C.tin,RD1=C.red,JP=C.jp,FR=C.alu,YE=C.yel,GO=C.bolt,ST=C.steel,DK='#3f444a',CA=C.cast,HOT='#e0341b',COOL='#4f86c4',CU='#c9804c';
+/* 앞면이 y1 이고 y0 까지 뒤로 늘인 덩어리. 도형은 [가로, 높이] */
+const slab=(A,p,y1,y0,f,o)=>{const n=p.length;let ar=0;p.forEach((a,i)=>{const b=p[(i+1)%n];ar+=a[0]*b[1]-b[0]*a[1];});const r=ar<0?p.slice().reverse():p,E=r.map((a,i)=>[a,r[(i+1)%n]]);
+ if(!(o&&o.front))backFirst(E.filter(([a,b])=>(b[1]-a[1])-(b[0]-a[0])>.01).sort((s,t)=>(s[0][0]+s[1][0]-s[0][1]-s[1][1])-(t[0][0]+t[1][0]-t[0][1]-t[1][1]))).forEach(([a,b])=>{const nx=b[1]-a[1],nz=a[0]-b[0];A.poly([A.Q(a[0],y1,a[1]),A.Q(b[0],y1,b[1]),A.Q(b[0],y0,b[1]),A.Q(a[0],y0,a[1])],shade(o&&o.side||f,nz>nx?1.07:.78),o&&o.sn?{stroke:'none'}:undefined);});
+ A.poly(r.map(a=>A.Q(a[0],y1,a[1])),f,o&&o.f);E.filter(([a,b])=>a[0]-b[0]>5&&Math.abs(b[1]-a[1])<(a[0]-b[0])*.4).forEach(([a,b])=>A.poly([A.Q(a[0],y1,a[1]),A.Q(b[0],y1,b[1])],'none',{stroke:'#fff','stroke-opacity':.5,'stroke-width':.7}));};
+const R4=(u0,u1,z0,z1)=>[[u0,z0],[u1,z0],[u1,z1],[u0,z1]],PL=(A,p,y,f,o)=>A.poly(p.map(a=>A.Q(a[0],y,a[1])),f,o),NS={stroke:'none'};
+const rr=(u0,u1,z0,z1,r)=>[[u1-r,z1-r,0],[u0+r,z1-r,90],[u0+r,z0+r,180],[u1-r,z0+r,270]].flatMap(([u,v,a])=>range(6,i=>[u+r*Math.cos((a+18*i)*RD),v+r*Math.sin((a+18*i)*RD)]));
+const mp=(f,p)=>p.map(a=>f(a[0],a[1])),half=(p,lo)=>p.filter(a=>a[0]>=lo);
+/* 덕트 단면: 상부 외함의 왼쪽 측벽은 도체보다 뒤에 있다. 그 벽의 아래쪽(WL)을 먼저, 나머지(UR)를 도체 다음에 그리고, 앞면은 한 장으로 다시 그려 이음선을 지운다. LR 은 왼쪽 발을 뺀 하부 외함 */
+const WL=t=>R4(-106.4-t,-106.4,11.2,74.8-t),UR=t=>UP(t).flatMap(a=>a[0]<0&&a[1]===11.2?(a[0]<-106.5?[[a[0],74.8-t]]:[]):[a]),LR=t=>LO(t).filter(a=>a[0]>-106.35),FO={front:1};
+/* 자른 금속 면의 빗금 */
+const hatch=(A,p,y,step,c)=>{const us=p.map(a=>a[0]),zs=p.map(a=>a[1]),u0=Math.min(...us),u1=Math.max(...us),z0=Math.min(...zs),z1=Math.max(...zs),H=z1-z0;for(let k=u0-H;k<u1;k+=step){const a=Math.max(u0,k),b=Math.min(u1,k+H);if(b>a)A.poly([A.Q(a,y,z0+(a-k)),A.Q(b,y,z0+(b-k))],'none',{stroke:c||'rgba(0,0,0,.2)','stroke-width':.45});}};
+/* 누운 원통(깊이 방향) */
+const dcyly=(A,u,z,r,y0,y1,f)=>{const R=y=>ringP(0,0,1,36).map(([c,s])=>A.Q(u+r*c,y,z+r*s)),h=hull(R(y0).concat(R(y1)));A.poly(h,shade(f,.84));A.poly(h,'url(#gR)',NS);A.poly(R(y1),f);};
+/* 가운데를 자른 원판: 앞은 자른 면, 뒤로 반원. r1 을 주면 위가 좁은 접시 */
+const hd=(A,u,z0,z1,r,c,o)=>{o=o||{};const y=o.y==null?A.D:o.y,r1=o.r1==null?r:o.r1,n=o.hex?3:18,at=(R,t,z)=>A.Q(u+R*Math.cos(t),y-R*Math.sin(t),z),T=range(n+1,i=>i/n*Math.PI);
+ const lo=T.map(t=>at(r,t,z0)),hi=T.map(t=>at(r1,t,z1));for(let i=0;i<n;i++){const t=(T[i]+T[i+1])/2,k=Math.cos(t)-Math.sin(t)+(r-r1)/(z1-z0||1)*1.2;if(k<=.02&&r1>=r)continue;if(r1<r||Math.cos(t)-Math.sin(t)>0)A.poly([lo[i],lo[i+1],hi[i+1],hi[i]],shade(c,r1<r?.98:.72+.12*Math.max(0,Math.cos(t))),o.hex?undefined:NS);}
+ if(!o.down)A.poly(hi,shade(c,1.08));PL(A,[[u-r,z0],[u+r,z0],[u+r1,z1],[u-r1,z1]],y,c);};
+/* 가운데를 자른 컵(점검 마개): 겉벽, 턱, 그리고 속벽과 바닥. z0 밑, z1 턱의 밑, z2 턱의 위 */
+const cup=(A,u,z0,z1,z2,r,ri,rf,c)=>{hd(A,u,z0,z1,r,c);hd(A,u,z1,z2,rf,c);const y=A.D,zi=z0+(r-ri)*.7,n=18,T=range(n+1,i=>i/n*Math.PI),p=(t,z)=>A.Q(u+ri*Math.cos(t),y-ri*Math.sin(t),z);A.poly(T.map(t=>p(t,zi)),shade(c,.93),NS);for(let i=0;i<n;i++){const t=(T[i]+T[i+1])/2;if(Math.sin(t)-Math.cos(t)>0)A.poly([p(T[i],zi),p(T[i+1],zi),p(T[i+1],z2),p(T[i],z2)],shade(c,.8+.1*Math.sin(t)),NS);}};
+/* 앞이 잘린 얇은 판에 난 반달 구멍: 구멍의 속벽, 윗면, 자른 면 */
+const holed=(A,u0,u1,z0,z1,us,r,c)=>{const y=A.D,arc=(u,z)=>range(19,i=>{const t=Math.PI*(1-i/18);return A.Q(u+r*Math.cos(t),y-r*Math.sin(t),z);});us.forEach(u=>{const a=arc(u,z0),b=arc(u,z1);for(let i=0;i<13;i++)A.poly([a[i],a[i+1],b[i+1],b[i]],shade(c,.72),NS);});
+ A.poly([A.Q(u0,y,z1)].concat(us.flatMap(u=>arc(u,z1)),[A.Q(u1,y,z1),A.Q(u1,0,z1),A.Q(u0,0,z1)]),shade(c,1.07));A.poly([A.Q(u1,y,z0),A.Q(u1,0,z0),A.Q(u1,0,z1),A.Q(u1,y,z1)],shade(c,.78));let a=u0;us.concat([null]).forEach(u=>{PL(A,R4(a,u==null?u1:u-r,z0,z1),y,c);if(u!=null)a=u+r;});};
+/* 볼트 머리: 앞면이 보이는 육각 덩어리 */
+const hexs=(A,u0,u1,z0,z1,y1,d,c)=>{slab(A,R4(u0,u1,z0,z1),y1,y1-d,c);[1/3,2/3].forEach(t=>PL(A,u1-u0>z1-z0?[[u0+(u1-u0)*t,z0],[u0+(u1-u0)*t,z1]]:[[u0,z0+(z1-z0)*t],[u1,z0+(z1-z0)*t]],y1,'none',{stroke:'rgba(0,0,0,.35)','stroke-width':.5}));};
+
+/* 1 덕트 전체 단면: 도면의 치수를 0.8배로 */
+detail('sec',A=>{const s=.8,D=84,f=(y,z)=>[113+y*s,z*s],q=(a,b,c,e)=>mp(f,R4(a,b,c,e));
+ slab(A,mp(f,LO(2.6)),D,0,H2);slab(A,q(-118,-111,20.5,33.5),D,D-10,GO);slab(A,q(-111,-109,18,36),D,D-14,'#dcc68a');slab(A,mp(f,WL(2.6)),D,0,H1);slab(A,mp(f,LR(2.6)),D,0,H2);slab(A,mp(f,LO(2.6)),D,0,H2,FO);
+ [[-5.6,-2.9],[2.9,5.6]].forEach(([a,b])=>PL(A,q(a,b,35,40.4),D,H2));
+ [3,2,1,0].forEach(k=>{const z=ZC[k];slab(A,mp(f,rr(-105.4,105.4,z-3.6,z+3.6,2.2)),D,0,EP);PL(A,mp(f,rr(-103.6,103.6,z-2.3,z+2.3,1.6)),D,AL);});
+ PL(A,q(-103.6,-97,21,33),D,GO);PL(A,q(97,103.6,21,33),D,GO);
+ slab(A,mp(f,UR(2.6)),D,0,H1);slab(A,mp(f,UP(2.6)),D,0,H1,FO);[[-5.6,-2.9],[2.9,5.6]].forEach(([a,b])=>slab(A,q(a,b,74.8,80),D,0,H1));dcyly(A,...f(0,77.6),1.9,0,D,'#f4f6f7');
+ PL(A,q(-109,-95,24,30),D,'#b8954a');PL(A,q(95,112,24,30),D,'#b8954a');slab(A,q(109,111,18,36),D,D-14,'#dcc68a');slab(A,q(111,118,20.5,33.5),D,D-10,GO);
+ A.call(A.F('L',...f(-47,61.2)),'상 도체 R · S · T','두께 6.35mm, 폭 210mm. 세 장');A.call(A.F('L',...f(20,46.55)),'중성선 N','맨 아래 판. 남는 전류가 돌아감');A.call(A.F('L',...f(0,77.6)),'중앙 홈','광섬유를 끼우는 자리');A.call(A.F('L',...f(107.6,16)),'겹친 측벽','상부 외함이 하부 외함을 32mm 덮음');A.call(A.F('L',...f(-124,113.6)),'날개','전체 폭 276mm. 열이 나가는 끝');A.call(A.F('L',...f(-107.6,90)),'상부 외함','압출 알루미늄. 벽 두께 약 2.5mm');A.call(A.F('L',...f(60,41.6)),'하부 외함','판 네 장을 밑에서 받치는 통');A.call(A.Q(f(30,0)[0],40,74.8*s),'한 줄 2,000A','더 큰 전류는 같은 줄을 나란히 놓음');});
+
+/* 2 판과 절연막: 1mm = 7칸. 판의 오른쪽 끝 */
+detail('bar',A=>{const W=214,D=104,ub=150,al=AL,seam=(z)=>PL(A,[[0,z],[ub,z]],D,'none',{stroke:'rgba(255,255,255,.35)','stroke-width':.6});
+ const coat=(z0,z1,y1,c)=>slab(A,[[0,z0],...rr(0,ub,z0,z1,16).filter(a=>a[0]>ub-17),[0,z1]].sort((a,b)=>0),y1,0,c);
+ const body=(z0,z1,r)=>{const p=[[0,z0],[ub-r,z0]];for(let i=1;i<=6;i++){const t=(-90+15*i)*RD;p.push([ub-r+r*Math.cos(t),z0+r+r*Math.sin(t)]);}for(let i=0;i<=6;i++){const t=15*i*RD;p.push([ub-r+r*Math.cos(t),z1-r+r*Math.sin(t)]);}p.push([0,z1]);return p;};
+ const cut=(z0,z1,o)=>PL(A,o,D,al);
+ slab(A,[[0,-20],[ub,-20],...body(-60,4,16).filter(a=>a[1]>-20)],D,0,EP);PL(A,[[0,-20],[ub-4.5,-20],...body(-60,-.6,12).filter(a=>a[1]>-20).map(a=>[a[0]-(a[0]>100?4.5:0),a[1]])],D,AL);
+ slab(A,body(4.8,57.4,16),D,0,EP);PL(A,body(9.4,52.8,12).map(a=>[a[0]-(a[0]>100?4.5:0),a[1]]),D,al);
+ slab(A,body(58.2,110.8,16),62,0,EP);{const p=body(58.2,106.4,16);slab(A,p,D,62,EP);PL(A,body(62.8,106.2,12).map(a=>[a[0]-(a[0]>100?4.5:0),a[1]]),D,al);}
+ A.poly([A.Q(0,D,106.4),A.Q(134,D,106.4),A.Q(134,62,106.4),A.Q(0,62,106.4)],'#d9dde1');for(let i=0;i<7;i++)A.poly([A.Q(8+i*18,D-1,106.5),A.Q(8+i*18,63,106.5)],'none',{stroke:'rgba(60,70,80,.25)','stroke-width':.5});
+ A.dots('L',2,120,66,103,60,.7,'rgba(255,255,255,.55)',5);A.dots('L',2,120,12,50,60,.7,'rgba(255,255,255,.55)',9);
+ {const rnd=rng(11);for(let i=0;i<70;i++){const u=rnd()*128,y=4+rnd()*54;A.disk(u,y,110.9,.5+rnd()*.7,'rgba(255,255,255,.28)',false,NS);}}
+ slab(A,R4(160,177.5,-20,132),D,0,H1);hatch(A,R4(160,177.5,-20,132),D,9);
+ A.call(A.F('L',52,84),'알루미늄 판','순도 99.6% 이상. 두께 6.35mm');A.call(A.Q(60,28,110.8),'에폭시 절연막','130℃까지 견디는 가루 도장. 두께는 확인 못 함');A.call(A.F('L',104,57.8),'맞닿은 면','이웃한 판까지 약 1mm. 공기가 낄 틈이 없음');A.call(A.F('L',144.5,51.5),'둥근 모서리','모가 나면 막이 얇아지고 전기장이 몰림');A.call(A.F('L',168,30),'외함 측벽','판 끝에서 1.4mm 떨어진 접지된 벽');A.call(A.Q(100,84,106.4),'막을 벗긴 자리','이음부 쪽 끝 45mm는 벗기고 주석을 입힘');});
+
+/* 3 전류가 몰리는 겉: 같은 단면적의 둥근 봉과 납작한 판. 1mm = 1칸 */
+detail('skin',A=>{const W=230,D=64,mix=t=>{const a=[186,196,206],b=[222,104,66];return'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';},dens=d=>Math.exp(-d/11);
+ A.strata(0,W,0,D,[[-44,-6,'#eef0f1']]);A.zmin=-44;
+ LF(A,10,74.5,-20,-13,'#9aa6b1');LF(A,10,226.5,-36,-29,'#d98a68');[10,74.5].forEach(u=>LF(A,u-.4,u+.4,-22,-11,'#30353a',NS));[10,226.5].forEach(u=>LF(A,u-.4,u+.4,-38,-27,'#30353a',NS));
+ slab(A,R4(10,220,6,12.4),D-6,6,AL);range(8,i=>PL(A,R4(10,220,6+i*.8,6.8+i*.8),D-6,mix(.5*(dens(i*.8)+dens(6.4-i*.8))/(.5*(1+dens(6.4)))),NS));
+ const r=20.5,cx=44,cz=60;[-13,13].forEach(d=>slab(A,R4(cx+d-3,cx+d+3,12.4,46),D-14,D-20,'#c9ced2'));dcyly(A,cx,cz,r,6,D-6,AL);for(let i=0;i<14;i++){const q=r-i*1.5;if(q>0)PL(A,ringP(cx,cz,q,40),D-6,mix(dens(r-q)*1.06>1?1:dens(r-q)),i?NS:undefined);}PL(A,ringP(cx,cz,r-11,40),D-6,'none',{stroke:'#23262b','stroke-width':.7,'stroke-dasharray':'2.4 1.8'});
+ {const rnd=rng(17);let n=0;while(n<90){const u=cx-r+rnd()*2*r,z=cz-r+rnd()*2*r,d=r-Math.hypot(u-cx,z-cz);if(d<1||rnd()>Math.pow(dens(d),1.6))continue;n++;PL(A,ringP(u,z,.62,8),D-6,'#7c1f0c',NS);}for(let i=0;i<150;i++)PL(A,ringP(12+rnd()*206,7+rnd()*4.4,.62,8),D-6,'#7c1f0c',NS);}
+ A.call(A.F('L',cx-1,cz+16),'전류가 몰리는 표층','60Hz 교류는 약 11mm 깊이까지 흐름');A.call(A.Q(cx,D-6,cz),'전류가 적은 중앙','11mm보다 깊은 곳. 금속이 있어도 제 몫을 못 함');A.call(A.Q(cx-4,D-30,cz+r),'둥근 봉','지름 41mm. 판과 단면적이 같음');A.call(A.Q(150,D-6,9.4),'납작한 판','두께가 6.35mm라 속까지 전류가 참');A.call(A.F('L',50,-16.5),'봉의 둘레','펴면 129mm. 열이 나갈 곳이 좁음');A.call(A.F('L',180,-32.5),'판의 둘레','펴면 433mm. 봉의 3.3배');});
+
+/* 4 열이 나가는 길: 붙인 덕트와 띄운 덕트 */
+detail('heat',A=>{const s=.74,D=54,W=214,f=(y,z)=>[107+y*s,146+z*s],g=(y,z)=>[107+y*s,z*s],curl=(u,z)=>{const p=[[u,z],[u,z+6.5],[u+3,z+9],[u+6.5,z+8],[u+8,z+4.5],[u+7,z+1.5]].map(a=>A.F('L',a[0],a[1]));A.poly(p.concat(p.slice(1,-1).reverse()),'none',{stroke:HOT,'stroke-width':1.4,'stroke-linecap':'round','stroke-linejoin':'round'});const b=p[5];A.poly([[b[0]-2.6,b[1]-1.4],[b[0]+2.2,b[1]-2.4],[b[0]-.6,b[1]+2.4]],HOT,NS);};
+ /* 아래: 사이를 띄운 덕트 */
+ slab(A,mp(g,R4(-134,134,0,3)),D,0,'#c4c8ca');slab(A,mp(g,R4(-134,-131,3,122)),D,0,'#c4c8ca');PL(A,mp(g,R4(-131,131,3,122)),D,'#eef1f3',NS);A.poly([A.Q(...[g(-131,0)[0],D,3*s]),A.Q(g(131,0)[0],D,3*s),A.Q(g(131,0)[0],8,3*s),A.Q(g(-131,0)[0],8,3*s)],'#dfe3e5',NS);
+ [0,1,2,3].forEach(k=>{const z=20+k*27;[-78,78].forEach(y=>slab(A,mp(g,R4(y-9,y+9,k?z-20.6:3,z)),D-2,D-12,'#d9d2bd'));slab(A,mp(g,rr(-105,105,z,z+6.4,2)),D,0,['#d9694c','#d24f35','#d24f35','#d9694c'][k],{side:'#cf9a89'});});
+ slab(A,mp(g,R4(131,134,3,122)),D,0,'#c4c8ca');slab(A,mp(g,R4(-134,134,122,125)),D,0,'#c4c8ca');
+ [27.5,54.5,81.5].forEach((z,j)=>[-44,-6,32].forEach(y=>curl(...g(y+(j%2?10:0),z+1.6))));
+ /* 위: 붙여 쌓은 덕트 */
+ slab(A,mp(f,WL(2.8)),D,0,H1);slab(A,mp(f,LO(2.8)),D,0,H2);[3,2,1,0].forEach(k=>{const z=ZC[k];slab(A,mp(f,rr(-105.4,105.4,z-3.6,z+3.6,2.2)),D,0,EP);PL(A,mp(f,rr(-103.8,103.8,z-2.5,z+2.5,1.6)),D,['#d98a55','#eeb062','#eeb062','#d98a55'][k]);});slab(A,mp(f,UR(2.8)),D,0,H1);slab(A,mp(f,UP(2.8)),D,0,H1,FO);
+ [-70,-24,24,70].forEach(y=>{arrow(A,[f(y,74),f(y,112)],HOT,2);arrow(A,[f(y,40),f(y,4)],HOT,2);});[[-1],[1]].forEach(([d])=>{arrow(A,[f(d*104,60),f(d*108,60),f(d*108,96)],HOT,1.6);arrow(A,[f(d*116,114),f(d*132,114),f(d*150,122)],HOT,1.6);});
+ A.call(A.F('L',...f(-50,53.9)),'판 네 장','1m에서 약 370W의 열이 남 (계산)');A.call(A.F('L',...f(46,57.5)),'붙은 면','옆 판을 지나 외함까지 바로 전해짐');A.call(A.F('L',...f(-88,73.6)),'외함 가로판','판의 열을 받아 측벽으로 나눔');A.call(A.F('L',...f(126,113.6)),'측벽과 날개','바깥 공기에 닿는 넓은 면');A.call(A.F('L',...g(-20,117)),'띄운 덕트 (비교)','판 사이를 공기로 절연한 방식');A.call(A.F('L',...g(56,42)),'공기 틈','열이 갇혀 판이 더 뜨거워짐');A.call(A.F('L',...g(78,58)),'절연 받침','판을 띄워 붙잡는 조각');});
+
+/* 5 외함이 겹친 자리와 볼트: 1mm = 2.6칸 */
+detail('lap',A=>{const s=2.6,D=74,f=(y,z)=>[(y-84)*s,z*s],lo=[[84,42.9],[106.3,42.9],[106.3,10.9],[112.8,10.9],[114.9,8.5],[114.9,2.6],[135.4,2.6],[135.4,4.8],[138,4.8],[138,0],[106.7,0],[106.7,2.6],[112.4,2.6],[112.4,7.6],[103.7,8.8],[103.7,40.3],[84,40.3]];
+ /* 안쪽 홈의 볼트 끝, 너트, 와셔가 벽보다 뒤다 */
+ const rod=(a,b)=>{PL(A,mp(f,R4(a,b,23,31)),D,'#d8bd74');for(let u=a+.6;u<b-1;u+=2)PL(A,mp(f,[[u,23],[u+.9,31]]),D,'none',{stroke:'rgba(80,60,10,.5)','stroke-width':.6});};
+ rod(92,95.6);hexs(A,f(95.6,0)[0],f(102.2,0)[0],20*s,34*s,D,20,GO);slab(A,mp(f,R4(102.2,103.6,18.4,35.6)),D,D-24,'#dcc68a');
+ slab(A,mp(f,lo),D,0,H2);hatch(A,mp(f,R4(84,103.7,40.3,42.9)),D,7);hatch(A,mp(f,R4(103.7,106.3,10.9,42.9)),D,7);
+ [[46.55,3],[53.9,2]].forEach(([z,k])=>{const top=k===2?57:z+3.6,p=[[84,z-3.6],...rr(84,105.4,z-3.6,z+3.6,2.4).filter(a=>a[0]>95&&a[1]<=top),[84,top]],p2=[[84,z-2.6],...rr(84,104,z-2.6,z+2.6,1.8).filter(a=>a[0]>95&&a[1]<=top),[84,Math.min(top,z+2.6)]];const ord=q=>{const c=[95,z];return q;};slab(A,mp(f,[[84,z-3.6],[103,z-3.6],[104.7,z-2.8],[105.4,z-1.2],[105.4,Math.min(top,z+1.2)],[104.7,Math.min(top,z+2.8)],[103,top],[84,top]]),D,0,EP);PL(A,mp(f,[[84,z-2.6],[102.6,z-2.6],[104,z-1.4],[104,Math.min(57,z+1.4)],[102.6,Math.min(57,z+2.6)],[84,Math.min(57,z+2.6)]]),D,AL);});
+ slab(A,mp(f,R4(106.4,109,11.2,57)),D,0,H1);hatch(A,mp(f,R4(106.4,109,11.2,57)),D,7);
+ rod(103.7,109);slab(A,mp(f,R4(109,110.6,17,37)),D,D-26,'#dcc68a');hexs(A,...[f(110.6,0)[0],f(117.6,0)[0]],20*s,34*s,D,20,GO);
+ arrow(A,[[18,178],[18,152]],HOT,2);arrow(A,[[18,78],[18,102]],HOT,2);
+ A.call(A.F('L',...f(107.7,50)),'상부 외함 측벽','바깥에서 32mm쯤 겹쳐 덮음');A.call(A.F('L',...f(105,13.6)),'하부 외함 측벽','판을 받친 채 안쪽에 들어감');A.call(A.Q(f(114,0)[0],D-9,34*s),'체결 볼트','간격 약 110mm (그림 비율로 잼)');A.call(A.F('L',...f(98.9,22.4)),'너트','안쪽 빈 홈에서 잡음. 강철로 봄');A.call(A.F('L',...f(92,46.5)),'중성선 판','맨 아래에서 외함 가로판에 눕음');A.call(A.F('L',18,160),'누르는 힘','공장에서 누른 채 볼트로 붙잡아 둠');A.call(A.F('L',...f(126,1.3)),'하부 날개','행어의 누름쇠가 무는 턱');A.call(A.Q(f(109,0)[0],24,40*s),'접지 길','알루미늄 외함이 접지선 역할도 함');});
+
+/* 6 이음부 옆 단면: 1mm = 0.84칸 */
+const pipeQ=(A,p,w,c)=>PL(A,p.concat(p.slice(1,-1).reverse()),A.D,'none',{stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'});
+detail('joint',A=>{const s=.84,D=70,f=(x,z)=>[(x-540)*s,(z+18)*s],B=(x0,x1,z0,z1,c,y1)=>slab(A,mp(f,R4(x0,x1,z0,z1)),y1||D,0,c),Z=z=>(z+18)*s;
+ A.D=D;cup(A,f(XC,0)[0],Z(-17),Z(-6),Z(-3),19*s,16*s,25*s,'#e4e8ea');holed(A,f(540,0)[0],f(830,0)[0],Z(-3),Z(-.6),[f(XC,0)[0]],21*s,H2);[[540,557],[813,830]].forEach(([a,b])=>{B(a,b,0,2.6,H2);B(a,b,40.3,42.9,H2);});B(557,560,0,33,FR);B(560,585,0,3,FR);B(810,813,0,33,FR);B(785,810,0,3,FR);
+ [[1,A1],[-1,B0]].forEach(([d,x])=>slab(A,mp(f,[[0,33],[8,33],[36,24.6],[103,24.6],[103,22.8],[35,22.8],[7,30.6],[0,30.6]].map(a=>[x+d*a[0],a[1]])),D,0,FR));
+ slab(A,mp(f,NH.map(a=>[XC+a[0],a[1]])),D,D-20*s,C.strut);PL(A,mp(f,R4(XC-9.4,XC+9.4,1.4,10)),D,'#8f979e');slab(A,mp(f,[[XC-37,18.4],[XC+37,18.4],[XC+20,13],[XC-20,13]]),D,D-10,YE);B(XC-83,XC+83,18.6,22.6,'#c9ced3');[XC-48,XC+48].forEach(x=>B(x-1.5,x+1.5,6,18.6,'#c9ced3'));
+ for(let k=3;k>=0;k--){const z=ZJ[k];B(XC-87,XC+87,Zi(k+1),Zi(k+1)+2.9,RD1);B(XC-63,XC+63,z-6.4,z-3.2,JP);
+  [[540,A1+60,A1+104],[830,B0-60,B0-104]].forEach(([a,m,e])=>{const S=(x0,x1,h)=>strip(k,Math.min(x0,x1),Math.max(x0,x1),h,0);slab(A,mp(f,S(a,m,7.4)),D,0,EP);PL(A,mp(f,S(a,m,4.6)),D,AL);slab(A,mp(f,S(m,e,6.35)),D,0,TN);});
+  B(XC-63,XC+63,z+3.2,z+6.4,JP);}
+ B(XC-87,XC+87,Zi(0),Zi(0)+2.9,RD1);[[1,A1],[-1,B0]].forEach(([d,x])=>slab(A,mp(f,[[0,82],[8,82],[36,90.4],[103,90.4],[103,92.2],[35,92.2],[7,84.4],[0,84.4]].map(a=>[x+d*a[0],a[1]])),D,0,FR));
+ B(XC-83,XC+83,92.2,96.2,'#d9dde1');[XC-48,XC+48].forEach(x=>B(x-1.5,x+1.5,96.2,109,'#d9dde1'));A.D=D;hd(A,f(XC,0)[0],Z(96.4),Z(97.8),37*s,YE);hd(A,f(XC,0)[0],Z(97.8),Z(102.6),37*s,YE,{r1:20*s});
+ PL(A,mp(f,R4(XC-8.5,XC+8.5,18,97)),D,DK);ZJ.forEach(z=>PL(A,mp(f,R4(XC-14,XC+14,z-3.1,z+3.1)),D,DK));PL(A,mp(f,R4(XC-5.5,XC+5.5,-11.5,104)),D,ST);PL(A,mp(f,R4(XC-5.5,XC+5.5,-9,-6)),D,C.tag,NS);hd(A,f(XC,0)[0],Z(102.6),Z(109),10.6*s,ST,{hex:1});hd(A,f(XC,0)[0],Z(109.4),Z(111),20.5*s,C.tag);hd(A,f(XC,0)[0],Z(111),Z(113),3.4*s,'#8d959c');hd(A,f(XC,0)[0],Z(113),Z(120),8.8*s,'#c3c9ce',{hex:1});
+ [[540,557],[813,830]].forEach(([a,b])=>{B(a,b,72.2,74.8,H1);B(a,b,112.4,115,H1);});B(557,560,82,115,FR);B(560,585,112,115,FR);B(810,813,82,115,FR);B(785,810,112,115,FR);
+ [0,2].forEach(k=>{const z=ZJ[k];pipeQ(A,[f(566,ZC[k]),f(584,ZC[k]),f(608,z),f(646,z),f(656,z+4.8),f(669,z+4.8)],1.8,HOT);arrow(A,[f(701,z+4.8),f(714,z+4.8),f(726,z),f(764,z),f(786,ZC[k])],HOT,1.8);});
+ A.call(A.F('L',...f(636,ZJ[1]+4.8)),'이음판','판 하나를 위아래 두 장이 뭄. 모두 8장');A.call(A.F('L',...f(756,Zi(3)+1.4)),'절연판','이웃한 상을 나누는 유리섬유 강화 플라스틱');A.call(A.F('L',...f(XC,60)),'이중머리 볼트','한 번에 전체를 조임. 78~98N·m');A.call(A.F('L',...f(778,(ZC[1]+ZJ[1])/2)),'벌어진 판','틈을 7mm에서 16mm로 넓힘');A.call(A.F('L',...f(618,94.2)),'눌림판','골이 난 알루미늄. 누르는 힘을 넓게 폄');A.call(A.F('L',...f(811.5,100)),'끝 틀','판이 나오는 창을 남기고 외함을 막음');A.call(A.F('L',...f(822,ZC[2])),'이어지는 토막','맨 끝 토막은 배전반 단자에 붙음');A.call(A.F('L',...f(XC-28,10.6)),'너트 받침','아래 너트가 헛돌지 않게 붙잡음');});
+
+/* 7 이중머리 볼트: 1mm = 1.8칸. 볼트의 가운데를 자른 면 */
+detail('bolt',A=>{const s=1.8,D=86,f=(x,z)=>[94+x*s,(z-2)*s],B=(x0,x1,z0,z1,c)=>slab(A,mp(f,R4(x0,x1,z0,z1)),D,0,c),F=(x0,x1,z0,z1,c,o)=>PL(A,mp(f,R4(x0,x1,z0,z1)),D,c,o),H=(z0,z1,r,c,o)=>hd(A,f(0,0)[0],(z0-2)*s,(z1-2)*s,r*s,c,o&&o.r1?Object.assign({},o,{r1:o.r1*s}):o);A.D=D;
+ slab(A,mp(f,NH),D,D-20*s,C.strut);F(-10.4,10.4,.9,11.4,'#6d757c');slab(A,mp(f,[[-37,17.8],[37,17.8],[20,12.6],[-20,12.6]]),D,D-24,YE);B(-50,50,18,22.6,'#c9ced3');B(-50,50,22.8,24.4,FR);
+ for(let k=3;k>=0;k--){const z=ZJ[k];B(-50,50,Zi(k+1),Zi(k+1)+2.9,RD1);B(-50,50,z-6.4,z-3.2,JP);B(21,50,z-3.2,z+3.2,TN);B(-50,-21,z-3.2,z+3.2,TN);A.poly([A.Q(...[f(-21,0)[0],D,(z-3.2-2)*s]),A.Q(f(21,0)[0],D,(z-3.2-2)*s),A.Q(f(21,0)[0],D,(z+3.2-2)*s),A.Q(f(-21,0)[0],D,(z+3.2-2)*s)],'#5d646b',NS);B(-50,50,z+3.2,z+6.4,JP);}
+ B(-50,50,Zi(0),Zi(0)+2.9,RD1);B(-50,50,90.5,92.2,FR);B(-50,50,92.4,97,'#d9dde1');
+ F(-8.6,8.6,18,97,DK);ZJ.forEach(z=>F(-15,15,z-3.1,z+3.1,DK));F(-9.4,9.4,1.6,10.4,'#a7adb3');F(-5.6,5.6,-11.5,104,ST);range(19,i=>PL(A,mp(f,[[-5.6,-11+i*1.5],[5.6,-10.2+i*1.5]]),D,'none',{stroke:'rgba(0,0,0,.4)','stroke-width':.6}));F(-5.6,5.6,-9,-6,C.tag,NS);
+ H(97.2,98.8,37,YE);H(98.8,104,37,YE,{r1:20});H(104,111,11.4,ST,{hex:1});H(111,113.4,3.4,'#7f878e');H(113.4,115,20.5,C.tag);H(115,118,3.4,'#7f878e');H(118,126,9.4,'#c3c9ce',{hex:1});F(-5.6,5.6,97,111,'#939aa1',{stroke:'rgba(0,0,0,.3)','stroke-width':.4});F(-3.2,3.2,111,122,'#7f878e',{stroke:'rgba(0,0,0,.3)','stroke-width':.4});
+ arrow(A,[f(-30,124),f(-30,106)],HOT,2.4);arrow(A,[f(30,124),f(30,106)],HOT,2.4);
+ A.call(A.F('L',...f(6.4,122)),'외부 머리','렌치로 조이다 78~98N·m에서 떨어짐');A.call(A.F('L',...f(0,112.2)),'끊어지는 목','일부러 가늘게 깎아 둔 자리');A.call(A.F('L',...f(-15,114.2)),'빨간 표지','머리와 함께 떨어지면 다 조인 것');A.call(A.F('L',...f(8.6,106)),'내부 머리','끊어진 뒤에도 남음. 다시 조일 때는 78N·m');A.call(A.F('L',...f(26,99.4)),'접시 스프링','지름 약 75mm. 금속이 늘고 줄어도 계속 누름');A.call(A.F('L',...f(-7.1,57.5)),'절연관','볼트가 이음판에 닿지 않게 감쌈');A.call(A.F('L',...f(0,-7.5)),'빨간 선','제대로 조이면 아래로 드러나는 표시');A.call(A.F('L',...f(-29,9.6)),'너트 받침','너트를 통에 붙잡아 위에서만 조이게 함');});
+
+/* 8 맞닿은 면: 덜 눌렸을 때와 제대로 눌렸을 때 */
+detail('contact',A=>{const D=64,N=52,rough=(u,p)=>2.6*Math.sin(u*.31+p)+1.7*Math.sin(u*.77+p*2.1)+1.1*Math.sin(u*1.43+p*.7);
+ const pair=(u0,press,hot)=>{const L=104,X=i=>u0+i*L/N,zb=range(N+1,i=>46+rough(i*2,1.1)),z0=range(N+1,i=>46+rough(i*2+37,2.6)),gap=-Math.min(...z0.map((v,i)=>v-zb[i]))-press,zt=z0.map(v=>v+gap),lo=zb.map((v,i)=>zt[i]<v?(v+zt[i])/2:v),hi=zt.map((v,i)=>v<zb[i]?(v+zb[i])/2:v),t=5;
+  slab(A,R4(u0,u0+L,0,44),D,0,AL);PL(A,[[u0,0],[u0+L,0],...lo.map((v,i)=>[X(i),v-t]).reverse()],D,AL);slab(A,R4(u0,u0+L,50,96),D,0,JP);PL(A,[...hi.map((v,i)=>[X(i),v+t]),[u0+L,96],[u0,96]],D,JP);[[lo,-t],[hi,t]].forEach(([q,d])=>PL(A,q.map((v,i)=>[X(i),v]).concat(q.map((v,i)=>[X(i),v+d]).reverse()),D,TN));PL(A,lo.map((v,i)=>[X(i),v]).concat(hi.map((v,i)=>[X(i),v]).reverse()),D,'#2d3136',NS);PL(A,lo.map((v,i)=>[X(i),v]).concat(hi.map((v,i)=>[X(i),v]).reverse()),D,'none',{stroke:'rgba(0,0,0,.45)','stroke-width':.4});
+  const C0=[];let run=null;lo.forEach((v,i)=>{const on=zt[i]<=zb[i]+.02;if(on)run=run||[i,i],run[1]=i;else if(run){C0.push(run);run=null;}});if(run)C0.push(run);const P0=C0.map(([a,b])=>[X((a+b)/2),lo[Math.round((a+b)/2)],b-a]);
+  if(hot)P0.forEach(p=>[11,7,3.6].forEach((r,j)=>PL(A,ringP(p[0],p[1],r,22),D,['rgba(224,52,27,.18)','rgba(224,52,27,.32)','rgba(255,214,120,.85)'][j],NS)));
+  const n=8;range(n,i=>{const u=u0+8+i*(L-16)/(n-1),c=P0.reduce((a,b)=>Math.abs(b[0]-u)<Math.abs(a[0]-u)?b:a,P0[0]);pipeQ(A,[[u,92],[u+(c[0]-u)*.12,72],[c[0]+(u-c[0])*.16,c[1]+7],[c[0]+(u-c[0])*.05,c[1]],[c[0]+(u-c[0])*.16,c[1]-7],[u+(c[0]-u)*.12,20],[u,4]],hot?1.1:1,HOT);});return P0;};
+ const a=pair(0,.7,true),b=pair(122,5.4,false);A.D=D;[[52,'a'],[174,'b']].forEach(([u,k],i)=>{const n=i?3:1;range(n,j=>arrow(A,[[u+(j-(n-1)/2)*24,122],[u+(j-(n-1)/2)*24,100]],'#5d656c',2.2));});
+ A.call(A.F('L',a[0][0],a[0][1]),'덜 눌린 자리','몇 점만 닿아 전류가 몰리고 뜨거워짐');A.call(A.F('L',b[Math.min(2,b.length-1)][0],b[Math.min(2,b.length-1)][1]),'제대로 눌린 자리','닿는 곳이 늘어 저항이 줄어듦');A.call(A.F('L',24,78),'이음판','위아래에서 무는 판. 바탕 금속은 확인 못 함');A.call(A.F('L',200,20),'알루미늄 판','겉이 금세 산화되는 금속이라 도금이 필요함');A.call(A.F('L',218,b.length?43.5+rough(96,1.1)*.2:44),'주석 도금','무른 금속이 눌리며 틈을 메움');A.call(A.F('L',174,112),'볼트가 누르는 힘','접시 스프링이 면 전체를 고르게 누름');});
+
+/* 9 꽂이 구멍: 카탈로그의 접속 단면을 옮김. 도면 1점 = 0.24칸 */
+detail('plug',A=>{const s=.24,D=72,f=(x,y)=>[104+(x-735)*s,(1105-y)*s],M=p=>p.map(a=>f(...a)),S0=(p,c,y1,y0,o)=>slab(A,M(p),y1==null?D:y1,y0||0,c,o),BX4=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+ /* 외함 측벽(가운데가 뚫림)과 날개 */
+ S0([[600,1100],[620,1100],[620,956],[446,956],[418,930],[418,908],[386,908],[386,940],[366,940],[366,780],[400,780],[400,796],[384,796],[384,890],[434,890],[434,918],[456,938],[600,938]],H1);
+ [[646,'R'],[694,'S'],[741,'T'],[788,'N']].forEach(([x],i)=>{S0(BX4(x,x+44,1100,948),EP);PL(A,M(BX4(x+6,x+38,1100,948)),D,AL);});
+ S0([[852,1100],[872,1100],[872,956],[1032,956],[1056,934],[1056,908],[1086,908],[1086,940],[1106,940],[1106,780],[1072,780],[1072,796],[1088,796],[1088,890],[1040,890],[1040,918],[1018,938],[852,938]],H1);
+ /* 덕트 쪽 절연 칸막이 */
+ S0(BX4(440,1034,936,918),'#5e646b');S0(BX4(440,462,918,806),'#5e646b');
+ /* 탭과 집게: 왼쪽 집게 → 탭 → 오른쪽 집게 순서로 그려야 탭이 물린 것이 보인다 */
+ const tabp=(x,X,t)=>[[x-12,948],[x-12,900],[X-12,872],[X-12,t],[X+12,t],[X+12,880],[x+12,910],[x+12,948]],jaw=(X,c,y0,y1,d)=>S0([[X+d*9,y0],[X+d*9,y1-160],[X+d*24,y1-92],[X+d*14,y1-30],[X+d*34,y1],[X+d*42,y1-6],[X+d*22,y1-34],[X+d*34,y1-94],[X+d*18,y1-164],[X+d*18,y0]],c,D-6,D-34);
+ jaw(510,'#a9c08f',700,868,-1);S0([[600,938],[524,938],[500,920],[500,680],[520,680],[520,908],[534,918],[600,918]],'#a9c08f',D-6,D-34);jaw(510,'#a9c08f',700,868,1);S0(BX4(558,580,918,806),'#5e646b');
+ jaw(648,'#d9a273',604,846,-1);S0(tabp(716,648,706),'#d3d8dc',D-6,D-34);jaw(648,'#d9a273',604,846,1);S0(BX4(732,790,918,800),'#5e646b');
+ jaw(872,'#d9a273',604,846,-1);S0(tabp(808,872,706),'#d3d8dc',D-6,D-34);jaw(872,'#d9a273',604,846,1);S0(BX4(944,1034,918,806),'#5e646b');
+ [[648,636],[648,680],[872,636],[872,680],[510,712],[510,734]].forEach(([x,y])=>S0(BX4(x-42,x+42,y+9,y-9),'#8f979e',D-2,D-38));
+ S0(BX4(712,808,790,574),'#5b6269');S0(BX4(936,1052,790,574),'#5b6269');S0(BX4(566,584,790,574),'#5b6269');S0(BX4(420,462,790,574),'#5b6269');S0(BX4(330,462,712,668),'#5b6269');S0(BX4(1052,1150,712,668),'#5b6269');hatch(A,M(BX4(712,808,790,574)),D,8,'rgba(255,255,255,.22)');hatch(A,M(BX4(936,1052,790,574)),D,8,'rgba(255,255,255,.22)');
+ [648,872].forEach(X=>S0([[X-10,706],[X-10,500],[X+10,500],[X+10,560],[X+110,560],[X+110,578],[X+10,578],[X+10,706]],CU,D-8,D-32));S0([[500,700],[500,664],[330,664],[330,684],[480,684],[480,700]],'#a9c08f',D-8,D-32);
+ S0([[1112,734],[1132,734],[1132,972],[1112,972]],'#b9c0c4',D-22,D-40);S0(BX4(1080,1132,972,948),C.tag,D-22,D-40);
+ S0(BX4(255,424,734,718),'#a4adb0');S0(BX4(1052,1230,734,718),'#a4adb0');
+ A.call(A.F('L',...f(716,1040)),'판 네 장','옆 모서리마다 탭이 하나씩 나옴');A.call(A.Q(f(838,0)[0],D-6,(1105-887)*s),'도체 탭','주석 도금. 두 줄로 벌어져 올라옴');A.call(A.Q(f(898,0)[0],D-6,(1105-762)*s),'스프링 접점','집게 두 장이 탭을 양쪽에서 뭄');A.call(A.F('L',...f(988,860)),'절연 칸막이','손가락이 닿지 않게 접점을 깊이 묻음');A.call(A.Q(f(487,0)[0],D-6,(1105-800)*s),'접지 접점','약 8mm 더 깊이 물려 먼저 닿음 (도면에서 잼)');A.call(A.Q(f(872,0)[0],D-8,(1105-530)*s),'내부 연결판','차단기의 들어오는 단자로 감');A.call(A.F('L',...f(1190,726)),'분기함 벽','덕트 옆면에 나란히 붙는 뒷벽');A.call(A.Q(f(1122,0)[0],D-22,(1105-880)*s),'잠금 갈고리','켜 둔 동안 덕트 날개에 걸림');});
+
+/* 분기함이 덕트를 무는 자리: 1mm = 1.12칸. 손잡이 쪽 끝을 덕트의 폭 방향으로 자른다. 후면 죔쇠는 사이를 줄여 뒤에 그린다 */
+detail('grip',A=>{const s=1.12,D=78,f=(y,z)=>[(y-66)*s,(z+26)*s],Z=z=>(z+26)*s,B=(a,b,c,d,col,y1,y0)=>slab(A,mp(f,R4(a,b,c,d)),y1==null?D:y1,y0||0,col),G0='#b9c0c4',RB=6,RF=34;
+ /* 후면 죔쇠의 아래 짝 */
+ B(88,150,-4.4,-.4,G0,RF,RB);
+ /* 덕트: 하부 외함, 판 네 장, 상부 외함 */
+ slab(A,mp(f,[[66,42.9],[106.3,42.9],[106.3,10.9],[112.8,10.9],[114.9,8.5],[114.9,2.6],[135.4,2.6],[135.4,4.8],[138,4.8],[138,0],[106.7,0],[106.7,2.6],[112.4,2.6],[112.4,7.6],[103.7,8.8],[103.7,40.3],[66,40.3]]),D,0,H2);
+ slab(A,mp(f,JL),RF-3,RB+5,'#a9b0b6');
+ [3,2,1,0].forEach(k=>{const z=ZC[k];slab(A,mp(f,[[66,z-3.6],[103.6,z-3.6],[105.4,z-1.8],[105.4,z+1.8],[103.6,z+3.6],[66,z+3.6]]),D,0,EP);PL(A,mp(f,[[66,z-2.4],[102.6,z-2.4],[103.8,z-1.2],[103.8,z+1.2],[102.6,z+2.4],[66,z+2.4]]),D,AL);});
+ slab(A,mp(f,[[66,74.8],[106.4,74.8],[106.4,102.7],[112,107.3],[112,112.4],[106.7,112.4],[106.7,115],[138,115],[138,110],[135.4,110],[135.4,112.4],[115,112.4],[115,105.4],[109,101.4],[109,11.2],[106.4,11.2],[106.4,72.2],[66,72.2]]),D,0,H1);
+ [[66,106.4,72.2,74.8],[66,103.7,40.3,42.9]].forEach(p=>hatch(A,mp(f,R4(...p)),D,7));
+ /* 후면 죔쇠의 위 짝: 턱, 볼트, 판, 너트 */
+ slab(A,mp(f,JU),RF-3,RB+5,'#a9b0b6');B(88,150,115.3,119.3,G0,RF,RB);hexz(A,f(97,0)[0],(RF+RB)/2,Z(119.3),Z(127),9*s,'#8f979e');
+ /* 분기함의 뒷벽과 측벽 */
+ B(142,145.2,-22,140,C.box,D-16,0);
+ /* 갈고리를 이끄는 판, 위아래 미끄럼쇠, 빨간 끝 */
+ B(146,190,-20,136,'#cfd4d7',D-9,D-14);
+ slab(A,mp(f,[[114,-2],[166,-2],[166,46],[176,46],[176,-10],[114,-10]]),D-2,D-9,'#aeb5ba');slab(A,mp(f,[[98,12],[103,12],[103,-2],[114,-2],[114,-10],[98,-10]]),D,D-24,C.tag);
+ slab(A,mp(f,[[98,104],[105.6,104],[105.6,117],[114,117],[114,125],[98,125]]),D,D-24,C.tag);slab(A,mp(f,[[114,117],[152,117],[152,66],[162,66],[162,125],[114,125]]),D-2,D-9,'#aeb5ba');
+ dcyly(A,...f(164,56),9*s,D-10,D+2,'#9aa2a8');dcyly(A,...f(164,56),4*s,D+2,D+4,'#6f767c');
+ /* 끈 자리: 점선 */
+ const off=(p,d)=>{const q=p.map(a=>A.Q(...(([u,z])=>[u,D+.2,z])(f(a[0],a[1]+d))));A.poly(q,'none',{stroke:HOT,'stroke-width':1,'stroke-dasharray':'3 2.2'});};
+ off([[98,104],[105.6,104],[105.6,117],[128,117],[128,125],[98,125]],15);off([[98,12],[103,12],[103,-2],[128,-2],[128,-10],[98,-10]],-15);
+ arrow(A,[f(90,147),f(90,128)],HOT,2.2);arrow(A,[f(90,-32),f(90,-13)],HOT,2.2);
+ A.call(A.F('L',...f(80,ZC[3])),'판 네 장','상 도체 셋과 중성선. 단면은 어디서나 같음');A.call(A.F('L',...f(101.6,110)),'잠금 갈고리','손잡이를 켜면 오므려 날개 안쪽에 걸림. 모양은 대표 배치');A.call(A.Q(f(98,0)[0],D+.2,Z(139)),'끈 자리','손잡이를 끄면 점선까지 벌어져 상자를 뺄 수 있음');A.call(A.F('L',...f(127,113.7)),'덕트 날개','외함 끝을 밖으로 꺾은 턱. 갈고리와 죔쇠가 무는 곳');A.call(A.Q(f(157,0)[0],D-2,Z(92)),'미끄럼쇠','손잡이를 따라 위아래로 움직임. 대표 배치');A.call(A.Q(...(([u,z])=>[u+6*s,D+2,z])(f(164,56))),'손잡이 축','외부 손잡이가 도는 자리. 속 기구는 확인 못 함');A.call(A.Q(f(145.2,0)[0],22,Z(121)),'분기함 벽','덕트 옆면에 붙는 뒷벽. 두께는 확인 못 함');A.call(A.Q(f(97,0)[0]+4,(RF+RB)/2+4,Z(123)),'후면 죔쇠','볼트를 조이면 턱이 날개를 뭄. 거리는 줄여 그림');});
+
+/* 10 차단기 속: 길이 190mm = 209칸. 속 구조는 일반 배선용 차단기 */
+detail('mccb',A=>{const D=74,P0=(p,c,y1,y0,o)=>slab(A,p,y1==null?D:y1,y0||0,c,o);
+ P0([[0,0],[209,0],[209,34],[203,34],[203,6],[6,6],[6,34],[0,34]],C.brk);A.poly([A.Q(6,D,6),A.Q(203,D,6),A.Q(203,0,6),A.Q(6,0,6)],'#6b7178',NS);A.poly([A.Q(6,0,6),A.Q(203,0,6),A.Q(203,0,84),A.Q(6,0,84)],'#7b8188',NS);
+ /* 옆 극과의 칸막이 */
+ P0([[6,6],[203,6],[203,70],[6,70]],'#686e75',30,26);
+ P0(R4(0,60,14,20),CU,D-8,34);P0(R4(56,72,14,24),CU,D-8,34);P0(R4(58,70,24,28),'#dfe3e6',D-12,38);
+ /* 소호판 */
+ P0(R4(20,24,30,80),'#e7dfcc',D-6,36);range(9,i=>P0([[24,34+i*5],[56,34+i*5],[56,35.8+i*5],[24,35.8+i*5]],'#a9b0b6',D-6,36));
+ /* 움직이는 접점: 열린 모습 */
+ const arm=[[134,34],[128,28],[74,54],[68,62],[74,66],[134,42]];P0(arm,'#c98f5c',D-14,40);P0([[66,56],[74,52],[76,57],[68,61]],'#dfe3e6',D-14,40);
+ PL(A,[[64,29],[60,34],[65,39],[58,45],[64,50],[68,57],[71,52],[66,46],[70,40],[65,34],[68,29]],D-10,'#ffd36b',{stroke:HOT,'stroke-width':.8});
+ dcyly(A,132,38,5.4,36,D-8,'#8f979e');P0([[136,34],[146,34],[150,20],[176,20],[176,14],[146,14],[138,28]],'#c98f5c',D-14,40);
+ /* 감지부: 바이메탈과 전자석 */
+ P0(R4(160,163,20,62),'#d9b24a',D-16,42);P0(R4(163,166,20,62),'#a4abb1',D-16,42);P0([[150,20],[156,20],[156,44],[150,44]],'#7f868c',D-10,38);P0([[172,20],[178,20],[178,44],[172,44]],'#7f868c',D-10,38);
+ P0(R4(172,209,14,20),CU,D-8,34);
+ /* 개폐 기구와 손잡이 */
+ P0([[104,60],[140,60],[146,72],[128,80],[108,80]],'#9aa1a8',D-14,38);A.D=D-12;A.wire(range(15,i=>[112+i*2.2,62-i*1.6+(i%2?3.4:-3.4)]),1.7,'#8d959c');A.D=D;P0([[148,58],[166,62],[166,66],[148,64]],'#9aa1a8',D-14,38);
+ P0([[0,34],[6,34],[6,80],[45,80],[45,86],[0,86]],C.brk);P0([[45,80],[92,80],[92,86],[88,92],[45,92]],'#e3e4e2');P0([[130,80],[147,80],[147,92],[134,92],[130,86]],'#e3e4e2');P0([[147,80],[174,80],[174,88],[147,88]],'#3e434a');P0([[174,80],[203,80],[203,34],[209,34],[209,86],[174,86]],C.brk);
+ P0([[110,78],[120,78],[112,102],[98,102],[100,96]],'#767c83',D-20,34);P0([[92,97],[97,97],[97,107],[116,107],[116,97],[121,97],[121,113],[92,113]],C.tag,D-28,40);P0(R4(121,196,108,113),C.tag,D-28,D-36);P0(R4(192,212,20,25),TN,D-10,D-26);A.wire([[208,22.5],[222,22.5],[230,16],[231,4],[231,-22]],9,'#454a50');[156,166].forEach(u=>A.disk(u,40,88.2,3.4,'#dfe2e4'));
+ arrow(A,[[4,17],[50,17]],HOT,1.8);
+ A.call(A.Q(9,D-12,20),'들어오는 단자','구리 띠가 볼트로 붙는 쪽');A.call(A.Q(64,D-26,28),'고정 접점','평소에는 여기에 닿아 전류가 흐름');A.call(A.Q(71,D-14,57),'움직이는 접점','사고가 나면 용수철 힘으로 벌어짐');A.call(A.Q(65,D-10,42),'불꽃 (아크)','교류는 1초에 120번 0이 되어 이때 꺼짐');A.call(A.Q(52,D-6,54.9),'소호판','불꽃을 잘게 나눠 식히는 쇠판 묶음');A.call(A.Q(161.5,D-16,50),'감지부','오래 과하면 바이메탈이, 단락이면 전자석이 걸쇠를 풂');A.call(A.F('L',231,-6),'나가는 전선','서버실의 다음 배전 장치로 감');A.call(A.Q(160,D-28,110.5),'손잡이 고리','밖의 빨간 손잡이가 켜고 끔. 대표 배치');});
+
+/* 11 행어: 1mm = 1.34칸 */
+detail('hang',A=>{const s=1.34,D=48,f=(y,z)=>[(y-94)*s,(z+70)*s],B=(a,b,c,d,col,y1,y0)=>slab(A,mp(f,R4(a,b,c,d)),y1==null?D:y1,y0||0,col);
+ dcylz(A,f(212,0)[0],22,(-66+70)*s,(-46+70)*s,6*s,ST);hexz(A,f(212,0)[0],22,(-56+70)*s,(-46+70)*s,11*s,'#a7adb3');B(191,233,-46,-43,C.strut,44,2);
+ B(94,238,-43,-40.4,C.strut);A.poly([A.Q(...[f(94,0)[0],0,27*s]),A.Q(f(238,0)[0],0,27*s),A.Q(f(238,0)[0],0,70*s),A.Q(f(94,0)[0],0,70*s)],'#9fa6ac');range(5,i=>PL(A,mp(f,R4(100+i*30,118+i*30,-30,-16)),.5,'#7d848a',NS));B(94,238,-3,0,C.strut,16,0);
+ /* 덕트의 하부 날개 */
+ const lo=[[94,42.9],[106.3,42.9],[106.3,10.9],[112.8,10.9],[114.9,8.5],[114.9,2.6],[135.4,2.6],[135.4,4.8],[138,4.8],[138,0],[106.7,0],[106.7,2.6],[112.4,2.6],[112.4,7.6],[103.7,8.8],[103.7,40.3],[94,40.3]];slab(A,mp(f,lo),D,0,H2);slab(A,mp(f,[[94,43.2],[104.4,43.2],[105.4,45],[105.4,48.6],[104.4,50],[94,50]]),D,0,EP);PL(A,mp(f,R4(94,103.6,44.2,49)),D,AL);slab(A,mp(f,[[94,50.6],[104.4,50.6],[105.4,52.4],[105.4,56],[104.4,57.4],[94,57.4]]),D,0,EP);PL(A,mp(f,R4(94,103.6,51.6,56.4)),D,AL);B(106.4,109,11.2,64,H1);
+ /* 사각 너트, 누름쇠, 볼트 */
+ B(148,172,-20,-10,'#8f979e',D-6,10);PL(A,mp(f,R4(155.5,164.5,-28,8)),D-6,ST);slab(A,mp(f,[[118,5.4],[141.4,8.4],[141.4,3.4],[178,3.4],[178,7.4],[145.6,7.4],[145.6,12.6],[118,9.4]]),D-2,6,'#b6bdc3');B(147,173,7.4,10,'#c9ced3',D-6,10);hexs(A,f(150.6,0)[0],f(169.4,0)[0],(10+70)*s,(18+70)*s,D-10,22,'#9aa1a8');PL(A,mp(f,R4(157,163,18,21)),D-10,ST);
+ /* 봉과 너트 */
+ dcylz(A,f(212,0)[0],22,(-40.4+70)*s,(0+70)*s,6*s,ST);B(190,234,0,3.4,C.strut,44,2);dcylz(A,f(212,0)[0],22,(3.4+70)*s,(4.4+70)*s,13*s,'#c9ced3');hexz(A,f(212,0)[0],22,(4.4+70)*s,(14+70)*s,11*s,'#a7adb3');dcylz(A,f(212,0)[0],22,(14+70)*s,(76+70)*s,6*s,ST);range(20,i=>{const z=(18+i*2.8+70)*s,X=f(212,0)[0];A.poly([A.Q(X-6*s*.7,22+6*s*.7,z),A.Q(X+6*s*.7,22+6*s*.7*.2,z+1)],'none',{stroke:'rgba(0,0,0,.3)','stroke-width':.5});});
+ arrow(A,[f(99,76),f(99,62)],HOT,2.4);arrow(A,[f(228,40),f(228,66)],COOL,2.2);
+ A.call(A.Q(f(212,0)[0]+3,26,(52+70)*s),'행어 봉','지름 12mm. 천장에서 내려와 1.5m마다 둘');A.call(A.Q(f(212,0)[0]+4,30,(9+70)*s),'너트','위아래에서 물려 높이를 맞춤');A.call(A.F('L',...f(120,-41.8)),'받침 채널','높이 약 43mm. 양쪽으로 100mm씩 긺 (도면에서 잼)');A.call(A.Q(f(130,0)[0],D-2,(8.6+70)*s),'누름쇠','덕트 날개를 채널에 눌러 고정함');A.call(A.Q(f(152,0)[0],D-6,(-15+70)*s),'사각 너트','채널의 턱에 걸려 함께 돌지 않음');A.call(A.F('L',...f(107.7,40)),'덕트 외함','측벽과 날개로 하중을 내림');A.call(A.F('L',...f(99,68)),'매다는 무게','한 자리에 약 38kg (25.2kg × 1.5m)');});
+/* 세운 원기둥과 육각 너트(상세도용) */
+function dcylz(A,x,y,z0,z1,r,f){A.cyl(x,y,z0,z1,r,f);}
+function hexz(A,x,y,z0,z1,r,f){const v=range(6,i=>{const a=(i*60+15)*RD;return[x+r*Math.cos(a),y+r*Math.sin(a)];});v.map((p,i)=>[p,v[(i+1)%6]]).filter(([p,q])=>(q[1]-p[1])-(q[0]-p[0])>0).sort((a,b)=>(a[0][0]+a[0][1]+a[1][0]+a[1][1])-(b[0][0]+b[0][1]+b[1][0]+b[1][1])).forEach(([p,q])=>{const nx=q[1]-p[1],ny=p[0]-q[0];A.poly([A.Q(p[0],p[1],z0),A.Q(q[0],q[1],z0),A.Q(q[0],q[1],z1),A.Q(p[0],p[1],z1)],shade(f,ny>nx?.95:.76));});A.top(v,z1,shade(f,1.12));}
+
+/* 12 배전반에 붙는 끝: 1mm = 0.6칸. 가운데를 세로로 자른 면 */
+detail('flange',A=>{const s=.6,D=112,Zm=126,f=(x,z)=>[(x+150)*s,Zm+z*s],B=(a,b,c,d,col,y1,y0)=>slab(A,mp(f,R4(a,b,c,d)),y1==null?D:y1,y0||0,col),yh=D-105*s;
+ /* 덕트: 뒤쪽 측벽과 날개, 위아래 가로판 */
+ B(-150,0,-57.5,-55,H2,D-106*s,D-138*s);B(-150,0,-55,55,H1,D-106*s,D-109*s);B(-150,0,-17.2,-14.6,H2,D,D-106*s);[3,2,1,0].forEach(k=>{const z=[11,3.7,-3.7,-11][k];slab(A,mp(f,R4(-150,2,z-3.6,z+3.6)),D,yh,EP);PL(A,mp(f,R4(-150,2,z-2.4,z+2.4)),D,AL);});B(-150,0,14.6,17.2,H1,D,D-106*s);B(-150,0,55,57.5,H1,D-106*s,D-138*s);
+ /* 플랜지 판(가운데서 갈라짐)과 배전반 벽 */
+ [[-206,-1],[1,206]].forEach(([a,b])=>{const p=a<0?[[0,a],[4,a],[4,-18],[0,-18]]:[[0,18],[4,18],[4,b],[0,b]];slab(A,mp(f,p),D,D-182*s,FR);});
+ [[-236,-170],[170,236]].forEach(([a,b])=>B(4,9,a,b,'#a9b5b4',D,0));A.poly([[-236],[236]].flatMap(()=>[]).concat([A.Q(f(9,0)[0],D-145*s,Zm-170*s),A.Q(f(9,0)[0],0,Zm-170*s),A.Q(f(9,0)[0],0,Zm+170*s),A.Q(f(9,0)[0],D-145*s,Zm+170*s)]),'#98a4a3');
+ /* 볼트 여덟 가운데 뒤쪽 넷 */
+ [-185,-25,25,185].forEach(z=>{const u=f(9,0)[0],y=D-160*s,v=range(6,i=>{const a=(i*60+30)*RD;return[y+5*Math.cos(a),Zm+z*s+5*Math.sin(a)];});A.poly(hull(v.map(p=>A.Q(u,p[0],p[1])).concat(v.map(p=>A.Q(u+5,p[0],p[1])))),'#a98a3e');A.poly(v.map(p=>A.Q(u+5,p[0],p[1])),GO);});
+ /* 접지 단자: 구멍 난 네모 쇠가 판의 옆 여백에 붙는다 (2025년 카탈로그 21쪽) */
+ B(4,78,96,167,'#a9c08f',D-115*s,D-120*s);A.poly(ringP(f(60,0)[0],Zm+149*s,5.5*s,20).map(p=>A.Q(p[0],D-115*s+.1,p[1])),'#4b5157',NS);
+ /* 단자 네 장 */
+ const tz=k=>[11,3.7,-3.7,-11][k],tT=k=>[150,50,-50,-150][k];[0,1,3,2].forEach(k=>{const z=tz(k),T=tT(k),h=3.2;slab(A,mp(f,[[2,z-h],[14,z-h],[40,T-h],[36,T+h],[10,z+h],[2,z+h]]),D,yh,TN);});
+ [3,2,1,0].forEach(k=>{const T=tT(k),h=3.2;slab(A,mp(f,[[40,T-h],[200,T-h],[200,T+h],[36,T+h]]),D,yh,TN);[140,180].forEach(x=>[0,-70].forEach(y=>{const c=(a,b)=>A.Q(f(x+a,0)[0],D+(y+b)*s-(y?0:4.2),Zm+(T+h)*s+.2);A.poly(y?range(20,i=>{const t=i*18*RD,e=Math.cos(t);return c(e*7+(e>0?4:-4)*(Math.abs(e)>.01?1:0),7*Math.sin(t));}):[c(-11,0),c(11,0),c(11,7),c(-11,7)],'#4b5157',NS);}));});
+ arrow(A,[f(196,170),f(212,170)],'none',0);
+ A.call(A.F('L',...f(120,150)),'접속 단자','주석 도금. 배전반 단자와 볼트로 묶임');A.call(A.Q(f(180,0)[0],D-70*s,Zm+53.2*s),'긴 구멍','14 × 22mm 여섯 개. 조금 어긋나도 맞음');A.call(A.F('L',...f(58,100)),'100mm 간격','7mm 틈을 벌려 공기만으로 절연함. 2025년판은 130mm');A.call(A.Q(f(34,0)[0],D-115*s,Zm+158*s),'접지 단자','외함이 맡은 접지를 배전반에 이음');A.call(A.F('L',...f(2,-120)),'플랜지 판','알루미늄. 위아래 두 쪽으로 갈라져 덕트를 감쌈');A.call(A.Q(f(9,0)[0]+5,D-160*s,Zm+185*s),'고정 볼트','지름 12mm 구멍 여덟. 370 × 321mm 자리');A.call(A.F('L',...f(6.5,-205)),'배전반 벽','340 × 291mm를 뚫어 단자를 안으로 넣음');A.call(A.F('L',...f(-100,3.7)),'덕트 토막','전기실에서 서버실로 가는 줄기');});
+
+/* 13 한 줄, 두 줄, 세 줄: 1mm = 0.28칸 */
+detail('rows',A=>{const s=.28,D=62,W0=0;const one=(u,z0)=>{const f=(y,z)=>[u+138*s+y*s,z0+z*s];slab(A,mp(f,WL(5)),D,0,H1);slab(A,mp(f,LO(5)),D,0,H2);slab(A,mp(f,R4(-105,105,43,72)),D,0,EP);[46.5,53.9,61.2,68.6].forEach((z,i)=>PL(A,mp(f,R4(-103,103,z-1.9,z+1.9)),D,AL,NS));slab(A,mp(f,UR(5)),D,0,H1);slab(A,mp(f,UP(5)),D,0,H1,FO);};
+ const tier=(n,z0)=>range(n,i=>one(i*310*s,z0));tier(3,0);tier(2,96);tier(1,192);
+ const bar=(n,z0)=>{const w=((n-1)*310+276)*s;pipeQ(A,[[0,z0-5],[w,z0-5]],.8,'#4b5157');[0,w].forEach(u=>pipeQ(A,[[u,z0-8],[u,z0-2]],.8,'#4b5157'));};A.D=D;bar(3,0);bar(2,96);bar(1,192);
+ const at=(i,y,z,z0)=>A.F('L',(i*310+138+y)*s,z0+z*s);
+ A.call(at(0,30,61.2,192),'2,000A 한 줄','폭 276mm. 1m에 25.2kg');A.call(at(1,0,61.2,96),'4,000A 두 줄','폭 586mm. 1m에 49.6kg');A.call(at(2,20,61.2,0),'6,000A 세 줄','폭 896mm. 1m에 74.1kg');A.call(A.F('L',(276+17)*s,96+60*s),'줄 사이','판 묶음끼리 100mm 띄워 열이 빠짐');A.call(at(1,-10,61.2,0),'같은 판','210mm 폭의 판을 줄마다 네 장씩 되풀이');});
+
+/* 14 온도를 재는 광섬유: 1mm = 9칸 */
+detail('fiber',A=>{const s=9,W=190,D=92,u=y=>95+y*s,z=v=>(v-66)*s;
+ slab(A,R4(0,W,0,z(71.2)),D,0,AL);A.dots('L',2,188,3,44,70,.7,'rgba(255,255,255,.55)',4);slab(A,R4(0,W,z(71.2),z(71.9)),D,0,EP);slab(A,R4(0,W,z(72.2),z(74.8)),D,0,H1);hatch(A,R4(0,W,z(72.2),z(74.8)),D,10);
+ const hook=d=>[[2.7,74.8],[5.6,74.8],[5.6,76.4],[4.9,77],[4.9,78],[5.6,78.6],[5.6,79.6],[5.1,80],[2.9,80],[2.7,79.4]].map(a=>[u(d*a[0]),z(a[1])]);slab(A,hook(-1),D,0,H1);hatch(A,R4(u(-5.4),u(-2.8),z(75),z(76.6)),D,7);
+ const U=ringP(u(0),z(77.5),2.72*s,40).filter(a=>a[1]<z(77.4));PL(A,[[u(-2.7),z(74.8)],...U.sort((a,b)=>a[0]-b[0]),[u(2.7),z(74.8)]],D,H1);
+ dcyly(A,u(0),z(77.4),1.95*s,0,D,'#f3f4f4');[[1.95,'#f3f4f4'],[1.55,'#e0c878'],[1.12,'#cfd6dc'],[.82,'#8fb3d6'],[.5,'#dbe9f5'],[.2,'#ffd36b']].forEach(([r,c],i)=>PL(A,ringP(u(0),z(77.4),r*s,36),D,c,i?{stroke:'rgba(0,0,0,.35)','stroke-width':.4}:undefined));{const rnd=rng(5);range(34,i=>{const a=i/34*2*Math.PI,r=(1.24+rnd()*.24)*s;PL(A,ringP(u(0)+r*Math.cos(a),z(77.4)+r*Math.sin(a),.9,8),D,'#b8963c',NS);});}
+ slab(A,hook(1),D,0,H1);hatch(A,R4(u(2.8),u(5.4),z(75),z(76.6)),D,7);
+ slab(A,[[u(-6.6),z(77.6)],[u(-5.7),z(77.6)],[u(-5.7),z(80.2)],[u(5.7),z(80.2)],[u(5.7),z(77.6)],[u(6.6),z(77.6)],[u(6.6),z(81.2)],[u(-6.6),z(81.2)]],52,22,'#eceeee');
+ [28,60,130,162].forEach(x=>arrow(A,[[x,z(69.6)],[x,z(74.6)]],HOT,2));
+ {const T=z(77.4)+1.95*s+.4,L=(x,y0,y1,c)=>{const a=A.Q(x,y0,T),b=A.Q(x,y1,T),t=Math.atan2(b[1]-a[1],b[0]-a[0]);A.poly([a,b],'none',{stroke:c,'stroke-width':1.6,'stroke-dasharray':c===HOT?'none':'3 2'});A.poly([b,[b[0]-5*Math.cos(t-.5),b[1]-5*Math.sin(t-.5)],[b[0]-5*Math.cos(t+.5),b[1]-5*Math.sin(t+.5)]],c,NS);};L(u(0)-3,88,56,HOT);L(u(0)+5,56,88,COOL);}
+ A.call(A.F('L',u(0),z(77.4)),'유리 심','레이저 빛이 지나는 가는 유리 실');A.call(A.F('L',u(-1.35),z(77.4)),'보강 실','당겨도 끊어지지 않게 감쌈. 대표 배치');A.call(A.Q(u(0)+5,74,z(79.4)),'되돌아온 빛','세기로 온도를, 걸린 시간으로 자리를 앎');A.call(A.F('L',u(4.2),z(75.6)),'고리 홈','폭 약 11mm, 깊이 약 5mm (도면에서 잼)');A.call(A.Q(u(4),40,z(81.2)),'고정 클립','광섬유가 빠지지 않게 덮는 흰 조각');A.call(A.F('L',150,z(73.6)),'외함 가로판','판의 열이 가장 먼저 닿는 벽');A.call(A.F('L',168,16),'R상 판','가장 위의 판. 뜨거워지면 바로 위가 변함');});
+
+/* 15 끝단 블록과 끝 틀: 옆 홈을 길이 방향으로 자름. 1mm = 1.6칸 */
+detail('end',A=>{const s=1.6,D=62,f=(x,z)=>[(x-468)*s,z*s],B=(a,b,c,d,col,y1,y0)=>slab(A,mp(f,R4(a,b,c,d)),y1==null?D:y1,y0||0,col),yb=22;
+ B(468,557,0,2.8,H2);B(468,557,2.8,112,H1,6,0);A.poly([A.Q(...[f(468,0)[0],6,2.8*s]),A.Q(f(557,0)[0],6,2.8*s),A.Q(f(557,0)[0],6,112*s),A.Q(f(468,0)[0],6,112*s)],'#c4c2b7');[52,85].forEach(z=>A.poly([A.Q(f(468,0)[0],6.2,z*s),A.Q(f(480,0)[0],6.2,z*s)],'none',{stroke:'rgba(0,0,0,.3)','stroke-width':.5}));
+ /* 블록: 뒤판, 둘레, 돌기 */
+ B(482,557,4,111,CA,yb,6);B(482,557,4,11,CA);B(482,488,11,104,CA);B(551,557,11,104,CA);[[38,52],[62,76]].forEach(([a,b])=>B(519,551,a,b,CA,D-6,yb));
+ [[507,89],[507,25]].forEach(([x,z])=>{const c=f(x,z);dcyly(A,c[0],c[1],10*s,yb,yb+3,'#dcc68a');const v=range(6,i=>{const a=(i*60+30)*RD;return[c[0]+8*s*Math.cos(a),c[1]+8*s*Math.sin(a)];});A.poly(hull(v.map(p=>A.Q(p[0],yb+3,p[1])).concat(v.map(p=>A.Q(p[0],yb+14,p[1])))),'#a98a3e');A.poly(v.map(p=>A.Q(p[0],yb+14,p[1])),GO);A.poly(ringP(c[0],c[1],3.6*s,18).map(p=>A.Q(p[0],yb+14.2,p[1])),'#b8954a');});
+ B(482,557,104,111,CA);hatch(A,mp(f,R4(482,557,104,111)),D,6,'rgba(255,255,255,.3)');hatch(A,mp(f,R4(482,557,4,11)),D,6,'rgba(255,255,255,.3)');hatch(A,mp(f,R4(482,488,11,104)),D,6,'rgba(255,255,255,.3)');hatch(A,mp(f,R4(551,557,11,104)),D,6,'rgba(255,255,255,.3)');
+ B(557,560,0,115,FR);B(560,585,0,3,FR);B(560,585,112,115,FR);B(468,557,112.2,115,H1);B(530,592,115.3,118.4,H1);B(530,592,-3.4,-.3,H2);
+ PL(A,mp(f,R4(539,545,96,118.4)),D,GO);range(7,i=>PL(A,mp(f,[[539,98+i*2.6],[545,99.4+i*2.6]]),D,'none',{stroke:'rgba(80,60,10,.55)','stroke-width':.6}));hexs(A,f(535,0)[0],f(549,0)[0],118.4*s,124*s,D,18,GO);
+ A.call(A.F('L',485,60).map?A.F('L',...f(485,58)):A.F('L',0,0),'끝단 블록','회색 주물. 금속 종류는 확인 못 함');A.call(A.F('L',...f(558.5,60)),'끝 틀','외함 끝을 막는 압출 알루미늄');A.call(A.Q(f(507,0)[0],yb+14,25*s),'고정 볼트','블록마다 둘. 외함 측벽에 조임');A.call(A.F('L',...f(542,104)),'덮개 나사','날개 구멍을 지나 블록에 박힘');A.call(A.F('L',...f(578,116.8)),'상부 덮개','이음부를 덮는 판');A.call(A.F('L',...f(476,113.6)),'외함 날개','블록이 끼이는 홈을 만드는 턱');A.call(A.Q(f(535,0)[0],D-6,69*s),'돌기','끝 틀 쪽에 붙은 두 개의 턱. 쓰임은 확인 못 함');});
+
+/* 16 이음 덮개: 볼트 자리를 폭 방향으로 자름. 1mm = 0.8칸 */
+detail('cover',A=>{const s=.8,D=62,f=(y,z)=>[116+y*s,(z+16)*s],NC=[[-20,12.4],[20,12.4],[20,10.8],[13.5,10.8],[13.5,0],[-13.5,0],[-13.5,10.8],[-20,10.8]],B=(a,b,c,d,col,y1,y0)=>slab(A,mp(f,R4(a,b,c,d)),y1==null?D:y1,y0||0,col);
+ /* 하부 덮개: 구멍 두 곳에 마개 */
+ A.D=D;[-52.5,52.5].forEach(y=>cup(A,f(y,0)[0],-1*s,10*s,13*s,19*s,16*s,25*s,'#e4e8ea'));holed(A,f(-140.5,0)[0],f(140.5,0)[0],13*s,15.6*s,[-52.5,52.5].map(y=>f(y,0)[0]),21*s,H2);B(-144,-140.5,-3,54,H2);
+ [-52.5,52.5].forEach(y=>slab(A,mp(f,NC.map(a=>[y+a[0],a[1]])),D,D-32,C.strut));B(-115,115,18.6,22.6,'#c9ced3');for(let k=3;k>=0;k--){const z=ZJ[k];B(-117,117,Zi(k+1),Zi(k+1)+2.9,RD1);B(-104,104,z-6.4,z-3.2,JP);PL(A,mp(f,R4(-104,104,z-3.2,z+3.2)),D,C.brk,NS);B(-104,104,z+3.2,z+6.4,JP);}B(-117,117,Zi(0),Zi(0)+2.9,RD1);B(-115,115,92.2,96.2,'#d9dde1');B(-115,115,96.2,109,'#d9dde1',22,20);
+ [-52.5,52.5].forEach(y=>{PL(A,mp(f,R4(y-8.5,y+8.5,18,97)),D,DK);ZJ.forEach(z=>PL(A,mp(f,R4(y-14,y+14,z-3.1,z+3.1)),D,DK));PL(A,mp(f,R4(y-5.5,y+5.5,14,104)),D,ST);PL(A,mp(f,R4(y-9.4,y+9.4,1.6,10.4)),D,'#8f979e');PL(A,mp(f,[[y-37,18.4],[y+37,18.4],[y+20,13],[y-20,13]]),D,YE);PL(A,mp(f,R4(y-5.5,y+5.5,-11.5,18.4)),D,ST);PL(A,mp(f,R4(y-5.5,y+5.5,-9,-6)),D,C.tag,NS);A.D=D;hd(A,f(y,0)[0],(96.4+16)*s,(97.6+16)*s,37*s,YE);hd(A,f(y,0)[0],(97.6+16)*s,(101.6+16)*s,37*s,YE,{r1:20*s});hd(A,f(y,0)[0],(101.6+16)*s,(108+16)*s,10.6*s,ST,{hex:1});});
+ B(140.5,144,-3,54,H2);B(-144,-140.5,62,118.4,H1);B(-144,144,115.2,118.4,H1);B(140.5,144,62,115.2,H1);[-122,122].forEach(y=>{hexs(A,f(y-6.5,0)[0],f(y+6.5,0)[0],(118.4+16)*s,(123+16)*s,D-20,12,GO);});
+ [-52.5,52.5].forEach(y=>arrow(A,[f(y,-42),f(y,-21)],COOL,1.6));A.call(A.F('L',...f(-52.5-11.4,6)),'너트 받침','아래 너트를 붙잡아 위에서만 조이게 함');
+ A.call(A.F('L',...f(-60,116.8)),'상부 덮개','나사로 양쪽 끝단 블록에 고정하는 판');A.call(A.F('L',...f(-4,-1.7)),'하부 덮개','아래쪽을 막는 판. 구멍에 마개를 끼움');A.call(A.F('L',...f(-52.5-18.2,-12)),'점검 마개','덮은 채로 볼트 끝을 들여다보는 창. 볼트마다 하나는 대표 배치');A.call(A.F('L',...f(52.5,-7.5)),'빨간 선','보이면 볼트가 끝까지 조여진 것');A.call(A.F('L',...f(52.5,50)),'이중머리 볼트','외부 머리가 떨어져 나간 뒤의 모습');A.call(A.F('L',...f(-110,Zi(2)+1.4)),'절연판','이음판보다 13mm씩 넓어 옆으로 번지는 방전을 막음');A.call(A.F('L',...f(142.2,86)),'접힌 측면','먼지와 물을 막음. 보호 등급 IP54');});
+};
+</script>
+<script src="assets/diagram.js"></script>
+<!-- explorer --><script src="assets/explorer/busway.js"></script><script src="assets/explorer/explorer.js"></script><script>if(!window.__ic)document.getElementById("xcss").remove()</script><!-- /explorer -->
+</body></html>
