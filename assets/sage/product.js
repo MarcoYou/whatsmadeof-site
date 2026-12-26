@@ -5,11 +5,14 @@
   const api=window.wmoParts, original=document.querySelector('#tree'), host=original?.closest('.side.left')
   if (!api?.LAYERS.length || !host || typeof sagePartsView!=='function') return
   const {LAYERS,state,select}=api
+  // The classic renderers classify raw labels (including numbered layers)
+  // and draw hover overlays in their own SVG coordinate systems.
+  const {lvB,hoverBox,tip,resetTip}=window
   const icon=name=>`<i aria-hidden="true" class="sg-icon" style="--glyph:var(--icon-${name})"></i>`
   const clean=name=>String(name).replace(/^[①-⑳]\s*/,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
   const parts=LAYERS.map((layer,i)=>({
-    id:'L'+i, name:clean(layer.name), stage:'제품 구조', eng:'하위 부품 '+layer.subs.length+'개',
-    material:'',role:'', children:layer.subs.map((s,j)=>({id:'L'+i+'-'+j,name:clean(s.name)}))
+    id:'L'+i, name:clean(layer.name), badge:lvB?.(layer.name), stage:'제품 구조', eng:'하위 부품 '+layer.subs.length+'개',
+    material:'',role:'', children:layer.subs.map((s,j)=>({id:'L'+i+'-'+j,name:clean(s.name),badge:lvB?.(s.name)}))
   }))
   const tray=document.createElement('section')
   tray.className='sg-tray'
@@ -33,6 +36,36 @@
     history.replaceState(history.state,'',url)
   }
   const panel=sagePartsView(tray,parts,icon,selectID,setMode)
+  // Some older diagrams place a wide layer's hover label outside the SVG.
+  // Move only the transient label and its background, leaving the art intact.
+  function fitLabel(){
+    const text=document.querySelector('#ov > g:last-child > rect[fill="#1e1e1e"] + text')
+    if(!text)return
+    const box=text.previousElementSibling, view=text.ownerSVGElement.viewBox.baseVal
+    const x=box.x.baseVal.value, width=box.width.baseVal.value
+    const shift=Math.max(view.x+4,Math.min(x,view.x+view.width-width-4))-x
+    if(shift)for(const el of [box,text])el.setAttribute('transform','translate('+shift+' 0)')
+  }
+  for(const button of tray.querySelectorAll('[data-key],[data-part]')){
+    const [i,j]=(button.dataset.key||button.dataset.part).slice(1).split('-').map(Number)
+    const layer=LAYERS[i], child=layer.subs[j]
+    const show=()=>{
+      if(child){
+        hoverBox?.(child.g,child.name)
+        tip?.(child.name,child.spec)
+      }else{
+        hoverBox?.(layer.g||layer,layer.name)
+        tip?.(layer.name,layer.tip)
+      }
+      fitLabel()
+    }
+    const hide=()=>{hoverBox?.(null);resetTip?.()}
+    button.addEventListener('mouseenter',show)
+    button.addEventListener('mouseleave',hide)
+    button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))show()})
+    button.addEventListener('blur',hide)
+    button.addEventListener('click',hide)
+  }
   const reset=document.createElement('button')
   reset.type='button'
   reset.className='sg-overview'

@@ -15,7 +15,7 @@ function sagePartsView(host, parts, icon, onSelect, onMode) {
       <div class="sg-node${child?' sg-leaf':''}" data-node="${p.id}">
         ${p.children?.length?`<button class="sg-disclose" data-folder="${p.id}" aria-controls="sgBranch-${p.id}" aria-label="${p.name} 하위 부품">${icon('chevron-right')}</button>`:''}
         <button class="sg-pick" data-key="${p.id}" aria-pressed="false">
-          ${child?'':icon(p.children?.length?'layers':'cube')}<span>${p.name}</span>
+          ${child?'':icon(p.children?.length?'layers':'cube')}${p.badge||''}<span>${p.name}</span>
           ${p.children?.length?`<small>${p.children.length}</small>`:''}${icon('check')}
         </button>
       </div>

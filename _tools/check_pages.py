@@ -23,7 +23,9 @@ for p in sorted(files):
                 assert b'{{' not in body and b'{%' not in body,name
         assert p.name not in pages,name
         pages[p.name]=body
-        if name.startswith('products/') and p.name!='battery-process.html':
+        if p.name=='battery-process.html':
+            assert body.count(b'assets/sage/shell.css')==1 and b'<body class="sage-shell">' in body,name
+        elif name.startswith('products/'):
             assert body.count(b'assets/sage/product.js')==1,name
             assert b'assets/sage/product.css' in body and b'id="tree"' in body,name
     if name.startswith('assets/sage/') and name.endswith('.js') or name in ['assets/ai.js','assets/diagram.js','assets/explore.js']:
