@@ -15,7 +15,7 @@ const sageCatalogue=(()=>{
     'automotive-tesla-model-y':['Tesla','Y','테슬라 모델 Y'],
     'ai-dgx-spark':['DGX','Spark','엔비디아 GB10'],
     'semiconductor-hbm4':['HBM4','12단','고대역폭 메모리'],
-    'semiconductor-hbm':['HBM3E','8단','고대역폭 메모리'],
+    'semiconductor-hbm':['HBM3E','8단','고대역폭 메모리 · 전체 패키지'],
     'semiconductor-cowos':['B200','GPU','AI 가속기 패키지'],
     'semiconductor-npu-card':['RNGD','NPU','퓨리오사AI 가속기 카드'],
     'battery-process':['Cell','Pack','배터리 제조 공정'],
@@ -44,14 +44,24 @@ const sageCatalogue=(()=>{
     const stream=new Blob([Uint8Array.from(atob(data.gzip),c=>c.charCodeAt(0))]).stream()
     return new Response(stream.pipeThrough(new DecompressionStream('gzip'))).json()
   }
+  const cache=new Map()
+  async function page(slug,signal){
+    if(!/^[a-z0-9-]+$/.test(slug))throw Error('구조도 주소를 확인하세요.')
+    if(cache.has(slug))return cache.get(slug)
+    const data=await loadJson(base+'supply/pages/'+slug+'.js',signal)
+    if(cache.size>=8)cache.delete(cache.keys().next().value)
+    cache.set(slug,data)
+    return data
+  }
   async function load(slug,signal){
     if(!/^[a-z0-9-]+$/.test(slug))throw Error('제품 주소를 확인하세요.')
     const stages=slug===process
-    const [{page,companies},art]=await Promise.all([
-      loadJson(base+'supply/pages/'+slug+'.js',signal),
+    const [data,art]=await Promise.all([
+      page(slug,signal),
       stages?null:loadJson(base+'models/'+slug+'.json',signal)
     ])
-    const {nodes,title,sector}=page
+    const {page:info,companies}=data
+    const {nodes,title,sector}=info
     const keys=Object.keys(nodes).filter(k=>k!=='root')
     const name=k=>esc(nodes[k].name)
     const family=k=>[k,...keys.filter(id=>id!==k&&group(id)===k)]
@@ -86,18 +96,12 @@ const sageCatalogue=(()=>{
         '<p>'+p.note+'</p><dl><dt>주요 소재</dt><dd>'+esc(shortened(materials(p.id).slice(0,3).join(' · ')||'미기재',26))+'</dd>'+
         '<dt>관련 기업</dt><dd>'+esc(shortened(entities.join(' · ')||'개별 근거 미확인',28))+'</dd></dl>'
     }
-    function roleInfo(p){
-      const agents=family(p.id).flatMap(k=>nodes[k].edges.map(e=>[k,e]))
-      return '<p>'+p.note+'</p><p>'+esc(materials(p.id).join(' · ')||'소재 자료 미기재')+'</p>'+
-        '<div class="sg-related">'+agents.map(([k,e])=>'<a href="'+slug+'.html?chain='+k+'&amp;maker='+e.id+'">'+esc(companies[e.id].name)+'<span>'+esc(e.role)+' · '+esc(e.kind)+'</span></a>').join('')+'</div>'+
-        '<a href="'+slug+'.html?chain='+p.id+'">기업과 출처 보기 ↗</a>'
-    }
     function bottom(icon,heading,arrow){
-      const logos=firms('root').slice(0,3).map(i=>esc(companies[i].name))
-      return '<a class="sg-panel sg-company-map" href="supply.html?product='+slug+'"><div class="sg-line">'+heading('flow','부품별 공급망')+arrow+'</div>'+
-        '<div class="sg-vendors">'+logos.map((firm,i)=>'<span>'+icon(i?'cube':'factory')+'<b>'+firm+'</b>'+icon('chevron-right')+'</span>').join('')+'</div></a>'
+      const firmsHere=firms('root').slice(0,3)
+      return '<section class="sg-panel sg-company-map"><button class="sg-line" data-show="supply">'+heading('flow','제품 전체 기업')+arrow+'</button>'+
+        '<div class="sg-vendors">'+firmsHere.map((id,i)=>'<button data-show="evidence" data-target="'+id+'" data-partkey="root">'+icon(i?'cube':'factory')+'<b>'+esc(companies[id].name)+'</b>'+icon('chevron-right')+'</button>').join('')+'</div></section>'
     }
-    return {slug,title:esc(title),parts,stages,head,facts,chart,bars:totals,detail,roleInfo,bottom,materialList:materials,
+    return {slug,data,title:esc(title),parts,stages,head,facts,chart,bars:totals,detail,bottom,
       create:(...args)=>stages?processArt(...args):create(art,...args)}
   }
   function processArt(host,slots,detail,pick){
@@ -123,6 +127,14 @@ const sageCatalogue=(()=>{
     master.setAttribute('aria-hidden','true')
     master.append(library)
     library.innerHTML=scope(defs)+shapes.map((s,i)=>'<g id="'+symbol+i+'">'+scope(s)+'</g>').join('')
+    // The source drawings style silhouette polygons with .sil. Packed SVG omits the class.
+    for(const edge of library.querySelectorAll('polygon:not([fill]):not([stroke])')){
+      edge.setAttribute('fill','none')
+      edge.setAttribute('stroke','#23262b')
+      edge.setAttribute('stroke-opacity','.62')
+      edge.setAttribute('stroke-width','.7')
+      edge.setAttribute('stroke-linejoin','round')
+    }
     host.append(master)
     const notice=document.createElement('button')
     notice.className='sg-occluded'
@@ -202,5 +214,5 @@ const sageCatalogue=(()=>{
     }
     return {select,zoom,reset,separate}
   }
-  return {load,key}
+  return {load,key,page}
 })()

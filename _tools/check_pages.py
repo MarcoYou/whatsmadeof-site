@@ -49,7 +49,10 @@ for page,body in pages.items():
         elif key.startswith(('assets/','vendor/')): assert (base/key).is_file(),(page,key)
 assert b'#sage/starship' in pages['index.html'] and b'sage/board.js' in pages['explore.html']
 assert b'id="industryMap"' in pages['explore.html'] and b'id="industryLink"' in pages['explore.html']
-assert b'href="#industry"' in (base/'assets/sage/board.js').read_bytes()
+board = (base/'assets/sage/board.js').read_bytes()
+assert b'data-show="relations"' in board and b'data-show="firms"' in board
+assert b'sage/panel.js' in pages['explore.html'] and b'sage/panel.css' in pages['explore.html']
+assert not re.search(rb'href="[^"]*\.html(?:[?#]|")', board)
 subprocess.run(['node', str(Path(__file__).with_name('check_industry.mjs')),str(base)],check=True)
 subprocess.run([sys.executable, str(Path(__file__).with_name('check_supply.py')),str(base)],check=True)
 subprocess.run([sys.executable, str(Path(__file__).with_name('check_sage.py')), str(base)], check=True)

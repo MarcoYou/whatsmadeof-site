@@ -30,6 +30,7 @@ function sagePartsView(host, parts, icon, onSelect, onMode) {
       <button id="sgPreview" aria-controls="sgCards" aria-pressed="true">${icon('grid')}미리보기</button>
       <button id="sgHierarchy" aria-controls="sgTree" aria-pressed="false">${icon('flow')}계층 목록</button>
     </div>
+    <div id="sgSelection" aria-live="polite"></div>
     <div id="sgCards" class="sg-parts">
       ${parts.map((p,i)=>`
         <button data-part="${p.id}" data-tip="${p.name}" data-why="모형과 부품 정보를 함께 바꿉니다.">

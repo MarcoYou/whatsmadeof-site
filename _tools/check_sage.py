@@ -10,7 +10,7 @@ import sys
 
 site = Path(sys.argv[1])
 assets = site / 'assets/sage'
-for mod in ['board', 'catalogue', 'parts-view', 'supply/chain', 'supply/directory']:
+for mod in ['board', 'catalogue', 'panel', 'places', 'parts-view', 'supply/chain', 'supply/directory']:
     subprocess.run(['node', '--check', str(assets/(mod+'.js'))], check=True)
 
 drawings = {f.stem: f for f in (assets/'models').glob('*.json')}

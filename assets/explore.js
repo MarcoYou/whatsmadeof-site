@@ -238,6 +238,7 @@ const filterAll=()=>{
  $('matches').scrollTop=0
 }
 $('openSearch').onclick=()=>{
+ if(!$('sageBoard').hidden)return sageBoardView.search()
  $('findPart').value=''
  filterAll()
  $('lookup').showModal()
@@ -503,7 +504,7 @@ function display(){
  const atGlobe=kind==='globe',atLearn=kind==='learn',atSage=kind==='sage',atIndustry=kind==='industry'
  const other=scene||atGlobe||atLearn||atSage||atIndustry
  const enteringSage=atSage&&$('sageBoard').hidden
- document.title=atSage?((key?.split('?')[0]==='starship'?'스타십 V3':'HBM3E 8단')+' · WhatsMadeOf'):exploreTitle
+ document.title=atSage?((key?.split('?')[0]==='starship'?'스타십 V3':key?.includes('-')&&!key.startsWith('die-')?'구조도':'HBM3E 8단')+' · WhatsMadeOf'):exploreTitle
  if(!atSage&&$('sgDialog')?.open)$('sgDialog').close()
  $('industryMap').hidden=!atIndustry
  $('sageBoard').hidden=!atSage
