@@ -72,11 +72,13 @@ h2{font-size:16px;font-weight:600;margin:0 0 4px}
 @media (max-width:420px){.top>span{display:none}}
 </style>
 <link rel="stylesheet" href="assets/explore.css">
-<style>@media(max-width:430px){.top .view-switch a{padding-inline:5px;font-size:11px}.top .wordmark{gap:3px;font-size:14px}}@media(max-width:355px){.top .wordmark svg{display:none}}</style>
+<link rel="stylesheet" href="assets/sage/board.css">
+<link rel="stylesheet" href="assets/sage/shell.css">
+<style>@media(max-width:430px){.top .view-switch a{padding-inline:5px;font-size:11px}.top .wordmark{gap:3px;font-size:14px}}@media(min-width:346px) and (max-width:355px){.top .wordmark svg{display:none}}</style>
 </head>
-<body>
+<body class="sage-shell">
 <header class="top">
-  <a class="wordmark" href="#scene/campus" aria-label="WhatsMadeOf 첫 화면">
+  <a class="wordmark" href="#sage/starship" aria-label="WhatsMadeOf 첫 화면">
     <svg viewBox="0 0 32 32" fill="none" width="31" height="31" aria-hidden="true"><path d="M16 1 31 9 16 17 1 9Z" fill="#348bff"/><path d="M1 12 14.5 19.3V31L1 23.5Z" fill="#1864d5"/><path d="M17.5 19.3 31 12V23.5L17.5 31Z" fill="#133c85"/></svg>
     <b>WhatsMadeOf</b>
   </a>
@@ -91,6 +93,7 @@ h2{font-size:16px;font-weight:600;margin:0 0 4px}
     <button id="themeSwitch" aria-label="다크 모드"><svg viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.5 14Z"/></svg></button>
   </div>
 </header>
+<main id="sageBoard" aria-label="HBM3E 8단 구조 탐색" hidden></main>
 <main id="scenes" aria-label="산업 풍경 탐색" hidden>
   <div id="map" tabindex="0" aria-label="풍경 지도. 드래그하거나 방향키로 이동할 수 있습니다.">
     <svg id="world" aria-hidden="true" viewBox="-450 -400 2500 1700"></svg>
@@ -475,6 +478,10 @@ document.addEventListener('click',e=>{const j=e.target.closest('.lj button');if(
 if(!document.querySelector) draw()
 </script>
 <script src="assets/scenery.js"></script>
+<script src="assets/sage/stack.js"></script>
+<script src="assets/sage/parts-view.js"></script>
+<script src="assets/sage/rocket-parts.js"></script>
+<script src="assets/sage/board.js"></script>
 <script src="assets/explore.js"></script>
 </body>
 </html>

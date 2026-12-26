@@ -38,3 +38,12 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 저장소에 반영합니다. 새 공통 화면이나 이전 주소는 도구의 `ROOT` 또는
 `REDIRECTS`에 추가합니다. 일반 제품 파일은 첫 번째 하이픈 앞의 업종명으로
 분류하고 `fuel-cell`은 한 업종으로 묶습니다.
+
+## Sage 부품 탐색과 배포
+
+운영 주소는 [WhatsMadeOf](https://marcoyou.github.io/whatsmadeof-site/)다. 공개 저장소의 main 브랜치 루트를 GitHub Pages가 빌드한다. 원본 자료와 검사 로그는 올리지 않는다.
+
+- 처음에는 금속 질감의 [스타십 V3](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/starship)를 연다. HBM3E는 `explore.html#sage`, 기존 풍경은 `explore.html#scene`에서 연다.
+- 오른쪽 구성 부품의 미리보기와 계층 목록은 같은 선택을 사용한다. 스타십 링크의 예는 `explore.html#sage/starship/L0-1?view=tree`다. 일반 구조도는 `ai-gpu.html?view=tree`처럼 기존 해시와 독립된 쿼리로 보기를 지정한다. 배터리 제조 공정도는 공정 순서로 탐색한다.
+- 원본 그림의 투영과 레이어 순서를 유지한다. `assets/sage/product.js`는 도면의 선택 함수로 부품을 열고 SVG의 보이는 레이어로 미리보기를 만든다. 조립, 검색, 원리와 소재 정보는 원래 엔진이 담당한다.
+- 다음 내보내기 때 최신 공통 자산과 시작 화면을 유지하고, 정리한 폴더에 `python3 _tools/sage.py ../organized`를 실행한다. 이 명령은 같은 폴더에 다시 실행해도 삽입을 중복하지 않는다. `python3 _tools/check_pages.py ../organized`로 공개 파일과 링크를 확인한다. 이전판에만 있는 제품과 도면을 지우지 않도록 차이를 확인한 다음 배포한다.

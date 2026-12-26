@@ -6,10 +6,10 @@
 <title>WhatsMadeOf · 풍경으로 보는 제품 구조도</title>
 <meta name="description" content="데이터센터와 전력, 공장과 항만의 풍경에서 제품과 부품, 소재, 세계 공급망까지 따라갑니다.">
 <script>
-// 주소만 열면 풍경으로 보낸다. 예전 지구본 주소(#memory/2025/1)와 목록 주소(#ai)도 같은 메뉴가 있는 explore.html 에서 연다
+// 주소만 열면 스타십 구조도를 연다. 예전 지구본 주소(#memory/2025/1)와 목록 주소(#ai)도 같은 메뉴가 있는 explore.html 에서 연다
 {const h=location.hash.slice(1)
  const globe=/^(return$|battery\/\d|(dram|memory|phone|tire|robot|silicon|cathode|anode|separator|electrolyte|lithium|nickel|cobalt|manganese|graphite|resin)(\/|$))/.test(h)
- location.replace('explore.html'+location.search+(h?'#'+(globe?'globe/'+h:h):''))}
+ location.replace('explore.html'+location.search+(h?'#'+(globe?'globe/'+h:h):'#sage/starship'))}
 </script>
 </head>
 <body><a href="explore.html">WhatsMadeOf 열기</a></body>

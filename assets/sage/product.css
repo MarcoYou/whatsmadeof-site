@@ -1,0 +1,60 @@
+@import url("tokens.css");
+@import url("board.css");
+.sage-product {
+  --ui:var(--surface);--canvas:var(--well);--bd:var(--line);
+  --ink2:var(--ink-2);--ink3:var(--idle-mark);--sel:var(--live-solid);
+  --selbg:var(--live-tint);--hover:var(--well-2);--dot:var(--line);
+  --text:"Pretendard Variable",Pretendard,sans-serif;--numbers:Geist,var(--text);
+  --recess:var(--well);--fill:linear-gradient(145deg,var(--surface-hi),var(--surface-lo));
+  --floating:var(--lift-sm);--pin-light:var(--edge);background:var(--ground)
+}
+.sage-product>header>div:first-child{border-bottom:0!important;padding-inline:16px!important}
+.sg-home{display:inline-flex;align-items:center;flex-shrink:0;margin-right:4px}
+.sage-product :is(#tEx,#thm,#sq){border-radius:11px!important;box-shadow:var(--lift-sm);border:none!important}
+.sage-product #tEx{background:var(--live-solid)!important;color:var(--on-live-solid)!important}
+.sage-product #sq{box-shadow:var(--press-sm)}
+.sage-product .app{padding:10px 16px 18px;gap:16px}
+.sage-product .app :is(.side,#er,#cv){border:none;border-radius:20px;box-shadow:var(--lift-sm);min-height:0}
+.sage-product .app .side{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.sage-product .side.left{overflow:hidden}
+.sage-product .side.left>:is(.ph,#tree),.sage-product #sageBoard [hidden]{display:none!important}
+.sage-product #sageBoard{display:block;width:100%;height:100%;padding:0;box-shadow:none;border:none;border-radius:inherit;
+  --space:15px;--radius:18px;--pad:15px;--sg-title:16px;font-size:13px;letter-spacing:-.015em}
+.sage-product #sageBoard .sg-tray{height:100%;grid-template-rows:auto auto minmax(0,1fr) auto;padding:14px;gap:12px}
+.sage-product #sageBoard #sgCards{overflow:auto;grid-template-columns:1fr;grid-template-rows:none;
+  grid-auto-rows:clamp(128px,17vh,175px);margin:-6px;padding:7px;overscroll-behavior:contain}
+.sage-product #sgCards .sg-caption{display:none}
+.sage-product .sg-mini svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sage-product .sg-mini{font-size:12px;overflow:hidden;margin-top:4px}
+.sage-product #sageBoard .sg-overview{border-radius:10px;display:flex;gap:7px;align-items:center;justify-content:center;height:36px;font-weight:600;box-shadow:var(--lift-sm)}
+.sage-product #sageBoard .sg-overview[aria-pressed=true]{color:var(--live-ink);box-shadow:var(--press-sm)}
+.sage-product #sageBoard .sg-pick span{overflow-wrap:anywhere;word-break:keep-all}
+.sage-product #sageBoard .sg-tree{max-height:none;height:auto}
+.sage-product #sageBoard .sg-modes button{height:36px}
+@media(min-width:1181px){
+  .sage-product:not(.real) .app{grid-template-columns:minmax(270px,21vw) minmax(0,1fr) minmax(246px,19vw)!important}
+  .sage-product:not(.real) .app:has(#er){grid-template-columns:124px minmax(270px,20vw) minmax(0,1fr) minmax(246px,18vw)!important}
+  .sage-product:not(.real) .app>.right{grid-column:-4;grid-row:1}
+  .sage-product:not(.real) .app>#cv{grid-column:-3;grid-row:1}
+  .sage-product:not(.real) .app>.left{grid-column:-2;grid-row:1}
+}
+@media(max-width:1180px){
+  .sage-product .app{padding:8px 10px 16px;grid-template-columns:1fr!important;height:auto;gap:14px}
+  .sage-product .app .left{height:480px;order:2}
+  .sage-product .app .right{order:3}
+  .sage-product .app .cv{order:1}
+  .sage-product #sageBoard #sgCards{grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));grid-auto-rows:145px}
+  .sage-product #sageBoard .sg-tree{--row-height:43px}
+}
+@media(min-width:961px) and (max-width:1180px){
+  .sage-product:not(.learn) #cv:not(.split){height:70svh}
+}
+@media(max-width:600px){
+  .sage-product>header>div:first-child{padding-inline:8px!important}
+  .sage-product .sg-home{display:none}
+  .sage-product #sageBoard #sgCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sage-product #sageBoard .sg-parts button{padding:10px}
+}
+.sage-product .fill[style*="background"],.sage-product #sr [data-i][style*="#e5f4ff"],
+.sage-product #sr [data-i][style*="229, 244, 255"]{background:var(--live-tint)!important;color:var(--ink)!important}
+.sage-product .fill[style*="background"] code{color:var(--ink-2)}

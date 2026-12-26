@@ -1,0 +1,21 @@
+@import url("tokens.css");
+body.sage-shell{
+  --bg:var(--ground);--panel:var(--surface);--bd:var(--line);--ink2:var(--ink-2);--hover:var(--well-2);
+  --sel:var(--live-solid);--selbg:var(--live-tint);--sky:var(--live-tint);--accent:var(--live-ink);
+  --fg:var(--ink);--paper:var(--surface);--sub:var(--ink-2);--tint:var(--live-tint);--road:var(--line);
+}
+.sage-shell .wordmark path:nth-child(1){fill:var(--live)}
+.sage-shell .wordmark path:nth-child(2){fill:var(--live-lo)}
+.sage-shell .wordmark path:nth-child(3){fill:var(--live-solid)}
+.sage-shell .top{border:0;box-shadow:0 2px 15px #142a1c15}
+.sage-shell .view-switch{background:var(--well);box-shadow:var(--press-sm)}
+.sage-shell .view-switch a[aria-current=page]{box-shadow:var(--lift-thumb)}
+.sage-shell #themeSwitch,.sage-shell #openSearch{box-shadow:var(--lift-sm);border:0}
+.sage-shell .card{border:0;border-radius:17px;box-shadow:var(--lift-sm)}
+.sage-shell .card .thumb{border-radius:17px 17px 0 0;overflow:hidden;background:var(--surface-hi)}
+.sage-shell .card:focus-visible,.sage-shell .card:hover{outline:2px solid var(--live)}
+.sage-shell .sec.on{color:var(--live-ink);border-radius:9px}
+.sage-shell .layout :is(article,aside){border:0;box-shadow:var(--lift-sm);border-radius:18px}
+.sage-shell #lane button[aria-pressed=true] i{background:var(--live-solid);color:var(--on-live-solid)}
+.sage-shell #lane button img{border-radius:12px}
+.sage-shell #lane [aria-pressed=true] b{color:var(--live-ink)}

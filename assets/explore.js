@@ -226,6 +226,12 @@ const filterAll=()=>{
  const norm=s=>s.toLowerCase().replaceAll('텐덤','탠덤').replace(/[\s·-]/g,'')
  const q=norm($('findPart').value)
  const items=[...objects.values()].filter(it=>norm([it.t,it.product,it.group,it.suppliers,it.keywords,it.s].join(' ')).includes(q))
+ if(q&&norm('스타십 스타쉽 Starship V3 스페이스X SpaceX 랩터 세이지 Sage').includes(q)){
+   items.unshift({svg:'<img src="assets/sage/orbit.jpg" alt="">',group:'부품 탐색',t:'스페이스X 스타십 V3',url:'#sage/starship'})
+ }
+ if(q&&norm('HBM3E 8단 고대역폭 메모리 세이지 Sage').includes(q)){
+   items.unshift({...objects.get('semiconductor-hbm'),group:'3D 부품 탐색',t:'HBM3E 8단',url:'#sage'})
+ }
  $('matches').innerHTML=items.length?items.map(productCard).join(''):'<p>검색 결과가 없어요. 다른 이름으로 찾아보세요.</p>'
  $('matches').scrollTop=0
 }
@@ -240,7 +246,7 @@ $('findPart').onkeydown=e=>{
  if(e.key==='Escape'&&!e.isComposing){e.preventDefault();e.stopPropagation();$('lookup').close();return}
  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('matches').querySelector('a')?.click()}
 }
-$('lookup').onclick=e=>{if(e.target===$('lookup'))$('lookup').close()}
+$('lookup').onclick=e=>{if(e.target===$('lookup')||e.target.closest('a[href^="#sage"]'))$('lookup').close()}
 
 let active='',selected='',panX=0,panY=0,zoom=1,scale=1,drag=null,listScroll=0,lastList=''
 let learnScroll=0
@@ -486,11 +492,18 @@ function position(){
  $('farther').disabled=zoom<=1
  $('closer').disabled=zoom>=2
 }
+if(!location.hash)history.replaceState(history.state,'','#sage/starship')
+const exploreTitle=document.title
 function display(){
  if($('lookup').open)$('lookup').close()
  let [kind,key,id]=location.hash.slice(1).split('/')
  const scene=!kind||kind==='scene'
- const atGlobe=kind==='globe',atLearn=kind==='learn',other=scene||atGlobe||atLearn
+ const atGlobe=kind==='globe',atLearn=kind==='learn',atSage=kind==='sage',other=scene||atGlobe||atLearn||atSage
+ const enteringSage=atSage&&$('sageBoard').hidden
+ document.title=atSage?((key?.split('?')[0]==='starship'?'스타십 V3':'HBM3E 8단')+' · WhatsMadeOf'):exploreTitle
+ if(!atSage&&$('sgDialog')?.open)$('sgDialog').close()
+ $('sageBoard').hidden=!atSage
+ document.body.classList.toggle('sage-open',atSage)
  if(!catalogue.hidden&&other)listScroll=scrollY
  if(!$('lessons').hidden&&!atLearn)learnScroll=scrollY
  $('lessons').hidden=!atLearn;catalogue.hidden=other;scenes.hidden=!scene;globe.hidden=!atGlobe
@@ -498,6 +511,11 @@ function display(){
  $('scenesLink').setAttribute('aria-current',scene?'page':'false')
  $('listLink').setAttribute('aria-current',other?'false':'page')
  $('learnLink').setAttribute('aria-current',atLearn?'page':'false')
+ if(atSage){
+   if(enteringSage)scrollTo(0,0)
+   sageBoardView.show()
+   return
+ }
  if(atLearn){scrollTo(0,learnScroll);return}
  if(atGlobe){scrollTo(0,0);showGlobe(location.hash.slice('#globe/'.length));return}
  if(!scene){

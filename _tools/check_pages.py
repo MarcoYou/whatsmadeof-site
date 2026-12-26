@@ -1,0 +1,42 @@
+"""Validate public GitHub Pages output without remote builds or credentials."""
+from pathlib import Path
+import sys, re, subprocess, gzip, hashlib
+
+base = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
+files = [p for p in base.rglob('*') if p.is_file() and p.relative_to(base).parts[0] not in {'.git','_tools','_site','.github','README.md','_config.yml'}]
+pages, size, compressed, digest = {}, 0, 0, hashlib.sha256()
+assert not (base/'.nojekyll').exists()
+for p in sorted(files):
+    name=p.relative_to(base).as_posix()
+    assert not p.is_symlink() and not name.startswith('.'),name
+    assert p.suffix in {'.js','.css','.html','.svg','.json','.webp','.jpg','.png','.txt','.woff2','.ico','.mjs','.wasm','.md','.glb','.gif','.xml','.webmanifest'},name
+    body=p.read_bytes()
+    if p.suffix=='.html':
+        if p.parent!=base:
+            front=f'---\nlayout: none\npermalink: /{p.name}\n---\n'.encode()
+            assert body.startswith(front),name
+            body=body[len(front):]
+            if body.startswith(b'{% raw %}'):
+                assert body.endswith(b'{% endraw %}'),name
+                body=body[len(b'{% raw %}'):-len(b'{% endraw %}')]
+            else:
+                assert b'{{' not in body and b'{%' not in body,name
+        assert p.name not in pages,name
+        pages[p.name]=body
+        if name.startswith('products/') and p.name!='battery-process.html':
+            assert body.count(b'assets/sage/product.js')==1,name
+            assert b'assets/sage/product.css' in body and b'id="tree"' in body,name
+    if name.startswith('assets/sage/') and name.endswith('.js') or name in ['assets/ai.js','assets/diagram.js','assets/explore.js']:
+        subprocess.run(['node','--check',str(p)],check=True)
+    assert b'whatsmadeof.vercel.app' not in body and b'127.0.0.1:' not in body,name
+    size+=len(body)
+    compressed+=len(gzip.compress(body,compresslevel=5))
+    digest.update(name.encode()+b'\0'+hashlib.sha256(body).digest())
+for page,body in pages.items():
+    for link in re.findall(rb'(?:src|href)="([a-zA-Z0-9_./-]+)(?:[#?][^"]*)?"',body):
+        key=link.decode()
+        if key in {'/','.'}: continue
+        if key.endswith('.html'): assert key in pages,(page,key)
+        elif key.startswith(('assets/','vendor/')): assert (base/key).is_file(),(page,key)
+assert b'#sage/starship' in pages['index.html'] and b'sage/board.js' in pages['explore.html']
+print('Pages',len(pages),'public files',len(files),'bytes',size,'gzip',compressed,'sha256',digest.hexdigest())

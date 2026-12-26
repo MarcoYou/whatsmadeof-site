@@ -51,7 +51,7 @@ def organize(src, dest):
         (dest / path).parent.mkdir(parents=True, exist_ok=True)
         (dest / path).write_bytes(data)
     repo = Path(__file__).resolve().parents[1]
-    for name in ("README.md", "_config.yml", "_tools/organize.py"):
+    for name in ("README.md", "_config.yml", "_tools/organize.py", "_tools/sage.py", "_tools/check_pages.py"):
         (dest / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(repo / name, dest / name)
     print(f"Organized {len(pages)} pages in {dest}")

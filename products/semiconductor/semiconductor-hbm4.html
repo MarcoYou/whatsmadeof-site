@@ -30,6 +30,9 @@ body{background:var(--ui);color:var(--ink);font:13px/1.5 "Pretendard Variable","
 </style>
 <style id="crumb">@media(max-width:600px){.bc-g{display:none}}</style>
 <style id="lv">.row .lv{flex:none;min-width:26px;padding:0 4px;height:16px;line-height:16px;border-radius:4px;font-size:10px;font-weight:500;text-align:center;background:#eef0f4;color:#4a4f59}.row .lv.mat{background:#fbefe0;color:#8a5414}.lvk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:4px 16px 8px 32px;font-size:11px;color:var(--ink3);list-style:none}.lvk .lv{display:inline-block;min-width:22px;padding:0 4px;height:15px;line-height:15px;border-radius:4px;font-size:10px;text-align:center;background:#eef0f4;color:#4a4f59}.lvk .lv.mat{background:#fbefe0;color:#8a5414}</style><!-- explorer --><link id="xcss" rel="stylesheet" href="assets/explorer/explorer.css"><!-- /explorer -->
+<link rel="stylesheet" href="assets/sage/product.css">
+<script defer src="assets/sage/parts-view.js"></script>
+<script defer src="assets/sage/product.js"></script>
 </head>
 <body>
 <header>
@@ -1031,6 +1034,7 @@ function lvOf(n){if(LV[n])return LV[n];const k=Object.keys(LV).find(k=>k.endsWit
 function lvB(n){const c=lvOf(n);return c?'<span class="lv'+(c==='mat'?' mat':'')+'" title="'+LVN[c]+'">'+LVT[c]+'</span>':'';}
 const LVKEY='<li class="lvk" aria-hidden="true"><span class="lv">대</span><span class="lv">중</span><span class="lv">소</span>부품 단계<span class="lv mat">소재</span>물질</li>';
 function renderTree(){
+ window.wmoParts ||= {LAYERS,state,select};
  let h='<li class="row'+(state.sel===0?' on':'')+' open" data-n="0" style="--d:0">'+CHV+ICF+'<span class="nm">HBM4 패키지</span><span class="ct">프레임</span></li>'+LVKEY;
  for(let li=LAYERS.length-1;li>=0;li--){const L=LAYERS[li],n=li+1,open=state.sel===n;
   h+='<li class="row'+(open&&state.sub<0?' on':'')+(open?' open':'')+'" data-n="'+n+'" style="--d:1">'+CHV+ICG+lvB(L.name)+'<span class="nm">'+esc(L.name)+'</span><span class="ct">'+L.subs.length+'</span></li>';
