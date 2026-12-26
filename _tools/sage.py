@@ -8,6 +8,9 @@ bridge = '\n window.wmoParts ||= {LAYERS,state,select};'
 include = '''<link rel="stylesheet" href="assets/sage/product.css">
 <script defer src="assets/sage/parts-view.js"></script>
 <script defer src="assets/sage/product.js"></script>'''
+supply_pages = ['ai-dgx-spark.html', 'ai-gpu.html', 'ai-superchip.html', 'ai-substrate.html', 'semiconductor-hbm.html', 'semiconductor-hbm4.html', 'semiconductor-cowos.html']
+supply_links = '''<link rel="stylesheet" href="assets/sage/supply/explore.css">
+<script defer src="assets/sage/supply/explore.js"></script>'''
 def connect(text):
     if bridge not in text and hook in text:
         assert text.count(hook)==1
@@ -35,4 +38,6 @@ for p in files:
     if 'assets/sage/product.js' not in text:
         assert text.count('</head>')==1,p.name
         text=text.replace('</head>',include+'\n</head>')
+    if p.name in supply_pages and 'assets/sage/supply/explore.js' not in text:
+        text=text.replace('</head>',supply_links+'\n</head>')
     p.write_text(text)

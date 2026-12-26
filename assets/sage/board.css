@@ -390,3 +390,14 @@ html[data-theme=dark] body.sage-open{
 @media(max-width:900px){
   #sageBoard .sg-tray :is(.sg-tree,.sg-parts){overscroll-behavior:auto}
 }
+
+#sageBoard .sg-tool.sg-spark-link{width:auto;padding-inline:13px;gap:8px;white-space:nowrap}
+#sageBoard .sg-spark-link span{font:630 14px var(--numbers);letter-spacing:-.025em}
+#sageBoard .sg-rail .sg-spark-small{display:none}
+@media(max-width:1300px){
+  #sageBoard .sg-tool.sg-spark-link{display:none}
+  #sageBoard .sg-rail .sg-spark-small{display:flex}
+  #sageBoard .sg-rail{gap:clamp(4px,1vw,10px)}
+}
+@media(max-width:385px){#sageBoard .sg-rail{gap:4px}}
+#sageBoard .sg-rail .sg-spark-small strong{font:740 11px var(--numbers);letter-spacing:-.03em}

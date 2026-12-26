@@ -1,0 +1,92 @@
+/* A product's own drawing, labels and controls stay in their original layout. */
+.sage-product .sg-supply-open {
+  display:inline-flex;align-items:center;gap:7px;flex:none;order:0;
+  padding:0 12px;min-height:33px;border-radius:11px;text-decoration:none;
+  background:var(--live-solid);color:var(--on-live-solid);
+  box-shadow:var(--lit),var(--lift-sm);font:650 13px/1 var(--numbers);
+}
+.sage-product .sg-supply-open:hover {filter:brightness(1.08)}
+html:has(#sgSupply[open]),body:has(#sgSupply[open]) {overflow:hidden}
+#sgSupply {
+  width:min(930px,calc(100vw - 40px));max-width:none;
+  max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:24px;
+  background:var(--ground);color:var(--ink);box-shadow:0 16px 70px #0e1f1855;
+  font:500 14px/1.55 var(--numbers);letter-spacing:-.018em;
+  word-break:keep-all;overflow-wrap:anywhere;overflow:hidden;
+}
+#sgSupply[open] {display:flex;flex-direction:column}
+#sgSupply::backdrop {background:rgb(12 26 20 / 48%)}
+#sgSupply * {box-sizing:border-box;min-width:0}
+#sgSupply :is(figure,p,h2,h3) {margin:0}
+#sgSupply :is(button,a) {cursor:pointer;color:inherit;text-decoration:none}
+#sgSupply :is(button,a):focus-visible,.sg-supply-open:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+#sgSupply .sp-top {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px 12px 26px;border-bottom:1px solid var(--line);
+  background:var(--surface);gap:10px;
+}
+#sgSupply nav {display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;color:var(--ink-2);font-size:13px}
+#sgSupply nav b {color:var(--ink)}
+#sgSupply nav a {padding:7px 0}
+#sgSupply nav a:is(:hover,:focus-visible) {text-decoration:underline;color:var(--live-ink)}
+#sgSupply button {
+  width:36px;height:36px;flex:none;border:0;border-radius:50%;background:var(--surface);
+  font:400 23px/1 var(--numbers);box-shadow:var(--lift-sm);
+}
+#sgSupply .sp-scroll {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  padding:28px;gap:32px;align-items:start;overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:var(--outline) transparent;
+}
+#sgSupply .sp-main {display:grid;gap:20px}
+#sgSupply .sp-label {font-size:13px;color:var(--live-ink);font-weight:680}
+#sgSupply h2 {font-size:clamp(24px,3vw,33px);letter-spacing:-.045em;line-height:1.2;padding:8px 0 12px;outline:none}
+#sgSupply p {line-height:1.7}
+#sgSupply figure {
+  background-color:var(--well);
+  background-image:radial-gradient(circle,var(--line) 1px,transparent 1.2px);
+  background-size:16px 16px;box-shadow:var(--press-md);
+  border-radius:18px;overflow:hidden;padding:14px;
+}
+#sgSupply .sp-art svg {display:block;width:100%;height:clamp(190px,31dvh,290px)}
+#sgSupply [data-next] {cursor:pointer}
+#sgSupply [data-next]:hover {filter:brightness(1.3)}
+#sgSupply figcaption {text-align:center;color:var(--ink-2);font-size:12px;padding:4px;background:var(--well)}
+#sgSupply .sp-info {display:grid;gap:21px}
+#sgSupply h3 {font-size:14px;color:var(--ink-2);font-weight:620;padding:0 0 7px}
+#sgSupply .sp-row {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:13px;align-items:center;
+  margin:6px 0 12px;border-radius:13px;background:var(--surface);padding:11px 14px;box-shadow:var(--lift-sm)
+}
+#sgSupply .sp-row:last-child {margin-bottom:0}
+#sgSupply .sp-row:is(:hover,:focus-visible),#sgSupply button:hover {box-shadow:var(--press-sm);color:var(--live-ink)}
+#sgSupply .sp-mark {font-size:14px;font-weight:680;color:var(--live-ink)}
+#sgSupply .sp-role .sp-mark {font-size:12px;border-radius:7px;padding:4px 7px;color:var(--green);background:var(--green-tint)}
+#sgSupply .sp-example .sp-mark {color:var(--ink-2);background:var(--well-2)}
+#sgSupply .sp-row small {display:block;color:var(--ink-2);font-size:12.5px}
+#sgSupply .sp-row span:last-child {font-size:21px}
+#sgSupply .sp-caution {border-left:3px solid var(--live);padding:9px 14px;background:var(--live-tint);border-radius:0 9px 9px 0}
+#sgSupply :is(.sp-back,.sp-more,.sp-source) {display:flex;justify-content:space-between;gap:12px;padding:10px 0;color:var(--live-ink)}
+#sgSupply :is(.sp-more,.sp-source) {border-top:1px solid var(--line)}
+#sgSupply .sp-source {color:var(--ink-2);font-size:13px}
+#sgSupply :is(.sp-more,.sp-source,.sp-back):hover {text-decoration:underline;text-underline-offset:3px}
+@media(min-width:761px) and (min-height:730px) {
+  #sgSupply .sp-main {position:sticky;top:0}
+}
+@media(max-width:760px) {
+  #sgSupply {width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:18px}
+  #sgSupply .sp-scroll {grid-template-columns:1fr;grid-auto-rows:max-content;gap:20px;padding:18px}
+  #sgSupply .sp-top {padding:10px 16px}
+  #sgSupply .sp-main {gap:14px}
+  #sgSupply .sp-art svg {height:clamp(125px,20dvh,200px)}
+  #sgSupply .sp-row {padding:10px 12px;gap:10px}
+  #sgSupply nav {gap:0 7px}
+  #sgSupply figure {padding:10px}
+}
+@media(max-width:600px) {
+  .sage-product .sg-supply-open {order:1;font-size:12px;padding:0 9px;gap:5px}
+}
+@media(max-width:760px) {
+  #sgSupply .sp-main:has(.sp-refs) {display:contents}
+  #sgSupply .sp-main .sp-refs {order:1}
+}

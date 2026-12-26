@@ -105,6 +105,7 @@ const sageBoardView = (() => {
         <a class="sg-logo" href="#sage/starship">${logo}WhatsMadeOf</a>
         <button id="sgSearch" ${tip('구조도 검색','다른 제품과 부품, 소재를 찾습니다.')}>${icon('search')}<span>제품, 부품, 소재 검색</span><kbd>/</kbd></button>
         <div class="sg-actions">
+          <a class="sg-tool sg-spark-link" href="ai-dgx-spark.html" ${tip('DGX Spark 공급망','GB10 칩과 부품별 공급사를 따라갑니다.')}> ${icon('chip')}<span>DGX Spark</span></a>
           <div class="sg-theme">${tool('sgLight','sun','라이트 모드')}${tool('sgDark','moon','다크 모드')}</div>
           ${tool('sgShare','link','현재 부품 링크 복사')}${tool('sgInfo','info','구조도 보는 법')}
         </div>
@@ -113,6 +114,7 @@ const sageBoardView = (() => {
         <a class="sg-tool sg-current" href="${rocket?'#sage/starship':'#sage'}" aria-current="page" ${tip(name+' 개요')}>${icon('home-on')}</a>
         ${navItem('#ai','grid','제품 목록')}
         ${rocket?navItem('#sage','chip','HBM3E 구조 탐색'):navItem('#sage/starship','rocket','스타십 구조 탐색')}
+        <a class="sg-tool sg-spark-small" href="ai-dgx-spark.html" ${tip('DGX Spark 공급망','GB10과 공급사를 살펴봅니다.')}><strong>DGX</strong></a>
         ${navItem('#globe','globe','세계 공급망')}${navItem('#learn','note','제품 원리')}
         ${navItem('#scene/campus','arrow-left','풍경뷰로 돌아가기')}
       </nav>
