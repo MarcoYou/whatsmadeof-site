@@ -1,4 +1,5 @@
 import data from './industry-data.js'
+import supply from './supply/index.js'
 
 export const types = {sector:'분야',scene:'풍경',place:'설비',page:'구조도',part:'부품',material:'소재',company:'기업'}
 export const badges = {page:'직접 근거',material:'소재 표기',typical:'대표 단면',uses:'운전 중 사용',options:'대안 소재'}
@@ -75,6 +76,29 @@ export function buildIndex({objects,views,places,viewGroups,lines,SECTORS}) {
     for(const [company,badge,subject,role,route] of roles){
       connect(page,'company/'+company,{page,badge,subject,role,url:slug+'.html?supply='+route})
       nodes.get(page).supply=slug+'.html?supply='+route.split('/')[0]
+    }
+  }
+  // Product-specific evidence is scoped to the exact part and diagram.
+  // The historic detailed routes keep their original company identifiers.
+  const legacy={'삼성전자':'samsung','삼성전기':'samsung-sem',Amkor:'amkor',TSMC:'tsmc',
+    MediaTek:'mediatek',NVIDIA:'nvidia','SK하이닉스':'sk-hynix'}
+  for(const [slug,[title,,rows]] of Object.entries(supply.products)){
+    if(slug==='battery-process')continue // separate five-stage process, not a drawing
+    const page='page/'+slug
+    nodes.get(page).chain='supply.html?product='+slug
+    for(const [key,name,,edges] of rows){
+      const parts=key.includes('-')?data.pages[slug].filter(item=>item[1]===name):[]
+      const ids=parts.length===1?parts[0][2].filter(x=>x.startsWith('part/')):[]
+      for(const [id,badge,role] of edges){
+        const [label,ticker]=supply.companies[id]
+        const company=add('company',legacy[label]||id.toLowerCase(),label,{subtitle:ticker})
+        company.url='supply.html?maker='+id
+        company.action='기업별 공급망'
+        const record={page,badge,subject:key==='root'?title:title+' · '+name,name,role,
+          url:slug+'.html?chain='+key+'&maker='+id}
+        connect(page,company.id,record)
+        if(ids.length===1)connect(ids[0],company.id,record)
+      }
     }
   }
   for(const n of nodes.values()){

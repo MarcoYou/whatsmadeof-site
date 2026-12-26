@@ -93,7 +93,7 @@ function groupsFor(n) {
     if(!groups.has(target.type))groups.set(target.type,[])
     groups.get(target.type).push({target,records})
   }
-  const order=n.type==='page'?['part','material','company','page','place','sector']:['page','part','material','place','scene','sector']
+  const order=n.type==='page'?['part','material','company','page','place','sector']:['page','part','material','company','place','scene','sector']
   const rank=({target,records})=>{
     const pin=preferred.indexOf(target.id)
     if(n.id==='material/copper'&&pin>=0)return pin-20
@@ -203,9 +203,10 @@ export function show(root,catalogue,type,key){
     </form>
     <button id="industryCopy" type="button">${icon('share')}<span aria-live="polite">링크 복사</span></button>
   </div>
-  <div class="im-quick" aria-label="바로 탐색">${Object.entries(quick).map(([id,name])=>`<a href="#industry/${id}" ${n?.id===id?'aria-current="page"':''}>${name}</a>`).join('')}</div>
+  <div class="im-quick" aria-label="바로 탐색"><a href="supply.html">공급망 지도 ↗</a>${Object.entries(quick).map(([id,name])=>`<a href="#industry/${id}" ${n?.id===id?'aria-current="page"':''}>${name}</a>`).join('')}</div>
   ${n?`<div class="im-plot">${diagram(n,groups)}
     <div class="im-caption">${text(n.description||'주요 연결을 골라 지도의 중심을 바꿔 보세요. 전체 연결과 근거는 아래에서 볼 수 있습니다.')}
+    ${n.chain?`<a href="${n.chain}">부품별 공급망 ↗</a>`:''}
     ${n.supply?`<a href="${n.supply}">기업별 공급 근거 ↗</a>`:''}</div></div>
     <div class="im-tabs" role="group" aria-label="전체 연결"></div>
     <div class="im-filters" role="group" aria-label="소재 근거"></div>

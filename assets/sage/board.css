@@ -401,3 +401,21 @@ html[data-theme=dark] body.sage-open{
 }
 @media(max-width:385px){#sageBoard .sg-rail{gap:4px}}
 #sageBoard .sg-rail .sg-spark-small strong{font:740 11px var(--numbers);letter-spacing:-.03em}
+
+#sageBoard #sgChainLink{width:auto;margin-left:auto;margin-right:8px;padding-inline:13px;white-space:nowrap;pointer-events:auto;position:relative;font:650 13px "Pretendard Variable",sans-serif;color:var(--live-ink)}
+@media(max-width:550px){#sageBoard #sgChainLink{padding-inline:9px;font-size:12px;margin-right:4px}}
+
+#sageBoard .sg-industry + #sgChainLink{margin-left:0}
+@media(max-width:440px),(min-width:741px) and (max-width:1220px) {
+  #sageBoard .sg-stage .sg-line{gap:6px}
+  #sageBoard .sg-stage .sg-industry{margin-right:0;padding-inline:8px}
+  #sageBoard .sg-stage .sg-industry svg{display:none}
+  #sageBoard #sgChainLink{margin-right:0;padding-inline:8px}
+  #sageBoard .sg-stage .sg-line :is(h2,b) .sg-icon{display:none}
+}
+@media(max-width:370px),(min-width:741px) and (max-width:1000px) {
+  #sageBoard .sg-stage .sg-line{flex-wrap:wrap;row-gap:9px}
+  #sageBoard .sg-stage .sg-line :is(h2,b){display:none}
+  #sageBoard .sg-stage .sg-industry{margin-left:0}
+  #sageBoard #sgSplit{margin-left:auto}
+}

@@ -105,7 +105,7 @@ const sageBoardView = (() => {
         <a class="sg-logo" href="#sage/starship">${logo}WhatsMadeOf</a>
         <button id="sgSearch" ${tip('구조도 검색','다른 제품과 부품, 소재를 찾습니다.')}>${icon('search')}<span>제품, 부품, 소재 검색</span><kbd>/</kbd></button>
         <div class="sg-actions">
-          <a class="sg-tool sg-spark-link" href="ai-dgx-spark.html" ${tip('DGX Spark 공급망','GB10 칩과 부품별 공급사를 따라갑니다.')}> ${icon('chip')}<span>DGX Spark</span></a>
+          <a class="sg-tool sg-spark-link" href="supply.html" ${tip('공급망 지도','전체 제품과 부품에서 관련 기업을 찾습니다.')}> ${icon('chip')}<span>공급망 지도</span></a>
           <div class="sg-theme">${tool('sgLight','sun','라이트 모드')}${tool('sgDark','moon','다크 모드')}</div>
           ${tool('sgShare','link','현재 부품 링크 복사')}${tool('sgInfo','info','구조도 보는 법')}
         </div>
@@ -114,7 +114,7 @@ const sageBoardView = (() => {
         <a class="sg-tool sg-current" href="${rocket?'#sage/starship':'#sage'}" aria-current="page" ${tip(name+' 개요')}>${icon('home-on')}</a>
         ${navItem('#ai','grid','제품 목록')}
         ${rocket?navItem('#sage','chip','HBM3E 구조 탐색'):navItem('#sage/starship','rocket','스타십 구조 탐색')}
-        <a class="sg-tool sg-spark-small" href="ai-dgx-spark.html" ${tip('DGX Spark 공급망','GB10과 공급사를 살펴봅니다.')}><strong>DGX</strong></a>
+        <a class="sg-tool sg-spark-small" href="supply.html" ${tip('공급망 지도','제품과 부품별 기업을 살펴봅니다.')}><strong>공급망</strong></a>
         ${navItem('#globe','globe','세계 공급망')}${navItem('#learn','note','제품 원리')}
         ${navItem('#scene/campus','arrow-left','풍경뷰로 돌아가기')}
       </nav>
@@ -142,6 +142,7 @@ const sageBoardView = (() => {
         <div class="sg-line">
           ${heading('cube',rocket?'발사체 구조':'메모리 구조')}
           <a class="sg-tool sg-industry" href="#industry" ${tip('산업 연결 지도','소재에서 부품, 제품, 설비까지 연결을 따라갑니다.')}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7.3-4M8 13.5l7.3 4"/></svg><span>연결 지도</span></a>
+          <a id="sgChainLink" class="sg-tool" data-tip="선택한 부품의 공급망" data-why="부품에 연결된 기업과 근거를 확인합니다.">관련 기업</a>
           <button id="sgSplit" class="sg-tool" aria-pressed="${rocket}" data-tip="분해 또는 조립" data-why="부품이 맞닿는 곳을 확인합니다.">${icon('layers')}<span>${rocket?'조립 보기':'분해 보기'}</span></button>
         </div>
         <div class="sg-viewport">
@@ -271,6 +272,8 @@ const sageBoardView = (() => {
     const id=rocket?sub:key
     main=parts.find(p=>p.id===id||p.children?.some(c=>c.id===id))||parts[0]
     part=family().find(p=>p.id===id)||main
+    const nodeKey=rocket?part.id:part.id.startsWith('die-')?'L4-'+(Number(part.id.slice(4))-1):({die:'L4',base:'L3',tsv:'L3-1',bump:'L3-0'})[part.id]
+    el('sgChainLink').href=(rocket?'space-starship':'semiconductor-hbm')+'.html?chain='+(nodeKey||'root')
     panel.select(main,part,mode)
     el('sgDetail').innerHTML=`
       <div class="sg-name"><b>${part.name}</b><span>${part.eng||main.name}</span></div>

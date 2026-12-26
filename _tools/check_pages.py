@@ -26,12 +26,16 @@ for p in sorted(files):
         if p.name in ['ai-dgx-spark.html', 'ai-gpu.html', 'ai-superchip.html', 'ai-substrate.html', 'semiconductor-hbm.html', 'semiconductor-hbm4.html', 'semiconductor-cowos.html']:
             for ext in (b'js',b'css'):
                 assert body.count(b'assets/sage/supply/explore.'+ext)==1,name
+        if name.startswith('products/'):
+            assert body.count(b'assets/sage/supply/chain.js')==1,name
+            assert body.count(b'assets/sage/supply/chain.css')==1,name
+            assert body.count(f'assets/sage/supply/pages/{p.stem}.js'.encode())==1,name
         if p.name=='battery-process.html':
             assert body.count(b'assets/sage/shell.css')==1 and b'<body class="sage-shell">' in body,name
         elif name.startswith('products/'):
             assert body.count(b'assets/sage/product.js')==1,name
             assert b'assets/sage/product.css' in body and b'id="tree"' in body,name
-    if name.startswith('assets/sage/') and name.endswith('.js') or name in ['assets/ai.js','assets/diagram.js','assets/explore.js']:
+    if name.startswith('assets/sage/') and name.endswith('.js') and '/supply/pages/' not in name or name in ['assets/ai.js','assets/diagram.js','assets/explore.js']:
         subprocess.run(['node','--check',str(p)],check=True)
     assert b'whatsmadeof.vercel.app' not in body and b'127.0.0.1:' not in body,name
     size+=len(body)
@@ -47,4 +51,5 @@ assert b'#sage/starship' in pages['index.html'] and b'sage/board.js' in pages['e
 assert b'id="industryMap"' in pages['explore.html'] and b'id="industryLink"' in pages['explore.html']
 assert b'href="#industry"' in (base/'assets/sage/board.js').read_bytes()
 subprocess.run(['node', str(Path(__file__).with_name('check_industry.mjs')),str(base)],check=True)
+subprocess.run([sys.executable, str(Path(__file__).with_name('check_supply.py')),str(base)],check=True)
 print('Pages',len(pages),'public files',len(files),'bytes',size,'gzip',compressed,'sha256',digest.hexdigest())

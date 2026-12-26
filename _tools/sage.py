@@ -11,6 +11,14 @@ include = '''<link rel="stylesheet" href="assets/sage/product.css">
 supply_pages = ['ai-dgx-spark.html', 'ai-gpu.html', 'ai-superchip.html', 'ai-substrate.html', 'semiconductor-hbm.html', 'semiconductor-hbm4.html', 'semiconductor-cowos.html']
 supply_links = '''<link rel="stylesheet" href="assets/sage/supply/explore.css">
 <script defer src="assets/sage/supply/explore.js"></script>'''
+def chain_tags(slug):
+    return f"""<link rel="stylesheet" href="assets/sage/supply/chain.css">
+<script defer src="assets/sage/supply/pages/{slug}.js"></script>
+<script defer src="assets/sage/supply/chain.js"></script>"""
+def with_chain(text,slug):
+    if 'assets/sage/supply/chain.js' in text:return text
+    if not (root/'assets/sage/supply/pages'/(slug+'.js')).is_file():raise ValueError('Missing supply data for '+slug)
+    return text.replace('</head>',chain_tags(slug)+'\n</head>')
 def connect(text):
     if bridge not in text and hook in text:
         assert text.count(hook)==1
@@ -30,7 +38,7 @@ for p in files:
                      '<script>try{document.documentElement.dataset.theme=localStorage.getItem("pxTheme")||'
                      '(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch{}</script>\n')
             text = text.replace('</head>', theme+'</head>').replace('<body>', '<body class="sage-shell">')
-            p.write_text(text)
+        p.write_text(with_chain(text,p.stem))
         continue
     if 'id="tree"' not in text or 'class="side left"' not in text:
         continue
@@ -40,4 +48,4 @@ for p in files:
         text=text.replace('</head>',include+'\n</head>')
     if p.name in supply_pages and 'assets/sage/supply/explore.js' not in text:
         text=text.replace('</head>',supply_links+'\n</head>')
-    p.write_text(text)
+    p.write_text(with_chain(text,p.stem))

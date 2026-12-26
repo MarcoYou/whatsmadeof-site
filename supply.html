@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부품별 공급망 지도 · WhatsMadeOf</title>
+<meta name="description" content="제품 도면에서 부품과 소재를 따라가며 기업과 근거 자료를 확인하거나, 기업별로 관련된 제품을 찾아보세요.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('pxTheme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="assets/sage/tokens.css">
+<link rel="stylesheet" href="assets/sage/supply/directory.css">
+<script type="module" src="assets/sage/supply/directory.js"></script>
+</head>
+<body class="sage-shell">
+<header>
+ <a class="brand" href="explore.html#sage/starship">
+  <svg width="29" height="31" viewBox="0 0 34 34" aria-hidden="true">
+   <path d="M17 1 33 9.5 17 18 1 9.5Z" fill="var(--live)"/>
+   <path d="M1 13 17 21.5 33 13V18L17 26.5 1 18ZM1 21 17 29.5 33 21V26L17 34 1 26Z" fill="currentColor"/>
+  </svg>WhatsMadeOf</a>
+ <label class="search">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <input id="q" type="search" aria-label="검색" placeholder="제품, 부품, 소재, 기업 검색" autocomplete="off"><kbd>/</kbd>
+ </label>
+ <nav><a id="home" class="button" href="explore.html#sage/starship">구조 탐색</a>
+ <button id="theme" aria-label="테마 변경"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg></button></nav>
+</header>
+<main>
+ <div class="top"><h1>공급망 지도</h1><span id="stats"></span></div>
+ <div class="layout">
+  <aside>
+   <div id="tabs"></div>
+   <div class="filters"><select id="filter" aria-label="목록 필터"></select><span id="count" role="status"></span></div>
+   <div id="results" aria-label="검색 결과"></div>
+  </aside>
+  <article id="view" tabindex="-1" aria-label="공급망 상세"><noscript>도면을 보려면 자바스크립트를 켜 주세요.</noscript></article>
+ </div>
+</main>
+</body>
+</html>

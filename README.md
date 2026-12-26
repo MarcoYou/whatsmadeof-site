@@ -55,3 +55,9 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 - 구조도에 명시한 소재, 공통 대표 단면, 대안 소재, 운전 중 사용하는 물질은 구분해서 표시한다. 기업의 역할은 연결된 제품과 부품에만 적용한다. 산업 예시만으로 납품 여부를 판단할 수 없다.
 - `assets/sage/industry-data.js`는 공개 구조도와 기업별 근거 화면에서 대조한 읽기 전용 데이터다. 도면이나 근거가 바뀌면 내보내기 결과를 다시 대조한다. 풍경과 제품 목록은 기존 탐색 화면에서 읽고 `industry-index.js`에서 양방향으로 연결한다. 지도 화면과 데이터는 지도를 열 때 불러온다.
 - Node.js 24에서 `node _tools/check_industry.mjs`로 지도만 검사할 수 있다. `python3 _tools/check_pages.py`에도 같은 검사가 들어 있다. 새로 내보낸 폴더를 검사할 때는 명령 뒤에 그 폴더 경로를 붙인다.
+
+## 부품별 공급망
+
+[공급망 지도](https://marcoyou.github.io/whatsmadeof-site/supply.html)에서 제품이나 기업으로 시작한다. 개별 도면에서 `?chain=root`는 전체 구조, `?chain=L5`는 조립 단위, `?chain=L5-4`는 세부 부품을 연다. 예를 들어 [DGX 스파크의 LPDDR5X](https://marcoyou.github.io/whatsmadeof-site/ai-dgx-spark.html?chain=L5-4&maker=000660)는 분해한 기기의 근거와 기업 공시를 구분해 보여 준다. 배터리 제조 공정은 단계별로 연다. 기존 정밀 도면의 `?supply=` 주소도 유지한다.
+
+도감에 나온 기업, 일반적인 소재 생산자와 공시 제품군은 해당 모델에 대한 납품을 뜻하지 않는다. 상위 제품의 기업 정보는 제조사가 확인되지 않은 하위 부품에 상속하지 않는다. 제품마다 `assets/sage/supply/pages/`의 공개 도면 데이터와 `thumbs/`의 미리보기가 있어야 한다. 공급망과 산업 지도는 같은 `supply/index.js` 목록을 공유한다. 내보내기 후 `python3 _tools/check_pages.py`가 제품·항목·기업·역방향 링크를 함께 검사한다.

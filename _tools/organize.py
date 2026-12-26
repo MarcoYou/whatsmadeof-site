@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import shutil
 
-ROOT = {"index", "404", "explore", "globe", "compare", "chip", "memory-process"}
+ROOT = {"index", "404", "explore", "globe", "compare", "chip", "memory-process", "supply"}
 REDIRECTS = set("ael aem afc cowos ddr5 ess hbm lfp li pafc pemel pemfc soec sofc ssd zoom".split())
 
 
