@@ -1,0 +1,94 @@
+.kit-app{min-height:100dvh}
+.load-message{margin:12vh auto;padding:var(--space-7);max-width:min(96%,480px);text-align:center}
+.load-message a,.load-message button{display:block;margin:var(--space-4) auto}
+.desk .choose-product,.company-summary{display:flex;align-items:center;gap:var(--space-2)}
+.desk .choose-product{max-width:100%;min-height:var(--touch-target);text-align:left;overflow-wrap:anywhere}
+.choose-product .kit-display{color:var(--live-ink);font-size:clamp(28px,3.1vw,46px);line-height:1.08}
+.choose-product .kit-label,.choose-product .kit-icon{color:var(--ink-2)}
+.choose-product .kit-icon{width:18px;height:18px;flex:none}
+.choose-product:hover .kit-icon,.choose-product:hover .kit-label{color:var(--live-ink)}
+.desk .identity .origin h1{margin:0;overflow-wrap:anywhere;word-break:keep-all;text-wrap:balance}
+.desk .long-title .kit-heading{font-size:var(--fs-body);line-height:var(--lh-label)}
+#path button{overflow-wrap:anywhere;text-align:left}
+.desk .identity{min-width:0}
+.desk .tray{gap:var(--space-4)}
+.desk .tray #all{flex:none;min-height:var(--touch-target)}
+.tray .kit-caption{color:var(--ink-2)}
+.tray .order{width:var(--touch-target);text-align:center;flex:none}
+.desk .root-label,.desk .leaf,.desk #part,.desk .detail p,.desk .place{text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.desk .root-label .kit-caption,.desk .leaf i{flex:none}
+.desk .leaf{padding-block:var(--space-2)}
+.desk .parent .root-label{padding-block:var(--space-2)}
+.desk .items{grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
+.desk .item .part-caption{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%;text-align:center;line-height:var(--lh-caption);overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.desk .kit-card .asset{min-height:24px}
+.desk .badge{display:inline-grid;place-items:center;background:var(--well);box-shadow:var(--press-sm);border-radius:30%;width:34px;height:34px;flex:none;font-family:var(--font-sans);font-size:var(--fs-label);font-weight:var(--weight-semibold);line-height:1;color:var(--ink-2);overflow:hidden}
+/* Keep the white backing independent of theme. Cast the inset over the image,
+   so opaque square artwork has the same recessed edge as a transparent mark. */
+.desk .badge:has(img){position:relative;isolation:isolate;background:var(--on-media);box-shadow:none}
+.desk .badge:has(img)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:var(--press-sm);opacity:calc(.82 - var(--night) * .49)}
+.desk .badge img{width:100%;height:100%;object-fit:contain;filter:saturate(.82) contrast(1.08);max-width:100%;max-height:100%}
+.supplier .supplier-name .badge,.company-summary .badge{width:40px;height:40px}
+.supplier .supplier-name span:nth-child(2),.firm-list .page-row span:nth-child(2),.map-company summary span:nth-child(2){flex:1}
+.supplier .supplier-name{gap:var(--space-3)}
+.desk .company .badge,.table-part .badge{height:28px;width:28px}
+.desk .company .kit-label{flex:1;text-align:left}
+.desk .company .kit-caption{flex:none}
+.desk .company:hover{color:var(--live-ink)}
+.desk .no-evidence{max-width:640px;margin:auto;padding:var(--space-7)}
+.no-evidence .page-row{color:var(--live-ink)}
+.desk .process-diagram{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;justify-content:center}
+.desk .process-diagram button{width:31%;height:44%;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:var(--space-2);font-size:var(--fs-label);font-weight:var(--weight-semibold)}
+.process-diagram img{width:100%;height:100%;object-fit:contain;transform:scale(var(--zoom,1));pointer-events:none}
+.desk .process-diagram[data-view=part] button{width:94%;height:95%}
+.process-diagram button:hover{color:var(--live-ink)}
+.desk .catalog-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(152px,100%),1fr));gap:var(--space-3)}
+.desk .catalog-tile{min-width:0;display:flex;align-items:center;flex-direction:column;text-align:center;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-tile);word-break:keep-all;overflow-wrap:anywhere}
+.desk .catalog-tile:hover,.desk .cross-firm>div a:hover,.firm-list .page-row:hover{background:var(--well);color:var(--live-ink)}
+.desk .catalog-tile img{display:block;width:100%;height:112px;object-fit:contain}
+.catalog-tile small,.trade-list small{color:var(--ink-2);display:block;margin-top:var(--space-1)}
+.desk .page-layout.catalog{grid-template-columns: minmax(0, .8fr) minmax(0,2fr)}
+.desk .catalog-controls .catalog-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.desk .page-layout.home{grid-template-rows:100%}
+.desk .cross-firm{display:grid;grid-template-columns:35% minmax(0,1fr);gap:var(--space-4);align-items:center}
+.cross-firm>div a{padding:var(--space-2);display:flex;min-height:var(--touch-target);align-items:center;justify-content:space-between;gap:var(--space-2);border-radius:var(--radius-tile);overflow-wrap:anywhere}
+.cross-firm .kit-icon{width:16px;height:16px}
+.desk .firm-list .page-row{padding:var(--space-2);overflow-wrap:anywhere}
+.desk .trade-list td{word-break:keep-all}
+.desk .trade-list td:last-child{max-width:55%;overflow-wrap:anywhere}
+.desk .origin-link{overflow-wrap:anywhere}
+.desk .supplier-copy .kit-caption{font-weight:var(--weight-medium)}
+@media(max-width:1179px){
+ .desk .identity{align-self:center}
+ .desk .choose-product .kit-display{font-size:var(--fs-value);line-height:var(--lh-value)}
+ .desk .identity .origin .kit-heading{font-size:var(--fs-body);line-height:var(--lh-label)}
+ .desk .tray h2,.desk .tray #all{font-size:var(--fs-caption)}
+ .desk .company .kit-caption{max-width:40%;white-space:normal}
+}
+@media(min-width:721px) and (max-width:979px){
+ .desk .page-layout.catalog,.desk .page-layout.firms{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr)}
+ .desk .page-layout.catalog .catalog-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ .desk .catalog-controls .catalog-tiles{display:none}
+ .desk .catalog-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .desk .supply-sheet tbody th .supplier-name{gap:var(--space-1)}
+}
+@media(max-width:720px){
+ .desk .identity .choose-product{max-width:44%;flex:none}
+ .desk .choose-product .kit-display{font-size:var(--fs-heading);line-height:var(--lh-heading)}
+ .desk .identity .origin{flex:1}
+ .desk .identity .origin .kit-heading{font-size:var(--fs-label)}
+ .desk .identity .kit-caption{font-size:var(--fs-caption)}
+ .desk .supply-sheet .badge{display:none}
+ .desk .tray h2{font-size:var(--fs-label)}
+ .desk .tray{max-height:70dvh;min-height:340px}
+ .desk .items .item{min-height:88px}
+ .desk .company-summary{overflow-wrap:anywhere}
+ .desk .catalog-tile{padding:var(--space-1)}
+ .desk .catalog-tile img{height:84px}
+ .desk .trade-list td:last-child{max-width:41vw}
+ .desk .stagehead{align-items:flex-start}
+ .desk .stagehead h2{font-size:var(--fs-caption)}
+ .desk #model.process-diagram button{font-size:var(--fs-caption)}
+}

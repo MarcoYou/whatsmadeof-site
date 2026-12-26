@@ -44,8 +44,11 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 운영 주소는 [WhatsMadeOf](https://marcoyou.github.io/whatsmadeof-site/)다. 공개 저장소의 main 브랜치 루트를 GitHub Pages가 빌드한다. 원본 자료와 검사 로그는 올리지 않는다.
 
 - 처음에는 금속 질감의 [스타십 V3](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/starship)를 연다. HBM3E는 `explore.html#sage`, 기존 풍경은 `explore.html#scene`에서 연다.
-- 오른쪽 구성 부품의 미리보기와 계층 목록은 같은 선택을 사용한다. 스타십 링크의 예는 `explore.html#sage/starship/L0-1?view=tree`다. 일반 구조도는 `ai-gpu.html?view=tree`처럼 기존 해시와 독립된 쿼리로 보기를 지정한다. 배터리 제조 공정도는 공정 순서로 탐색한다.
-- 원본 그림의 투영과 레이어 순서를 유지한다. `assets/sage/product.js`는 도면의 선택 함수로 부품을 열고 SVG의 보이는 레이어로 미리보기를 만든다. 조립, 검색, 원리와 소재 정보는 원래 엔진이 담당한다.
+- 제품 목록은 `explore.html#sage/starship/catalog`다. 제품 구조 오른쪽에는 계층만 표시한다. 그림과 연관 품목, 오른쪽 목록이 같은 부품을 선택한다. 배터리 제조 공정은 단계 순서로 표시한다.
+- 기존 제품 주소는 `assets/sage/desk/entry.js`로 연결한다. `ai-gpu.html#L0-0`은 `explore.html#sage/ai-gpu/L0-0`에서 열린다. 제품별 기존 도구가 필요한 경우에만 원래 주소에 `?original=1`을 붙인다.
+- 공급망은 `#sage/automotive-tesla-model-y/supply/root/cards`에서 확인한다. `root` 대신 부품 키를 지정할 수 있다. 보기는 `map`, `cards`, `table` 중 하나를 쓰고 `?firm=기업ID`로 범위를 좁힌다. 지구본의 선은 예시다. 기업과 부품의 관계는 개별 근거 유형과 원문을 확인한다.
+- 제품의 원본 투영과 레이어는 `assets/sage/desk/drawing.js`가 렌더링한다. 이 폴더의 스타일과 서체는 Sage, Geist, IBM Plex Sans KR, 아이콘은 Phosphor를 사용한다. 사용권은 상위 폴더와 `type/`에 있다.
+- `assets/sage/desk/brands/index.json`은 기업 ID를 로컬 PNG 파일에 연결한다. 식별용 로고의 권리는 각 권리자에게 있으며 출처는 `credits.json`에 기록한다. 확인하지 못한 로고에는 회사명 첫 글자를 표시한다.
 - 다음 내보내기 때 최신 공통 자산과 시작 화면을 유지하고, 정리한 폴더에 `python3 _tools/sage.py ../organized`를 실행한다. 이 명령은 같은 폴더에 다시 실행해도 삽입을 중복하지 않는다. `python3 _tools/check_pages.py ../organized`로 공개 파일과 링크를 확인한다. 이전판에만 있는 제품과 도면을 지우지 않도록 차이를 확인한 다음 배포한다.
 
 ## 산업 연결 지도

@@ -49,3 +49,15 @@ for p in files:
     if p.name in supply_pages and 'assets/sage/supply/explore.js' not in text:
         text=text.replace('</head>',supply_links+'\n</head>')
     p.write_text(with_chain(text,p.stem))
+
+# Keep both old entry URLs and links that specify a supplier or a part.
+entry = '<script src="assets/sage/desk/entry.js"></script>'
+charset = '<meta charset="utf-8">'
+if (root/'assets/sage/desk/entry.js').is_file():
+    for p in [*files,root/'supply.html']:
+        if not p.exists() or p.name != 'supply.html' and not (root/'assets/sage/supply/pages'/f'{p.stem}.js').exists():
+            continue
+        text = p.read_text()
+        if entry not in text:
+            assert text.count(charset) == 1, p.name
+            p.write_text(text.replace(charset,charset+'\n'+entry,1))

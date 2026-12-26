@@ -1,6 +1,6 @@
 """Validate public GitHub Pages output without remote builds or credentials."""
 from pathlib import Path
-import sys, re, subprocess, gzip, hashlib
+import sys, re, subprocess, gzip, hashlib, json
 
 base = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
 files = [p for p in base.rglob('*') if p.is_file() and p.relative_to(base).parts[0] not in {'.git','_tools','_site','.github','README.md','_config.yml'}]
@@ -41,6 +41,24 @@ for p in sorted(files):
     size+=len(body)
     compressed+=len(gzip.compress(body,compresslevel=5))
     digest.update(name.encode()+b'\0'+hashlib.sha256(body).digest())
+desk = base/'assets/sage/desk'
+brands = desk/'brands'
+logos = json.loads((brands/'index.json').read_text())
+credits = json.loads((brands/'credits.json').read_text())['images']
+index = json.loads((base/'assets/sage/supply/index.js').read_text().removeprefix('export default ').strip().rstrip(';'))
+assert set(logos)==set(credits) and set(logos)<=set(index['companies'])
+assert set(logos.values())=={p.name for p in brands.glob('*.png')}
+for code, filename in logos.items():
+    assert credits[code]['name'] == index['companies'][code][0], code
+    assert (brands/filename).read_bytes().startswith(b'\x89PNG\r\n\x1a\n'), filename
+assert {p.stem for p in base.glob('products/*/*.html')}==set(index['products'])
+for slug in [*index['products'],'supply']:
+    html=pages[slug+'.html']
+    assert html.count(b'assets/sage/desk/entry.js')==1 and b'assets/sage/desk/entry.js' in html.split(b'</head>')[0], slug
+shell = (desk/'shell.js').read_text()
+assert 'id="tree"' in shell and 'id="list"' not in shell and 'id="mode"' not in shell
+assert b'sage/desk/app.js' in (base/'assets/explore.js').read_bytes()
+print('Desk',len(index['products']),'routes,',len(logos),'of',len(index['companies']),'company marks')
 for page,body in pages.items():
     for link in re.findall(rb'(?:src|href)="([a-zA-Z0-9_./-]+)(?:[#?][^"]*)?"',body):
         key=link.decode()

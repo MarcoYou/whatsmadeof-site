@@ -2,10 +2,16 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="assets/sage/desk/mark.svg">
+<script>
+window.useSage = !location.hash || /^#sage(?:[/?]|$)/.test(location.hash)
+if (window.useSage) document.documentElement.classList.add('sage-start')
+</script>
+<style>.sage-start body{visibility:hidden}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WhatsMadeOf · 풍경으로 보는 제품 구조도</title>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>if(!window.useSage)document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">')</script>
 <meta name="description" content="데이터센터와 전력, 공장, 항만과 철도역부터 지구 궤도, 해저 통신망, 곡물 농장, 영상의학센터까지 아홉 분야의 풍경에서 제품과 부품, 공급망을 탐색하세요.">
 <script>(function(){try{var t=localStorage.getItem("pxTheme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <style id="theme">
@@ -490,9 +496,9 @@ if(!document.querySelector) draw()
 <script src="assets/sage/stack.js"></script>
 <script src="assets/sage/parts-view.js?v=flow2"></script>
 <script src="assets/sage/rocket-parts.js"></script>
-<script src="assets/sage/catalogue.js?v=flow2"></script>
+<script src="assets/sage/catalogue.js?v=desk1"></script>
 <script src="assets/sage/panel.js?v=flow2"></script>
 <script src="assets/sage/board.js?v=flow2"></script>
-<script src="assets/explore.js?v=flow2"></script>
+<script src="assets/explore.js?v=desk1"></script>
 </body>
 </html>

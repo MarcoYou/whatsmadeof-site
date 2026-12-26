@@ -1,0 +1,99 @@
+
+import shell from "./shell.js"
+import index from "../supply/index.js"
+import {rocketProjection} from "./drawing.js"
+import {mount} from "./mount.js"
+const aliases={starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
+const memory={die:'L4',base:'L3',tsv:'L3-1',bump:'L3-0'}
+const artRoot=new URL('.',import.meta.url)
+const style=path=>new Promise((resolve,reject)=>{
+ const link=document.createElement('link')
+ link.rel='stylesheet';link.href=new URL(path,artRoot)
+ link.onload=resolve;link.onerror=reject
+ document.head.append(link)
+})
+const request=async url=>{
+ const response=await fetch(new URL(url,artRoot))
+ if(!response.ok)throw new Error('자료를 불러오지 못했습니다.')
+ return response
+}
+const readJSON=async url=>(await request(url)).json()
+function parse(){
+ const raw=location.hash.slice(1)||'sage/starship'
+ if(!/^sage(?:[/?]|$)/.test(raw))return null
+ const [path,query='']=raw.split('?')
+ const [,id,...segments]=path.split('/')
+ let slug=(Object.hasOwn(aliases,id)?aliases[id]:id)||'semiconductor-hbm'
+ let route=segments.join('/')
+ if(Object.hasOwn(memory,id)||/^die-[1-8]$/.test(id)){
+  slug='semiconductor-hbm'
+  route=memory[id]||'L4-'+(Number(id.slice(4))-1)
+ }
+ if(!Object.hasOwn(index.products,slug))return {slug:'space-starship',route:'catalog'}
+ if(!route||route==='root'||route==='all'||/^L\d+(-\d+)?$/.test(route))route='products/'+(route&&route!=='root'?route:'all')
+ else if(query)route+='?'+query
+ return {slug,route}
+}
+function href(slug,route='products/all'){
+ const path=route==='products/all'?'':route.replace(/^products\//,'')
+ return '#sage/'+(slug==='space-starship'?'starship':slug)+(path?'/'+path:'')
+}
+function go(slug,route){
+ const hash=href(slug,route)
+ if(location.hash!==hash)history.pushState({from:location.hash},'',hash)
+ openRoute(false)
+}
+let mounted,loading,id=0,assets
+async function openRoute(back=true){
+ const next=parse()
+ if(!next)return location.reload()
+ const ticket=++id
+ const {slug,route}=next
+ loading?.abort()
+ loading=new AbortController()
+ const {signal}=loading
+ try{
+  if(!mounted||mounted.slug!==slug){
+   document.documentElement.dataset.ready='loading'
+   document.body.setAttribute('aria-busy','true')
+   const [data,rocket]=await Promise.all([sageCatalogue.load(slug,signal),slug==='space-starship'?rocketProjection():null])
+   if(signal.aborted)return
+   if(rocket)data.art=rocket
+   mounted?.dispose()
+   mounted=null
+   document.body.innerHTML=shell
+   mounted=mount({slug,data,index,href,go,...assets})
+  }
+  if(ticket!==id)return
+  mounted.render(route,back)
+  document.documentElement.dataset.ready='yes'
+ }catch(error){
+  if(signal.aborted)return
+  console.error(error)
+  mounted?.dispose();mounted=null
+  document.documentElement.dataset.ready='error'
+  document.body.innerHTML='<main class="load-message kit-card"><p class="kit-heading">제품 자료를 불러오지 못했어요.</p><button class="kit-btn">다시 시도</button><a href="#sage/starship/catalog">제품 목록</a></main>'
+  document.querySelector('button').onclick=()=>openRoute()
+ }finally{if(!signal.aborted)document.body.removeAttribute('aria-busy')}
+}
+export async function start(context){
+ const oldStyles=[...document.querySelectorAll('style,link[rel=stylesheet]')]
+ const [geo,brands,trade]=await Promise.all([
+  request('globe.svg').then(r=>r.text()),readJSON('brands/index.json').catch(()=>({})),
+  request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n+'.css'))
+ ])
+ assets={...context,geo,brands,trade}
+ oldStyles.forEach(n=>n.remove())
+ if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+ document.body.className='kit-app'
+ document.body.innerHTML='<main class="load-message kit-heading" role="status">구조도를 불러오는 중입니다.</main>'
+ document.documentElement.classList.remove('sage-start')
+ window.addEventListener('hashchange',()=>openRoute())
+ window.addEventListener('popstate',e=>{
+  // URL fragment changes dispatch hashchange after popstate. Same-URL entries need no extra render.
+  if(e.state?.from&&location.hash===e.state.from)openRoute()
+ })
+ if(!location.hash)history.replaceState(null,'','#sage/starship')
+ await openRoute()
+}

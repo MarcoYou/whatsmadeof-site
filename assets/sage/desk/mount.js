@@ -1,0 +1,392 @@
+
+import {draw,processDiagram} from './drawing.js'
+import {supplyPage} from './supply.js'
+import tesla from './tesla.js'
+const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
+const ic=k=>`<i class="kit-icon" data-icon="${k}" aria-hidden="true"></i>`
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
+
+const norm=s=>String(s).toLowerCase().replace(/[\s·.()_-]/g,'').replaceAll('스타쉽','스타십')
+const highlight={'automotive-tesla-model-y':'Tesla','space-starship':'SpaceX','semiconductor-hbm':'SK hynix','ai-dgx-spark':'NVIDIA','semiconductor-cowos':'NVIDIA','semiconductor-npu-card':'FuriosaAI'}
+const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L2':'구동 장치','L7-0':'시트','L4-0':'라디에이터','L7-3':'스티어링 휠'}
+const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp'
+const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+export function mount({slug,data,index,href,go,geo,brands,views,places,trade}){
+const {companies,page}=data.data,{nodes,title,sector}=page
+const {products,companies:directory}=index
+const ids=Object.keys(nodes),groups=ids.filter(k=>k!=='root'&&!k.includes('-'))
+const unique=a=>[...new Set(a)],children=k=>ids.filter(t=>t.startsWith(k+'-'))
+const family=k=>k==='root'?ids:[k,...children(k)]
+const edges=k=>family(k).flatMap(t=>nodes[t].edges.map(e=>({...e,key:t})))
+const firms=k=>unique(edges(k).map(e=>e.id))
+const materialLabels={'uhss':'초고장력강','seat-foam':'시트 폼','synthetic-leather':'인조 가죽','silicon-steel':'전기강판'}
+const materialName=x=>materialLabels[x.name]||x.name.replace(/ ?\(.+\)$/,'')
+const recipes=k=>unique(family(k).flatMap(t=>nodes[t].materials.map(materialName)))
+const name=k=>nodes[k].name
+
+const stage=data.stages,isTesla=slug==='automotive-tesla-model-y',label=stage?'공정':'부품'
+const desk=q('.desk'),workspace=q('#explorer'),panel=q('#page'),menus=qa('nav a')
+const dialog=q('dialog'),inside=q('#inside'),treeView=q('#tree'),host=q('#model')
+const life=new AbortController(),signal=life.signal
+const seen=stored('wmo-recent-products',[])
+const recent=unique([slug,...(Array.isArray(seen)?seen:[]).filter(k=>Object.hasOwn(products,k))]).slice(0,8)
+save('wmo-recent-products',recent)
+desk.dataset.slug=slug
+const logo=id=>{
+ const first=Array.from(String(directory[id]?.[0]||companies[id]?.name||'').trim())[0]||'·'
+ const mark=Object.hasOwn(brands,id)&&/^[a-zA-Z0-9_.-]+$/.test(brands[id])?`<img src="assets/sage/desk/brands/${brands[id]}" alt="" loading="lazy">`:esc(first.toUpperCase())
+ return `<span class="badge" aria-hidden="true">${mark}</span>`
+}
+const sub=isTesla?'2025년형 · 상하이 생산 · 사륜구동':slug==='space-starship'?'스타십 V3 · 부스터와 우주선':highlight[slug]?sector:''
+const id=q('.identity')
+id.classList.toggle('long-title',title.length>17)
+id.innerHTML=`<button class="choose-product" data-go="catalog" aria-label="제품 바꾸기 · ${esc(title)}"><span class="${highlight[slug]?'kit-display':'kit-label'}">${esc(highlight[slug]||sector)}</span>${ic('chevron-down')}</button><div class="origin"><h1 class="kit-heading">${esc(title)}</h1>${sub?`<p class="kit-caption">${esc(sub)}</p>`:''}</div>`
+q('.facts').innerHTML=data.facts.map(([icon,t,value,u],i)=>`<button class="metric" data-action="fact${i}"><span class="metric-h kit-label">${ic(icon)}${esc(t)}</span><span class="kit-value">${esc(value)}<span class="unit kit-caption">${esc(u)}</span></span></button>`).join('')
+q('.tray h2').innerHTML=ic('layers')+(stage?'제조 순서':'구성 부품')+`<span class="kit-caption">${groups.length}</span>`
+q('#all').hidden=stage
+if(stage){
+ q('.detail h2').innerHTML=ic('flow')+'공정 정보'
+ for(const attr of ['title','aria-label'])q('[data-action=detail]').setAttribute(attr,'공정 정보 확대')
+ q('.stage').setAttribute('aria-label','제조 공정도')
+ treeView.setAttribute('aria-label','제조 순서')
+}
+q('.earth').innerHTML=geo
+const globe='<div class="route-art">'+geo.replaceAll('sgGeo','sgLargeGeo')+'</div>'
+const drawingView=stage?processDiagram(host,nodes,select):draw(data.art,host,select,slug)
+const parent=k=>k.split('-')[0]
+const links=k=>unique(family(k).flatMap(key=>[...(nodes[key].links||[]),...(nodes[key].peers||[]).map(x=>x.slug)])).filter(s=>s!==slug&&Object.hasOwn(products,s))
+const related=isTesla?Object.keys(teslaItems):[...groups,...ids.filter(k=>k.includes('-'))].slice(0,6)
+q('.items').innerHTML=related.map(k=>`<button class="item kit-caption" data-related="${k}" aria-label="${esc(name(k))} 확대"><span class="asset"></span><span class="part-caption">${esc(isTesla?teslaItems[k]:name(k))}</span></button>`).join('')
+q('.items').style.setProperty('--columns',Math.min(3,Math.ceil(related.length/2)))
+for(const b of qa('[data-related]'))drawingView.sample(b.querySelector('.asset'),b.dataset.related)
+let current=groups[0],focused=false,expanded=true,screen='',folders=new Set([current]),opener=null
+const path=q('#path'),full=q('[data-action=overview]'),split=q('#sgSplit')
+const renderRoute=r=>go(slug,r)
+const attachLinks=(root=document)=>root.querySelectorAll('a[data-go]').forEach(a=>a.href=href(slug,a.dataset.go))
+const row=(attr,text,after=ic('chevron-right'))=>`<button class="row kit-label" ${attr}><span>${esc(text)}</span>${after}</button>`
+const partRow=k=>row(`data-key="${k}" aria-pressed="${k===current}"`,name(k))
+const note=t=>`<p class="kit-caption quote">${esc(t)}</p>`
+const scope=note('제조·소재·설계 예시와 공시 제품군은 특정 제품에 대한 납품을 입증하지 않습니다.')
+const routeInfo=note('이 지구본의 선은 연결 방식을 보여주는 예시입니다. 특정 업체의 실제 운송 경로는 확인되지 않았습니다.')
+const linkTo=(pageId,text,icon='chevron-right',active=false)=>`<a class="page-row kit-label" href="#${esc(pageId)}" data-go="${esc(pageId)}" ${active?'aria-current="true"':''}><span>${esc(text)}</span>${ic(icon)}</a>`
+const block=(title,contents,extra='')=>`<section class="kit-card page-card ${extra}"><h2 class="kit-heading">${esc(title)}</h2>${contents}</section>`
+const openPart=k=>linkTo('products/'+k,name(k)+' 확대 보기','cube')
+const stable=id=>groups.includes(id)||ids.includes(id)&&id!=='root'
+function syncPath(){
+ const parent=current.split('-')[0]
+ const root=`<button data-action="vehicle" class="kit-label">${ic('cube')}${stage?'공정':'제품'}</button>`
+ const link=`<button data-key="${parent}" class="kit-label">${esc(name(parent))}</button>`
+ path.innerHTML=focused?root+ic('chevron-right')+(parent===current?'':link+ic('chevron-right'))+`<span>${esc(name(current))}</span>`:ic('cube')+(stage?'제조 공정':expanded?'제품 구조':'조립 상태')
+ full.hidden=!focused;split.hidden=focused||stage
+ split.querySelector('span').textContent=expanded?'조립 보기':'분해 보기'
+ split.setAttribute('aria-pressed',String(!expanded))
+ q('#model').setAttribute('aria-label',(focused?name(current)+' 확대도':title+' 전체 구조도')+'. 방향키로 이동, 더하기와 빼기로 확대와 축소')
+ q('.desk').classList.toggle('part-focus',focused)
+}
+function tree(){
+ q("#all").textContent=groups.every(k=>folders.has(k))?"모두 접기":"모두 펼치기"
+ const a=treeView.contains(document.activeElement)?document.activeElement.dataset:null
+ const restore=a?.key?'[data-key="'+a.key+'"]':a?.fold?'[data-fold="'+a.fold+'"]':null
+ const owner=current.split('-')[0]
+ treeView.innerHTML=groups.map(k=>{
+  const open=folders.has(k),root=owner===k
+  const sub=children(k)
+  return `<div class="branch${root?' branch-active':''}">
+  <div class="parent${k===current?' chosen':''}">
+  ${sub.length?`<button class="fold" data-fold="${k}" aria-label="${esc(name(k))} ${open?'접기':'펼치기'}" aria-expanded="${open}" aria-controls="sub-${k}">${ic(open?'chevron-down':'chevron-right')}</button>`:`<span class="order kit-caption">${groups.indexOf(k)+1}</span>`}
+  <button class="root-label kit-label" data-key="${k}" aria-pressed="${current===k}"><span>${esc(name(k))}</span><span class="kit-caption">${sub.length||''}</span></button></div>
+  <div id="sub-${k}" class="leaves" ${open?'':'hidden'}>${sub.map(t=>row(`data-key="${t}" aria-pressed="${current===t}"`,name(t),current===t?ic('check'):'').replace('class="row','class="leaf row')).join('')}</div></div>`
+ }).join('')
+ if(restore)treeView.querySelector(restore)?.focus({preventScroll:true})
+}
+function scrollIn(scroller,el,top=false){
+ if(!el||scroller.hidden)return
+ const p=scroller.getBoundingClientRect(),r=el.getBoundingClientRect()
+ if(top||r.top<p.top||r.height>p.height)scroller.scrollTop+=r.top-p.top-8
+ else if(r.bottom>p.bottom)scroller.scrollTop+=r.bottom-p.bottom+8
+}
+function reveal(){
+
+ const branch=treeView.querySelector('.branch-active')
+ if(!branch)return
+ scrollIn(treeView,branch)
+ scrollIn(treeView,branch.querySelector('[aria-pressed=true]'))
+}
+function refreshInfo(k){
+ q('.detail').scrollTop=0
+ const ms=recipes(k),refs=edges(k)
+ const ids=firms(k)
+ q('#part').textContent=name(k)
+ q('#spec').textContent=(isTesla&&tesla[k]?.role)||nodes[k].spec||page.model||title
+ q('#location').textContent=(isTesla&&tesla[k]?.location)||(stage?(groups.indexOf(k)+1)+'번째 공정':parent(k)===k?title:name(parent(k)))
+ q('#mats').textContent=ms.slice(0,3).join(' · ')+(ms.length>3?' 외 '+(ms.length-3)+'종':'')||'자료 없음'
+ q('#companies').textContent=ids.length?ids.length+'곳':'미확인'
+ const rank=['보도','사양 자료','정비 자료','타 연식 보도','공시 제품군','제조 예시','설계 예시','소재 예시']
+ const uniqueRecords=ids.map(id=>refs.find(e=>e.id===id)).sort((a,b)=>(rank.indexOf(a.kind)+1||99)-(rank.indexOf(b.kind)+1||99))
+ q('#sourceRows').innerHTML=uniqueRecords.slice(0,3).map(e=>`<button class="company" data-firm="${esc(e.id)}">${logo(e.id)}<span class="kit-label">${esc(companies[e.id].name)}</span><span class="kit-caption">${esc(e.kind)}</span></button>`).join('')||`<p class="kit-caption">연결된 기업 자료가 없습니다.</p>`
+}
+
+const supply=supplyPage({q,qa,ic,esc,unique,edges,firms,companies,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView,slug,logo,stage,label,publicTitle:title})
+function show(t,content){
+ q('#heading').textContent=t
+ inside.innerHTML=content;attachLinks(inside);inside.scrollTop=0
+ if(!dialog.open){opener=document.activeElement;dialog.showModal()}
+}
+dialog.onclose=()=>{if(opener?.isConnected&&opener.getClientRects().length)opener.focus({preventScroll:true});opener=null}
+function select(k){if(stable(k))renderRoute('products/'+k)}
+function refresh(){
+ tree()
+ syncPath()
+ refreshInfo(current)
+ for(const item of qa('[data-related]')){
+  const chosen=focused&&item.dataset.related===current
+  item.classList.toggle('selected',chosen)
+  item.setAttribute('aria-pressed',String(chosen))
+ }
+ q('#all').textContent=groups.every(k=>folders.has(k))?'모두 접기':'모두 펼치기'
+ reveal()
+}
+function details(){
+ const k=current,targets=links(k)
+ show(name(k),`<p class="kit-body">${esc(q('#spec').textContent)}</p>${note('구조 위치 · '+q('#location').textContent)}${note('구성 소재 · '+(recipes(k).join(' · ')||'미기재'))}${linkTo('supply/'+k+'/cards','관련 기업 '+firms(k).length+'곳','flow')}${children(k).map(partRow).join('')}${targets.length?productList(targets):''}`)
+}
+function materials(){
+ const rows=family(current).flatMap(k=>nodes[k].materials.map(x=>({k,x})))
+ const keys=unique(rows.map(({x})=>x.name))
+ show(name(current)+' 구성 소재',keys.map(t=>`<details><summary class="kit-label">${esc(t)}</summary>${rows.filter(r=>r.x.name===t).map(({k,x})=>partRow(k)+(x.quote?note(x.quote):'')).join('')}</details>`).join('')||note('이 항목의 구성 소재는 확인되지 않았습니다.'))
+}
+
+
+// A product switch always goes through the same in-page router.
+const productLink=(s,route='products/all',caption='')=>`<a class="catalog-tile kit-label" href="${esc(href(s,route))}"><img loading="lazy" src="${thumb(s)}" alt=""><span>${esc(products[s][0])}<small class="kit-caption">${esc(caption||products[s][1])}</small></span></a>`
+function productList(keys){
+ return `<div class="catalog-tiles">${keys.filter(s=>products[s]).map(s=>productLink(s)).join('')}</div>`
+}
+const allKeys=Object.keys(products),sectors=unique(allKeys.map(s=>products[s][1]))
+const allFirms=Object.keys(directory).sort((a,b)=>directory[a][0].localeCompare(directory[b][0],'ko'))
+const matches=(s,firm)=>products[s][2].filter(row=>row[3].some(e=>e[0]===firm))
+const firmRoute=(f,k='root')=>`supply/${k}/cards?firm=${encodeURIComponent(f)}`
+const defaultScene=Object.keys(views).find(v=>views[v][1].some(([key])=>places[key]?.[3].split(' ').includes(slug)))||'campus'
+const placeHref=(v,key)=>'scenes/'+v+(key?'/'+key:'')
+const tradeKeys=Object.keys(trade.products)
+const topics={memory:['semiconductor-hbm','semiconductor-hbm4'],battery:['battery-process','battery-ncm-pouch','battery-lfp-pouch','automotive-pack'],phone:['electronics-phone'],tire:['automotive-platform','automotive-tesla-model-y'],dram:['semiconductor-ddr5-rdimm'],silicon:['renewable-solar','ai-wafer'],robot:[]}
+const titleOf={products:'제품 구조',catalog:'제품 탐색',home:'홈',firms:'기업 탐색',scenes:'산업 전경',supply:'공급망',world:'세계 교역'}
+const activeProduct=()=>focused?'products/'+current:'products/all'
+function otherPage(which,arg,subkey){
+ const input=(id,text)=>`<input class="kit-label" type="search" aria-label="${text}" placeholder="${text}" id="${id}">`
+ if(which==='catalog'){
+  const filter=+arg>=0&&arg!==''&&sectors[+arg]?sectors[+arg]:''
+  return block('분야',`<select class="kit-label" id="sector" aria-label="제품 분야"><option value="">전체 분야</option>${sectors.map((s,i)=>`<option value="${i}" ${s===filter?'selected':''}>${esc(s)}</option>`).join('')}</select>${input('findProduct','제품명, 부품, 소재 검색')}${productList(unique([...recent,...links('root')]).slice(0,4))}`,'catalog-controls')+block('제품과 공정',`<div id="catalogResults"></div>`,'catalog-results')
+ }
+ if(which==='home'){
+  return block('최근 본 제품',productList(recent),'home-recent')+block('모든 제품과 공정',linkTo('catalog','전체 '+allKeys.length+'종 보기','cube')+sectors.map((s,i)=>linkTo('catalog/'+i,s+' · '+allKeys.filter(k=>products[k][1]===s).length+'종')).join(''))
+ }
+ if(which==='firms'){
+  const first=firms(focused?current:'root')
+  const firm=Object.hasOwn(directory,arg)?arg:first[0]||firms('root')[0]
+  const relatedKeys=allKeys.filter(s=>matches(s,firm).length)
+  const info=directory[firm]
+  const ordered=unique([slug,...relatedKeys]).filter(s=>relatedKeys.includes(s))
+  const listing=ordered.map(s=>{
+   const found=matches(s,firm)
+   return `<div class="cross-firm">${productLink(s,firmRoute(firm),`근거 ${found.flatMap(r=>r[3].filter(e=>e[0]===firm)).length}건`)}<div>${found.map(([k,n])=>`<a class="kit-label" href="${href(s,firmRoute(firm,k))}">${esc(n)}${ic('chevron-right')}</a>`).join('')}</div></div>`
+  }).join('')
+  return block('기업 '+allFirms.length+'곳',input('firmSearch','기업명, 종목코드 검색')+'<div class="firm-list"></div>','firm-choices')+block(info[0],`<div class="company-summary kit-label">${logo(firm)}${esc(info[1]?info[1]+' · ':'')}관련 제품 ${ordered.length}종</div>${scope}${listing}`,'firm-detail')
+ }
+ if(which==='scenes'){
+  const v=Object.hasOwn(views,arg)?arg:defaultScene
+  const [caption,pins]=views[v]
+  const keys=pins.map(([k])=>k).filter(k=>places[k])
+  const key=keys.includes(subkey)?subkey:keys.find(k=>places[k][3].split(' ').includes(slug))||keys[0]
+  const list=keys.map(k=>linkTo(placeHref(v,k),places[k][0],'chevron-right',k===key)).join('')
+  const scene=['campus','clinic','farm','lab','lng','ocean','orbit','port','rail','renewable','works'].includes(v)?`<img class="photo" alt="${esc(caption)}" src="assets/scenes/${v}.jpg">`:''
+  const sel=`<select id="scene-select" class="kit-label" aria-label="전경 선택">${Object.entries(views).map(([id,[n]])=>`<option value="${esc(id)}"${id===v?' selected':''}>${esc(n)}</option>`).join('')}</select>`
+  const productsHere=places[key][3].split(' ').filter(s=>Object.hasOwn(products,s))
+  return block('산업 분야',sel+scene+list)+block(places[key][0],`<p class="kit-body">${esc(places[key][2])}</p>`+productList(productsHere))
+ }
+ const topic=tradeKeys.includes(arg)?arg:tradeKeys.find(t=>topics[t]?.includes(slug))||tradeKeys[0]
+ const group=trade.products[topic],yr=trade.years.includes(subkey)?subkey:trade.years.at(-1)
+ const names=new Intl.DisplayNames('ko',{type:'region'})
+ const country=code=>code==='KURE'?'일본 구레':/^[A-Z]{2}$/.test(code)?names.of(code):code
+ const ref={kr:'한국 관세청 · 수출 FOB',jp:'일본 구레 세관 · 수출 개수',psa:'필리핀 PSA · 가공 후 IC 수출 FOB',un:'UN Comtrade · 수입 CIF'}
+ const rows=group.rows.map(({values,unit,kind,start,end,code,months})=>{
+  const i=trade.years.indexOf(yr),n=values[i]
+  return `<tr><td>${esc(country(start))} → ${esc(country(end))}<small class="kit-caption">${esc(ref[kind]||kind)} · ${esc(code)}${months?' · '+esc(months[i])+'개월':''}</small></td><td>${n==null?'미수록':esc(n.toLocaleString('ko-KR',{maximumFractionDigits:2}))+(unit==='NO'?'개':' USD')}</td></tr>`
+ }).join('')
+ return block('교역 품목',tradeKeys.map(k=>linkTo('world/'+k+'/'+yr,trade.products[k].title,'globe',k===topic)).join(''))+block(group.title,`<select class="kit-label" id="trade-year" data-topic="${topic}" aria-label="교역 연도">${trade.years.map(y=>`<option value="${y}" ${yr===y?'selected':''}>${y}년</option>`).join('')}</select>`+note(group.note)+`<table class="trade-list"><thead><tr><th>수출국 → 수입국</th><th>교역 규모</th></tr></thead><tbody>${rows}</tbody></table>`+note('품목별 국가 통계로 개별 기업의 거래를 확인할 수 없습니다.')+productList(topics[topic]||[]))
+}
+function setupPage(which,arg){
+ if(which==='catalog'){
+  const selector=q('#sector'),search=q('#findProduct'),display=q('#catalogResults')
+  const run=()=>{
+   const word=norm(search.value)
+   const options=unique([...recent,'space-starship','automotive-tesla-model-y','semiconductor-hbm','ai-dgx-spark',...allKeys])
+   const hits=options.filter(k=>{
+    const [n,s,items]=products[k]
+    if(selector.value&&sectors[Number(selector.value)]!==s)return false
+    return !word||norm([n,s,k,...items.flatMap(v=>[v[1],...v[2]])].join(' ')).includes(word)
+   })
+   q('.catalog-results h2').textContent='제품과 공정 '+hits.length+'종'
+   display.innerHTML=hits.length?productList(hits):note('검색 결과가 없습니다.')
+   q('.catalog-results').scrollTop=0
+  }
+  selector.onchange=run;search.oninput=run;run()
+ }else if(which==='firms'){
+  const search=q('#firmSearch'),list=q('.firm-list')
+  const local=firms(focused?current:'root'),ids=unique([...local,...firms('root'),...allFirms])
+  const run=()=>{
+   const word=norm(search.value)
+   const hits=ids.filter(k=>norm(directory[k].join(' ')).includes(word))
+   list.innerHTML=hits.map(k=>`<a class="page-row kit-label" data-go="firms/${esc(k)}" ${k===(arg||ids[0])?'aria-current="true"':''}>${logo(k)}<span>${esc(directory[k][0])}</span>${ic('chevron-right')}</a>`).join('')||note('검색 결과가 없습니다.')
+   attachLinks(list)
+   const selected=list.querySelector('[aria-current]')
+   if(selected)scrollIn(list,selected)
+   else list.scrollTop=0
+  }
+  search.oninput=run;run()
+ }else if(which==='scenes')q('#scene-select').onchange=e=>renderRoute(placeHref(e.target.value))
+ else if(which==='world')q('#trade-year').onchange=e=>renderRoute('world/'+e.target.dataset.topic+'/'+e.target.value)
+}
+function search(){
+ show('제품과 부품 찾기','<input type="search" aria-label="제품, 부품, 소재, 기업 검색" placeholder="제품, 부품, 소재, 기업 검색"><div id="matches"></div>')
+ const field=inside.querySelector('input'),out=q('#matches')
+ function update(){
+  const word=norm(field.value)
+  const matches=ids.filter(k=>stable(k)&&(!word?groups.includes(k):norm([name(k),...recipes(k)].join(' ')).includes(word)))
+  const keys=allKeys.filter(k=>norm([products[k][0],k,products[k][1],highlight[k]||''].join(' ')).includes(word))
+  const firms=word?allFirms.filter(k=>norm(directory[k].join(' ')).includes(word)):[]
+  const outside=word?allKeys.filter(k=>k!==slug&&products[k][2].some(([,n,m])=>norm([n,...m].join(' ')).includes(word))):[]
+  out.innerHTML=(matches.length?note(title)+matches.map(partRow).join(''):'')+(firms.length?note('기업')+firms.map(k=>linkTo('firms/'+k,directory[k][0])).join(''):'')+note('제품과 공정 '+unique([...keys,...outside]).length+'종')+productList(unique([...keys,...outside]))
+  attachLinks(out)
+ }
+ field.oninput=update;update();field.focus()
+}
+
+
+function render(route,back){
+ const [id,arg='',more='']=route.split('/')
+ const next=Object.hasOwn(titleOf,id)?id:'products'
+ const prev=screen,hadTree=treeView.contains(document.activeElement)
+ const keyboard=document.activeElement?.matches(':focus-visible')
+ if(dialog.open){opener=null;dialog.close()}
+ screen=next
+ const product=next==='products'
+ desk.classList.toggle('route-open',!product);desk.dataset.screen=next
+ workspace.hidden=!product;panel.hidden=product
+ document.title=(product?title:titleOf[next]+' · '+title)+' · WhatsMadeOf'
+ if(product){
+  panel.replaceChildren()
+  focused=stable(arg);current=focused?arg:groups[0];expanded=true
+  folders=new Set([parent(current)])
+  if(focused)drawingView.select(current)
+  else drawingView.separate(true)
+  refresh()
+  if(!hadTree){
+   if(prev)host.focus({preventScroll:true})
+   if(innerWidth<1180&&focused)q('.stage').scrollIntoView({block:'start'})
+   else window.scrollTo(0,0)
+  }else if(hadTree&&innerWidth<1180&&!keyboard)q('.stage').scrollIntoView({block:'start'})
+ }else if(next==='supply'){
+  if(stable(arg))current=arg
+  supply.showSupply(route,prev===next&&!back)
+ }else{
+  const from=history.state?.from
+  const backLink=next==='firms'&&typeof from==='string'&&from.startsWith('#sage/')&&from.includes('/supply/')?`<a class="kit-label pill" href="${esc(from)}">${ic('arrow-left')}공급망</a>`:`<a class="kit-label pill" data-go="${activeProduct()}">${ic('cube')}제품 구조</a>`
+  panel.innerHTML=`<div class="line subhead"><h1 tabindex="-1" class="kit-title">${titleOf[next]}</h1>${backLink}</div><div class="page-layout ${next}">${otherPage(next,arg,more)}</div>`
+  setupPage(next,arg)
+  q('.subhead h1').focus({preventScroll:true})
+  if(prev===next&&innerWidth<800&&['firms','scenes','world'].includes(next))q('.page-layout section:last-child').scrollIntoView({block:'start'})
+  else window.scrollTo(0,0)
+ }
+ for(const a of menus){
+  const k=a.dataset.action
+  const active=k===next||k==='products'&&next==='catalog'
+  if(active)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+  const part=focused?current:'root'
+  a.dataset.go=k==='products'?(product?'catalog':next==='supply'?'products/'+(supply.state().part==='root'?'all':supply.state().part):activeProduct()):k==='supply'?(product&&part!==supply.state().part?'supply/'+part+'/'+supply.state().view:supply.link()):k
+ }
+ attachLinks()
+}
+function act(a){
+ if(a==='search')return search()
+ if(a==='home')return renderRoute('home')
+ if(a==='close')return dialog.close()
+ if(a==='overview'||a==='vehicle')return renderRoute('products/all')
+ if(a==='jumpInfo'||a==='jumpTree'){
+  const hierarchy=a==='jumpTree'
+  const slot=hierarchy?treeView.querySelector('[aria-pressed=true]')||treeView.querySelector('.branch-active .root-label'):q('.detail [data-action=detail]')
+  slot?.focus({preventScroll:true})
+  q(hierarchy?'.tray':'.detail').scrollIntoView({block:'center'})
+  return
+ }
+ if(a==='reset')return drawingView.reset()
+ if(a==='in'||a==='out')return drawingView.zoom(a==='in'?1.18:1/1.18)
+ if(a==='prev'||a==='next'){
+  const choices=focused&&current.includes('-')?children(parent(current)):groups
+  const i=choices.indexOf(current)
+  return select(choices[(i+(a==='prev'?-1:1)+choices.length)%choices.length])
+ }
+ if(a==='detail')return details()
+ if(a==='materials')return materials()
+ if(a==='parts'){
+  folders=folders.size===groups.length?new Set():new Set(groups)
+  tree();reveal();return
+ }
+ if(a==='related'){
+  const targets=links('root')
+  return show('연관 품목',(targets.length?productList(targets):'')+note(title+' · '+label)+groups.map(partRow).join(''))
+ }
+ if(a==='route')return renderRoute('supply/'+(focused?current:'root')+'/map')
+ if(a==='companies')return renderRoute('supply/'+current+'/cards')
+ if(a==='fact3')return renderRoute('supply/root/cards')
+ if(a==='fact2')return show(stage?'공정 순서':'세부 부품',stage?groups.map(partRow).join(''):groups.map(k=>`<details open><summary class="kit-label">${esc(name(k))}</summary>${children(k).map(partRow).join('')}</details>`).join(''))
+ if(a==='fact0'||a==='fact1'){
+  const [,metric,v,unit,caption]=data.facts[Number(a.at(-1))]
+  return show(metric,`<p class="kit-value">${esc(v)}<span class="kit-caption">${esc(unit)}</span></p><p>${esc(caption)}</p>`+note(page.model||title)+(isTesla?(a==='fact0'?['L0-1']:['L1','L2']):groups).map(partRow).join(''))
+ }
+ if(a==='help'){
+  const refs=(page.refs||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')
+  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 그림이나 계층에서 항목을 누르면 확대됩니다. Esc를 누르면 전체로 돌아옵니다.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
+ }
+}
+split.onclick=()=>{expanded=!expanded;drawingView.separate(expanded);syncPath()}
+const theme=q('.theme input[value="'+(document.documentElement.dataset.theme==='dark'?'moon':'sun')+'"]')
+theme.checked=true
+desk.addEventListener('change',e=>{
+ const x=e.target
+ if(x.name==='theme'){
+  const t=x.value==='sun'?'light':'dark'
+  document.documentElement.dataset.theme=t
+  try{localStorage.setItem('pxTheme',t)}catch{}
+ }
+},{signal})
+desk.addEventListener('click',e=>{
+ if(e.altKey||e.ctrlKey||e.shiftKey||e.metaKey)return
+ const b=e.target.closest('[data-go],[data-action],[data-key],[data-related],[data-fold],[data-firm]')
+ if(!b)return
+ e.preventDefault()
+ const {go:route,action,key,related,fold,firm}=b.dataset
+ if(route)return renderRoute(route)
+ if(action)return act(action)
+ if(firm)return renderRoute(firmRoute(firm,current))
+ if(key||related)return select(key||related)
+ if(fold){
+  if(folders.has(fold))folders.delete(fold)
+  else folders.add(fold)
+  tree()
+  const control=treeView.querySelector(`[data-fold="${fold}"]`)
+  control.focus({preventScroll:true})
+  if(folders.has(fold))scrollIn(treeView,control)
+ }
+},{signal})
+document.addEventListener('keydown',e=>{
+ if(dialog.open||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input,textarea,select'))return
+ if(e.key==='Escape'&&screen==='products'&&focused){e.preventDefault();act('overview')}
+ if(e.key==='/'){e.preventDefault();search()}
+},{signal})
+window.addEventListener('resize',()=>{if(screen==='products')reveal()},{signal})
+return {slug,render,dispose(){life.abort();drawingView.dispose();supply.dispose()}}
+
+}

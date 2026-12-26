@@ -171,6 +171,18 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
  })
 }
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
+if (window.useSage) {
+ // Only the scene catalogue above is shared. The old view keeps its own event loop.
+ import('./sage/desk/app.js?v=5').then(m=>m.start({views,places})).catch(error=>{
+   console.error(error)
+   document.documentElement.classList.remove('sage-start')
+   document.body.textContent='제품 화면을 불러올 수 없습니다. '
+   const retry=document.createElement('button')
+   retry.textContent='다시 시도'
+   retry.onclick=()=>location.reload()
+   document.body.append(retry)
+ })
+} else {
 const link=(name,href)=>'<a class="flow-link" href="'+href+'">'+name+icon('next')+'</a>'
 function productCard(item){
  return '<a class="object-link" href="'+sageURL(item.url)+'"><span class="miniature">'+item.svg+
@@ -498,6 +510,7 @@ function position(){
 if(!location.hash)history.replaceState(history.state,'','#sage/starship')
 const exploreTitle=document.title
 function display(){
+ if(!location.hash||/^#sage(?:[/?]|$)/.test(location.hash))return location.reload()
  if($('lookup').open)$('lookup').close()
  let [kind,key,id]=location.hash.slice(1).split('/')
  const scene=!kind||kind==='scene'
@@ -628,3 +641,5 @@ map.onpointerup=e=>{
 }
 map.onpointercancel=()=>{drag=null;map.classList.remove('dragging')}
 display()
+
+}

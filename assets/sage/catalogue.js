@@ -22,6 +22,7 @@ const sageCatalogue=(()=>{
     'battery-lfp-ess':['LFP','ESS','컨테이너형 저장장치']
   }
   const spec={
+    'space-starship':[['layers','전체 높이',124,'m','부스터와 우주선을 발사 상태로 쌓은 높이입니다.'],['bolt','랩터 3 엔진',39,'기','부스터 33기와 우주선 6기의 합계입니다.']],
     'automotive-tesla-model-y':[
       ['layers','배터리 셀','4,416','개','모델 Y 프리미엄 롱레인지 사륜구동 도면 기준입니다. 생산 공장과 트림에 따라 팩 구성이 달라집니다.'],
       ['bolt','구동 모터','2','개','앞바퀴와 뒷바퀴에 각각 하나의 구동 장치가 있습니다. 후륜구동 트림과 구분합니다.']
@@ -55,10 +56,10 @@ const sageCatalogue=(()=>{
   }
   async function load(slug,signal){
     if(!/^[a-z0-9-]+$/.test(slug))throw Error('제품 주소를 확인하세요.')
-    const stages=slug===process
+    const stages=slug===process, starship=slug==="space-starship"
     const [data,art]=await Promise.all([
       page(slug,signal),
-      stages?null:loadJson(base+'models/'+slug+'.json',signal)
+      stages||starship?null:loadJson(base+'models/'+slug+'.json',signal)
     ])
     const {page:info,companies}=data
     const {nodes,title,sector}=info
@@ -101,7 +102,7 @@ const sageCatalogue=(()=>{
       return '<section class="sg-panel sg-company-map"><button class="sg-line" data-show="supply">'+heading('flow','제품 전체 기업')+arrow+'</button>'+
         '<div class="sg-vendors">'+firmsHere.map((id,i)=>'<button data-show="evidence" data-target="'+id+'" data-partkey="root">'+icon(i?'cube':'factory')+'<b>'+esc(companies[id].name)+'</b>'+icon('chevron-right')+'</button>').join('')+'</div></section>'
     }
-    return {slug,data,title:esc(title),parts,stages,head,facts,chart,bars:totals,detail,bottom,
+    return {slug,data,art,title:esc(title),parts,stages,head,facts,chart,bars:totals,detail,bottom,
       create:(...args)=>stages?processArt(...args):create(art,...args)}
   }
   function processArt(host,slots,detail,pick){
