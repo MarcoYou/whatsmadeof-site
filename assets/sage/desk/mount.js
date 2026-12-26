@@ -1,5 +1,5 @@
 
-import {draw,processDiagram} from './drawing.js'
+import {draw,processDiagram} from './drawing.js?v=motion1'
 import {supplyPage} from './supply.js?v=names1'
 import {marketView} from './market-view.js'
 import {companyDirectory} from './company-names.js'
@@ -66,6 +66,11 @@ if(stage){
 }
 q('.earth').innerHTML=geo
 const globe='<div class="route-art">'+geo.replaceAll('sgGeo','sgLargeGeo')+'</div>'
+// Some single sheets have identical projections and no assembly to show.
+const movable=!stage&&data.art.frames[0].some((row,i)=>{
+ const other=data.art.frames[1][i]
+ return !other||row[2]!==other[2]||row[3]!==other[3]
+})
 const drawingView=stage?processDiagram(host,nodes,select):draw(data.art,host,select,slug)
 const parent=k=>k.split('-')[0]
 const links=k=>unique(family(k).flatMap(key=>[...(nodes[key].links||[]),...(nodes[key].peers||[]).map(x=>x.slug)])).filter(s=>s!==slug&&Object.hasOwn(products,s))
@@ -91,7 +96,7 @@ function syncPath(){
  const root=`<button data-action="vehicle" class="kit-label">${ic('cube')}${stage?'공정':'제품'}</button>`
  const link=`<button data-key="${parent}" class="kit-label">${esc(name(parent))}</button>`
  path.innerHTML=focused?root+ic('chevron-right')+(parent===current?'':link+ic('chevron-right'))+`<span>${esc(name(current))}</span>`:ic('cube')+(stage?'제조 공정':expanded?'제품 구조':'조립 상태')
- full.hidden=!focused;split.hidden=focused||stage
+ full.hidden=!focused;split.hidden=focused||!movable
  split.querySelector('span').textContent=expanded?'조립 보기':'분해 보기'
  split.setAttribute('aria-pressed',String(!expanded))
  q('#model').setAttribute('aria-label',(focused?name(current)+' 확대도':title+' 전체 구조도')+'. 방향키로 이동, 더하기와 빼기로 확대와 축소')
@@ -378,10 +383,10 @@ function act(a){
  }
  if(a==='help'){
   const refs=(page.refs||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')
-  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 그림이나 계층에서 항목을 누르면 확대됩니다. Esc를 누르면 전체로 돌아옵니다.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
+  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 그림이나 계층에서 항목을 누르면 확대됩니다. Esc를 누르면 전체로 돌아옵니다.')+note('그림 위에서 두 손가락을 벌리거나 모아 크기를 조절하고, 한 손가락으로 끌어 이동하세요. 키보드에서는 +와 −로 확대·축소하고 0으로 초기화합니다.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
  }
 }
-split.onclick=()=>{expanded=!expanded;drawingView.separate(expanded);syncPath()}
+split.onclick=()=>{expanded=!expanded;drawingView.separate(expanded,true);syncPath()}
 const theme=q('.theme input[value="'+(document.documentElement.dataset.theme==='dark'?'moon':'sun')+'"]')
 theme.checked=true
 desk.addEventListener('change',e=>{

@@ -74,9 +74,9 @@
 .desk .company:hover{color:var(--live-ink)}
 .desk .no-evidence{max-width:640px;margin:auto;padding:var(--space-7)}
 .no-evidence .page-row{color:var(--live-ink)}
-.desk .process-diagram{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;justify-content:center}
+.desk .process-steps{position:absolute;inset:0;transform-origin:0 0;display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;justify-content:center}
 .desk .process-diagram button{width:31%;height:44%;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:var(--space-2);font-size:var(--fs-label);font-weight:var(--weight-semibold)}
-.process-diagram img{width:100%;height:100%;object-fit:contain;transform:scale(var(--zoom,1));pointer-events:none}
+.process-diagram img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .desk .process-diagram[data-view=part] button{width:94%;height:95%}
 .process-diagram button:hover{color:var(--live-ink)}
 .desk .catalog-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(152px,100%),1fr));gap:var(--space-3)}
@@ -163,3 +163,9 @@
 @container (max-width:370px){
  .desk .market-filters{grid-template-columns:minmax(0,1fr);gap:0}
 }
+
+/* A traveling part should not dim as it passes beneath a stationary pointer. */
+.desk #model[data-moving] [data-piece]:hover{opacity:1}
+.desk #model{user-select:none;-webkit-user-select:none}
+/* Labels belong to the end views, not to the moving rocket pieces. */
+.desk #model[data-moving] svg text{visibility:hidden}

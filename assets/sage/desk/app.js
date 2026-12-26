@@ -1,8 +1,8 @@
 
-import shell from "./shell.js"
+import shell from "./shell.js?v=motion1"
 import index from "../supply/index.js"
-import {rocketProjection} from "./drawing.js"
-import {mount} from "./mount.js?v=names1"
+import {rocketProjection} from "./drawing.js?v=motion1"
+import {mount} from "./mount.js?v=motion1"
 const aliases={starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 const memory={die:'L4',base:'L3',tsv:'L3-1',bump:'L3-0'}
 const artRoot=new URL('.',import.meta.url)
@@ -83,7 +83,7 @@ export async function start(context){
   readJSON('brands/kinds.json').catch(()=>({})),readJSON('company-names.ko.json').catch(()=>({})),
   readJSON('company-markets.json').catch(()=>null),
   request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
-  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=names1':n+'.css'))
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=motion1':n+'.css'))
  ])
  assets={...context,geo,brands,kinds,names,markets,trade}
  oldStyles.forEach(n=>n.remove())
