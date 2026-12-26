@@ -47,3 +47,11 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 - 오른쪽 구성 부품의 미리보기와 계층 목록은 같은 선택을 사용한다. 스타십 링크의 예는 `explore.html#sage/starship/L0-1?view=tree`다. 일반 구조도는 `ai-gpu.html?view=tree`처럼 기존 해시와 독립된 쿼리로 보기를 지정한다. 배터리 제조 공정도는 공정 순서로 탐색한다.
 - 원본 그림의 투영과 레이어 순서를 유지한다. `assets/sage/product.js`는 도면의 선택 함수로 부품을 열고 SVG의 보이는 레이어로 미리보기를 만든다. 조립, 검색, 원리와 소재 정보는 원래 엔진이 담당한다.
 - 다음 내보내기 때 최신 공통 자산과 시작 화면을 유지하고, 정리한 폴더에 `python3 _tools/sage.py ../organized`를 실행한다. 이 명령은 같은 폴더에 다시 실행해도 삽입을 중복하지 않는다. `python3 _tools/check_pages.py ../organized`로 공개 파일과 링크를 확인한다. 이전판에만 있는 제품과 도면을 지우지 않도록 차이를 확인한 다음 배포한다.
+
+## 산업 연결 지도
+
+[산업 연결 지도](https://marcoyou.github.io/whatsmadeof-site/explore.html#industry)에서 소재, 부품, 구조도, 설비, 풍경, 분야, 기업을 양방향으로 탐색한다. 예를 들어 `#industry/material/copper`는 구리, `#industry/part/tsv`는 관통 전극, `#industry/place/grid`는 변전소를 연다. 연결 수는 중복을 뺀 이웃 수다. 한 구조도에 여러 부품이나 근거가 있어 세부 항목의 합계와 다를 수 있다.
+
+- 구조도에 명시한 소재, 공통 대표 단면, 대안 소재, 운전 중 사용하는 물질은 구분해서 표시한다. 기업의 역할은 연결된 제품과 부품에만 적용한다. 산업 예시만으로 납품 여부를 판단할 수 없다.
+- `assets/sage/industry-data.js`는 공개 구조도와 기업별 근거 화면에서 대조한 읽기 전용 데이터다. 도면이나 근거가 바뀌면 내보내기 결과를 다시 대조한다. 풍경과 제품 목록은 기존 탐색 화면에서 읽고 `industry-index.js`에서 양방향으로 연결한다. 지도 화면과 데이터는 지도를 열 때 불러온다.
+- Node.js 24에서 `node _tools/check_industry.mjs`로 지도만 검사할 수 있다. `python3 _tools/check_pages.py`에도 같은 검사가 들어 있다. 새로 내보낸 폴더를 검사할 때는 명령 뒤에 그 폴더 경로를 붙인다.

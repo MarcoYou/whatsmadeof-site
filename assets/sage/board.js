@@ -141,6 +141,7 @@ const sageBoardView = (() => {
       <section class="sg-stage" aria-label="${name} 구조 모형">
         <div class="sg-line">
           ${heading('cube',rocket?'발사체 구조':'메모리 구조')}
+          <a class="sg-tool sg-industry" href="#industry" ${tip('산업 연결 지도','소재에서 부품, 제품, 설비까지 연결을 따라갑니다.')}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7.3-4M8 13.5l7.3 4"/></svg><span>연결 지도</span></a>
           <button id="sgSplit" class="sg-tool" aria-pressed="${rocket}" data-tip="분해 또는 조립" data-why="부품이 맞닿는 곳을 확인합니다.">${icon('layers')}<span>${rocket?'조립 보기':'분해 보기'}</span></button>
         </div>
         <div class="sg-viewport">

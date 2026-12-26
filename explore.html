@@ -75,6 +75,7 @@ h2{font-size:16px;font-weight:600;margin:0 0 4px}
 <link rel="stylesheet" href="assets/sage/board.css">
 <link rel="stylesheet" href="assets/sage/shell.css">
 <style>@media(max-width:430px){.top .view-switch a{padding-inline:5px;font-size:11px}.top .wordmark{gap:3px;font-size:14px}}@media(min-width:346px) and (max-width:355px){.top .wordmark svg{display:none}}</style>
+<link rel="stylesheet" href="assets/sage/industry.css">
 </head>
 <body class="sage-shell">
 <header class="top">
@@ -85,6 +86,7 @@ h2{font-size:16px;font-weight:600;margin:0 0 4px}
   <div class="view-switch" role="group" aria-label="탐색 방식">
     <a id="scenesLink" href="#scene/campus"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m3 17 5-5 4 4 4-6 5 7"/><circle cx="8" cy="8.5" r="1"/></svg>풍경뷰</a>
     <a id="listLink" href="#ai"><svg viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>리스트뷰</a>
+    <a id="industryLink" href="#industry" aria-label="산업 연결 지도"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7.3-4M8 13.5l7.3 4"/></svg>연결 지도</a>
     <a id="globeLink" href="#globe" aria-label="세계 공급망 지구본"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>지구본</a>
     <a id="learnLink" href="#learn"><svg viewBox="0 0 24 24"><path d="M12 4 1.5 9.5 12 15l10.5-5.5z"/><path d="M6 12v5c3.5 3 8.5 3 12 0v-5M22.5 9.5V16"/></svg>원리</a>
   </div>
@@ -93,6 +95,7 @@ h2{font-size:16px;font-weight:600;margin:0 0 4px}
     <button id="themeSwitch" aria-label="다크 모드"><svg viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.5 14Z"/></svg></button>
   </div>
 </header>
+<main id="industryMap" aria-label="산업 연결 지도" hidden></main>
 <main id="sageBoard" aria-label="HBM3E 8단 구조 탐색" hidden></main>
 <main id="scenes" aria-label="산업 풍경 탐색" hidden>
   <div id="map" tabindex="0" aria-label="풍경 지도. 드래그하거나 방향키로 이동할 수 있습니다.">
@@ -481,7 +484,7 @@ if(!document.querySelector) draw()
 <script src="assets/sage/stack.js"></script>
 <script src="assets/sage/parts-view.js"></script>
 <script src="assets/sage/rocket-parts.js"></script>
-<script src="assets/sage/board.js"></script>
-<script src="assets/explore.js"></script>
+<script src="assets/sage/board.js?v=map1"></script>
+<script src="assets/explore.js?v=map1"></script>
 </body>
 </html>

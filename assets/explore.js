@@ -498,10 +498,12 @@ function display(){
  if($('lookup').open)$('lookup').close()
  let [kind,key,id]=location.hash.slice(1).split('/')
  const scene=!kind||kind==='scene'
- const atGlobe=kind==='globe',atLearn=kind==='learn',atSage=kind==='sage',other=scene||atGlobe||atLearn||atSage
+ const atGlobe=kind==='globe',atLearn=kind==='learn',atSage=kind==='sage',atIndustry=kind==='industry'
+ const other=scene||atGlobe||atLearn||atSage||atIndustry
  const enteringSage=atSage&&$('sageBoard').hidden
  document.title=atSage?((key?.split('?')[0]==='starship'?'스타십 V3':'HBM3E 8단')+' · WhatsMadeOf'):exploreTitle
  if(!atSage&&$('sgDialog')?.open)$('sgDialog').close()
+ $('industryMap').hidden=!atIndustry
  $('sageBoard').hidden=!atSage
  document.body.classList.toggle('sage-open',atSage)
  if(!catalogue.hidden&&other)listScroll=scrollY
@@ -511,6 +513,22 @@ function display(){
  $('scenesLink').setAttribute('aria-current',scene?'page':'false')
  $('listLink').setAttribute('aria-current',other?'false':'page')
  $('learnLink').setAttribute('aria-current',atLearn?'page':'false')
+ $('industryLink').setAttribute('aria-current',atIndustry?'page':'false')
+ if(atIndustry){
+   const root=$('industryMap'), hash=location.hash
+   document.title='산업 연결 지도 · WhatsMadeOf'
+   scrollTo(0,0)
+   if(!root.children.length)root.textContent='연결 지도를 불러오는 중…'
+   import('./sage/industry.js').then(({show})=>{
+     if(location.hash===hash)show(root,{objects,views,places,viewGroups,lines,SECTORS},key,id)
+   }).catch(error=>{
+     console.error(error)
+     if(location.hash!==hash)return
+     root.innerHTML='<p>연결 지도를 불러오지 못했습니다.</p><button type="button">다시 불러오기</button> · <a href="#ai">제품 목록</a>'
+     root.querySelector('button').onclick=()=>location.reload()
+   })
+   return
+ }
  if(atSage){
    if(enteringSage)scrollTo(0,0)
    sageBoardView.show()
