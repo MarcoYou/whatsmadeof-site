@@ -1,8 +1,8 @@
 
-import shell from "./shell.js?v=layers1"
+import shell from "./shell.js?v=stars1"
 import index from "../supply/index.js"
-import {rocketProjection} from "./drawing.js?v=layers1"
-import {mount} from "./mount.js?v=layers1"
+import {rocketProjection} from "./drawing.js?v=stars1"
+import {mount} from "./mount.js?v=stars1"
 const aliases={starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 const memory={die:'L4',base:'L3',tsv:'L3-1',bump:'L3-0'}
 const artRoot=new URL('.',import.meta.url)
@@ -108,14 +108,14 @@ async function openRoute(back=true){
 }
 export async function start(context){
  const oldStyles=[...document.querySelectorAll('style,link[rel=stylesheet]')]
- const [geo,brands,kinds,names,markets,trade]=await Promise.all([
+ const [geo,brands,kinds,names,markets,movers,trade]=await Promise.all([
   request('globe.svg').then(r=>r.text()),readJSON('brands/index.json').catch(()=>({})),
   readJSON('brands/kinds.json').catch(()=>({})),readJSON('company-names.ko.json').catch(()=>({})),
-  readJSON('company-markets.json').catch(()=>null),
+  readJSON('company-markets.json').catch(()=>null),readJSON('movers.json?v=stars1').catch(()=>null),
   request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
-  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=layers1':n+'.css'))
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=stars1':n+'.css'))
  ])
- assets={...context,geo,brands,kinds,names,markets,trade}
+ assets={...context,geo,brands,kinds,names,markets,movers,trade}
  oldStyles.forEach(n=>n.remove())
  if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
  document.body.className='kit-app'

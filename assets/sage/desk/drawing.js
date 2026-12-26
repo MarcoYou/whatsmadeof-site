@@ -1,6 +1,9 @@
 import {assemblyPlan,ease,mix,pose} from './assembly.js'
 import {viewport} from './viewport.js?v=layers1'
 import {motionLayers} from './motion-layers.js?v=layers1'
+export function outlines(shapes){
+  return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))
+}
   export function draw(data,host,pick,slug){
     const {frames,shapes,defs,labels}=data
     const tire=k=>slug==='automotive-tesla-model-y'&&k==='L3-5'
@@ -10,7 +13,7 @@ import {motionLayers} from './motion-layers.js?v=layers1'
     host.append(svg)
     const primary=k=>k.split('-')[0]
     const part=(rows,k)=>k?rows.filter(([id])=>id===k||primary(id)===k):rows
-    const geometry=shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))
+    const geometry=outlines(shapes)
     const arrange=rows=>rows.map(([k,i,x,y])=>`<g data-piece="${k}" data-shape="${i}" transform="translate(${x} ${y})">${geometry[i]}</g>`).join('')
     function bounds(rows,pad=.05){
       const x=Math.min(...rows.map(r=>r[2]+r[4])),y=Math.min(...rows.map(r=>r[3]+r[5]))

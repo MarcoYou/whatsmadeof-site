@@ -1,8 +1,10 @@
 
-import {draw,processDiagram} from './drawing.js?v=layers1'
+import {draw,processDiagram} from './drawing.js?v=stars1'
 import {supplyPage} from './supply.js?v=names1'
 import {marketView} from './market-view.js'
 import {companyDirectory} from './company-names.js'
+import {homePanels} from './home.js'
+import {favorites} from './favorites.js'
 import tesla from './tesla.js'
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
 const ic=k=>`<i class="kit-icon" data-icon="${k}" aria-hidden="true"></i>`
@@ -14,7 +16,7 @@ const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L2':'구동 장치','
 const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp'
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
-export function mount({slug,data,index,href,go,geo,brands,kinds,names,markets,views,places,trade}){
+export function mount({slug,data,index,href,go,geo,brands,kinds,names,markets,movers,views,places,trade}){
 const {companies,page}=data.data,{nodes,title,sector}=page
 const {products,companies:originals}=index
 const {labels:directory,find:findCompanies}=companyDirectory(originals,names,markets)
@@ -38,9 +40,49 @@ const stage=data.stages,isTesla=slug==='automotive-tesla-model-y',label=stage?'�
 const desk=q('.desk'),workspace=q('#explorer'),panel=q('#page'),menus=qa('nav a')
 const dialog=q('dialog'),inside=q('#inside'),treeView=q('#tree'),host=q('#model')
 const life=new AbortController(),signal=life.signal
+const saved=favorites(products,signal,syncFavorites)
+function star(product,key,caption){
+ const value=product+'/'+key,on=saved.has(value)
+ return `<button type="button" class="favorite" data-favorite="${esc(value)}" aria-pressed="${on}" aria-label="${esc(caption)} 즐겨찾기" title="즐겨찾기 ${on?'해제':'추가'}">${ic('star')}</button>`
+}
+function savedLink(active=false){
+ return `<a class="saved-link kit-label" data-go="${active?'catalog':'catalog/saved'}" ${active?'aria-current="page"':''}>${ic('star')}즐겨찾기 <span data-total>${saved.count()}</span></a>`
+}
+function syncFavorites(){
+ for(const b of qa('[data-favorite]')){
+  const on=saved.has(b.dataset.favorite)
+  b.setAttribute('aria-pressed',String(on))
+  b.title=on?'즐겨찾기 해제':'즐겨찾기 추가'
+ }
+ for(const count of qa('.saved-link [data-total]'))count.textContent=saved.count()
+ if(q('.saved-link[aria-current]'))q('#findProduct').oninput()
+}
+function toggleFavorite(button){
+ const controls=qa('#catalogResults [data-favorite]')
+ const position=controls.indexOf(button)
+ const persisted=saved.toggle(button.dataset.favorite)
+ if(position>=0){
+  const next=qa('#catalogResults [data-favorite]')
+  ;(next[Math.min(position,next.length-1)]||q('.saved-link')).focus()
+ }
+ if(!persisted){
+  const status=q('#storage-note')
+  status.textContent='저장 공간을 사용할 수 없어 이 화면을 닫으면 변경 사항이 사라져요.'
+  clearTimeout(status.timer)
+  status.timer=setTimeout(()=>{status.textContent=''},4500)
+ }
+}
+function savedRows(list){
+ return list.map(({slug:s,id,name:n,title:t,sector})=>`<div class="saved-row">
+   <a class="kit-label" href="${esc(href(s,id==='root'?'products/all':'products/'+id))}">
+   ${ic(id==='root'?'cube':'layers')}<span>${esc(n)}<small class="kit-caption">${esc(id==='root'?sector:t)}</small></span></a>
+   ${star(s,id,n)}
+  </div>`).join('')
+}
+desk.insertAdjacentHTML('beforeend','<div role="status" id="storage-note" class="kit-label"></div>')
 const seen=stored('wmo-recent-products',[])
-const recent=unique([slug,...(Array.isArray(seen)?seen:[]).filter(k=>Object.hasOwn(products,k))]).slice(0,8)
-save('wmo-recent-products',recent)
+let recent=unique((Array.isArray(seen)?seen:[]).filter(k=>Object.hasOwn(products,k))).slice(0,18)
+let stopHome
 desk.dataset.slug=slug
 const logo=id=>{
  const first=Array.from(String(originalName(id)).trim())[0]||'·'
@@ -54,7 +96,7 @@ const logo=id=>{
 const sub=isTesla?'2025년형 · 상하이 생산 · 사륜구동':slug==='space-starship'?'스타십 V3 · 부스터와 우주선':highlight[slug]?sector:''
 const id=q('.identity')
 id.classList.toggle('long-title',title.length>17)
-id.innerHTML=`<button class="choose-product" data-go="catalog" aria-label="제품 바꾸기 · ${esc(title)}"><span class="${highlight[slug]?'kit-display':'kit-label'}">${esc(highlight[slug]||sector)}</span>${ic('chevron-down')}</button><div class="origin"><h1 class="kit-heading">${esc(title)}</h1>${sub?`<p class="kit-caption">${esc(sub)}</p>`:''}</div>`
+id.innerHTML=`<button class="choose-product" data-go="catalog" aria-label="제품 바꾸기 · ${esc(title)}"><span class="${highlight[slug]?'kit-display':'kit-label'}">${esc(highlight[slug]||sector)}</span>${ic('chevron-down')}</button><div class="origin"><div class="marked-name"><h1 class="kit-heading">${esc(title)}</h1>${star(slug,'root',title)}</div>${sub?`<p class="kit-caption">${esc(sub)}</p>`:''}</div>`
 q('.facts').innerHTML=data.facts.map(([icon,t,value,u],i)=>`<button class="metric" data-action="fact${i}"><span class="metric-h kit-label">${ic(icon)}${esc(t)}</span><span class="kit-value">${esc(value)}<span class="unit kit-caption">${esc(u)}</span></span></button>`).join('')
 q('.tray h2').innerHTML=ic('layers')+(stage?'제조 순서':'구성 부품')+`<span class="kit-caption">${groups.length}</span>`
 q('#all').hidden=stage
@@ -113,8 +155,8 @@ function tree(){
   return `<div class="branch${root?' branch-active':''}">
   <div class="parent${k===current?' chosen':''}">
   ${sub.length?`<button class="fold" data-fold="${k}" aria-label="${esc(name(k))} ${open?'접기':'펼치기'}" aria-expanded="${open}" aria-controls="sub-${k}">${ic(open?'chevron-down':'chevron-right')}</button>`:`<span class="order kit-caption">${groups.indexOf(k)+1}</span>`}
-  <button class="root-label kit-label" data-key="${k}" aria-pressed="${current===k}"><span>${esc(name(k))}</span><span class="kit-caption">${sub.length||''}</span></button></div>
-  <div id="sub-${k}" class="leaves" ${open?'':'hidden'}>${sub.map(t=>row(`data-key="${t}" aria-pressed="${current===t}"`,name(t),current===t?ic('check'):'').replace('class="row','class="leaf row')).join('')}</div></div>`
+  <button class="root-label kit-label" data-key="${k}" aria-pressed="${current===k}"><span>${esc(name(k))}</span><span class="kit-caption">${sub.length||''}</span></button>${star(slug,k,name(k))}</div>
+  <div id="sub-${k}" class="leaves" ${open?'':'hidden'}>${sub.map(t=>`<div class="leaf-line"><button class="leaf row kit-label" data-key="${t}" aria-pressed="${current===t}"><span>${esc(name(t))}</span>${current===t?ic('check'):''}</button>${star(slug,t,name(t))}</div>`).join('')}</div></div>`
  }).join('')
  if(restore)treeView.querySelector(restore)?.focus({preventScroll:true})
 }
@@ -129,13 +171,15 @@ function reveal(){
  const branch=treeView.querySelector('.branch-active')
  if(!branch)return
  scrollIn(treeView,branch)
- scrollIn(treeView,branch.querySelector('[aria-pressed=true]'))
+ scrollIn(treeView,branch.querySelector('[data-key][aria-pressed=true]'))
 }
 function refreshInfo(k){
  q('.detail').scrollTop=0
  const ms=recipes(k),refs=edges(k)
  const ids=firms(k)
  q('#part').textContent=name(k)
+ q('.reading .favorite')?.remove()
+ q('#part').insertAdjacentHTML('afterend',star(slug,k,name(k)))
  q('#spec').textContent=(isTesla&&tesla[k]?.role)||nodes[k].spec||page.model||title
  q('#location').textContent=(isTesla&&tesla[k]?.location)||(stage?(groups.indexOf(k)+1)+'번째 공정':parent(k)===k?title:name(parent(k)))
  q('#mats').textContent=ms.slice(0,3).join(' · ')+(ms.length>3?' 외 '+(ms.length-3)+'종':'')||'자료 없음'
@@ -200,11 +244,9 @@ function otherPage(which,arg,subkey){
  const input=(id,text)=>`<input class="kit-label" type="search" aria-label="${text}" placeholder="${text}" id="${id}">`
  if(which==='catalog'){
   const filter=+arg>=0&&arg!==''&&sectors[+arg]?sectors[+arg]:''
-  return block('분야',`<select class="kit-label" id="sector" aria-label="제품 분야"><option value="">전체 분야</option>${sectors.map((s,i)=>`<option value="${i}" ${s===filter?'selected':''}>${esc(s)}</option>`).join('')}</select>${input('findProduct','제품명, 부품, 소재 검색')}${productList(unique([...recent,...links('root')]).slice(0,4))}`,'catalog-controls')+block('제품과 공정',`<div id="catalogResults"></div>`,'catalog-results')
+  return block('검색과 필터',savedLink(arg==='saved')+`<select class="kit-label" id="sector" aria-label="제품 분야"><option value="">전체 분야</option>${sectors.map((s,i)=>`<option value="${i}" ${s===filter?'selected':''}>${esc(s)}</option>`).join('')}</select>${input('findProduct','제품명, 부품, 소재 검색')}${arg==='saved'?'':productList(unique([...recent,...links('root')]).slice(0,4))}`,'catalog-controls')+block('제품과 공정',`<div id="catalogResults"></div>`,'catalog-results')
  }
- if(which==='home'){
-  return block('최근 본 제품',productList(recent),'home-recent')+block('모든 제품과 공정',linkTo('catalog','전체 '+allKeys.length+'종 보기','cube')+sectors.map((s,i)=>linkTo('catalog/'+i,s+' · '+allKeys.filter(k=>products[k][1]===s).length+'종')).join(''))
- }
+ if(which==='home')return ['recent','trends'].map(key=>`<section class="kit-card page-card home-${key}"></section>`).join('')
  if(which==='firms'){
   const first=firms(focused?current:'root')
   const firm=Object.hasOwn(directory,arg)?arg:first[0]||firms('root')[0]
@@ -244,6 +286,14 @@ function setupPage(which,arg){
   const selector=q('#sector'),search=q('#findProduct'),display=q('#catalogResults')
   const run=()=>{
    const word=norm(search.value)
+   if(arg==='saved'){
+    const hits=saved.list().filter(({slug:s,id,title,sector,name})=>
+     (!selector.value||sectors[Number(selector.value)]===sector)&&
+     (!word||norm([s,title,name,sector,...(products[s][2].find(row=>row[0]===id)?.[2]||[])].join(' ')).includes(word)))
+    q('.catalog-results h2').textContent='즐겨찾기 '+hits.length+'개'
+    display.innerHTML=hits.length?savedRows(hits):note(saved.count()?'검색 결과가 없습니다.':'제품명이나 부품명 옆의 별표를 누르면 여기에 저장돼요.')
+    return
+   }
    const options=unique([...recent,'space-starship','automotive-tesla-model-y','semiconductor-hbm','ai-dgx-spark',...allKeys])
    const hits=options.filter(k=>{
     const [n,s,items]=products[k]
@@ -303,6 +353,8 @@ function revealStage(){
  else diagram.scrollIntoView({block:'start'})
 }
 function render(route,back){
+ stopHome?.()
+ stopHome=null
  const [id,arg='',more='']=route.split('/')
  const next=Object.hasOwn(titleOf,id)?id:'products'
  const viaSearch=dialog.open
@@ -315,6 +367,10 @@ function render(route,back){
  workspace.hidden=!product;panel.hidden=product
  document.title=(product?title:titleOf[next]+' · '+title)+' · WhatsMadeOf'
  if(product){
+  if(prev!=='products'){
+   recent=unique([slug,...recent]).slice(0,18)
+   save('wmo-recent-products',recent)
+  }
   panel.replaceChildren()
   focused=stable(arg);current=focused?arg:groups[0]
   expanded=focused||!movable||!history.state?.assembled
@@ -345,6 +401,10 @@ function render(route,back){
    else if(back||prev!==next||viaSearch)firmState={query:'',country:'',exchange:''}
   }
   setupPage(next,arg)
+  if(next==='home')stopHome=homePanels(panel,{
+   data:movers,products,markets,companyName,logo,href,esc,ic,thumb,star,recent,stored,save,attachLinks,
+   actions:'<div class="recent-actions">'+savedLink()+linkTo('catalog','제품 탐색','cube')+'</div>'
+  })
   q('.subhead h1').focus({preventScroll:true})
   if(prev===next&&innerWidth<800&&['firms','scenes','world'].includes(next))q('.page-layout section:last-child').scrollIntoView({block:'start'})
   else window.scrollTo(0,0)
@@ -366,7 +426,7 @@ function act(a){
  if(a==='overview'||a==='vehicle')return renderRoute('products/all')
  if(a==='jumpInfo'||a==='jumpTree'){
   const hierarchy=a==='jumpTree'
-  const slot=hierarchy?treeView.querySelector('[aria-pressed=true]')||treeView.querySelector('.branch-active .root-label'):q('.detail [data-action=detail]')
+  const slot=hierarchy?treeView.querySelector('[data-key][aria-pressed=true]')||treeView.querySelector('.branch-active .root-label'):q('.detail [data-action=detail]')
   slot?.focus({preventScroll:true})
   q(hierarchy?'.tray':'.detail').scrollIntoView({block:'center'})
   return
@@ -398,7 +458,7 @@ function act(a){
  }
  if(a==='help'){
   const refs=(page.refs||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')
-  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. Esc를 누르면 전체로 돌아옵니다.')+note('그림 위에서 두 손가락을 벌리거나 모아 크기를 조절하고, 한 손가락으로 끌어 이동하세요. 키보드에서는 +와 −로 확대·축소하고 0으로 초기화합니다.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
+  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. Esc를 누르면 전체로 돌아옵니다.')+note('그림 위에서 두 손가락을 벌리거나 모아 크기를 조절하고, 한 손가락으로 끌어 이동하세요. 키보드에서는 +와 −로 확대·축소하고 0으로 초기화합니다.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
  }
 }
 split.onclick=()=>{
@@ -419,6 +479,8 @@ desk.addEventListener('change',e=>{
 },{signal})
 desk.addEventListener('click',e=>{
  if(e.altKey||e.ctrlKey||e.shiftKey||e.metaKey)return
+ const favorite=e.target.closest('[data-favorite]')
+ if(favorite)return toggleFavorite(favorite)
  const b=e.target.closest('[data-go],[data-action],[data-key],[data-related],[data-fold],[data-firm]')
  if(!b)return
  e.preventDefault()
@@ -448,6 +510,6 @@ window.addEventListener('resize',()=>{
   if(list)scrollIn(list,list.querySelector('[aria-current]'))
  }
 },{signal})
-return {slug,render,dispose(){life.abort();drawingView.dispose();supply.dispose()}}
+return {slug,render,dispose(){stopHome?.();life.abort();drawingView.dispose();supply.dispose()}}
 
 }

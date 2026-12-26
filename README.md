@@ -79,3 +79,11 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 SELECT name_ko, country_code, country_basis, symbol, mic, market_country
 FROM directory WHERE name_ko = '오토리브';
 ```
+
+## 홈과 즐겨찾기
+
+- [홈](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/starship/home)에서 최근 본 제품과 주목받는 제품의 보기 방식을 각각 선택한다. 처음에는 왼쪽에 9개 카드, 오른쪽에 표가 나온다. 두 패널에서 카드 보기는 9개로 시작하고 카드 버튼을 다시 누르면 4개와 9개를 번갈아 표시한다. 표는 9행씩 표시한다. 정렬을 바꾸면 최근순 또는 상승률순으로 돌아가는 버튼이 나타난다.
+- 이 브라우저에 최근 본 제품 18개와 두 패널의 보기 방식을 저장한다. 별표를 누르면 제품과 부품을 각각 [즐겨찾기](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/starship/catalog/saved)에 저장한다. 부품 키는 제품별로 관리한다.
+- 주목받는 제품은 도감에서 연결한 보통주가 5거래일간 주가 기준으로 10% 이상 오른 제품이다. 등락률은 종목에 속한다. 제품마다 가장 많이 오른 종목을 먼저 표시한다. 행의 화살표나 카드의 종목을 누르면 연결한 부품과 근거 유형이 나온다. 그 관계만으로 실제 공급 여부나 주가 상승 원인을 알 수 없다.
+- 시세는 수동 갱신한다. 장 마감 후 저장소 루트에서 `python3 _tools/refresh_movers.py`를 실행한다. Yahoo Finance에서 받은 현지 일봉을 거래소와 종목 코드로 확인한다. 새로 만든 `assets/sage/desk/movers.json`의 기준일과 집계 수, 제외 종목을 확인하고 `python3 _tools/check_pages.py`로 검사한 다음 배포한다. 원본 응답은 저장소 밖에 보관한다.
+- 마지막 종가와 5거래일 전 종가로 계산한 상승률에 반올림 전 기준을 적용한다. 선은 같은 6개 종가를 첫날 대비 등락률로 표시한다. 전일 대비는 마지막 두 종가를 비교한다. 거래량이 없거나 가격이 누락된 종목, 주식 분할이 있었거나 거래일이 시장과 다른 종목을 제외한다. 검사 가능한 보통주가 대상의 90% 미만이면 기존 파일을 유지한다.

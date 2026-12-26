@@ -1,6 +1,6 @@
 """Validate public GitHub Pages output without remote builds or credentials."""
 from pathlib import Path
-import sys, re, subprocess, gzip, hashlib, json
+import sys, re, subprocess, gzip, hashlib, json, math
 
 base = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
 files = [p for p in base.rglob('*') if p.is_file() and p.relative_to(base).parts[0] not in {'.git','_tools','_site','.github','README.md','_config.yml'}]
@@ -42,6 +42,24 @@ for p in sorted(files):
     compressed+=len(gzip.compress(body,compresslevel=5))
     digest.update(name.encode()+b'\0'+hashlib.sha256(body).digest())
 desk = base/'assets/sage/desk'
+snapshot = json.loads((desk/'movers.json').read_text())
+markets = json.loads((desk/'company-markets.json').read_text())['companies']
+assert snapshot['sessions']==5 and snapshot['minPct']==10
+assert 0 < snapshot['eligible']*.9 <= snapshot['checked'] <= snapshot['eligible']
+assert len(snapshot['movers']) <= snapshot['checked']
+seen = set()
+for m in snapshot['movers']:
+    listing = m['mic'], m['symbol']
+    assert listing not in seen and any((x['mic'],x['symbol'])==listing and x['type']=='common'
+                 for x in markets[m['id']]['listings']), listing
+    seen.add(listing)
+    assert m['from'] < m['asOf'] and snapshot['firstClose'] <= m['asOf'] <= snapshot['lastClose']
+    assert m['pct'] >= snapshot['minPct'] and math.isfinite(m['dayPct'])
+    series = m['series']
+    assert len(series)==6 and series[0]==0 and all(math.isfinite(x) and x>-100 for x in series)
+    assert abs(series[-1]-m['pct'])<.000051
+    assert abs(100*(series[-1]-series[-2])/(100+series[-2])-m['dayPct'])<.001
+print('Home',len(seen),'movers from',snapshot['checked'],'listings')
 brands = desk/'brands'
 logos = json.loads((brands/'index.json').read_text())
 credits = json.loads((brands/'credits.json').read_text())['images']

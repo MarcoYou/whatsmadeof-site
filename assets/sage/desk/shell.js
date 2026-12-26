@@ -10,7 +10,7 @@ export default `<main class="desk"><div class="kit-shell surround" aria-hidden="
 <div id="explorer"><div class="identity"></div>
 <section class="kit-card facts" aria-label="주요 수치"></section>
 <section class="kit-card detail"><div class="line"><h2 class="kit-label"><i class="kit-icon" data-icon="flow" aria-hidden="true"></i>부품 정보</h2><button data-action="detail" class="tool flat" title="부품 정보 확대" aria-label="부품 정보 확대"><i class="kit-icon" data-icon="expand" aria-hidden="true"></i></button></div>
-<div class="reading"><h3 id="part" class="kit-heading" aria-live="polite" aria-atomic="true"></h3>
+<div class="reading"><div class="marked-name"><h3 id="part" class="kit-heading" aria-live="polite" aria-atomic="true"></h3></div>
 <p id="spec" class="kit-body"></p></div>
 <div class="attributes">
 <div class="place"><span class="kit-caption"><i class="kit-icon" data-icon="pin" aria-hidden="true"></i>구조 위치</span><span class="kit-label" id="location"></span></div>
