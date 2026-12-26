@@ -65,3 +65,17 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 [공급망 지도](https://marcoyou.github.io/whatsmadeof-site/supply.html)에서 제품이나 기업으로 시작한다. 개별 도면에서 `?chain=root`는 전체 구조, `?chain=L5`는 조립 단위, `?chain=L5-4`는 세부 부품을 연다. 예를 들어 [DGX 스파크의 LPDDR5X](https://marcoyou.github.io/whatsmadeof-site/ai-dgx-spark.html?chain=L5-4&maker=000660)는 분해한 기기의 근거와 기업 공시를 구분해 보여 준다. 배터리 제조 공정은 단계별로 연다. 기존 정밀 도면의 `?supply=` 주소도 유지한다.
 
 도감에 나온 기업, 일반적인 소재 생산자와 공시 제품군은 해당 모델에 대한 납품을 뜻하지 않는다. 상위 제품의 기업 정보는 제조사가 확인되지 않은 하위 부품에 상속하지 않는다. 제품마다 `assets/sage/supply/pages/`의 공개 도면 데이터와 `thumbs/`의 미리보기가 있어야 한다. 공급망과 산업 지도는 같은 `supply/index.js` 목록을 공유한다. 내보내기 후 `python3 _tools/check_pages.py`가 제품·항목·기업·역방향 링크를 함께 검사한다.
+
+## 기업명과 상장시장
+
+[기업 탐색](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/automotive-tesla-model-y/firms/co-d4907fd1c1)에서 한국어 표기, 원명, 별칭, 티커, 종목코드로 검색한다. 기업 소재 국가와 상장시장을 따로 선택할 수 있다. 상세에서 국가나 종목을 누르면 출처가 열린다.
+
+- `assets/sage/desk/company-names.ko.json`은 공급망 원본 ID를 기준으로 한국어 표시명과 검색용 독음, 별칭을 연결한다. `kind`는 기존 도감(catalogue), 공식 자료(official), 기존 용어집(glossary), 편집용 독음(reading)을 구분한다. 독음은 공식 법인명으로 쓰지 않는다.
+- `assets/sage/desk/company-markets.json`은 기준일 기준 공개 자료를 정리한 파일이다. 기업 국가는 본사(hq), 등록지(registered), 사업장(address), 출원지(filing) 중 확인한 위치다. 법인 국적과 다를 수 있으며 인수 전 기업은 당시 기준이다. 종목별로 거래소 식별 코드(MIC), 시장 국가, 발행사, 종목 유형과 출처를 기록한다. 모회사의 티커를 자회사에 물려주지 않는다. 빈 목록은 직접 상장 미확인이다.
+- [SQLite 파일](assets/sage/desk/companies.sqlite)은 같은 자료의 배포본이다. `companies`와 `aliases`, `listings`를 `company_id`로 연결한다. 종목 키는 `mic`와 `symbol` 조합이고 앞자리 0을 보존한다. `directory`는 미확인 기업도 포함하는 조회용 뷰다.
+- 두 JSON을 수정한 후 `python3 _tools/company_db.py`로 다시 만들고 `python3 _tools/check_pages.py`로 원본·검색·DB 일치를 검사한다.
+
+```sql
+SELECT name_ko, country_code, country_basis, symbol, mic, market_country
+FROM directory WHERE name_ko = '오토리브';
+```

@@ -1,6 +1,8 @@
 
 import {draw,processDiagram} from './drawing.js'
-import {supplyPage} from './supply.js'
+import {supplyPage} from './supply.js?v=names1'
+import {marketView} from './market-view.js'
+import {companyDirectory} from './company-names.js'
 import tesla from './tesla.js'
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
 const ic=k=>`<i class="kit-icon" data-icon="${k}" aria-hidden="true"></i>`
@@ -12,9 +14,16 @@ const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L2':'구동 장치','
 const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp'
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
-export function mount({slug,data,index,href,go,geo,brands,kinds,views,places,trade}){
+export function mount({slug,data,index,href,go,geo,brands,kinds,names,markets,views,places,trade}){
 const {companies,page}=data.data,{nodes,title,sector}=page
-const {products,companies:directory}=index
+const {products,companies:originals}=index
+const {labels:directory,find:findCompanies}=companyDirectory(originals,names,markets)
+const market=marketView({markets,esc,ic})
+let firmState={query:'',country:'',exchange:''}
+const companyName=id=>directory[id]?.[0]||companies[id]?.name||''
+const originalName=id=>originals[id]?.[0]||companyName(id)
+const alternate=id=>originalName(id)===companyName(id)?'':originalName(id)
+const companyLabel=id=>[companyName(id),alternate(id)].filter(Boolean).join(' · ')
 const ids=Object.keys(nodes),groups=ids.filter(k=>k!=='root'&&!k.includes('-'))
 const unique=a=>[...new Set(a)],children=k=>ids.filter(t=>t.startsWith(k+'-'))
 const family=k=>k==='root'?ids:[k,...children(k)]
@@ -34,7 +43,7 @@ const recent=unique([slug,...(Array.isArray(seen)?seen:[]).filter(k=>Object.hasO
 save('wmo-recent-products',recent)
 desk.dataset.slug=slug
 const logo=id=>{
- const first=Array.from(String(directory[id]?.[0]||companies[id]?.name||'').trim())[0]||'·'
+ const first=Array.from(String(originalName(id)).trim())[0]||'·'
  const path=brands[id]
  if(!Object.hasOwn(brands,id)||!/^[a-z0-9]+\.png$/.test(path)){
   return `<span class="badge" aria-hidden="true">${esc(first.toUpperCase())}</span>`
@@ -128,10 +137,10 @@ function refreshInfo(k){
  q('#companies').textContent=ids.length?ids.length+'곳':'미확인'
  const rank=['보도','사양 자료','정비 자료','타 연식 보도','공시 제품군','제조 예시','설계 예시','소재 예시']
  const uniqueRecords=ids.map(id=>refs.find(e=>e.id===id)).sort((a,b)=>(rank.indexOf(a.kind)+1||99)-(rank.indexOf(b.kind)+1||99))
- q('#sourceRows').innerHTML=uniqueRecords.slice(0,3).map(e=>`<button class="company" data-firm="${esc(e.id)}">${logo(e.id)}<span class="kit-label">${esc(companies[e.id].name)}</span><span class="kit-caption">${esc(e.kind)}</span></button>`).join('')||`<p class="kit-caption">연결된 기업 자료가 없습니다.</p>`
+ q('#sourceRows').innerHTML=uniqueRecords.slice(0,3).map(e=>`<button class="company" title="${esc(companyLabel(e.id))}" data-firm="${esc(e.id)}">${logo(e.id)}<span class="kit-label">${esc(companyName(e.id))}</span><span class="kit-caption">${esc(e.kind)}</span></button>`).join('')||`<p class="kit-caption">연결된 기업 자료가 없습니다.</p>`
 }
 
-const supply=supplyPage({q,qa,ic,esc,unique,edges,firms,companies,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView,slug,logo,stage,label,publicTitle:title})
+const supply=supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView,slug,logo,stage,label,publicTitle:title})
 function show(t,content){
  q('#heading').textContent=t
  inside.innerHTML=content;attachLinks(inside);inside.scrollTop=0
@@ -169,6 +178,10 @@ function productList(keys){
 }
 const allKeys=Object.keys(products),sectors=unique(allKeys.map(s=>products[s][1]))
 const allFirms=Object.keys(directory).sort((a,b)=>directory[a][0].localeCompare(directory[b][0],'ko'))
+const firmRow=(k,active=false)=>{
+ const sub=[alternate(k),market.symbols(k)].filter(Boolean).join(' · ')
+ return `<a class="page-row kit-label" data-go="firms/${esc(k)}" ${active?'aria-current="true"':''}>${logo(k)}<span class="firm-label">${esc(companyName(k))}${sub?`<span class="kit-caption">${esc(sub)}</span>`:''}</span>${ic('chevron-right')}</a>`
+}
 const matches=(s,firm)=>products[s][2].filter(row=>row[3].some(e=>e[0]===firm))
 const firmRoute=(f,k='root')=>`supply/${k}/cards?firm=${encodeURIComponent(f)}`
 const defaultScene=Object.keys(views).find(v=>views[v][1].some(([key])=>places[key]?.[3].split(' ').includes(slug)))||'campus'
@@ -196,7 +209,7 @@ function otherPage(which,arg,subkey){
    const found=matches(s,firm)
    return `<div class="cross-firm">${productLink(s,firmRoute(firm),`근거 ${found.flatMap(r=>r[3].filter(e=>e[0]===firm)).length}건`)}<div>${found.map(([k,n])=>`<a class="kit-label" href="${href(s,firmRoute(firm,k))}">${esc(n)}${ic('chevron-right')}</a>`).join('')}</div></div>`
   }).join('')
-  return block('기업 '+allFirms.length+'곳',input('firmSearch','기업명, 종목코드 검색')+'<div class="firm-list"></div>','firm-choices')+block(info[0],`<div class="company-summary kit-label">${logo(firm)}${esc(info[1]?info[1]+' · ':'')}관련 제품 ${ordered.length}종</div>${scope}${listing}`,'firm-detail')
+  return block('기업 '+allFirms.length+'곳',input('firmSearch','기업명, 티커, 종목코드 검색')+market.controls()+'<div class="firm-list"></div>','firm-choices')+block(info[0],`<div class="company-summary kit-label">${logo(firm)}<div class="firm-label">${alternate(firm)?`<div class="original-name" lang="en">${esc(alternate(firm))}</div>`:''}<span class="kit-caption">관련 제품 ${ordered.length}종</span></div></div>${market.details(firm)}${scope}${listing}`,'firm-detail')
  }
  if(which==='scenes'){
   const v=Object.hasOwn(views,arg)?arg:defaultScene
@@ -237,17 +250,24 @@ function setupPage(which,arg){
   }
   selector.onchange=run;search.oninput=run;run()
  }else if(which==='firms'){
-  const search=q('#firmSearch'),list=q('.firm-list')
+  const search=q('#firmSearch'),list=q('.firm-list'),country=q('#firmCountry'),exchange=q('#firmMarket')
+  search.value=firmState.query
+  if(country)country.value=firmState.country
+  if(exchange)exchange.value=firmState.exchange
   const local=firms(focused?current:'root'),ids=unique([...local,...firms('root'),...allFirms])
   const run=()=>{
-   const word=norm(search.value)
-   const hits=ids.filter(k=>norm(directory[k].join(' ')).includes(word))
-   list.innerHTML=hits.map(k=>`<a class="page-row kit-label" data-go="firms/${esc(k)}" ${k===(arg||ids[0])?'aria-current="true"':''}>${logo(k)}<span>${esc(directory[k][0])}</span>${ic('chevron-right')}</a>`).join('')||note('검색 결과가 없습니다.')
+   const hits=market.filter(findCompanies(ids,search.value),country?.value,exchange?.value)
+   firmState={query:search.value,country:country?.value||'',exchange:exchange?.value||''}
+   history.replaceState({...history.state,firmFilters:{...firmState,slug}},'')
+   q('.firm-choices h2').textContent='기업 '+hits.length+'곳'
+   list.innerHTML=hits.map(k=>firmRow(k,k===(arg||ids[0]))).join('')||note('검색 결과가 없습니다.')
    attachLinks(list)
    const selected=list.querySelector('[aria-current]')
    if(selected)scrollIn(list,selected)
    else list.scrollTop=0
   }
+  if(country)country.onchange=run
+  if(exchange)exchange.onchange=run
   search.oninput=run;run()
  }else if(which==='scenes')q('#scene-select').onchange=e=>renderRoute(placeHref(e.target.value))
  else if(which==='world')q('#trade-year').onchange=e=>renderRoute('world/'+e.target.dataset.topic+'/'+e.target.value)
@@ -259,9 +279,9 @@ function search(){
   const word=norm(field.value)
   const matches=ids.filter(k=>stable(k)&&(!word?groups.includes(k):norm([name(k),...recipes(k)].join(' ')).includes(word)))
   const keys=allKeys.filter(k=>norm([products[k][0],k,products[k][1],highlight[k]||''].join(' ')).includes(word))
-  const firms=word?allFirms.filter(k=>norm(directory[k].join(' ')).includes(word)):[]
+  const firms=word?findCompanies(allFirms,field.value):[]
   const outside=word?allKeys.filter(k=>k!==slug&&products[k][2].some(([,n,m])=>norm([n,...m].join(' ')).includes(word))):[]
-  out.innerHTML=(matches.length?note(title)+matches.map(partRow).join(''):'')+(firms.length?note('기업')+firms.map(k=>linkTo('firms/'+k,directory[k][0])).join(''):'')+note('제품과 공정 '+unique([...keys,...outside]).length+'종')+productList(unique([...keys,...outside]))
+  out.innerHTML=(matches.length?note(title)+matches.map(partRow).join(''):'')+(firms.length?note('기업')+firms.map(k=>firmRow(k)).join(''):'')+note('제품과 공정 '+unique([...keys,...outside]).length+'종')+productList(unique([...keys,...outside]))
   attachLinks(out)
  }
  field.oninput=update;update();field.focus()
@@ -271,6 +291,7 @@ function search(){
 function render(route,back){
  const [id,arg='',more='']=route.split('/')
  const next=Object.hasOwn(titleOf,id)?id:'products'
+ const viaSearch=dialog.open
  const prev=screen,hadTree=treeView.contains(document.activeElement)
  const keyboard=document.activeElement?.matches(':focus-visible')
  if(dialog.open){opener=null;dialog.close()}
@@ -298,6 +319,11 @@ function render(route,back){
   const from=history.state?.from
   const backLink=next==='firms'&&typeof from==='string'&&from.startsWith('#sage/')&&from.includes('/supply/')?`<a class="kit-label pill" href="${esc(from)}">${ic('arrow-left')}공급망</a>`:`<a class="kit-label pill" data-go="${activeProduct()}">${ic('cube')}제품 구조</a>`
   panel.innerHTML=`<div class="line subhead"><h1 tabindex="-1" class="kit-title">${titleOf[next]}</h1>${backLink}</div><div class="page-layout ${next}">${otherPage(next,arg,more)}</div>`
+  if(next==='firms'){
+   const saved=history.state?.firmFilters
+   if(back&&saved?.slug===slug)firmState=saved
+   else if(back||prev!==next||viaSearch)firmState={query:'',country:'',exchange:''}
+  }
   setupPage(next,arg)
   q('.subhead h1').focus({preventScroll:true})
   if(prev===next&&innerWidth<800&&['firms','scenes','world'].includes(next))q('.page-layout section:last-child').scrollIntoView({block:'start'})
@@ -390,7 +416,13 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&screen==='products'&&focused){e.preventDefault();act('overview')}
  if(e.key==='/'){e.preventDefault();search()}
 },{signal})
-window.addEventListener('resize',()=>{if(screen==='products')reveal()},{signal})
+window.addEventListener('resize',()=>{
+ if(screen==='products')reveal()
+ if(screen==='firms'){
+  const list=q('.firm-list')
+  if(list)scrollIn(list,list.querySelector('[aria-current]'))
+ }
+},{signal})
 return {slug,render,dispose(){life.abort();drawingView.dispose();supply.dispose()}}
 
 }

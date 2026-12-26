@@ -129,3 +129,37 @@
  .desk .stagehead h2{font-size:var(--fs-caption)}
  .desk #model.process-diagram button{font-size:var(--fs-caption)}
 }
+.desk .firm-label{display:block;min-width:0;flex:1;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.desk .firm-label .kit-caption{display:block;color:var(--ink-2);font-weight:var(--weight-medium);margin-top:var(--space-1)}
+.desk .firm-label+.kit-icon,.desk .supplier-name .kit-icon{flex:none}
+.desk .firm-detail h2,.desk .company .kit-label,.desk .supplier-name>span:nth-child(2){overflow-wrap:anywhere;word-break:keep-all}
+.desk .company .kit-label{min-width:0}
+.desk .supplier-name>span:nth-child(2){min-width:0}
+.desk .supply-filters:has(#supplyFirm option:checked:not([value=""])) .scope-field:first-child{flex:1}
+.desk .market-filters{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
+.desk .market-filters select{min-width:0;min-height:var(--touch-target);width:100%;text-overflow:ellipsis;padding-inline:var(--space-3)}
+.desk .market-facts{display:grid;gap:var(--space-2);padding-block:var(--space-2);overflow-wrap:anywhere;word-break:keep-all}
+.desk .market-facts>div{display:grid;grid-template-columns:5.7em minmax(0,1fr);align-items:start;gap:var(--space-2)}
+.desk .market-facts>div>.kit-caption{padding-top:var(--space-3)}
+.desk .market-facts .kit-caption{color:var(--ink-2)}
+.desk .market-facts p{margin:0;text-wrap:balance}
+.desk .market-evidence,.desk .market-facts>div>span:last-child,.desk .stock-list>span{
+ display:flex;align-items:center;gap:var(--space-3);min-height:var(--touch-target);padding-block:var(--space-1)
+}
+.desk .market-evidence .kit-icon{flex:none;width:16px;height:16px;color:var(--ink-2);margin-left:auto}
+.desk .market-evidence:hover,.desk .market-evidence:hover .kit-icon{color:var(--live-ink)}
+.desk .market-evidence small{display:block}
+.desk .ticker-symbol{font-variant-numeric:tabular-nums;font-weight:var(--weight-semibold);letter-spacing:normal;flex:none}
+.desk .stock-list{min-width:0}
+@media(max-width:520px){
+ .desk .market-facts>div{grid-template-columns:4.6em minmax(0,1fr)}
+ .desk .market-evidence{flex-wrap:wrap;gap:var(--space-1) var(--space-2)}
+ .desk .market-evidence span:nth-child(2){flex:1;min-width:4em}
+ .desk .market-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .desk .market-filters select{font-size:var(--fs-caption);padding-inline:var(--space-2)}
+}
+/* Leave space for the city name when several exchanges share a prefix. */
+.desk .firm-choices{container-type:inline-size}
+@container (max-width:370px){
+ .desk .market-filters{grid-template-columns:minmax(0,1fr);gap:0}
+}

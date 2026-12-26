@@ -173,7 +173,7 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
 if (window.useSage) {
  // Only the scene catalogue above is shared. The old view keeps its own event loop.
- import('./sage/desk/app.js?v=marks2').then(m=>m.start({views,places})).catch(error=>{
+ import('./sage/desk/app.js?v=names1').then(m=>m.start({views,places})).catch(error=>{
    console.error(error)
    document.documentElement.classList.remove('sage-start')
    document.body.textContent='제품 화면을 불러올 수 없습니다. '

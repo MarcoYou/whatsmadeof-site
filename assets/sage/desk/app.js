@@ -2,7 +2,7 @@
 import shell from "./shell.js"
 import index from "../supply/index.js"
 import {rocketProjection} from "./drawing.js"
-import {mount} from "./mount.js?v=marks2"
+import {mount} from "./mount.js?v=names1"
 const aliases={starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 const memory={die:'L4',base:'L3',tsv:'L3-1',bump:'L3-0'}
 const artRoot=new URL('.',import.meta.url)
@@ -78,13 +78,14 @@ async function openRoute(back=true){
 }
 export async function start(context){
  const oldStyles=[...document.querySelectorAll('style,link[rel=stylesheet]')]
- const [geo,brands,kinds,trade]=await Promise.all([
+ const [geo,brands,kinds,names,markets,trade]=await Promise.all([
   request('globe.svg').then(r=>r.text()),readJSON('brands/index.json').catch(()=>({})),
-  readJSON('brands/kinds.json').catch(()=>({})),
+  readJSON('brands/kinds.json').catch(()=>({})),readJSON('company-names.ko.json').catch(()=>({})),
+  readJSON('company-markets.json').catch(()=>null),
   request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
-  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=marks2':n+'.css'))
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=names1':n+'.css'))
  ])
- assets={...context,geo,brands,kinds,trade}
+ assets={...context,geo,brands,kinds,names,markets,trade}
  oldStyles.forEach(n=>n.remove())
  if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
  document.body.className='kit-app'

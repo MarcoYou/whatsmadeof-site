@@ -1,10 +1,11 @@
-export function supplyPage({q,qa,ic,esc,unique,edges,firms,companies,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView,slug,logo,stage,label,publicTitle}){
+export function supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView,slug,logo,stage,label,publicTitle}){
 
 // Scope, company and sort travel with the view, including browser history.
 const views=[['map','지도','globe'],['cards','카드','grid'],['table','표','table']]
 let supply={part:'root',view:'cards',firm:'',sort:'',p:1}
-const companyName=id=>companies[id].name
 const friendlyName=id=>esc(companyName(id))
+ .replace('에스케이아이이테크놀로지','에스케이<wbr>아이이테크놀로지')
+ .replace('SK아이이테크놀로지','SK아이이<wbr>테크놀로지')
  .replace('한국타이어앤테크놀로지','한국타이어<wbr>앤테크놀로지')
  .replace('SIMPAC인더스트리','SIMPAC<wbr>인더스트리')
  .replace('LG에너지솔루션','LG에너지<wbr>솔루션')
@@ -65,7 +66,7 @@ function supplyHead(all,n,count,total){
   <div class="supply-totals" role="status"><span class="kit-label">관련 기업 <b>${n}</b>곳</span><span class="kit-label">근거 <b>${count}</b>건</span></div>${pager}
  </div>`
 }
-const companyTitle=(id,cls='kit-label')=>`<a class="supplier-name ${cls}" href="#firms/${esc(id)}" data-go="firms/${esc(id)}" aria-label="${esc(companyName(id))} 기업 탐색">${logo(id)}<span>${friendlyName(id)}</span>${ic('chevron-right')}</a>`
+const companyTitle=(id,cls='kit-label')=>`<a class="supplier-name ${cls}" href="#firms/${esc(id)}" data-go="firms/${esc(id)}" title="${esc(companyLabel(id))}" aria-label="${esc(companyLabel(id))} 기업 탐색">${logo(id)}<span>${friendlyName(id)}</span>${ic('chevron-right')}</a>`
 const evidenceKind=e=>`<span class="kind kit-caption">${ic('file')}${esc(e.kind)}</span>`
 function evidenceList(rows){
  return rows.map(e=>`<div class="source-item">${partAnchor(e.key,esc(name(e.key))+ic('chevron-right'),'kit-label source-part')}${evidenceKind(e)}<p class="kit-label">${esc(e.role)}</p><p class="kit-caption">${esc(e.note)}</p>${original(e)}</div>`).join('')
@@ -84,7 +85,7 @@ function mapPanel(grouped){
  const k=supply.part
  const statistic=slug==='automotive-tesla-model-y'&&k==='L3-5'?'tire':/^(automotive-pack|battery-)/.test(slug)?'battery':slug.startsWith('semiconductor-hbm')?'memory':''
  return `<div class="page-layout supply">${block(name(k),globe+routeInfo+(k==='root'?linkTo('products/all','전체 구조 보기','cube'):openPart(k))+(statistic?linkTo('world/'+statistic,'품목별 교역 통계','globe'):'') ,'geo-card')}
- ${block('관련 기업 '+grouped.length+'곳',grouped.map(([id,rows])=>`<details class="map-company" data-company="${esc(id)}"><summary class="kit-label">${logo(id)}<span>${friendlyName(id)}</span><span class="kit-caption">근거 ${rows.length}건</span>${ic('chevron-down')}</summary>${companyTitle(id)}${evidenceList(rows)}</details>`).join(''),'geo-firms')}</div>`
+ ${block('관련 기업 '+grouped.length+'곳',grouped.map(([id,rows])=>`<details class="map-company" data-company="${esc(id)}"><summary class="kit-label" title="${esc(companyLabel(id))}">${logo(id)}<span>${friendlyName(id)}</span><span class="kit-caption">근거 ${rows.length}건</span>${ic('chevron-down')}</summary>${companyTitle(id)}${evidenceList(rows)}</details>`).join(''),'geo-firms')}</div>`
 }
 // Hidden header cells no longer take part in the native table layout.
 const compactSheet=matchMedia('(max-width:720px)'),tabletSheet=matchMedia('(max-width:979px)')
