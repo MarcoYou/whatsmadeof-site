@@ -27,7 +27,7 @@ async function test(browser){
  await ready('assembled')
  await page.evaluate(()=>document.fonts.ready)
  assert.equal(await q('#model').getAttribute('data-drag'),'fixed')
- assert.equal(await q('.detail h2').innerText(),'제품 정보')
+ assert.equal(await q('.detail h2').innerText(),'완제품 정보')
  assert.equal(await page.locator('#tree [aria-pressed=true]').count(),0)
  for(const state of ['assembled','partial','exploded']){
   if(state!=='assembled')await click('#sgSplit')
@@ -73,7 +73,7 @@ async function test(browser){
   await q('#model[data-view=part][data-focus="'+key+'"]').waitFor()
   assert.equal(await q(el).getAttribute('aria-pressed'),'true')
   assert.equal(await q('#part').textContent(),nodes[key].name)
-  assert.equal(await q('.detail h2').innerText(),'부품 정보')
+  assert.equal(await q('.detail h2').innerText(),nodes[key].parts.length?'부품 정보':'소재 정보')
   await click('[data-action=overview]')
   await ready('exploded')
   assert.equal(await page.locator('#tree [aria-pressed=true]').count(),0)

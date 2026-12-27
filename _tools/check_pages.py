@@ -9,7 +9,7 @@ assert not (base/'.nojekyll').exists()
 for p in sorted(files):
     name=p.relative_to(base).as_posix()
     assert not p.is_symlink() and not name.startswith('.'),name
-    assert p.suffix in {'.js','.css','.html','.svg','.json','.webp','.jpg','.png','.txt','.woff2','.ico','.mjs','.wasm','.md','.glb','.gif','.xml','.webmanifest'} or name=='assets/sage/desk/companies.sqlite',name
+    assert p.suffix in {'.js','.css','.html','.svg','.json','.webp','.jpg','.png','.txt','.woff2','.ico','.mjs','.wasm','.md','.glb','.gif','.xml','.webmanifest'} or name in {'assets/sage/desk/companies.sqlite','assets/sage/desk/hierarchy.sqlite'},name
     body=p.read_bytes()
     if p.suffix=='.html':
         if p.parent!=base:
@@ -97,6 +97,7 @@ if base == Path(__file__).resolve().parents[1]:
 subprocess.run(['node', str(Path(__file__).with_name('check_industry.mjs')),str(base)],check=True)
 subprocess.run([sys.executable, str(Path(__file__).with_name('check_supply.py')),str(base)],check=True)
 subprocess.run([sys.executable, str(Path(__file__).with_name('check_sage.py')), str(base)], check=True)
+subprocess.run([sys.executable, str(Path(__file__).with_name('hierarchy')/'build.py'), str(base), '--check'], check=True)
 subprocess.run(['node', str(Path(__file__).with_name('check_structures.mjs')), str(base)], check=True)
 subprocess.run(['node', str(Path(__file__).with_name('check_memory_art.mjs')), str(base)], check=True)
 subprocess.run(['node', str(Path(__file__).with_name('check_solids.mjs')), str(base)], check=True)

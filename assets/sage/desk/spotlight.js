@@ -65,5 +65,5 @@ export function spotlight({data,products,markets,companyName,logo,href,esc,ic,th
     <p class="kit-caption">카드의 종목명이나 표의 화살표를 누르면 관련 부품과 연결 근거를 확인할 수 있어요. 예시나 공시 제품군만으로 실제 공급 여부나 주가가 오른 이유를 알 수는 없어요.</p>
    </details>
   </div>`
- return {results,summary,item,empty:'조건에 맞는 관련 종목이 없어요.'}
+ return {results,summary,item,empty:'관련 종목이 5거래일 동안 10% 이상 오른 완제품이 없어요.'}
 }

@@ -1,0 +1,54 @@
+automotive-tesla-model-y	root	automotive-platform	root	system	모델 Y의 앞뒤 구동계 중 뒷바퀴로 힘이 전달되는 경로를 후륜 구동 플랫폼의 일반 구조로 살펴봅니다.
+automotive-tesla-model-y	L0	automotive-pack	root	example	모델 Y는 원통형 셀 사이에 냉각관을 두며, 비교할 팩은 모듈 아래에 수랭판을 둡니다.
+automotive-tesla-model-y	L0-0	automotive-pack	L0	example	바닥판이 셀을 받치는 방식을 하부 케이스와 수랭판을 겹친 다른 팩에서 살펴봅니다.
+automotive-tesla-model-y	L0-1	battery-ncm-pouch	L3	example	모델 Y의 셀은 원통형이며, 니켈·코발트·망간을 쓰는 양극만 파우치 셀의 단면으로 비교합니다.
+automotive-tesla-model-y	L1	automotive-motor	root	detail	후륜 구동 장치에서 모터만 따로 열어 고정자 안쪽에 놓인 영구자석 회전자를 봅니다.
+automotive-tesla-model-y	L1-1	automotive-motor	L0	detail	후륜 모터의 고정자에서 철심과 그 둘레에 감긴 구리 권선을 나눠 봅니다.
+automotive-tesla-model-y	L1-2	automotive-motor	L1	detail	후륜 모터의 회전자에서 영구자석을 지지하는 철심과 회전력을 전달하는 축을 봅니다.
+automotive-tesla-model-s	root	automotive-platform	root	system	앞뒤 모터를 쓰는 모델 S의 구동계 중 배터리에서 후륜으로 이어지는 부분을 일반 구조로 봅니다.
+automotive-tesla-model-s	L0	automotive-pack	root	detail	차량 바닥의 고전압 팩에서 셀 모듈과 관리 회로를 배치하는 일반적인 구조를 살펴봅니다.
+automotive-tesla-model-s	L0-0	automotive-pack	L0	example	하부 케이스 위에 수랭판을 얹어 배터리를 받치는 다른 팩의 바닥 구조를 봅니다.
+automotive-tesla-model-s	L0-1	automotive-pack	L1	example	셀을 모듈로 묶고 관리 회로에서 전압과 온도를 확인하는 구성을 예로 봅니다.
+automotive-tesla-model-s	L0-2	automotive-pack	L0-1	example	열을 옮기는 냉각수의 경로를 다른 팩의 수랭판 내부 유로로 살펴봅니다.
+automotive-tesla-model-s	L1	automotive-motor	root	detail	후륜 구동 장치에서 감속기에 회전력을 보내는 영구자석 모터의 내부를 살펴봅니다.
+automotive-tesla-model-s	L1-1	automotive-motor	L0	detail	후륜 모터에서 자기장을 만드는 고정자의 철심과 권선을 나눠 봅니다.
+automotive-tesla-model-s	L1-2	automotive-motor	L1	detail	후륜 모터 회전자의 철심과 영구자석, 출력축이 어떻게 연결되는지 살펴봅니다.
+automotive-tesla-model-s	L2	automotive-motor	root	detail	모델 S 도면에서 앞바퀴를 구동하는 영구자석 동기 모터의 구조를 살펴봅니다.
+automotive-tesla-model-s	L2-0	automotive-motor	L1	detail	전륜 모터의 회전자에서 영구자석과 철심이 축을 중심으로 놓이는 모습을 봅니다.
+automotive-tesla-model-s	L2-1	automotive-motor	root	detail	전륜 구동 장치 본체 안에서 감속 기어에 힘을 전달하는 모터 부분을 살펴봅니다.
+automotive-platform	L0-2	automotive-motor	root	example	차축에 회전력을 보내는 구동 모터 중 회전자에 영구자석을 넣은 방식을 예로 봅니다.
+automotive-platform	L1-0	automotive-pack	root	detail	차체 아래에 고정한 팩을 열어 셀 모듈과 냉각판, 배터리 관리 회로를 봅니다.
+automotive-pack	L1-0	battery-ncm-pouch	root	example	셀 모듈을 이루는 전지의 한 예로 니켈·코발트·망간 계열 양극을 넣은 파우치 셀을 봅니다.
+automotive-pack	L1-0	battery-lfp-pouch	root	example	셀 모듈에 쓸 수 있는 전지의 한 예로 인산철리튬 양극을 넣은 파우치 셀을 봅니다.
+battery-process	L0	battery-coater	root	stage	금속박을 풀어 전극 재료를 고르게 바르고 건조로에 통과시키는 장비입니다.
+battery-process	L1	battery-stacker	root	stage	절단한 양극과 음극을 정렬하고 그 사이에 분리막을 넣는 적층기입니다.
+battery-process	L2	battery-ncm-pouch	root	stage	주액과 밀봉을 마친 구조의 한 예로 NCM 파우치 셀의 전해액과 실링 테두리를 봅니다.
+battery-process	L2	battery-lfp-pouch	root	stage	인산철리튬 양극을 쓴 셀에서 전해액이 스며드는 자리와 파우치를 밀봉하는 부분을 봅니다.
+battery-process	L3	battery-formation	root	stage	조립한 셀의 탭에 단자를 연결해 처음으로 충방전하고 전압을 측정하는 장비입니다.
+battery-process	L4	automotive-pack	root	stage	전기차용 팩 조립 단계에서 셀 모듈에 냉각판과 관리 회로를 결합하는 구조를 봅니다.
+battery-process	L4	battery-lfp-ess	L2-2	stage	저장 설비용 팩 조립의 다른 예로, 각형 LFP 셀을 직렬로 연결한 팩을 봅니다.
+battery-coater	L1-0	battery-ncm-pouch	L1	example	금속 집전체 중 구리박 양면에 흑연을 바른 음극을 NCM 파우치 셀에서 살펴봅니다.
+battery-coater	L1-0	battery-lfp-pouch	L3	example	금속 집전체 중 알루미늄박 양면에 인산철리튬을 바른 양극을 파우치 셀에서 살펴봅니다.
+battery-stacker	L1-0	battery-ncm-pouch	L5	example	적층기가 쌓는 전극과 분리막의 반복 순서를 NCM 파우치 셀 단면에서 봅니다.
+battery-stacker	L1-0	battery-lfp-pouch	L5	example	양극과 음극 사이에 분리막을 넣어 쌓은 모습을 LFP 파우치 셀 단면에서 봅니다.
+battery-formation	L0-1	battery-ncm-pouch	root	example	트레이에 올려 처음 충방전하는 전지의 한 예로 NCM 파우치 셀의 내부를 봅니다.
+battery-formation	L0-1	battery-lfp-pouch	root	example	활성화 대상 중 인산철리튬을 양극에 쓰는 파우치 셀의 내부를 봅니다.
+battery-lfp-ess	L2-2	battery-lfp-pouch	L3	example	이 팩은 각형 셀을 쓰며, 인산철리튬 양극의 코팅과 집전체만 파우치 셀의 단면으로 비교합니다.
+display-oled-tandem	L3-2	display-oled	L2	detail	발광부를 습기와 산소로부터 보호하는 박막 봉지를 무기 차단막과 유기 완충층으로 나눠 봅니다.
+display-qd-oled	L1-3	display-oled	L2	detail	청색 광원을 덮는 박막 봉지에서 무기막 사이에 유기막을 넣어 표면을 고르게 하는 구조를 봅니다.
+electronics-phone	L1-0	electronics-processor	root	detail	메인보드에 장착하는 모바일 프로세서에서 연산과 그래픽, 카메라 신호를 처리하는 회로를 봅니다.
+electronics-phone	L1-1	electronics-camera	root	detail	카메라 모듈 안에서 초점을 맞추는 렌즈와 빛을 전기 신호로 바꾸는 센서를 봅니다.
+electronics-phone	L1-2	battery-ncm-pouch	root	example	스마트폰의 실제 양극 조성은 모델마다 달라, 전극과 파우치의 배치만 NCM 셀을 예로 살펴봅니다.
+electronics-phone	L2-0	display-oled	root	example	스마트폰용 OLED 중 유연한 기판에 빨강·초록·파랑 발광 유닛을 만든 구조를 예로 봅니다.
+electronics-processor	L0-0	ai-substrate	L0	example	솔더볼을 패드에 붙이는 구조만 서버용 기판으로 비교하며, 볼의 크기와 간격은 제품마다 다릅니다.
+electronics-processor	L0-1	ai-substrate	L4	example	칩의 신호선을 기판 안에서 넓게 펼치는 원리만 서버용 패키지 기판의 배선 예로 살펴봅니다.
+electronics-processor	L1-0	ai-gaa	root	example	로직 회로를 이루는 트랜지스터의 한 예로 게이트가 얇은 반도체 통로를 감싸는 구조를 봅니다.
+space-sat	L0-3	space-wheel	root	detail	위성의 방향을 조절하는 반작용 휠에서 모터의 고정자 코일과 관성 휠을 살펴봅니다.
+space-sat	L1-0	space-wing	root	detail	발사 때 접어 둔 태양전지 날개의 전개 힌지와 전기를 모으는 집전 띠를 봅니다.
+space-sat	L1-2	space-scope	root	detail	지구 관측 카메라 안에서 렌즈가 빛을 모으고 영상 센서가 그 빛을 받는 위치를 봅니다.
+space-starship	L6-2	space-starlink	root	example	화물칸에 그린 스타링크와 세대가 다른 2020년 초기형 위성의 내부를 비교합니다.
+space-starlink	L1-2	space-wheel	root	detail	위성이 향하는 방향을 바꾸기 위해 모터로 관성 휠의 회전 속도를 조절하는 구조를 봅니다.
+space-starlink	L4	space-wing	root	detail	궤도에서 펼치는 태양전지판을 전개 구조와 전기를 만드는 면으로 나눠 봅니다.
+space-starlink	L4-0	space-wing	L0	example	스타링크의 본체 쪽 힌지와 달리 두 패널 사이에 힌지를 둔 예로 접히는 원리를 봅니다.
+space-starlink	L4-1	space-wing	L0	example	태양전지판을 펼친 상태로 지지하는 구조를 두 패널을 연결한 날개에서 살펴봅니다.
+space-starlink	L4-2	space-wing	L1	example	스타링크의 셀 재질은 특정하지 않고, 실리콘 셀의 전류를 집전 띠로 모으는 예를 봅니다.

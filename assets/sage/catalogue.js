@@ -8,7 +8,8 @@ const sageCatalogue=(()=>{
     'semiconductor-npu-card','ai-nand','ai-socket','ai-pcb'
   ])
   const revised=new Set(['automotive-tesla-model-y','automotive-tesla-model-s','lng-invar','lng-sus304l','ai-dgx-spark','ai-bonder','ai-switchgear','ai-ccl','ai-cdu','ai-bbu','ai-enterprise-ssd','ai-server','ai-storage','ai-switch','ai-psu','renewable-inverter','automotive-pack','port-container'])
-  const artVersion=slug=>revised.has(slug)?'layers3':memoryArt.has(slug)?'chips1':'native1'
+  const vessels=new Set(['lng-carrier','lng-membrane','port-ship'])
+  const artVersion=slug=>vessels.has(slug)?'ships1':revised.has(slug)?'layers3':memoryArt.has(slug)?'chips1':'native1'
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
   const group=id=>id.split('-')[0]
   const includes=(id,key)=>key===id||group(key)===id

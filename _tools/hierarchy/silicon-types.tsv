@@ -1,0 +1,78 @@
+ai-dgx-spark	finished	-	프로세서와 메모리, 저장장치와 냉각부를 갖춰 책상 위에서 AI 모델을 실행하는 컴퓨터입니다.
+semiconductor-hbm4	component	-	D램 다이 12장과 베이스 다이를 쌓아 가속기 패키지 안에 넣는 메모리 부품입니다.
+semiconductor-cowos	component	-	GPU 다이와 HBM을 한 기판에 묶어 가속기 보드에 올리는 반도체 패키지입니다.
+ai-rack	system	-	컴퓨트 트레이와 스위치 트레이가 전원과 냉각수를 함께 쓰며 연산을 분담하는 시스템입니다.
+ai-fiber	component	-	광섬유 리본과 보강재를 외피로 감싸 데이터센터 건물 사이를 잇는 통신 케이블입니다.
+ai-substrate	component	-	칩과 메인보드의 서로 다른 단자 간격을 이어 주도록 배선을 가공한 패키지 기판입니다.
+ai-socket	component	equipment	검사 보드에 끼우는 접속 부품이자 칩을 눌러 접촉시키고 식히는 검사 지그입니다.
+ai-superchip	module	-	CPU와 GPU를 전용 회선으로 묶어 한 보드 단위로 장착하는 연산 모듈입니다.
+semiconductor-ddr5-rdimm	module	-	D램과 명령 중계 칩, 전원 관리 칩을 한 기판에 실어 서버 슬롯에 꽂는 메모리 모듈입니다.
+ai-euv	equipment	-	극자외선으로 마스크의 회로 무늬를 웨이퍼 위 감광막에 옮기는 생산 장비입니다.
+ai-baseboard	module	-	가속기 모듈 여러 개와 스위치를 한 기판에서 연결해 서버에 장착하는 보드입니다.
+ai-switch-tray	module	-	랙 안의 GPU 사이로 데이터를 전달하는 스위치 회로와 냉각판을 한 트레이에 담았습니다.
+ai-gpu	component	-	연산 블록과 캐시를 실리콘 한 조각에 만들고 패키지 안에 실장하는 다이입니다.
+semiconductor-hbm	component	-	D램 다이 8장과 베이스 다이를 쌓아 가속기 패키지 안에 넣는 메모리 부품입니다.
+ai-bonder	equipment	-	D램 다이를 정렬하고 열과 압력으로 붙여 HBM을 만드는 생산 장비입니다.
+semiconductor-nvme-ssd	module	-	낸드와 컨트롤러를 한 기판에 실어 컴퓨터의 M.2 단자에 꽂는 저장 모듈입니다.
+semiconductor-npu-card	module	-	연산 칩과 메모리, 전원부를 한데 묶어 서버에 꽂는 PCIe 확장 카드입니다.
+ai-storage	finished	-	여러 SSD와 제어 보드를 갖춰 네트워크로 데이터를 저장하고 읽는 서버입니다.
+ai-pcie	module	-	스위치 칩과 연결 단자를 한 기판에 모아 서버의 PCIe 연결을 분기하는 카드입니다.
+ai-interposer	component	-	재배선층에 작은 실리콘 다리를 묻어 패키지 안의 칩들을 잇는 배선 부품입니다.
+semiconductor-socamm	module	-	저전력 D램 패키지와 전원부를 한 기판에 실어 서버 보드에 나사로 고정하는 메모리 모듈입니다.
+ai-tower	facility	-	응축기를 거친 물의 일부를 증발시켜 냉각수 온도를 낮추는 냉각 설비입니다.
+ai-pcb	component	module	다층 배선판은 스위치의 부품이며 도면에는 스위치 칩과 전원부까지 실장한 보드 모듈도 담겼습니다.
+ai-foil	material	-	수지에 붙인 뒤 회로 모양으로 가공하는 얇은 구리 원재료입니다.
+ai-cpo	component	-	스위치 다이와 광 엔진을 한 기판에 실어 보드에 올리는 광통신 패키지입니다.
+ai-chiller	facility	-	압축기와 열교환기를 가동해 데이터센터에 냉수를 공급하는 냉동 설비입니다.
+ai-optics	module	-	송신 광원과 수신부, 신호 처리기를 한 몸체에 넣어 장비 포트에 꽂는 광통신 모듈입니다.
+ai-dac	component	-	가까운 두 장비의 포트를 구리 신호선으로 직접 잇는 케이블입니다.
+ai-bump	component	-	구리 기둥과 땜납을 쌓아 칩과 아래쪽 배선판의 단자를 잇는 미세 접점입니다.
+ai-enterprise-ssd	module	-	낸드와 제어 기판, 정전 보호 회로를 한 케이스에 넣어 서버에서 교체하는 저장 모듈입니다.
+ai-gaa	component	-	반도체 회로 안에서 게이트로 전류 흐름을 조절하는 개별 소자입니다.
+ai-cdu	facility	-	열교환기와 펌프로 서버 냉각수를 순환시키고 건물 냉각수로 열을 넘기는 설비입니다.
+ai-switch-asic	component	-	스위치 보드에서 패킷을 읽고 출력 포트를 고르는 집적회로입니다.
+ai-vrm	module	-	제어기와 여러 전력단, 인덕터를 묶어 칩에 필요한 전압으로 낮추는 모듈입니다.
+ai-switchgear	facility	-	건물에 들어오는 고압 전력을 분배하고 사고 구간을 차단하는 전기 설비입니다.
+ai-busway	facility	-	전기실부터 서버실까지 도체와 분기함을 설치해 대전류를 공급하는 배전 설비입니다.
+ai-switch	finished	-	포트와 스위치 칩, 전원과 냉각부를 갖춰 서버 사이의 패킷을 전달하는 네트워크 장치입니다.
+ai-manifold	module	-	공급관과 회수관에 분기구와 커플링을 묶어 랙의 여러 트레이에 물을 나눕니다.
+ai-pdu	module	-	랙에 장착해 여러 서버에 전력을 나누고 사용량을 재는 배전 모듈입니다.
+ai-bbu	module	system	랙에 장착하는 백업 전원 모듈이며 선반 안에서는 여러 배터리 모듈과 관리 회로가 하나의 전원 시스템을 이룹니다.
+ai-shelf	module	-	여러 전원공급장치의 출력을 모아 랙으로 보내는 선반형 모듈입니다.
+ai-harness	component	-	차폐 케이블과 커넥터를 한데 묶어 랙 뒤쪽에서 트레이 사이 신호를 전달하는 배선 부품입니다.
+ai-server	finished	-	호스트 보드와 가속기, 저장장치와 전원을 한 섀시에 갖추고 독립적으로 연산하는 서버입니다.
+ai-laser	component	-	광송신부에 넣어 전류를 빛으로 바꾸는 반도체 다이입니다.
+semiconductor-cleanroom	facility	-	천장 필터와 바닥 공기 회수로 입자 농도를 관리하는 반도체 생산 공간입니다.
+ai-genset	facility	system	건물의 비상 전력 설비로 쓰이며 엔진과 발전기, 냉각부가 함께 작동하는 발전 시스템입니다.
+ai-abf	material	-	패키지 기판을 쌓을 때 구리 배선 사이를 절연하는 수지 필름입니다.
+ai-motherboard	module	-	CPU 소켓과 메모리 슬롯, 관리 회로를 한 기판에 모아 서버에 장착하는 보드입니다.
+ai-psu	module	-	서버 섀시나 전원 선반에 넣어 교류를 직류로 바꾸는 전원 모듈입니다.
+ai-cold-plate	component	-	칩에 밀착해 내부 물길로 열을 넘기는 수랭 회로의 냉각 부품입니다.
+ai-tray	module	-	연산 모듈과 네트워크 카드, 냉각판을 함께 싣고 랙에서 한 단씩 꺼내는 모듈입니다.
+ai-nic	module	-	패킷 처리기와 메모리, 외부 포트를 한 기판에 실은 서버용 확장 카드입니다.
+ai-wafer	material	-	단결정 실리콘을 잘라 연마한 원판으로 반도체 회로를 만드는 바탕 재료입니다.
+ai-silicon-capacitor	component	-	인터포저 밑에서 칩에 순간 전류를 공급하는 수동 소자입니다.
+ai-photonics	component	-	빛을 전달하고 바꾸는 광학 회로를 실리콘 위에 만든 칩입니다.
+ai-tim	material	-	발열체와 냉각판 사이의 작은 틈을 채워 열을 전달하는 복합 소재입니다.
+ai-pump	module	-	모터와 임펠러를 결합해 냉각 회로 안에서 물을 순환시키는 펌프 모듈입니다.
+ai-ald	equipment	-	웨이퍼 표면에 기체를 번갈아 공급해 얇은 막을 쌓는 생산 장비입니다.
+ai-dicing	equipment	-	가공을 마친 웨이퍼를 절단 휠로 낱개 칩으로 나누는 생산 장비입니다.
+semiconductor-foup	component	-	웨이퍼 여러 장을 일정한 간격으로 고정해 이송 장치에 거는 운반 용기입니다.
+ai-probe	component	equipment	검사기에 연결하는 교체형 카드이자 탐침으로 웨이퍼 위 칩에 직접 접촉하는 검사 도구입니다.
+semiconductor-glass-substrate	component	-	유리 코어를 관통하는 전극과 위아래 배선층을 가공해 칩을 연결하는 패키지 기판입니다.
+ai-ups	facility	system	정전에도 부하에 전력을 공급하는 설비로 축전부와 전력 변환부, 우회 회로가 하나의 전원 시스템을 이룹니다.
+ai-transfer	module	-	개폐부와 제어기를 묶어 배전 회로에서 상용 전원과 비상 전원을 바꾸는 모듈입니다.
+ai-ccl	material	-	수지를 입힌 유리 직물 양면에 동박을 붙여 배선 가공에 쓰는 기판 원판입니다.
+ai-nand	component	-	여러 낸드 다이를 쌓아 SSD 기판에 납땜하는 메모리 패키지입니다.
+ai-mlcc	component	-	세라믹과 전극을 번갈아 쌓아 보드나 패키지에서 전압을 안정시키는 수동 소자입니다.
+ai-inductor	component	-	전원 회로에서 자성체와 권선으로 전류의 급격한 변화를 줄이는 수동 소자입니다.
+ai-asic	component	-	특정 연산을 맡는 칩렛과 HBM을 묶어 보드에 올리는 가속기 패키지입니다.
+semiconductor-oht	equipment	-	공장 천장 레일을 따라 웨이퍼 용기를 옮기고 들어 올리는 이송 장비입니다.
+ai-fan	module	-	축류 팬과 방열판을 결합해 칩의 열을 공기로 배출하는 냉각 모듈입니다.
+ai-cpu	component	-	연산 칩렛과 입출력 다이를 한 기판에 묶어 서버 소켓에 넣는 프로세서입니다.
+ai-drmos	component	-	구동기와 전력 트랜지스터 두 개를 한 패키지에 넣은 전원 회로 부품입니다.
+ai-exchanger	module	-	여러 장의 판과 유체 포트를 조립해 두 회로 사이에서 열을 주고받는 모듈입니다.
+ai-underfill	material	-	칩 아래 미세 접점 사이를 메우고 굳혀 접합부를 보호하는 수지입니다.
+ai-etch	equipment	module	웨이퍼의 막을 깎는 공정 장비로 식각기 안에서는 진공과 플라스마를 유지하는 챔버 모듈입니다.
+ai-cmp	equipment	-	회전 패드와 연마액으로 웨이퍼 표면의 높이 차를 줄이는 생산 장비입니다.
+ai-resist	material	-	웨이퍼에 바른 뒤 빛에 따라 용해도가 달라져 회로 무늬가 남는 감광재입니다.

@@ -1,0 +1,13 @@
+ai-dgx-spark	L5-4	semiconductor-socamm	L7	example	DGX의 기판 실장형 LPDDR5X를 SOCAMM2의 내부 패키지 예시로 살펴봅니다.
+semiconductor-ddr5-rdimm	L2-0	semiconductor-ddr5-rdimm	L5	detail	같은 RDIMM 도면의 D램 패키지 내부입니다.
+semiconductor-ddr5-rdimm	L2-1	semiconductor-ddr5-rdimm	L5	detail	같은 RDIMM 도면의 D램 패키지 내부입니다.
+semiconductor-ddr5-rdimm	L6-0	semiconductor-ddr5-rdimm	L5	detail	같은 RDIMM 도면의 D램 패키지 내부입니다.
+semiconductor-ddr5-rdimm	L6-1	semiconductor-ddr5-rdimm	L5	detail	같은 RDIMM 도면의 D램 패키지 내부입니다.
+semiconductor-cowos	L4-0	semiconductor-hbm	L4	example	HBM3E 8단 예시에서 적층 메모리의 내부 구조를 살펴봅니다.
+semiconductor-cowos	L4-3	semiconductor-hbm	L4	example	HBM3E 8단 예시에서 적층 메모리의 내부 구조를 살펴봅니다.
+ai-enterprise-ssd	L1-2	ai-nand	L1	example	적층 낸드 패키지를 예로 들어 SSD 메모리의 내부를 봅니다.
+ai-enterprise-ssd	L2-3	ai-nand	L1	example	적층 낸드 패키지를 예로 들어 SSD 메모리의 내부를 봅니다.
+ai-enterprise-ssd	L4-0	ai-nand	L1	example	적층 낸드 패키지를 예로 들어 SSD 메모리의 내부를 봅니다.
+ai-enterprise-ssd	L5-1	ai-nand	L1	example	적층 낸드 패키지를 예로 들어 SSD 메모리의 내부를 봅니다.
+semiconductor-nvme-ssd	L2-0	ai-nand	L1	example	적층 낸드 패키지를 예로 들어 SSD 메모리의 내부를 봅니다.
+semiconductor-nvme-ssd	L2-1	ai-nand	L1	example	적층 낸드 패키지를 예로 들어 SSD 메모리의 내부를 봅니다.

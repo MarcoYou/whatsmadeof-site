@@ -1,0 +1,59 @@
+agro-combine	finished	-	곡물을 베고 탈곡과 선별까지 한 대로 마치는 수확 기계입니다.
+agro-pivot	facility	-	밭 중앙의 급수 지점에 긴 관과 이동 지지대를 설치해 작물에 물을 뿌리는 관개 설비입니다.
+agro-planter	finished	-	고랑을 내고 씨앗을 골라 뿌린 뒤 흙을 덮는 작업을 한 기계에서 마칩니다.
+agro-tractor	finished	-	운전자가 직접 조작해 주행하고 농기계를 끄는 농업용 차량입니다.
+electrolyzer-aem	module	-	음이온 교환막을 넣은 셀과 집전판을 한데 조여 수소를 만드는 스택입니다.
+electrolyzer-alkaline	module	-	전극과 격막을 반복해 쌓고 전해액 통로를 연결한 수전해 스택입니다.
+electrolyzer-pem	module	-	막전극접합체와 티타늄 판을 셀마다 쌓아 물을 분해하는 수전해 스택입니다.
+electrolyzer-solid-oxide	module	-	고온에서 수증기를 분해하는 세라믹 셀을 금속판으로 연결한 스택입니다.
+fuel-cell-alkaline	module	-	알칼리 전해질을 쓰는 셀 여러 장을 묶어 우주왕복선에 전기를 공급하는 스택입니다.
+fuel-cell-pem	module	-	수소차의 전원 계통에서 여러 셀을 분리판으로 연결해 전기를 만드는 스택입니다.
+fuel-cell-phosphoric-acid	system	facility	개질기와 셀 스택, 인버터, 냉각 장치가 함께 작동하며 현장에 설치해 전기와 열을 공급합니다.
+fuel-cell-solid-oxide	module	-	발전 장치 안에서 세라믹 전해질과 전극을 반복해 쌓아 전기를 만드는 스택입니다.
+hydro-dynamo	facility	-	발전소의 콘크리트 받침 위에 설치해 수차가 전달한 회전력으로 전기를 만듭니다.
+hydro-gate	facility	-	댐에 문짝과 권양기를 설치해 저수지에서 하류로 내보내는 물의 양을 조절합니다.
+hydro-pipe	facility	-	취수구와 수차 사이에 고정해 높은 수압을 견디며 물을 보내는 배관입니다.
+hydro-runner	module	-	안내깃과 러너, 주축이 한 조를 이뤄 수력 발전 장치에 회전력을 전달합니다.
+lng-carrier	finished	-	선체에 독립된 구형 화물탱크를 실어 액화천연가스를 운송하는 선박입니다.
+lng-invar	material	-	니켈을 약 36% 넣어 저온에서 수축을 줄인 합금으로 화물창 방벽용 띠판을 만듭니다.
+lng-membrane	finished	system	LNG를 나르는 선박으로, 도면은 선체와 단열 패널, 방벽이 맞물리는 Mark III 화물창을 보여 줍니다.
+lng-no96	system	-	선체 안에서 단열 상자와 두 겹의 인바 방벽이 함께 LNG의 누출과 열 유입을 막습니다.
+lng-regas	facility	-	터미널에 설치한 전열관에 해수를 흘려 액화천연가스를 기체로 바꾸는 설비입니다.
+lng-sus304l	material	-	화물창에서 LNG에 직접 닿는 주름판을 만드는 저탄소 스테인리스강 판재입니다.
+lng-terminaltank	facility	-	지상에 내조와 외조, 단열층을 설치해 하역한 LNG를 극저온으로 저장합니다.
+lng-unloader	facility	-	부두에 고정한 관절식 배관으로 선박과 육상 사이에서 LNG를 옮깁니다.
+marine-amp	module	-	해저 통신망에서 전원 보드와 펌프 레이저, 광섬유를 한 외함에 넣어 광신호를 증폭합니다.
+marine-prop	module	-	수중 로봇에 장착하는 모터와 프로펠러, 덕트가 한 조를 이뤄 추진력을 냅니다.
+marine-rov	finished	equipment	선박에서 원격으로 조종하는 수중 로봇으로 해저 통신선과 그 주변을 촬영해 점검합니다.
+marine-subsea	facility	-	해저에 깔아 광신호를 전송하고 중계기에 전력을 보내는 통신망의 선로입니다.
+medical-ct	finished	-	회전하는 X선관과 검출기로 신호를 수집해 단면 영상을 만드는 의료기기입니다.
+medical-mri	finished	-	자석과 고주파 코일을 함께 써서 몸속 신호를 영상으로 만드는 의료기기입니다.
+medical-probehead	module	-	초음파 진단기에 연결해 전기 신호와 음파를 서로 바꾸는 소자와 렌즈의 조립체입니다.
+medical-scan	finished	-	의료진이 탐촉자 신호로 만든 단면 영상을 실시간으로 확인하는 진단 기기입니다.
+port-agv	finished	-	항만에서 컨테이너를 싣고 안벽과 야드 사이를 스스로 달리는 운반 차량입니다.
+port-container	finished	-	화물을 담아 운송하며 같은 규격의 상자를 여러 층으로 쌓을 수 있는 운송 용기입니다.
+port-crane	facility	-	안벽에 설치해 선박과 부두 사이에서 컨테이너를 들어 옮기는 하역 설비입니다.
+port-propulsion	module	-	선박 추진 계통에서 천연가스나 액체 연료를 태워 축에 회전력을 전달하는 주기관입니다.
+port-ship	finished	-	화물창 안과 갑판 위에 컨테이너를 실어 운송하는 선박입니다.
+power-gas-engine	facility	system	고정식 발전 설비로, 같은 받침에 놓인 가스엔진과 발전기가 축으로 연결돼 함께 작동합니다.
+power-gas-turbine	facility	-	발전소에 설치해 압축과 연소를 거친 고온 가스로 터빈 날개를 돌리는 발전 설비입니다.
+power-genset-engine	module	-	비상발전기 세트에서 디젤 연료를 태워 발전기 축을 돌리는 엔진입니다.
+power-gis	facility	system	변전소에 설치한 모선과 차단기, 개폐기, 계측 장치가 한 계통으로 전력선을 연결하고 보호합니다.
+power-hrsg	facility	-	복합발전소의 배기 통로에 관 묶음과 드럼을 설치해 가스터빈의 폐열로 증기를 만듭니다.
+power-hvdc-cable	facility	-	해저에 매설해 해상 풍력발전소의 전기를 육지로 보내는 초고압 직류 송전 선로입니다.
+power-smr	module	system	발전소에 설치하는 원자로 모듈 하나에 노심과 증기발생기, 비상 냉각 계통을 통합했습니다.
+power-steam-turbine	facility	-	복합발전소에 설치해 고압부터 저압까지 증기를 팽창시키며 발전기 축을 돌립니다.
+power-transformer-large	facility	-	초고압 송전망의 변전소에 설치해 전압을 바꾸는 대형 변압기입니다.
+power-transformer-medium	facility	-	변전소에서 송전선의 전압을 공장과 데이터센터로 보내는 배전 전압으로 낮춥니다.
+power-transformer-pad	facility	-	건물 앞 콘크리트 받침에 설치해 배전선의 전압을 건물에서 쓸 수 있게 낮춥니다.
+power-transformer-small	facility	-	전봇대에 고정해 배전선의 전압을 사용처에 맞게 낮추는 변압기입니다.
+rail-bogie	module	-	차축과 모터, 현가장치를 한 틀에 모아 철도 차량을 받치고 추진력을 전달합니다.
+rail-converter	module	-	변환함 하나에 정류기와 인버터를 조립해 차량의 견인 모터에 맞는 전력을 공급합니다.
+rail-pantograph	module	-	차량 지붕에 장착한 링크와 접촉판이 함께 움직이며 전차선에서 전기를 받습니다.
+rail-train	finished	-	전차선에서 받은 전기로 모터를 돌려 승객을 수송하는 철도 차량입니다.
+renewable-hydrogen-storage	system	facility	수전해 장치와 압축기, 저장 용기, 연료전지를 현장에 함께 설치해 전력을 저장하고 공급합니다.
+renewable-inverter	module	-	태양광 발전 계통에서 전력 반도체와 출력 필터를 한 외함에 넣어 직류를 교류로 바꿉니다.
+renewable-perovskite	component	-	페로브스카이트 흡수층 하나로 빛을 전기로 바꾸는 개별 태양전지입니다.
+renewable-solar	module	-	실리콘 태양전지 여러 장을 리본으로 연결하고 유리와 봉지재로 보호한 발전 단위입니다.
+renewable-tandem	component	-	두 흡수층을 전기적으로 이어 서로 다른 파장대의 빛을 이용하는 하나의 태양전지입니다.
+renewable-turbine	facility	system	육상에 설치한 타워 위에서 로터와 기어박스, 발전기, 변환기가 함께 바람의 힘을 전기로 바꿉니다.

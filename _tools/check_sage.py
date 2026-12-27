@@ -48,6 +48,13 @@ for slug, path in drawings.items():
         assert drawn and drawn <= keys and (index or drawn == keys), (slug, drawn ^ keys)
         for key, i, *coords in frame:
             assert 0 <= i < len(model['shapes']) and len(coords) == 6 and all(map(math.isfinite, coords)), (slug, key)
+    if slug in {'lng-carrier', 'lng-membrane', 'port-ship'}:
+        assert model['sectionName'] == '화물창' and model['solidShell'] is True, slug
+        assert len(model['exterior']) == 1 and len(model['outerMesh']) == 1, slug
+        key, shape = model['exterior'][0][:2]
+        assert f'data-vessel="{slug}"' in model['shapes'][shape]
+        assert model['outerMesh'][0][0] == key
+        assert all(shape != row[1] for frame in model['frames'] for row in frame), slug
     if slug == 'automotive-tesla-model-s':
         # Closed panels can conceal other parts. Every leaf must still
         # provide a complete standalone diagram for direct navigation.

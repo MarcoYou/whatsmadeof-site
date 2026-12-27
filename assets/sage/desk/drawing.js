@@ -412,7 +412,7 @@ export function rocketDrawing(art){
  const exterior=frames[1].filter(([key])=>key==='ref')
  return {frames,shapes,defs:'',labels:art.frames.map(f=>f.labels),exterior}
 }
-export const productPreview=slug=>'assets/sage/supply/thumbs/'+slug+'.webp?v=whole1'
+export const productPreview=slug=>'assets/sage/supply/thumbs/'+slug+'.webp?v='+(sageCatalogue.artVersion(slug)==='ships1'?'ships1':'whole1')
 export function processDiagram(host,nodes,pick,initialPart){
  const keys=Object.keys(nodes).filter(k=>k!=='root')
  const source=k=>productPreview(k?nodes[k].links[0]:'battery-process')

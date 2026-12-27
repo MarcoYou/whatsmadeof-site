@@ -358,11 +358,16 @@ html:has(.desk dialog[open]){overflow:hidden}
 }
 /* The two home panels have independent density, sort order and paging. */
 .desk .home .page-card{gap:var(--space-3);min-width:0}
-.home-head,.home-tools,.home-switch,.home-pager,.row-label,.period{display:flex;align-items:center}
+.home-head,.home-tools,.home-pager,.row-label,.period{display:flex;align-items:center}
 .home-head,.home-tools{justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
 .home-head h2 small{color:var(--ink-2);vertical-align:middle}
 .home-head h2{word-break:keep-all}
-.home .home-switch{box-shadow:var(--press-sm);border-radius:var(--pill);background:var(--well);padding:var(--space-1);margin-left:auto}
+/* Two-button segments accept repeated activation (e.g. grid density).
+   Map aria-pressed to Sage's existing radio thumb, easing and motion policy. */
+.desk .kit-seg:has(>button[aria-pressed=true])::before{opacity:1}
+.desk .kit-seg:has(>button:nth-child(2)[aria-pressed=true]){--i:1}
+.desk .kit-seg>button[aria-pressed]{transition:color var(--quick)}
+.home .home-switch{margin-left:auto}
 .desk .home :is(.home-switch,.home-pager) button,.desk .expand-quote{
  display:inline-flex;justify-content:center;align-items:center;gap:var(--space-1);
  min-height:var(--touch-target);min-width:var(--touch-target);color:var(--ink-2);border-radius:var(--pill)
@@ -373,7 +378,7 @@ html:has(.desk dialog[open]){overflow:hidden}
  --_o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 2h4v4H2zM8 2h4v4H8zM14 2h4v4h-4zM2 8h4v4H2zM8 8h4v4H8zM14 8h4v4h-4zM2 14h4v4H2zM8 14h4v4H8zM14 14h4v4h-4z'/%3E%3C/svg%3E")
 }
 .desk .home .home-switch button{padding-inline:var(--space-3)}
-.desk .home .home-switch [aria-pressed=true]{background:var(--pick-look);box-shadow:var(--pick-lift);color:var(--ink)}
+.desk .home .home-switch [aria-pressed=true]{color:var(--seg-ink-on,var(--pick-ink))}
 .desk .home .home-switch button:active{box-shadow:var(--press-sm)}
 .desk .home [data-home]:not(:disabled):hover,.desk .home [aria-expanded=true],.desk .home-data a:hover{color:var(--live-ink)}
 .home .home-pager{margin-left:auto;color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -713,3 +718,31 @@ html:has(.desk dialog[open]){overflow:hidden}
 .desk #sgSplit svg{pointer-events:none}
 [data-theme=dark] .desk #sgSplit{--layer-ink:var(--surface);--layer-rim:var(--ink)}
 .desk #sgSplit:focus-visible{outline:2px solid var(--live-ink);outline-offset:var(--space-1)}
+
+/* Cross-drawing paths use the same tree, stage and hit sizes as local parts. */
+.desk .product-card .marked-name a{align-content:center}
+.desk .deep-mark{flex:none;color:var(--live-ink);width:var(--space-4);height:var(--space-4)}
+.desk .root-label:has(.deep-mark)>span:first-child{flex:1;text-align:left}
+.desk .root-label .deep-mark{margin-inline:var(--space-1)}
+.desk .structure-link{min-width:0;max-width:100%;gap:var(--space-1)}
+.desk .structure-link .pill{flex:0 1 auto;min-width:0;max-width:54%;color:var(--live-ink);padding-inline:var(--space-3)}
+.desk .structure-link [data-action=more-drawings]{min-width:var(--touch-target);flex-shrink:0}
+.desk .structure-link .pill span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desk .structure-link .kit-icon,.desk .inside-tree .kit-icon,.desk .connection .kit-icon{flex:none;width:var(--space-4);height:var(--space-4)}
+.desk .next-drawing,.desk .peer-links{margin:var(--space-1) 0 var(--space-2);padding-inline:var(--space-3);word-break:keep-all;overflow-wrap:anywhere}
+.desk .next-drawing{padding-bottom:var(--space-2);border-left:2px solid var(--line)}
+.desk .inside-tree{margin:0;padding:0;max-width:100%;font-weight:var(--weight-semibold)}
+.desk .next-drawing p,.desk .peer-links p,.desk .connection small{display:block;color:var(--ink-2)}
+.desk .peer-links summary{cursor:pointer;min-height:var(--touch-target);align-content:center;color:var(--live-ink)}
+.desk .connection{display:flex;justify-content:space-between;align-items:center;min-height:var(--touch-target);padding-block:var(--space-2);gap:var(--space-2)}
+.desk .connection:hover,.desk .connection:focus-visible{color:var(--live-ink)}
+.desk .peer-links[open] summary{font-weight:var(--weight-semibold)}
+.desk .branch-active .next-drawing,.desk .branch-active .peer-links{margin-inline-start:var(--space-2)}
+.desk .structure-link:has([data-action=return-part]):has([data-action=inside]) .pill{max-width:40%}
+@media(max-width:620px){
+ .desk .structure-link .pill{padding-inline:var(--space-2)}
+ .desk .structure-link .pill span{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+ .desk .structure-link:has([data-action=return-part]):has([data-action=inside]) .kit-caption{flex-basis:100%;text-align:center;order:-1}
+}
+.desk .peer-links .material-fold{padding:0 0 0 var(--space-2);background:none}
+.desk .peer-links .material-fold:not([open]) summary{font-weight:var(--weight-medium)}

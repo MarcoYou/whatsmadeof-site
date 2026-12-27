@@ -1,14 +1,14 @@
 
 .desk{--gap:var(--space-6);--card-pad:var(--space-5);--card-radius:var(--radius-card);
  width:min(100%,1520px);margin:auto;display:grid;grid-template-areas:
- "head head head head" "rail id model tray" "rail facts model tray" "rail detail model tray" "rail detail lower tray";
+ "head head head head" "rail id model tray" "rail detail model tray" "rail detail lower tray";
  grid-template-columns:64px .94fr 2.17fr 1.06fr;
- grid-template-rows:48px 112px 164px minmax(120px,1fr) clamp(242px,26vh,285px);
+ grid-template-rows:48px 112px minmax(284px,1fr) clamp(242px,26vh,285px);
  min-height:910px;height:min(100dvh,1060px);gap:var(--gap);padding:var(--space-7) var(--d-gutter);
 }
 .desk :is(section,aside,div,button,header,nav){min-width:0;min-height:0}
 .desk .kit-card{display:flex;flex-direction:column;gap:var(--space-3);text-align:left}
-header,.tools,.brand,.line,.cap,.search,.metric-h,.desk h2,.controls>div,.pill,.info-row,.meta,.row{display:flex;align-items:center;gap:var(--space-2)}
+header,.tools,.brand,.line,.cap,.search,.desk h2,.controls>div,.pill,.info-row,.meta,.row{display:flex;align-items:center;gap:var(--space-2)}
 .desk header{grid-area:head;display:grid;grid-template-columns:1fr min(39%,490px) 1fr;gap:var(--gap)}
 .brand{letter-spacing:var(--ls-title);justify-self:start}
 .desk .search{background:var(--field-look);color:var(--ink-2);padding:0 var(--space-5);height:var(--space-9);border-radius:var(--pill);box-shadow:var(--press-sm);gap:var(--space-3)}
@@ -69,13 +69,13 @@ kbd{margin-left:auto;font:inherit;font-size:var(--fs-caption);color:var(--ink-2)
  .desk .tray{padding-inline:var(--space-3)}
 }
 @media(max-width:1179px){
- .desk{height:auto;grid-template-columns:52px 1.9fr 1fr;grid-template-areas:"head head head" "rail id tray" "rail model tray" "rail lower lower" "rail facts detail";grid-template-rows:48px 120px 484px 268px auto}
+ .desk{height:auto;grid-template-columns:52px 1.9fr 1fr;grid-template-areas:"head head head" "rail id tray" "rail model tray" "rail lower lower" "rail detail detail";grid-template-rows:48px 120px 484px 268px auto}
  .desk .kit-nav{align-self:start;position:sticky;top:var(--space-6);margin-top:var(--space-8)}
  .desk .tray{min-height:320px}
  #tree{max-height:none}
 }
 @media(max-width:979px){
- .desk{grid-template-columns:1.36fr 1fr;grid-template-areas:"head head" "id tray" "model tray" "lower lower" "facts detail";grid-template-rows:auto 116px 455px 264px auto;padding:var(--space-6) var(--space-5) 118px}
+ .desk{grid-template-columns:1.36fr 1fr;grid-template-areas:"head head" "id tray" "model tray" "lower lower" "detail detail";grid-template-rows:auto 116px 455px 264px auto;padding:var(--space-6) var(--space-5) 118px}
  .desk .kit-nav{position:fixed;top:auto;bottom:calc(var(--space-4) + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);flex-direction:row;gap:var(--space-1);padding:var(--space-2);margin:0;width:min(354px,94%)}
  .desk .kit-nav a{flex:1 1 44px}
  .kit-nav a:is(:hover,:focus-visible)::after{top:auto;left:50%;transform:translateX(-50%);bottom:calc(100% + var(--space-4));padding-inline:var(--space-2)}
@@ -95,10 +95,9 @@ kbd{margin-left:auto;font:inherit;font-size:var(--fs-caption);color:var(--ink-2)
  .identity{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);width:100%}
  .identity p{font-size:var(--fs-label);margin:0}
  .stage{order:2;min-height:410px!important;height:min(114vw,520px);padding:0}
- .facts{order:3}
  .lower{order:4;grid-template-columns:1fr;grid-template-rows:repeat(2,clamp(244px,72vw,302px));gap:var(--d-stack)}
  .tray{order:5;height:500px}
- .detail{order:6}
+ .detail{order:3}
  .desk dialog{padding:var(--space-4)}
 }
 @media(max-width:355px){
@@ -143,11 +142,7 @@ kbd{margin-left:auto;font:inherit;font-size:var(--fs-caption);color:var(--ink-2)
 }
 
 /* Shared measurements and part information */
-.desk .facts{grid-area:facts;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2) var(--space-3);padding:var(--space-3)}
-.desk .metric{display:flex;flex-direction:column;justify-content:center;align-items:start;min-height:var(--touch-target);padding-inline:var(--space-2);border-radius:var(--radius-tile)}
-.metric-h{color:var(--ink-2);gap:var(--space-1)}
-.metric-h i,.place i{width:16px;height:16px}
-.metric .unit{margin-left:var(--space-1);color:var(--ink-2)}
+.place i{width:16px;height:16px}
 .desk .detail{grid-area:detail;gap:var(--space-4);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .detail>*{flex:none}
 .desk .reading{display:grid;gap:var(--space-2)}
@@ -156,6 +151,19 @@ kbd{margin-left:auto;font:inherit;font-size:var(--fs-caption);color:var(--ink-2)
 .place .kit-caption{color:var(--ink-2);display:flex;gap:var(--space-1);align-items:center}
 .place .kit-caption i:last-child:not(:only-child){margin-left:auto}
 .desk .sources{margin-top:auto}
+@media(min-width:1180px){
+ .desk .detail{container-type:size;container-name:info}
+ .desk .attributes{gap:var(--space-4)}
+}
+@media(max-width:1179px){
+ .desk .sources .company:nth-child(n+4){display:none}
+}
+@container info (height < 650px){
+ .desk .sources .company:nth-child(n+5){display:none}
+}
+@container info (height < 565px){
+ .desk .sources .company:nth-child(n+4){display:none}
+}
 .desk .sources .line,.desk .company{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--touch-target);gap:var(--space-2)}
 .desk .sources .line>.kit-icon{width:16px;height:16px;color:var(--ink-2)}
 #companies{margin-left:var(--space-1);color:var(--live-ink)}
@@ -165,8 +173,7 @@ kbd{margin-left:auto;font:inherit;font-size:var(--fs-caption);color:var(--ink-2)
 .company .kit-caption{flex:none;color:var(--ink-2)}
 #sourceRows p{padding-block:var(--space-2)}
 .company:hover span,.sources .line:hover,.place:is(button):hover .kit-label{color:var(--live-ink)}
-.desk .metric:hover,.parent:hover,.page-row:hover{background:var(--well)}
-.desk .metric:active{box-shadow:var(--press-sm)}
+.parent:hover,.page-row:hover{background:var(--well)}
 /* Artwork and focus path */
 #model>svg,.asset>img{display:block;position:absolute;inset:0;height:100%;width:100%;object-fit:contain;user-select:none}
 #model [data-piece]{cursor:zoom-in}
@@ -196,25 +203,18 @@ kbd{margin-left:auto;font:inherit;font-size:var(--fs-caption);color:var(--ink-2)
 .desk .leaf:not([aria-pressed=true]){color:var(--ink-2)}
 #tree{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 @media(min-width:1180px) and (max-width:1280px){
- .desk .facts{padding:var(--space-2);gap:var(--space-1)}
  .desk .detail{gap:var(--space-3)}
- .desk .metric{padding-inline:var(--space-1)}
  .desk .item{padding-inline:0}
 }
 @media(min-width:721px) and (max-width:1179px){
- .desk{grid-template-columns:52px .95fr 1fr 1fr;grid-template-areas:"head head head head" "rail id id tray" "rail model model tray" "rail facts lower lower" "rail detail detail detail";grid-template-rows:48px 116px 460px 255px auto}
- .desk .facts{display:flex;flex-direction:column;justify-content:space-evenly;gap:0}
- .desk .metric{flex-direction:row;align-items:center;justify-content:space-between}
- .desk .metric .kit-value{font-size:var(--fs-heading);line-height:var(--lh-heading);letter-spacing:var(--ls-heading)}
+ .desk{grid-template-columns:52px .95fr 1fr 1fr;grid-template-areas:"head head head head" "rail id id tray" "rail model model tray" "rail detail detail detail" "rail lower lower lower";grid-template-rows:48px 116px 460px auto 255px}
  .desk .detail{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:var(--space-4)}
  .detail>.line{grid-column:1 / -1}
  .desk .sources{margin:0}
  .desk .attributes{align-content:start}
 }
 @media(min-width:721px) and (max-width:979px){
- .desk{grid-template-columns:1fr 1fr 1.3fr;grid-template-areas:"head head head" "id id tray" "model model tray" "facts facts facts" "lower lower lower" "detail detail detail";grid-template-rows:48px 112px 436px 94px 269px auto}
- .desk .facts{display:grid;grid-template-columns:repeat(4,1fr)}
- .desk .metric{flex-direction:column;justify-content:center;gap:var(--space-1)}
+ .desk{grid-template-columns:1fr 1fr 1.3fr;grid-template-areas:"head head head" "id id tray" "model model tray" "detail detail detail" "lower lower lower";grid-template-rows:48px 112px 436px auto 269px}
  .desk .stagehead{align-items:flex-start}
  .desk .stagehead #path{gap:var(--space-1)}
 }
@@ -225,13 +225,9 @@ kbd{margin-left:auto;font:inherit;font-size:var(--fs-caption);color:var(--ink-2)
  .desk:not(.part-focus) .controls .mobile-links{display:none}
 }
 @media(max-width:720px){
- .desk .facts{grid-template-rows:repeat(2,auto);gap:var(--space-3) var(--space-2);padding:var(--space-4)}
- .desk .facts .metric{height:56px;gap:var(--space-1)}
  .desk .detail{overflow:visible}
- .desk.part-focus .detail{order:3}
  .desk.part-focus .tray{order:4}
  .desk.part-focus .lower{order:5}
- .desk.part-focus .facts{order:6}
  .desk .controls>div{gap:var(--space-2)}
  .desk .stagehead #path{gap:var(--space-1) var(--space-2)}
  .part-focus .stagehead{flex-direction:column;align-items:flex-start;gap:var(--space-1)}

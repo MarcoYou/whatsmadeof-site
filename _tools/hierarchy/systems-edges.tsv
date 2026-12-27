@@ -1,0 +1,31 @@
+fuel-cell-phosphoric-acid	L3-1	ai-pump	root	example	스택으로 냉각수를 되돌리는 펌프의 작동 방식을 원심 펌프 예시로 살펴봅니다.
+fuel-cell-phosphoric-acid	L3-2	ai-exchanger	root	detail	연료전지의 열을 온수로 넘기는 판 사이로 두 유체가 따로 흐르는 구조입니다.
+lng-carrier	root	port-propulsion	root	example	LNG 운반선의 여러 추진 방식 가운데 이중연료 주기관의 구조를 예로 보여 줍니다.
+lng-membrane	L2-1	lng-sus304l	root	detail	Mark III 화물창에서 LNG와 맞닿는 304L 판에 두 방향으로 낸 주름을 보여 줍니다.
+lng-no96	L1-3	lng-invar	root	detail	NO96 화물창의 두 번째 방벽을 이루는 인바 띠판 가장자리를 접어 용접한 구조입니다.
+lng-no96	L2-3	lng-invar	root	detail	LNG에 직접 닿는 첫 번째 방벽에서 인바 띠판끼리 맞대어 용접한 부분을 보여 줍니다.
+marine-amp	L1-0	ai-laser	root	example	광섬유 증폭에 필요한 빛을 만드는 펌프 광원의 예로 반도체 레이저의 발광층을 살펴봅니다.
+marine-rov	L1-0	marine-prop	root	detail	수중 로봇의 추진기에서 모터가 축을 통해 프로펠러를 돌려 물을 밀어내는 구조입니다.
+marine-subsea	L0-0	ai-fiber	L6	example	다발 속 광섬유 한 가닥의 유리 코어와 피복을 데이터센터용 광섬유 예시로 살펴봅니다.
+medical-scan	root	medical-probehead	root	system	진단기에 반사 신호를 보내는 탐촉자 안에서 압전 소자가 음파와 전기 신호를 서로 바꿉니다.
+port-ship	L1-1	port-container	root	detail	갑판에 실린 규격 화물 상자의 모서리 기둥과 체결부가 하중을 받는 구조입니다.
+port-ship	root	port-propulsion	root	example	대형 컨테이너선에 쓰이는 추진 방식의 한 예로 천연가스와 액체 연료를 쓰는 주기관을 보여 줍니다.
+power-gas-engine	L5-3	ai-exchanger	root	detail	윤활유 냉각기 안에서 얇은 판을 사이에 두고 두 유체가 열을 주고받는 구조입니다.
+power-hvdc-cable	L1-2	marine-subsea	L0	example	송전선과 함께 묻는 통신선의 광섬유와 보강 강선을 해저 광케이블의 단면 예시로 살펴봅니다.
+rail-converter	L0-1	ai-pcb	L5	example	견인 변환기 기판의 납땜 자리와 보호막을 스위치용 기판의 겉면 예시로 살펴봅니다.
+rail-train	L0-0	rail-bogie	root	example	차체 아래 대차 프레임에 차축과 모터, 현가장치를 조립한 동력 대차의 예입니다.
+rail-train	L0-1	rail-bogie	L0	example	두 바퀴를 한 축으로 잇는 윤축과 견인 모터의 위치를 동력 대차의 예로 살펴봅니다.
+rail-train	L0-2	rail-converter	root	detail	차량 아래 변환함에서 교류를 직류로 바꾼 뒤 모터용 교류를 만드는 회로입니다.
+rail-train	L1-1	rail-pantograph	L0	example	지붕에서 집전부를 절연하는 구조의 예로 지지 애자와 베이스 프레임을 보여 줍니다.
+rail-train	L1-2	rail-pantograph	root	detail	전동차 지붕의 팬터그래프가 링크를 펴서 접촉판을 전차선에 대는 구조입니다.
+renewable-hydrogen-storage	L0-1	electrolyzer-pem	root	example	물을 분해해 수소를 만드는 스택의 한 예로 고분자 전해질 막을 넣은 구조를 보여 줍니다.
+renewable-hydrogen-storage	L0-1	electrolyzer-alkaline	root	example	물에서 수소를 얻는 다른 방식의 예로 액체 전해액과 격막을 쓰는 알칼라인 스택을 보여 줍니다.
+renewable-hydrogen-storage	L0-1	electrolyzer-aem	root	example	수전해 스택의 한 예로 수산화 이온을 통과시키는 음이온 교환막과 전극을 살펴봅니다.
+renewable-hydrogen-storage	L0-1	electrolyzer-solid-oxide	root	example	고온의 수증기를 공급하는 수전해 방식의 예로 세라믹 셀을 쌓은 스택을 보여 줍니다.
+renewable-hydrogen-storage	L2-0	fuel-cell-pem	root	example	수소와 산소로 전기를 만드는 셀의 적층 구조를 차량용 고분자전해질 스택 예시로 살펴봅니다.
+renewable-hydrogen-storage	L2-1	fuel-cell-phosphoric-acid	L4	example	연료전지에서 나온 직류를 교류로 바꾸는 출력단을 인산형 발전 장치의 3상 인버터 예시로 살펴봅니다.
+renewable-inverter	L0-1	ai-pcb	L5	example	인버터 기판에서 부품을 납땜하는 겉면 구조를 스위치용 기판 예시로 살펴봅니다.
+renewable-inverter	L1-2	ai-fan	L0	example	전력 변환 중 생긴 열을 내보내는 방열판의 한 예로 바닥판과 금속 핀을 보여 줍니다.
+renewable-inverter	L2-0	ai-inductor	root	example	출력 전류의 급격한 변화를 줄이는 인덕터의 한 예로 권선과 자심의 배치를 살펴봅니다.
+renewable-tandem	L2	renewable-perovskite	L1	example	윗셀의 흡수층과 수송층을 단일접합 셀 예시와 비교하면 전자 수송층이 C₆₀에서 PCBM으로 달라집니다.
+renewable-turbine	L4-2	ai-pump	root	example	나셀 안의 냉각수를 방열판으로 보내는 펌프의 작동 방식을 원심 펌프 예시로 살펴봅니다.

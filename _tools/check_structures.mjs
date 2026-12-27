@@ -43,6 +43,88 @@ for(const [slug,keys,product,layer,part] of cases){
   count++
  }
 }
-assert.equal(structureFor('ai-dgx-spark','L5-3'),undefined)
+assert.equal(structureFor('ai-dgx-spark','L5-3').product,'ai-gpu')
 assert.equal(originFor('semiconductor-socamm','ai-dgx-spark/L5-3'),null)
 console.log('Memory structures:',count,'source parts, return links and sample keys verified')
+
+// Check every forward and reverse address against the same lookup used by the UI.
+// Only structural links can be descendants. A shared family/material is a peer.
+const {structuresFor,types,parentsFor,peersFor,usesFor,nodeLabel,descend}=await import(pathToFileURL(resolve(root,'desk/structures.js')))
+const {default:db}=await import(pathToFileURL(resolve(root,'desk/hierarchy-data.js')))
+const {inType,locationRoute}=await import(pathToFileURL(resolve(root,'desk/hierarchy.js')))
+for(const [slug,roles] of Object.entries(types)){
+ assert.ok(nodes(slug).root)
+ assert.equal(inType(slug,''),true)
+ for(const k of Object.keys(db.categories))assert.equal(inType(slug,k),roles.includes(k))
+}
+assert.deepEqual(types['automotive-platform'],['system'])
+assert.deepEqual(types['automotive-pack'],['module','system'])
+assert.deepEqual(types['battery-process'],['process'])
+let parallels=0
+for(const [s,key,p,layer,relation,reason] of db.references){
+ const matches=structuresFor(s,key).filter(x=>x.product===p&&x.layer===layer)
+ assert.equal(matches.length,1)
+ const ref=matches[0]
+ assert.equal(ref.reason,reason)
+ assert.equal(ref.relation,relation)
+ assert.equal(originFor(p,ref.via),ref)
+ assert.equal(nodeLabel(p,layer),nodes(p)[layer].name)
+ assert.equal(nodeLabel(s,key),nodes(s)[key].name)
+ if(s!==p){
+  assert.ok(parentsFor(p).includes(s+'/'+key))
+  assert.equal(originFor(s,p+'/root!'+key+'!parent').relation,'parent')
+ }
+}
+for(const [groups,rel] of [[db.parts,'part'],[db.uses,'material']]){
+ for(const [id,addresses] of Object.entries(groups)){
+  for(const a of addresses){
+   const [s,k]=a.split('/')
+   const matches=rel==='part'?peersFor(s,k):usesFor(s,id)
+   const other=addresses.find(b=>!b.startsWith(s+'/'))
+   assert.ok(matches.includes(other))
+   const [p,layer]=other.split('/')
+   const ref=originFor(p,a+'!'+layer+'!'+rel)
+   assert.equal(ref.relation,rel)
+   assert.equal(ref.key,k)
+   parallels++
+  }
+ }
+}
+const tesla='automotive-tesla-model-y/root'
+const pack=tesla+'~automotive-platform/L1-0'
+const via=pack+'~automotive-pack/L1-0'
+for(const cell of ['battery-ncm-pouch','battery-lfp-pouch']){
+ const ref=originFor(cell,via)
+ assert.equal(ref.relation,'example')
+ assert.equal(ref.prior,pack)
+ assert.equal(locationRoute(ref.key,ref.prior),'products/L1-0?via='+pack)
+ assert.equal(originFor(ref.slug,ref.prior).prior,tesla)
+ assert.equal(descend(ref,tesla),tesla)
+}
+for(const path of [via+'~'+via,'__proto__/root','../other/root',pack+'~space-starship/root',
+ tesla+'!root!part','automotive-pack/L1-0!root!parent','automotive-pack/L1-0<script>']){
+ assert.equal(originFor('battery-ncm-pouch',path),null)
+}
+console.log('Verified',Object.keys(types).length,'classifications,',db.references.length,'references,',parallels,'peer lookups, multi-step paths and invalid paths')
+
+// The catalogue supports secondary roles. Both home panels instead require
+// a finished product as the primary role, before sorting, counts and paging.
+const {homeCatalogue,recentProducts,retainVisits}=await import(pathToFileURL(resolve(root,'desk/home.js')))
+const {matchMovers}=await import(pathToFileURL(resolve(root,'desk/spotlight.js')))
+const {default:{products}}=await import(pathToFileURL(resolve(root,'supply/index.js')))
+const finished=Object.keys(products).filter(s=>types[s][0]==='finished')
+const catalogue=homeCatalogue(products)
+assert.deepEqual(Object.keys(catalogue),finished)
+assert.equal(inType('automotive-charger','finished'),true)
+assert.ok(!Object.hasOwn(catalogue,'automotive-charger'))
+const other=Object.keys(products).filter(s=>types[s][0]!=='finished')
+const mixed=[...other,...finished]
+assert.deepEqual(recentProducts(other),[])
+assert.deepEqual(recentProducts(retainVisits(mixed)),finished.slice(0,18))
+assert.deepEqual(retainVisits(mixed).slice(0,18),other.slice(0,18))
+const snapshot=name=>JSON.parse(readFileSync(resolve(root,'desk',name+'.json'),'utf8'))
+const movers=snapshot('movers'),{companies}=snapshot('company-markets')
+const prices=matchMovers(movers,catalogue,companies)
+assert.deepEqual(prices,matchMovers(movers,products,companies).filter(row=>finished.includes(row.slug)))
+assert.deepEqual(matchMovers({...movers,movers:[]},catalogue,companies),[])
+console.log('Finished products:',finished.length,'eligible for home,',prices.length,'in spotlight')

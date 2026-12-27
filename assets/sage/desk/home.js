@@ -1,4 +1,15 @@
-import {spotlight} from './spotlight.js?v=whole1'
+import {spotlight} from './spotlight.js?v=tree1'
+import {types} from './structures.js?v=tree1'
+
+// A second role is searchable in the catalogue but does not promote a
+// component or a facility to a finished product on the home screen.
+const finished=slug=>types[slug]?.[0]==='finished'
+export const homeCatalogue=products=>Object.fromEntries(Object.entries(products).filter(([s])=>finished(s)))
+export const recentProducts=history=>history.filter(finished).slice(0,18)
+
+// Keep the catalogue's mixed history and the home's product history in
+// one ordered list. Looking inside a product need not evict it from home.
+export const retainVisits=visits=>[...new Set([...visits.slice(0,18),...recentProducts(visits)])]
 
 // Use the same six closes for the line and its five-session return.
 function spark({series},slug){
@@ -18,9 +29,11 @@ const move=n=>Number.isFinite(n)?`<span class="kit-move" data-tone="${n>0?'up':n
 const bar=(n,limit)=>`<span class="kit-cellbar" style="--h:${100*n/(limit||1)}">${n}</span>`
 
 export function homePanels(host,opts){
- const {recent,products,companyName,thumb,href,esc,ic,star,stored,save,actions,attachLinks}=opts
- let trends=spotlight(opts)
- const viewed=recent.map((slug,order)=>{
+ const {recent,companyName,thumb,href,esc,ic,star,stored,save,actions,attachLinks}=opts
+ const products=homeCatalogue(opts.products)
+ const highlights=data=>spotlight({...opts,products,data})
+ let trends=highlights(opts.data)
+ const viewed=recentProducts(recent).map((slug,order)=>{
   const [title,sector,parts]=products[slug]
   const firms=new Set(parts.flatMap(row=>row[3].map(([id])=>id))).size
   return {slug,title,sector,count:parts.filter(([k])=>k!=='root').length,firms,order}
@@ -30,7 +43,7 @@ export function homePanels(host,opts){
   return {...row,company:companyName(top.id),pct:top.pct,day:top.dayPct}
  })
  const maxFirms=Math.max(1,...viewed.map(r=>r.firms))
- const stopRecent=panel('recent','최근 본 제품',viewed,actions,'제품 구조를 열면 최근 본 제품이 여기에 표시돼요.')
+ const stopRecent=panel('recent','최근 본 제품',viewed,actions,'제품 탐색에서 완제품을 열면 여기에 표시돼요.')
  const renderMarket=()=>panel('trends','최근 주목받는 제품',movers(),trends.summary,trends.empty)
  let stopTrends=renderMarket()
  const stop=()=>{stopRecent();stopTrends()}
@@ -56,7 +69,7 @@ export function homePanels(host,opts){
   const focus=active?.dataset.home
   const detailFocus=[...el.querySelectorAll('.quote-detail summary')].indexOf(active)
   stopTrends()
-  trends=spotlight({...opts,data})
+  trends=highlights(data)
   stopTrends=renderMarket()
   restore(expanded)
   if(active){
@@ -86,6 +99,15 @@ export function homePanels(host,opts){
   let dir=sort===previous?.sort&&previous?.dir===1?1:sort==='order'?1:-1
   let clearDetail
   const button=(id,label,body,attrs='')=>`<button type="button" data-home="${id}" aria-label="${label}" title="${label}" ${attrs}>${body}</button>`
+  // Keep the track and both focusable buttons mounted while rows change.
+  // The kit's shared thumb can then slide or reverse during a rapid click.
+  section.innerHTML=`<div class="home-head"><h2 class="kit-heading">${title} <small class="kit-caption">${items.length}</small></h2>
+   <div class="home-switch kit-seg" role="group" aria-label="${title} 보기 방식" style="--n:2">
+    ${button('table','표 보기',ic('table'))}${button('cards','카드 보기',ic('grid'))}
+   </div></div>`
+  const heading=section.firstElementChild
+  const tableButton=heading.querySelector('[data-home=table]')
+  const gridButton=heading.querySelector('[data-home=cards]')
   function card(row){
    const {slug,title:name,sector,company,pct}=row
    const photo=`<a class="catalog-tile" href="${href(slug)}" aria-label="${esc(name)} 제품 구조"><img loading="lazy" src="${thumb(slug)}" alt=""></a>`
@@ -117,8 +139,11 @@ export function homePanels(host,opts){
    page=Math.max(0,Math.min(page,pages-1))
    const sorted=[...items].sort((a,b)=>dir*(typeof a[sort]==='string'?a[sort].localeCompare(b[sort],'ko'):a[sort]-b[sort]))
    const rows=sorted.slice(page*limit,(page+1)*limit)
-   const views=button('table','표 보기',ic('table'),`aria-pressed="${table}"`)+
-    button('cards',table?'카드 '+size+'개 보기':`현재 카드 ${size}개 · ${13-size}개로 변경`,size===9?ic('grid-nine'):ic('grid'),`aria-pressed="${!table}"`)
+   tableButton.setAttribute('aria-pressed',String(table))
+   gridButton.setAttribute('aria-pressed',String(!table))
+   gridButton.title=table?'카드 '+size+'개 보기':`현재 카드 ${size}개 · ${13-size}개로 변경`
+   gridButton.setAttribute('aria-label',gridButton.title)
+   gridButton.firstElementChild.dataset.icon=size===9?'grid-nine':'grid'
    const pager=pages>1?`<div class="home-pager">
     ${button('prev','이전 페이지',ic('chevron-left'),page===0?'disabled':'')}
     <span class="kit-caption" aria-live="polite">${page+1} / ${pages}</span>
@@ -130,9 +155,8 @@ export function homePanels(host,opts){
    const body=!rows.length?`<p class="kit-body">${empty}</p>`:table?sheet(rows):`<div class="product-grid">${rows.map(card).join('')}</div>`
    clearDetail?.()
    section.dataset.view=table?'table':size
-   section.innerHTML=`<div class="home-head"><h2 class="kit-heading">${title} <small class="kit-caption">${items.length}</small></h2>
-    <div class="home-switch" role="group" aria-label="${title} 보기 방식">${views}</div></div>
-    <div class="home-tools">${info}${reset}${pager}</div>${body}`
+   while(heading.nextElementSibling)heading.nextElementSibling.remove()
+   heading.insertAdjacentHTML('afterend',`<div class="home-tools">${info}${reset}${pager}</div>${body}`)
    attachLinks(section)
    section.scrollTop=0
    if(focus){

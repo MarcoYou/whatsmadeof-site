@@ -1,0 +1,30 @@
+automotive-charger	facility	finished	충전소에 설치하는 전력 설비로, 운전자가 직접 조작해 차량에 직류 전력을 공급하는 완제품입니다.
+automotive-motor	module	-	고정자와 회전자, 출력축을 결합해 구동 장치에 장착하는 모터 모듈입니다.
+automotive-pack	module	system	차체에 한 묶음으로 장착하며 셀 모듈과 관리 회로, 냉각판이 함께 작동하는 전력 저장 시스템입니다.
+automotive-platform	system	-	배터리 팩과 인버터, 모터, 차축이 함께 바퀴를 돌리는 구동 시스템입니다.
+automotive-tesla-model-s	finished	-	앞뒤 구동 장치와 차체, 실내를 갖춰 운전자가 도로에서 운행하는 승용차입니다.
+automotive-tesla-model-y	finished	-	원통형 셀을 담은 배터리 팩과 구동 장치, 차체를 조립해 운행하는 승용차입니다.
+battery-coater	equipment	-	금속박에 전극 재료를 바르고 건조해 양극판과 음극판을 만드는 생산 장비입니다.
+battery-formation	equipment	-	조립한 셀을 처음 충전하고 방전하면서 전압과 용량을 검사하는 장비입니다.
+battery-lfp-ess	system	facility	배터리 랙과 제어반, 냉각·소화 장치를 한 컨테이너에 모아 현장에 설치하는 전력 저장 설비입니다.
+battery-lfp-pouch	component	-	인산철리튬 양극과 음극을 파우치에 밀봉한 셀 하나로, 전기를 저장하는 기본 부품입니다.
+battery-ncm-pouch	component	-	니켈·코발트·망간 계열 양극을 쓰는 파우치 셀 하나로, 전기를 저장하는 기본 부품입니다.
+battery-process	process	-	금속박에 전극을 코팅하는 단계부터 셀을 팩으로 조립하는 단계까지 제조 순서를 보여 줍니다.
+battery-stacker	equipment	-	절단한 양극판과 음극판 사이에 분리막을 끼워 차례로 쌓는 조립 장비입니다.
+display-lcd	module	-	백색 LED 백라이트와 액정 셀, 컬러 필터를 한 화면으로 조립한 표시 모듈입니다.
+display-led	module	-	여러 장을 이어 전광판을 만드는 단위로, 기판에 삼색 LED 패키지와 구동 회로를 모은 모듈입니다.
+display-micro-led	module	-	화소 구동 기판에 작은 무기 LED 칩을 옮겨 붙여 화면을 만드는 표시 모듈입니다.
+display-mini-led	module	-	구역별로 밝기를 조절하는 미니 LED 백라이트와 액정 셀을 결합한 표시 모듈입니다.
+display-oled	module	-	유연한 기판에 화소 구동 회로와 유기 발광층, 보호막을 쌓은 표시 모듈입니다.
+display-oled-tandem	module	-	발광 유닛 두 층을 전하 생성층으로 연결하고 구동 기판에 쌓은 표시 모듈입니다.
+display-qd-oled	module	-	청색 OLED 광원과 퀀텀닷 색변환층을 한 패널에 모은 표시 모듈입니다.
+electronics-camera	module	-	렌즈와 초점 구동부, 이미지 센서를 한데 묶어 스마트폰에 장착하는 촬영 모듈입니다.
+electronics-mounter	equipment	-	흡착 노즐로 전자 부품을 집어 회로 기판의 정해진 위치에 놓는 조립 장비입니다.
+electronics-phone	finished	-	화면과 배터리, 카메라, 연산 회로를 갖춰 사용자가 휴대하며 통신하고 촬영하는 기기입니다.
+electronics-processor	component	-	연산과 그래픽, 영상 처리 회로를 한 칩에 모아 모바일 기판에 장착하는 반도체 부품입니다.
+space-sat	finished	-	전원과 자세 제어 장치, 카메라를 갖추고 궤도에서 지표를 촬영하는 위성입니다.
+space-scope	module	-	렌즈와 차광통, 영상 센서, 판독 보드를 하나로 묶어 위성에 싣는 관측 모듈입니다.
+space-starlink	finished	-	자체 전원과 추진 장치, 안테나를 갖추고 궤도에서 지상 통신을 중계하는 위성입니다.
+space-starship	finished	system	위성을 궤도에 실어 나르는 발사체로, 부스터와 우주선이 차례로 작동하고 분리되는 2단 시스템입니다.
+space-wheel	module	-	모터와 관성 휠, 베어링을 한 몸체에 조립해 위성의 방향을 바꾸는 자세 제어 모듈입니다.
+space-wing	module	-	태양전지 셀과 집전 띠, 지지판, 힌지를 결합해 궤도에서 펼치는 발전 모듈입니다.

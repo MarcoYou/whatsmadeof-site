@@ -66,7 +66,11 @@ async function verify(browser){
   const v=await model.evaluate(m=>{
    const btn=document.querySelector('#sgSplit')
    const groups=[...m.querySelectorAll('svg [data-piece]')].map(n=>[n.dataset.piece,+n.dataset.shape,n.getAttribute('transform')])
-   return {groups,drag:m.dataset.drag,radio:document.querySelector('[name=drag-mode]:checked')?.value,
+   const rect=selector=>document.querySelector(selector).getBoundingClientRect()
+   const detail=rect('#explorer .detail'),lower=rect('.lower'),stage=rect('.stage')
+   const info=innerWidth>=1180?detail.left<stage.left&&detail.top<stage.bottom&&Math.abs(detail.bottom-lower.bottom)<2:
+    detail.top>=stage.bottom-1&&detail.bottom<=lower.top+1
+   return {info,stats:document.querySelectorAll('#explorer .facts,#explorer .metric').length,groups,drag:m.dataset.drag,radio:document.querySelector('[name=drag-mode]:checked')?.value,
     orbit:m.dataset.orbit,changes:window.modelChanges,split:!btn.hidden,caption:btn.innerText.trim(),
     state:btn.dataset.mode,description:btn.getAttribute('aria-label'),path:document.querySelector('#path').innerText.trim(),
     title:document.querySelector('#part').textContent,
@@ -74,6 +78,8 @@ async function verify(browser){
     focus:m.dataset.focus,visible:!!m.getBoundingClientRect().height}
   })
   assert(v.visible,slug+' visible drawing')
+  assert.equal(v.stats,0,slug+' standalone summary card removed')
+  assert(v.info,slug+' expanded information card layout')
   assert.equal(v.drag,'fixed',slug)
   assert.equal(v.radio,'fixed',slug)
   assert.equal(v.orbit,undefined,slug)
