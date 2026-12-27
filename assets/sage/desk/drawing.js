@@ -1,11 +1,11 @@
-import {orbit} from './orbit.js?v=atlas1'
+import {orbit} from './orbit.js?v=link1'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=sedan1'
 import {viewport} from './viewport.js?v=atlas1'
 import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
   return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))
 }
-  export function draw(data,host,pick,slug){
+  export function draw(data,host,pick,slug,{movable,assembled,initialPart}){
     const {frames,shapes,defs,labels}=data
     const tire=k=>slug==='automotive-tesla-model-y'&&k==='L3-5'
     const NS='http://www.w3.org/2000/svg'
@@ -48,7 +48,7 @@ export function outlines(shapes){
     const plan=assemblyPlan(frames,slug,bounds)
     const projections=[]
     const fullBoxes=labels?[[159,156,368,516],[172,210,268,425]]:frames.map(rows=>bounds(rows,.022))
-    let active=null,isSplit=true,box,view,transition,cache
+    let active=null,isSplit=!assembled,box,view,transition,cache
     const group=html=>{
       const g=document.createElementNS(NS,'g')
       g.innerHTML=html
@@ -88,7 +88,7 @@ export function outlines(shapes){
       return true
     }
     const solid=orbit(host,slug,{
-      reset:()=>camera.reset(),quiet,projection:()=>({box,view,fullBoxes}),repaint:()=>camera.zoom(1),
+      aligned:data.alignedOrbit,reset:()=>camera.reset(),quiet,projection:()=>({box,view,fullBoxes}),repaint:()=>camera.zoom(1),
       original:()=>{
         const fixed=host.closest('.stage').querySelector('[name=drag-mode][value=fixed]')
         fixed.checked=true
@@ -289,9 +289,11 @@ export function outlines(shapes){
       solid.setView(k,split,movingSolid)
       if(k)host.dataset.focus=k
       else delete host.dataset.focus
-      host.dataset.view=k?'part':split?'exploded':'assembled'
+      host.dataset.view=k?'part':!movable?'whole':split?'exploded':'assembled'
     }
-    display(null,true)
+    // Never paint the exploded diagram as a placeholder. The first image
+    // belongs to the requested part or the initial state of this visit.
+    display(initialPart,!!initialPart||!assembled,false,false)
     host.dataset.ready='true'
     const life=new AbortController()
     const prepare=async()=>{
@@ -314,7 +316,10 @@ export function outlines(shapes){
       sampleCache.clear()
       projections.length=0
     }
-    return {sample,zoom:camera.zoom,reset:camera.reset,enableOrbit:solid.open,dispose,select:(k,tap,animate)=>display(k,true,false,animate,tap),separate:(split,explicit,animate)=>display(null,split,explicit,animate)}
+    return {sample,zoom:camera.zoom,reset:camera.reset,enableOrbit:solid.open,
+      pose:solid.pose,restorePose:solid.restorePose,dispose,
+      select:(k,tap,animate)=>display(k,true,false,animate,tap),
+      separate:(split,explicit,animate)=>display(null,split,explicit,animate)}
   }
 
 // Preserve the original depth order and WebP artwork of the two rocket views.
@@ -337,7 +342,7 @@ export async function rocketProjection(){
  }))
  return {frames,shapes,defs:'',labels:art.frames.map(f=>f.labels)}
 }
-export function processDiagram(host,nodes,pick){
+export function processDiagram(host,nodes,pick,initialPart){
  const keys=Object.keys(nodes).filter(k=>k!=='root')
  const source=k=>'assets/sage/models/'+nodes[k].links[0]+'.svg?v=native1'
  const sample=(el,key)=>{
@@ -387,7 +392,7 @@ export function processDiagram(host,nodes,pick){
   motion=img.animate([{transform:`translate(${x}px,${y}px) scale(${ratio})`},{transform:'none'}],
     {duration:k?480:336,easing:'cubic-bezier(.3,.7,.1,1)'})
  }
- select(null)
+ select(initialPart,null,false)
  host.dataset.ready='true'
  return {select,sample,zoom:camera.zoom,reset:camera.reset,separate:(split,explicit,animate)=>select(null,null,animate),dispose(){stop();camera.dispose()}}
 }

@@ -11,6 +11,8 @@ async function verify(browser){
  const split=page.locator('#sgSplit')
  await page.locator('#model[data-ready=true]').waitFor()
  await page.evaluate(()=>document.fonts.ready)
+ assert.equal(await page.locator('#model').getAttribute('data-view'),'assembled')
+ assert.equal(await page.locator('#model').getAttribute('data-drag'),'fixed')
  await split.tap()
  await page.locator('.drag-mode [value=rotate]').tap()
  await page.locator('#model[data-orbit=ready] canvas').waitFor()

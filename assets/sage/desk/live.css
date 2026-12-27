@@ -682,3 +682,23 @@ html:has(.desk dialog[open]){overflow:hidden}
 @media(min-width:721px){
  .desk .maker-options{top:100%;left:calc(-1 * var(--space-2))}
 }
+
+/* The orthographic layer and orbit canvas share the same viewport. */
+.desk #model[data-projection] .orbit-panel canvas{inset:0;width:100%;height:100%}
+.desk #model[data-projection=print]>svg{visibility:visible}
+.desk #model[data-projection=print] .orbit-panel canvas{opacity:0;pointer-events:none}
+.desk .stagehead>.orbit-head{flex:none;gap:var(--space-2);margin-left:auto}
+.desk .stagehead>.orbit-head [role=status]{
+ position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
+}
+.desk .stagehead:has(>.orbit-head:not([hidden])){align-items:center;gap:var(--space-2)}
+.desk .stagehead:has(>.orbit-head:not([hidden])) #path{min-width:0}
+@media(max-width:1150px){
+ .desk .stagehead>.orbit-head button{justify-content:center;width:var(--touch-target);gap:0;font-size:0}
+}
+@media(max-width:490px){
+ .desk:not(.part-focus) .stagehead:has(>.orbit-head:not([hidden])) #path{display:none}
+ .desk.part-focus .stagehead:has(>.orbit-head:not([hidden])){flex-wrap:wrap}
+ .desk.part-focus .stagehead:has(>.orbit-head:not([hidden])) #path{flex:0 0 100%;order:-1}
+ .desk .stagehead>.orbit-head{margin:0}
+}

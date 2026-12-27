@@ -32,20 +32,24 @@ async function run(browser,mode,errors){
    const url=new URL('explore.html#sage/'+key,base).href
    if(page.url()==='about:blank')await page.goto(url,{waitUntil:'domcontentloaded'})
    else await page.evaluate(link=>{location.href=link},url)
-   await page.waitForSelector('html[data-ready=yes] .desk[data-slug="'+key+'"] #model[data-ready=true]')
+   await page.waitForSelector('html[data-ready=yes] .desk[data-slug="'+key+'"] #model[data-ready=true][data-drag=fixed]:not([data-orbit])')
    const first=await page.evaluate(()=>{
     const tree=document.querySelector('#tree')
     return {keys:[...tree.querySelectorAll('[data-key]')].map(b=>b.dataset.key),
+     initial:document.querySelector('#model').dataset.view,
+     split:!document.querySelector('#sgSplit').hidden,
      select:tree.querySelector('.leaf[data-key]')?.dataset.key||tree.querySelector('[data-key]').dataset.key,
      overflow:document.documentElement.scrollWidth-innerWidth}
    })
    assert.deepEqual(new Set(first.keys),new Set(products[key][2].map(r=>r[0]).filter(k=>k!=='root')))
+   assert.equal(first.initial,first.split?'assembled':key==='battery-process'?'process':'whole')
    assert(first.overflow<2,'page overflow '+first.overflow)
    await press('#tree [data-key="'+first.select+'"]')
    const check=await page.evaluate(()=>[document.querySelector('#model').dataset.focus,document.querySelector('#tree [aria-pressed=true][data-key]')?.dataset.key])
    assert.deepEqual(check,[first.select,first.select])
    await press('[data-action=overview]')
    assert.equal(await page.evaluate(()=>document.querySelector('#model').dataset.focus),undefined)
+   assert.equal(await page.locator('#model').getAttribute('data-view'),first.initial)
    passed++
    if(passed%20===0)console.log(mode,passed,slug)
   }catch(e){

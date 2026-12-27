@@ -18,8 +18,8 @@ export default `<main class="desk"><div class="kit-shell surround" aria-hidden="
 </div>
 <div class="sources"><button class="line kit-label" data-action="companies"><span>관련 기업 <span id="companies"></span></span><i class="kit-icon" data-icon="chevron-right" aria-hidden="true"></i></button>
 <div id="sourceRows"></div></div></section>
-<section class="stage" aria-label="제품 분해도"><div class="line stagehead"><h2 class="kit-label" id="path"></h2>
-<button class="pill kit-label" id="sgSplit" aria-pressed="false"><i class="kit-icon" data-icon="layers" aria-hidden="true"></i><span>조립 보기</span></button>
+<section class="stage" aria-label="제품 구조도"><div class="line stagehead"><h2 class="kit-label" id="path"></h2>
+<button class="pill kit-label" id="sgSplit" aria-pressed="true"><i class="kit-icon" data-icon="layers" aria-hidden="true"></i><span>분해 보기</span></button>
 <button class="pill kit-label" data-action="overview" hidden><i class="kit-icon" data-icon="cube" aria-hidden="true"></i>전체 보기</button></div>
 <div id="model" tabindex="0" role="group" aria-label="제품 구조도"></div>
 <div class="line controls"><div><button data-action="out" class="tool " title="축소" aria-label="축소"><i class="kit-icon" data-icon="minus" aria-hidden="true"></i></button><button data-action="in" class="tool " title="확대" aria-label="확대"><i class="kit-icon" data-icon="plus" aria-hidden="true"></i></button><button data-action="reset" class="tool " title="크기와 방향 초기화" aria-label="크기와 방향 초기화"><i class="kit-icon" data-icon="reset" aria-hidden="true"></i></button></div>

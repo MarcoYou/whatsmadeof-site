@@ -92,6 +92,8 @@ board = (base/'assets/sage/board.js').read_bytes()
 assert b'data-show="relations"' in board and b'data-show="firms"' in board
 assert b'sage/panel.js' in pages['explore.html'] and b'sage/panel.css' in pages['explore.html']
 assert not re.search(rb'href="[^"]*\.html(?:[?#]|")', board)
+if base == Path(__file__).resolve().parents[1]:
+    subprocess.run(['node', str(Path(__file__).with_name('build-product.mjs')), 'starlink', '--check-data'], check=True)
 subprocess.run(['node', str(Path(__file__).with_name('check_industry.mjs')),str(base)],check=True)
 subprocess.run([sys.executable, str(Path(__file__).with_name('check_supply.py')),str(base)],check=True)
 subprocess.run([sys.executable, str(Path(__file__).with_name('check_sage.py')), str(base)], check=True)

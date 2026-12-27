@@ -1,6 +1,7 @@
 // Rebuild the native projections from the published source geometry.
 // Run cell-models.mjs first. Then run this script with Node, Playwright,
 // Chromium and a full checkout, or supply a clean source models directory.
+import {nativeProducts} from './native-products.mjs'
 import fs from 'node:fs'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {execFileSync} from 'node:child_process'
@@ -70,7 +71,7 @@ async function thumb(slug,markup){
 try{
  let count=0,pieces=0,total=0
  for(const [slug,[,,rows]] of Object.entries(products)){
-   if(['automotive-tesla-model-s','battery-process','space-starship','battery-ncm-pouch','battery-lfp-pouch'].includes(slug)||wanted.size&&!wanted.has(slug))continue
+   if(nativeProducts.has(slug)||['automotive-tesla-model-s','battery-process','space-starship','battery-ncm-pouch','battery-lfp-pouch'].includes(slug)||wanted.size&&!wanted.has(slug))continue
    const model=baseModel(slug)
    const chips=chipModels.has(slug),plain=model.defs.length===1648
    if(!chips&&!reframe.has(slug)&&!plain)continue

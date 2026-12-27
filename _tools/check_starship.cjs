@@ -15,6 +15,10 @@ async function check(browser,touch){
  await page.goto(new URL('explore.html#sage/starship',url).href)
  await page.locator('#model[data-ready=true]').waitFor()
  await page.evaluate(()=>document.fonts.ready)
+ assert.equal(await model.getAttribute('data-view'),'assembled')
+ assert.equal(await model.getAttribute('data-drag'),'fixed')
+ await press('#sgSplit')
+ assert.equal(await model.getAttribute('data-view'),'exploded')
  const geometry=()=>model.evaluate(m=>{
   const rect=s=>{
    const {x,y,width,height}=document.querySelector(s).getBoundingClientRect()

@@ -21,6 +21,9 @@ async function check(browser,touch){
  const state=()=>q('#model').getAttribute('data-view')
  await page.goto(new URL('explore.html#sage/'+modelS,base).href)
  await ready('products')
+ assert(await q('header '+act('back')).isDisabled())
+ assert.equal(await state(),'assembled')
+ assert.equal(await q('#model').getAttribute('data-drag'),'fixed')
  await press('header .search')
  await q('#inside input').fill('모델 s')
  await press('#matches a[href="#sage/'+modelS+'"]')
@@ -42,6 +45,8 @@ async function check(browser,touch){
  const count=await page.locator('#catalogResults a').count()
  await press('#catalogResults a[href="#sage/'+modelY+'"]')
  await ready('products',modelY)
+ assert.equal(await state(),'assembled')
+ assert.equal(await q('#model').getAttribute('data-drag'),'fixed')
  await press('header '+act('back'))
  await ready('catalog')
  assert.equal(await q('#findProduct').inputValue(),'모델')
@@ -78,6 +83,25 @@ async function check(browser,touch){
  await press('nav '+act('products'))
  await ready('catalog')
  assert.equal(await q('#findProduct').inputValue(),'')
+ // Legacy map links reload the document. Only a real map transition is
+ // allowed to activate the Sage header's Back button on a new visit.
+ for(const [scene,selector,slug] of [
+  ['orbit/booster','#inside a[href="#sage/starship/L0"]','space-starship'],
+  ['orbit','#pins [data-id=starlink]','space-starlink']
+ ]){
+  const hash='#scene/'+scene
+  await page.goto(new URL('explore.html'+hash,base).href,{waitUntil:'domcontentloaded'})
+  await press(selector)
+  await ready('products',slug)
+  assert.equal(await state(),scene==='orbit'?'assembled':'part')
+  assert.equal(await q('header '+act('back')).isDisabled(),false)
+  await press('header '+act('back'))
+  await q(selector).waitFor()
+  assert.equal(new URL(page.url()).hash,hash)
+  await page.goForward()
+  await ready('products',slug)
+  assert.equal(await q('header '+act('back')).isDisabled(),false)
+ }
  await page.close()
  assert.deepEqual(errors,[])
  console.log(engine,touch?'touch':'mouse','PASS')

@@ -47,7 +47,6 @@ for(const sector of SECTORS)for(const card of sector.items){
 }
 const places={
  booster:['슈퍼 헤비 부스터','orbit','스타십을 밀어 올리는 1단 로켓입니다. 분리된 부스터는 엔진 쪽을 아래로 향하고 그리드 핀으로 자세를 조절해 지구로 돌아옵니다.','space-starship'],
- starlink:['스타링크형 통신 위성','orbit','낮은 지구 궤도에서 통신을 중계합니다. 그림은 지구를 향한 평판 안테나와 한쪽으로 펼친 태양전지판을 보여 줍니다. 아래는 전개 구조를 이해하기 위한 일반 위성 부품 예시입니다.','space-wing space-wheel'],
  air:['클린룸','cooling','천장 필터에서 내려온 공기가 웨이퍼 주변의 먼지를 바닥 아래로 밀어냅니다.','semiconductor-cleanroom'],
  etch:['식각·증착','fab','증착으로 얇은 막을 쌓고 식각으로 필요한 부분만 남깁니다. 여러 차례 반복해 회로를 만듭니다.','ai-etch ai-ald ai-cmp'],
  probe:['웨이퍼 검사','fab','웨이퍼를 자르기 전에 작은 탐침을 회로에 대고 전기 신호를 보냅니다.','ai-probe ai-wafer'],
@@ -158,11 +157,18 @@ const neighbors={
  scan:'probehead',probehead:'scan',ct:'mri',mri:'ct'
 }
 const subjects={
- orbit:['space','스타십','슈퍼 헤비 부스터','스타링크형 통신 위성','지구 관측 위성','태양전지판','반작용 휠','관측 카메라'],
+ orbit:['space','스타십','슈퍼 헤비 부스터','스타링크 통신 위성','지구 관측 위성','태양전지판','반작용 휠','관측 카메라'],
  ocean:['marine','수중 로봇','추진기','해저 케이블','광중계기'],
  farm:['agro','트랙터','파종기','관개 장치','콤바인'],
  dam:['hydro','방류 수문','수압관','수차','발전기'],
  clinic:['medical','CT','MRI','초음파 장비','탐촉자']
+}
+// A native product can own one illustrated target. Reuse it for the two scene views.
+for(const [slug,item] of objects){
+ if(item.scene){
+  const {id,icon,area}=item.scene
+  places[id]=[item.t,icon,item.s,slug,area]
+ }
 }
 for(const [key,[sector,...names]] of Object.entries(subjects)){
  views[key][1].forEach(([id],i)=>{
@@ -176,7 +182,7 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
 if (window.useSage) {
  // Only the scene catalogue above is shared. The old view keeps its own event loop.
- import('./sage/desk/app.js?v=atlas1').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
+ import('./sage/desk/app.js?v=link1').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
    console.error(error)
    document.documentElement.classList.remove('sage-start')
    document.body.textContent='제품 화면을 불러올 수 없습니다. '
@@ -188,7 +194,7 @@ if (window.useSage) {
 } else {
 const link=(name,href)=>'<a class="flow-link" href="'+href+'">'+name+icon('next')+'</a>'
 function productCard(item,id){
- const part=active==='orbit'&&id!=='booster'?'':'/L0'
+ const part=id==='booster'?'/L0':''
  return '<a class="object-link" href="'+sageURL(item.url,part)+'"><span class="miniature">'+item.svg+
   '</span><span><small>'+item.group+'</small>'+item.t+'</span>'+icon('next')+'</a>'
 }
@@ -242,7 +248,7 @@ const filterAll=()=>{
  const norm=s=>s.toLowerCase().replaceAll('텐덤','탠덤').replace(/[\s·-]/g,'')
  const q=norm($('findPart').value)
  const items=[...objects.values()].filter(it=>norm([it.t,it.product,it.group,it.suppliers,it.keywords,it.s].join(' ')).includes(q))
- const process={svg:'<img src="assets/sage/supply/thumbs/battery-process.webp?v=native1" alt="">',t:'배터리 제조 공정',group:'2차전지',url:'#sage/battery-process/L0'}
+ const process={svg:'<img src="assets/sage/supply/thumbs/battery-process.webp?v=native1" alt="">',t:'배터리 제조 공정',group:'2차전지',url:'#sage/battery-process'}
  if(norm('배터리 제조 공정 배터리 공정 2차전지 공정 전극 코팅 전극 적층 주액 밀봉 활성화 팩 조립').includes(q))items.push(process)
  if(q&&norm('스타십 스타쉽 Starship V3 스페이스X SpaceX 랩터 세이지 Sage').includes(q)){
    items.unshift({svg:'<img src="assets/sage/orbit.jpg" alt="">',group:'부품 탐색',t:'스페이스X 스타십 V3',url:'#sage/starship'})
@@ -322,7 +328,7 @@ function showPath(){
  flow.hidden=!path.length
  const steps=path.map(([label,key,id])=>{
    const on=key===active&&id===selected
-   return '<a href="'+route(key,id)+'" '+(on?'aria-current="step"':'')+'>'+label+'</a>'
+   return '<a href="'+(places[id]?.[4]?sageURL(places[id][3]+'.html'):route(key,id))+'" '+(on?'aria-current="step"':'')+'>'+label+'</a>'
  }).join(['works','clinic','orbit','ocean'].includes(active)?'<span>·</span>':'<span>→</span>')
  const group=groupOf(active)
  flow.classList.toggle('scene-path',!!group)
@@ -413,6 +419,7 @@ function closePlace(){
  else location.hash=route(active)
 }
 function openPlace(id){
+ if(places[id]?.[4]){location.hash=sageURL(places[id][3]+'.html');return}
  if(!views[active][1].some(a=>a[0]===id))return
  if(selected===id){closePlace();return}
  history.pushState({fromMap:true},'',route(active,id))
@@ -442,10 +449,10 @@ function paintLandscape(key){
   }
   const [u,v]=locs[id]
   button.pos=[80+14.4*u,-25+9.5*v]
-  const target=document.createElementNS(world.namespaceURI,'circle')
-  target.setAttribute('cx',button.pos[0])
-  target.setAttribute('cy',button.pos[1])
-  target.setAttribute('r',60)
+  const area=places[id][4]
+  const target=document.createElementNS(world.namespaceURI,area?'rect':'circle')
+  const attrs=area?{x:80+14.4*(area[0]-area[2]/2),y:-25+9.5*(area[1]-area[3]/2),width:14.4*area[2],height:9.5*area[3]}:{cx:button.pos[0],cy:button.pos[1],r:60}
+  for(const [k,v] of Object.entries(attrs))target.setAttribute(k,v)
   target.setAttribute('fill','transparent')
   target.dataset.open=id
   world.appendChild(target)
@@ -599,8 +606,16 @@ function position(){
 }
 if(!location.hash)history.replaceState(history.state,'','#sage/starship')
 const exploreTitle=document.title
-function display(){
- if(!location.hash||/^#sage(?:[/?]|$)/.test(location.hash))return location.reload()
+function display(event){
+ if(!location.hash||/^#sage(?:[/?]|$)/.test(location.hash)){
+   // Both the map hotspots and its product links navigate via the hash.
+   // Keep the map entry behind the new Sage document across its reload.
+   if(event?.oldURL&&event.newURL===location.href&&!history.state?.visit){
+     const fromScene=new URL(event.oldURL).hash
+     if(/^#scene(?:\/|$)/.test(fromScene))history.replaceState({...history.state,fromScene},'')
+   }
+   return location.reload()
+ }
  if($('lookup').open)$('lookup').close()
  let [kind,key,id]=location.hash.slice(1).split('/')
  const scene=!kind||kind==='scene'
@@ -625,7 +640,7 @@ function display(){
    document.title='산업 연결 지도 · WhatsMadeOf'
    scrollTo(0,0)
    if(!root.children.length)root.textContent='연결 지도를 불러오는 중…'
-   import('./sage/industry.js').then(({show})=>{
+   import('./sage/industry.js?v=link1').then(({show})=>{
      if(location.hash===hash)show(root,{objects,views,places,viewGroups,lines,SECTORS},key,id)
    }).catch(error=>{
      console.error(error)
@@ -728,7 +743,7 @@ map.onpointerup=e=>{
  const {moved,id}=drag
  drag=null
  map.classList.remove('dragging')
- if(!moved){if(selected)closePlace();else if(id)openPlace(id)}
+ if(!moved){if(selected&&!places[id]?.[4])closePlace();else if(id)openPlace(id)}
 }
 map.onpointercancel=map.onlostpointercapture=e=>{
  if(drag?.pointer!==e.pointerId)return

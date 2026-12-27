@@ -13,6 +13,10 @@
 .desk .page-card .home-illustration{flex:auto;position:relative;min-height:300px;display:block}
 .home-illustration span{position:absolute;inset:0}
 .desk .page-card img{object-fit:contain;display:block;width:100%;height:100%}
+.desk .scene-figure{width:100%;max-width:515px;position:relative;margin-inline:auto}
+.desk .scene-product{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;z-index:1;border-radius:var(--radius-tile);cursor:pointer}
+.desk .scene-product:is(:hover,:focus-visible){outline:2px solid var(--live);outline-offset:2px;background:color-mix(in srgb,var(--live) 9%,transparent)}
+.desk .scene-art:after{pointer-events:none}
 .desk .scene-zoom{display:grid;position:relative;place-items:center;width:100%;padding:0;cursor:zoom-in;border-radius:var(--radius-tile)}
 .desk .scene-zoom .tool{position:absolute;right:0;top:0;margin:0}
 .desk .scene-art{position:relative;display:block;width:100%;aspect-ratio:1440/950}

@@ -14,7 +14,7 @@ const sageCatalogue=(()=>{
   const unique=arr=>[...new Set(arr)]
   const clamp=(v,a,b)=>Math.min(Math.max(v,a),b)
   const shortened=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s
-  const aliases={models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s','tesla':'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','modely':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark','hbm4':'semiconductor-hbm4','space-starship':'starship'}
+  const aliases={starlink:'space-starlink',models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s','tesla':'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','modely':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark','hbm4':'semiconductor-hbm4','space-starship':'starship'}
   const key=k=>Object.hasOwn(aliases,k)?aliases[k]:k
   const process='battery-process'
   const headlines={
@@ -94,13 +94,13 @@ const sageCatalogue=(()=>{
     const counts=[['layers',stages?'공정별 근거':'조립 단위',stages?known.length:parts.length,stages?'단계':'개',stages?'기업 정보가 연결된 제조 단계의 수입니다.':'오른쪽 목록과 분해도에 표시한 상위 묶음의 개수입니다.'],
       stages?['cube','연관 품목',unique(all.flatMap(k=>nodes[k].links)).length,'종','각 제조 단계에서 연결되는 장비와 제품을 중복 없이 셉니다.']:
       ['cube','소재 종류',unique(all.flatMap(materials)).length,'종','도면과 대표 단면 자료에서 집계한 서로 다른 소재 명칭 수입니다. 실제 등급은 모델마다 다릅니다.']]
-    const facts=[...(spec[slug]||counts),['flow',stages?'제조 순서':'세부 부품',all.length,stages?'단계':'개',all.length+'개 중 '+known.length+'개에 기업·소재·공정 정보가 있습니다. 도면의 위치를 기준으로 셉니다.'],
+    const facts=[...(info.facts||spec[slug]||counts),['flow',stages?'제조 순서':'세부 부품',all.length,stages?'단계':'개',all.length+'개 중 '+known.length+'개에 기업·소재·공정 정보가 있습니다. 도면의 위치를 기준으로 셉니다.'],
       ['factory','관련 기업',firms('root').length,'곳','제품·부품에 연결한 기업과 기관의 수입니다. 일반적인 소재와 공정 예시도 포함합니다.']]
     const totals=['제품·부품','소재','공정'].map((label,i)=>{
       const valid=Object.values(nodes).flatMap(n=>n.edges).filter(e=>(e.kind.includes('소재')?1:e.kind.includes('공정')?2:0)===i)
       return [label,'',unique(valid.map(e=>e.id)).length]
     })
-    const [a,b,h]=headlines[slug]||[sector.split(' · ')[0],'',title]
+    const [a,b,h]=headlines[slug]||[info.brand||sector.split(' · ')[0],'',title]
     const head='<span>'+esc(a)+'</span>'+(b?'<i></i>'+esc(b):'')+'<strong>'+esc(h)+'</strong>'
     const chart='역할별 기업'
     function detail(p){

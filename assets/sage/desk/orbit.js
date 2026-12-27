@@ -9,14 +9,15 @@ const ease=t=>t*t*(3-2*t)
 
 // Orthographic inspection of the original design geometry. A part always
 // uses the same ID as its SVG counterpart and the right-hand hierarchy.
-export function orbit(host,slug,{reset,original,quiet,projection,repaint}){
+export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint}){
  const rocket=slug==='space-starship'
  let sheet
  const projected=()=>!!sheet?.projected()
  function turn(){if(projected())zoom=sheet.start(quiet())}
  const life=new AbortController(),{signal}=life
  let scene,camera,renderer,material,picker,direction,parts=[],size,animation
- let selected=null,split=true,gap=1,yaw=home[0],pitch=home[1],zoom=1
+ let selected=null,split=false,gap=0,yaw=home[0],pitch=home[1],zoom=1
+ let pendingPose
  const upright=[false,false]
  let loading=false,enabled=false,disposed=false
  const panel=document.createElement('div')
@@ -24,13 +25,20 @@ export function orbit(host,slug,{reset,original,quiet,projection,repaint}){
  panel.hidden=true
  panel.innerHTML='<div class="orbit-head"><button type="button" class="kit-caption" aria-label="원래 도면으로 돌아가기"><i class="kit-icon" data-icon="arrow-left" aria-hidden="true"></i>도면</button><span class="kit-caption" role="status">입체 구조 예시</span><label class="orbit-angle"><select class="kit-caption" aria-label="입체도 보는 방향"><option value="custom" disabled>자유</option><option value="iso">기본</option><option value="front">앞</option><option value="back">뒤</option><option value="left">왼쪽</option><option value="right">오른쪽</option><option value="top">위</option><option value="bottom">아래</option></select><i class="kit-icon" data-icon="chevron-down" aria-hidden="true"></i></label></div>'
  const notice=panel.querySelector('span'),control=panel.querySelector('select')
+ // A registered projection keeps its full stage. Share the header with the
+ // part path and the assembly button instead of shrinking the canvas.
+ const head=panel.querySelector('.orbit-head')
+ if(aligned){
+  head.hidden=true
+  host.closest('.stage').querySelector('.stagehead').insertBefore(head,host.closest('.stage').querySelector('#sgSplit'))
+ }
  host.append(panel)
  const hint=msg=>{notice.textContent=msg}
  const visible=()=>enabled&&!!renderer
  function cancel(){cancelAnimationFrame(animation);animation=0}
  function frame(){
   if(!visible())return
-  host.toggleAttribute('data-upright',!rocket&&!selected&&upright[+split])
+  host.toggleAttribute('data-upright',!sheet&&!selected&&upright[+split])
   if(projected())return
   const el=renderer.domElement,W=el.clientWidth,H=el.clientHeight
   if(!W||!H)return
@@ -149,15 +157,44 @@ export function orbit(host,slug,{reset,original,quiet,projection,repaint}){
    if(neighbor)return neighbor
   }
  }
- function close(){
-  cancel();enabled=false
-  panel.hidden=true
+ // A visit can be restored after this product's WebGL scene was released.
+ // Remember the angle in memory only, including a locked non-default view.
+ function pose(){
+  return visible()?{yaw,pitch,angle:control.value,sheet:projected()}:pendingPose
+ }
+ function applyPose(){
+  if(!pendingPose||!visible())return
+  cancel()
+  const saved=pendingPose
+  pendingPose=null
+  yaw=saved.yaw;pitch=saved.pitch;control.value=saved.angle
+  if(saved.sheet)sheet?.home()
+  else if(projected())sheet.start(true)
+  frame()
+ }
+ function suspend(){
+  enabled=false;pendingPose=null
+  panel.hidden=true;head.hidden=true
   delete host.dataset.orbit
+  delete host.dataset.upright
+  restore()
+ }
+ function restorePose(saved){
+  if(!saved){
+   if(enabled||!panel.hidden)suspend()
+   return
+  }
+  pendingPose=saved
+  if(visible())applyPose()
+  else open()
+ }
+ function close(){
+  suspend()
   original()
   reset()
   host.focus({preventScroll:true})
  }
- panel.querySelector('button').onclick=close
+ head.querySelector('button').onclick=close
  control.onchange=()=>{
   if(sheet&&control.value==='iso'){
    // Rejoin the original high-resolution layer at the matching camera
@@ -182,27 +219,31 @@ export function orbit(host,slug,{reset,original,quiet,projection,repaint}){
  }
  async function open(){
   if(visible())return
-  enabled=true;panel.hidden=false
+  enabled=true;panel.hidden=false;head.hidden=false
   if(rocket)host.dataset.starship='sheet'
+  if(aligned)host.dataset.projection='print'
   if(loading)return
   if(renderer){
-   host.dataset.orbit='ready';if(!rocket)reset();return
+   host.dataset.orbit='ready';if(!sheet)reset();applyPose();return
   }
   loading=true;control.disabled=true;hint('입체도 준비 중')
   try{
    const [rows,,rocketView]=await Promise.all([
     sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
-    rocket?import('./starship-orbit.js?v=atlas1'):null
+    rocket?import('./starship-orbit.js?v=atlas1'):aligned?import('./aligned-orbit.js?v=link1'):null
    ])
    if(disposed||!enabled)return
    const T=globalThis.THREE
-   if(rocket){
+   if(aligned){
+    sheet=rocketView.alignedOrbit(T,host,projection)
+    sheet.home()
+   }else if(rocket){
     sheet=await rocketView.starshipOrbit(T,rows,host,projection)
     if(disposed||!enabled){sheet.material.dispose();return}
     sheet.home()
    }
    renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})
-   renderer.setPixelRatio(rocket?2:Math.min(2,window.devicePixelRatio||1))
+   renderer.setPixelRatio(sheet?2:Math.min(2,window.devicePixelRatio||1))
    renderer.outputEncoding=T.sRGBEncoding
    renderer.domElement.setAttribute('aria-hidden','true')
    scene=new T.Scene()
@@ -234,17 +275,18 @@ export function orbit(host,slug,{reset,original,quiet,projection,repaint}){
    observer.observe(renderer.domElement)
    control.disabled=false;hint('입체 구조 예시')
    host.dataset.orbit='ready'
-   if(!rocket)reset()
+   if(!sheet)reset()
+   applyPose()
   }catch(e){
    if(disposed||!enabled)return
-   cleanup();enabled=false;original()
+   cleanup();enabled=false;pendingPose=null;head.hidden=true;delete host.dataset.projection;original()
    delete host.dataset.starship
    hint('입체도를 열 수 없습니다')
    console.warn('입체도 표시 실패',e)
   }finally{loading=false}
  }
- return {open,visible,projected,setView,restore,hit,drag,stepAngle,
+ return {open,visible,projected,setView,restore,pose,restorePose,hit,drag,stepAngle,
   scale(n){zoom=n;frame()},
-  dispose(){disposed=true;cancel();life.abort();cleanup();panel.remove();delete host.dataset.starship}
+  dispose(){disposed=true;cancel();life.abort();cleanup();panel.remove();head.remove();delete host.dataset.projection;delete host.dataset.starship}
  }
 }

@@ -1,5 +1,6 @@
 // Generate interactive schematic views from the shipped product drawings.
 // Input scripts must be the local trusted drawing templates.
+import {nativeProducts} from './native-products.mjs'
 import {readFileSync,writeFileSync,readdirSync,mkdirSync} from 'node:fs'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {resolve,join} from 'node:path'
@@ -11,16 +12,18 @@ const out=resolve(root,'assets/sage/solids')
 mkdirSync(out,{recursive:true})
 const wanted=process.argv.slice(2)
 const engines={detail:load('assets/diagram.js'),standard:load('assets/ai.js')}
-const counts={sedan:0,detail:0,standard:0,legacy:0}
+const counts={native:0,sedan:0,detail:0,standard:0,legacy:0}
 let n=0,num=0,bytes=0
 for(const path of readdirSync(join(root,'products'),{recursive:true})){
  if(!path.endsWith('.html'))continue
  const slug=path.split('/').pop().slice(0,-5)
  if(slug==='battery-process'||(wanted.length&&!wanted.includes(slug)))continue
  const html=load('products/'+path)
- const kind=slug==='automotive-tesla-model-s'?'sedan':html.includes('assets/diagram.js')?'detail':html.includes('assets/ai.js')?'standard':'legacy'
+ const kind=nativeProducts.has(slug)?'native':slug==='automotive-tesla-model-s'?'sedan':html.includes('assets/diagram.js')?'detail':html.includes('assets/ai.js')?'standard':'legacy'
  let data
- if(kind==='sedan'){
+ if(kind==='native'){
+  data=nativeProducts.get(slug).geometry().rows
+ }else if(kind==='sedan'){
   const {modelS}=await import('./model-s-geometry.mjs')
   const {detail}=await import('./solid-detail.mjs')
   const base=detail('automotive-tesla-model-y',load('products/automotive/automotive-tesla-model-y.html'),engines.detail)

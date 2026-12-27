@@ -1,10 +1,10 @@
 
 import {watchCloses} from './market.js'
-import shell from "./shell.js?v=genie1"
-import index from "../supply/index.js?v=genie1"
-import {rocketProjection} from "./drawing.js?v=atlas1"
-import {mount} from "./mount.js?v=atlas1"
-const aliases={models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
+import shell from "./shell.js?v=link1"
+import index from "../supply/index.js?v=link1"
+import {rocketProjection} from "./drawing.js?v=link1"
+import {mount} from "./mount.js?v=link1"
+const aliases={starlink:'space-starlink',models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 // The manufacturer is an evidence filter on a common EV platform.
 const platform='automotive-platform'
 const makes=['005380','000270','003620']
@@ -69,7 +69,10 @@ function trackVisit(){
   try{tip=Number(sessionStorage.getItem(visit.key))||0}catch{}
   tip=Math.max(visit.at,tip)
  }else{
-  visit=visit?{...visit,at:visit.at+1}:{key:'sage-visit-'+Date.now(),at:0}
+  // A map→product transition reloads the document. Only its explicit
+  // marker proves there is a previous in-site entry on a new page.
+  const fromScene=/^#scene(?:\/|$)/.test(history.state?.fromScene)
+  visit=visit?{...visit,at:visit.at+1}:{key:'sage-visit-'+Date.now(),at:fromScene?1:0}
   history.replaceState({...history.state,visit},'')
   tip=visit.at
   try{sessionStorage.setItem(visit.key,String(tip))}catch{}
@@ -118,7 +121,7 @@ async function openRoute(back=true){
    mounted?.dispose()
    mounted=null
    document.body.innerHTML=shell
-   mounted=mount({slug,maker,makes,platform,data,index,href,go,...assets})
+   mounted=mount({slug,maker,makes,platform,data,index,href,go,initialRoute:route,initialView:viewsByVisit.get(entry),...assets})
   }
   if(ticket!==id)return
   showVisits()
@@ -142,7 +145,7 @@ export async function start(context){
   readJSON('brands/kinds.json').catch(()=>({})),readJSON('company-names.ko.json').catch(()=>({})),
   readJSON('company-markets.json').catch(()=>null),readJSON('movers.json?v=close1').catch(()=>null),
   request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
-  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live','starship'].map(n=>style(n+'.css'+(['starship','live','pages'].includes(n)?'?v=atlas1':n==='supply'?'?v=input1':'')))
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live','starship'].map(n=>style(n+'.css'+(['starship','live','pages'].includes(n)?'?v=link1':n==='supply'?'?v=input1':'')))
  ])
  assets={...context,geo,brands,kinds,names,markets,movers,trade}
  checkCloses=watchCloses(assets,data=>mounted?.updateMovers(data))

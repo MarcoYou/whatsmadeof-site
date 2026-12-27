@@ -22,17 +22,40 @@ async function check(browser,touch){
   count+=await page.evaluate(async k=>{
    const img=document.querySelector('.scene-zoom img')
    await img.decode()
-   const points=sceneAtlas[k],anchors=Array.from(document.querySelectorAll('.page-layout.scenes .page-row'),a=>a.hash.split('/').pop())
+   const points=sceneAtlas[k],rows=Array.from(document.querySelectorAll('.page-layout.scenes .page-row'))
+   const anchors=rows.map(a=>a.dataset.location||a.hash.split('/').pop())
    if(img.naturalWidth!==1440||img.naturalHeight!==950||img.offsetHeight>img.offsetWidth*.66+1)throw Error(k+' scale')
-   if(anchors.length!==Object.keys(points).length||anchors.some(a=>!points[a]?.every(n=>n>0&&n<100)))throw Error(k+' anchors')
+   if(anchors.length!==Object.keys(points).length||new Set(anchors).size!==anchors.length||anchors.some(a=>!points[a]?.every(n=>n>0&&n<100)))throw Error(k+' anchors')
+   for(const row of rows.filter(r=>r.dataset.location)){
+    const target=document.querySelector('.scene-figure .scene-product[data-location="'+row.dataset.location+'"]')
+    if(!target||!target.offsetWidth||target.hash!==row.hash)throw Error(k+' product target')
+   }
    return anchors.length
   },key)
-  await press('.scene-zoom')
+  // The centre of the orbit scene opens the Starlink product.
+  await press('.scene-zoom .tool')
   await press('[data-magnify]')
   assert(await q('.scene-large').evaluate(e=>e.scrollWidth>e.clientWidth&&e.classList.contains('magnified')))
   await press('[data-magnify]')
   await page.keyboard.press('Escape')
   await q('dialog').waitFor({state:'hidden'})
+  if(key==='orbit'){
+   await page.evaluate(()=>{location.hash='sage/starship/scenes/orbit/starlink'})
+   const tile='.catalog-tile[href="#sage/space-starlink"]'
+   await q(tile).waitFor()
+   const hash=new URL(page.url()).hash
+   const row='.page-row[data-location=starlink]'
+   for(const selector of ['.scene-figure .scene-product[data-location=starlink]',row,tile]){
+    if(!touch&&selector===row)await q(selector).press('Enter')
+    else await press(selector)
+    await q('.desk[data-slug=space-starlink] #model[data-view=assembled][data-drag=fixed]').waitFor()
+    await press('header [data-action=back]')
+    await picker.waitFor()
+    assert.equal(new URL(page.url()).hash,hash)
+    assert.equal(await picker.inputValue(),key)
+    assert(await q(selector).evaluate(a=>a===document.activeElement),'restore '+selector)
+   }
+  }
  }
  assert.equal(count,90)
  await page.goto(new URL('explore.html#scene/campus',base).href)
@@ -44,7 +67,15 @@ async function check(browser,touch){
    const targets=[...document.querySelectorAll('#world [data-open]')]
    return targets.length===Object.keys(sceneAtlas[key]).length&&targets.every(t=>{
     const p=document.querySelector('#pins [data-id="'+t.dataset.open+'"]')
-    return p&&p.pos[0]===+t.getAttribute('cx')&&p.pos[1]===+t.getAttribute('cy')
+    if(!p)return false
+    if(t.localName==='rect'){
+     // Product links cover the body of the object, not just a point.
+     const {x,y,width,height}=t.getBBox()
+     const [u,v]=sceneAtlas[key][t.dataset.open]
+     return p.pos[0]===80+14.4*u&&p.pos[1]===-25+9.5*v&&
+      p.pos[0]>x&&p.pos[0]<x+width&&p.pos[1]>y&&p.pos[1]<y+height
+    }
+    return p.pos[0]===+t.getAttribute('cx')&&p.pos[1]===+t.getAttribute('cy')
    })
   },k),k)
  }
