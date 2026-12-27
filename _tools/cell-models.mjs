@@ -195,17 +195,6 @@ try{
    const rows=frames[0],left=Math.min(...rows.map(a=>a[2]+a[4]))-8,top=Math.min(...rows.map(a=>a[3]+a[5]))-8
    const width=Math.max(...rows.map(a=>a[2]+a[4]+a[6]))-left+8,height=Math.max(...rows.map(a=>a[3]+a[5]+a[7]))-top+8
    const markup=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${left} ${top} ${width} ${height}"><defs>${defs}</defs>${rows.map(([,i,x,y])=>`<g transform="translate(${x} ${y})">${shapes[i]}</g>`).join('')}</svg>`
-   const asset=await page.evaluate(async markup=>{
-     const im=new Image()
-     im.src=URL.createObjectURL(new Blob([markup],{type:'image/svg+xml'}))
-     await im.decode()
-     const c=document.createElement('canvas')
-     c.width=1144;c.height=884
-     const w=c.height*im.naturalWidth/im.naturalHeight
-     c.getContext('2d').drawImage(im,(c.width-w)/2,0,w,c.height)
-     return c.toDataURL('image/webp',.97).split(',')[1]
-   },markup)
-   fs.writeFileSync(root+'supply/thumbs/'+slug+'.webp',Buffer.from(asset,'base64'))
    fs.writeFileSync(root+'models/'+slug+'.json',JSON.stringify({gzip:gzipSync(JSON.stringify(model),{level:9}).toString('base64')}))
    fs.writeFileSync(root+'models/'+slug+'.svg',markup)
    console.log(slug,width,height,shapes.length,markup.length)

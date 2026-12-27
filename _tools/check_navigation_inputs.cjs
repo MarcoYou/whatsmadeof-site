@@ -11,6 +11,10 @@ async function check(browser,touch){
  const act=k=>'[data-action="'+k+'"]'
  const press=async s=>{
   const target=q(s)
+  // Scrolling down to the second panel collapses the mobile navigation.
+  if(touch&&s.startsWith('nav ')&&await target.evaluate(el=>el.inert)){
+   await q('nav .nav-handle').tap()
+  }
   if(!s.startsWith('nav ')&&!s.startsWith('header ')){
    await target.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
   }
@@ -82,6 +86,30 @@ async function check(browser,touch){
  await ready('products')
  await press('header .brand')
  await ready('home')
+ for(const panel of ['.home-recent','.home-trends']){
+  const cards=panel+' [data-home=cards]'
+  if(await q(panel).getAttribute('data-view')==='table')await press(cards)
+  for(const count of [9,4]){
+   assert.equal(await q(panel).getAttribute('data-view'),String(count))
+   assert.equal(await q(cards).innerText(),'')
+   assert.equal(await q(cards+' .kit-icon').getAttribute('data-icon'),count===9?'grid-nine':'grid')
+   const tiles=await page.locator(panel+' .product-card').evaluateAll(nodes=>nodes.map(node=>{
+    const img=node.querySelector('img'),style=getComputedStyle(img.parentElement)
+    return {slug:node.dataset.product,url:img.src,fit:getComputedStyle(img).objectFit,shadow:style.boxShadow}
+   }))
+   if(panel==='.home-recent')assert(tiles.length)
+   assert(tiles.length<=count)
+   for(const tile of tiles){
+    assert(new URL(tile.url).pathname.endsWith('/supply/thumbs/'+tile.slug+'.webp'))
+    assert.equal(tile.fit,'contain')
+    assert.equal(tile.shadow,'none')
+   }
+   await press(cards)
+  }
+  await press(panel+' [data-home=table]')
+  await press(cards)
+  assert.equal(await q(panel).getAttribute('data-view'),'9')
+ }
  await press('nav '+act('products'))
  await ready('catalog')
  assert.equal(await q('#findProduct').inputValue(),'')

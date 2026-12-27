@@ -54,7 +54,6 @@ try{
   },xml)
   write(name+'.webp',Buffer.from(enc,'base64'))
  }
- await preview(closed,880,680,'supply/thumbs/'+slug)
  await preview(closed,210,160,'desk/'+slug)
  const y='automotive-tesla-model-y'
  const base=JSON.parse(gunzipSync(Buffer.from(JSON.parse(read('assets/sage/solids/'+y+'.json')).gzip,'base64')))

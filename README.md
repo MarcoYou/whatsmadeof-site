@@ -95,8 +95,11 @@ node _tools/tesla-exterior.mjs
 node _tools/dgx-exterior.mjs
 node _tools/bonder-exterior.mjs
 node _tools/enclosures.mjs
+node _tools/assembled-thumbs.mjs
 python3 _tools/check_pages.py
 ```
+
+홈, 제품 탐색, 종목 상세의 제품 그림은 고정 상태의 완조립 외관을 사용한다. 외관 작업을 마친 뒤 `node _tools/assembled-thumbs.mjs`로 WebP를 만들고 같은 Chromium에서 `--check`로 비교한다. 제품 키를 뒤에 붙이면 선택한 제품만 갱신한다. 제조 공정에 사용한 제품을 갱신하면 공정 그림도 함께 갱신한다. 그림을 교체할 때는 `drawing.js`의 `productPreview`와 상위 모듈의 캐시 버전을 갱신한다.
 
 기본 도면을 다시 만들면 해당 제품의 외관도 다시 생성한다. `project-sedan.mjs`는 두 차종의 외관 생성을 포함한다. 부분 빌드의 경우에도 `ai-dgx-spark`는 `dgx-exterior.mjs`, `ai-bonder`는 `bonder-exterior.mjs`, 나머지 장비의 외장 패널은 `enclosures.mjs`로 갱신한다. `separate-sheets.mjs`는 인바와 스테인리스 멤브레인의 받침판 간격을 고정 도면과 입체 모형에 함께 반영한다. [상태와 검수 절차](_tools/product-entry.md)를 참고한다.
 
@@ -106,7 +109,7 @@ python3 _tools/check_pages.py
 
 `native-memory.mjs`와 `native-socamm.mjs`는 반도체 제품의 패키지, 다이, 기판과 접합부를 그린다. DGX 스파크의 LPDDR5X 8개와 SOCAMM2의 적층 예시는 각각 원본의 배치를 따른다. 각인은 부품을 식별하기 위한 설명용 표기다. HBM3E와 HBM4의 봉지재는 조립할 때 최상단 다이 위로 드러나는 안쪽 벽만 그린다.
 
-DGX와 SOCAMM2만 다시 만들려면 기준 커밋이 있는 저장소에서 `node _tools/build-native.mjs '' ai-dgx-spark semiconductor-socamm`을 실행한다. 생성한 JSON과 WebP를 함께 반영하고 `assets/sage/catalogue.js`의 도면 캐시 버전을 함께 관리한다. `node _tools/check_memory_art.mjs .`는 두 프레임의 도형 참조, 썸네일, 칩 수와 가림 처리를 검사한다. 같은 검사가 `check_pages.py`에도 포함된다.
+DGX와 SOCAMM2만 다시 만들려면 기준 커밋이 있는 저장소에서 `node _tools/build-native.mjs '' ai-dgx-spark semiconductor-socamm`, `node _tools/dgx-exterior.mjs`, `node _tools/assembled-thumbs.mjs ai-dgx-spark semiconductor-socamm` 순서로 실행한다. 생성한 JSON과 WebP를 함께 반영하고 `assets/sage/catalogue.js`의 도면 캐시 버전을 함께 관리한다. `node _tools/check_memory_art.mjs .`는 두 프레임의 도형 참조, 썸네일, 칩 수와 가림 처리를 검사한다. 같은 검사가 `check_pages.py`에도 포함된다.
 
 ## 산업 연결 지도
 
@@ -138,7 +141,7 @@ FROM directory WHERE name_ko = '오토리브';
 
 ## 홈과 즐겨찾기
 
-- [홈](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/starship/home)에서 최근 본 제품과 주목받는 제품의 보기 방식을 각각 선택한다. 처음에는 왼쪽에 9개 카드, 오른쪽에 표가 나온다. 두 패널에서 카드 보기는 9개로 시작하고 카드 버튼을 다시 누르면 4개와 9개를 번갈아 표시한다. 표는 9행씩 표시한다. 정렬을 바꾸면 최근순 또는 상승률순으로 돌아가는 버튼이 나타난다.
+- [홈](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/starship/home)에서 최근 본 제품과 주목받는 제품의 보기 방식을 각각 선택한다. 처음에는 왼쪽에 9개 카드, 오른쪽에 표가 나온다. 두 패널에서 카드 보기는 9개로 시작하고 카드 버튼을 다시 누르면 4개와 9개를 번갈아 표시한다. 버튼의 네모 배열은 현재 카드 수에 따라 2×2 또는 3×3으로 바뀐다. 표는 9행씩 표시한다. 정렬을 바꾸면 최근순 또는 상승률순으로 돌아가는 버튼이 나타난다.
 - 이 브라우저에 최근 본 제품 18개와 두 패널의 보기 방식을 저장한다. 별표를 누르면 제품과 부품을 각각 [즐겨찾기](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/starship/catalog/saved)에 저장한다. 부품 키는 제품별로 관리한다.
 - 주목받는 제품은 도감에서 연결한 보통주가 5거래일간 주가 기준으로 10% 이상 오른 제품이다. 등락률은 종목에 속한다. 제품마다 가장 많이 오른 종목을 먼저 표시한다. 행의 화살표나 카드의 종목을 누르면 연결한 부품과 근거 유형이 나온다. 그 관계만으로 실제 공급 여부나 주가 상승 원인을 알 수 없다.
 - [Market closes](https://github.com/MarcoYou/whatsmadeof-site/actions/workflows/market-close.yml)가 평일에 거래소별 달력과 조기 종료, 서머타임을 확인한다. 장 마감 20분 이후 첫 예약 실행부터 Yahoo Finance의 일봉을 검증한다. 예약 실행이나 시세 제공이 늦어질 수 있다. 일부 종목이 빠지면 다음 실행에서 다시 확인한다. 달력이 만료되거나 시장별 유효 비율이 90% 미만이면 해당 시장의 마지막 검증일을 유지한다.

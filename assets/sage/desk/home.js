@@ -1,4 +1,4 @@
-import {spotlight,observeTrends} from './spotlight.js?v=native1'
+import {spotlight} from './spotlight.js?v=whole1'
 
 // Use the same six closes for the line and its five-session return.
 function spark({series},slug){
@@ -84,11 +84,11 @@ export function homePanels(host,opts){
   let page=Number.isInteger(previous?.page)?previous.page:0
   let sort=cols.some(([k])=>k===previous?.sort)?previous.sort:defaultSort
   let dir=sort===previous?.sort&&previous?.dir===1?1:sort==='order'?1:-1
-  let clear,clearDetail
+  let clearDetail
   const button=(id,label,body,attrs='')=>`<button type="button" data-home="${id}" aria-label="${label}" title="${label}" ${attrs}>${body}</button>`
   function card(row){
-   const {slug,title:name,sector,quotes,company,pct}=row
-   const photo=market?trends.art(row):`<a class="catalog-tile" href="${href(slug)}" aria-label="${esc(name)} 제품 구조"><img loading="lazy" src="${thumb(slug)}" alt=""></a>`
+   const {slug,title:name,sector,company,pct}=row
+   const photo=`<a class="catalog-tile" href="${href(slug)}" aria-label="${esc(name)} 제품 구조"><img loading="lazy" src="${thumb(slug)}" alt=""></a>`
    const caption=market?button('show-'+slug,esc(name)+' 관련 종목과 부품 보기',`<span>${esc(company)}</span>${move(pct)}${ic('chevron-down')}`,`class="quote-caption kit-caption" aria-expanded="false"`):`<span class="kit-caption">${esc(sector)}</span>`
    return `<article class="product-card" data-product="${slug}">${photo}
     <div class="marked-name"><a class="kit-label" href="${href(slug)}">${esc(name)}</a>${star(slug,'root',name)}</div>
@@ -118,7 +118,7 @@ export function homePanels(host,opts){
    const sorted=[...items].sort((a,b)=>dir*(typeof a[sort]==='string'?a[sort].localeCompare(b[sort],'ko'):a[sort]-b[sort]))
    const rows=sorted.slice(page*limit,(page+1)*limit)
    const views=button('table','표 보기',ic('table'),`aria-pressed="${table}"`)+
-    button('cards',table?'카드 '+size+'개 보기':`현재 카드 ${size}개 · ${13-size}개로 변경`,ic('grid')+`<span class="kit-caption">${size}</span>`,`aria-pressed="${!table}"`)
+    button('cards',table?'카드 '+size+'개 보기':`현재 카드 ${size}개 · ${13-size}개로 변경`,size===9?ic('grid-nine'):ic('grid'),`aria-pressed="${!table}"`)
    const pager=pages>1?`<div class="home-pager">
     ${button('prev','이전 페이지',ic('chevron-left'),page===0?'disabled':'')}
     <span class="kit-caption" aria-live="polite">${page+1} / ${pages}</span>
@@ -128,14 +128,13 @@ export function homePanels(host,opts){
     ?button('reset',market?'5거래일 상승률순으로 복귀':'최근 본 순서로 복귀',
      `${esc(sortedBy)} ${dir>0?'↑':'↓'} ${ic('reset')} ${market?'상승률순':'최근순'}`,'class="home-reset kit-caption"'):''
    const body=!rows.length?`<p class="kit-body">${empty}</p>`:table?sheet(rows):`<div class="product-grid">${rows.map(card).join('')}</div>`
-   clear?.();clearDetail?.()
+   clearDetail?.()
    section.dataset.view=table?'table':size
    section.innerHTML=`<div class="home-head"><h2 class="kit-heading">${title} <small class="kit-caption">${items.length}</small></h2>
     <div class="home-switch" role="group" aria-label="${title} 보기 방식">${views}</div></div>
     <div class="home-tools">${info}${reset}${pager}</div>${body}`
    attachLinks(section)
    section.scrollTop=0
-   if(market)clear=observeTrends(section)
    if(focus){
     let target=section.querySelector(`[data-home="${focus}"]`)
     if(target?.disabled)target=section.querySelector('.home-pager button:enabled')
@@ -178,8 +177,7 @@ export function homePanels(host,opts){
     resize.observe(section)
     control.setAttribute('aria-expanded','true')
     control.setAttribute('aria-controls',detail.id)
-    const stop=observeTrends(detail)
-    clearDetail=()=>{resize.disconnect();stop()}
+    clearDetail=()=>resize.disconnect()
     detail.scrollIntoView({block:'nearest'})
    }
   }
@@ -207,6 +205,6 @@ export function homePanels(host,opts){
   }
   paint()
   section.addEventListener('click',click)
-  return ()=>{clear?.();clearDetail?.();section.removeEventListener('click',click)}
+  return ()=>{clearDetail?.();section.removeEventListener('click',click)}
  }
 }

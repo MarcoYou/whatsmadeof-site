@@ -115,25 +115,11 @@ if(process.argv.includes('--check-data')){
  console.log(slug,'catalogue and geometry in sync')
  process.exit(0)
 }
-// Render the assembled frame only. No duplicate preview illustration or artwork URL.
-const frame=art.frames[1]
-assert.ok(frame.every(r=>!r[2]&&!r[3]))
-const [x,y]=[4,5].map(i=>Math.min(...frame.map(r=>r[i]))-9)
-const [w,h]=[4,5].map((i,j)=>Math.max(...frame.map(r=>r[i]+r[i+2]))-[x,y][j]+9)
-const markup='<svg xmlns="http://www.w3.org/2000/svg" width="880" height="680" viewBox="'+[x,y,w,h].join(' ')+'"><defs>'+art.defs+'</defs>'+frame.map(r=>art.shapes[r[1]]).join('')+'</svg>'
+const {thumbnail:renderPreview}=await import('./assembled-thumbs.mjs')
 const {chromium}=createRequire(import.meta.url)('playwright')
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox']})
 try{
- const tab=await browser.newPage()
- const encoded=await tab.evaluate(async xml=>{
-  const im=new Image(),canvas=document.createElement('canvas')
-  canvas.width=880;canvas.height=680
-  im.src=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}))
-  await im.decode()
-  canvas.getContext('2d').drawImage(im,0,0)
-  return canvas.toDataURL('image/webp',.95).split(',')[1]
- },markup)
- out.set(thumbnail,Buffer.from(encoded,'base64'))
+ out.set(thumbnail,await renderPreview(await browser.newPage(),art))
 }finally{await browser.close()}
 for(const [name,value] of out){
  const file=new URL(name,base)

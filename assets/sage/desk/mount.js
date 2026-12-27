@@ -1,11 +1,11 @@
 
-import {draw,processDiagram} from './drawing.js?v=layers3'
+import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=whole1'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=layers3'
 import {viewDefaults} from './view-defaults.js?v=layers3'
 import {supplyPage} from './supply.js?v=input1'
 import {marketView} from './market-view.js?v=input1'
 import {companyDirectory} from './company-names.js'
-import {homePanels} from './home.js?v=input1'
+import {homePanels} from './home.js?v=whole1'
 import {favorites} from './favorites.js'
 import {structureFor,originFor} from './structures.js'
 import {mobileNav} from './mobile-nav.js?v=genie1'
@@ -18,7 +18,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s).toLowerCase().replace(/[\s·.()_-]/g,'').replaceAll('스타쉽','스타십')
 const highlight={'automotive-tesla-model-s':'Tesla','automotive-tesla-model-y':'Tesla','space-starship':'SpaceX','semiconductor-hbm':'SK hynix','ai-dgx-spark':'NVIDIA','semiconductor-cowos':'NVIDIA','semiconductor-npu-card':'FuriosaAI'}
 const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L2':'구동 장치','L7-0':'시트','L4-0':'라디에이터','L7-3':'스티어링 휠'}
-const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp?v='+sageCatalogue.artVersion(s)
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 export function mount({slug,maker,makes,platform,data,index,href,go,geo,brands,kinds,names,markets,movers,views,places,sceneAtlas,trade,initialRoute='',initialView}){

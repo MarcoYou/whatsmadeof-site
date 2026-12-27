@@ -1,6 +1,8 @@
 // Rebuild the native projections from the published source geometry.
+// Run assembled-thumbs.mjs only after the exterior passes (see README).
 // Run cell-models.mjs first. Then run this script with Node, Playwright,
 // Chromium and a full checkout, or supply a clean source models directory.
+import {stages} from './assembled-thumbs.mjs'
 import {nativeProducts} from './native-products.mjs'
 import fs from 'node:fs'
 import {gzipSync,gunzipSync} from 'node:zlib'
@@ -22,7 +24,6 @@ const {products}=JSON.parse(read('supply/index.js').replace(/^export default /,'
 // Four of the earlier detailed drawings used the open bounds for some
 // closed fragments. Only refresh their closed bounds, leaving the SVG intact.
 const reframe=new Set(['power-transformer-large','semiconductor-cowos','semiconductor-hbm','semiconductor-hbm4'])
-const stages=['battery-coater','battery-stacker','battery-ncm-pouch','battery-formation','automotive-pack']
 function baseModel(slug){
  const p=slug+'.json'
  const doc=JSON.parse(source?fs.readFileSync(join(source,p)):execFileSync('git',['show',original+':assets/sage/models/'+p],{cwd,maxBuffer:16*1024*1024}))
@@ -37,37 +38,8 @@ function picture({frames,shapes,defs}){
  const d=Math.max(w,h)*.023+.25
  return svg('viewBox="'+[x-d,y-d,w+2*d,h+2*d].join(' ')+'"><defs>'+defs+'</defs>'+rows.map(([,i,x,y])=>'<g transform="translate('+x+' '+y+')">'+outline(shapes[i])+'</g>').join(''))
 }
-function processArt(){
- const slots=[[5,32,354,256],[400,32,312,256],[750,24,302,262],[93,351,417,316],[550,351,430,316]]
- const chevron=(x,y,a)=>'<path transform="translate('+x+' '+y+') rotate('+a+')" d="M-12 -19L7 0L-12 19" stroke="#698477" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
- const stagesArt=stages.map((slug,i)=>{
-   const [x,y,w,h]=slots[i]
-   return read('models/'+slug+'.svg').replace('<svg ','<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ')
-     .replace(/(id="|url\(#|href="#)/g,'$1stage-'+i+'-')
- }).join('')
- return svg('viewBox="0 0 1060 708">'+stagesArt+chevron(367,163,0)+chevron(735,163,0)+chevron(532,511,0))
-}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']})
 const page=await browser.newPage()
-const issues=[]
-page.on('console',msg=>{if(msg.type()==='error')issues.push(msg.text())})
-async function thumb(slug,markup){
- const encoded=await page.evaluate(async xml=>{
-   const im=new Image(),c=document.createElement('canvas')
-   c.width=880;c.height=680
-   const uri=URL.createObjectURL(new Blob([xml.replace('<svg ','<svg width="880" height="680" ')],{type:'image/svg+xml'}))
-   im.src=uri
-   try{
-     await im.decode()
-     const g=c.getContext('2d')
-     g.drawImage(im,0,0,c.width,c.height)
-     if(!g.getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>88))throw Error('empty preview')
-     return c.toDataURL('image/webp',.95).split(',')[1]
-   }finally{URL.revokeObjectURL(uri)}
- },markup)
- if(issues.length)throw Error(slug+' '+issues.slice(0,3))
- write('supply/thumbs/'+slug+'.webp',Buffer.from(encoded,'base64'))
-}
 try{
  let count=0,pieces=0,total=0
  for(const [slug,[,,rows]] of Object.entries(products)){
@@ -103,7 +75,6 @@ try{
    }
    for(const rows of frames)for(const row of rows)if(boxes[row[1]])row.splice(4,4,...boxes[row[1]])
    const markup=picture(model)
-   await thumb(slug,markup)
    if(equipment)write('models/'+slug+'.svg',markup)
    write('models/'+slug+'.json',JSON.stringify({gzip:gzipSync(JSON.stringify(model),{level:9}).toString('base64')}))
    if(plain)count++
@@ -111,6 +82,5 @@ try{
    console.log(total,slug,shapes.length,markup.length)
  }
  if(!wanted.size&&count!==125)throw Error('Source catalogue changed')
- if(!wanted.size||stages.some(slug=>wanted.has(slug)))await thumb('battery-process',processArt())
  console.log('Built',total,'models with',pieces,'pieces')
 }finally{await browser.close()}

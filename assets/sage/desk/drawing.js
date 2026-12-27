@@ -6,6 +6,13 @@ import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
   return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))
 }
+export function bounds(rows,pad=.05){
+  const x=Math.min(...rows.map(r=>r[2]+r[4])),y=Math.min(...rows.map(r=>r[3]+r[5]))
+  const w=Math.max(...rows.map(r=>r[2]+r[4]+r[6]))-x,h=Math.max(...rows.map(r=>r[3]+r[5]+r[7]))-y
+  const d=Math.max(w,h)*pad+.25
+  return [x-d,y-d,w+2*d,h+2*d]
+}
+export const exteriorRows=art=>art.exterior||art.frames[1]
   export function draw(data,host,pick,slug,{movable,modeAtRoot,initialPart}){
     const {frames,shapes,defs,labels}=data
     const tire=k=>slug==='automotive-tesla-model-y'&&k==='L3-5'
@@ -27,12 +34,6 @@ export function outlines(shapes){
       const pores=alone?geometry[data.isolated?.[k]?.[view]]||'':''
       return `<g data-piece="${k}" data-shape="${i}" transform="translate(${x} ${y})"${ignore}>${backing}${geometry[i]}${pores}</g>`
     }).join('')
-    function bounds(rows,pad=.05){
-      const x=Math.min(...rows.map(r=>r[2]+r[4])),y=Math.min(...rows.map(r=>r[3]+r[5]))
-      const w=Math.max(...rows.map(r=>r[2]+r[4]+r[6]))-x,h=Math.max(...rows.map(r=>r[3]+r[5]+r[7]))-y
-      const d=Math.max(w,h)*pad+.25
-      return [x-d,y-d,w+2*d,h+2*d]
-    }
     const rect=(k,rows,pad)=>tire(k)?[387,706,54,57]:bounds(rows,pad)
     const sampleCache=new Map()
     function sample(node,k){
@@ -53,7 +54,7 @@ export function outlines(shapes){
     // removed). Otherwise the middle stop is a real pose on the assembly path.
     const cutaway=!!data.exterior
     const timeAt=m=>cutaway&&m==='partial'?1:1-gapFor(m)
-    const outside=data.exterior||frames[1],inside=data.partial||frames[1]
+    const outside=exteriorRows(data),inside=data.partial||frames[1]
     const boxes={assembled:cutaway?bounds(outside,.022):fullBoxes[1],
      partial:data.partial?bounds(inside,.022):fullBoxes[1],exploded:fullBoxes[0]}
     let active=null,mode=modeAtRoot,box,view,transition,cache
@@ -398,7 +399,9 @@ export async function rocketProjection(){
    })
    document.head.append(script)
  }
- const art=await rocket
+ return rocketDrawing(await rocket)
+}
+export function rocketDrawing(art){
  const shapes=[]
  const frames=art.frames.map(f=>f.items.map(([id,x,y,w,h,index])=>{
    const i=shapes.push(`<image width="${w}" height="${h}" preserveAspectRatio="none" href="${art.sprites[index]}"/>`)-1
@@ -409,13 +412,14 @@ export async function rocketProjection(){
  const exterior=frames[1].filter(([key])=>key==='ref')
  return {frames,shapes,defs:'',labels:art.frames.map(f=>f.labels),exterior}
 }
+export const productPreview=slug=>'assets/sage/supply/thumbs/'+slug+'.webp?v=whole1'
 export function processDiagram(host,nodes,pick,initialPart){
  const keys=Object.keys(nodes).filter(k=>k!=='root')
- const source=k=>'assets/sage/models/'+nodes[k].links[0]+'.svg?v=native1'
+ const source=k=>productPreview(k?nodes[k].links[0]:'battery-process')
  const sample=(el,key)=>{
   const img=new Image()
   img.alt=''
-  img.src=key?source(key):'assets/sage/supply/thumbs/battery-process.webp?v=native1'
+  img.src=source(key)
   el.replaceChildren(img)
  }
  const board=document.createElement('div')

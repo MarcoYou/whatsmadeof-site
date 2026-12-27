@@ -337,7 +337,7 @@ html:has(.desk dialog[open]){overflow:hidden}
 .desk .trend-copy{min-width:0}
 .desk .trend-copy .marked-name{justify-content:space-between}
 .desk .trend-art{display:grid;place-items:center;min-height:var(--touch-target);border-radius:var(--radius-tile);padding:var(--space-2)}
-.desk .trend-art img{width:100%;height:clamp(110px,24cqw,165px)}
+.desk .trend-art img{object-fit:contain;width:100%;height:clamp(110px,24cqw,165px)}
 .desk .trend-stock{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-2)}
 .desk .trend-stock a,.desk .trend-copy .marked-name a{min-height:var(--touch-target);align-items:center;display:flex;gap:var(--space-2);overflow-wrap:anywhere;word-break:keep-all}
 .desk .trend-stock .badge{width:var(--space-7);height:var(--space-7)}
@@ -350,7 +350,6 @@ html:has(.desk dialog[open]){overflow:hidden}
 .desk .trend-part small{margin-left:auto;text-align:right}
 .desk .trend-part .kit-icon{width:var(--space-4);height:var(--space-4);flex:none}
 .desk .trend :is(a,summary):hover{color:var(--live-ink)}
-.desk .trend-art:hover{background:var(--well)}
 [data-theme=dark] .desk .trend-art img{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--on-media) 26%,transparent))}
 @container (max-width:420px){
  .desk .trend{grid-template-columns:minmax(0,1fr);gap:0}
@@ -367,6 +366,11 @@ html:has(.desk dialog[open]){overflow:hidden}
 .desk .home :is(.home-switch,.home-pager) button,.desk .expand-quote{
  display:inline-flex;justify-content:center;align-items:center;gap:var(--space-1);
  min-height:var(--touch-target);min-width:var(--touch-target);color:var(--ink-2);border-radius:var(--pill)
+}
+/* Match the Sage grid icon's size, outline and pressed fill at 3 × 3. */
+.home-switch [data-icon="grid-nine"]{
+ --_i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='black' stroke-width='1.35' stroke-linejoin='round' d='M3 3H17V17H3ZM7.67 3V17M12.33 3V17M3 7.67H17M3 12.33H17'/%3E%3C/svg%3E");
+ --_o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 2h4v4H2zM8 2h4v4H8zM14 2h4v4h-4zM2 8h4v4H2zM8 8h4v4H8zM14 8h4v4h-4zM2 14h4v4H2zM8 14h4v4H8zM14 14h4v4h-4z'/%3E%3C/svg%3E")
 }
 .desk .home .home-switch button{padding-inline:var(--space-3)}
 .desk .home .home-switch [aria-pressed=true]{background:var(--pick-look);box-shadow:var(--pick-lift);color:var(--ink)}
@@ -403,7 +407,7 @@ html:has(.desk dialog[open]){overflow:hidden}
 .home-data .col-sector{width:20%}
 .desk .home-name,.desk .home-company,.desk .count-link{display:flex;align-items:center;min-height:var(--touch-target);gap:var(--space-2)}
 .desk .home-name{min-width:0;flex:1}
-.desk .home-name img{flex:none;width:var(--space-8);height:var(--space-8)}
+.desk .home-name img{object-fit:contain;flex:none;width:var(--space-8);height:var(--space-8)}
 .desk .home-name small{display:none}
 .desk .row-label{margin-left:calc(-1 * var(--space-2))}
 .home-recent .row-label{margin-left:0}
@@ -421,13 +425,16 @@ html:has(.desk dialog[open]){overflow:hidden}
 }
 .desk .product-card>.kit-caption{color:var(--ink-2);text-align:center}
 .desk .product-card .favorite{position:absolute;right:0;top:0}
-.desk .product-card>a{border-radius:var(--radius-tile);background:var(--well);padding:var(--space-3);box-shadow:var(--press-sm)}
-.desk .product-card>a:hover{background:var(--pick-look);box-shadow:var(--pick-lift)}
+.desk .product-card>a,.desk .product-card>a:hover{background:transparent;box-shadow:none}
+.desk .trend-art:is(:hover,:focus-visible)+.trend-copy .marked-name a,
+.desk .product-card>a:is(:hover,:focus-visible)+.marked-name a{color:var(--live-ink)}
+/* Leave the star its own corner, even on wide, low silhouettes. */
+.desk .product-card>a{padding-inline:var(--space-7)}
 .desk .product-card>a img{height:clamp(112px,min(32cqw,18dvh),220px);width:100%}
 .desk [data-view="9"] .product-card>a{padding-block:var(--space-2)}
 .desk [data-view="9"] .product-card>a img{height:clamp(68px,min(21cqw,33dvh - 226px),122px)}
 .desk .home-recent[data-view="9"] .product-card>.kit-caption{display:grid;align-items:center;min-height:var(--touch-target)}
-.desk .product-card>a img{pointer-events:none}
+.desk .product-card>a img{pointer-events:none;object-fit:contain}
 @media(min-width:980px){
  .desk [data-view="9"] .product-card>a img{height:clamp(62px,min(20cqw,33dvh - 239px),105px)}
 }
@@ -463,7 +470,7 @@ html:has(.desk dialog[open]){overflow:hidden}
  .desk .home [data-view="9"] .product-grid{gap:var(--space-2)}
  .desk [data-view="9"] .product-card .marked-name a{font-size:var(--fs-caption)}
  .desk [data-view="9"] .product-card .quote-caption{gap:0 var(--space-1)}
- .desk [data-view="9"] .product-card>a{padding-top:var(--space-6)}
+ .desk .home .product-card>a{padding:var(--space-8) var(--space-1) var(--space-1)}
  .desk [data-view="9"] .product-card>a img{height:clamp(70px,18cqw,85px)}
  .desk [data-view="9"] .product-card .favorite .kit-icon{width:var(--space-4);height:var(--space-4)}
 
@@ -492,7 +499,6 @@ html:has(.desk dialog[open]){overflow:hidden}
  .desk .home-data .col-pct{width:35%}
  .desk .home .home-switch button{padding-inline:var(--space-1)}
  .desk .home .home-head{gap:0}
- .desk .home .product-card>a{padding:var(--space-2)}
 }
 .desk .home-reset{min-height:var(--touch-target);color:var(--ink-2);display:flex;align-items:center;gap:var(--space-2)}
 .desk .home-reset .kit-icon{width:var(--space-4);height:var(--space-4)}
