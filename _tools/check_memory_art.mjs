@@ -9,7 +9,12 @@ import {chipModels} from './native-memory.mjs'
 const root=resolve(process.argv[2]||'.','assets/sage')
 const artVersion=runInNewContext(readFileSync(resolve(root,'catalogue.js'),'utf8')+'\nsageCatalogue.artVersion')
 const products=JSON.parse(readFileSync(resolve(root,'supply/index.js'),'utf8').replace(/^export default /,'').trim().replace(/;$/,'')).products
-assert.deepEqual(new Set(Object.keys(products).filter(k=>artVersion(k)==='chips1')),chipModels,'Art cache keys')
+const updated=new Set(['ai-dgx-spark','ai-enterprise-ssd'])
+for(const slug of Object.keys(products)){
+ const version=artVersion(slug)
+ if(updated.has(slug))assert.equal(version,'layers3',slug+' exterior cache key')
+ else assert.equal(version==='chips1',chipModels.has(slug),slug+' chip cache key')
+}
 
 for(const slug of chipModels){
  const raw=JSON.parse(readFileSync(resolve(root,'models',slug+'.json')))

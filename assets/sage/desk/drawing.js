@@ -1,11 +1,12 @@
-import {orbit} from './orbit.js?v=link1'
+import {orbit} from './orbit.js?v=layers3'
+import {gapFor,stackBand} from './layer-control.js?v=layers3'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=sedan1'
-import {viewport} from './viewport.js?v=atlas1'
+import {viewport} from './viewport.js?v=layers3'
 import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
   return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))
 }
-  export function draw(data,host,pick,slug,{movable,assembled,initialPart}){
+  export function draw(data,host,pick,slug,{movable,modeAtRoot,initialPart}){
     const {frames,shapes,defs,labels}=data
     const tire=k=>slug==='automotive-tesla-model-y'&&k==='L3-5'
     const NS='http://www.w3.org/2000/svg'
@@ -46,23 +47,42 @@ export function outlines(shapes){
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
     const quiet=()=>reduced.matches||host.closest('[data-motion="none"]')
     const plan=assemblyPlan(frames,slug,bounds)
-    const projections=[]
+    const projections=new Map()
     const fullBoxes=labels?[[159,156,368,516],[172,210,268,425]]:frames.map(rows=>bounds(rows,.022))
-    let active=null,isSplit=!assembled,box,view,transition,cache
+    // An authored cutaway can share the closed geometry (e.g. car body
+    // removed). Otherwise the middle stop is a real pose on the assembly path.
+    const cutaway=!!data.exterior
+    const timeAt=m=>cutaway&&m==='partial'?1:1-gapFor(m)
+    const outside=data.exterior||frames[1],inside=data.partial||frames[1]
+    const boxes={assembled:cutaway?bounds(outside,.022):fullBoxes[1],
+     partial:data.partial?bounds(inside,.022):fullBoxes[1],exploded:fullBoxes[0]}
+    let active=null,mode=modeAtRoot,box,view,transition,cache
     const group=html=>{
       const g=document.createElementNS(NS,'g')
       g.innerHTML=html
       return g
     }
     function draw(coords){svg.setAttribute('viewBox',coords.join(' '));view=coords}
-    function layer(split,k=null){
-      const i=split?0:1
-      if(!k&&projections[i])return projections[i]
-      const legend=!k&&labels?labels[i].map(([n,x,y])=>`<text x="${x}" y="${y}" font-size="10" fill="currentColor" text-anchor="middle">${n}</text>`).join(''):''
-      const art=arrange(part(frames[i],k),'detail')
-      const g=group(labels?`<g data-print>${art}</g>${legend}`:art)
+    function layer(m,k=null){
+      if(!k&&projections.has(m))return projections.get(m)
+      const i=k||m==='exploded'?0:1
+      const legend=labels&&!k&&m!=='assembled'?labels[i].map(([n,x,y])=>`<text x="${x}" y="${y}" font-size="10" fill="currentColor" text-anchor="middle">${n}</text>`).join(''):''
+      let g
+      if(!k&&m==='partial'&&!cutaway){
+        // The paused pose must remain vector and pickable, even if playback
+        // used a cached raster for a particularly detailed assembly.
+        const open=group(plan.groups.map(g=>`<g>${arrange(g.rows,'detail')}</g>`).join(''))
+        boxes.partial=pose(plan,{stages:[],open},timeAt(m),...fullBoxes)
+        g=group('')
+        if(labels)open.setAttribute('data-print','')
+        g.append(open)
+      }else{
+        const rows=i===0?frames[0]:m==='partial'?inside:outside
+        const art=arrange(part(rows,k),'detail')
+        g=group(labels?`<g data-print>${art}</g>${legend}`:art)
+      }
       if(tire(k))g.setAttribute('clip-path','url(#oneTyre)')
-      if(!k)projections[i]=g
+      if(!k)projections.set(m,g)
       return g
     }
     const definitions=document.createElementNS(NS,'defs')
@@ -88,7 +108,7 @@ export function outlines(shapes){
       return true
     }
     const solid=orbit(host,slug,{
-      aligned:data.alignedOrbit,reset:()=>camera.reset(),quiet,projection:()=>({box,view,fullBoxes}),repaint:()=>camera.zoom(1),
+      art:data,aligned:data.alignedOrbit,reset:()=>camera.reset(),quiet,projection:()=>({box,view,fullBoxes,mode}),repaint:()=>camera.zoom(1),
       original:()=>{
         const fixed=host.closest('.stage').querySelector('[name=drag-mode][value=fixed]')
         fixed.checked=true
@@ -98,7 +118,14 @@ export function outlines(shapes){
     const camera=viewport(host,{
       orbit:solid,
       paint:draw,interrupt:finish,precise:true,
-      tap:(part,point,shape)=>part===active?camera.zoom(1.2,point):pick(part,{point,shape,matrix:svg.getScreenCTM()})
+      tap:(part,point,shape)=>{
+        if(part==='ref'){
+          const stack=svg.querySelector('[data-piece="ref"]').getBoundingClientRect()
+          part=stackBand((point.y-stack.top)/stack.height)
+        }
+        if(part===active)camera.zoom(1.2,point)
+        else pick(part,{point,shape,matrix:svg.getScreenCTM()})
+      }
     })
     // The time axis is shared by every layer, including a mid-travel reversal.
     function run(name,ms,paint,done,assembly=null){
@@ -121,8 +148,23 @@ export function outlines(shapes){
       }
       tick()
     }
-    function assemble(split){
-      const target=split?0:1
+    function cover(next,before){
+      const old=svg.lastElementChild
+      install(old,next)
+      run('cover',310,t=>{
+        const k=ease(t)
+        old.setAttribute('opacity',1-k)
+        next.setAttribute('opacity',k)
+        draw(box.map((v,i)=>mix(before[i],v,k)))
+      },()=>{
+        old.removeAttribute('opacity')
+        next.removeAttribute('opacity')
+        install(next)
+      })
+    }
+    function assemble(previous,m,next){
+      const target=timeAt(m)
+      if(!transition?.assembly&&target===timeAt(previous))return cover(next,view)
       let state=transition?.assembly
       if(state)stop()
       else{
@@ -131,19 +173,30 @@ export function outlines(shapes){
           open:group(plan.groups.map(g=>`<g>${arrange(g.rows)}</g>`).join('')),
           stages:plan.stages.map(g=>group(arrange(g.rows)))
         }
-        state={art,time:1-target}
+        state={art,time:timeAt(previous)}
         install(...art.stages,art.open)
       }
       const {art,time}=state
       const before=view
       const from=pose(plan,art,time,...fullBoxes)
-      run(split?'separating':'assembling',plan.duration*Math.abs(target-time),t=>{
+      // Seat the exterior on the last stage rather than flash a cutaway.
+      const skin=cutaway&&m==='assembled'?next:null
+      if(skin)svg.append(skin)
+      run(target<time?'separating':'assembling',Math.max(60,plan.duration*Math.abs(target-time)),t=>{
         state.time=mix(time,target,t)
         const frame=pose(plan,art,state.time,...fullBoxes)
+        if(skin){
+          const opacity=ease((state.time-.88)/.12)
+          skin.setAttribute('opacity',opacity)
+          for(const g of [...art.stages,art.open])g.style.opacity=String(1-opacity)
+          frame.forEach((v,i)=>frame[i]=mix(v,box[i],opacity))
+        }
         // If the user panned or pinched, ease out of that camera position.
         draw(frame.map((v,i)=>v+(before[i]-from[i])*(1-ease(t/.32))))
       },()=>{
-        install(layer(split))
+        next.removeAttribute('opacity')
+        if(skin)for(const g of [...art.stages,art.open])g.style.removeProperty('opacity')
+        install(next)
         for(const node of art.open.children){
           node.removeAttribute('transform')
           node.removeAttribute('opacity')
@@ -185,7 +238,7 @@ export function outlines(shapes){
       }
       const end=Math.min(w/box[2],h/box[3])
       const dx=(ax-box[0]-box[2]/2)*end,dy=(ay-box[1]-box[3]/2)*end
-      const background=(split?cache?.open:cache?.stages.at(-1))||next
+      const background=split&&cache?cache.open:next
       install(background,old)
       run('returning',460,t=>{
         const u=ease(t),scale=start*Math.pow(end/start,u)
@@ -198,15 +251,15 @@ export function outlines(shapes){
         install(next)
       })
     }
-    function focus(k,tap,animate,split){
+    function focus(k,tap,animate,m){
       finish()
-      const prev=active,old=svg.lastElementChild,wasSplit=isSplit
+      const prev=active,old=svg.lastElementChild,wasSplit=mode==='exploded'||!!prev
       const matrix=tap?.matrix||svg.getScreenCTM()
       const from=view
-      const next=layer(split,k)
+      const next=layer(m,k)
       const entering=!!k,visible=!prev||primary(k||'')===prev
       const rows=part(frames[0],k)
-      let destination=entering?rect(k,rows,.07):fullBoxes[split?0:1]
+      let destination=entering?rect(k,rows,.07):boxes[m]
       let origin=destination
       if(tire(k)){
         const [[x,y],[a,b]]=wheel(tap,wasSplit)
@@ -214,7 +267,7 @@ export function outlines(shapes){
         const clip=definitions.querySelector('#oneTyre rect')
         destination.forEach((v,i)=>clip.setAttribute(['x','y','width','height'][i],v))
       }else if(!wasSplit&&k){
-        const closed=part(frames[1],k)
+        const closed=part(mode==='assembled'?outside:inside,k)
         // A reused shape can have different metadata bounds when only part
         // of it was exposed. Its real screen position differs by translation.
         const source=closed.find(r=>r[1]===tap?.shape)
@@ -224,12 +277,23 @@ export function outlines(shapes){
           origin=[x+source[2]-match[2],y+source[3]-match[3],w,h]
         }else if(closed.length)origin=bounds(closed,.07)
       }
-      active=k;isSplit=split;box=destination
+      if(k&&!prev&&mode==='partial'&&!cutaway&&matrix?.a){
+        const visibleRows=[...old.querySelectorAll('[data-piece]')].filter(n=>{
+          const id=n.dataset.piece
+          return id===k||primary(id)===k
+        }).map(n=>n.getBoundingClientRect()).filter(r=>r.width&&r.height)
+        if(visibleRows.length){
+          const lo=Math.min(...visibleRows.map(r=>r.left)),hi=Math.max(...visibleRows.map(r=>r.right))
+          const top=Math.min(...visibleRows.map(r=>r.top)),end=Math.max(...visibleRows.map(r=>r.bottom))
+          origin=[(lo-matrix.e)/matrix.a,(top-matrix.f)/matrix.d,(hi-lo)/matrix.a,(end-top)/matrix.d]
+        }
+      }
+      active=k;box=destination
       camera.fit(box)
       if(!animate||quiet()||!from||!matrix?.a||prev===k){
         install(next);draw(box);return
       }
-      if(!entering)return returnToProduct(old,next,from,matrix,split)
+      if(!entering)return returnToProduct(old,next,from,matrix,m==='exploded')
       // Keep both drawings registered. Start at the pre-layout screen
       // transform and let the surroundings recede as the part grows.
       const {left,top,width,height}=host.getBoundingClientRect()
@@ -249,7 +313,7 @@ export function outlines(shapes){
       }
       const context=document.createElementNS(NS,'g')
       context.setAttribute('pointer-events','none')
-      const background=!prev&&cache?(wasSplit?cache.open:cache.stages.at(-1)):old
+      const background=!prev&&cache&&wasSplit?cache.open:old
       context.append(background)
       install(context,next)
       // A geometric zoom keeps tiny items trackable all the way to centre.
@@ -271,29 +335,29 @@ export function outlines(shapes){
         next.removeAttribute('opacity')
       })
     }
-    function display(k,split,explicit=false,animate=true,tap){
+    function display(k,m,explicit=false,animate=true,tap){
       const movingSolid=explicit
       if(solid.visible()&&!solid.projected()){animate=false;explicit=false;tap=null}
       if(transition&&!transition.assembly)finish()
       if(k||active){
-        focus(k,tap,animate,split)
+        focus(k,tap,animate,m)
       }else{
-        const moving=explicit&&split!==isSplit&&!quiet()
-        if(!moving)finish()
-        isSplit=split
-        box=fullBoxes[split?0:1]
+        const moving=explicit&&m!==mode&&!quiet()
+        // A rapid cycle may reverse before the outer skin is seated.
+        if(!moving||cutaway)finish()
+        const next=layer(m)
+        box=boxes[m]
         camera.fit(box)
-        if(moving)assemble(split)
-        else{install(layer(split));draw(box)}
+        if(moving)assemble(mode,m,next)
+        else{install(next);draw(box)}
       }
-      solid.setView(k,split,movingSolid)
+      mode=m
+      solid.setView(k,k?1:1-timeAt(m),movingSolid,!k&&cutaway&&m==='partial')
       if(k)host.dataset.focus=k
       else delete host.dataset.focus
-      host.dataset.view=k?'part':!movable?'whole':split?'exploded':'assembled'
+      host.dataset.view=k?'part':!movable?'whole':m
     }
-    // Never paint the exploded diagram as a placeholder. The first image
-    // belongs to the requested part or the initial state of this visit.
-    display(initialPart,!!initialPart||!assembled,false,false)
+    display(initialPart,modeAtRoot,false,false)
     host.dataset.ready='true'
     const life=new AbortController()
     const prepare=async()=>{
@@ -302,7 +366,7 @@ export function outlines(shapes){
       try{
         const nav=host.closest('.desk')?.querySelector('.kit-nav')
         cache=await motionLayers(plan,defs,arrange,bounds,life.signal,()=>nav?.dataset.flow)
-        if(cache&&!life.signal.aborted)layer(false)
+        if(cache&&!life.signal.aborted)layer('assembled')
       }catch{ /* The same motion is available with the original vectors. */ }
     }
     if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:1500})
@@ -314,12 +378,12 @@ export function outlines(shapes){
       camera.dispose()
       sampleCache.forEach(url=>URL.revokeObjectURL(url))
       sampleCache.clear()
-      projections.length=0
+      projections.clear()
     }
     return {sample,zoom:camera.zoom,reset:camera.reset,enableOrbit:solid.open,
       pose:solid.pose,restorePose:solid.restorePose,dispose,
-      select:(k,tap,animate)=>display(k,true,false,animate,tap),
-      separate:(split,explicit,animate)=>display(null,split,explicit,animate)}
+      select:(k,tap,animate)=>display(k,mode,false,animate,tap),
+      separate:(m,explicit,animate)=>display(null,m,explicit,animate)}
   }
 
 // Preserve the original depth order and WebP artwork of the two rocket views.
@@ -327,7 +391,7 @@ let rocket
 export async function rocketProjection(){
  if(!rocket){
    const script=document.createElement('script')
-   script.src=new URL('../rocket.js',import.meta.url)
+   script.src=new URL('../rocket.js?v=layers3',import.meta.url)
    rocket=new Promise((resolve,reject)=>{
      script.onload=()=>resolve(sageRocketArt)
      script.onerror=()=>{rocket=null;reject(Error('스타십 도면을 불러오지 못했습니다.'))}
@@ -340,7 +404,10 @@ export async function rocketProjection(){
    const i=shapes.push(`<image width="${w}" height="${h}" preserveAspectRatio="none" href="${art.sprites[index]}"/>`)-1
    return [id,i,x,y,0,0,w,h]
  }))
- return {frames,shapes,defs:'',labels:art.frames.map(f=>f.labels)}
+ // The comparison drawing already contains a complete, stacked vehicle.
+ // Keep its engine examples and both sectioned stages for the middle state.
+ const exterior=frames[1].filter(([key])=>key==='ref')
+ return {frames,shapes,defs:'',labels:art.frames.map(f=>f.labels),exterior}
 }
 export function processDiagram(host,nodes,pick,initialPart){
  const keys=Object.keys(nodes).filter(k=>k!=='root')

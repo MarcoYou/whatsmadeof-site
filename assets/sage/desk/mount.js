@@ -1,6 +1,7 @@
 
-import {draw,processDiagram} from './drawing.js?v=link1'
-import {viewDefaults} from './view-defaults.js?v=link1'
+import {draw,processDiagram} from './drawing.js?v=layers3'
+import {showLayer,layerName,nextLayer} from './layer-control.js?v=layers3'
+import {viewDefaults} from './view-defaults.js?v=layers3'
 import {supplyPage} from './supply.js?v=input1'
 import {marketView} from './market-view.js?v=input1'
 import {companyDirectory} from './company-names.js'
@@ -151,7 +152,7 @@ const stable=id=>groups.includes(id)||ids.includes(id)&&id!=='root'
 const defaults=viewDefaults(slug,data),{movable}=defaults
 const keyAtEntry=initialRoute.startsWith('products/')?initialRoute.split('/')[1]:null
 const initialPart=stable(keyAtEntry)?keyAtEntry:null
-let assembled=initialView?.assembled??defaults.assembled
+let modeAtRoot=initialView?.modeAtRoot??defaults.mode
 const mode=q('.drag-mode')
 mode.hidden=stage
 function setDrag(value){
@@ -159,10 +160,10 @@ function setDrag(value){
  mode.querySelector('[value="'+value+'"]').checked=true
 }
 setDrag(initialView?.drag??defaults.drag)
-const drawingView=stage?processDiagram(host,nodes,select,initialPart):draw(data.art,host,select,slug,{movable,assembled,initialPart})
+const drawingView=stage?processDiagram(host,nodes,select,initialPart):draw(data.art,host,select,slug,{movable,modeAtRoot,initialPart})
 function describeDiagram(){
  const gesture=host.dataset.drag==='rotate'?' 상하좌우로 끌거나 방향키로 회전.':''
- host.setAttribute('aria-label',(focused?name(current)+' 확대도':title+' 전체 구조도')+'.'+gesture+' 두 손가락 또는 더하기와 빼기로 확대와 축소. 0으로 초기화.')
+ host.setAttribute('aria-label',(focused?name(current)+' 확대도':title+' '+(movable?layerName[modeAtRoot]:'전체')+' 구조도')+'.'+gesture+' 두 손가락 또는 더하기와 빼기로 확대와 축소. 0으로 초기화.')
 }
 const parent=k=>k.split('-')[0]
 const links=k=>unique(family(k).flatMap(key=>[...(nodes[key].links||[]),...(nodes[key].peers||[]).map(x=>x.slug)])).filter(s=>s!==slug&&Object.hasOwn(products,s))
@@ -177,7 +178,7 @@ function relatedItems(keys){
  for(const b of items.children)drawingView.sample(b.querySelector('.asset'),b.dataset.related)
 }
 relatedItems(related)
-let current='root',focused=false,expanded=!assembled,screen='',folders=new Set([groups[0]]),opener=null
+let current='root',focused=false,screen='',folders=new Set([groups[0]]),opener=null
 const path=q('#path'),full=q('[data-action=overview]'),split=q('#sgSplit')
 function withOrigin(route){
  if(!origin)return route
@@ -223,10 +224,9 @@ function syncPath(){
  const parent=current.split('-')[0]
  const root=`<button data-action="vehicle" class="kit-label">${ic('cube')}${stage?'공정':'제품'}</button>`
  const link=`<button data-key="${parent}" class="kit-label">${esc(name(parent))}</button>`
- path.innerHTML=focused?root+ic('chevron-right')+(parent===current?'':link+ic('chevron-right'))+`<span>${esc(name(current))}</span>`:ic('cube')+(stage?'제조 공정':expanded||!movable?'제품 구조':'조립 상태')
+ path.innerHTML=focused?root+ic('chevron-right')+(parent===current?'':link+ic('chevron-right'))+`<span>${esc(name(current))}</span>`:ic('cube')+(stage?'제조 공정':movable?layerName[modeAtRoot]:'제품 구조')
  full.hidden=!focused;split.hidden=focused||!movable
- split.querySelector('span').textContent=expanded?'조립 보기':'분해 보기'
- split.setAttribute('aria-pressed',String(!expanded))
+ if(movable)showLayer(split,modeAtRoot)
  describeDiagram()
  q('.desk').classList.toggle('part-focus',focused)
 }
@@ -491,7 +491,7 @@ function revealStage(){
 let sceneSource
 function snapshot(){
  if(!screen)return
- const productView={assembled,drag:host.dataset.drag,pose:drawingView.pose?.(),folders:[...folders],focused,current}
+ const productView={modeAtRoot,drag:host.dataset.drag,pose:drawingView.pose?.(),folders:[...folders],focused,current}
  if(screen==='products')return productView
  if(screen==='supply')return {...productView,supply:supply.snapshot()}
  const catalog=screen==='catalog'?{query:q('#findProduct').value,sector:q('#sector').value,recent}:null
@@ -516,7 +516,7 @@ function render(route,back,via,switched,view){
  const keyboard=document.activeElement?.matches(':focus-visible')
  if(dialog.open){opener=null;dialog.close()}
  if(view){
-  assembled=view.assembled
+  modeAtRoot=view.modeAtRoot
   folders=new Set(view.folders)
   focused=view.focused
   current=view.current
@@ -538,9 +538,8 @@ function render(route,back,via,switched,view){
   // Selecting a new product from any page, even one rendered with the
   // same slug, starts a clean visit. Drilling into a part stays in context.
   const fresh=!view&&prev!=='products'&&!focused
-  if(fresh){assembled=defaults.assembled;folders=new Set([groups[0]])}
+  if(fresh){modeAtRoot=defaults.mode;folders=new Set([groups[0]])}
   if(view||fresh)setDrag(view?.drag??defaults.drag)
-  expanded=focused||!assembled
   if(focused)folders.add(parent(current))
   const tap=pendingTap
   pendingTap=null
@@ -549,7 +548,7 @@ function render(route,back,via,switched,view){
   if(view||fresh)drawingView.restorePose?.(view?.pose)
   if(host.dataset.drag==='rotate')drawingView.enableOrbit()
   if(focused)drawingView.select(current,tap,animate)
-  else drawingView.separate(expanded,false,animate)
+  else drawingView.separate(modeAtRoot,false,animate)
   if(!hadTree||viaTree||(wasInside&&deeper())){
    if(deeper()&&(switched||wasInside))bridge.querySelector('a').focus({preventScroll:true})
    else if(prev||switched&&origin)host.focus({preventScroll:true})
@@ -694,9 +693,9 @@ function act(a){
  }
 }
 split.onclick=()=>{
- expanded=!expanded
- assembled=!expanded
- drawingView.separate(expanded,true)
+ if(focused||!movable)return
+ modeAtRoot=nextLayer(modeAtRoot)
+ drawingView.separate(modeAtRoot,true)
  syncPath()
 }
 const theme=q('.theme input[value="'+(document.documentElement.dataset.theme==='dark'?'moon':'sun')+'"]')

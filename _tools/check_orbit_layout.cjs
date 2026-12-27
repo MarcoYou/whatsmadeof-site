@@ -14,6 +14,9 @@ async function verify(browser){
  assert.equal(await page.locator('#model').getAttribute('data-view'),'assembled')
  assert.equal(await page.locator('#model').getAttribute('data-drag'),'fixed')
  await split.tap()
+ assert.equal(await page.locator('#model').getAttribute('data-view'),'partial')
+ await split.tap()
+ assert.equal(await page.locator('#model').getAttribute('data-view'),'exploded')
  await page.locator('.drag-mode [value=rotate]').tap()
  await page.locator('#model[data-orbit=ready] canvas').waitFor()
  async function check(side){
@@ -44,6 +47,7 @@ async function verify(browser){
  await page.locator('[data-action=reset]').tap()
  assert.equal(await page.locator('.orbit-angle select').inputValue(),'iso')
  await split.tap()
+ assert.equal(await page.locator('#model').getAttribute('data-view'),'assembled')
  await check(false)
  assert.deepEqual(errors,[])
  console.log(engine,'PASS mobile rails, viewport bounds, zoom, reset and assembly')

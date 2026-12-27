@@ -29,6 +29,8 @@ async function check(browser,touch){
  await press('#matches a[href="#sage/'+modelS+'"]')
  await q('dialog').waitFor({state:'hidden'})
  await press('#sgSplit')
+ assert.equal(await state(),'partial')
+ await press('#sgSplit')
  const before=await state()
  assert.equal(before,'exploded')
  await press('#all')

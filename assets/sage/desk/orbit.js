@@ -1,3 +1,4 @@
+import {stackBand} from './layer-control.js?v=layers3'
 import {partMesh} from './solid-mesh.js'
 
 const home=[-45,Math.atan(Math.SQRT1_2)*180/Math.PI]
@@ -9,15 +10,18 @@ const ease=t=>t*t*(3-2*t)
 
 // Orthographic inspection of the original design geometry. A part always
 // uses the same ID as its SVG counterpart and the right-hand hierarchy.
-export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint}){
+export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint,art}){
  const rocket=slug==='space-starship'
+ const {outerMesh=[],partialMesh,panelOffsets}=art
+ const car=slug.startsWith('automotive-tesla-model-')
+ const section=car?['L8',0]:slug==='ai-dgx-spark'?['L8',74.8]:art.cutPlane
  let sheet
  const projected=()=>!!sheet?.projected()
  function turn(){if(projected())zoom=sheet.start(quiet())}
  const life=new AbortController(),{signal}=life
  let scene,camera,renderer,material,picker,direction,parts=[],size,animation
  let selected=null,split=false,gap=0,yaw=home[0],pitch=home[1],zoom=1
- let pendingPose
+ let pendingPose,sectionMaterial,sectioned=false
  const upright=[false,false]
  let loading=false,enabled=false,disposed=false
  const panel=document.createElement('div')
@@ -38,7 +42,7 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
  function cancel(){cancelAnimationFrame(animation);animation=0}
  function frame(){
   if(!visible())return
-  host.toggleAttribute('data-upright',!sheet&&!selected&&upright[+split])
+  host.toggleAttribute('data-upright',!sheet&&!selected&&upright[Number(split>=.5)])
   if(projected())return
   const el=renderer.domElement,W=el.clientWidth,H=el.clientHeight
   if(!W||!H)return
@@ -50,6 +54,9 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
   // The up vector stays defined even when looking straight down the Z axis.
   const right=[-c,s,0],up=[-s*b,-c*b,a]
   direction.set(s*a,c*a,b)
+  if(sectionMaterial){
+   for(const mesh of parts)if(mesh.userData.key.split('-')[0]===section[0])mesh.material=sectioned?sectionMaterial:material
+  }
   if(sheet){
    sheet.fit({parts,right,up,direction,selected,gap,W,H,camera,zoom,yaw,pitch})
    renderer.render(scene,camera)
@@ -58,9 +65,16 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity,z1=-Infinity
   for(const mesh of parts){
    const {key,delta,center,half}=mesh.userData
-   mesh.visible=!selected||key===selected||key.split('-')[0]===selected
+   const seated=!selected&&gap===0
+   mesh.visible=(!selected||key===selected||key.split('-')[0]===selected)&&
+    (!mesh.userData.skin||(seated&&!sectioned))&&
+    (!art.replacePanels?.includes(key)||!seated||sectioned||mesh.userData.skin)&&
+    (!art.solidShell||!seated||sectioned||mesh.userData.skin)&&
+    (!partialMesh||mesh.userData.skin||mesh.userData.seated===seated)
    if(!mesh.visible)continue
    const d=mesh.position.copy(delta).multiplyScalar(gap)
+   const offset=panelOffsets?.[key]
+   if(seated&&!sectioned&&offset)d.set(-offset[0],offset[1],offset[2])
    const x=center.x+d.x,y=center.y+d.y,z=center.z+d.z
    x0=Math.min(x0,x-half.x);x1=Math.max(x1,x+half.x)
    y0=Math.min(y0,y-half.y);y1=Math.max(y1,y+half.y)
@@ -104,7 +118,8 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
   }
   step(start)
  }
- function setView(key,open,moving){
+ function setView(key,open,moving,section=false){
+  sectioned=section
   selected=key||null;split=open;zoom=1
   sheet?.center()
   if(!visible()||projected()){gap=+open;return}
@@ -143,8 +158,13 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
   const x=e.clientX-r.left,y=e.clientY-r.top
   function sample(u,v){
    picker.setFromCamera({x:2*u/r.width-1,y:1-2*v/r.height},camera)
-   const key=picker.intersectObjects(targets,false)[0]?.object.userData.key
-   return key==='ref'?null:key
+   const hit=picker.intersectObjects(targets,false).find(h=>
+    !sectionMaterial||h.object.material!==sectionMaterial||h.point.x>=-section[1])
+   const key=hit?.object.userData.key
+   if(key!=='ref')return key
+   if(host.dataset.view!=='assembled')return null
+   const {center,half}=hit.object.userData
+   return stackBand(.5-(hit.point.z-hit.object.position.z-center.z)/(2*half.z))
   }
   const key=sample(x,y)
   if(key||e.pointerType!=='touch')return key
@@ -209,6 +229,7 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
   observer.disconnect()
   for(const part of parts)part.geometry.dispose()
   parts=[]
+  sectionMaterial?.dispose();sectionMaterial=null
   material?.dispose()
   if(renderer){
    renderer.domElement.remove()
@@ -230,7 +251,7 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
   try{
    const [rows,,rocketView]=await Promise.all([
     sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
-    rocket?import('./starship-orbit.js?v=atlas1'):aligned?import('./aligned-orbit.js?v=link1'):null
+    rocket?import('./starship-orbit.js?v=layers3'):aligned?import('./aligned-orbit.js?v=link1'):null
    ])
    if(disposed||!enabled)return
    const T=globalThis.THREE
@@ -251,14 +272,28 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
    direction=new T.Vector3()
    picker=new T.Raycaster()
    material=sheet?.material||new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,shininess:28,specular:0x060707})
+   if(section){
+    // Match the open passenger side of the drawing without ghosting the
+    // far side, or letting a hidden panel intercept a tap on the cabin.
+    sectionMaterial=material.clone()
+    renderer.localClippingEnabled=true
+    sectionMaterial.clippingPlanes=[new T.Plane(new T.Vector3(1,0,0),section[1])]
+   }
    const bounds=[new T.Box3(),new T.Box3()]
-   for(const row of rows){
+   function add(row,skin=false,seated=false){
     const mesh=partMesh(T,row,material)
+    Object.assign(mesh.userData,{skin,seated})
     parts.push(mesh);scene.add(mesh)
     const box=mesh.geometry.boundingBox
     bounds[0].union(box)
-    bounds[1].union(box.clone().translate(mesh.userData.delta))
+    if(!skin&&!seated)bounds[1].union(box.clone().translate(mesh.userData.delta))
    }
+   for(const row of rows){
+    const extras=car?outerMesh.filter(([id])=>id===row[0]).flatMap(r=>r.slice(2)):[]
+    add(extras.length?[...row,...extras]:row)
+   }
+   if(partialMesh)for(const row of partialMesh)add(row,false,true)
+   if(!car)for(const row of outerMesh)add(row,true)
    // Use the product dimensions, not the current camera angle, so dragging
    // and zooming never move a control under the user's finger.
    bounds.forEach((box,i)=>{

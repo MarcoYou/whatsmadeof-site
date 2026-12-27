@@ -42,7 +42,8 @@ async function run(browser,mode,errors){
      overflow:document.documentElement.scrollWidth-innerWidth}
    })
    assert.deepEqual(new Set(first.keys),new Set(products[key][2].map(r=>r[0]).filter(k=>k!=='root')))
-   assert.equal(first.initial,first.split?'assembled':key==='battery-process'?'process':'whole')
+   assert.equal(first.split,key!=='battery-process')
+   assert.equal(first.initial,key==='battery-process'?'process':'assembled')
    assert(first.overflow<2,'page overflow '+first.overflow)
    await press('#tree [data-key="'+first.select+'"]')
    const check=await page.evaluate(()=>[document.querySelector('#model').dataset.focus,document.querySelector('#tree [aria-pressed=true][data-key]')?.dataset.key])

@@ -63,7 +63,7 @@ export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.
     const fragment=(under&&host.contains(under)?under:e.target).closest('[data-piece]')
     const piece=in3D()?'orbit':fragment?.dataset.piece
     const moving=interrupt()
-    press=!moving&&!pointers.size&&piece&&piece!=='ref'?{clientX:e.clientX,clientY:e.clientY,piece,shape:Number(fragment?.dataset.shape)}:null
+    press=!moving&&!pointers.size&&piece&&(piece!=='ref'||host.dataset.view==='assembled')?{clientX:e.clientX,clientY:e.clientY,piece,shape:Number(fragment?.dataset.shape)}:null
     pointers.set(e.pointerId,e)
     gesture=pointers.size>1?'pinch':null
     host.setPointerCapture(e.pointerId)

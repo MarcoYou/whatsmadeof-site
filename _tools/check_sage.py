@@ -25,7 +25,24 @@ for slug, path in drawings.items():
     if 'gzip' in model:
         model = json.loads(gzip.decompress(base64.b64decode(model['gzip'], validate=True)))
     assert len(model['frames']) == 2
-    for index, frame in enumerate(model['frames']):
+    assert model['frames'][0] != model['frames'][1], (slug, 'no layer travel')
+    views = [*model['frames']]
+    if 'exterior' in model:
+        assert model['exterior'] != model.get('partial', model['frames'][1]), (slug, 'duplicate exterior')
+        views.append(model['exterior'])
+    if 'partial' in model:
+        assert 'exterior' in model
+        views.append(model['partial'])
+    for field in ('outerMesh', 'partialMesh'):
+        for key, offset, *shapes in model.get(field, []):
+            assert key in keys and len(offset) == 3 and all(map(math.isfinite, offset)), (slug, key)
+            assert shapes, (slug, key)
+            for kind, color, *values in shapes:
+                assert kind in ('p', 'l', 's', 'c', 'b') and all(map(math.isfinite, values)), (slug, key)
+    for key, delta in model.get('panelOffsets', {}).items():
+        assert key in keys and len(delta) == 3 and all(map(math.isfinite, delta)), (slug, key)
+    assert set(model.get('replacePanels', [])) <= keys, slug
+    for index, frame in enumerate(views):
         drawn = {piece[0] for piece in frame}
         # The closed projection can hide internal parts.
         assert drawn and drawn <= keys and (index or drawn == keys), (slug, drawn ^ keys)

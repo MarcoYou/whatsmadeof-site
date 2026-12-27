@@ -10,7 +10,7 @@ export function viewDefaults(slug,{art,stages=false}={}){
  const custom=Object.hasOwn(overrides,slug)?overrides[slug]:null
  return {
   movable,
-  assembled:!movable||custom?.assembled!==false,
+  mode:movable?(custom?.mode||'assembled'):'assembled',
   drag:movable&&custom?.drag==='rotate'?'rotate':'fixed'
  }
 }

@@ -7,7 +7,8 @@ const sageCatalogue=(()=>{
     'semiconductor-nvme-ssd','semiconductor-cowos','semiconductor-hbm','semiconductor-hbm4',
     'semiconductor-npu-card','ai-nand','ai-socket','ai-pcb'
   ])
-  const artVersion=slug=>memoryArt.has(slug)?'chips1':'native1'
+  const revised=new Set(['automotive-tesla-model-y','automotive-tesla-model-s','lng-invar','lng-sus304l','ai-dgx-spark','ai-bonder','ai-switchgear','ai-ccl','ai-cdu','ai-bbu','ai-enterprise-ssd','ai-server','ai-storage','ai-switch','ai-psu','renewable-inverter','automotive-pack','port-container'])
+  const artVersion=slug=>revised.has(slug)?'layers3':memoryArt.has(slug)?'chips1':'native1'
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
   const group=id=>id.split('-')[0]
   const includes=(id,key)=>key===id||group(key)===id
@@ -151,7 +152,7 @@ const sageCatalogue=(()=>{
     host.append(master)
     const notice=document.createElement('button')
     notice.className='sg-occluded'
-    notice.textContent='조립 시 가려지는 부품입니다 · 분해 보기'
+    notice.textContent='조립 시 가려지는 부품입니다 · 다음 단계'
     notice.onclick=()=>document.getElementById('sgSplit').click()
     host.append(notice)
     const main=svgNode('g');master.append(main)
@@ -186,8 +187,9 @@ const sageCatalogue=(()=>{
       notice.hidden=expanded||!active||!!main.querySelector('.sg-focus-part')
     }
     function separate(on){
-      expanded=on
-      const items=frames[on?0:1]
+      expanded=Number(on)===1
+      const items=expanded?frames[0]:!on?(data.exterior||frames[1]):
+        data.partial||(data.exterior?frames[1]:frames[0].map(([id,i,x,y,...rect])=>[id,i,x/2,y/2,...rect]))
       box=bounds(items,true)
       place(main,items,true);mark();reset()
     }
@@ -227,6 +229,6 @@ const sageCatalogue=(()=>{
     }
     return {select,zoom,reset,separate}
   }
-  const solid=(slug,signal)=>loadJson(base+'solids/'+slug+'.json?v=orbit1',signal)
+  const solid=(slug,signal)=>loadJson(base+'solids/'+slug+'.json?v='+(revised.has(slug)?'layers3':'orbit1'),signal)
   return {load,key,page,artVersion,solid}
 })()

@@ -18,6 +18,8 @@ async function check(browser,touch){
  assert.equal(await model.getAttribute('data-view'),'assembled')
  assert.equal(await model.getAttribute('data-drag'),'fixed')
  await press('#sgSplit')
+ assert.equal(await model.getAttribute('data-view'),'partial')
+ await press('#sgSplit')
  assert.equal(await model.getAttribute('data-view'),'exploded')
  const geometry=()=>model.evaluate(m=>{
   const rect=s=>{
@@ -77,6 +79,9 @@ async function check(browser,touch){
  await press('#sgSplit')
  assert.equal(await model.getAttribute('data-view'),'assembled')
  assert.notDeepEqual(await frame(),locked)
+ await press('#sgSplit')
+ assert.equal(await model.getAttribute('data-view'),'partial')
+ assert((await frame())[0]>70)
  await press('#sgSplit')
  assert.equal(await model.getAttribute('data-view'),'exploded')
  await press('#tree [data-key=L0-1]')

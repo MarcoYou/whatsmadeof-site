@@ -129,8 +129,9 @@ html[data-theme=dark] body.sage-open{
 .sg-jump :is(a,button) .sg-icon:last-child{margin-left:auto;width:1em}
 .sg-stage{grid-area:model;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:7px 4px 3px}
 .sg-stage .sg-line{padding:0 2px}
-#sageBoard :is(#sgSplit,#sgReset){padding:0 .97em;width:auto;gap:7px;border-radius:12px;font-weight:640;font-size:.94em}
-#sageBoard #sgSplit[aria-pressed=true]{color:var(--live-ink);box-shadow:var(--press-sm);background:var(--recess)}
+#sageBoard #sgReset{padding:0 .97em;width:auto;gap:7px;border-radius:12px;font-weight:640;font-size:.94em}
+#sageBoard #sgSplit{width:44px;height:44px;padding:0;border-radius:50%}
+[data-theme=dark] #sageBoard #sgSplit{--layer-rim:var(--ink)}
 #sgModel{touch-action:none;user-select:none;cursor:grab}
 #sgModel:active{cursor:grabbing}
 .sg-controls{gap:10px;padding:0 2px}

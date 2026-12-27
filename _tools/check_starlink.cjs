@@ -29,9 +29,10 @@ async function test(browser){
  assert.equal(await q('#model').getAttribute('data-drag'),'fixed')
  assert.equal(await q('.detail h2').innerText(),'제품 정보')
  assert.equal(await page.locator('#tree [aria-pressed=true]').count(),0)
- for(const state of ['assembled','exploded']){
-  if(state==='exploded')await click('#sgSplit')
+ for(const state of ['assembled','partial','exploded']){
+  if(state!=='assembled')await click('#sgSplit')
   await ready(state)
+  assert.equal(await q('#sgSplit').getAttribute('data-mode'),state)
   const before=await layout()
   await click('.drag-mode label:has([value=rotate])')
   await q('#model[data-orbit=ready][data-projection=print]').waitFor()
@@ -80,7 +81,7 @@ async function test(browser){
  await click('#sgSplit')
  await ready('assembled')
  assert.deepEqual(errors,[])
- console.log('Starlink PASS: illustration, both projections, six directions,',leaves.length,'parts and whole product recovery')
+ console.log('Starlink PASS: illustration, three projections, six directions,',leaves.length,'parts and whole product recovery')
 }
 ;(async()=>{
  const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})

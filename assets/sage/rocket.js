@@ -25,7 +25,11 @@ const sageRocket = (() => {
     const canvas=mount(stage), previews=Array.from(minis,mount)
     const probe=document.createElement('canvas').getContext('2d',{willReadFrequently:true})
     probe.canvas.width=probe.canvas.height=1
-    const current=()=>frames[expanded?0:1]
+    const half={labels:[],items:frames[0].items.map(([key,x,y,w,h,i])=>{
+      const end=frames[1].items.find(r=>r[0]===key)
+      return end?[key,(x+end[1])/2,(y+end[2])/2,(w+end[3])/2,(h+end[4])/2,i]:[key,x,y,w,h,i]
+    })}
+    const current=()=>expanded===.5?half:frames[expanded?0:1]
     const scene=()=>expanded?[159,156,368,516]:[172,210,268,425]
     const focus=()=>current().items.filter(([key])=>includes(active,key))
     const fit=(w,h,box)=>Math.min(w/box[2],h/box[3])
@@ -169,7 +173,7 @@ const sageRocket = (() => {
         center()
       },
       reset(){scale=1;stage.style.touchAction='pan-y';center()},
-      separate(value){expanded=!!value;center()},
+      separate(value){expanded=Number(value);center()},
       destroy(){
         disposed=true
         events.abort()

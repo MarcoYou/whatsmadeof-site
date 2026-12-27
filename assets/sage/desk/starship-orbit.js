@@ -89,8 +89,9 @@ export async function starshipOrbit(T,rows,host,read){
  )
  const point=new T.Vector3()
  function fit({parts,right,up,direction,selected,gap,W,H,camera,zoom,yaw,pitch}){
-  const {box,view,fullBoxes}=read()
-  const [x,y,w,h]=selected?box:fullBoxes[1].map((v,i)=>linear(v,fullBoxes[0][i],gap))
+  const {box,view,fullBoxes,mode}=read()
+  const stacked=!selected&&mode==='assembled'
+  const [x,y,w,h]=selected||stacked?box:fullBoxes[1].map((v,i)=>linear(v,fullBoxes[0][i],gap))
   const targetX=(x+w/2-309)/unit,targetY=(600-y-h/2)/unit
   const r=new T.Vector3(...right),u=new T.Vector3(...up)
   basis.makeBasis(r,u,direction).multiply(homeToView)
@@ -103,7 +104,7 @@ export async function starshipOrbit(T,rows,host,read){
    const sample=i>=count
    const engine=key==='L0-1'||key==='L4-1'
    const swap=engine||key==='L4-0'
-   mesh.visible=(!selected||key===selected||key.split('-')[0]===selected)&&
+   mesh.visible=(!stacked||key==='ref')&&(!selected||key===selected||key.split('-')[0]===selected)&&
     (!swap||sample===(gap>.015))
    if(!mesh.visible)continue
    const loc=mesh.position.copy(delta).multiplyScalar(gap)

@@ -83,7 +83,7 @@ const sageBoardView = (() => {
     e.preventDefault()
     el('sgSearch').click()
   })
-  function build(isRocket,data,viewDefaults) {
+  function build(isRocket,data,viewDefaults,{showLayer,nextLayer,gapFor}) {
     model?.destroy?.()
     custom=data
     rocket=isRocket
@@ -141,7 +141,7 @@ const sageBoardView = (() => {
           ${heading('cube',custom?custom.stages?'제조 공정':'제품 구조':rocket?'발사체 구조':'메모리 구조')}
           <button class="sg-tool sg-industry" data-show="relations" ${tip('산업 연결 지도','소재에서 부품, 제품, 설비까지 연결을 따라갑니다.')}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10.5 7.3-4M8 13.5l7.3 4"/></svg><span>연결 지도</span></button>
           <button id="sgChainLink" data-show="firms" class="sg-tool" data-tip="선택한 부품의 공급망" data-why="부품에 연결된 기업과 근거를 확인합니다.">관련 기업</button>
-          <button id="sgSplit" class="sg-tool" ${defaults.movable?'':'hidden'} aria-pressed="${defaults.assembled}" data-tip="분해 또는 조립" data-why="부품이 맞닿는 곳을 확인합니다.">${icon('layers')}<span>${defaults.assembled?'분해 보기':'조립 보기'}</span></button>
+          <button type="button" id="sgSplit" class="sg-tool" ${defaults.movable?'':'hidden'}></button>
         </div>
         <div class="sg-viewport">
           ${custom?'<div id="sgModel" role="group" tabindex="0" aria-label="구조도. 드래그와 방향키로 이동하고 더하기와 빼기 키로 확대하거나 축소합니다."></div>':rocket?'<div id="sgModel" tabindex="0" aria-label="스타십 V3 발사체 구조도"></div>':
@@ -187,17 +187,17 @@ const sageBoardView = (() => {
       model=sageStack.create(el('sgModel'),canvases,el('sgDetail'))
     }
     const on=(id,fn)=>{el(id).onclick=fn}
-    const setAssembly=assembled=>{
-      const btn=el('sgSplit')
-      btn.setAttribute('aria-pressed',String(assembled))
-      btn.querySelector('span').textContent=assembled?'분해 보기':'조립 보기'
-      if(!custom?.stages)model.separate(!assembled)
+    let mode=defaults.mode
+    const setAssembly=next=>{
+      mode=next
+      showLayer(el('sgSplit'),mode)
+      if(!custom?.stages)model.separate(gapFor(mode))
     }
-    setAssembly(defaults.assembled)
+    setAssembly(defaults.mode)
     sagePanel.bind(icon)
     on('sgHome',()=>{
       model.reset()
-      setAssembly(defaults.assembled)
+      setAssembly(defaults.mode)
       go(parts[0].id)
       window.scrollTo(0,0)
     })
@@ -235,13 +235,13 @@ const sageBoardView = (() => {
     on('sgPlus',()=>model.zoom(1.18))
     on('sgMinus',()=>model.zoom(1/1.18))
     on('sgReset',model.reset)
-    on('sgSplit',()=>setAssembly(el('sgSplit').getAttribute('aria-pressed')!=='true'))
+    on('sgSplit',()=>setAssembly(nextLayer(mode)))
   }
   function loadArt(){
     if(typeof sageRocket!=='undefined')return Promise.resolve()
     if(!artPromise)artPromise=new Promise((resolve,reject)=>{
       const s=document.createElement('script')
-      s.src='assets/sage/rocket.js'
+      s.src='assets/sage/rocket.js?v=layers3'
       s.onload=resolve
       s.onerror=()=>{artPromise=null;s.remove();reject(new Error('스타십 그림을 불러오지 못했습니다.'))}
       document.head.append(s)
@@ -268,7 +268,9 @@ const sageBoardView = (() => {
   }
   async function show(){
     const hash=location.hash
-    const {viewDefaults}=await import('./desk/view-defaults.js?v=link1')
+    const [{viewDefaults},layers]=await Promise.all([
+      import('./desk/view-defaults.js?v=layers3'),import('./desk/layer-control.js?v=layers3')
+    ])
     if(root.hidden||location.hash!==hash)return
     const [route,query]=hash.split('?')
     const [,raw,sub]=route.split('/')
@@ -285,7 +287,7 @@ const sageBoardView = (() => {
         const data=await sageCatalogue.load(key,signal)
         if(signal.aborted||root.hidden||location.hash!==hash)return
         root.removeAttribute('aria-busy')
-        build(false,data,viewDefaults)
+        build(false,data,viewDefaults,layers)
       }catch(error){
         if(!signal.aborted&&location.hash===hash){
           console.error(error)
@@ -306,7 +308,7 @@ const sageBoardView = (() => {
       if(root.hidden||location.hash!==hash)return
     }
     root.removeAttribute('aria-busy')
-    if(!catalogue&&(!model||custom||rocket!==isRocket))build(isRocket,null,viewDefaults)
+    if(!catalogue&&(!model||custom||rocket!==isRocket))build(isRocket,null,viewDefaults,layers)
     document.title=(custom?.title||(rocket?'스타십 V3':'HBM3E 8단'))+' · WhatsMadeOf'
     if(el('sgDialog').open)sagePanel.dismiss()
     theme()

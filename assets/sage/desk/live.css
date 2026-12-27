@@ -604,7 +604,6 @@ html:has(.desk dialog[open]){overflow:hidden}
   & .controls>div .tool:active{box-shadow:var(--press-sm)}
   & .orbit-panel canvas{left:var(--rail);width:calc(100% - 2 * var(--rail))}
   @media(max-width:380px){
-   & #sgSplit{gap:var(--space-1);padding-inline:var(--space-2)}
    & .controls .drag-mode{margin-right:var(--space-4)}
   }
  }
@@ -702,3 +701,9 @@ html:has(.desk dialog[open]){overflow:hidden}
  .desk.part-focus .stagehead:has(>.orbit-head:not([hidden])) #path{flex:0 0 100%;order:-1}
  .desk .stagehead>.orbit-head{margin:0}
 }
+
+/* Keep the button, hit target and icon centre fixed as the drawing changes. */
+.desk #sgSplit{width:var(--touch-target);padding:0;--layer-ink:var(--ink)}
+.desk #sgSplit svg{pointer-events:none}
+[data-theme=dark] .desk #sgSplit{--layer-ink:var(--surface);--layer-rim:var(--ink)}
+.desk #sgSplit:focus-visible{outline:2px solid var(--live-ink);outline-offset:var(--space-1)}
