@@ -1,3 +1,4 @@
+import {dockMotion} from './dock-motion.js'
 // The same navigation rail becomes a floating island on narrow screens.
 export function mobileNav(nav,signal){
  const mobile=matchMedia('(max-width:979px)')
@@ -7,6 +8,7 @@ export function mobileNav(nav,signal){
  handle.type='button'
  handle.setAttribute('aria-label','기본 메뉴 펼치기')
  nav.prepend(handle)
+ const animate=dockMotion(nav,links,mobile,signal)
 
  let folded=false,travel=0
  const positions=new WeakMap()
@@ -20,6 +22,7 @@ export function mobileNav(nav,signal){
   const restore=!next&&handle.matches(':focus-visible')
   folded=next
   nav.classList.toggle('is-folded',folded)
+  animate(folded)
   for(const link of links)link.inert=folded
   if(restore)(nav.querySelector('[aria-current]')||links[0]).focus({preventScroll:true})
  }

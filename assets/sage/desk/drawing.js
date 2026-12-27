@@ -1,7 +1,7 @@
 import {orbit} from './orbit.js?v=sedan1'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=sedan1'
 import {viewport} from './viewport.js?v=orbit1'
-import {motionLayers} from './motion-layers.js?v=layers1'
+import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
   return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))
 }
@@ -296,7 +296,8 @@ export function outlines(shapes){
       if(quiet()||life.signal.aborted||labels)return
       if(geometry.reduce((n,g)=>n+g.length,0)<350000)return
       try{
-        cache=await motionLayers(plan,defs,arrange,bounds,life.signal)
+        const nav=host.closest('.desk')?.querySelector('.kit-nav')
+        cache=await motionLayers(plan,defs,arrange,bounds,life.signal,()=>nav?.dataset.flow)
         if(cache&&!life.signal.aborted)layer(false)
       }catch{ /* The same motion is available with the original vectors. */ }
     }

@@ -1,13 +1,13 @@
 
-import {draw,processDiagram} from './drawing.js?v=sedan1'
+import {draw,processDiagram} from './drawing.js?v=genie1'
 import {supplyPage} from './supply.js?v=names1'
 import {marketView} from './market-view.js'
 import {companyDirectory} from './company-names.js'
 import {homePanels} from './home.js?v=native1'
 import {favorites} from './favorites.js'
 import {structureFor,originFor} from './structures.js'
-import {mobileNav} from './mobile-nav.js'
-import {modelPicker} from './model-picker.js'
+import {mobileNav} from './mobile-nav.js?v=genie1'
+import {makerPicker,modelPicker} from './model-picker.js?v=genie1'
 import tesla from './tesla.js'
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
 const ic=k=>`<i class="kit-icon" data-icon="${k}" aria-hidden="true"></i>`
@@ -19,7 +19,7 @@ const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L2':'구동 장치','
 const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp?v='+sageCatalogue.artVersion(s)
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
-export function mount({slug,data,index,href,go,geo,brands,kinds,names,markets,movers,views,places,trade}){
+export function mount({slug,maker,makes,platform,data,index,href,go,geo,brands,kinds,names,markets,movers,views,places,trade}){
 const {companies,page}=data.data,{nodes,title,sector}=page
 const {products,companies:originals}=index
 const {labels:directory,find:findCompanies}=companyDirectory(originals,names,markets)
@@ -98,12 +98,32 @@ const logo=id=>{
  const kind=kinds[path]||'full'
  return `<span class="badge" data-mark="${esc(kind)}" aria-hidden="true"><img src="assets/sage/desk/brands/${path}" alt="" loading="lazy" decoding="async"></span>`
 }
+const auto=isTesla||slug===platform
+const makerTitle=maker?companyName(maker):highlight[slug]
 const sub=modelS?'2024년형 · 듀얼 모터 · 사륜구동':modelY?'2025년형 · 상하이 생산 · 사륜구동':slug==='space-starship'?'스타십 V3 · 부스터와 우주선':highlight[slug]?sector:''
 const modelTitle=isTesla?`<button type="button" class="choose-model" aria-label="차종 선택 · ${esc(title)}" aria-expanded="false" aria-controls="model-choices">${esc(title)}${ic('chevron-down')}</button>`:esc(title)
 const id=q('.identity')
 id.classList.toggle('long-title',title.length>17)
-id.innerHTML=`<button class="choose-product" data-go="catalog" aria-label="제품 바꾸기 · ${esc(title)}"><span class="${highlight[slug]?'kit-display':'kit-label'}">${esc(highlight[slug]||sector)}</span>${ic('chevron-down')}</button><div class="origin"><div class="marked-name"><h1 class="kit-heading">${modelTitle}</h1>${star(slug,'root',title)}</div>${sub?`<p class="kit-caption">${esc(sub)}</p>`:''}</div>`
-if(isTesla)modelPicker(id,slug,products,href,signal)
+id.innerHTML=`<button class="choose-product" ${auto?'':'data-go="catalog"'} aria-label="제품 바꾸기 · ${esc(title)}"><span class="${makerTitle?'kit-display':'kit-label'}">${esc(makerTitle||sector)}</span>${ic('chevron-down')}</button><div class="origin"><div class="marked-name"><h1 class="kit-heading">${modelTitle}</h1>${star(slug,'root',title)}</div>${sub?`<p class="kit-caption">${esc(sub)}</p>`:''}</div>`
+if(auto){
+ const teslaId='co-1156dec907'
+ const last=recent.find(s=>s==='automotive-tesla-model-y'||s==='automotive-tesla-model-s')
+ const options=[{id:teslaId,label:'테슬라',caption:'모델 Y · 모델 S',logo:logo(teslaId),href:href(isTesla?slug:last||'automotive-tesla-model-y')},
+  ...makes.map(code=>{
+   const roles=products[platform][2].flatMap(row=>row[3].filter(edge=>edge[0]===code))
+   return {id:code,label:companyName(code),caption:roles.length>1?'전기 승용차 · RV 조립':roles[0][2],logo:logo(code),href:href(platform,'products/all',code)}
+  })]
+ makerPicker(id,isTesla?teslaId:maker,options,signal)
+ if(isTesla)modelPicker(id,slug,products,href,signal)
+ if(maker){
+  const note=document.createElement('a')
+  note.className='maker-source kit-caption'
+  note.dataset.go='supply/root/cards?firm='+maker
+  note.setAttribute('aria-label',companyName(maker)+' 전기차 조립 근거 보기')
+  note.innerHTML='공통 도면 · 조립 근거'+ic('chevron-right')
+  id.querySelector('.origin').append(note)
+ }
+}
 q('.facts').innerHTML=data.facts.map(([icon,t,value,u],i)=>`<button class="metric" data-action="fact${i}"><span class="metric-h kit-label">${ic(icon)}${esc(t)}</span><span class="kit-value">${esc(value)}<span class="unit kit-caption">${esc(u)}</span></span></button>`).join('')
 q('.tray h2').innerHTML=ic('layers')+(stage?'제조 순서':'구성 부품')+`<span class="kit-caption">${groups.length}</span>`
 q('#all').hidden=stage
@@ -429,7 +449,7 @@ function render(route,back,via,switched){
  origin=product||next==='supply'?originFor(slug,via):null
  desk.classList.toggle('route-open',!product);desk.dataset.screen=next
  workspace.hidden=!product;panel.hidden=product
- document.title=(product?title:titleOf[next]+' · '+title)+' · WhatsMadeOf'
+ document.title=(product?(maker?makerTitle+' · '+title:title):titleOf[next]+' · '+title)+' · WhatsMadeOf'
  if(product){
   if(prev!=='products'){
    recent=unique([slug,...recent]).slice(0,18)
@@ -592,6 +612,6 @@ window.addEventListener('resize',()=>{
   if(list)scrollIn(list,list.querySelector('[aria-current]'))
  }
 },{signal})
-return {slug,render,updateMovers(data){movers=data;stopHome?.refresh(data)},dispose(){stopHome?.();life.abort();drawingView.dispose();supply.dispose()}}
+return {slug,maker,render,updateMovers(data){movers=data;stopHome?.refresh(data)},dispose(){stopHome?.();life.abort();drawingView.dispose();supply.dispose()}}
 
 }

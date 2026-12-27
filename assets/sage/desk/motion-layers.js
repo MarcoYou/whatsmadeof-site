@@ -2,7 +2,7 @@
 // Rasterize each group once, in depth order. Use the originals at both ends.
 const NS='http://www.w3.org/2000/svg'
 const canvasBlob=canvas=>new Promise(resolve=>canvas.toBlob(resolve))
-export async function motionLayers(plan,defs,arrange,bounds,signal){
+export async function motionLayers(plan,defs,arrange,bounds,signal,busy=()=>false){
   if(plan.groups.length>32)return
   const groups=[...plan.groups,...plan.stages]
   const boxes=groups.map(({rows})=>bounds(rows,.015))
@@ -12,6 +12,9 @@ export async function motionLayers(plan,defs,arrange,bounds,signal){
   const urls=[]
   signal.addEventListener('abort',()=>urls.forEach(url=>URL.revokeObjectURL(url)),{once:true})
   for(const [i,group] of groups.entries()){
+    // The layer cache is optional. Prioritize a gesture that has already
+    // started over decoding the next set of detailed SVG paths.
+    while(!signal.aborted&&busy())await new Promise(resolve=>setTimeout(resolve,80))
     if(signal.aborted)return
     const [x,y,w,h]=boxes[i],canvas=document.createElement('canvas')
     canvas.width=Math.ceil(w*density)

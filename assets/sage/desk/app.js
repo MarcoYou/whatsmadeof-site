@@ -1,10 +1,13 @@
 
 import {watchCloses} from './market.js'
-import shell from "./shell.js?v=sedan1"
-import index from "../supply/index.js?v=sedan1"
-import {rocketProjection} from "./drawing.js?v=sedan1"
-import {mount} from "./mount.js?v=sedan1"
+import shell from "./shell.js?v=genie1"
+import index from "../supply/index.js?v=genie1"
+import {rocketProjection} from "./drawing.js?v=genie1"
+import {mount} from "./mount.js?v=genie1"
 const aliases={models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
+// The manufacturer is an evidence filter on a common EV platform.
+const platform='automotive-platform'
+const makes=['005380','000270','003620']
 const memory={die:'L4',base:'L3',tsv:'L3-1',bump:'L3-0'}
 const artRoot=new URL('.',import.meta.url)
 const style=path=>new Promise((resolve,reject)=>{
@@ -24,6 +27,8 @@ function parse(){
  if(!/^sage(?:[/?]|$)/.test(raw))return null
  const [path,query='']=raw.split('?')
  const params=new URLSearchParams(query)
+ const requested=params.get('maker')
+ params.delete('maker')
  const via=params.get('via')
  params.delete('via')
  const [,id,...segments]=path.split('/')
@@ -36,11 +41,13 @@ function parse(){
  if(!Object.hasOwn(index.products,slug))return {slug:'space-starship',route:'catalog'}
  if(!route||route==='root'||route==='all'||/^L\d+(-\d+)?$/.test(route))route='products/'+(route&&route!=='root'?route:'all')
  else if(params.size)route+='?'+params
- return {slug,route,via}
+ const maker=slug===platform&&makes.includes(requested)?requested:null
+ return {slug,route,via,maker}
 }
-function href(slug,route='products/all'){
+function href(slug,route='products/all',maker=mounted?.maker){
  const path=route==='products/all'?'':route.replace(/^products\//,'')
- return '#sage/'+(slug==='space-starship'?'starship':slug)+(path?'/'+path:'')
+ const suffix=slug===platform&&maker?(path.includes('?')?'&':'?')+'maker='+maker:''
+ return '#sage/'+(slug==='space-starship'?'starship':slug)+(path?'/'+path:'')+suffix
 }
 // Bound both buttons to the current visit. history.length also counts
 // unrelated sites and does not tell us where the forward entries end.
@@ -81,13 +88,13 @@ async function openRoute(back=true){
  if(!next)return location.reload()
  trackVisit()
  const ticket=++id
- const {slug,route}=next
- const switched=!!mounted&&mounted.slug!==slug
+ const {slug,route,maker=null}=next
+ const switched=!!mounted&&(mounted.slug!==slug||mounted.maker!==maker)
  loading?.abort()
  loading=new AbortController()
  const {signal}=loading
  try{
-  if(!mounted||mounted.slug!==slug){
+  if(!mounted||switched){
    document.documentElement.dataset.ready='loading'
    document.body.setAttribute('aria-busy','true')
    const [data,rocket]=await Promise.all([sageCatalogue.load(slug,signal),slug==='space-starship'?rocketProjection():null])
@@ -96,7 +103,7 @@ async function openRoute(back=true){
    mounted?.dispose()
    mounted=null
    document.body.innerHTML=shell
-   mounted=mount({slug,data,index,href,go,...assets})
+   mounted=mount({slug,maker,makes,platform,data,index,href,go,...assets})
   }
   if(ticket!==id)return
   showVisits()
@@ -119,7 +126,7 @@ export async function start(context){
   readJSON('brands/kinds.json').catch(()=>({})),readJSON('company-names.ko.json').catch(()=>({})),
   readJSON('company-markets.json').catch(()=>null),readJSON('movers.json?v=close1').catch(()=>null),
   request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
-  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=sedan1':n+'.css'))
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=genie1':n+'.css'))
  ])
  assets={...context,geo,brands,kinds,names,markets,movers,trade}
  checkCloses=watchCloses(assets,data=>mounted?.updateMovers(data))
