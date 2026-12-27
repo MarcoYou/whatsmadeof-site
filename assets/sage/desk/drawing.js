@@ -1,4 +1,4 @@
-import {orbit} from './orbit.js?v=layers3'
+import {orbit} from './orbit.js?v=seg1'
 import {gapFor,stackBand} from './layer-control.js?v=layers3'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=sedan1'
 import {viewport} from './viewport.js?v=layers3'

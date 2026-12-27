@@ -1,7 +1,13 @@
+import {segment,selectSegment} from './segments.js?v=seg1'
+
 export function supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView,slug,logo,stage,label,publicTitle}){
 
 // Scope, company and sort travel with the view, including browser history.
-const views=[['map','지도','globe'],['cards','카드','grid'],['table','표','table']]
+const views=[
+ {value:'map',label:'지도',icon:'globe'},
+ {value:'cards',label:'카드',icon:'grid'},
+ {value:'table',label:'표',icon:'table'}
+]
 let supply={part:'root',view:'cards',firm:'',sort:'',p:1}
 const friendlyName=id=>esc(companyName(id))
  .replace('에스케이아이이테크놀로지','에스케이<wbr>아이이테크놀로지')
@@ -30,7 +36,7 @@ function encodeSupply({part,view,firm,sort,p}){
 function decodeSupply(route){
  const [path,query]=route.split('?'),[,part,view]=path.split('/'),args=new URLSearchParams(query)
  const k=stable(part)?part:'root',f=args.get('firm'),s=args.get('sort')||''
- return {part:k,view:views.some(([v])=>v===view)?view:'map',firm:firms(k).includes(f)?f:'',sort:Object.hasOwn(sortBy,s.replace(/^-/ ,''))?s:'',p:Math.max(1,parseInt(args.get('p'),10)||1)}
+ return {part:k,view:views.some(v=>v.value===view)?view:'map',firm:firms(k).includes(f)?f:'',sort:Object.hasOwn(sortBy,s.replace(/^-/ ,''))?s:'',p:Math.max(1,parseInt(args.get('p'),10)||1)}
 }
 function changeSupply(control,changes){
  control.focus({preventScroll:true})
@@ -53,17 +59,31 @@ function records({part,firm,sort}){
 function selectField(id,label,icon,options,value){
  return `<label class="scope-field kit-label">${ic(icon)}<span class="scope-choice" aria-hidden="true">${value}</span><select id="${id}" aria-label="${label}">${options}</select>${ic('chevron-down')}</label>`
 }
-function supplyHead(all,n,count,total){
- const {part,firm,view,p}=supply
+function updateHeader(){
+ const {part,view}=supply
+ const back=part==='root'?'제품 구조':stage?'공정 보기':'부품 확대'
+ const link=partAnchor(part,ic('cube')+back,'kit-label pill')
+ const head=panel.querySelector('.supply-head')
+ if(!head){
+  const seg=segment({className:'supply-views',label:'공급망 보기 방식',name:'supplyView',options:views,selected:view})
+  panel.innerHTML=`<div class="subhead supply-head"><h1 class="kit-title" tabindex="-1">공급망</h1>${seg}${link}</div>`
+  q('.supply-views').onchange=e=>changeSupply(e.target,{view:e.target.value})
+  return
+ }
+ // Keep the same track and radio nodes across route changes, including
+ // back/forward. Only the return link and the results depend on the scope.
+ selectSegment(q('.supply-views'),view)
+ head.querySelector('a').outerHTML=link
+ while(head.nextElementSibling)head.nextElementSibling.remove()
+}
+function supplyTools(all,n,count,total){
+ const {part,firm,p}=supply
  const option=(key,text,selected)=>`<option value="${esc(key)}"${selected?' selected':''}>${esc(text)}</option>`
  const parts=option('root',stage?'전체 공정':'전체 부품',part==='root')+(stage?groups.map(k=>option(k,name(k),part===k)).join(''):groups.map(k=>`<optgroup label="${esc(name(k))}">${option(k,name(k)+' 전체',part===k)}${children(k).map(key=>option(key,name(key),part===key)).join('')}</optgroup>`).join(''))
  const allLabel=all.length?'전체 기업':'관련 기업 없음'
  const cos=option('',allLabel,!firm)+all.map(f=>option(f,companyName(f),f===firm)).join('')
- const seg=`<fieldset class="kit-seg supply-views" style="--n:3"><legend class="kit-hide">공급망 보기 방식</legend>${views.map(([key,label,icon])=>`<label><input type="radio" name="supplyView" value="${key}" ${key===view?'checked':''}>${ic(icon)}${label}</label>`).join('')}</fieldset>`
  const pager=total>1?`<div class="supply-pager"><button type="button" class="tool" aria-label="이전 페이지" id="prevPage" ${p===1?'disabled':''}>${ic('chevron-left')}</button><span class="kit-label" aria-label="${total}페이지 중 ${p}페이지">${p} <span>/ ${total}</span></span><button type="button" class="tool" aria-label="다음 페이지" id="nextPage" ${p===total?'disabled':''}>${ic('chevron-right')}</button></div>`:''
- const back=part==='root'?'제품 구조':stage?'공정 보기':'부품 확대'
- return `<div class="subhead supply-head"><h1 class="kit-title" tabindex="-1">공급망</h1>${seg}${partAnchor(part,ic('cube')+back,'kit-label pill')}</div>
- <div class="supply-tools">
+ return `<div class="supply-tools">
   <div class="supply-filters">${selectField('scopes',label+' 선택','layers',parts,part==='root'?(stage?'전체 공정':'전체 부품'):esc(name(part))+(!stage&&groups.includes(part)?' 전체':''))}${selectField('supplyFirm','기업 선택','building',cos,firm?friendlyName(firm):allLabel)}</div>
   <div class="supply-totals" role="status"><span class="kit-label">관련 기업 <b>${n}</b>곳</span><span class="kit-label">근거 <b>${count}</b>건</span></div>${pager}
  </div>`
@@ -142,14 +162,14 @@ function showSupply(route,keepFocus,saved){
  supply.p=Math.min(supply.p,total)
  const slice=source.slice((supply.p-1)*size,supply.p*size)
  const body=!groups.length?`<section class="kit-card no-evidence"><h2 class="kit-heading">${esc(name(supply.part))}</h2><p class="kit-body">이 항목에 연결된 기업 자료가 없습니다.</p>${linkTo('supply/root/'+supply.view,'제품 전체 공급망 보기','flow')}${openPart(supply.part)}</section>`:isMap?mapPanel(groups):isTable?evidenceTable(slice):`<div class="supplier-grid">${slice.map(companyCard).join('')}</div>`
- panel.innerHTML=supplyHead(all,groups.length,data.length,total)+`<p class="scope-note kit-caption">${ic('info')}<span>${esc(publicTitle)} · 소재·공정 예시와 공시 제품군만으로는 실제 납품 여부를 확인할 수 없습니다.</span></p><div class="supply-body" data-view="${supply.view}">${body}</div>`
+ updateHeader()
+ panel.insertAdjacentHTML('beforeend',supplyTools(all,groups.length,data.length,total)+`<p class="scope-note kit-caption">${ic('info')}<span>${esc(publicTitle)} · 소재·공정 예시와 공시 제품군만으로는 실제 납품 여부를 확인할 수 없습니다.</span></p><div class="supply-body" data-view="${supply.view}">${body}</div>`)
  // Safari doesn't always focus a tapped link before the page changes.
  lastControl=null
  q('.supply-body').addEventListener('click',e=>{
   lastControl=e.target.closest('a,button,summary')
  },true)
  for(const n of qa('#page [data-img]'))drawingView.sample(n,n.dataset.img==='all'?null:n.dataset.img)
- for(const v of qa('[name=supplyView]'))v.onchange=()=>changeSupply(v,{view:v.value})
  q('#scopes').onchange=e=>{
   const part=e.target.value
   changeSupply(e.target,{part,firm:firms(part).includes(supply.firm)?supply.firm:''})
@@ -197,9 +217,10 @@ function showSupply(route,keepFocus,saved){
  }
  let next
  if(saved)next=controls()[saved.focus]
- else if(focus?.name==='supplyView')next=q('[name=supplyView]:checked')
+ else if(focus?.name==='supplyView')next=focus
  else if(focus?.dataset.sort)next=q(`[data-sort="${focus.dataset.sort}"]`)
  else if(focus?.id)next=document.getElementById(focus.id)
+ if(next?.name==='supplyView')next=q('[name=supplyView]:checked')
  if(next?.disabled)next=q('.supply-pager button:enabled')
  ;(next||q('.subhead h1')).focus({preventScroll:true})
  if(saved)scrollAreas().forEach((el,i)=>el.scrollTop=saved.scroll[i]||0)

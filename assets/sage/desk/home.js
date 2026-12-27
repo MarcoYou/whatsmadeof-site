@@ -1,3 +1,4 @@
+import {segment,selectSegment} from './segments.js?v=seg1'
 import {spotlight} from './spotlight.js?v=tree1'
 import {types} from './structures.js?v=tree1'
 
@@ -102,11 +103,13 @@ export function homePanels(host,opts){
   // Keep the track and both focusable buttons mounted while rows change.
   // The kit's shared thumb can then slide or reverse during a rapid click.
   section.innerHTML=`<div class="home-head"><h2 class="kit-heading">${title} <small class="kit-caption">${items.length}</small></h2>
-   <div class="home-switch kit-seg" role="group" aria-label="${title} 보기 방식" style="--n:2">
-    ${button('table','표 보기',ic('table'))}${button('cards','카드 보기',ic('grid'))}
-   </div></div>`
+   ${segment({className:'home-switch',label:title+' 보기 방식',name:'home',repeat:true,iconOnly:true,
+    selected:table?'table':'cards',options:[
+     {value:'table',label:'표 보기',icon:'table'},
+     {value:'cards',label:'카드 보기',icon:'grid'}
+    ]})}</div>`
   const heading=section.firstElementChild
-  const tableButton=heading.querySelector('[data-home=table]')
+  const track=heading.querySelector('.home-switch')
   const gridButton=heading.querySelector('[data-home=cards]')
   function card(row){
    const {slug,title:name,sector,company,pct}=row
@@ -139,8 +142,7 @@ export function homePanels(host,opts){
    page=Math.max(0,Math.min(page,pages-1))
    const sorted=[...items].sort((a,b)=>dir*(typeof a[sort]==='string'?a[sort].localeCompare(b[sort],'ko'):a[sort]-b[sort]))
    const rows=sorted.slice(page*limit,(page+1)*limit)
-   tableButton.setAttribute('aria-pressed',String(table))
-   gridButton.setAttribute('aria-pressed',String(!table))
+   selectSegment(track,table?'table':'cards')
    gridButton.title=table?'카드 '+size+'개 보기':`현재 카드 ${size}개 · ${13-size}개로 변경`
    gridButton.setAttribute('aria-label',gridButton.title)
    gridButton.firstElementChild.dataset.icon=size===9?'grid-nine':'grid'

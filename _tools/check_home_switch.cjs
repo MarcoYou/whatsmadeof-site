@@ -7,71 +7,127 @@ async function check(browser,touch){
   hasTouch:touch,isMobile:touch,colorScheme:touch?'dark':'light',reducedMotion:'no-preference'})
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
- await page.goto(new URL('explore.html#sage/starship/home',base).href)
- await page.locator('html[data-ready=yes] .home-trends .home-switch').waitFor()
- // A replaced element can appear correct at rest but cannot slide.
- await page.evaluate(()=>{
-  for(const s of document.querySelectorAll('.home-switch')){
+ const press=async el=>{
+  await el.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}))
+  await el[touch?'tap':'click']()
+ }
+ const reduce=on=>page.emulateMedia({reducedMotion:on?'reduce':'no-preference'})
+
+ // A replaced track can look correct at rest but cannot slide. Count real
+ // thumb transitions on the original DOM node, including history traversal.
+ async function watch(selector){
+  const track=page.locator(selector)
+  await track.evaluate(s=>{
    s.slides=0
    s.addEventListener('transitionend',e=>{
     if(e.target===s&&e.propertyName==='transform'&&e.pseudoElement==='::before')s.slides++
    })
+  })
+  const act=value=>press(track.locator('[value="'+value+'"]'))
+  const state=async(value,slides)=>{
+   await page.waitForFunction(([sel,count])=>document.querySelector(sel)?.slides===count,
+    [selector,slides],{timeout:30000})
+   const actual=await track.evaluate(s=>{
+    const style=el=>getComputedStyle(el,'::before')
+    const thumb=style(s),rect=el=>el.getBoundingClientRect()
+    const motion=el=>[style(el).transitionDuration,style(el).transitionTimingFunction]
+    const active=s.querySelectorAll('input:checked,button[aria-pressed=true]')
+    const pressed=active[0].closest('label,button')
+    return {values:[...active].map(el=>el.value),
+     position:new DOMMatrixReadOnly(thumb.transform).m41+parseFloat(thumb.left),
+     target:rect(pressed).left-rect(s).left,opacity:thumb.opacity,
+     view:motion(s),theme:motion(document.querySelector('.theme')),
+     reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,
+     size:[...s.querySelectorAll('input,button')].every(b=>rect(b).width>=44&&rect(b).height>=44)}
+   })
+   assert.deepEqual(actual.values,[value])
+   assert.deepEqual(actual.view,actual.theme)
+   assert.equal(actual.view[0]==='0s',actual.reduced)
+   assert.equal(actual.opacity,'1')
+   assert.equal(actual.size,true)
+   assert(Math.abs(actual.position-actual.target)<1,JSON.stringify(actual))
   }
- })
+  return {act,state}
+ }
+
+ await page.goto(new URL('explore.html#sage/starship/home',base).href)
+ await page.locator('html[data-ready=yes] .home-trends .home-switch').waitFor()
+ const theme=await watch('.theme')
+ const opposite=await page.locator('.theme input:not(:checked)').getAttribute('value')
+ await theme.act(opposite)
+ await theme.state(opposite,1)
+ await theme.act(opposite==='sun'?'moon':'sun')
+ await theme.state(opposite==='sun'?'moon':'sun',2)
  for(const name of ['recent','trends']){
   const panel=page.locator('.home-'+name)
-  const track=panel.locator('.home-switch')
-  const toggle=id=>track.locator('[data-home='+id+']')
+  const cards=panel.locator('[data-home=cards]')
+  const toggle=await watch('.home-'+name+' .home-switch')
   const state=async(view,slides)=>{
-   await page.waitForFunction(([key,count])=>document.querySelector('.home-'+key+' .home-switch').slides===count,
-    [name,slides],{timeout:4000})
+   await toggle.state(view==='table'?'table':'cards',slides)
    assert.equal(await panel.getAttribute('data-view'),view)
-   const chosen=view==='table'?'table':'cards'
-   assert.equal(await track.locator('[aria-pressed=true]').getAttribute('data-home'),chosen)
-   const v=await track.evaluate(s=>{
-    const style=el=>getComputedStyle(el,'::before')
-    const thumb=style(s),r=el=>el.getBoundingClientRect()
-    const motion=el=>[style(el).transitionDuration,style(el).transitionTimingFunction]
-    const pressed=s.querySelector('[aria-pressed=true]')
-    return {position:new DOMMatrixReadOnly(thumb.transform).m41+parseFloat(thumb.left),
-     target:r(pressed).left-r(s).left,opacity:thumb.opacity,view:motion(s),theme:motion(document.querySelector('.theme')),
-     size:[...s.children].every(b=>r(b).width>=44&&r(b).height>=44)}
-   })
-   assert.deepEqual(v.view,v.theme)
-   assert.equal(v.opacity,'1')
-   assert.equal(v.size,true)
-   assert(Math.abs(v.position-v.target)<1)
-  }
-  const act=async id=>{
-   const b=toggle(id)
-   await b.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
-   await b[touch?'tap':'click']()
   }
   const recent=name==='recent'
   await state(recent?'9':'table',0)
-  await act(recent?'table':'cards')
+  await toggle.act(recent?'table':'cards')
   await state(recent?'table':'9',1)
-  if(recent)await act('cards')
+  if(recent)await toggle.act('cards')
   const slides=recent?2:1
   await state('9',slides)
-  await toggle('cards').press('Space')
+  await cards.press('Space')
   await state('4',slides)
-  assert.equal(await toggle('cards').locator('i').getAttribute('data-icon'),'grid')
-  assert(await toggle('cards').evaluate(el=>document.activeElement===el))
-  await toggle('cards').press('Enter')
+  assert.equal(await cards.locator('i').getAttribute('data-icon'),'grid')
+  assert(await cards.evaluate(el=>document.activeElement===el))
+  await cards.press('Enter')
   await state('9',slides)
-  assert.equal(await toggle('cards').locator('i').getAttribute('data-icon'),'grid-nine')
-  await page.emulateMedia({reducedMotion:'reduce'})
-  await act('table')
+  assert.equal(await cards.locator('i').getAttribute('data-icon'),'grid-nine')
+  await reduce(true)
+  await toggle.act('table')
   await state('table',slides)
-  assert.equal(await track.evaluate(el=>getComputedStyle(el,'::before').transitionDuration),'0s')
-  await page.emulateMedia({reducedMotion:'no-preference'})
+  await reduce(false)
  }
+ await page.goto(new URL('explore.html#sage/automotive-tesla-model-y',base).href)
+ await page.locator('.desk[data-slug=automotive-tesla-model-y] .drag-mode').waitFor()
+ const drag=await watch('.drag-mode')
+ await drag.state('fixed',0)
+ await drag.act('rotate')
+ await drag.state('rotate',1)
+ await page.locator('#model[data-drag=rotate][data-orbit=ready]').waitFor()
+ await drag.act('fixed')
+ await drag.state('fixed',2)
+ assert.equal(await page.locator('#model').getAttribute('data-drag'),'fixed')
+ await reduce(true)
+ await drag.act('rotate')
+ await drag.state('rotate',2)
+ await drag.act('fixed')
+ await drag.state('fixed',2)
+ await reduce(false)
+ await press(page.locator('[data-action=route]'))
+ const supply=await watch('.supply-views')
+ const view=async(value,slides)=>{
+  await supply.state(value,slides)
+  assert.equal(await page.locator('.supply-body').getAttribute('data-view'),value)
+  assert(page.url().endsWith('/supply/root/'+value))
+  if(slides)assert(await page.locator('.supply-views input:checked').evaluate(el=>document.activeElement===el))
+ }
+ await view('map',0)
+ await supply.act('cards')
+ await view('cards',1)
+ await page.keyboard.press('ArrowRight')
+ await view('table',2)
+ await page.goBack()
+ await view('cards',3)
+ await page.goForward()
+ await view('table',4)
+ await supply.act('map')
+ await view('map',5)
+ await reduce(true)
+ await supply.act('cards')
+ await view('cards',5)
  assert.deepEqual(errors,[])
  await page.close()
- console.log(engine,touch?'touch dark':'mouse light','PASS both controls, motion and reduced motion')
+ console.log(engine,touch?'touch dark':'mouse light','PASS theme, both home panels, rotation, supply, history and reduced motion')
 }
 ;(async()=>{
- const browser=await ({chromium,webkit})[engine].launch()
+ const browser=await ({chromium,webkit})[engine].launch(engine==='chromium'?{args:['--enable-unsafe-swiftshader']}:{})
  try{await check(browser,false);await check(browser,true)}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

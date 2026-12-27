@@ -238,7 +238,7 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
    renderer=null;size=null
   }
  }
- async function open(){
+ async function open(slide){
   if(visible())return
   enabled=true;panel.hidden=false;head.hidden=false
   if(rocket)host.dataset.starship='sheet'
@@ -251,7 +251,9 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
   try{
    const [rows,,rocketView]=await Promise.all([
     sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
-    rocket?import('./starship-orbit.js?v=layers3'):aligned?import('./aligned-orbit.js?v=link1'):null
+    rocket?import('./starship-orbit.js?v=layers3'):aligned?import('./aligned-orbit.js?v=link1'):null,
+    // Fetch in parallel, but do not block the control with WebGL setup.
+    slide
    ])
    if(disposed||!enabled)return
    const T=globalThis.THREE

@@ -30,10 +30,38 @@
 - 전체 도면에서 대표 유형을 제목에 쓰고 추가 역할은 산업 분야에 함께 쓴다. 선택 시 그 위치의 설명·소재·관련 기업을 표시한다. 별도 도면의 기업이나 숫자는 가져오지 않는다.
 - 소재가 24개 초과 도면 또는 50곳 초과 위치에서 표시되면 분야를 먼저 고른다. 한 도면에 여러 위치가 있으면 도면을 펼쳐 고른다.
 
+## 공통 보기 전환
+
+테마, 고정·회전, 공급망 지도·카드·표, 홈 양쪽의 표·그리드는 [segments.js](../assets/sage/desk/segments.js)의 `segment`로 만든다. 각 화면은 선택한 값과 그 값에 맞는 내용만 관리한다.
+
+```js
+import {segment, selectSegment} from './segments.js?v=seg1'
+
+const picker = segment({
+  className: 'supply-views', name: 'supplyView', label: '공급망 보기 방식',
+  selected: 'cards',
+  options: [
+    {value: 'map', label: '지도', icon: 'globe'},
+    {value: 'cards', label: '카드', icon: 'grid'},
+    {value: 'table', label: '표', icon: 'table'}
+  ]
+})
+header.insertAdjacentHTML('beforeend', picker)
+const track = header.querySelector('.supply-views')
+track.onchange = event => showView(event.target.value)
+// 뒤로 가기나 앞으로 가기로 이전 방문을 복원할 때
+selectSegment(track, restoredView)
+```
+
+- 표시 이름과 아이콘은 코드에 정의한 값만 넣는다. 각 라디오 그룹에는 고유한 `name`을 지정한다. 글자가 없는 버튼은 `iconOnly: true`로 만들고 접근 가능한 이름을 유지한다.
+- 선택 중인 버튼을 다시 눌러 동작을 바꾸는 경우에만 `repeat: true`를 쓴다. 홈에서 그리드 버튼을 한 번 더 누르면 4개와 9개가 바뀐다. 클릭 처리는 해당 화면이 맡고 `selectSegment`가 버튼의 선택 상태와 표시 위치를 맞춘다.
+- 전환 중에는 토글과 그 상위 요소를 유지한다. 새로 그릴 영역은 토글과 분리한다. 공급망 복귀 시 선택된 라디오와 키보드 초점을 맞춘다.
+- 슬라이드 시간과 곡선은 Sage `soft-sage.css`의 `.kit-seg::before`가 사용하는 `--settle`, `--spring`으로 관리한다. 별도 타이머를 추가하지 않는다. 첫 회전의 그래픽 초기화처럼 화면 갱신을 막을 수 있는 작업만 `segmentSettled(track)`을 기다린다. 동작 줄이기 설정 시 즉시 진행한다.
+- `node _tools/check_home_switch.cjs http://127.0.0.1:4179/whatsmadeof-site/`로 다섯 토글의 실제 전환, 터치 영역, 키보드 복귀, 동작 줄이기를 확인한다.
+
 ## 홈과 선박 외관
 
 - 홈은 대표 역할이 `finished`인 도면만 표시한다. 추가 역할은 제품 탐색에서 찾는다. 4개·9개·표의 집계, 페이지 수와 정렬은 완제품을 거른 뒤 계산한다. 새 종가가 들어온 뒤에도 적용한다.
-- 홈의 보기 전환은 테마 및 고정·회전과 같은 Sage `kit-seg`를 쓴다. 두 버튼을 다시 만들지 않고 선택 상태를 갱신한다. 효과의 곡선·시간·동작 줄이기는 공통 스타일에서 관리한다. `node _tools/check_home_switch.cjs http://127.0.0.1:4179/whatsmadeof-site/`로 실제 전환을 점검한다.
 - `lng-carrier`, `lng-membrane`, `port-ship`은 선박 전체에서 한 구획으로 들어가는 구조다. 완조립은 배 외관, 반분해는 화물창 단면, 분해는 화물창 구성 도면이다. 선박의 갑판이나 선교를 눌러도 임의의 내부 부품을 지정하지 않고 단면부터 연다. 외관은 선종을 구분하는 일반 예시다. 특정 선박의 상세 설계나 실제 탱크 개수에 대한 근거로 쓰지 않는다.
 - 기본 도면 생성 후 `node _tools/vessel-exterior.mjs`로 같은 선체 기하에서 고정 외관과 회전용 표면을 생성한다. `node _tools/assembled-thumbs.mjs lng-carrier lng-membrane port-ship`로 홈과 탐색 카드를 갱신한다. 세 도면 모두 전체 선박과 화물창 전환, 탭과 계층 선택, 각도 변경과 복귀를 확인한다.
 

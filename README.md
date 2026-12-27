@@ -140,6 +140,10 @@ SELECT name_ko, country_code, country_basis, symbol, mic, market_country
 FROM directory WHERE name_ko = '오토리브';
 ```
 
+## 보기 전환
+
+[공통 토글 사용법](_tools/product-entry.md#공통-보기-전환)과 [구현 코드](assets/sage/desk/segments.js)를 참고하세요. 테마, 홈의 두 보기 전환, 공급망의 지도·카드·표, 제품의 고정·회전은 같은 Sage 슬라이드 효과를 사용합니다. 기기에서 동작 줄이기를 선택하면 바로 전환됩니다.
+
 ## 홈과 즐겨찾기
 
 - [홈](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/starship/home)에서 최근 본 제품과 주목받는 제품의 보기 방식을 각각 선택한다. 처음에는 왼쪽에 9개 카드, 오른쪽에 표가 나온다. 두 패널에서 카드 보기는 9개로 시작하고 카드 버튼을 다시 누르면 4개와 9개를 번갈아 표시한다. 버튼의 네모 배열은 현재 카드 수에 따라 2×2 또는 3×3으로 바뀐다. 표는 9행씩 표시한다. 정렬을 바꾸면 최근순 또는 상승률순으로 돌아가는 버튼이 나타난다.

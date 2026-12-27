@@ -187,6 +187,15 @@ html:has(.desk dialog[open]){overflow:hidden}
 }
 .desk .stagehead:has(+ .process-diagram){min-height:var(--touch-target);align-items:center}
 
+/* Shared Sage segments. Native radios and repeatable actions both use
+   the kit's ::before thumb, spring, focus and reduced-motion settings. */
+.desk .kit-seg .kit-icon{pointer-events:none}
+.desk :is(.drag-mode,.supply-views){--seg-ink-on:var(--live-ink)}
+.desk .kit-seg:has(>button[aria-pressed=true])::before{opacity:1}
+.desk .kit-seg>button[aria-pressed]{transition:color var(--quick)}
+.desk .kit-seg>button[aria-pressed=true]{color:var(--seg-ink-on,var(--pick-ink))}
+.desk .kit-seg>button:active{box-shadow:var(--press-sm)}
+
 /* Navigation through visited pages is distinct from stepping between siblings. */
 .desk .brand-area{display:flex;align-items:center;gap:var(--space-5)}
 .desk .brand{flex:none;min-height:var(--touch-target)}
@@ -362,13 +371,8 @@ html:has(.desk dialog[open]){overflow:hidden}
 .home-head,.home-tools{justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
 .home-head h2 small{color:var(--ink-2);vertical-align:middle}
 .home-head h2{word-break:keep-all}
-/* Two-button segments accept repeated activation (e.g. grid density).
-   Map aria-pressed to Sage's existing radio thumb, easing and motion policy. */
-.desk .kit-seg:has(>button[aria-pressed=true])::before{opacity:1}
-.desk .kit-seg:has(>button:nth-child(2)[aria-pressed=true]){--i:1}
-.desk .kit-seg>button[aria-pressed]{transition:color var(--quick)}
 .home .home-switch{margin-left:auto}
-.desk .home :is(.home-switch,.home-pager) button,.desk .expand-quote{
+.desk .kit-seg>button,.desk .home .home-pager button,.desk .expand-quote{
  display:inline-flex;justify-content:center;align-items:center;gap:var(--space-1);
  min-height:var(--touch-target);min-width:var(--touch-target);color:var(--ink-2);border-radius:var(--pill)
 }
@@ -378,9 +382,10 @@ html:has(.desk dialog[open]){overflow:hidden}
  --_o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 2h4v4H2zM8 2h4v4H8zM14 2h4v4h-4zM2 8h4v4H2zM8 8h4v4H8zM14 8h4v4h-4zM2 14h4v4H2zM8 14h4v4H8zM14 14h4v4h-4z'/%3E%3C/svg%3E")
 }
 .desk .home .home-switch button{padding-inline:var(--space-3)}
-.desk .home .home-switch [aria-pressed=true]{color:var(--seg-ink-on,var(--pick-ink))}
-.desk .home .home-switch button:active{box-shadow:var(--press-sm)}
-.desk .home [data-home]:not(:disabled):hover,.desk .home [aria-expanded=true],.desk .home-data a:hover{color:var(--live-ink)}
+@media(hover:hover){
+ .desk .home [data-home]:not(:disabled):hover{color:var(--live-ink)}
+}
+.desk .home [aria-expanded=true],.desk .home-data a:hover{color:var(--live-ink)}
 .home .home-pager{margin-left:auto;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .home .home-pager button:disabled{opacity:.4;cursor:default}
 .desk .home-pager .kit-icon,.desk .expand-quote .kit-icon{height:var(--space-4);width:var(--space-4)}
@@ -570,7 +575,6 @@ html:has(.desk dialog[open]){overflow:hidden}
 .desk #model[data-drag=rotate]:active,.desk #model[data-drag=rotate]:active [data-piece]{cursor:grabbing}
 .desk .drag-mode{width:calc(2 * var(--touch-target) + 6px);--seg-height:var(--touch-target);flex:none}
 .desk .drag-mode label{padding:0}
-.desk .drag-mode label:has(:checked){color:var(--live-ink)}
 @media(max-width:429px){
  .desk .controls:has(.drag-mode:not([hidden]))>div{
   gap:0;background:var(--pick-look);border-radius:var(--pill);box-shadow:var(--pick-lift)

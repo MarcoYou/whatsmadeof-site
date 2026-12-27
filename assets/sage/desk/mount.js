@@ -1,11 +1,12 @@
 
-import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=ships1'
+import {selectSegment,segmentSettled} from './segments.js?v=seg1'
+import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=seg1'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=layers3'
 import {viewDefaults} from './view-defaults.js?v=layers3'
-import {supplyPage} from './supply.js?v=input1'
+import {supplyPage} from './supply.js?v=seg1'
 import {marketView} from './market-view.js?v=input1'
 import {companyDirectory} from './company-names.js'
-import {homePanels,retainVisits} from './home.js?v=tree1'
+import {homePanels,retainVisits} from './home.js?v=seg1'
 import {favorites} from './favorites.js'
 import {kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=tree1'
 import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=tree1'
@@ -158,7 +159,7 @@ const mode=q('.drag-mode')
 mode.hidden=stage
 function setDrag(value){
  host.dataset.drag=value
- mode.querySelector('[value="'+value+'"]').checked=true
+ selectSegment(mode,value)
 }
 setDrag(initialView?.drag??defaults.drag)
 // A whole ship shows the location of the hold. Its silhouette is not a
@@ -695,13 +696,12 @@ split.onclick=()=>{
  drawingView.separate(modeAtRoot,true)
  syncPath()
 }
-const theme=q('.theme input[value="'+(document.documentElement.dataset.theme==='dark'?'moon':'sun')+'"]')
-theme.checked=true
+selectSegment(q('.theme'),document.documentElement.dataset.theme==='dark'?'moon':'sun')
 desk.addEventListener('change',e=>{
  const x=e.target
  if(x.name==='drag-mode'){
-  host.dataset.drag=x.value
-  if(x.value==='rotate')drawingView.enableOrbit()
+  setDrag(x.value)
+  if(x.value==='rotate')drawingView.enableOrbit(segmentSettled(mode))
   describeDiagram()
  }
  if(x.name==='theme'){
