@@ -52,6 +52,22 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 - `brands/kinds.json`은 파일별 여백과 크기 설정이다. 색면은 `full`, 가로형은 `word`, 가장자리에 닿는 심벌은 `edge`, 자체 여백이 있는 심벌은 배경에 따라 `white` 또는 `mark`, 작은 원본은 `low`로 분류한다. 테마별 음각은 로고 위에 겹치는 CSS로 처리한다.
 - 다음 내보내기 때 최신 공통 자산과 시작 화면을 유지하고, 정리한 폴더에 `python3 _tools/sage.py ../organized`를 실행한다. 이 명령은 같은 폴더에 다시 실행해도 삽입을 중복하지 않는다. `python3 _tools/check_pages.py ../organized`로 공개 파일과 링크를 확인한다. 이전판에만 있는 제품과 도면을 지우지 않도록 차이를 확인한 다음 배포한다.
 
+## 부품 도면 다시 만들기
+
+도면은 구조와 재료를 설명하는 개념도다. 체결부, 배선과 표면 무늬는 형태를 알아보기 위한 예시다. 실제 치수나 개별 제조사의 조립 사양은 각 제품의 출처를 확인한다.
+
+Node.js, Playwright와 Chromium이 있는 저장소 루트에서 다음 순서로 실행한다. 전체 빌드는 파우치 셀 2종, 장비 4종과 나머지 121종을 그리고, 배터리 공정의 다섯 단계를 한 장의 미리보기로 만든다. HBM, HBM4, CoWoS, 대형 변압기는 원래 도형을 유지하고 조립 상태의 외곽만 다시 계산한다.
+
+```sh
+node _tools/cell-models.mjs
+node _tools/build-native.mjs
+python3 _tools/check_pages.py
+```
+
+`build-native.mjs`는 기존 세부 묘사를 중복하지 않도록 기준 커밋 `07415f8b658ce5c904441aaa0c6eb9ea7eddd72d`의 원본을 읽는다. 해당 커밋이 없는 얕은 복제본에서는 그 버전의 `assets/sage/models` 폴더를 첫 인자로 넘긴다. 일부 품목은 그 뒤에 이름을 나열해서 다시 만들 수 있다. 새 형상이나 계층을 추가할 때는 기준 모델과 제품 목록을 함께 검토한다. 기준 모델에 해당하는 125종의 원본 팔레트 수가 달라지면 전체 생성을 중단한다.
+
+`native-surfaces.mjs`는 기존 도형의 꼭짓점을 기준으로 면을 투영한다. `native-equipment.mjs`는 배터리 공정의 코터, 적층기, 활성화 장비와 팩 도면을 그린다. 각 부품은 조립도, 분해도와 단독 확대에서 같은 식별자를 사용한다.
+
 ## 산업 연결 지도
 
 [산업 연결 지도](https://marcoyou.github.io/whatsmadeof-site/explore.html#industry)에서 소재, 부품, 구조도, 설비, 풍경, 분야, 기업을 양방향으로 탐색한다. 예를 들어 `#industry/material/copper`는 구리, `#industry/part/tsv`는 관통 전극, `#industry/place/grid`는 변전소를 연다. 연결 수는 중복을 뺀 이웃 수다. 한 구조도에 여러 부품이나 근거가 있어 세부 항목의 합계와 다를 수 있다.

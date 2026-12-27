@@ -1,5 +1,5 @@
 import {assemblyPlan,ease,mix,pose} from './assembly.js'
-import {viewport} from './viewport.js?v=layers1'
+import {viewport} from './viewport.js?v=native1'
 import {motionLayers} from './motion-layers.js?v=layers1'
 export function outlines(shapes){
   return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))
@@ -14,7 +14,17 @@ export function outlines(shapes){
     const primary=k=>k.split('-')[0]
     const part=(rows,k)=>k?rows.filter(([id])=>id===k||primary(id)===k):rows
     const geometry=outlines(shapes)
-    const arrange=rows=>rows.map(([k,i,x,y])=>`<g data-piece="${k}" data-shape="${i}" transform="translate(${x} ${y})">${geometry[i]}</g>`).join('')
+    const pouch=slug==='battery-ncm-pouch'||slug==='battery-lfp-pouch'
+    const arrange=(rows,view)=>rows.map(([k,i,x,y])=>{
+      // Electrolyte is absorbed into the electrode. Let taps pass through the
+      // transparent pattern in the full view. Isolated dots need their substrate.
+      const wet=pouch&&k==='L4-0'
+      const ignore=wet&&rows.length>1?' pointer-events="none"':''
+      const alone=wet&&view&&rows.length===1
+      const backing=alone?`<g opacity=".48">${geometry[frames[0].find(([key])=>key==='L3-2')[1]]}</g>`:''
+      const pores=alone?geometry[data.isolated?.[k]?.[view]]||'':''
+      return `<g data-piece="${k}" data-shape="${i}" transform="translate(${x} ${y})"${ignore}>${backing}${geometry[i]}${pores}</g>`
+    }).join('')
     function bounds(rows,pad=.05){
       const x=Math.min(...rows.map(r=>r[2]+r[4])),y=Math.min(...rows.map(r=>r[3]+r[5]))
       const w=Math.max(...rows.map(r=>r[2]+r[4]+r[6]))-x,h=Math.max(...rows.map(r=>r[3]+r[5]+r[7]))-y
@@ -26,7 +36,7 @@ export function outlines(shapes){
     function sample(node,k){
       if(!sampleCache.has(k)){
         const rows=part(frames[0],k)
-        const xml=`<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${rect(k,rows,.05).join(' ')}"><defs>${defs}</defs>${arrange(rows)}</svg>`
+        const xml=`<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${rect(k,rows,.05).join(' ')}"><defs>${defs}</defs>${arrange(rows,'thumbnail')}</svg>`
         sampleCache.set(k,URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'})))
       }
       const thumb=document.createElement('img')
@@ -48,7 +58,7 @@ export function outlines(shapes){
       const i=split?0:1
       if(!k&&projections[i])return projections[i]
       const legend=!k&&labels?labels[i].map(([n,x,y])=>`<text x="${x}" y="${y}" font-size="10" fill="currentColor" text-anchor="middle">${n}</text>`).join(''):''
-      const g=group(arrange(part(frames[i],k))+legend)
+      const g=group(arrange(part(frames[i],k),'detail')+legend)
       if(tire(k))g.setAttribute('clip-path','url(#oneTyre)')
       if(!k)projections[i]=g
       return g
@@ -76,7 +86,7 @@ export function outlines(shapes){
       return true
     }
     const camera=viewport(host,{
-      paint:draw,interrupt:finish,
+      paint:draw,interrupt:finish,precise:true,
       tap:(part,point,shape)=>part===active?camera.zoom(1.2,point):pick(part,{point,shape,matrix:svg.getScreenCTM()})
     })
     // The time axis is shared by every layer, including a mid-travel reversal.
@@ -313,11 +323,11 @@ export async function rocketProjection(){
 }
 export function processDiagram(host,nodes,pick){
  const keys=Object.keys(nodes).filter(k=>k!=='root')
- const source=k=>'assets/sage/supply/thumbs/'+nodes[k].links[0]+'.webp'
+ const source=k=>'assets/sage/models/'+nodes[k].links[0]+'.svg?v=native1'
  const sample=(el,key)=>{
   const img=new Image()
   img.alt=''
-  img.src=key?source(key):'assets/sage/supply/thumbs/battery-process.webp'
+  img.src=key?source(key):'assets/sage/supply/thumbs/battery-process.webp?v=native1'
   el.replaceChildren(img)
  }
  const board=document.createElement('div')

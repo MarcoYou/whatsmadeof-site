@@ -1,4 +1,4 @@
-import {spotlight,observeTrends} from './spotlight.js?v=close1'
+import {spotlight,observeTrends} from './spotlight.js?v=native1'
 
 // Use the same six closes for the line and its five-session return.
 function spark({series},slug){

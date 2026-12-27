@@ -1,9 +1,9 @@
 
 import {watchCloses} from './market.js'
-import shell from "./shell.js?v=close1"
+import shell from "./shell.js?v=native1"
 import index from "../supply/index.js"
-import {rocketProjection} from "./drawing.js?v=close1"
-import {mount} from "./mount.js?v=close1"
+import {rocketProjection} from "./drawing.js?v=native1"
+import {mount} from "./mount.js?v=native1"
 const aliases={starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 const memory={die:'L4',base:'L3',tsv:'L3-1',bump:'L3-0'}
 const artRoot=new URL('.',import.meta.url)

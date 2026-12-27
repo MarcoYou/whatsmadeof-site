@@ -1,9 +1,9 @@
 
-import {draw,processDiagram} from './drawing.js?v=close1'
+import {draw,processDiagram} from './drawing.js?v=native1'
 import {supplyPage} from './supply.js?v=names1'
 import {marketView} from './market-view.js'
 import {companyDirectory} from './company-names.js'
-import {homePanels} from './home.js?v=close1'
+import {homePanels} from './home.js?v=native1'
 import {favorites} from './favorites.js'
 import tesla from './tesla.js'
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
@@ -13,7 +13,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s).toLowerCase().replace(/[\s·.()_-]/g,'').replaceAll('스타쉽','스타십')
 const highlight={'automotive-tesla-model-y':'Tesla','space-starship':'SpaceX','semiconductor-hbm':'SK hynix','ai-dgx-spark':'NVIDIA','semiconductor-cowos':'NVIDIA','semiconductor-npu-card':'FuriosaAI'}
 const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L2':'구동 장치','L7-0':'시트','L4-0':'라디에이터','L7-3':'스티어링 휠'}
-const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp'
+const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp?v=native1'
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 export function mount({slug,data,index,href,go,geo,brands,kinds,names,markets,movers,views,places,trade}){
@@ -454,6 +454,7 @@ function act(a){
  if(a==='fact2')return show(stage?'공정 순서':'세부 부품',stage?groups.map(partRow).join(''):groups.map(k=>`<details open><summary class="kit-label">${esc(name(k))}</summary>${children(k).map(partRow).join('')}</details>`).join(''))
  if(a==='fact0'||a==='fact1'){
   const [,metric,v,unit,caption]=data.facts[Number(a.at(-1))]
+  if(stage&&a==='fact1')return show(metric,note(caption)+productList(links('root')))
   return show(metric,`<p class="kit-value">${esc(v)}<span class="kit-caption">${esc(unit)}</span></p><p>${esc(caption)}</p>`+note(page.model||title)+(isTesla?(a==='fact0'?['L0-1']:['L1','L2']):groups).map(partRow).join(''))
  }
  if(a==='help'){

@@ -1,4 +1,4 @@
-import {outlines} from './drawing.js?v=close1'
+import {outlines} from './drawing.js?v=native1'
 // A price belongs to a listing. A product inherits only its explicit
 // catalogue links, never a return of its own or a claim about the cause.
 export function matchMovers(data,products,companies){

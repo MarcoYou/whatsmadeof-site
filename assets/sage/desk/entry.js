@@ -11,7 +11,8 @@
  if (firm === 'co-05c69f261a') firm = 'co-9804940d18'
  const chain = params.get('chain') || params.get('supply')
  const part = chain || params.get('part') || location.hash.slice(1)
- const key = /^L\d+(-\d+)?$/.test(part) ? part : 'root'
+ const stage = slug === 'battery-process' ? ['coat','stack','seal','formation','pack'].indexOf(part) : -1
+ const key = stage >= 0 ? 'L' + stage : /^L\d+(-\d+)?$/.test(part) ? part : 'root'
  const view = ['cards','map','table'].includes(params.get('view')) ? params.get('view') : 'cards'
  let route = key === 'root' ? '' : '/' + key
  if (directory && firm && !params.get('product')) route = '/firms/' + encodeURIComponent(firm)

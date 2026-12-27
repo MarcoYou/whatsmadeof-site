@@ -1,7 +1,7 @@
 // Map screen gestures to the drawing's coordinate system. The same camera
 // works for SVG viewBoxes and for the single HTML process diagram.
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
-export function viewport(host,{paint,tap,interrupt,limits=[.6,5]}){
+export function viewport(host,{paint,tap,interrupt,precise=false,limits=[.6,5]}){
   const pointers=new Map()
   let frame,scale=1,dx=0,dy=0,press
   const base=()=>frame||[0,0,host.clientWidth,host.clientHeight]
@@ -52,7 +52,9 @@ export function viewport(host,{paint,tap,interrupt,limits=[.6,5]}){
   const near=e=>press&&Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)<5
   on('pointerdown',e=>{
     if(e.button!==0||pointers.size>=2)return
-    const fragment=e.target.closest('[data-piece]')
+    // Browsers can retarget touches on narrow foil edges to adjacent shapes.
+    const under=precise&&e.pointerType==='touch'?host.ownerDocument.elementFromPoint(e.clientX,e.clientY):null
+    const fragment=(under&&host.contains(under)?under:e.target).closest('[data-piece]')
     const piece=fragment?.dataset.piece
     const moving=interrupt()
     press=!moving&&!pointers.size&&piece&&piece!=='ref'?{clientX:e.clientX,clientY:e.clientY,piece,shape:Number(fragment.dataset.shape)}:null

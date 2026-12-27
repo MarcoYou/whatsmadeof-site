@@ -173,7 +173,7 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
 if (window.useSage) {
  // Only the scene catalogue above is shared. The old view keeps its own event loop.
- import('./sage/desk/app.js?v=close1').then(m=>m.start({views,places})).catch(error=>{
+ import('./sage/desk/app.js?v=native1').then(m=>m.start({views,places})).catch(error=>{
    console.error(error)
    document.documentElement.classList.remove('sage-start')
    document.body.textContent='제품 화면을 불러올 수 없습니다. '
@@ -238,7 +238,7 @@ const filterAll=()=>{
  const norm=s=>s.toLowerCase().replaceAll('텐덤','탠덤').replace(/[\s·-]/g,'')
  const q=norm($('findPart').value)
  const items=[...objects.values()].filter(it=>norm([it.t,it.product,it.group,it.suppliers,it.keywords,it.s].join(' ')).includes(q))
- const process={svg:'<img src="assets/sage/supply/thumbs/battery-process.webp" alt="">',t:'배터리 제조 공정',group:'2차전지',url:'#sage/battery-process/L0'}
+ const process={svg:'<img src="assets/sage/supply/thumbs/battery-process.webp?v=native1" alt="">',t:'배터리 제조 공정',group:'2차전지',url:'#sage/battery-process/L0'}
  if(norm('배터리 제조 공정 배터리 공정 2차전지 공정 전극 코팅 전극 적층 주액 밀봉 활성화 팩 조립').includes(q))items.push(process)
  if(q&&norm('스타십 스타쉽 Starship V3 스페이스X SpaceX 랩터 세이지 Sage').includes(q)){
    items.unshift({svg:'<img src="assets/sage/orbit.jpg" alt="">',group:'부품 탐색',t:'스페이스X 스타십 V3',url:'#sage/starship'})
