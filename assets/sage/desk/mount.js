@@ -1,5 +1,5 @@
 
-import {draw,processDiagram} from './drawing.js?v=genie1'
+import {draw,processDiagram} from './drawing.js?v=fit1'
 import {supplyPage} from './supply.js?v=names1'
 import {marketView} from './market-view.js'
 import {companyDirectory} from './company-names.js'
@@ -105,6 +105,19 @@ const modelTitle=isTesla?`<button type="button" class="choose-model" aria-label=
 const id=q('.identity')
 id.classList.toggle('long-title',title.length>17)
 id.innerHTML=`<button class="choose-product" ${auto?'':'data-go="catalog"'} aria-label="제품 바꾸기 · ${esc(title)}"><span class="${makerTitle?'kit-display':'kit-label'}">${esc(makerTitle||sector)}</span>${ic('chevron-down')}</button><div class="origin"><div class="marked-name"><h1 class="kit-heading">${modelTitle}</h1>${star(slug,'root',title)}</div>${sub?`<p class="kit-caption">${esc(sub)}</p>`:''}</div>`
+// Keep the specification line intact at the edge of the sticky header.
+// IntersectionObserver can lag a scroll reversal in mobile WebKit.
+const spec=id.querySelector('.origin>p')
+if(spec){
+ const header=q('header')
+ const syncSpec=()=>{
+  if(innerWidth>720||innerHeight<540||desk.classList.contains('route-open'))return
+  const edge=header.getBoundingClientRect().bottom
+  spec.classList.toggle('under-header',spec.getBoundingClientRect().top<edge+8)
+ }
+ window.addEventListener('scroll',syncSpec,{passive:true,signal})
+ window.addEventListener('resize',syncSpec,{signal})
+}
 if(auto){
  const teslaId='co-1156dec907'
  const last=recent.find(s=>s==='automotive-tesla-model-y'||s==='automotive-tesla-model-s')

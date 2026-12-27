@@ -64,6 +64,7 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 - 모델 S를 다시 만들 때는 `node _tools/build-solids.mjs automotive-tesla-model-s` 실행 후 Playwright와 Chromium이 설치된 환경에서 `node _tools/project-sedan.mjs`를 실행한다. 이 과정은 두 차량의 선택 메뉴 미리보기도 갱신한다.
 - 도면의 기본값은 **고정**이다. **회전**을 누르면 입체 구조 예시를 불러온다. 좌우와 상하로 끌어 돌리거나, 메뉴에서 **기본**, **앞**, **뒤**, **왼쪽**, **오른쪽**, **위**, **아래** 중 하나를 선택한다. 직접 돌린 상태는 **자유**로 표시된다. 고정을 누르면 현재 각도를 유지하고, **← 도면**으로 원래 도면에 돌아간다. 브라우저는 조작 모드만 기억한다. 제조 공정 순서도에는 회전 기능이 없다.
 - 고정 상태에서 위아래로 쓸면 페이지를 스크롤한다. 회전 중에는 그림 바깥을 쓴다. 두 손가락이나 키보드의 `+`, `-`로 확대·축소하고 회전 모드에서 방향키로 15도씩 돌린다. 초기화 버튼 또는 `Home`, `0`으로 처음 크기와 각도를 복원한다.
+- 모바일에서 세로로 긴 입체도는 왼쪽에 확대·축소·초기화, 오른쪽에 이전·다음을 배치한다. 조립·분해 상태별로 실제 부품을 둘러싼 상자 크기를 비교하고 회전 중에는 배치를 유지한다. 캔버스 높이에서 방향 선택 줄을 뺀다. 로컬 서버에서 Playwright로 `node _tools/check_orbit_layout.cjs http://127.0.0.1:8000/ webkit`을 실행해 버튼과 캔버스가 겹치지 않는지 확인한다. 마지막 인수로 `chromium`도 지원한다.
 - `node _tools/build-solids.mjs`로 신뢰할 수 있는 원본 제품 도면에서 부품별 입체 형상을 생성한다. 특정 제품만 생성할 때는 제품 슬러그를 인수로 준다. `node _tools/check_solids.mjs`로 전 제품의 부품 키와 입체 형상을 확인한다. Node.js 24에서 검증했다. 입체 화면은 분해 위치와 형상의 일부를 보완한 설명용 모델이다. 실측 CAD나 실제 제조사 핀 배열을 나타내지 않는다. WebGL을 쓸 수 없는 환경에서는 원래 도면을 이용할 수 있다.
 - 산업 전경은 `explore.html#sage/starship/scenes/orbit/starship`에서 연다. `assets/explore.js`의 `views`와 `places`가 전경과 제품을 연결한다. 배터리 공장(`scenes/cells/coat`)처럼 사진이 없는 전경은 설명과 제품 목록을 보여 준다. `#scene`은 이전 풍경 화면이다.
 - 기존 제품 주소는 `assets/sage/desk/entry.js`로 연결한다. `ai-gpu.html#L0-0`은 `explore.html#sage/ai-gpu/L0-0`에서 열린다. 제품별 기존 도구가 필요한 경우에만 원래 주소에 `?original=1`을 붙인다.

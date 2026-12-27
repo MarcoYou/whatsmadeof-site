@@ -13,11 +13,12 @@ export function orbit(host,slug,{reset,original,quiet}){
  const life=new AbortController(),{signal}=life
  let scene,camera,renderer,material,picker,direction,parts=[],size,animation
  let selected=null,split=true,gap=1,yaw=home[0],pitch=home[1],zoom=1
+ const upright=[false,false]
  let loading=false,enabled=false,disposed=false
  const panel=document.createElement('div')
  panel.className='orbit-panel'
  panel.hidden=true
- panel.innerHTML='<div class="orbit-head"><button type="button" class="kit-caption" aria-label="원래 도면으로 돌아가기"><i class="kit-icon" data-icon="arrow-left" aria-hidden="true"></i>도면</button><span class="kit-caption" role="status">입체 구조 예시</span><select class="kit-caption" aria-label="입체도 보는 방향"><option value="custom" disabled>자유</option><option value="iso">기본</option><option value="front">앞</option><option value="back">뒤</option><option value="left">왼쪽</option><option value="right">오른쪽</option><option value="top">위</option><option value="bottom">아래</option></select></div>'
+ panel.innerHTML='<div class="orbit-head"><button type="button" class="kit-caption" aria-label="원래 도면으로 돌아가기"><i class="kit-icon" data-icon="arrow-left" aria-hidden="true"></i>도면</button><span class="kit-caption" role="status">입체 구조 예시</span><label class="orbit-angle"><select class="kit-caption" aria-label="입체도 보는 방향"><option value="custom" disabled>자유</option><option value="iso">기본</option><option value="front">앞</option><option value="back">뒤</option><option value="left">왼쪽</option><option value="right">오른쪽</option><option value="top">위</option><option value="bottom">아래</option></select><i class="kit-icon" data-icon="chevron-down" aria-hidden="true"></i></label></div>'
  const notice=panel.querySelector('span'),control=panel.querySelector('select')
  host.append(panel)
  const hint=msg=>{notice.textContent=msg}
@@ -25,6 +26,7 @@ export function orbit(host,slug,{reset,original,quiet}){
  function cancel(){cancelAnimationFrame(animation);animation=0}
  function frame(){
   if(!visible())return
+  host.toggleAttribute('data-upright',!selected&&upright[+split])
   const el=renderer.domElement,W=el.clientWidth,H=el.clientHeight
   if(!W||!H)return
   if(!size||size[0]!==W||size[1]!==H){
@@ -100,7 +102,7 @@ export function orbit(host,slug,{reset,original,quiet}){
   if(!visible())return
   cancel()
   gap=+split
-  yaw=wrap(yaw+180*x/Math.max(1,host.clientWidth))
+  yaw=wrap(yaw+180*x/Math.max(1,renderer.domElement.clientWidth))
   pitch=wrap(pitch+180*y/Math.max(1,renderer.domElement.clientHeight))
   control.value='custom'
   frame()
@@ -113,6 +115,7 @@ export function orbit(host,slug,{reset,original,quiet}){
  function hit(e){
   if(!visible())return null
   const r=renderer.domElement.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return null
   const targets=parts.filter(m=>m.visible)
   const x=e.clientX-r.left,y=e.clientY-r.top
   function sample(u,v){
@@ -175,10 +178,20 @@ export function orbit(host,slug,{reset,original,quiet}){
    direction=new T.Vector3()
    picker=new T.Raycaster()
    material=new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,shininess:28,specular:0x060707})
+   const bounds=[new T.Box3(),new T.Box3()]
    for(const row of rows){
     const mesh=partMesh(T,row,material)
     parts.push(mesh);scene.add(mesh)
+    const box=mesh.geometry.boundingBox
+    bounds[0].union(box)
+    bounds[1].union(box.clone().translate(mesh.userData.delta))
    }
+   // Use the product dimensions, not the current camera angle, so dragging
+   // and zooming never move a control under the user's finger.
+   bounds.forEach((box,i)=>{
+    const {x,y,z}=box.getSize(new T.Vector3())
+    upright[i]=z>Math.max(x,y)
+   })
    const lamp=(x,y,z,power)=>{
     const l=new T.DirectionalLight(0xffffff,power)
     l.position.set(x,y,z);camera.add(l)
