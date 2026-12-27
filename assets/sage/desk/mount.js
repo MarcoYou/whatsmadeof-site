@@ -1,5 +1,5 @@
 
-import {draw,processDiagram} from './drawing.js?v=input1'
+import {draw,processDiagram} from './drawing.js?v=atlas1'
 import {supplyPage} from './supply.js?v=input1'
 import {marketView} from './market-view.js?v=input1'
 import {companyDirectory} from './company-names.js'
@@ -19,7 +19,7 @@ const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L2':'구동 장치','
 const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp?v='+sageCatalogue.artVersion(s)
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
-export function mount({slug,maker,makes,platform,data,index,href,go,geo,brands,kinds,names,markets,movers,views,places,trade}){
+export function mount({slug,maker,makes,platform,data,index,href,go,geo,brands,kinds,names,markets,movers,views,places,sceneAtlas,trade}){
 const {companies,page}=data.data,{nodes,title,sector}=page
 const {products,companies:originals}=index
 const {labels:directory,find:findCompanies}=companyDirectory(originals,names,markets)
@@ -373,10 +373,17 @@ function otherPage(which,arg,subkey){
   const keys=pins.map(([k])=>k).filter(k=>places[k])
   const key=keys.includes(subkey)?subkey:keys.find(k=>places[k][3].split(' ').includes(slug))||keys[0]
   const list=keys.map(k=>linkTo(placeHref(v,k),places[k][0],'chevron-right',k===key)).join('')
-  const scene=['campus','clinic','farm','lab','lng','ocean','orbit','port','rail','renewable','works'].includes(v)?`<img class="photo" alt="${esc(caption)}" src="assets/scenes/${v}.jpg">`:''
+  const scene=`<button type="button" class="scene-zoom" data-action="scene-zoom" data-scene="${esc(v)}" data-location="${esc(key)}" aria-label="${esc(caption)} 전경 크게 보기">
+    ${illustration(v,key)}<span class="tool flat">${ic('expand')}</span></button>`
   const sel=`<select id="scene-select" class="kit-label" aria-label="전경 선택">${Object.entries(views).map(([id,[n]])=>`<option value="${esc(id)}"${id===v?' selected':''}>${esc(n)}</option>`).join('')}</select>`
   const productsHere=places[key][3].split(' ').filter(s=>Object.hasOwn(products,s))
-  return block('산업 분야',sel+scene+list)+block(places[key][0],`<p class="kit-body">${esc(places[key][2])}</p>`+productList(productsHere))
+  const examples=key==='booster'
+    ?`<div class="catalog-tiles">${productLink('space-starship','products/L0','부스터 엔진부')}</div>`
+    :key==='mac'&&!productsHere.length
+    ?`<p class="kit-label">맥 스튜디오 전용 도면은 아직 없어요. 통합 메모리 구조를 비교해 보세요.</p>
+      <div class="catalog-tiles">${productLink('ai-dgx-spark','products/all','구조 비교 예시')}</div>`
+    :productList(productsHere)
+  return block('산업 분야',sel+scene+list)+block(places[key][0],`<p class="kit-body">${esc(places[key][2])}</p>`+examples)
  }
  const topic=tradeKeys.includes(arg)?arg:tradeKeys.find(t=>topics[t]?.includes(slug))||tradeKeys[0]
  const group=trade.products[topic],yr=trade.years.includes(subkey)?subkey:trade.years.at(-1)
@@ -586,7 +593,29 @@ function render(route,back,via,switched,view){
  attachLinks()
  resetNav()
 }
+function illustration(v,key){
+ const [x,y]=sceneAtlas[v][key]
+ return `<span class="scene-art" style="--pin-x:${x}%;--pin-y:${y}%">
+  <img class="photo" width="1440" height="950" src="assets/scenes/${v}.webp?v=atlas1" alt="${esc(views[v][0])} 전경 · ${esc(places[key][0])} 위치">
+ </span>`
+}
+function enlargeScene(){
+ const {scene:v,location:key}=q('.scene-zoom').dataset
+ show(views[v][0],`<div class="scene-large" tabindex="0" role="region" aria-label="전경 도면">${illustration(v,key)}</div>
+  <div class="line"><span class="kit-label">${esc(places[key][0])}</span>
+  <button class="pill kit-label" type="button" data-magnify aria-pressed="false">${ic('plus')}확대</button></div>`)
+ const frame=inside.querySelector('.scene-large'),art=frame.firstElementChild,button=inside.querySelector('[data-magnify]')
+ button.onclick=()=>{
+  const zoom=frame.classList.toggle('magnified')
+  button.setAttribute('aria-pressed',String(zoom))
+  button.innerHTML=zoom?ic('minus')+'전체 보기':ic('plus')+'확대'
+  const [x,y]=sceneAtlas[v][key]
+  frame.scrollLeft=zoom?art.offsetWidth*x/100-frame.clientWidth/2:0
+  frame.scrollTop=zoom?art.offsetHeight*y/100-frame.clientHeight/2:0
+ }
+}
 function act(a){
+ if(a==='scene-zoom')return enlargeScene()
  if(a==='return-supply')return history.back()
  if(a==='inside'){
   const link=deeper()

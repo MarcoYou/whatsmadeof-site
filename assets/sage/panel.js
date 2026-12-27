@@ -295,7 +295,7 @@ const sagePanel=(()=>{
         if(type==='products'||type==='search')renderFinder(v,products,companies)
         else if(type==='company')body.innerHTML=renderCompany(v.id,products,companies)
         else if(type==='world'||type==='scenes'){
-          const mod=await import('./places.js?v=1')
+          const mod=await import('./places.js?v=atlas1')
           if(seq!==serial)return
           const host=document.createElement('div')
           body.replaceChildren(host)

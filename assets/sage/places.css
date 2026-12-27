@@ -32,8 +32,8 @@
 #sageBoard .sgp-scene {
   display:block;
   width:100%;
-  aspect-ratio:296/160;
-  object-fit:cover;
+  aspect-ratio:1440/950;
+  object-fit:contain;
   border-radius:14px;
 }
 #sageBoard .sgp-choices {

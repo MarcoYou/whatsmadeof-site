@@ -43,3 +43,20 @@ for slug, path in drawings.items():
         assert not re.search(r'<(?:script|foreignObject|image|a)\b|\son[a-z]+=|href="(?!#)|url\((?!#)', fragment, re.I), slug
     parts += len(keys)
 print('Sage', len(drawings), 'projected models,', parts, 'parts, plus Starship and battery process')
+
+# Make a missing illustration or an outdated pin fail the Pages check.
+illustrations = site / 'assets/scenes'
+anchors = json.loads((illustrations/'anchors.js').read_text().split('const sceneAtlas = ',1)[1])
+scene_source = (site/'assets/explore.js').read_text().split('const themes={',1)[1].split('for(const [id,key]',1)[0]
+locations = {name: set(re.findall(r"\['(\w+)',-?\d", title))
+             for name, title in re.findall(r"^ (\w+):(\[.*)$", scene_source, re.M)}
+assert len(locations) == 17 and sum(map(len,locations.values())) == 90
+assert set(anchors) == set(locations) | {'membrane'}
+for name, positions in anchors.items():
+    assert positions.keys() == locations['lng' if name == 'membrane' else name], name
+    assert all(0 < x < 100 and 0 < y < 100 for x,y in positions.values()), name
+    raw = (illustrations/(name+'.webp')).read_bytes()
+    assert raw[:4] == b'RIFF' and raw[8:16] == b'WEBPVP8X' and raw[20] & 16, name
+    dims = tuple(int.from_bytes(raw[n:n+3], 'little')+1 for n in [24,27])
+    assert dims == (1440,950), (name,dims)
+print('Scenes',len(locations),'plus LNG variant,',sum(map(len,locations.values())),'locations')

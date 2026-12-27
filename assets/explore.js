@@ -46,6 +46,8 @@ for(const sector of SECTORS)for(const card of sector.items){
  }
 }
 const places={
+ booster:['슈퍼 헤비 부스터','orbit','스타십을 밀어 올리는 1단 로켓입니다. 분리된 부스터는 엔진 쪽을 아래로 향하고 그리드 핀으로 자세를 조절해 지구로 돌아옵니다.','space-starship'],
+ starlink:['스타링크형 통신 위성','orbit','낮은 지구 궤도에서 통신을 중계합니다. 그림은 지구를 향한 평판 안테나와 한쪽으로 펼친 태양전지판을 보여 줍니다. 아래는 전개 구조를 이해하기 위한 일반 위성 부품 예시입니다.','space-wing space-wheel'],
  air:['클린룸','cooling','천장 필터에서 내려온 공기가 웨이퍼 주변의 먼지를 바닥 아래로 밀어냅니다.','semiconductor-cleanroom'],
  etch:['식각·증착','fab','증착으로 얇은 막을 쌓고 식각으로 필요한 부분만 남깁니다. 여러 차례 반복해 회로를 만듭니다.','ai-etch ai-ald ai-cmp'],
  probe:['웨이퍼 검사','fab','웨이퍼를 자르기 전에 작은 탐침을 회로에 대고 전기 신호를 보냅니다.','ai-probe ai-wafer'],
@@ -80,7 +82,7 @@ const places={
  spark:['DGX 스파크','lab','큰 AI 모델을 데이터센터가 아닌 책상 위에서 돌리는 컴퓨터입니다. CPU와 GPU가 메모리 128GB를 함께 써서, 모델이 배운 숫자(가중치)가 2,000억 개인 것까지 올립니다. 상자를 열면 팬과 방열 핀, 칩과 메모리까지 따라갈 수 있어요.',
   'ai-dgx-spark semiconductor-nvme-ssd ai-substrate ai-pcb ai-drmos ai-inductor ai-mlcc ai-tim'],
  link:['연결 케이블','lab','한 대에 들어가지 않는 모델은 두 대로 나눠 담습니다. 뒤쪽의 빠른 네트워크 단자(QSFP)끼리 짧은 구리 케이블로 잇습니다. 엔비디아가 승인한 선은 40~50cm입니다. 같은 단자에 광모듈을 꽂을 수도 있습니다.','ai-dac ai-optics ai-nic'],
- mac:['맥 스튜디오','lab','애플이 만든 책상 위 컴퓨터입니다. 스파크처럼 CPU와 GPU가 메모리를 함께 쓰고, 상위 모델(M5 Ultra)은 메모리를 512GB까지 고를 수 있고 속도도 빠릅니다. 대신 엔비디아 GPU용 프로그램(CUDA)은 돌아가지 않습니다. 스파크는 데이터센터용 DGX와 같은 운영 체제와 프로그램을 씁니다.',''],
+ mac:['맥 스튜디오','lab','애플의 데스크톱 컴퓨터입니다. CPU와 GPU가 메모리를 함께 쓰는 점은 DGX 스파크와 같아요. 두 컴퓨터는 서로 다른 칩과 운영 체제를 사용합니다.',''],
  screen:['모니터','lab','화면이 빛을 만드는 방식은 여러 가지입니다. 뒤에서 비추는 LCD와 스스로 빛나는 OLED를 나란히 살펴보세요.','display-lcd display-mini-led display-oled-tandem display-qd-oled'],
  handset:['스마트폰','phone','책상 위의 또 다른 컴퓨터입니다. 칩 하나가 앱과 그래픽, 카메라 영상을 모두 맡고, 메모리를 함께 쓰는 점은 스파크와 같습니다.','electronics-phone electronics-processor display-oled electronics-camera'],
  hall:['AI 서버실','hall','서버 랙 안에서 GPU가 연산하고, 스위치가 랙 사이로 데이터를 나릅니다. 건물 사이는 광케이블로 잇습니다. 랙을 열면 트레이와 칩까지 따라갈 수 있어요.',
@@ -126,7 +128,7 @@ const themes={
  works:['첨단 제조',[['wafers',-297,-190,80],['electrodes',229,-185,68],['assembly',110,267,65]]],
  port:['항만',[['ship',20,265,134],['crane',65,-1,230],['box',115,-266,70],['agv',313,-12,53]]],
  rail:['철도역',[['train',-117,56,95],['bogie',222,106,21],['wire',63,62,147],['traction',-128,440,78],['grid',236,456,69]]],
- orbit:['지구 궤도',[['starship',345,255],['sat',795,312],['wing',1234,269],['wheel',927,441],['scope',595,506]]],
+ orbit:['지구 궤도',[['starship',345,255],['booster',114,474],['starlink',468,102],['sat',795,312],['wing',1234,269],['wheel',927,441],['scope',595,506]]],
  ocean:['해저 통신망',[['rov',695,343],['prop',968,403],['subsea',449,636],['amp',1034,706]]],
  farm:['곡물 농장',[['tractor',-29,-97,138],['planter',-249,-98,71],['pivot',184,-258,127],['combine',-103,221,125]]],
  clinic:['영상의학센터',[['ct',-211,-171,121],['mri',231,-120,175],['scan',209,306,191],['probehead',-32,367,100]]]
@@ -156,7 +158,7 @@ const neighbors={
  scan:'probehead',probehead:'scan',ct:'mri',mri:'ct'
 }
 const subjects={
- orbit:['space','스타십','위성 본체','태양전지판','반작용 휠','관측 카메라'],
+ orbit:['space','스타십','슈퍼 헤비 부스터','스타링크형 통신 위성','지구 관측 위성','태양전지판','반작용 휠','관측 카메라'],
  ocean:['marine','수중 로봇','추진기','해저 케이블','광중계기'],
  farm:['agro','트랙터','파종기','관개 장치','콤바인'],
  dam:['hydro','방류 수문','수압관','수차','발전기'],
@@ -164,6 +166,7 @@ const subjects={
 }
 for(const [key,[sector,...names]] of Object.entries(subjects)){
  views[key][1].forEach(([id],i)=>{
+   if(places[id])return
    const slug=sector+'-'+id
    const item=objects.get(slug)
    const productIds=[slug,...neighbors[id].split(' ').map(part=>sector+'-'+part)]
@@ -173,7 +176,7 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
 if (window.useSage) {
  // Only the scene catalogue above is shared. The old view keeps its own event loop.
- import('./sage/desk/app.js?v=input1').then(m=>m.start({views,places})).catch(error=>{
+ import('./sage/desk/app.js?v=atlas1').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
    console.error(error)
    document.documentElement.classList.remove('sage-start')
    document.body.textContent='제품 화면을 불러올 수 없습니다. '
@@ -184,8 +187,9 @@ if (window.useSage) {
  })
 } else {
 const link=(name,href)=>'<a class="flow-link" href="'+href+'">'+name+icon('next')+'</a>'
-function productCard(item){
- return '<a class="object-link" href="'+sageURL(item.url)+'"><span class="miniature">'+item.svg+
+function productCard(item,id){
+ const part=active==='orbit'&&id!=='booster'?'':'/L0'
+ return '<a class="object-link" href="'+sageURL(item.url,part)+'"><span class="miniature">'+item.svg+
   '</span><span><small>'+item.group+'</small>'+item.t+'</span>'+icon('next')+'</a>'
 }
 const storeView=(key,value)=>{try{sessionStorage.setItem('wmo-'+key,value)}catch{}}
@@ -267,6 +271,10 @@ let active='',selected='',panX=0,panY=0,zoom=1,scale=1,drag=null,listScroll=0,la
 let learnScroll=0
 const compact=()=>innerWidth<=660
 const clamp=(v,min,max)=>Math.min(Math.max(v,min),max)
+const leaders=document.createElementNS(world.namespaceURI,'svg')
+leaders.setAttribute('aria-hidden','true')
+leaders.id='leaders'
+map.insertBefore(leaders,pins)
 const themeBar=scenes.querySelector('.places')
 themeBar.innerHTML=Object.entries(themes).map(([key,[title]])=>'<a href="'+route(key)+'">'+icon(key==='renewable'?'grid':key)+title+'</a>').join('')
 const allThemes=$('themesDialog')
@@ -277,7 +285,7 @@ $('showThemes').onclick=()=>{
    for(const a of $('themeGrid').children){
      const image=document.createElement('img')
      image.alt=''
-     image.src='assets/scenes/'+a.hash.split('/')[1]+'.jpg'
+     image.src='assets/scenes/'+a.hash.split('/')[1]+'.webp?v=atlas1'
      a.replaceChild(image,a.querySelector('svg'))
    }
  }
@@ -288,7 +296,7 @@ const flow=document.createElement('div')
 flow.className='energy-path'
 scenes.appendChild(flow)
 const energy=[['재생전력','renewable','wind'],['수전해','renewable','water'],['수소 저장','renewable','tank'],['연료전지','renewable','fuel']]
-let membraneShip=false
+let membraneShip=false,schematic=false
 const paths={
  renewable:energy,
  thermal:[['연료','thermal','gasline'],['가스터빈','thermal','gt'],['남은 열 회수','thermal','hrsg'],['증기터빈','thermal','st'],['승압','thermal','step']],
@@ -297,7 +305,7 @@ const paths={
  works:[['반도체','fab'],['배터리','cells'],['스마트폰','phone']],
  farm:[['파종','farm','planter'],['관개','farm','pivot'],['수확','farm','combine']],
  dam:[['수압관','dam','pipe'],['수차','dam','runner'],['발전기','dam','dynamo']],
- orbit:[['위성 배출','orbit','starship'],['발전','orbit','wing'],['자세 제어','orbit','wheel'],['지구 촬영','orbit','scope']],
+ orbit:[['우주선','orbit','starship'],['1단 귀환','orbit','booster'],['통신','orbit','starlink'],['지구 관측','orbit','sat']],
  ocean:[['광케이블','ocean','subsea'],['광중계기','ocean','amp'],['로봇 점검','ocean','rov']],
  clinic:[['X선','clinic','ct'],['자기공명','clinic','mri'],['초음파','clinic','scan']],
  fab:[['노광','fab','euv'],['식각','fab','etch'],['검사','fab','probe'],['패키징','fab','test']],
@@ -328,6 +336,7 @@ function showDetail(id){
  const ship=id==='carrier'
  const desc=ship&&membraneShip?'선체 안쪽에 단열 패널과 얇은 금속막을 설치합니다. GTT의 Mark III와 NO96이 대표적인 화물창 기술입니다.':description
  let next=lines[id]?link(name+' 생산라인 확대',route(lines[id])):''
+ if(id==='booster')next=link('부스터 엔진부 열기','#sage/starship/L0')
  if(id==='ship')next=link('LNG 운반선과 비교하기',route('lng','carrier'))
  if(ship)next=link('모스형 · 멤브레인형 비교','compare.html#lng')+link('Mark III · NO96 주름과 열수축','compare.html#membrane')
  if(id==='amp')next=link('점검 로봇은 어떻게 움직일까?',route('ocean','rov'))
@@ -382,7 +391,7 @@ function showDetail(id){
  const suppliers=[...new Set(products.map(p=>p.suppliers).filter(Boolean))]
  inside.innerHTML='<div class="drawer-top">'+(groupOf(active)?viewGroups[groupOf(active)][0]+' · '+viewGroups[groupOf(active)][1][active]:views[active][0])+'<button aria-label="상세 닫기">×</button></div>'+
   '<h2>'+name+'</h2>'+types+'<p>'+desc+'</p>'+next+versus+'<h3>제품과 부품 구조도</h3>'+(missing?'<small class="missing">'+missing+' 구조도는 아직 없습니다.</small>':'')+
-  products.map((item,i)=>(id==='oled'&&i===2?'<h3>다른 화면 방식 살펴보기</h3>':'')+productCard(item)).join('')+
+  products.map((item,i)=>(id==='oled'&&i===2?'<h3>다른 화면 방식 살펴보기</h3>':'')+productCard(item,id)).join('')+
   (suppliers.length?'<h3>공급망 관련 기업 예시</h3>'+(own?'<small>'+own+' 나머지 항목은 부품군의 예시이며, 이 제품에 납품한다는 뜻이 아닙니다.</small>':'')+'<ul>'+suppliers.map(v=>'<li>'+v+'</li>').join('')+'</ul>'+(own?'':'<small>제품군별 예시이며 개별 납품 관계는 확인이 필요합니다.</small>'):'')+
   (ship?link('컨테이너선과 비교하기',route('port','ship')):'')+
   (id==='ev'?link('배터리 셀 비교','compare.html#battery-cell'):'')
@@ -390,7 +399,8 @@ function showDetail(id){
    const membrane=button.dataset.tank==='membrane'
    if(membrane===membraneShip)return
    membraneShip=membrane
-   world.innerHTML=landscape.draw(active,membraneShip,true)
+   paintLandscape(active)
+   position()
    showDetail(id)
    inside.querySelector('[aria-pressed=true]').focus({preventScroll:true})
  }
@@ -408,26 +418,63 @@ function openPlace(id){
  history.pushState({fromMap:true},'',route(active,id))
  display()
 }
+// The animated engineering diagrams have their own axes. On the rendered
+// plate, derive both the labels and hit targets from the projection.
+function paintLandscape(key){
+ const plate=key==='lng'&&membraneShip?'membrane':key
+ const locs=sceneAtlas[plate]
+ scenes.classList.toggle('illustrated',!schematic)
+ if(schematic){
+  world.innerHTML=landscape.draw(key,membraneShip,true)
+ }else{
+  world.innerHTML=`<image href="assets/scenes/${plate}.webp?v=atlas1" x="80" y="-25" width="1440" height="950"/>`
+ }
+ $('play').hidden=schematic&&!world.querySelector('.spin,.drive,.water-stream,.mist')
+ const mode=$('schematic')
+ mode.textContent=schematic?'전경':'도해'
+ mode.title=schematic?'입체 전경 보기':'설비 동작 도해 보기'
+ mode.setAttribute('aria-label',mode.title)
+ for(const [i,[id,x,y,z]] of views[key][1].entries()){
+  const button=pins.children[i]
+  if(schematic){
+   button.pos=z===undefined?[x,y]:landscape.project(x,y,z)
+   continue
+  }
+  const [u,v]=locs[id]
+  button.pos=[80+14.4*u,-25+9.5*v]
+  const target=document.createElementNS(world.namespaceURI,'circle')
+  target.setAttribute('cx',button.pos[0])
+  target.setAttribute('cy',button.pos[1])
+  target.setAttribute('r',60)
+  target.setAttribute('fill','transparent')
+  target.dataset.open=id
+  world.appendChild(target)
+ }
+}
+$('schematic').onclick=()=>{
+ schematic=!schematic
+ paintLandscape(active)
+ panX=panY=0;zoom=1
+ position()
+}
 function makeScene(key){
  active=key
- world.innerHTML=landscape.draw(key,membraneShip,true)
- $('play').hidden=!world.querySelector('.spin,.drive,.water-stream,.mist')
  const parent=groupOf(key)||(floors[key]?'works':key)
  scenes.querySelectorAll('.places a,#themeGrid a').forEach(a=>a.setAttribute('aria-current',String(a.hash===route(parent))))
  const current=themeBar.querySelector('[aria-current=true]')
  themeBar.scrollLeft=current.offsetLeft-(themeBar.clientWidth-current.offsetWidth)/2
  pins.replaceChildren()
- for(const [i,[id,x,y,z]] of views[key][1].entries()){
+ for(const [i,[id]] of views[key][1].entries()){
    const button=document.createElement('button')
    button.className='place'+(!i?' main-pin':'')
    button.dataset.id=id
    button.innerHTML=icon(places[id][1])+places[id][0]
    button.onclick=()=>openPlace(id)
-   button.pos=z===undefined?[x,y]:landscape.project(x,y,z)
    pins.appendChild(button)
  }
  // 폰에서는 책상의 가운데보다 스파크 쪽을, 위성보다 스타십 쪽을 먼저 보인다
- panX=compact()?{lab:-88,orbit:125}[key]||0:0;panY=0;zoom=1
+ paintLandscape(key)
+ panX=schematic&&compact()?{lab:-88,orbit:125}[key]||0:0;panY=0;zoom=1
 }
 function position(){
  if(scenes.hidden)return
@@ -435,20 +482,33 @@ function position(){
  const framing=active==='renewable'?Math.min(w/1710,h/1020):Math.min(w/1510,h/792)
  // 주변을 덜어 낸 풍경은 설비 전체가 아래 메뉴 위에 들어오게 맞춘다
  const whole=!compact()&&{campus:[1610,880],renewable:[1610,1010],thermal:[1500,960],network:[1560,1060]}[active]
- const lift=whole?{campus:24,thermal:0,network:-10}[active]??58:0
+ const lift=!schematic?(compact()?30:20):whole?{campus:24,thermal:0,network:-10}[active]??58:0
  const base=whole?Math.max(w/2500,h/1700,Math.min(w/whole[0],(h-100)/whole[1])):Math.max(w/2500,h/1700,framing,Math.min((subjects[active]||active==='works'||active==='lab'||harborViews.has(active)) ? .49 : .61,h/1100))
  // 폰에서는 서버동과 충전소의 차 두 대가 잘리지 않는 크기로 시작한다
  scale=(compact()&&active==='campus'?Math.max(h/1700,w/850):base)*zoom
+ if(!schematic)scale=Math.max(.14,Math.min((h-120)/950,(w-18)/1440))*zoom
  const chosen=[...pins.children].find(b=>b.dataset.id===selected)
+ const sideLabel=chosen&&!schematic&&active==='orbit'&&compact()
  let x=w/2+panX,y=h/2+panY-lift
  if(chosen){
-   scale*=1.25
+   scale*=!schematic&&compact()?2.1:1.25
    x=compact()?w/2:(w-inside.offsetWidth)/2
    y=h*(compact()?.27:.48)
+   if(sideLabel){
+    // The return stage and solar sail extend vertically above their markers.
+    // Frame the selected body between the path and the bottom sheet.
+    const start=flow.offsetTop+flow.offsetHeight+8,end=inside.offsetTop-8
+    if(end>start){
+     scale=Math.min(scale,(end-start)/490)
+     y=(start+end)/2+(selected==='starlink'?24:0)
+    }
+    x=w*.66
+   }
    x-=(chosen.pos[0]-800)*scale
    y-=(chosen.pos[1]-450)*scale
  }
- const cx=clamp(x,w-1250*scale,1250*scale),cy=clamp(y,h-850*scale,850*scale)
+ const cx=schematic?clamp(x,w-1250*scale,1250*scale):clamp(x,w*.12-440*scale,w*.88+440*scale)
+ const cy=schematic?clamp(y,h-850*scale,850*scale):clamp(y,h*.12-300*scale,h*.88+300*scale)
  if(!chosen){panX=cx-w/2;panY=cy-h/2+lift}
  const width=2500*scale,height=1700*scale
  world.style.width=width+'px';world.style.height=height+'px'
@@ -475,11 +535,34 @@ function position(){
    labels.push({button,left,top,edge:!!direction})
  }
  // Place visible targets first. Direction arrows can move along the edge.
- labels.sort((a,b)=>Number(a.edge)-Number(b.edge))
+ const surround=!schematic&&!chosen&&compact()&&zoom===1&&h>480&&Math.abs(panX)+Math.abs(panY)<2
+ if(surround){
+  // In portrait, use the empty space above and below the drawing for labels.
+  labels.sort((a,b)=>a.top-b.top)
+  labels.forEach((p,i)=>p.lower=i>=Math.ceil(labels.length/2))
+  labels.sort((a,b)=>a.left-b.left)
+ }else labels.sort((a,b)=>Number(a.edge)-Number(b.edge))
+ leaders.replaceChildren()
+ pins.classList.toggle('surround',surround)
  const boxes=labels.map(({button})=>[button.offsetWidth,button.offsetHeight])
- labels.forEach(({button,left,top,edge},i)=>{
+ if(surround){
+  for(const lower of [false,true]){
+   const row=labels.filter(p=>p.lower===lower)
+   const total=row.reduce((n,p)=>n+p.button.offsetWidth,0)
+   if(total+5*(row.length+1)>w)continue
+   const gap=(w-total)/(row.length+1)
+   let edge=gap
+   for(const p of row){
+    p.slot=edge+p.button.offsetWidth/2
+    edge+=p.button.offsetWidth+gap
+   }
+  }
+ }
+ labels.forEach(({button,left,top,edge,lower},i)=>{
    const [width,height]=boxes[i],half=width/2
-   const x0=clamp(left,half+8,w-half-8),y0=clamp(top-32-height,9,h-height-9)
+   const level=surround?cy+(lower?1:-1)*(Math.min(426*scale,h*.17)+12):top-32
+   const x0=sideLabel?Math.max(half+10,Math.min(w*.25,left-half-55)):labels[i].slot??clamp(left,half+8,w-half-8)
+   const y0=clamp(sideLabel?top-height-12:level-(lower?0:height),9,h-height-9)
    const xs=[x0],ys=[y0]
    for(const [l,t,r,b] of occupied){
      xs.push(l-half-5,r+half+5)
@@ -488,7 +571,8 @@ function position(){
    let x=x0,y=y0,best=Infinity
    for(const a of xs)for(const b of ys){
      if(a-half<6||a+half>w-6||b<6||b+height>h-6)continue
-     const cost=(a-x0)**2+(b-y0)**2+(!edge&&b+height>top-5?10000:0)
+     const blocked=lower?b<Math.max(level,top+5):b+height>Math.min(surround?level:h,top-5)
+     const cost=(a-x0)**2+(b-y0)**2+(!edge&&blocked?10000:0)
      if(cost>=best||occupied.some(([l,t,r,d])=>a+half>l-4&&a-half<r+4&&b+height>t-4&&b<d+4))continue
      x=a;y=b;best=cost
    }
@@ -496,11 +580,17 @@ function position(){
    const dx=left-x,dy=top-y-height
    button.style.left=x+'px'
    button.style.top=y+height+32+'px'
+   if(surround){
+    const stem=document.createElementNS(world.namespaceURI,'path')
+    const start=lower?y:y+height,elbow=start+(top-start)*.35
+    stem.setAttribute('d',`M${x} ${start} V${elbow} L${left} ${top}`)
+    leaders.appendChild(stem)
+   }
    button.style.setProperty('--stem',Math.hypot(dx,dy)+'px')
    button.style.setProperty('--turn',-Math.atan2(dx,dy)+'rad')
    button.style.setProperty('--dx',dx+'px')
    button.style.setProperty('--dy',dy+'px')
-   const detached=dy<4||Math.hypot(dx,dy)>110
+   const detached=!sideLabel&&!surround&&(dy<4||Math.hypot(dx,dy)>110)
    button.classList.toggle('detached',detached)
    if(!edge&&!detached)occupied.push([left-6,top-6,left+6,top+6])
  })

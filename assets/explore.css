@@ -149,7 +149,7 @@ html[data-theme=dark] #world{filter:brightness(.7) saturate(.83) hue-rotate(10de
 .place:after{top:calc(100% + var(--dy) - 8px);left:calc(50% + var(--dx))}
 .place.detached:before,.place.detached:after{display:none}
 @media(max-height:530px){.energy-path{top:6px;font-size:11.5px}.energy-path a{padding:6px}}
-#themeGrid img{width:100%;aspect-ratio:1.85;object-fit:cover;display:block}
+#themeGrid img{width:100%;aspect-ratio:1440/950;object-fit:contain;display:block}
 #themeGrid a[aria-current=true]{outline:2px solid var(--accent)}
 @media(max-width:720px){
  #themeGrid{grid-template-columns:repeat(2,1fr)}
@@ -242,3 +242,15 @@ html[data-theme=dark] .place.edge{background:#262b32e6;color:#c3ccd6;box-shadow:
 #inside .versus tr:first-child th{font-weight:700;color:inherit;text-align:right;line-height:1.35}
 #inside .versus td{text-align:right;font-weight:600;padding:7px 0;vertical-align:top}
 #inside .versus tr+tr>*{border-top:1px solid #8a97a433}
+
+/* Match the printed industrial scenes to the product canvas. */
+#scenes.illustrated{background:#dfe4e1}
+html[data-theme=dark] #scenes.illustrated{background:#242a28}
+html[data-theme=dark] #scenes.illustrated #world{filter:drop-shadow(0 0 14px #fff3)}
+.map-controls #schematic{font-size:13px;font-weight:600}
+#scenes.illustrated .main-pin:not(.active,.edge,.detached):after{animation:locate 3s ease-out infinite}
+#scenes.illustrated.still .main-pin:not(.active,.edge,.detached):after{animation-play-state:paused}
+@keyframes locate{0%,100%{box-shadow:0 0 0 2px #287cf333}65%{box-shadow:0 0 0 14px #287cf300}}
+#leaders{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:white;stroke-width:1.7;filter:drop-shadow(0 1px 1px #28466d77);pointer-events:none}
+#pins.surround .place:before{display:none}
+#pins.surround .place{padding-inline:7px;font-size:12px;height:35px}

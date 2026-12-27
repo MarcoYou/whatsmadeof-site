@@ -951,7 +951,14 @@ const landscape = (() => {
         path('M8 -30H300C340 -30 372 -22 392 -13','none','#ffffff88',2.500)+
         flap('M1 34L1 59 59 59 97 35Z','#c3d0dc')+path('M8 40V53H56L82 40','none','#eef4f8aa',2)+
         flap('M342 23L337 44 355 44 390 13Z','#c3d0dc'),'rotate(-22) scale(.98)')+
-        starlink(425,140,-20,.9)+starlink(470,98,-27,.78)+starlink(520,64,-33,.66))
+        area('starlink',starlink(425,140,-20,.9)+starlink(470,98,-27,.78)+starlink(520,64,-33,.66)))
+    s+=area('booster',move(114,474,
+      rect(-16,-111,32,222,'#9ba9b8',3)+rect(-9,-110,11,218,'#d7e0ea',2)+
+      repeat(15,i=>rect(-16,i*14-96,32,1,'#64768b'))+
+      rect(-17,-109,34,9,'#344052')+rect(-31,-91,62,7,'#536172',2)+
+      rect(-16,101,32,13,'#2a3543')+
+      repeat(3,i=>move(i*9-9,114,path('M-4 0L0 33L4 0Z','#ffab62')+rect(-4,0,8,5,'#444b58'))),
+      'rotate(16)'))
     const wing=rect(0,-10,420,20,'#93b5d3')+repeat(3,i=>move(48+133*i,-95,
       rect(0,0,129,190,'#c7ebff',3)+rect(4,4,121,182,'#15377d')+
       repeat(7,j=>repeat(5,k=>rect(7+k*23.8,7+j*25.2,22,23,(j+k)%3?'#275bb3':'#3675cb',2)))+

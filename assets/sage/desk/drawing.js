@@ -1,6 +1,6 @@
-import {orbit} from './orbit.js?v=fit1'
+import {orbit} from './orbit.js?v=atlas1'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=sedan1'
-import {viewport} from './viewport.js?v=input1'
+import {viewport} from './viewport.js?v=atlas1'
 import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
   return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))
@@ -59,7 +59,8 @@ export function outlines(shapes){
       const i=split?0:1
       if(!k&&projections[i])return projections[i]
       const legend=!k&&labels?labels[i].map(([n,x,y])=>`<text x="${x}" y="${y}" font-size="10" fill="currentColor" text-anchor="middle">${n}</text>`).join(''):''
-      const g=group(arrange(part(frames[i],k),'detail')+legend)
+      const art=arrange(part(frames[i],k),'detail')
+      const g=group(labels?`<g data-print>${art}</g>${legend}`:art)
       if(tire(k))g.setAttribute('clip-path','url(#oneTyre)')
       if(!k)projections[i]=g
       return g
@@ -87,7 +88,7 @@ export function outlines(shapes){
       return true
     }
     const solid=orbit(host,slug,{
-      reset:()=>camera.reset(),quiet,
+      reset:()=>camera.reset(),quiet,projection:()=>({box,view,fullBoxes}),repaint:()=>camera.zoom(1),
       original:()=>{
         const fixed=host.closest('.stage').querySelector('[name=drag-mode][value=fixed]')
         fixed.checked=true
@@ -271,8 +272,8 @@ export function outlines(shapes){
       })
     }
     function display(k,split,explicit=false,animate=true,tap){
-      solid.setView(k,split,explicit)
-      if(solid.visible()){animate=false;explicit=false;tap=null}
+      const movingSolid=explicit
+      if(solid.visible()&&!solid.projected()){animate=false;explicit=false;tap=null}
       if(transition&&!transition.assembly)finish()
       if(k||active){
         focus(k,tap,animate,split)
@@ -285,6 +286,7 @@ export function outlines(shapes){
         if(moving)assemble(split)
         else{install(layer(split));draw(box)}
       }
+      solid.setView(k,split,movingSolid)
       if(k)host.dataset.focus=k
       else delete host.dataset.focus
       host.dataset.view=k?'part':split?'exploded':'assembled'

@@ -77,13 +77,10 @@ function showScenes(pane, context) {
     const detail = element('div', 'body')
     detail.setAttribute('aria-live', 'polite')
     body.replaceChildren()
-    // Only these views have a static preview in the public scene catalogue.
-    if (['campus','clinic','farm','lab','lng','ocean','orbit','port','rail','renewable','works'].includes(key)) {
-      const img = element('img', 'scene')
-      img.src = new URL('../scenes/' + key + '.jpg', import.meta.url)
-      img.alt = ''
-      body.append(img)
-    }
+    const img = element('img', 'scene')
+    img.src = new URL('../scenes/' + key + '.webp?v=atlas1', import.meta.url)
+    img.alt = ''
+    body.append(img)
     function showPin(id) {
       state.pin = id
       const keys = ids(id)

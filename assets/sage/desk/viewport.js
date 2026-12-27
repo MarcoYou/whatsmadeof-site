@@ -4,13 +4,14 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.6,5]}){
   const pointers=new Map()
   let frame,scale=1,dx=0,dy=0,press,gesture
+  const in3D=()=>orbit?.visible()&&!orbit?.projected?.()
   const canTurn=()=>orbit?.visible()&&host.dataset.drag==='rotate'
   const base=()=>frame||[0,0,host.clientWidth,host.clientHeight]
   function update(){
     const [x,y,w,h]=base()
     if(!w||!h)return
-    host.toggleAttribute('data-pan',scale>1&&!orbit?.visible())
-    if(orbit?.visible())return orbit.scale(scale)
+    host.toggleAttribute('data-pan',scale>1&&!in3D())
+    if(in3D())return orbit.scale(scale)
     // Only the extra area exposed by zooming in can be panned.
     const limit=Math.max(0,(1-1/scale)/2)
     dx=clamp(dx,-limit*w,limit*w)
@@ -30,7 +31,7 @@ export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.
   }
   function change(factor,from,to=from){
     const next=clamp(scale*factor,...limits)
-    if(from&&!orbit?.visible()){
+    if(from&&!in3D()){
       const rect=host.getBoundingClientRect(),[,,w,h]=base()
       const unit=Math.min(rect.width/w,rect.height/h)
       if(!unit)return
@@ -60,7 +61,7 @@ export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.
     // Browsers can retarget touches on narrow foil edges to adjacent shapes.
     const under=precise&&e.pointerType==='touch'?host.ownerDocument.elementFromPoint(e.clientX,e.clientY):null
     const fragment=(under&&host.contains(under)?under:e.target).closest('[data-piece]')
-    const piece=orbit?.visible()?'orbit':fragment?.dataset.piece
+    const piece=in3D()?'orbit':fragment?.dataset.piece
     const moving=interrupt()
     press=!moving&&!pointers.size&&piece&&piece!=='ref'?{clientX:e.clientX,clientY:e.clientY,piece,shape:Number(fragment?.dataset.shape)}:null
     pointers.set(e.pointerId,e)
@@ -76,7 +77,7 @@ export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.
       const x=Math.abs(e.clientX-before.x),y=Math.abs(e.clientY-before.y)
       if(Math.hypot(x,y)<5)return
       // Leave one-finger scrolling native. Two fingers already pan via midpoint.
-      const pan=e.pointerType!=='touch'&&scale>1&&!orbit?.visible()
+      const pan=e.pointerType!=='touch'&&scale>1&&!in3D()
       gesture=canTurn()?'turn':pan?'pan':'scroll'
     }
     press=null
@@ -109,7 +110,7 @@ export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.
     else if(canTurn()&&e.key.startsWith('Arrow')){
       interrupt()
       orbit.stepAngle(({ArrowLeft:-15,ArrowRight:15})[e.key]||0,({ArrowUp:-15,ArrowDown:15})[e.key]||0)
-    }else if(!orbit?.visible()&&scale>1&&e.key.startsWith('Arrow')){
+    }else if(!in3D()&&scale>1&&e.key.startsWith('Arrow')){
       interrupt()
       const [,,w,h]=base()
       dx+=({'ArrowRight':1,'ArrowLeft':-1}[e.key]||0)*w/(9*scale)

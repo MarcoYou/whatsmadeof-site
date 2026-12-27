@@ -9,7 +9,11 @@ const ease=t=>t*t*(3-2*t)
 
 // Orthographic inspection of the original design geometry. A part always
 // uses the same ID as its SVG counterpart and the right-hand hierarchy.
-export function orbit(host,slug,{reset,original,quiet}){
+export function orbit(host,slug,{reset,original,quiet,projection,repaint}){
+ const rocket=slug==='space-starship'
+ let sheet
+ const projected=()=>!!sheet?.projected()
+ function turn(){if(projected())zoom=sheet.start(quiet())}
  const life=new AbortController(),{signal}=life
  let scene,camera,renderer,material,picker,direction,parts=[],size,animation
  let selected=null,split=true,gap=1,yaw=home[0],pitch=home[1],zoom=1
@@ -26,7 +30,8 @@ export function orbit(host,slug,{reset,original,quiet}){
  function cancel(){cancelAnimationFrame(animation);animation=0}
  function frame(){
   if(!visible())return
-  host.toggleAttribute('data-upright',!selected&&upright[+split])
+  host.toggleAttribute('data-upright',!rocket&&!selected&&upright[+split])
+  if(projected())return
   const el=renderer.domElement,W=el.clientWidth,H=el.clientHeight
   if(!W||!H)return
   if(!size||size[0]!==W||size[1]!==H){
@@ -37,6 +42,11 @@ export function orbit(host,slug,{reset,original,quiet}){
   // The up vector stays defined even when looking straight down the Z axis.
   const right=[-c,s,0],up=[-s*b,-c*b,a]
   direction.set(s*a,c*a,b)
+  if(sheet){
+   sheet.fit({parts,right,up,direction,selected,gap,W,H,camera,zoom,yaw,pitch})
+   renderer.render(scene,camera)
+   return
+  }
   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity,z1=-Infinity
   for(const mesh of parts){
    const {key,delta,center,half}=mesh.userData
@@ -72,7 +82,7 @@ export function orbit(host,slug,{reset,original,quiet}){
   renderer.render(scene,camera)
  }
  const observer=new ResizeObserver(frame)
- function tween(toYaw,toPitch,toGap,time){
+ function tween(toYaw,toPitch,toGap,time,done){
   cancel()
   const start=performance.now(),y=yaw,p=pitch,g=gap
   const delta=v=>wrap(v+180)-180
@@ -82,12 +92,14 @@ export function orbit(host,slug,{reset,original,quiet}){
    if(t===1){yaw=toYaw;pitch=toPitch;gap=toGap}
    frame()
    if(t<1)animation=requestAnimationFrame(step)
+   else done?.()
   }
   step(start)
  }
  function setView(key,open,moving){
   selected=key||null;split=open;zoom=1
-  if(!visible()){gap=+open;return}
+  sheet?.center()
+  if(!visible()||projected()){gap=+open;return}
   if(moving&&gap!==+open)tween(yaw,pitch,+open,540)
   else{cancel();gap=+open;frame()}
  }
@@ -96,10 +108,12 @@ export function orbit(host,slug,{reset,original,quiet}){
   zoom=1;gap=+split
   ;[yaw,pitch]=home
   control.value='iso'
+  sheet?.home()
   frame()
  }
  function drag(x,y){
   if(!visible())return
+  turn()
   cancel()
   gap=+split
   yaw=wrap(yaw+180*x/Math.max(1,renderer.domElement.clientWidth))
@@ -109,18 +123,20 @@ export function orbit(host,slug,{reset,original,quiet}){
  }
  function stepAngle(x,y){
   if(!visible())return
+  turn()
   control.value='custom'
   cancel();yaw=wrap(yaw+x);pitch=wrap(pitch+y);gap=+split;frame()
  }
  function hit(e){
-  if(!visible())return null
+  if(!visible()||projected())return null
   const r=renderer.domElement.getBoundingClientRect()
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return null
   const targets=parts.filter(m=>m.visible)
   const x=e.clientX-r.left,y=e.clientY-r.top
   function sample(u,v){
    picker.setFromCamera({x:2*u/r.width-1,y:1-2*v/r.height},camera)
-   return picker.intersectObjects(targets,false)[0]?.object.userData.key
+   const key=picker.intersectObjects(targets,false)[0]?.object.userData.key
+   return key==='ref'?null:key
   }
   const key=sample(x,y)
   if(key||e.pointerType!=='touch')return key
@@ -143,6 +159,12 @@ export function orbit(host,slug,{reset,original,quiet}){
  }
  panel.querySelector('button').onclick=close
  control.onchange=()=>{
+  if(sheet&&control.value==='iso'){
+   // Rejoin the original high-resolution layer at the matching camera
+   // angle. Unlike Reset, choosing an angle keeps the current zoom.
+   return tween(...home,+split,360,()=>{sheet.home();repaint()})
+  }
+  turn()
   const target=sides[control.value]
   if(target)tween(...target,+split,360)
  }
@@ -159,25 +181,35 @@ export function orbit(host,slug,{reset,original,quiet}){
   }
  }
  async function open(){
-  if(loading||visible())return
+  if(visible())return
   enabled=true;panel.hidden=false
+  if(rocket)host.dataset.starship='sheet'
+  if(loading)return
   if(renderer){
-   host.dataset.orbit='ready';reset();return
+   host.dataset.orbit='ready';if(!rocket)reset();return
   }
   loading=true;control.disabled=true;hint('입체도 준비 중')
   try{
-   const [rows]=await Promise.all([sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js')])
+   const [rows,,rocketView]=await Promise.all([
+    sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
+    rocket?import('./starship-orbit.js?v=atlas1'):null
+   ])
    if(disposed||!enabled)return
    const T=globalThis.THREE
+   if(rocket){
+    sheet=await rocketView.starshipOrbit(T,rows,host,projection)
+    if(disposed||!enabled){sheet.material.dispose();return}
+    sheet.home()
+   }
    renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})
-   renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1))
+   renderer.setPixelRatio(rocket?2:Math.min(2,window.devicePixelRatio||1))
    renderer.outputEncoding=T.sRGBEncoding
    renderer.domElement.setAttribute('aria-hidden','true')
    scene=new T.Scene()
    camera=new T.OrthographicCamera(-1,1,1,-1,.1,100)
    direction=new T.Vector3()
    picker=new T.Raycaster()
-   material=new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,shininess:28,specular:0x060707})
+   material=sheet?.material||new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,shininess:28,specular:0x060707})
    const bounds=[new T.Box3(),new T.Box3()]
    for(const row of rows){
     const mesh=partMesh(T,row,material)
@@ -202,16 +234,17 @@ export function orbit(host,slug,{reset,original,quiet}){
    observer.observe(renderer.domElement)
    control.disabled=false;hint('입체 구조 예시')
    host.dataset.orbit='ready'
-   reset()
+   if(!rocket)reset()
   }catch(e){
    if(disposed||!enabled)return
    cleanup();enabled=false;original()
+   delete host.dataset.starship
    hint('입체도를 열 수 없습니다')
    console.warn('입체도 표시 실패',e)
   }finally{loading=false}
  }
- return {open,visible,setView,restore,hit,drag,stepAngle,
+ return {open,visible,projected,setView,restore,hit,drag,stepAngle,
   scale(n){zoom=n;frame()},
-  dispose(){disposed=true;cancel();life.abort();cleanup();panel.remove()}
+  dispose(){disposed=true;cancel();life.abort();cleanup();panel.remove();delete host.dataset.starship}
  }
 }

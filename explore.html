@@ -77,13 +77,13 @@ h2{font-size:16px;font-weight:600;margin:0 0 4px}
 @media (max-width:640px){.top>b{flex:none}.top>span{min-width:0;flex:1;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}nav{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}nav::-webkit-scrollbar{display:none}.sec{min-height:40px}}
 @media (max-width:420px){.top>span{display:none}}
 </style>
-<link rel="stylesheet" href="assets/explore.css">
+<link rel="stylesheet" href="assets/explore.css?v=atlas1">
 <link rel="stylesheet" href="assets/sage/board.css?v=flow2">
 <link rel="stylesheet" href="assets/sage/shell.css">
 <style>@media(max-width:430px){.top .view-switch a{padding-inline:5px;font-size:11px}.top .wordmark{gap:3px;font-size:14px}}@media(min-width:346px) and (max-width:355px){.top .wordmark svg{display:none}}</style>
 <link rel="stylesheet" href="assets/sage/industry.css">
 <link rel="stylesheet" href="assets/sage/panel.css?v=flow2">
-<link rel="stylesheet" href="assets/sage/places.css?v=1">
+<link rel="stylesheet" href="assets/sage/places.css?v=atlas1">
 </head>
 <body class="sage-shell">
 <header class="top">
@@ -122,6 +122,7 @@ h2{font-size:16px;font-weight:600;margin:0 0 4px}
     <button id="play" title="움직임 일시 정지"></button>
     <button id="closer" title="확대"></button><button id="farther" title="축소"></button>
     <button id="resetMap" title="지도 위치 초기화"></button>
+    <button id="schematic" type="button" title="설비 동작 도해 보기">도해</button>
   </div>
   <aside id="inside" aria-label="선택한 시설" hidden></aside>
 </main>
@@ -166,9 +167,9 @@ const SVG_ENGINE="<svg viewBox=\"0 0 200 130\" xmlns=\"http://www.w3.org/2000/sv
 let cur=0;
 const SVG_SOFC='<svg viewBox="0 0 200 130" width="200" height="130"><g stroke="#1b2a3a" stroke-width=".6"><polygon points="37.0,78.4 109.7,120.4 109.7,116.5 37.0,74.5" fill="#b4b8bf"/><polygon points="172.7,84.0 109.7,120.4 109.7,116.5 172.7,80.1" fill="#9da1a9"/><polygon points="100.0,38.1 172.7,80.1 109.7,116.5 37.0,74.5" fill="#cdd0d6"/><polygon points="41.8,74.5 109.7,113.7 109.7,111.4 41.8,72.2" fill="#8f949e"/><polygon points="167.9,80.1 109.7,113.7 109.7,111.4 167.9,77.8" fill="#7a7f89"/><polygon points="100.0,38.6 167.9,77.8 109.7,111.4 41.8,72.2" fill="#a7acb5"/><polygon points="58.8,70.8 112.1,101.6 112.1,100.8 58.8,70.0" fill="#6a776b"/><polygon points="150.9,79.2 112.1,101.6 112.1,100.8 150.9,78.4" fill="#59645a"/><polygon points="97.6,47.6 150.9,78.4 112.1,100.8 58.8,70.0" fill="#7d8b79"/><polygon points="46.7,71.4 109.7,107.8 109.7,105.6 46.7,69.2" fill="#ddd8ca"/><polygon points="163.0,77.0 109.7,107.8 109.7,105.6 163.0,74.8" fill="#c8c2b2"/><polygon points="100.0,38.4 163.0,74.8 109.7,105.6 46.7,69.2" fill="#f2eee3"/><polygon points="58.8,67.8 112.1,98.6 112.1,97.7 58.8,66.9" fill="#302a27"/><polygon points="150.9,76.2 112.1,98.6 112.1,97.7 150.9,75.3" fill="#26211f"/><polygon points="97.6,44.5 150.9,75.3 112.1,97.7 58.8,66.9" fill="#3b3431"/><polygon points="41.8,68.3 109.7,107.5 109.7,105.3 41.8,66.1" fill="#8f949e"/><polygon points="167.9,73.9 109.7,107.5 109.7,105.3 167.9,71.7" fill="#7a7f89"/><polygon points="100.0,32.5 167.9,71.7 109.7,105.3 41.8,66.1" fill="#a7acb5"/><polygon points="58.8,64.7 112.1,95.5 112.1,94.6 58.8,63.8" fill="#6a776b"/><polygon points="150.9,73.1 112.1,95.5 112.1,94.6 150.9,72.2" fill="#59645a"/><polygon points="97.6,41.4 150.9,72.2 112.1,94.6 58.8,63.8" fill="#7d8b79"/><polygon points="46.7,65.2 109.7,101.6 109.7,99.4 46.7,63.0" fill="#ddd8ca"/><polygon points="163.0,70.8 109.7,101.6 109.7,99.4 163.0,68.6" fill="#c8c2b2"/><polygon points="100.0,32.2 163.0,68.6 109.7,99.4 46.7,63.0" fill="#f2eee3"/><polygon points="58.8,61.6 112.1,92.4 112.1,91.6 58.8,60.8" fill="#302a27"/><polygon points="150.9,70.0 112.1,92.4 112.1,91.6 150.9,69.2" fill="#26211f"/><polygon points="97.6,38.4 150.9,69.2 112.1,91.6 58.8,60.8" fill="#3b3431"/><polygon points="41.8,62.2 109.7,101.4 109.7,99.1 41.8,59.9" fill="#8f949e"/><polygon points="167.9,67.8 109.7,101.4 109.7,99.1 167.9,65.5" fill="#7a7f89"/><polygon points="100.0,26.3 167.9,65.5 109.7,99.1 41.8,59.9" fill="#a7acb5"/><polygon points="58.8,58.5 112.1,89.3 112.1,88.5 58.8,57.7" fill="#6a776b"/><polygon points="150.9,66.9 112.1,89.3 112.1,88.5 150.9,66.1" fill="#59645a"/><polygon points="97.6,35.3 150.9,66.1 112.1,88.5 58.8,57.7" fill="#7d8b79"/><polygon points="46.7,59.1 109.7,95.5 109.7,93.2 46.7,56.8" fill="#ddd8ca"/><polygon points="163.0,64.7 109.7,95.5 109.7,93.2 163.0,62.4" fill="#c8c2b2"/><polygon points="100.0,26.0 163.0,62.4 109.7,93.2 46.7,56.8" fill="#f2eee3"/><polygon points="58.8,55.4 112.1,86.2 112.1,85.4 58.8,54.6" fill="#302a27"/><polygon points="150.9,63.8 112.1,86.2 112.1,85.4 150.9,63.0" fill="#26211f"/><polygon points="97.6,32.2 150.9,63.0 112.1,85.4 58.8,54.6" fill="#3b3431"/><polygon points="41.8,56.0 109.7,95.2 109.7,93.0 41.8,53.8" fill="#8f949e"/><polygon points="167.9,61.6 109.7,95.2 109.7,93.0 167.9,59.4" fill="#7a7f89"/><polygon points="100.0,20.2 167.9,59.4 109.7,93.0 41.8,53.8" fill="#a7acb5"/><polygon points="58.8,52.4 112.1,83.2 112.1,82.3 58.8,51.5" fill="#6a776b"/><polygon points="150.9,60.8 112.1,83.2 112.1,82.3 150.9,59.9" fill="#59645a"/><polygon points="97.6,29.1 150.9,59.9 112.1,82.3 58.8,51.5" fill="#7d8b79"/><polygon points="46.7,52.9 109.7,89.3 109.7,87.1 46.7,50.7" fill="#ddd8ca"/><polygon points="163.0,58.5 109.7,89.3 109.7,87.1 163.0,56.3" fill="#c8c2b2"/><polygon points="100.0,19.9 163.0,56.3 109.7,87.1 46.7,50.7" fill="#f2eee3"/><polygon points="58.8,49.3 112.1,80.1 112.1,79.2 58.8,48.4" fill="#302a27"/><polygon points="150.9,57.7 112.1,80.1 112.1,79.2 150.9,56.8" fill="#26211f"/><polygon points="97.6,26.0 150.9,56.8 112.1,79.2 58.8,48.4" fill="#3b3431"/><polygon points="41.8,49.8 109.7,89.0 109.7,86.8 41.8,47.6" fill="#8f949e"/><polygon points="167.9,55.4 109.7,89.0 109.7,86.8 167.9,53.2" fill="#7a7f89"/><polygon points="100.0,14.0 167.9,53.2 109.7,86.8 41.8,47.6" fill="#a7acb5"/><polygon points="37.0,47.6 109.7,89.6 109.7,85.7 37.0,43.7" fill="#b4b8bf"/><polygon points="172.7,53.2 109.7,89.6 109.7,85.7 172.7,49.3" fill="#9da1a9"/><polygon points="100.0,7.3 172.7,49.3 109.7,85.7 37.0,43.7" fill="#cdd0d6"/><polygon points="56.4,68.9 70.9,77.3 70.9,75.6 56.4,67.2" fill="#c07a4b"/><polygon points="80.6,71.7 70.9,77.3 70.9,75.6 80.6,70.0" fill="#a6663c"/><polygon points="66.1,61.6 80.6,70.0 70.9,75.6 56.4,67.2" fill="#d79060"/></g></svg>';
 const SVG_AEL='<svg viewBox="-17 -4 234 152" width="200" height="130"><g stroke="#1b2a3a" stroke-width=".6"><path d="M30,94 L30,108 A70,40.46875 0 0 0 170,108 L170,94 Z" fill="#9da1a9"/><ellipse cx="100" cy="94" rx="70" ry="40.5" fill="#cdd0d6"/><path d="M42,90 L42,94 A58,33.53125 0 0 0 158,94 L158,90 Z" fill="#988f7e"/><ellipse cx="100" cy="90" rx="58" ry="33.5" fill="#c9c2b4"/><path d="M36,80 L36,90 A64,37.0 0 0 0 164,90 L164,80 Z" fill="#ab9b6f"/><ellipse cx="100" cy="80" rx="64" ry="37.0" fill="#d8c79b"/><path d="M36,78 L36,80 A64,37.0 0 0 0 164,80 L164,78 Z" fill="#1d1f22"/><ellipse cx="100" cy="78" rx="64" ry="37.0" fill="#2e3034"/><path d="M36,68 L36,78 A64,37.0 0 0 0 164,78 L164,68 Z" fill="#ab9b6f"/><ellipse cx="100" cy="68" rx="64" ry="37.0" fill="#d8c79b"/><path d="M36,66 L36,68 A64,37.0 0 0 0 164,68 L164,66 Z" fill="#1d1f22"/><ellipse cx="100" cy="66" rx="64" ry="37.0" fill="#2e3034"/><path d="M36,56 L36,66 A64,37.0 0 0 0 164,66 L164,56 Z" fill="#ab9b6f"/><ellipse cx="100" cy="56" rx="64" ry="37.0" fill="#d8c79b"/><path d="M42,52 L42,56 A58,33.53125 0 0 0 158,56 L158,52 Z" fill="#988f7e"/><ellipse cx="100" cy="52" rx="58" ry="33.5" fill="#c9c2b4"/><path d="M30,38 L30,52 A70,40.46875 0 0 0 170,52 L170,38 Z" fill="#9da1a9"/><ellipse cx="100" cy="38" rx="70" ry="40.5" fill="#cdd0d6"/><ellipse cx="165.0" cy="38.0" rx="3" ry="1.8" fill="#767a82"/><ellipse cx="156.3" cy="56.8" rx="3" ry="1.8" fill="#767a82"/><ellipse cx="132.5" cy="70.5" rx="3" ry="1.8" fill="#767a82"/><ellipse cx="100.0" cy="75.6" rx="3" ry="1.8" fill="#767a82"/><ellipse cx="67.5" cy="70.5" rx="3" ry="1.8" fill="#767a82"/><ellipse cx="43.7" cy="56.8" rx="3" ry="1.8" fill="#767a82"/><ellipse cx="35.0" cy="38.0" rx="3" ry="1.8" fill="#767a82"/><ellipse cx="43.7" cy="19.2" rx="3" ry="1.8" fill="#767a82"/><ellipse cx="67.5" cy="5.5" rx="3" ry="1.8" fill="#767a82"/><ellipse cx="100.0" cy="0.4" rx="3" ry="1.8" fill="#767a82"/><ellipse cx="132.5" cy="5.5" rx="3" ry="1.8" fill="#767a82"/><ellipse cx="156.3" cy="19.2" rx="3" ry="1.8" fill="#767a82"/><rect x="54" y="96" width="14" height="4" fill="#d79060"/></g></svg>';
-function sageURL(url){
+function sageURL(url,part='/L0'){
   const m=/^([a-z0-9]+-[a-z0-9-]+)\.html$/.exec(url)
-  return m?'#sage/'+(m[1]==='space-starship'?'starship':m[1])+'/L0':url
+  return m?'#sage/'+(m[1]==='space-starship'?'starship':m[1])+part:url
 }
 const SECTORS=[
  {slug:"semiconductor",name:"반도체",desc:"메모리 · 시스템반도체 품목의 층 구조",items:[
@@ -493,13 +494,14 @@ document.addEventListener('click',e=>{const j=e.target.closest('.lj button');if(
 // The Node catalogue checker only loads this inline script.
 if(!document.querySelector) draw()
 </script>
-<script src="assets/scenery.js"></script>
+<script src="assets/scenery.js?v=atlas1"></script>
+<script src="assets/scenes/anchors.js?v=atlas1"></script>
 <script src="assets/sage/stack.js"></script>
 <script src="assets/sage/parts-view.js?v=flow2"></script>
 <script src="assets/sage/rocket-parts.js"></script>
 <script src="assets/sage/catalogue.js?v=genie1"></script>
-<script src="assets/sage/panel.js?v=flow2"></script>
+<script src="assets/sage/panel.js?v=atlas1"></script>
 <script src="assets/sage/board.js?v=flow2"></script>
-<script src="assets/explore.js?v=input1"></script>
+<script src="assets/explore.js?v=atlas1"></script>
 </body>
 </html>
