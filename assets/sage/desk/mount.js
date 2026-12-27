@@ -1,10 +1,12 @@
 
-import {draw,processDiagram} from './drawing.js?v=native1'
+import {draw,processDiagram} from './drawing.js?v=orbit1'
 import {supplyPage} from './supply.js?v=names1'
 import {marketView} from './market-view.js'
 import {companyDirectory} from './company-names.js'
 import {homePanels} from './home.js?v=native1'
 import {favorites} from './favorites.js'
+import {structureFor,originFor} from './structures.js'
+import {mobileNav} from './mobile-nav.js'
 import tesla from './tesla.js'
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
 const ic=k=>`<i class="kit-icon" data-icon="${k}" aria-hidden="true"></i>`
@@ -13,7 +15,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s).toLowerCase().replace(/[\s·.()_-]/g,'').replaceAll('스타쉽','스타십')
 const highlight={'automotive-tesla-model-y':'Tesla','space-starship':'SpaceX','semiconductor-hbm':'SK hynix','ai-dgx-spark':'NVIDIA','semiconductor-cowos':'NVIDIA','semiconductor-npu-card':'FuriosaAI'}
 const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L2':'구동 장치','L7-0':'시트','L4-0':'라디에이터','L7-3':'스티어링 휠'}
-const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp?v=native1'
+const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp?v='+sageCatalogue.artVersion(s)
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 export function mount({slug,data,index,href,go,geo,brands,kinds,names,markets,movers,views,places,trade}){
@@ -40,6 +42,7 @@ const stage=data.stages,isTesla=slug==='automotive-tesla-model-y',label=stage?'�
 const desk=q('.desk'),workspace=q('#explorer'),panel=q('#page'),menus=qa('nav a')
 const dialog=q('dialog'),inside=q('#inside'),treeView=q('#tree'),host=q('#model')
 const life=new AbortController(),signal=life.signal
+const resetNav=mobileNav(q('.kit-nav'),signal)
 const saved=favorites(products,signal,syncFavorites)
 function star(product,key,caption){
  const value=product+'/'+key,on=saved.has(value)
@@ -114,16 +117,63 @@ const movable=!stage&&data.art.frames[0].some((row,i)=>{
  return !other||row[2]!==other[2]||row[3]!==other[3]
 })
 const drawingView=stage?processDiagram(host,nodes,select):draw(data.art,host,select,slug)
+const mode=q('.drag-mode')
+mode.hidden=stage
+if(!stage){
+ host.dataset.drag=stored('wmo-rotate-drawing',false)===true?'rotate':'fixed'
+ mode.querySelector('[value="'+host.dataset.drag+'"]').checked=true
+}
+function describeDiagram(){
+ const gesture=host.dataset.drag==='rotate'?' 상하좌우로 끌거나 방향키로 회전.':''
+ host.setAttribute('aria-label',(focused?name(current)+' 확대도':title+' 전체 구조도')+'.'+gesture+' 두 손가락 또는 더하기와 빼기로 확대와 축소. 0으로 초기화.')
+}
 const parent=k=>k.split('-')[0]
 const links=k=>unique(family(k).flatMap(key=>[...(nodes[key].links||[]),...(nodes[key].peers||[]).map(x=>x.slug)])).filter(s=>s!==slug&&Object.hasOwn(products,s))
 const related=isTesla?Object.keys(teslaItems):[...groups,...ids.filter(k=>k.includes('-'))].slice(0,6)
-q('.items').innerHTML=related.map(k=>`<button class="item kit-caption" data-related="${k}" aria-label="${esc(name(k))} 확대"><span class="asset"></span><span class="part-caption">${esc(isTesla?teslaItems[k]:name(k))}</span></button>`).join('')
-q('.items').style.setProperty('--columns',Math.min(3,Math.ceil(related.length/2)))
-for(const b of qa('[data-related]'))drawingView.sample(b.querySelector('.asset'),b.dataset.related)
+let displayed,origin=null
+function relatedItems(keys){
+ if(displayed===keys)return
+ displayed=keys
+ const items=q('.items')
+ items.innerHTML=keys.map(k=>`<button class="item kit-caption" data-related="${k}" aria-label="${esc(name(k))} 확대"><span class="asset"></span><span class="part-caption">${esc(isTesla?teslaItems[k]:name(k))}</span></button>`).join('')
+ items.style.setProperty('--columns',keys.length===3?3:Math.min(3,Math.ceil(keys.length/2)))
+ for(const b of items.children)drawingView.sample(b.querySelector('.asset'),b.dataset.related)
+}
+relatedItems(related)
 let current=groups[0],focused=false,expanded=true,screen='',folders=new Set([current]),opener=null
 const path=q('#path'),full=q('[data-action=overview]'),split=q('#sgSplit')
-const renderRoute=r=>go(slug,r)
-const attachLinks=(root=document)=>root.querySelectorAll('a[data-go]').forEach(a=>a.href=href(slug,a.dataset.go))
+function withOrigin(route){
+ if(!origin)return route
+ const [screen,key]=route.split('?')[0].split('/')
+ if(screen==='supply'||(screen==='products'&&stable(key)&&!structureFor(slug,key))){
+  return route+(route.includes('?')?'&':'?')+'via='+origin.via
+ }
+ return route
+}
+const renderRoute=route=>go(slug,withOrigin(route))
+const deeper=()=>focused&&structureFor(slug,current)
+const insideRoute=link=>'products/'+link.layer+'?via='+link.via
+const bridge=document.createElement('div')
+bridge.className='structure-link'
+bridge.hidden=true
+host.after(bridge)
+function structureLink(){
+ const link=deeper()||origin
+ bridge.hidden=!link
+ host.parentElement.classList.toggle('has-structure',!!link)
+ if(!link){bridge.replaceChildren();return}
+ const url=origin?href(link.slug,'products/'+link.key):href(link.product,insideRoute(link))
+ const action=origin?'return-part':'inside'
+ const label=origin?ic('chevron-left')+esc(link.back):esc(link.label)+ic('chevron-right')
+ bridge.innerHTML=`<span class="kit-caption">${esc(link.example)}</span><a class="pill kit-label" href="${esc(url)}" data-action="${action}">${label}</a>`
+}
+function returnPart(){
+ if(!origin)return
+ const route='products/'+origin.key
+ if(history.state?.from===href(origin.slug,route))history.back()
+ else go(origin.slug,route)
+}
+const attachLinks=(root=document)=>root.querySelectorAll('a[data-go]').forEach(a=>a.href=href(slug,withOrigin(a.dataset.go)))
 const row=(attr,text,after=ic('chevron-right'))=>`<button class="row kit-label" ${attr}><span>${esc(text)}</span>${after}</button>`
 const partRow=k=>row(`data-key="${k}" aria-pressed="${k===current}"`,name(k))
 const note=t=>`<p class="kit-caption quote">${esc(t)}</p>`
@@ -141,7 +191,7 @@ function syncPath(){
  full.hidden=!focused;split.hidden=focused||!movable
  split.querySelector('span').textContent=expanded?'조립 보기':'분해 보기'
  split.setAttribute('aria-pressed',String(!expanded))
- q('#model').setAttribute('aria-label',(focused?name(current)+' 확대도':title+' 전체 구조도')+'. 방향키로 이동, 더하기와 빼기로 확대와 축소')
+ describeDiagram()
  q('.desk').classList.toggle('part-focus',focused)
 }
 function tree(){
@@ -152,11 +202,16 @@ function tree(){
  treeView.innerHTML=groups.map(k=>{
   const open=folders.has(k),root=owner===k
   const sub=children(k)
+  const leaf=t=>{
+   const ref=structureFor(slug,t)
+   const next=ref?`<a class="inside-tree kit-caption" data-action="inside" href="${esc(href(ref.product,insideRoute(ref)))}" aria-label="${esc(ref.label+' · '+ref.example)}">${ic('layers')}${ref.product===slug?'내부 구조':'내부 구조 예시'}${ic('chevron-right')}</a>`:''
+   return `<div class="leaf-line"><button class="leaf row kit-label" data-key="${t}" aria-pressed="${current===t}"><span>${esc(name(t))}</span>${current===t?ic('check'):''}</button>${star(slug,t,name(t))}</div>${focused&&current===t?next:''}`
+  }
   return `<div class="branch${root?' branch-active':''}">
   <div class="parent${k===current?' chosen':''}">
   ${sub.length?`<button class="fold" data-fold="${k}" aria-label="${esc(name(k))} ${open?'접기':'펼치기'}" aria-expanded="${open}" aria-controls="sub-${k}">${ic(open?'chevron-down':'chevron-right')}</button>`:`<span class="order kit-caption">${groups.indexOf(k)+1}</span>`}
   <button class="root-label kit-label" data-key="${k}" aria-pressed="${current===k}"><span>${esc(name(k))}</span><span class="kit-caption">${sub.length||''}</span></button>${star(slug,k,name(k))}</div>
-  <div id="sub-${k}" class="leaves" ${open?'':'hidden'}>${sub.map(t=>`<div class="leaf-line"><button class="leaf row kit-label" data-key="${t}" aria-pressed="${current===t}"><span>${esc(name(t))}</span>${current===t?ic('check'):''}</button>${star(slug,t,name(t))}</div>`).join('')}</div></div>`
+  <div id="sub-${k}" class="leaves" ${open?'':'hidden'}>${sub.map(leaf).join('')}</div></div>`
  }).join('')
  if(restore)treeView.querySelector(restore)?.focus({preventScroll:true})
 }
@@ -172,6 +227,7 @@ function reveal(){
  if(!branch)return
  scrollIn(treeView,branch)
  scrollIn(treeView,branch.querySelector('[data-key][aria-pressed=true]'))
+ scrollIn(treeView,branch.querySelector('.inside-tree'))
 }
 function refreshInfo(k){
  q('.detail').scrollTop=0
@@ -201,6 +257,8 @@ function select(k,tap){if(stable(k)){pendingTap=tap;renderRoute('products/'+k)}}
 function refresh(){
  tree()
  syncPath()
+ structureLink()
+ relatedItems(origin?.samples||related)
  refreshInfo(current)
  for(const item of qa('[data-related]')){
   const chosen=focused&&item.dataset.related===current
@@ -352,17 +410,19 @@ function revealStage(){
  if(innerWidth>720&&diagram.getBoundingClientRect().bottom+scrollY<=innerHeight-footer)window.scrollTo(0,0)
  else diagram.scrollIntoView({block:'start'})
 }
-function render(route,back){
+function render(route,back,via,switched){
  stopHome?.()
  stopHome=null
  const [id,arg='',more='']=route.split('/')
  const next=Object.hasOwn(titleOf,id)?id:'products'
  const viaSearch=dialog.open
  const prev=screen,hadTree=treeView.contains(document.activeElement)
+ const wasInside=!!origin,viaTree=document.activeElement?.matches('.inside-tree')
  const keyboard=document.activeElement?.matches(':focus-visible')
  if(dialog.open){opener=null;dialog.close()}
  screen=next
  const product=next==='products'
+ origin=product||next==='supply'?originFor(slug,via):null
  desk.classList.toggle('route-open',!product);desk.dataset.screen=next
  workspace.hidden=!product;panel.hidden=product
  document.title=(product?title:titleOf[next]+' · '+title)+' · WhatsMadeOf'
@@ -373,16 +433,19 @@ function render(route,back){
   }
   panel.replaceChildren()
   focused=stable(arg);current=focused?arg:groups[0]
+  if(!focused||deeper())origin=null
   expanded=focused||!movable||!history.state?.assembled
   folders=new Set([parent(current)])
   const tap=pendingTap
   pendingTap=null
   const animate=prev==='products'&&!viaSearch
   refresh()
+  if(host.dataset.drag==='rotate')drawingView.enableOrbit()
   if(focused)drawingView.select(current,tap,animate)
   else drawingView.separate(expanded,false,animate)
-  if(!hadTree){
-   if(prev)host.focus({preventScroll:true})
+  if(!hadTree||viaTree||(wasInside&&deeper())){
+   if(deeper()&&(switched||wasInside))bridge.querySelector('a').focus({preventScroll:true})
+   else if(prev||switched&&origin)host.focus({preventScroll:true})
    if(!tap){
     if(innerWidth<1180&&focused)revealStage()
     else window.scrollTo(0,0)
@@ -418,8 +481,15 @@ function render(route,back){
   a.dataset.go=k==='products'?(product?'catalog':next==='supply'?'products/'+(supply.state().part==='root'?'all':supply.state().part):activeProduct()):k==='supply'?(product&&part!==supply.state().part?'supply/'+part+'/'+supply.state().view:supply.link()):k
  }
  attachLinks()
+ resetNav()
 }
 function act(a){
+ if(a==='inside'){
+  const link=deeper()
+  if(link)return go(link.product,insideRoute(link))
+  return
+ }
+ if(a==='return-part')return returnPart()
  if(a==='search')return search()
  if(a==='home')return renderRoute('home')
  if(a==='close')return dialog.close()
@@ -429,6 +499,7 @@ function act(a){
   const slot=hierarchy?treeView.querySelector('[data-key][aria-pressed=true]')||treeView.querySelector('.branch-active .root-label'):q('.detail [data-action=detail]')
   slot?.focus({preventScroll:true})
   q(hierarchy?'.tray':'.detail').scrollIntoView({block:'center'})
+  resetNav()
   return
  }
  if(a==='reset')return drawingView.reset()
@@ -459,7 +530,7 @@ function act(a){
  }
  if(a==='help'){
   const refs=(page.refs||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')
-  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. Esc를 누르면 전체로 돌아옵니다.')+note('그림 위에서 두 손가락을 벌리거나 모아 크기를 조절하고, 한 손가락으로 끌어 이동하세요. 키보드에서는 +와 −로 확대·축소하고 0으로 초기화합니다.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
+  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. Esc를 누르면 전체로 돌아옵니다.')+note('회전을 선택하면 원본 도면을 바탕으로 만든 입체 구조 예시가 열립니다. 상하좌우로 끌거나 방향키를 누르세요. 방향 목록에서 앞·뒤·좌·우·위·아래를 고를 수도 있습니다. 고정은 지금 방향을 유지하고, 도면은 원래 그림으로 돌아갑니다. 부품 배치와 두께는 설명을 위해 단순화했습니다. 두 손가락이나 +와 −로 확대·축소하고, 초기화 버튼이나 0으로 크기와 방향을 되돌리세요.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
  }
 }
 split.onclick=()=>{
@@ -472,6 +543,12 @@ const theme=q('.theme input[value="'+(document.documentElement.dataset.theme==='
 theme.checked=true
 desk.addEventListener('change',e=>{
  const x=e.target
+ if(x.name==='drag-mode'){
+  host.dataset.drag=x.value
+  if(x.value==='rotate')drawingView.enableOrbit()
+  save('wmo-rotate-drawing',x.value==='rotate')
+  describeDiagram()
+ }
  if(x.name==='theme'){
   const t=x.value==='sun'?'light':'dark'
   document.documentElement.dataset.theme=t
@@ -501,7 +578,7 @@ desk.addEventListener('click',e=>{
 },{signal})
 document.addEventListener('keydown',e=>{
  if(dialog.open||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input,textarea,select'))return
- if(e.key==='Escape'&&screen==='products'&&focused){e.preventDefault();act('overview')}
+ if(e.key==='Escape'&&screen==='products'&&focused){e.preventDefault();origin?returnPart():act('overview')}
  if(e.key==='/'){e.preventDefault();search()}
 },{signal})
 window.addEventListener('resize',()=>{

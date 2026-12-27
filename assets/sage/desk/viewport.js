@@ -1,31 +1,34 @@
 // Map screen gestures to the drawing's coordinate system. The same camera
 // works for SVG viewBoxes and for the single HTML process diagram.
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
-export function viewport(host,{paint,tap,interrupt,precise=false,limits=[.6,5]}){
+export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.6,5]}){
   const pointers=new Map()
-  let frame,scale=1,dx=0,dy=0,press
+  let frame,scale=1,dx=0,dy=0,press,gesture
+  const canTurn=()=>orbit?.visible()&&host.dataset.drag==='rotate'
   const base=()=>frame||[0,0,host.clientWidth,host.clientHeight]
   function update(){
     const [x,y,w,h]=base()
     if(!w||!h)return
-    // Keep a piece of the drawing within reach at either zoom limit.
-    const limit=Math.min(.65,.5+.35/scale)
+    if(orbit?.visible())return orbit.scale(scale)
+    // Only the extra area exposed by zooming in can be panned.
+    const limit=Math.max(0,(1-1/scale)/2)
     dx=clamp(dx,-limit*w,limit*w)
     dy=clamp(dy,-limit*h,limit*h)
     paint([x+w*(1-1/scale)/2-dx,y+h*(1-1/scale)/2-dy,w/scale,h/scale],scale)
   }
   function fit(box){
     frame=box;scale=1;dx=dy=0
-    pointers.clear();press=null
+    pointers.clear();press=null;gesture=null
   }
   function reset(){
     interrupt()
     fit(frame)
+    orbit?.restore()
     update()
   }
   function change(factor,from,to=from){
     const next=clamp(scale*factor,...limits)
-    if(from){
+    if(from&&!orbit?.visible()){
       const rect=host.getBoundingClientRect(),[,,w,h]=base()
       const unit=Math.min(rect.width/w,rect.height/h)
       if(!unit)return
@@ -51,29 +54,40 @@ export function viewport(host,{paint,tap,interrupt,precise=false,limits=[.6,5]})
   const on=(event,fn,opts)=>host.addEventListener(event,fn,{...opts,signal:life.signal})
   const near=e=>press&&Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)<5
   on('pointerdown',e=>{
-    if(e.button!==0||pointers.size>=2)return
+    if(e.button!==0||pointers.size>=2||e.target.closest('.orbit-head'))return
     // Browsers can retarget touches on narrow foil edges to adjacent shapes.
     const under=precise&&e.pointerType==='touch'?host.ownerDocument.elementFromPoint(e.clientX,e.clientY):null
     const fragment=(under&&host.contains(under)?under:e.target).closest('[data-piece]')
-    const piece=fragment?.dataset.piece
+    const piece=orbit?.visible()?'orbit':fragment?.dataset.piece
     const moving=interrupt()
-    press=!moving&&!pointers.size&&piece&&piece!=='ref'?{clientX:e.clientX,clientY:e.clientY,piece,shape:Number(fragment.dataset.shape)}:null
+    press=!moving&&!pointers.size&&piece&&piece!=='ref'?{clientX:e.clientX,clientY:e.clientY,piece,shape:Number(fragment?.dataset.shape)}:null
     pointers.set(e.pointerId,e)
+    gesture=pointers.size>1?'pinch':null
     host.setPointerCapture(e.pointerId)
   })
   on('pointermove',e=>{
-    if(!pointers.has(e.pointerId)||near(e))return
-    press=null
+    if(!pointers.has(e.pointerId))return
     const before=midpoint()
+    if(!gesture){
+      // A native page scroll can emit a few moves before pointercancel.
+      // Decide from the whole initial displacement, not individual pixels.
+      const x=Math.abs(e.clientX-before.x),y=Math.abs(e.clientY-before.y)
+      if(Math.hypot(x,y)<5)return
+      gesture=canTurn()?'turn':'scroll'
+    }
+    press=null
     pointers.set(e.pointerId,e)
     const after=midpoint()
-    change(after.d/before.d,before,after)
+    if(pointers.size===2)change(after.d/before.d,before,after)
+    else if(gesture==='turn'&&canTurn())orbit.drag(after.x-before.x,after.y-before.y)
   })
   function end(e){
     if(!pointers.delete(e.pointerId))return
+    if(!pointers.size)gesture=null
     const hit=e.type==='pointerup'&&near(e)&&press
     press=null
-    if(hit)tap(hit.piece,{x:e.clientX,y:e.clientY},hit.shape)
+    const part=hit&&(hit.piece==='orbit'?orbit.hit(e):hit.piece)
+    if(part)tap(part,{x:e.clientX,y:e.clientY},hit.shape)
   }
   for(const name of ['pointerup','pointercancel','lostpointercapture'])on(name,end)
   // Chromium and Firefox report precision trackpad pinches as Ctrl + wheel.
@@ -83,11 +97,14 @@ export function viewport(host,{paint,tap,interrupt,precise=false,limits=[.6,5]})
     zoom(Math.exp(-e.deltaY*.01),{x:e.clientX,y:e.clientY})
   },{passive:false})
   on('keydown',e=>{
-    if(e.altKey||e.ctrlKey||e.metaKey)return
+    if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('.orbit-head'))return
     if(e.key==='+'||e.key==='=')zoom(1.18)
     else if(e.key==='-')zoom(1/1.18)
     else if(e.key==='Home'||e.key==='0')reset()
-    else if(e.key.startsWith('Arrow')){
+    else if(canTurn()&&e.key.startsWith('Arrow')){
+      interrupt()
+      orbit.stepAngle(({ArrowLeft:-15,ArrowRight:15})[e.key]||0,({ArrowUp:-15,ArrowDown:15})[e.key]||0)
+    }else if(!orbit?.visible()&&scale>1&&e.key.startsWith('Arrow')){
       interrupt()
       const [,,w,h]=base()
       dx+=({'ArrowRight':1,'ArrowLeft':-1}[e.key]||0)*w/(9*scale)

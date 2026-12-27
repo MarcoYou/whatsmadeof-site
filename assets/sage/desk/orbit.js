@@ -1,0 +1,190 @@
+import {partMesh} from './solid-mesh.js'
+
+const home=[-45,Math.atan(Math.SQRT1_2)*180/Math.PI]
+const sides={iso:home,front:[0,0],back:[180,0],left:[-90,0],right:[90,0],top:[0,90],bottom:[0,-90]}
+const rad=Math.PI/180
+const wrap=x=>(x%360+360)%360
+const mix=(a,b,t)=>a+(b-a)*t
+const ease=t=>t*t*(3-2*t)
+
+// Orthographic inspection of the original design geometry. A part always
+// uses the same ID as its SVG counterpart and the right-hand hierarchy.
+export function orbit(host,slug,{reset,original,quiet}){
+ const life=new AbortController(),{signal}=life
+ let scene,camera,renderer,material,picker,direction,parts=[],size,animation
+ let selected=null,split=true,gap=1,yaw=home[0],pitch=home[1],zoom=1
+ let loading=false,enabled=false,disposed=false
+ const panel=document.createElement('div')
+ panel.className='orbit-panel'
+ panel.hidden=true
+ panel.innerHTML='<div class="orbit-head"><button type="button" class="kit-caption" aria-label="원래 도면으로 돌아가기"><i class="kit-icon" data-icon="arrow-left" aria-hidden="true"></i>도면</button><span class="kit-caption" role="status">입체 구조 예시</span><select class="kit-caption" aria-label="입체도 보는 방향"><option value="custom" disabled>방향 선택</option><option value="iso">기본 각도</option><option value="front">앞면</option><option value="back">뒷면</option><option value="left">왼쪽</option><option value="right">오른쪽</option><option value="top">윗면</option><option value="bottom">아랫면</option></select></div>'
+ const notice=panel.querySelector('span'),control=panel.querySelector('select')
+ host.append(panel)
+ const hint=msg=>{notice.textContent=msg}
+ const visible=()=>enabled&&!!renderer
+ function cancel(){cancelAnimationFrame(animation);animation=0}
+ function frame(){
+  if(!visible())return
+  const el=renderer.domElement,W=el.clientWidth,H=el.clientHeight
+  if(!W||!H)return
+  if(!size||size[0]!==W||size[1]!==H){
+   renderer.setSize(W,H,false);size=[W,H]
+  }
+  const az=yaw*rad,elv=pitch*rad
+  const c=Math.cos(az),s=Math.sin(az),a=Math.cos(elv),b=Math.sin(elv)
+  // The up vector stays defined even when looking straight down the Z axis.
+  const right=[-c,s,0],up=[-s*b,-c*b,a]
+  direction.set(s*a,c*a,b)
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity,z1=-Infinity
+  for(const mesh of parts){
+   const {key,delta,center,half}=mesh.userData
+   mesh.visible=!selected||key===selected||key.split('-')[0]===selected
+   if(!mesh.visible)continue
+   const d=mesh.position.copy(delta).multiplyScalar(gap)
+   const x=center.x+d.x,y=center.y+d.y,z=center.z+d.z
+   x0=Math.min(x0,x-half.x);x1=Math.max(x1,x+half.x)
+   y0=Math.min(y0,y-half.y);y1=Math.max(y1,y+half.y)
+   z0=Math.min(z0,z-half.z);z1=Math.max(z1,z+half.z)
+  }
+  if(!Number.isFinite(x0))return
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,cz=(z0+z1)/2
+  // Fit about the same physical pivot throughout a turn. Project the
+  // bounds of each piece, avoiding the empty corners of the whole box.
+  let w=.01,h=.01
+  for(const mesh of parts){
+   if(!mesh.visible)continue
+   const {center,half}=mesh.userData
+   const x=center.x+mesh.position.x-cx,y=center.y+mesh.position.y-cy,z=center.z+mesh.position.z-cz
+   const extent=([i,j,k])=>Math.abs(i*x+j*y+k*z)+Math.abs(i)*half.x+Math.abs(j)*half.y+Math.abs(k)*half.z
+   w=Math.max(w,extent(right));h=Math.max(h,extent(up))
+  }
+  const units=Math.max(w/W,h/H)*2.1/zoom
+  camera.left=-units*W/2;camera.right=-camera.left
+  camera.bottom=-units*H/2;camera.top=-camera.bottom
+  const distance=Math.max(1,Math.hypot(x1-x0,y1-y0,z1-z0))
+  camera.near=distance*.1;camera.far=distance*4
+  camera.up.set(...up)
+  camera.position.set(cx,cy,cz).addScaledVector(direction,distance*2)
+  camera.lookAt(cx,cy,cz)
+  camera.updateProjectionMatrix()
+  renderer.render(scene,camera)
+ }
+ const observer=new ResizeObserver(frame)
+ function tween(toYaw,toPitch,toGap,time){
+  cancel()
+  const start=performance.now(),y=yaw,p=pitch,g=gap
+  const delta=v=>wrap(v+180)-180
+  function step(now){
+   const t=quiet()?1:Math.min(1,(now-start)/time),k=ease(t)
+   yaw=wrap(y+delta(toYaw-y)*k);pitch=wrap(p+delta(toPitch-p)*k);gap=mix(g,toGap,k)
+   if(t===1){yaw=toYaw;pitch=toPitch;gap=toGap}
+   frame()
+   if(t<1)animation=requestAnimationFrame(step)
+  }
+  step(start)
+ }
+ function setView(key,open,moving){
+  selected=key||null;split=open;zoom=1
+  if(!visible()){gap=+open;return}
+  if(moving&&gap!==+open)tween(yaw,pitch,+open,540)
+  else{cancel();gap=+open;frame()}
+ }
+ function restore(){
+  cancel()
+  zoom=1;gap=+split
+  ;[yaw,pitch]=home
+  control.value='iso'
+  frame()
+ }
+ function drag(x,y){
+  if(!visible())return
+  cancel()
+  gap=+split
+  yaw=wrap(yaw+180*x/Math.max(1,host.clientWidth))
+  pitch=wrap(pitch+180*y/Math.max(1,renderer.domElement.clientHeight))
+  control.value='custom'
+  frame()
+ }
+ function stepAngle(x,y){
+  if(!visible())return
+  control.value='custom'
+  cancel();yaw=wrap(yaw+x);pitch=wrap(pitch+y);gap=+split;frame()
+ }
+ function hit(e){
+  if(!visible())return null
+  const r=renderer.domElement.getBoundingClientRect()
+  picker.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
+  return picker.intersectObjects(parts.filter(m=>m.visible),false)[0]?.object.userData.key
+ }
+ function close(){
+  cancel();enabled=false
+  panel.hidden=true
+  delete host.dataset.orbit
+  original()
+  reset()
+  host.focus({preventScroll:true})
+ }
+ panel.querySelector('button').onclick=close
+ control.onchange=()=>{
+  const target=sides[control.value]
+  if(target)tween(...target,+split,360)
+ }
+ function cleanup(){
+  observer.disconnect()
+  for(const part of parts)part.geometry.dispose()
+  parts=[]
+  material?.dispose()
+  if(renderer){
+   renderer.domElement.remove()
+   renderer.dispose()
+   renderer.forceContextLoss()
+   renderer=null;size=null
+  }
+ }
+ async function open(){
+  if(loading||visible())return
+  enabled=true;panel.hidden=false
+  if(renderer){
+   host.dataset.orbit='ready';reset();return
+  }
+  loading=true;control.disabled=true;hint('입체도 준비 중')
+  try{
+   const [rows]=await Promise.all([sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js')])
+   if(disposed||!enabled)return
+   const T=globalThis.THREE
+   renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})
+   renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1))
+   renderer.outputEncoding=T.sRGBEncoding
+   renderer.domElement.setAttribute('aria-hidden','true')
+   scene=new T.Scene()
+   camera=new T.OrthographicCamera(-1,1,1,-1,.1,100)
+   direction=new T.Vector3()
+   picker=new T.Raycaster()
+   material=new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,shininess:28,specular:0x060707})
+   for(const row of rows){
+    const mesh=partMesh(T,row,material)
+    parts.push(mesh);scene.add(mesh)
+   }
+   const lamp=(x,y,z,power)=>{
+    const l=new T.DirectionalLight(0xffffff,power)
+    l.position.set(x,y,z);camera.add(l)
+   }
+   scene.add(camera,new T.AmbientLight(0xffffff,.46))
+   lamp(-.6,1,1,.57);lamp(1,.4,-.5,.29);lamp(.2,-.7,.6,.16)
+   panel.append(renderer.domElement)
+   observer.observe(renderer.domElement)
+   control.disabled=false;hint('입체 구조 예시')
+   host.dataset.orbit='ready'
+   reset()
+  }catch(e){
+   if(disposed||!enabled)return
+   cleanup();enabled=false;original()
+   hint('입체도를 열 수 없습니다')
+   console.warn('입체도 표시 실패',e)
+  }finally{loading=false}
+ }
+ return {open,visible,setView,restore,hit,drag,stepAngle,
+  scale(n){zoom=n;frame()},
+  dispose(){disposed=true;cancel();life.abort();cleanup();panel.remove()}
+ }
+}

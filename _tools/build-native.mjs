@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url'
 import {createRequire} from 'node:module'
 import {join} from 'node:path'
 import {surfaces} from './native-surfaces.mjs'
+import {chipModels,enhanceChips} from './native-memory.mjs'
 import {enhance} from './native-equipment.mjs'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const cwd=fileURLToPath(new URL('../',import.meta.url)),assets=join(cwd,'assets/sage')
@@ -67,41 +68,48 @@ async function thumb(slug,markup){
  write('supply/thumbs/'+slug+'.webp',Buffer.from(encoded,'base64'))
 }
 try{
- let count=0,pieces=0
+ let count=0,pieces=0,total=0
  for(const [slug,[,,rows]] of Object.entries(products)){
    if(['battery-process','space-starship','battery-ncm-pouch','battery-lfp-pouch'].includes(slug)||wanted.size&&!wanted.has(slug))continue
    const model=baseModel(slug)
-   if(!reframe.has(slug)&&model.defs.length!==1648)continue
+   const chips=chipModels.has(slug),plain=model.defs.length===1648
+   if(!chips&&!reframe.has(slug)&&!plain)continue
    const equipment=stages.includes(slug)
    if(equipment)enhance(slug,model)
-   else if(!reframe.has(slug))surfaces(slug,model,rows)
+   else if(plain)surfaces(slug,model,rows)
+   // Previously published detailed models include clipped slivers. Keep their
+   // exact clipping bounds unless we replace their geometry.
+   const prior=chips&&!plain&&!reframe.has(slug)?model.shapes.slice():null
+   if(chips)enhanceChips(slug,model)
    const {defs,shapes,frames}=model
    const boxes=await page.evaluate(({defs,shapes})=>{
      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
-     svg.innerHTML='<defs>'+defs+'</defs>'+shapes.map(s=>'<g>'+s+'</g>').join('')
+     svg.innerHTML='<defs>'+defs+'</defs>'+shapes.map(s=>'<g>'+(s||'')+'</g>').join('')
      document.body.replaceChildren(svg)
-     return Array.from(svg.children).slice(1).map(g=>{
+     return Array.from(svg.children).slice(1).map((g,i)=>{
+       if(shapes[i]===null)return null
        const {x,y,width,height}=g.getBBox()
-       if(!(width>0&&height>0))throw Error('Empty projection')
+       if(!(width>0&&height>0))throw Error('Empty projection '+g.outerHTML.slice(0,140))
        return [Math.floor(x)-1,Math.floor(y)-1,Math.ceil(width)+3,Math.ceil(height)+3]
      })
-   },{defs,shapes})
+   },{defs,shapes:prior?shapes.map((s,i)=>s===prior[i]?null:s):shapes})
    if(boxes.length!==shapes.length)throw Error(slug+' fragment count')
-   if(reframe.has(slug)){
+   if(reframe.has(slug)&&!chips){
      for(const row of frames[1])row.splice(4,4,...boxes[row[1]])
      write('models/'+slug+'.json',JSON.stringify({gzip:gzipSync(JSON.stringify(model),{level:9}).toString('base64')}))
      console.log('Adjusted closed view',slug)
      continue
    }
-   for(const rows of frames)for(const row of rows)row.splice(4,4,...boxes[row[1]])
+   for(const rows of frames)for(const row of rows)if(boxes[row[1]])row.splice(4,4,...boxes[row[1]])
    const markup=picture(model)
    await thumb(slug,markup)
    if(equipment)write('models/'+slug+'.svg',markup)
    write('models/'+slug+'.json',JSON.stringify({gzip:gzipSync(JSON.stringify(model),{level:9}).toString('base64')}))
-   count++;pieces+=shapes.length
-   console.log(count,slug,shapes.length,markup.length)
+   if(plain)count++
+   total++;pieces+=shapes.length
+   console.log(total,slug,shapes.length,markup.length)
  }
  if(!wanted.size&&count!==125)throw Error('Source catalogue changed')
  if(!wanted.size||stages.some(slug=>wanted.has(slug)))await thumb('battery-process',processArt())
- console.log('Built',count,'models with',pieces,'pieces')
+ console.log('Built',total,'models with',pieces,'pieces')
 }finally{await browser.close()}

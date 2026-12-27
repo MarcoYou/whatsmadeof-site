@@ -2,6 +2,11 @@
 
 제품을 층과 부품, 소재로 나눠 보여 주는 구조도 사이트입니다.
 
+운영 화면을 수정할 때는 이 저장소의 최신 `main`에서 시작합니다.
+[Sage 부품 탐색과 배포](#sage-부품-탐색과-배포)에서 화면 경로를,
+[부품 도면 다시 만들기](#부품-도면-다시-만들기)에서 도면 생성 기준을 확인합니다.
+별도 원본 저장소의 `site/`에는 이전 탐색 시안도 들어 있습니다.
+
 ## 폴더와 공개 주소
 
 | 경로 | 용도 |
@@ -24,6 +29,10 @@ GitHub Pages에서 브랜치 루트를 Jekyll로 빌드합니다. 예를 들어
 
 ## 다음 내보내기
 
+먼저 최신 공개본을 별도 작업 폴더에 복사합니다. 아래 절차에서 만든 `organized/`와 비교한 뒤
+의도한 변경만 작업 폴더에 병합합니다. `organized/`로 공개본 전체를 교체하면
+내보내기에 없는 제품과 Sage 화면이 사라질 수 있습니다.
+
 콘텐츠는 원본에서 고쳐 내보냅니다. HTML이 최상위에 모여 있고
 `.nojekyll`이 들어 있는 공개용 내보내기 폴더를 준비합니다.
 저장소 루트에서 Python 3.9 이상으로 다음 명령을 실행합니다.
@@ -34,8 +43,10 @@ jekyll build --safe --source ../organized --destination ../preview
 diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 ```
 
-도구는 새 폴더에만 씁니다. 차이가 없는지 확인한 뒤 `organized/`의 내용을
-저장소에 반영합니다. 새 공통 화면이나 이전 주소는 도구의 `ROOT` 또는
+이 비교는 정리 전후의 내보내기 결과만 확인합니다. 병합 후 시작 화면, 기존 제품과
+리디렉션, `assets/sage/`의 `desk/`, `models/`, `supply/`, 산업 연결, 전경과 시세 자료가
+유지되는지 확인합니다. `.nojekyll`은 병합에서 제외합니다.
+새 공통 화면이나 이전 주소는 도구의 `ROOT` 또는
 `REDIRECTS`에 추가합니다. 일반 제품 파일은 첫 번째 하이픈 앞의 업종명으로
 분류하고 `fuel-cell`은 한 업종으로 묶습니다.
 
@@ -45,18 +56,25 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 
 - 처음에는 금속 질감의 [스타십 V3](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/starship)를 연다. HBM3E는 `explore.html#sage`, 기존 풍경은 `explore.html#scene`에서 연다.
 - 제품 목록은 `explore.html#sage/starship/catalog`다. 제품 구조 오른쪽에는 계층만 표시한다. 그림과 연관 품목, 오른쪽 목록이 같은 부품을 선택한다. 배터리 제조 공정은 단계 순서로 표시한다.
+- DGX 스파크에서 `explore.html#sage/ai-dgx-spark/L5-4`를 열고 **LPDDR5X 내부 보기**를 누르면 SOCAMM2의 적층 예시가 열린다. **DGX 스파크 메모리로**를 누르면 선택한 부품으로 돌아온다. 예시의 칩 수와 공급사는 예시 제품에만 해당한다. RDIMM, CoWoS, SSD의 메모리에도 내부 도면을 연결했다. 연결은 `assets/sage/desk/structures.js`에서 관리하고 `node _tools/check_structures.mjs .`로 확인한다.
+- 화면 폭이 979px 이하이면 아래로 스크롤할 때 하단 메뉴가 긴 막대로 접힌다. 위로 스크롤하거나 막대를 탭하면 다시 열린다. 키보드로는 막대에 초점을 두고 `Enter` 또는 `Space`를 누른다. 동작 줄이기 설정에서는 애니메이션을 생략한다.
+- 도면의 기본값은 **고정**이다. **회전**을 누르면 입체 구조 예시를 불러온다. 좌우와 상하로 끌어 돌리거나, 기본 각도와 여섯 방향 중 하나를 선택한다. 고정을 누르면 현재 각도를 유지하고, **← 도면**으로 원래 도면에 돌아간다. 브라우저는 조작 모드만 기억한다. 제조 공정 순서도에는 회전 기능이 없다.
+- 고정 상태에서 위아래로 쓸면 페이지를 스크롤한다. 회전 중에는 그림 바깥을 쓴다. 두 손가락이나 키보드의 `+`, `-`로 확대·축소하고 회전 모드에서 방향키로 15도씩 돌린다. 초기화 버튼 또는 `Home`, `0`으로 처음 크기와 각도를 복원한다.
+- `node _tools/build-solids.mjs`로 신뢰할 수 있는 원본 제품 도면에서 부품별 입체 형상을 생성한다. 특정 제품만 생성할 때는 제품 슬러그를 인수로 준다. `node _tools/check_solids.mjs`로 전 제품의 부품 키와 입체 형상을 확인한다. Node.js 24에서 검증했다. 입체 화면은 분해 위치와 형상의 일부를 보완한 설명용 모델이다. 실측 CAD나 실제 제조사 핀 배열을 나타내지 않는다. WebGL을 쓸 수 없는 환경에서는 원래 도면을 이용할 수 있다.
+- 산업 전경은 `explore.html#sage/starship/scenes/orbit/starship`에서 연다. `assets/explore.js`의 `views`와 `places`가 전경과 제품을 연결한다. 배터리 공장(`scenes/cells/coat`)처럼 사진이 없는 전경은 설명과 제품 목록을 보여 준다. `#scene`은 이전 풍경 화면이다.
 - 기존 제품 주소는 `assets/sage/desk/entry.js`로 연결한다. `ai-gpu.html#L0-0`은 `explore.html#sage/ai-gpu/L0-0`에서 열린다. 제품별 기존 도구가 필요한 경우에만 원래 주소에 `?original=1`을 붙인다.
 - 공급망은 `#sage/automotive-tesla-model-y/supply/root/cards`에서 확인한다. `root` 대신 부품 키를 지정할 수 있다. 보기는 `map`, `cards`, `table` 중 하나를 쓰고 `?firm=기업ID`로 범위를 좁힌다. 지구본의 선은 예시다. 기업과 부품의 관계는 개별 근거 유형과 원문을 확인한다.
 - 제품의 원본 투영과 레이어는 `assets/sage/desk/drawing.js`가 렌더링한다. 이 폴더의 스타일과 서체는 Sage, Geist, IBM Plex Sans KR, 아이콘은 Phosphor를 사용한다. 사용권은 상위 폴더와 `type/`에 있다.
+- 2026-12-27에 대조한 `assets/sage/desk/soft-sage.css`와 `icons-sage.css`는 Marco 디자인 키트 1.1.0의 파일과 일치한다. 두 파일의 SHA-256 앞 16자리를 키트의 `kit/releases.json`과 비교해 버전을 확인한다. 새 모션 예제를 적용하기 전에 프로젝트에 필요한 스타일과 동작이 있는지 확인한다.
 - `assets/sage/desk/brands/index.json`은 기업 ID를 로컬 PNG 파일에 연결한다. 식별용 로고의 권리는 각 권리자에게 있으며 출처는 `credits.json`에 기록한다. 확인하지 못한 로고에는 회사명 첫 글자를 표시한다.
 - `brands/kinds.json`은 파일별 여백과 크기 설정이다. 색면은 `full`, 가로형은 `word`, 가장자리에 닿는 심벌은 `edge`, 자체 여백이 있는 심벌은 배경에 따라 `white` 또는 `mark`, 작은 원본은 `low`로 분류한다. 테마별 음각은 로고 위에 겹치는 CSS로 처리한다.
-- 다음 내보내기 때 최신 공통 자산과 시작 화면을 유지하고, 정리한 폴더에 `python3 _tools/sage.py ../organized`를 실행한다. 이 명령은 같은 폴더에 다시 실행해도 삽입을 중복하지 않는다. `python3 _tools/check_pages.py ../organized`로 공개 파일과 링크를 확인한다. 이전판에만 있는 제품과 도면을 지우지 않도록 차이를 확인한 다음 배포한다.
+- 병합한 폴더가 `../merged`라면 `python3 _tools/sage.py ../merged`를 실행한다. 이 명령은 기존 공급망 자료와 `assets/sage/desk/entry.js`를 사용한다. 같은 폴더에 다시 실행해도 삽입을 중복하지 않는다. `python3 _tools/check_pages.py ../merged`로 공개 파일과 링크를 확인한 뒤 배포할 변경을 검토한다.
 
 ## 부품 도면 다시 만들기
 
 도면은 구조와 재료를 설명하는 개념도다. 체결부, 배선과 표면 무늬는 형태를 알아보기 위한 예시다. 실제 치수나 개별 제조사의 조립 사양은 각 제품의 출처를 확인한다.
 
-Node.js, Playwright와 Chromium이 있는 저장소 루트에서 다음 순서로 실행한다. 전체 빌드는 파우치 셀 2종, 장비 4종과 나머지 121종을 그리고, 배터리 공정의 다섯 단계를 한 장의 미리보기로 만든다. HBM, HBM4, CoWoS, 대형 변압기는 원래 도형을 유지하고 조립 상태의 외곽만 다시 계산한다.
+Node.js, Playwright와 Chromium이 있는 저장소 루트에서 다음 순서로 실행한다. 전체 빌드는 파우치 셀 2종과 기본 도면 125종, 기존 정밀 도면 10종을 다시 그린다. 기본 도면 중 장비 4종에는 공정별 형상을 적용한다. 반도체 관련 12종은 기본 도면 2종과 정밀 도면 10종에 해당한다. 배터리 공정은 다섯 단계를 한 장의 미리보기로 만든다. 대형 변압기는 조립 상태의 외곽만 다시 계산한다.
 
 ```sh
 node _tools/cell-models.mjs
@@ -67,6 +85,10 @@ python3 _tools/check_pages.py
 `build-native.mjs`는 기존 세부 묘사를 중복하지 않도록 기준 커밋 `07415f8b658ce5c904441aaa0c6eb9ea7eddd72d`의 원본을 읽는다. 해당 커밋이 없는 얕은 복제본에서는 그 버전의 `assets/sage/models` 폴더를 첫 인자로 넘긴다. 일부 품목은 그 뒤에 이름을 나열해서 다시 만들 수 있다. 새 형상이나 계층을 추가할 때는 기준 모델과 제품 목록을 함께 검토한다. 기준 모델에 해당하는 125종의 원본 팔레트 수가 달라지면 전체 생성을 중단한다.
 
 `native-surfaces.mjs`는 기존 도형의 꼭짓점을 기준으로 면을 투영한다. `native-equipment.mjs`는 배터리 공정의 코터, 적층기, 활성화 장비와 팩 도면을 그린다. 각 부품은 조립도, 분해도와 단독 확대에서 같은 식별자를 사용한다.
+
+`native-memory.mjs`와 `native-socamm.mjs`는 반도체 제품의 패키지, 다이, 기판과 접합부를 그린다. DGX 스파크의 LPDDR5X 8개와 SOCAMM2의 적층 예시는 각각 원본의 배치를 따른다. 각인은 부품을 식별하기 위한 설명용 표기다. HBM3E와 HBM4의 봉지재는 조립할 때 최상단 다이 위로 드러나는 안쪽 벽만 그린다.
+
+DGX와 SOCAMM2만 다시 만들려면 기준 커밋이 있는 저장소에서 `node _tools/build-native.mjs '' ai-dgx-spark semiconductor-socamm`을 실행한다. 생성한 JSON과 WebP를 함께 반영하고 `assets/sage/catalogue.js`의 도면 캐시 버전을 함께 관리한다. `node _tools/check_memory_art.mjs .`는 두 프레임의 도형 참조, 썸네일, 칩 수와 가림 처리를 검사한다. 같은 검사가 `check_pages.py`에도 포함된다.
 
 ## 산업 연결 지도
 

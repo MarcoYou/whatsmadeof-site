@@ -2,6 +2,12 @@
 // The catalogue uses the very same layered projections and keys as the full diagrams.
 const sageCatalogue=(()=>{
   const base='assets/sage/', ns='http://www.w3.org/2000/svg'
+  const memoryArt=new Set([
+    'ai-dgx-spark','semiconductor-socamm','semiconductor-ddr5-rdimm','ai-enterprise-ssd',
+    'semiconductor-nvme-ssd','semiconductor-cowos','semiconductor-hbm','semiconductor-hbm4',
+    'semiconductor-npu-card','ai-nand','ai-socket','ai-pcb'
+  ])
+  const artVersion=slug=>memoryArt.has(slug)?'chips1':'native1'
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
   const group=id=>id.split('-')[0]
   const includes=(id,key)=>key===id||group(key)===id
@@ -59,7 +65,7 @@ const sageCatalogue=(()=>{
     const stages=slug===process, starship=slug==="space-starship"
     const [data,art]=await Promise.all([
       page(slug,signal),
-      stages||starship?null:loadJson(base+'models/'+slug+'.json?v=native1',signal)
+      stages||starship?null:loadJson(base+'models/'+slug+'.json?v='+artVersion(slug),signal)
     ])
     const {page:info,companies}=data
     const {nodes,title,sector}=info
@@ -216,5 +222,6 @@ const sageCatalogue=(()=>{
     }
     return {select,zoom,reset,separate}
   }
-  return {load,key,page}
+  const solid=(slug,signal)=>loadJson(base+'solids/'+slug+'.json?v=orbit1',signal)
+  return {load,key,page,artVersion,solid}
 })()

@@ -1,9 +1,9 @@
 
 import {watchCloses} from './market.js'
-import shell from "./shell.js?v=native1"
+import shell from "./shell.js?v=orbit1"
 import index from "../supply/index.js"
-import {rocketProjection} from "./drawing.js?v=native1"
-import {mount} from "./mount.js?v=native1"
+import {rocketProjection} from "./drawing.js?v=orbit1"
+import {mount} from "./mount.js?v=orbit1"
 const aliases={starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 const memory={die:'L4',base:'L3',tsv:'L3-1',bump:'L3-0'}
 const artRoot=new URL('.',import.meta.url)
@@ -23,6 +23,9 @@ function parse(){
  const raw=location.hash.slice(1)||'sage/starship'
  if(!/^sage(?:[/?]|$)/.test(raw))return null
  const [path,query='']=raw.split('?')
+ const params=new URLSearchParams(query)
+ const via=params.get('via')
+ params.delete('via')
  const [,id,...segments]=path.split('/')
  let slug=(Object.hasOwn(aliases,id)?aliases[id]:id)||'semiconductor-hbm'
  let route=segments.join('/')
@@ -32,8 +35,8 @@ function parse(){
  }
  if(!Object.hasOwn(index.products,slug))return {slug:'space-starship',route:'catalog'}
  if(!route||route==='root'||route==='all'||/^L\d+(-\d+)?$/.test(route))route='products/'+(route&&route!=='root'?route:'all')
- else if(query)route+='?'+query
- return {slug,route}
+ else if(params.size)route+='?'+params
+ return {slug,route,via}
 }
 function href(slug,route='products/all'){
  const path=route==='products/all'?'':route.replace(/^products\//,'')
@@ -79,6 +82,7 @@ async function openRoute(back=true){
  trackVisit()
  const ticket=++id
  const {slug,route}=next
+ const switched=!!mounted&&mounted.slug!==slug
  loading?.abort()
  loading=new AbortController()
  const {signal}=loading
@@ -96,7 +100,7 @@ async function openRoute(back=true){
   }
   if(ticket!==id)return
   showVisits()
-  mounted.render(route,back)
+  mounted.render(route,back,next.via,switched)
   if(route==='home')checkCloses()
   document.documentElement.dataset.ready='yes'
  }catch(error){
@@ -115,7 +119,7 @@ export async function start(context){
   readJSON('brands/kinds.json').catch(()=>({})),readJSON('company-names.ko.json').catch(()=>({})),
   readJSON('company-markets.json').catch(()=>null),readJSON('movers.json?v=close1').catch(()=>null),
   request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
-  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=close1':n+'.css'))
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=orbit1':n+'.css'))
  ])
  assets={...context,geo,brands,kinds,names,markets,movers,trade}
  checkCloses=watchCloses(assets,data=>mounted?.updateMovers(data))

@@ -1,5 +1,6 @@
+import {orbit} from './orbit.js'
 import {assemblyPlan,ease,mix,pose} from './assembly.js'
-import {viewport} from './viewport.js?v=native1'
+import {viewport} from './viewport.js?v=orbit1'
 import {motionLayers} from './motion-layers.js?v=layers1'
 export function outlines(shapes){
   return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))
@@ -85,7 +86,16 @@ export function outlines(shapes){
       draw(box)
       return true
     }
+    const solid=orbit(host,slug,{
+      reset:()=>camera.reset(),quiet,
+      original:()=>{
+        const fixed=host.closest('.stage').querySelector('[name=drag-mode][value=fixed]')
+        fixed.checked=true
+        fixed.dispatchEvent(new Event('change',{bubbles:true}))
+      }
+    })
     const camera=viewport(host,{
+      orbit:solid,
       paint:draw,interrupt:finish,precise:true,
       tap:(part,point,shape)=>part===active?camera.zoom(1.2,point):pick(part,{point,shape,matrix:svg.getScreenCTM()})
     })
@@ -261,6 +271,8 @@ export function outlines(shapes){
       })
     }
     function display(k,split,explicit=false,animate=true,tap){
+      solid.setView(k,split,explicit)
+      if(solid.visible()){animate=false;explicit=false;tap=null}
       if(transition&&!transition.assembly)finish()
       if(k||active){
         focus(k,tap,animate,split)
@@ -293,12 +305,13 @@ export function outlines(shapes){
     function dispose(){
       life.abort()
       stop()
+      solid.dispose()
       camera.dispose()
       sampleCache.forEach(url=>URL.revokeObjectURL(url))
       sampleCache.clear()
       projections.length=0
     }
-    return {sample,zoom:camera.zoom,reset:camera.reset,dispose,select:(k,tap,animate)=>display(k,true,false,animate,tap),separate:(split,explicit,animate)=>display(null,split,explicit,animate)}
+    return {sample,zoom:camera.zoom,reset:camera.reset,enableOrbit:solid.open,dispose,select:(k,tap,animate)=>display(k,true,false,animate,tap),separate:(split,explicit,animate)=>display(null,split,explicit,animate)}
   }
 
 // Preserve the original depth order and WebP artwork of the two rocket views.
