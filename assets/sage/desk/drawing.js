@@ -1,5 +1,5 @@
-import {orbit} from './orbit.js'
-import {assemblyPlan,ease,mix,pose} from './assembly.js'
+import {orbit} from './orbit.js?v=sedan1'
+import {assemblyPlan,ease,mix,pose} from './assembly.js?v=sedan1'
 import {viewport} from './viewport.js?v=orbit1'
 import {motionLayers} from './motion-layers.js?v=layers1'
 export function outlines(shapes){
@@ -13,7 +13,7 @@ export function outlines(shapes){
     svg.setAttribute('aria-hidden','true')
     host.append(svg)
     const primary=k=>k.split('-')[0]
-    const part=(rows,k)=>k?rows.filter(([id])=>id===k||primary(id)===k):rows
+    const part=(rows,k)=>k&&data.solo?.[k]&&rows===frames[0]?[data.solo[k]]:k?rows.filter(([id])=>id===k||primary(id)===k):rows
     const geometry=outlines(shapes)
     const pouch=slug==='battery-ncm-pouch'||slug==='battery-lfp-pouch'
     const arrange=(rows,view)=>rows.map(([k,i,x,y])=>{

@@ -1,5 +1,5 @@
 
-import {draw,processDiagram} from './drawing.js?v=orbit1'
+import {draw,processDiagram} from './drawing.js?v=sedan1'
 import {supplyPage} from './supply.js?v=names1'
 import {marketView} from './market-view.js'
 import {companyDirectory} from './company-names.js'
@@ -7,13 +7,14 @@ import {homePanels} from './home.js?v=native1'
 import {favorites} from './favorites.js'
 import {structureFor,originFor} from './structures.js'
 import {mobileNav} from './mobile-nav.js'
+import {modelPicker} from './model-picker.js'
 import tesla from './tesla.js'
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
 const ic=k=>`<i class="kit-icon" data-icon="${k}" aria-hidden="true"></i>`
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 
 const norm=s=>String(s).toLowerCase().replace(/[\s·.()_-]/g,'').replaceAll('스타쉽','스타십')
-const highlight={'automotive-tesla-model-y':'Tesla','space-starship':'SpaceX','semiconductor-hbm':'SK hynix','ai-dgx-spark':'NVIDIA','semiconductor-cowos':'NVIDIA','semiconductor-npu-card':'FuriosaAI'}
+const highlight={'automotive-tesla-model-s':'Tesla','automotive-tesla-model-y':'Tesla','space-starship':'SpaceX','semiconductor-hbm':'SK hynix','ai-dgx-spark':'NVIDIA','semiconductor-cowos':'NVIDIA','semiconductor-npu-card':'FuriosaAI'}
 const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L2':'구동 장치','L7-0':'시트','L4-0':'라디에이터','L7-3':'스티어링 휠'}
 const thumb=s=>'assets/sage/supply/thumbs/'+s+'.webp?v='+sageCatalogue.artVersion(s)
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
@@ -38,7 +39,8 @@ const materialName=x=>materialLabels[x.name]||x.name.replace(/ ?\(.+\)$/,'')
 const recipes=k=>unique(family(k).flatMap(t=>nodes[t].materials.map(materialName)))
 const name=k=>nodes[k].name
 
-const stage=data.stages,isTesla=slug==='automotive-tesla-model-y',label=stage?'공정':'부품'
+const modelS=slug==='automotive-tesla-model-s',modelY=slug==='automotive-tesla-model-y'
+const stage=data.stages,isTesla=modelS||modelY,label=stage?'공정':'부품'
 const desk=q('.desk'),workspace=q('#explorer'),panel=q('#page'),menus=qa('nav a')
 const dialog=q('dialog'),inside=q('#inside'),treeView=q('#tree'),host=q('#model')
 const life=new AbortController(),signal=life.signal
@@ -96,10 +98,12 @@ const logo=id=>{
  const kind=kinds[path]||'full'
  return `<span class="badge" data-mark="${esc(kind)}" aria-hidden="true"><img src="assets/sage/desk/brands/${path}" alt="" loading="lazy" decoding="async"></span>`
 }
-const sub=isTesla?'2025년형 · 상하이 생산 · 사륜구동':slug==='space-starship'?'스타십 V3 · 부스터와 우주선':highlight[slug]?sector:''
+const sub=modelS?'2024년형 · 듀얼 모터 · 사륜구동':modelY?'2025년형 · 상하이 생산 · 사륜구동':slug==='space-starship'?'스타십 V3 · 부스터와 우주선':highlight[slug]?sector:''
+const modelTitle=isTesla?`<button type="button" class="choose-model" aria-label="차종 선택 · ${esc(title)}" aria-expanded="false" aria-controls="model-choices">${esc(title)}${ic('chevron-down')}</button>`:esc(title)
 const id=q('.identity')
 id.classList.toggle('long-title',title.length>17)
-id.innerHTML=`<button class="choose-product" data-go="catalog" aria-label="제품 바꾸기 · ${esc(title)}"><span class="${highlight[slug]?'kit-display':'kit-label'}">${esc(highlight[slug]||sector)}</span>${ic('chevron-down')}</button><div class="origin"><div class="marked-name"><h1 class="kit-heading">${esc(title)}</h1>${star(slug,'root',title)}</div>${sub?`<p class="kit-caption">${esc(sub)}</p>`:''}</div>`
+id.innerHTML=`<button class="choose-product" data-go="catalog" aria-label="제품 바꾸기 · ${esc(title)}"><span class="${highlight[slug]?'kit-display':'kit-label'}">${esc(highlight[slug]||sector)}</span>${ic('chevron-down')}</button><div class="origin"><div class="marked-name"><h1 class="kit-heading">${modelTitle}</h1>${star(slug,'root',title)}</div>${sub?`<p class="kit-caption">${esc(sub)}</p>`:''}</div>`
+if(isTesla)modelPicker(id,slug,products,href,signal)
 q('.facts').innerHTML=data.facts.map(([icon,t,value,u],i)=>`<button class="metric" data-action="fact${i}"><span class="metric-h kit-label">${ic(icon)}${esc(t)}</span><span class="kit-value">${esc(value)}<span class="unit kit-caption">${esc(u)}</span></span></button>`).join('')
 q('.tray h2').innerHTML=ic('layers')+(stage?'제조 순서':'구성 부품')+`<span class="kit-caption">${groups.length}</span>`
 q('#all').hidden=stage
@@ -236,8 +240,8 @@ function refreshInfo(k){
  q('#part').textContent=name(k)
  q('.reading .favorite')?.remove()
  q('#part').insertAdjacentHTML('afterend',star(slug,k,name(k)))
- q('#spec').textContent=(isTesla&&tesla[k]?.role)||nodes[k].spec||page.model||title
- q('#location').textContent=(isTesla&&tesla[k]?.location)||(stage?(groups.indexOf(k)+1)+'번째 공정':parent(k)===k?title:name(parent(k)))
+ q('#spec').textContent=(modelY&&tesla[k]?.role)||nodes[k].spec||page.model||title
+ q('#location').textContent=(modelY&&tesla[k]?.location)||(stage?(groups.indexOf(k)+1)+'번째 공정':parent(k)===k?title:name(parent(k)))
  q('#mats').textContent=ms.slice(0,3).join(' · ')+(ms.length>3?' 외 '+(ms.length-3)+'종':'')||'자료 없음'
  q('#companies').textContent=ids.length?ids.length+'곳':'미확인'
  const rank=['보도','사양 자료','정비 자료','타 연식 보도','공시 제품군','제조 예시','설계 예시','소재 예시']
@@ -434,7 +438,7 @@ function render(route,back,via,switched){
   panel.replaceChildren()
   focused=stable(arg);current=focused?arg:groups[0]
   if(!focused||deeper())origin=null
-  expanded=focused||!movable||!history.state?.assembled
+  expanded=focused||!movable||!(history.state?.assembled??modelS)
   folders=new Set([parent(current)])
   const tap=pendingTap
   pendingTap=null
@@ -526,7 +530,7 @@ function act(a){
  if(a==='fact0'||a==='fact1'){
   const [,metric,v,unit,caption]=data.facts[Number(a.at(-1))]
   if(stage&&a==='fact1')return show(metric,note(caption)+productList(links('root')))
-  return show(metric,`<p class="kit-value">${esc(v)}<span class="kit-caption">${esc(unit)}</span></p><p>${esc(caption)}</p>`+note(page.model||title)+(isTesla?(a==='fact0'?['L0-1']:['L1','L2']):groups).map(partRow).join(''))
+  return show(metric,`<p class="kit-value">${esc(v)}<span class="kit-caption">${esc(unit)}</span></p><p>${esc(caption)}</p>`+note(page.model||title)+(isTesla?(a==='fact0'?[modelS?'L3-5':'L0-1']:['L1','L2']):groups).map(partRow).join(''))
  }
  if(a==='help'){
   const refs=(page.refs||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')

@@ -17,7 +17,7 @@ export function orbit(host,slug,{reset,original,quiet}){
  const panel=document.createElement('div')
  panel.className='orbit-panel'
  panel.hidden=true
- panel.innerHTML='<div class="orbit-head"><button type="button" class="kit-caption" aria-label="원래 도면으로 돌아가기"><i class="kit-icon" data-icon="arrow-left" aria-hidden="true"></i>도면</button><span class="kit-caption" role="status">입체 구조 예시</span><select class="kit-caption" aria-label="입체도 보는 방향"><option value="custom" disabled>방향 선택</option><option value="iso">기본 각도</option><option value="front">앞면</option><option value="back">뒷면</option><option value="left">왼쪽</option><option value="right">오른쪽</option><option value="top">윗면</option><option value="bottom">아랫면</option></select></div>'
+ panel.innerHTML='<div class="orbit-head"><button type="button" class="kit-caption" aria-label="원래 도면으로 돌아가기"><i class="kit-icon" data-icon="arrow-left" aria-hidden="true"></i>도면</button><span class="kit-caption" role="status">입체 구조 예시</span><select class="kit-caption" aria-label="입체도 보는 방향"><option value="custom" disabled>자유</option><option value="iso">기본</option><option value="front">앞</option><option value="back">뒤</option><option value="left">왼쪽</option><option value="right">오른쪽</option><option value="top">위</option><option value="bottom">아래</option></select></div>'
  const notice=panel.querySelector('span'),control=panel.querySelector('select')
  host.append(panel)
  const hint=msg=>{notice.textContent=msg}
@@ -113,8 +113,22 @@ export function orbit(host,slug,{reset,original,quiet}){
  function hit(e){
   if(!visible())return null
   const r=renderer.domElement.getBoundingClientRect()
-  picker.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
-  return picker.intersectObjects(parts.filter(m=>m.visible),false)[0]?.object.userData.key
+  const targets=parts.filter(m=>m.visible)
+  const x=e.clientX-r.left,y=e.clientY-r.top
+  function sample(u,v){
+   picker.setFromCamera({x:2*u/r.width-1,y:1-2*v/r.height},camera)
+   return picker.intersectObjects(targets,false)[0]?.object.userData.key
+  }
+  const key=sample(x,y)
+  if(key||e.pointerType!=='touch')return key
+  // Touch coordinates may be rounded to a CSS pixel. On a thin cable
+  // that point can fall just outside the visibly painted pixel.
+  const cx=(Math.floor(x*size[0]/r.width)+.5)*r.width/size[0]
+  const cy=(Math.floor(y*size[1]/r.height)+.5)*r.height/size[1]
+  for(const [dx,dy] of [[0,0],[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1]]){
+   const neighbor=sample(cx+dx,cy+dy)
+   if(neighbor)return neighbor
+  }
  }
  function close(){
   cancel();enabled=false

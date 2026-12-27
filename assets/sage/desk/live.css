@@ -566,3 +566,33 @@
 @media(max-width:720px) and (max-height:629px) and (orientation:portrait){
  .desk[data-screen=products]{padding-top:var(--space-2);row-gap:var(--space-2)}
 }
+
+/* A compact vehicle selector beside the model name, inside the identity area. */
+.desk .identity .marked-name:has(.choose-model){position:relative}
+.desk .choose-model{
+ display:flex;align-items:center;gap:var(--space-1);min-height:var(--touch-target);
+ font:inherit;letter-spacing:inherit;white-space:nowrap
+}
+.desk .choose-model .kit-icon{color:var(--ink-2);width:var(--space-4);height:var(--space-4)}
+.desk .choose-model:is(:hover,[aria-expanded=true]) .kit-icon{color:var(--live-ink)}
+.desk .choose-model[aria-expanded=true] .kit-icon{transform:rotate(180deg)}
+.desk .model-options{
+ position:absolute;left:0;top:calc(100% + var(--space-1));z-index:4;width:max-content;
+ padding:var(--space-2);border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--pick-lift)
+}
+.desk .model-options a{
+ display:flex;align-items:center;min-height:var(--touch-target);padding:var(--space-1) var(--space-3);
+ border-radius:var(--radius-media);gap:var(--space-3);color:var(--ink);white-space:nowrap
+}
+.desk .model-options img{width:calc(1.4 * var(--touch-target));height:var(--touch-target);object-fit:contain}
+.desk .model-options .kit-icon{width:var(--space-4);height:var(--space-4);visibility:hidden}
+.desk .model-options a[aria-current] .kit-icon{visibility:visible;color:var(--live-ink)}
+.desk .model-options a[aria-current]{background:var(--well);box-shadow:var(--press-sm)}
+.desk .model-options a:is(:hover,:focus-visible){color:var(--live-ink);background:var(--pick-look)}
+@media(max-width:720px){
+ .desk .model-options{left:auto;right:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .desk .choose-model .kit-icon{transition:transform .16s ease-out}
+}
+.desk .identity .marked-name:has(.choose-model[aria-expanded=true]) + .kit-caption{visibility:hidden}

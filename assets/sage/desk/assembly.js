@@ -23,14 +23,15 @@ const car=[
 ]
 export function assemblyPlan(frames,slug,bounds){
   const [spread,solid]=frames
-  const vehicle=slug===tesla,rocket=slug==='space-starship'
+  const sedan=slug==='automotive-tesla-model-s'
+  const vehicle=slug===tesla||sedan,rocket=slug==='space-starship'
   const groups=[],keys=[...new Set(spread.map(r=>parent(r[0])))]
   const seats=vehicle?[.44,.64,.79,.96]:[.96]
   const stages=seats.map((at,i)=>({at,rows:vehicle?solid.filter(([key])=>car[+parent(key).slice(1)][2]<=i):solid}))
   for(const row of spread){
     const [key,,x,y]=row
     const id=parent(key)
-    const lid=vehicle&&id==='L0'&&Number(key.split('-')[1])>=3
+    const lid=vehicle&&!sedan&&id==='L0'&&Number(key.split('-')[1])>=3
     const tag=rocket?key:lid?'lid':id
     const last=groups.at(-1)
     if(!last||last.tag!==tag||last.x!==x||last.y!==y)groups.push({tag,id,x,y,rows:[]})
@@ -61,7 +62,7 @@ export function assemblyPlan(frames,slug,bounds){
     if(vehicle){
       const spec=car[n]
       start=spec[0];end=spec[1];stage=spec[2]
-      scale=spec[3]??1;homeX=spec[4]??homeX;homeY=spec[5]??homeY
+      if(!sedan){scale=spec[3]??1;homeX=spec[4]??homeX;homeY=spec[5]??homeY}
       if(tag==='lid'){start=.19;end=.43;homeY+=66}
     }
     Object.assign(g,{cx,cy,w,h,homeX,homeY,scale,stage,start,end})

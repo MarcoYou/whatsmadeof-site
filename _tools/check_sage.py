@@ -31,6 +31,14 @@ for slug, path in drawings.items():
         assert drawn and drawn <= keys and (index or drawn == keys), (slug, drawn ^ keys)
         for key, i, *coords in frame:
             assert 0 <= i < len(model['shapes']) and len(coords) == 6 and all(map(math.isfinite, coords)), (slug, key)
+    if slug == 'automotive-tesla-model-s':
+        # Closed panels can conceal other parts. Every leaf must still
+        # provide a complete standalone diagram for direct navigation.
+        assert set(model['solo']) == keys
+        for key, row in model['solo'].items():
+            name, i, *coords = row
+            assert name == key and 0 <= i < len(model['shapes']) and model['shapes'][i]
+            assert len(coords) == 6 and all(map(math.isfinite, coords)) and min(coords[-2:]) > 0
     for fragment in [model['defs'], *model['shapes']]:
         assert not re.search(r'<(?:script|foreignObject|image|a)\b|\son[a-z]+=|href="(?!#)|url\((?!#)', fragment, re.I), slug
     parts += len(keys)

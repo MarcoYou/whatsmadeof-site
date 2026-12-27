@@ -11,16 +11,24 @@ const out=resolve(root,'assets/sage/solids')
 mkdirSync(out,{recursive:true})
 const wanted=process.argv.slice(2)
 const engines={detail:load('assets/diagram.js'),standard:load('assets/ai.js')}
-const counts={detail:0,standard:0,legacy:0}
+const counts={sedan:0,detail:0,standard:0,legacy:0}
 let n=0,num=0,bytes=0
 for(const path of readdirSync(join(root,'products'),{recursive:true})){
  if(!path.endsWith('.html'))continue
  const slug=path.split('/').pop().slice(0,-5)
  if(slug==='battery-process'||(wanted.length&&!wanted.includes(slug)))continue
  const html=load('products/'+path)
- const kind=html.includes('assets/diagram.js')?'detail':html.includes('assets/ai.js')?'standard':'legacy'
- const mod=await import('./solid-'+kind+'.mjs')
- const data=mod[kind](slug,html,engines[kind])
+ const kind=slug==='automotive-tesla-model-s'?'sedan':html.includes('assets/diagram.js')?'detail':html.includes('assets/ai.js')?'standard':'legacy'
+ let data
+ if(kind==='sedan'){
+  const {modelS}=await import('./model-s-geometry.mjs')
+  const {detail}=await import('./solid-detail.mjs')
+  const base=detail('automotive-tesla-model-y',load('products/automotive/automotive-tesla-model-y.html'),engines.detail)
+  data=modelS(JSON.parse(JSON.stringify(base,(_,v)=>typeof v==='number'?Math.round(v*1000)/1000:v)))
+ }else{
+  const mod=await import('./solid-'+kind+'.mjs')
+  data=mod[kind](slug,html,engines[kind])
+ }
  // Some Sage sheets have extra clearance for tall stacks.
  if(kind==='standard'){
   const src=JSON.parse(load('assets/sage/models/'+slug+'.json'))

@@ -70,7 +70,7 @@ async function thumb(slug,markup){
 try{
  let count=0,pieces=0,total=0
  for(const [slug,[,,rows]] of Object.entries(products)){
-   if(['battery-process','space-starship','battery-ncm-pouch','battery-lfp-pouch'].includes(slug)||wanted.size&&!wanted.has(slug))continue
+   if(['automotive-tesla-model-s','battery-process','space-starship','battery-ncm-pouch','battery-lfp-pouch'].includes(slug)||wanted.size&&!wanted.has(slug))continue
    const model=baseModel(slug)
    const chips=chipModels.has(slug),plain=model.defs.length===1648
    if(!chips&&!reframe.has(slug)&&!plain)continue

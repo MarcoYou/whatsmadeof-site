@@ -14,10 +14,11 @@ const sageCatalogue=(()=>{
   const unique=arr=>[...new Set(arr)]
   const clamp=(v,a,b)=>Math.min(Math.max(v,a),b)
   const shortened=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s
-  const aliases={'tesla':'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','modely':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark','hbm4':'semiconductor-hbm4','space-starship':'starship'}
+  const aliases={models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s','tesla':'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','modely':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark','hbm4':'semiconductor-hbm4','space-starship':'starship'}
   const key=k=>Object.hasOwn(aliases,k)?aliases[k]:k
   const process='battery-process'
   const headlines={
+    'automotive-tesla-model-s':['Tesla','S','테슬라 모델 S'],
     'automotive-tesla-model-y':['Tesla','Y','테슬라 모델 Y'],
     'ai-dgx-spark':['DGX','Spark','엔비디아 GB10'],
     'semiconductor-hbm4':['HBM4','12단','고대역폭 메모리'],
@@ -28,6 +29,10 @@ const sageCatalogue=(()=>{
     'battery-lfp-ess':['LFP','ESS','컨테이너형 저장장치']
   }
   const spec={
+    'automotive-tesla-model-s':[
+      ['layers','구동 바퀴','4','개','앞뒤 차축에 모터가 연결된 사륜구동입니다.'],
+      ['bolt','구동 모터','2','개','2024년형 모델 S 듀얼 모터 사륜구동을 기준으로 합니다. 플래드의 모터 구성은 다릅니다.']
+    ],
     'space-starship':[['layers','전체 높이',124,'m','부스터와 우주선을 발사 상태로 쌓은 높이입니다.'],['bolt','랩터 3 엔진',39,'기','부스터 33기와 우주선 6기의 합계입니다.']],
     'automotive-tesla-model-y':[
       ['layers','배터리 셀','4,416','개','모델 Y 프리미엄 롱레인지 사륜구동 도면 기준입니다. 생산 공장과 트림에 따라 팩 구성이 달라집니다.'],
