@@ -1,9 +1,9 @@
 
-import {draw,processDiagram} from './drawing.js?v=fit1'
-import {supplyPage} from './supply.js?v=names1'
-import {marketView} from './market-view.js'
+import {draw,processDiagram} from './drawing.js?v=input1'
+import {supplyPage} from './supply.js?v=input1'
+import {marketView} from './market-view.js?v=input1'
 import {companyDirectory} from './company-names.js'
-import {homePanels} from './home.js?v=native1'
+import {homePanels} from './home.js?v=input1'
 import {favorites} from './favorites.js'
 import {structureFor,originFor} from './structures.js'
 import {mobileNav} from './mobile-nav.js?v=genie1'
@@ -178,6 +178,7 @@ function relatedItems(keys){
 }
 relatedItems(related)
 let current=groups[0],focused=false,expanded=true,screen='',folders=new Set([current]),opener=null
+let assembled=modelS
 const path=q('#path'),full=q('[data-action=overview]'),split=q('#sgSplit')
 function withOrigin(route){
  if(!origin)return route
@@ -288,7 +289,19 @@ function show(t,content){
  inside.innerHTML=content;attachLinks(inside);inside.scrollTop=0
  if(!dialog.open){opener=document.activeElement;dialog.showModal()}
 }
-dialog.onclose=()=>{if(opener?.isConnected&&opener.getClientRects().length)opener.focus({preventScroll:true});opener=null}
+// A route change must not pull focus back to the button behind the dialog.
+dialog.onclose=()=>{
+ if(dialog.open)return
+ if(opener?.isConnected&&opener.getClientRects().length)opener.focus({preventScroll:true})
+ opener=null
+}
+function outside(e){
+ const b=dialog.getBoundingClientRect()
+ return e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)
+}
+let onBackdrop=false
+dialog.onpointerdown=e=>{onBackdrop=outside(e)}
+dialog.onclick=e=>{if(onBackdrop&&outside(e))dialog.close()}
 let pendingTap
 function select(k,tap){if(stable(k)){pendingTap=tap;renderRoute('products/'+k)}}
 function refresh(){
@@ -376,9 +389,13 @@ function otherPage(which,arg,subkey){
  }).join('')
  return block('교역 품목',tradeKeys.map(k=>linkTo('world/'+k+'/'+yr,trade.products[k].title,'globe',k===topic)).join(''))+block(group.title,`<select class="kit-label" id="trade-year" data-topic="${topic}" aria-label="교역 연도">${trade.years.map(y=>`<option value="${y}" ${yr===y?'selected':''}>${y}년</option>`).join('')}</select>`+note(group.note)+`<table class="trade-list"><thead><tr><th>수출국 → 수입국</th><th>교역 규모</th></tr></thead><tbody>${rows}</tbody></table>`+note('품목별 국가 통계로 개별 기업의 거래를 확인할 수 없습니다.')+productList(topics[topic]||[]))
 }
-function setupPage(which,arg){
+function setupPage(which,arg,view){
  if(which==='catalog'){
   const selector=q('#sector'),search=q('#findProduct'),display=q('#catalogResults')
+  if(view?.catalog){
+   selector.value=view.catalog.sector
+   search.value=view.catalog.query
+  }
   const run=()=>{
    const word=norm(search.value)
    if(arg==='saved'){
@@ -389,7 +406,7 @@ function setupPage(which,arg){
     display.innerHTML=hits.length?savedRows(hits):note(saved.count()?'검색 결과가 없습니다.':'제품명이나 부품명 옆의 별표를 누르면 여기에 저장돼요.')
     return
    }
-   const options=unique([...recent,'space-starship','automotive-tesla-model-y','semiconductor-hbm','ai-dgx-spark',...allKeys])
+   const options=unique([...(view?.catalog?.recent||recent),'space-starship','automotive-tesla-model-y','semiconductor-hbm','ai-dgx-spark',...allKeys])
    const hits=options.filter(k=>{
     const [n,s,items]=products[k]
     if(selector.value&&sectors[Number(selector.value)]!==s)return false
@@ -397,9 +414,12 @@ function setupPage(which,arg){
    })
    q('.catalog-results h2').textContent='제품과 공정 '+hits.length+'종'
    display.innerHTML=hits.length?productList(hits):note('검색 결과가 없습니다.')
+  }
+  selector.onchange=search.oninput=()=>{
+   run()
    q('.catalog-results').scrollTop=0
   }
-  selector.onchange=run;search.oninput=run;run()
+  run()
  }else if(which==='firms'){
   const search=q('#firmSearch'),list=q('.firm-list'),country=q('#firmCountry'),exchange=q('#firmMarket')
   search.value=firmState.query
@@ -420,8 +440,13 @@ function setupPage(which,arg){
   if(country)country.onchange=run
   if(exchange)exchange.onchange=run
   search.oninput=run;run()
- }else if(which==='scenes')q('#scene-select').onchange=e=>renderRoute(placeHref(e.target.value))
- else if(which==='world')q('#trade-year').onchange=e=>renderRoute('world/'+e.target.dataset.topic+'/'+e.target.value)
+ }else if(which==='scenes'||which==='world'){
+  const picker=q(which==='scenes'?'#scene-select':'#trade-year')
+  picker.onchange=()=>{
+   picker.focus({preventScroll:true})
+   renderRoute(which==='scenes'?placeHref(picker.value):'world/'+picker.dataset.topic+'/'+picker.value)
+  }
+ }
 }
 function search(){
  show('제품과 부품 찾기','<input type="search" aria-label="제품, 부품, 소재, 기업 검색" placeholder="제품, 부품, 소재, 기업 검색"><div id="matches"></div>')
@@ -447,16 +472,35 @@ function revealStage(){
  if(innerWidth>720&&diagram.getBoundingClientRect().bottom+scrollY<=innerHeight-footer)window.scrollTo(0,0)
  else diagram.scrollIntoView({block:'start'})
 }
-function render(route,back,via,switched){
+// Save positions on the history entry that owns them. A new search starts
+// clean even if a different entry has the same catalogue address.
+function snapshot(){
+ if(!screen)return
+ const productView={assembled,folders:[...folders],focused,current}
+ if(screen==='products')return productView
+ if(screen==='supply')return {...productView,supply:supply.snapshot()}
+ const catalog=screen==='catalog'?{query:q('#findProduct').value,sector:q('#sector').value,recent}:null
+ const cards=qa('.page-layout>section,.firm-list').map(el=>el.scrollTop)
+ const anchor=panel.contains(document.activeElement)?document.activeElement.closest('a')?.hash:null
+ return {...productView,catalog,cards,anchor,y:scrollY,trends:stopHome?.snapshot()}
+}
+function render(route,back,via,switched,view){
  stopHome?.()
  stopHome=null
  const [id,arg='',more='']=route.split('/')
  const next=Object.hasOwn(titleOf,id)?id:'products'
  const viaSearch=dialog.open
+ const control=document.activeElement?.id
  const prev=screen,hadTree=treeView.contains(document.activeElement)
  const wasInside=!!origin,viaTree=document.activeElement?.matches('.inside-tree')
  const keyboard=document.activeElement?.matches(':focus-visible')
  if(dialog.open){opener=null;dialog.close()}
+ if(view){
+  assembled=view.assembled
+  folders=new Set(view.folders)
+  focused=view.focused
+  current=view.current
+ }
  screen=next
  const product=next==='products'
  origin=product||next==='supply'?originFor(slug,via):null
@@ -471,8 +515,9 @@ function render(route,back,via,switched){
   panel.replaceChildren()
   focused=stable(arg);current=focused?arg:groups[0]
   if(!focused||deeper())origin=null
-  expanded=focused||!movable||!(history.state?.assembled??modelS)
-  folders=new Set([parent(current)])
+  assembled=history.state?.assembled??assembled
+  expanded=focused||!movable||!assembled
+  if(focused)folders.add(parent(current))
   const tap=pendingTap
   pendingTap=null
   const animate=prev==='products'&&!viaSearch
@@ -490,24 +535,45 @@ function render(route,back,via,switched){
   }else if(hadTree&&innerWidth<1180&&!keyboard)revealStage()
  }else if(next==='supply'){
   if(stable(arg))current=arg
-  supply.showSupply(route,prev===next&&!back)
+  supply.showSupply(route,prev===next&&!back,view?.supply)
  }else{
   const from=history.state?.from
-  const backLink=next==='firms'&&typeof from==='string'&&from.startsWith('#sage/')&&from.includes('/supply/')?`<a class="kit-label pill" href="${esc(from)}">${ic('arrow-left')}공급망</a>`:`<a class="kit-label pill" data-go="${activeProduct()}">${ic('cube')}제품 구조</a>`
+  const backLink=next==='firms'&&typeof from==='string'&&from.startsWith('#sage/')&&from.includes('/supply/')?`<a class="kit-label pill" data-action="return-supply" href="${esc(from)}">${ic('arrow-left')}공급망</a>`:`<a class="kit-label pill" data-go="${activeProduct()}">${ic('cube')}제품 구조</a>`
   panel.innerHTML=`<div class="line subhead"><h1 tabindex="-1" class="kit-title">${titleOf[next]}</h1>${backLink}</div><div class="page-layout ${next}">${otherPage(next,arg,more)}</div>`
   if(next==='firms'){
    const saved=history.state?.firmFilters
    if(back&&saved?.slug===slug)firmState=saved
    else if(back||prev!==next||viaSearch)firmState={query:'',country:'',exchange:''}
   }
-  setupPage(next,arg)
+  setupPage(next,arg,view)
   if(next==='home')stopHome=homePanels(panel,{
-   data:movers,products,markets,companyName,logo,href,esc,ic,thumb,star,recent,stored,save,attachLinks,
+   data:movers,expanded:view?.trends,products,markets,companyName,logo,href,esc,ic,thumb,star,recent,stored,save,attachLinks,
    actions:'<div class="recent-actions">'+savedLink()+linkTo('catalog','제품 탐색','cube')+'</div>'
   })
-  q('.subhead h1').focus({preventScroll:true})
-  if(prev===next&&innerWidth<800&&['firms','scenes','world'].includes(next))q('.page-layout section:last-child').scrollIntoView({block:'start'})
-  else window.scrollTo(0,0)
+  const picker=!back&&prev===next&&['scene-select','trade-year'].includes(control)?document.getElementById(control):null
+  const detail=q('.page-layout>section:last-child')
+  const selected=q('.page-layout>section:first-child .page-row[aria-current]')
+  const showDetail=innerWidth<=800&&!picker&&(next==='firms'&&Object.hasOwn(directory,arg)||
+    next==='scenes'&&more||next==='world'&&prev===next)
+  if(view?.cards){
+   const anchors=qa('.page-layout a').filter(a=>a.hash===view.anchor)
+   const target=anchors.find(a=>a.closest('.catalog-results'))||anchors[0]||q('.subhead h1')
+   target.focus({preventScroll:true})
+   qa('.page-layout>section,.firm-list').forEach((el,i)=>el.scrollTop=view.cards[i]||0)
+   window.scrollTo(0,view.y)
+  }else if(picker){
+   picker.focus({preventScroll:true})
+   picker.scrollIntoView({block:'nearest'})
+  }else if(showDetail){
+   const heading=detail.querySelector('h2')
+   heading.tabIndex=-1
+   heading.focus({preventScroll:true})
+   detail.scrollIntoView({block:'start'})
+  }else{
+   q('.subhead h1').focus({preventScroll:true})
+   window.scrollTo(0,0)
+   if(selected&&['world','scenes'].includes(next))scrollIn(selected.closest('section'),selected)
+  }
  }
  for(const a of menus){
   const k=a.dataset.action
@@ -515,12 +581,13 @@ function render(route,back,via,switched){
   if(active)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
   const part=focused?current:'root'
-  a.dataset.go=k==='products'?(product?'catalog':next==='supply'?'products/'+(supply.state().part==='root'?'all':supply.state().part):activeProduct()):k==='supply'?(product&&part!==supply.state().part?'supply/'+part+'/'+supply.state().view:supply.link()):k
+  a.dataset.go=k==='products'?'catalog':k==='supply'?(product&&part!==supply.state().part?'supply/'+part+'/'+supply.state().view:supply.link()):k
  }
  attachLinks()
  resetNav()
 }
 function act(a){
+ if(a==='return-supply')return history.back()
  if(a==='inside'){
   const link=deeper()
   if(link)return go(link.product,insideRoute(link))
@@ -572,7 +639,8 @@ function act(a){
 }
 split.onclick=()=>{
  expanded=!expanded
- history.replaceState({...history.state,assembled:!expanded},'')
+ assembled=!expanded
+ history.replaceState({...history.state,assembled},'')
  drawingView.separate(expanded,true)
  syncPath()
 }
@@ -594,6 +662,11 @@ desk.addEventListener('change',e=>{
 },{signal})
 desk.addEventListener('click',e=>{
  if(e.altKey||e.ctrlKey||e.shiftKey||e.metaKey)return
+ if(e.defaultPrevented)return
+ const anchor=e.target.closest('a[href]')
+ if(dialog.open&&anchor?.hash===location.hash&&!anchor.target){
+  e.preventDefault();dialog.close();return
+ }
  const favorite=e.target.closest('[data-favorite]')
  if(favorite)return toggleFavorite(favorite)
  const b=e.target.closest('[data-go],[data-action],[data-key],[data-related],[data-fold],[data-firm]')
@@ -625,6 +698,6 @@ window.addEventListener('resize',()=>{
   if(list)scrollIn(list,list.querySelector('[aria-current]'))
  }
 },{signal})
-return {slug,maker,render,updateMovers(data){movers=data;stopHome?.refresh(data)},dispose(){stopHome?.();life.abort();drawingView.dispose();supply.dispose()}}
+return {slug,maker,render,snapshot,updateMovers(data){movers=data;stopHome?.refresh(data)},dispose(){stopHome?.();life.abort();drawingView.dispose();supply.dispose()}}
 
 }

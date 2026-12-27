@@ -9,6 +9,7 @@ export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.
   function update(){
     const [x,y,w,h]=base()
     if(!w||!h)return
+    host.toggleAttribute('data-pan',scale>1&&!orbit?.visible())
     if(orbit?.visible())return orbit.scale(scale)
     // Only the extra area exposed by zooming in can be panned.
     const limit=Math.max(0,(1-1/scale)/2)
@@ -18,6 +19,7 @@ export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.
   }
   function fit(box){
     frame=box;scale=1;dx=dy=0
+    host.removeAttribute('data-pan')
     pointers.clear();press=null;gesture=null
   }
   function reset(){
@@ -73,12 +75,15 @@ export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.
       // Decide from the whole initial displacement, not individual pixels.
       const x=Math.abs(e.clientX-before.x),y=Math.abs(e.clientY-before.y)
       if(Math.hypot(x,y)<5)return
-      gesture=canTurn()?'turn':'scroll'
+      // Leave one-finger scrolling native. Two fingers already pan via midpoint.
+      const pan=e.pointerType!=='touch'&&scale>1&&!orbit?.visible()
+      gesture=canTurn()?'turn':pan?'pan':'scroll'
     }
     press=null
     pointers.set(e.pointerId,e)
     const after=midpoint()
     if(pointers.size===2)change(after.d/before.d,before,after)
+    else if(gesture==='pan')change(1,before,after)
     else if(gesture==='turn'&&canTurn())orbit.drag(after.x-before.x,after.y-before.y)
   })
   function end(e){

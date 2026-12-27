@@ -173,7 +173,7 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
 if (window.useSage) {
  // Only the scene catalogue above is shared. The old view keeps its own event loop.
- import('./sage/desk/app.js?v=fit1').then(m=>m.start({views,places})).catch(error=>{
+ import('./sage/desk/app.js?v=input1').then(m=>m.start({views,places})).catch(error=>{
    console.error(error)
    document.documentElement.classList.remove('sage-start')
    document.body.textContent='제품 화면을 불러올 수 없습니다. '
@@ -620,26 +620,31 @@ map.addEventListener('keydown',e=>{
 })
 map.onpointerdown=e=>{
  if(e.target.closest('button')||e.button!==0||!e.isPrimary)return
- drag={x:e.clientX,y:e.clientY,ox:panX,oy:panY,id:e.target.closest('[data-open]')?.dataset.open}
+ drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,ox:panX,oy:panY,id:e.target.closest('[data-open]')?.dataset.open}
  map.setPointerCapture(e.pointerId)
 }
 map.onpointermove=e=>{
- if(!drag||!e.isPrimary||selected)return
+ if(drag?.pointer!==e.pointerId)return
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
  if(Math.abs(dx)+Math.abs(dy)<6&&!drag.moved)return
  drag.moved=true
+ if(selected)return
  map.classList.add('dragging')
  panX=drag.ox+dx;panY=drag.oy+dy
  position()
 }
 map.onpointerup=e=>{
- if(!drag||!e.isPrimary)return
+ if(drag?.pointer!==e.pointerId)return
  const {moved,id}=drag
  drag=null
  map.classList.remove('dragging')
  if(!moved){if(selected)closePlace();else if(id)openPlace(id)}
 }
-map.onpointercancel=()=>{drag=null;map.classList.remove('dragging')}
+map.onpointercancel=map.onlostpointercapture=e=>{
+ if(drag?.pointer!==e.pointerId)return
+ drag=null
+ map.classList.remove('dragging')
+}
 display()
 
 }

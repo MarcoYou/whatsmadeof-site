@@ -1,0 +1,89 @@
+// Regressions need real input, including browser history and scroll restoration.
+const {chromium,webkit}=require('playwright')
+const assert=require('node:assert/strict')
+const [base='http://127.0.0.1:8000/',engine='chromium']=process.argv.slice(2)
+async function check(browser,touch){
+ const modelS='automotive-tesla-model-s',modelY='automotive-tesla-model-y'
+ const page=await browser.newPage({viewport:touch?{width:390,height:844}:{width:1440,height:900},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ const q=s=>page.locator(s).first()
+ const act=k=>'[data-action="'+k+'"]'
+ const press=async s=>{
+  const target=q(s)
+  if(!s.startsWith('nav ')&&!s.startsWith('header ')){
+   await target.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+  }
+  await target[touch?'tap':'click']()
+ }
+ const ready=(name,slug=modelS)=>q('html[data-ready=yes] .desk[data-slug="'+slug+'"][data-screen="'+name+'"]').waitFor()
+ const action=k=>press(act(k))
+ const state=()=>q('#model').getAttribute('data-view')
+ await page.goto(new URL('explore.html#sage/'+modelS,base).href)
+ await ready('products')
+ await press('header .search')
+ await q('#inside input').fill('모델 s')
+ await press('#matches a[href="#sage/'+modelS+'"]')
+ await q('dialog').waitFor({state:'hidden'})
+ await press('#sgSplit')
+ const before=await state()
+ assert.equal(before,'exploded')
+ await press('#all')
+ const folders='#tree [data-fold][aria-expanded=true]'
+ const total=await page.locator(folders).count()
+ assert(total>1)
+ await press('#tree .leaf[data-key]')
+ const key=await q('#model').getAttribute('data-focus')
+ assert(key)
+ assert.equal(await page.locator(folders).count(),total)
+ await press('nav '+act('products'))
+ await ready('catalog')
+ await q('#findProduct').fill('모델')
+ const count=await page.locator('#catalogResults a').count()
+ await press('#catalogResults a[href="#sage/'+modelY+'"]')
+ await ready('products',modelY)
+ await press('header '+act('back'))
+ await ready('catalog')
+ assert.equal(await q('#findProduct').inputValue(),'모델')
+ assert.equal(await page.locator('#catalogResults a').count(),count)
+ await press('.subhead a')
+ await ready('products')
+ assert.equal(await q('#model').getAttribute('data-focus'),key)
+ await action('overview')
+ assert.equal(await state(),before)
+ await action('in')
+ const svg=q('#model>svg')
+ const view=()=>svg.evaluate(el=>{const r=el.viewBox.baseVal;return [r.x,r.y,r.width,r.height]})
+ if(!touch){
+  const start=await view()
+  const b=await q('#model').boundingBox()
+  const x=b.x+b.width*.55,y=b.y+b.height*.52
+  await page.mouse.move(x,y)
+  await page.mouse.down()
+  await page.mouse.move(x+112,y+85,{steps:5})
+  await page.mouse.up()
+  const end=await view()
+  assert(end[0]<start[0]&&end[1]<start[1])
+  assert.equal(end[2],start[2])
+  assert.equal(await q('#model').getAttribute('data-focus'),null)
+ }
+ await action('reset')
+ await action('route')
+ await ready('supply')
+ assert(page.url().endsWith('/supply/root/map'))
+ await press('header '+act('back'))
+ await ready('products')
+ await press('header .brand')
+ await ready('home')
+ await press('nav '+act('products'))
+ await ready('catalog')
+ assert.equal(await q('#findProduct').inputValue(),'')
+ await page.close()
+ assert.deepEqual(errors,[])
+ console.log(engine,touch?'touch':'mouse','PASS')
+}
+;(async()=>{
+ const browser=await (engine==='webkit'?webkit:chromium).launch({args:engine==='webkit'?[]:['--enable-unsafe-swiftshader']})
+ try{for(const touch of [false,true])await check(browser,touch)}
+ finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

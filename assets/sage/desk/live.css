@@ -11,6 +11,12 @@
 .desk .long-title .kit-heading{font-size:var(--fs-body);line-height:var(--lh-label)}
 #path button{overflow-wrap:anywhere;text-align:left}
 .desk .identity{min-width:0}
+/* Keep the title and close button in place. A long list scrolls as one
+   column rather than compressing the tile grid into the rows below it. */
+.desk dialog>.line,.desk #inside>*{flex-shrink:0}
+.desk #inside{overscroll-behavior:contain}
+.desk dialog #heading{overflow-wrap:anywhere}
+html:has(.desk dialog[open]){overflow:hidden}
 .desk .tray{gap:var(--space-4)}
 .desk .tray #all{flex:none;min-height:var(--touch-target)}
 .tray .kit-caption{color:var(--ink-2)}
@@ -203,6 +209,9 @@
 @media(max-width:355px){
  .desk header,.desk .brand-area{gap:var(--space-1)}
  .desk .theme{width:calc(2 * var(--touch-target))}
+ /* Keep the 3px inset of the kit track inside the two hit areas. */
+ .desk .theme label input{width:calc(100% + 3px)}
+ .desk .theme label:first-of-type input{left:-3px}
 }
 
 /* Light only the silhouette, once per projection, regardless of layer count. */
@@ -517,6 +526,11 @@
 .desk #model{touch-action:pan-y;cursor:default}
 .desk #model[data-orbit=ready]{overflow:visible}
 .desk #model[data-orbit=ready]>svg{visibility:hidden}
+@media(max-width:720px){
+ .desk[data-screen=products]{reading-flow:flex-visual}
+}
+.desk #model[data-pan]{cursor:grab}
+.desk #model[data-pan]:active,.desk #model[data-pan]:active [data-piece]{cursor:grabbing}
 .desk #model[data-drag=rotate][data-orbit=ready]{touch-action:none;cursor:grab}
 .desk .orbit-panel{position:absolute;inset:0;pointer-events:none}
 .desk .orbit-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-1);pointer-events:auto}
@@ -558,10 +572,10 @@
 @media(max-width:365px){
  .desk .controls:has(.drag-mode:not([hidden])){flex-wrap:wrap}
  .desk .controls .drag-mode{order:2;width:100%}
- .desk .stage:has(.drag-mode:not([hidden])){min-height:clamp(360px,100svh - 288px,462px)!important}
+ .desk .stage{min-height:clamp(360px,100svh - 288px,462px)!important}
 }
 @media(max-width:720px) and (max-height:780px){
- .desk .stage:has(.drag-mode:not([hidden])){
+ .desk .stage{
   min-height:clamp(320px,100svh - 288px,410px)!important;
   max-height:max(320px,100svh - 288px)
  }

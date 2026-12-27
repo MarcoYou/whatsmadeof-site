@@ -2,8 +2,8 @@
 import {watchCloses} from './market.js'
 import shell from "./shell.js?v=genie1"
 import index from "../supply/index.js?v=genie1"
-import {rocketProjection} from "./drawing.js?v=fit1"
-import {mount} from "./mount.js?v=fit1"
+import {rocketProjection} from "./drawing.js?v=input1"
+import {mount} from "./mount.js?v=input1"
 const aliases={models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 // The manufacturer is an evidence filter on a common EV platform.
 const platform='automotive-platform'
@@ -52,6 +52,16 @@ function href(slug,route='products/all',maker=mounted?.maker){
 // Bound both buttons to the current visit. history.length also counts
 // unrelated sites and does not tell us where the forward entries end.
 let visit,tip=0
+// The back stack can contain the same hash several times with different
+// filters. Keep short-lived UI state per entry, outside the shared URL.
+const viewsByVisit=new Map()
+let renderedVisit
+function remember(){
+ if(!renderedVisit||!mounted||loading?.signal.aborted)return
+ const view=mounted.snapshot()
+ if(view)viewsByVisit.set(renderedVisit,view)
+ if(viewsByVisit.size>100)viewsByVisit.delete(viewsByVisit.keys().next().value)
+}
 function trackVisit(){
  const saved=history.state?.visit
  if(saved){
@@ -86,7 +96,12 @@ let checkCloses,mounted,loading,id=0,assets
 async function openRoute(back=true){
  const next=parse()
  if(!next)return location.reload()
+ remember()
+ renderedVisit=null
+ const returning=!!history.state?.visit
  trackVisit()
+ const entry=visit.key+'/'+visit.at
+ if(!returning)viewsByVisit.delete(entry)
  const ticket=++id
  const {slug,route,maker=null}=next
  const switched=!!mounted&&(mounted.slug!==slug||mounted.maker!==maker)
@@ -107,7 +122,8 @@ async function openRoute(back=true){
   }
   if(ticket!==id)return
   showVisits()
-  mounted.render(route,back,next.via,switched)
+  mounted.render(route,back,next.via,switched,viewsByVisit.get(entry))
+  renderedVisit=entry
   if(route==='home')checkCloses()
   document.documentElement.dataset.ready='yes'
  }catch(error){
@@ -126,7 +142,7 @@ export async function start(context){
   readJSON('brands/kinds.json').catch(()=>({})),readJSON('company-names.ko.json').catch(()=>({})),
   readJSON('company-markets.json').catch(()=>null),readJSON('movers.json?v=close1').catch(()=>null),
   request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
-  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n==='live'?'live.css?v=fit1':n+'.css'))
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live'].map(n=>style(n+'.css'+(['live','supply'].includes(n)?'?v=input1':'')))
  ])
  assets={...context,geo,brands,kinds,names,markets,movers,trade}
  checkCloses=watchCloses(assets,data=>mounted?.updateMovers(data))
@@ -135,6 +151,7 @@ export async function start(context){
  document.body.className='kit-app'
  document.body.innerHTML='<main class="load-message kit-heading" role="status">구조도를 불러오는 중입니다.</main>'
  document.documentElement.classList.remove('sage-start')
+ history.scrollRestoration='manual'
  window.addEventListener('hashchange',()=>openRoute())
  if(!location.hash)history.replaceState(null,'','#sage/starship')
  await openRoute()

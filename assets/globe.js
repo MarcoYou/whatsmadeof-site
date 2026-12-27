@@ -253,15 +253,21 @@ $('reset').onclick=()=>{if(siteIndex!==null&&(key==='battery'||isMaterial()))ret
 function magnify(f){zoom=Math.max(.72,Math.min(7,zoom*f));draw()}
 $('in').onclick=()=>magnify(1.32);$('out').onclick=()=>magnify(1/1.32);
 canvas.onwheel=e=>{if(!e.ctrlKey&&innerWidth<=840)return;e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))};
-canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,lon,lat};canvas.setPointerCapture(e.pointerId)};
+canvas.onpointerdown=e=>{
+ if(drag||!e.isPrimary||e.button!==0)return;
+ drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,lon,lat};
+ canvas.setPointerCapture(e.pointerId);
+};
 let frame;
 canvas.onpointermove=e=>{
- if(!drag)return;
+ if(drag?.pointer!==e.pointerId)return;
  lon=((drag.lon-(e.clientX-drag.x)*75/R+540)%360)-180;
  lat=Math.max(-85,Math.min(85,drag.lat+(e.clientY-drag.y)*75/R));
  if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});
 };
-canvas.onlostpointercapture=()=>{drag=null};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+ if(drag?.pointer===e.pointerId)drag=null;
+};
 function openRoute(){
  let route=location.hash.slice(1);
  if(route==='return'){

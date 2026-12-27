@@ -1,6 +1,6 @@
 import {orbit} from './orbit.js?v=fit1'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=sedan1'
-import {viewport} from './viewport.js?v=orbit1'
+import {viewport} from './viewport.js?v=input1'
 import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
   return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))

@@ -4,6 +4,7 @@
 .supply-head .pill{justify-self:end}
 .desk .supply-views{--seg-height:var(--space-9);--seg-ink-on:var(--live-ink);width:100%}
 .supply-views .kit-icon,.supply-filters .kit-icon{width:19px;height:19px}
+.supply-views .kit-icon{pointer-events:none}
 .supply-tools,.supply-filters,.supply-pager,.supply-totals,.scope-field,.supplier-name,.scope-note,.proof-line,.kind,.disclosure,.table-part,.source-part,.origin-link,.map-company summary,.supply-sheet thead button{display:flex;align-items:center;gap:var(--space-2)}
 .supply-tools{gap:var(--space-6);padding-inline:var(--space-1);margin-top:var(--space-2)}
 .supply-filters{gap:var(--space-4);width:min(47%,532px)}
@@ -44,7 +45,8 @@
 .disclosure[aria-expanded=true] .kit-icon,.map-company[open] summary i{transform:rotate(180deg)}
 .desk :is(.supplier-name,.table-part,.part-preview,.disclosure,.source-part,.origin-link,.map-company summary,.supply-sheet thead button):hover{color:var(--live-ink)}
 .desk .part-preview:hover,.desk .table-part:hover{background:var(--well)}
-.supplier .source-list{display:grid;gap:var(--space-3)}
+/* Keep the off-screen new-tab labels inside the scrolling evidence list. */
+.supplier .source-list{position:relative;display:grid;gap:var(--space-3)}
 .source-item{background:var(--well);border-radius:var(--radius-tile);padding:var(--space-3) var(--space-4);display:flex;align-items:flex-start;flex-wrap:wrap;gap:var(--space-2);scroll-margin-top:var(--space-5)}
 .source-item p{width:100%}
 .source-item .kit-caption{color:var(--ink-2)}
@@ -106,6 +108,7 @@
  .supplier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .supply-body .page-layout{display:flex;flex-direction:column;gap:var(--d-stack)}
  .supply-sheet thead{top:0}
+ .supply-sheet .record{scroll-margin-top:var(--touch-target)}
  .supply-sheet .col-role{display:none}
  .supply-sheet .col-piece{width:36%}
  .supply-sheet .col-firm{width:32%}
@@ -116,6 +119,9 @@
  .desk .supply-body .source-item{scroll-margin-bottom:100px}
  .desk .supply-body :focus-visible{scroll-margin-bottom:110px}
  .supply-sheet :focus-visible{scroll-margin-top:70px}
+}
+@media(max-width:979px) and (min-height:540px){
+ .supply-sheet thead{top:var(--space-10)}
 }
 @media(max-width:720px){
  .desk .supply-head{grid-template-columns:1fr auto}
@@ -175,6 +181,9 @@
 }
 .desk .scope-field{background:var(--well);border-radius:var(--pill);box-shadow:var(--press-sm)}
 .desk .scope-field select{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;box-shadow:none}
+.desk .scope-field:has(select:disabled){color:var(--ink-2);box-shadow:none}
+.scope-field select:disabled{cursor:default}
+.scope-field select:disabled+.kit-icon{display:none}
 .desk .scope-field:has(select:focus-visible){outline:2.5px solid var(--focus);outline-offset:3px}
 .scope-choice{padding:var(--space-1) var(--space-9);display:block;align-content:center;min-height:var(--touch-target);word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:720px){

@@ -34,23 +34,31 @@ export function homePanels(host,opts){
  const renderMarket=()=>panel('trends','최근 주목받는 제품',movers(),trends.summary,trends.empty)
  let stopTrends=renderMarket()
  const stop=()=>{stopRecent();stopTrends()}
+ const el=host.querySelector('.home-trends')
+ const control=id=>Array.from(el.querySelectorAll('[data-home]')).find(b=>b.dataset.home===id)
+ stop.snapshot=()=>({
+  open:el.querySelector('[aria-expanded=true]')?.dataset.home,
+  details:[...el.querySelectorAll('.quote-detail details')].map(d=>d.open),
+  info:el.querySelector('.trend-summary details')?.open
+ })
+ function restore({open,details,info}){
+  const summary=el.querySelector('.trend-summary details')
+  if(info&&summary)summary.open=true
+  if(open)control(open)?.click()
+  el.querySelectorAll('.quote-detail details').forEach((d,i)=>{d.open=!!details[i]})
+ }
+ if(opts.expanded)restore(opts.expanded)
  stop.refresh=data=>{
-  const el=host.querySelector('.home-trends')
   const top=el.scrollTop,sy=window.scrollY
-  const open=el.querySelector('[aria-expanded=true]')?.dataset.home
+  const expanded=stop.snapshot()
   const active=el.contains(document.activeElement)?document.activeElement:null
   const anchor=active?.closest('a')?.getAttribute('href')
   const focus=active?.dataset.home
-  const details=[...el.querySelectorAll('.quote-detail details')].map(d=>d.open)
   const detailFocus=[...el.querySelectorAll('.quote-detail summary')].indexOf(active)
-  const info=el.querySelector('.trend-summary details')?.open
   stopTrends()
   trends=spotlight({...opts,data})
   stopTrends=renderMarket()
-  const control=id=>Array.from(el.querySelectorAll('[data-home]')).find(b=>b.dataset.home===id)
-  if(info)el.querySelector('.trend-summary details').open=true
-  if(open)control(open)?.click()
-  el.querySelectorAll('.quote-detail details').forEach((d,i)=>{d.open=!!details[i]})
+  restore(expanded)
   if(active){
    const target=focus?control(focus):anchor?[...el.querySelectorAll('a')].find(a=>a.getAttribute('href')===anchor):
      el.querySelectorAll('.quote-detail summary')[detailFocus]

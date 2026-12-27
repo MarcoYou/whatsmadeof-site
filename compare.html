@@ -267,21 +267,57 @@ function draw(){const g=CMP[G];
   if(r.note)h+=`<tr><td class="k"></td><td class="nt" colspan="${n}">${esc(r.note)}</td></tr>`;});
  document.getElementById('tbl').innerHTML=h+'</tbody>';
  document.getElementById('src').innerHTML=g.sources.map((s,k)=>`<li id="${g.slug}/s${k}">${s.url?`<a href="${esc(s.url)}" rel="noopener">${esc(s.t)}</a>`:esc(s.t)}</li>`).join('');}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.drawing){
-   drawing=b.dataset.drawing
-   draw()
-   document.querySelector('[data-drawing="'+drawing+'"]').focus({preventScroll:true})
- }else if(b.dataset.preset!==undefined){
-   const selected=CMP[G].presets[+b.dataset.preset].cols
-   show=show.map((_,i)=>selected.includes(i))
-   draw()
- }else if(b.dataset.g!==undefined){G=+b.dataset.g;drawing='thumb';show=CMP[G].cols.map(()=>true);diffOnly=false;history.replaceState(null,'','#'+CMP[G].slug);draw();window.scrollTo(0,0);}
- else if(b.dataset.c!==undefined){const i=+b.dataset.c;if(show[i]&&show.filter(Boolean).length<=2)return;show[i]=!show[i];draw();}
- else if(b.id==='df'){diffOnly=!diffOnly;draw();}});
+// Keep column filters and the horizontal reading position on each visit.
+function saveComparison(){
+ history.replaceState({group:CMP[G].slug,show,diffOnly,drawing,x:scroller.scrollLeft},'')
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const {drawing:view,preset,g,c}=b.dataset
+ if(g!==undefined){
+  if(+g===G)return
+  saveComparison()
+  location.hash=CMP[+g].slug
+  return
+ }
+ let control
+ if(view){
+  drawing=view
+  control='[data-drawing="'+drawing+'"]'
+ }else if(preset!==undefined){
+  const selected=CMP[G].presets[+preset].cols
+  show=show.map((_,i)=>selected.includes(i))
+  control='[data-preset="'+preset+'"]'
+ }else if(c!==undefined){
+  if(show[c]&&show.filter(Boolean).length<=2)return
+  show[c]=!show[c]
+  control='[data-c="'+c+'"]'
+ }else if(b.id==='df'){
+  diffOnly=!diffOnly
+  control='#df'
+ }else return
+ const x=scroller.scrollLeft
+ draw()
+ if(preset===undefined)scroller.scrollLeft=x
+ document.querySelector(control)?.focus({preventScroll:true})
+ saveComparison()
+})
 function openGroup(){
  const [slug,ref]=location.hash.slice(1).split('/')
- if(!show.length||slug!==CMP[G].slug){if(!ref)window.scrollTo(0,0);diffOnly=false;drawing='thumb';pick();draw()}
+ if(!show.length||(slug||CMP[0].slug)!==CMP[G].slug){
+  if(!ref)window.scrollTo(0,0)
+  drawing='thumb'
+  pick()
+  const saved=history.state
+  const restore=saved?.group===CMP[G].slug&&saved.show?.length===show.length
+  if(restore){show=saved.show;diffOnly=saved.diffOnly;drawing=saved.drawing}
+  draw()
+  if(restore)scroller.scrollLeft=saved.x
+  const tab=document.querySelector('#grp [aria-selected=true]')
+  if(!ref&&slug)tab.focus({preventScroll:true})
+  tab.scrollIntoView({block:'nearest',inline:'nearest'})
+ }
  if(ref)document.getElementById(slug+'/'+ref)?.scrollIntoView()
 }
 const scroller=document.querySelector('.tw')
