@@ -1,5 +1,5 @@
 import {shellKeys} from './skin.js?v=study1'
-import {orbit} from './orbit.js?v=study1'
+import {orbit} from './orbit.js?v=phone1'
 import {gapFor,stackBand} from './layer-control.js?v=study1'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=study1'
 import {viewport} from './viewport.js?v=study1'
@@ -27,7 +27,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
     // authoring marker out of runtime opacity and hit testing.
     const geometry=outlines(shapes).map(s=>s.replaceAll('<g data-skin="">','<g>'))
     const pouch=slug==='battery-ncm-pouch'||slug==='battery-lfp-pouch'
-    const ghostKeys=shellKeys(slug,data)
+    const ghostKeys=data.skinKeys?new Set(data.skinKeys):shellKeys(slug,data)
     const skinStart='<g data-skin="" opacity=".5">'
     const arrange=(rows,view,ghost=false)=>rows.map(([k,i,x,y],j)=>{
       // Electrolyte is absorbed into the electrode. Let taps pass through the

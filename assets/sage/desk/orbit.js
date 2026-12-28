@@ -264,7 +264,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   angle.setAttribute('aria-busy','true')
   try{
    const [rows,,rocketView]=await Promise.all([
-    sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
+    art.solidRows||sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
     rocket?import('./starship-orbit.js?v=study1'):aligned?import('./aligned-orbit.js?v=study1'):null
    ])
    if(disposed||!pendingPose)return
@@ -345,6 +345,11 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
  }
  return {setRotation,visible,setView,restore,pose,restorePose,hit,drag,stepAngle,
   scale(n){zoom=n;frame()},
-  dispose(){disposed=true;cancel();life.abort();cleanup();panel.remove();angle.remove();delete host.dataset.projection;delete host.dataset.starship}
+  dispose(){
+   disposed=true;cancel();life.abort();cleanup();panel.remove();angle.remove()
+   // A replacement sheet can reuse this host before its first WebGL frame.
+   delete host.dataset.orbit;delete host.dataset.upright
+   delete host.dataset.projection;delete host.dataset.starship
+  }
  }
 }

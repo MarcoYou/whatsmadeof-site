@@ -1,0 +1,60 @@
+// Test the shipped generator, metadata, output cameras and graph join together.
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+const desk=process.argv[2]?pathToFileURL(resolve(process.argv[2],'assets/sage/desk')+'/'):new URL('../assets/sage/desk/',import.meta.url)
+const {layouts,phoneDrawing}=await import(new URL('phone-geometry.js',desk))
+const {profiles,refs}=await import(new URL('item-evidence.js',desk))
+const {items,documents}=profiles['electronics-phone/root']
+const sizes={
+ 'iphone-duo':[164.6,117.8,5.2,2],'galaxy-z-flip8':[75.4,166.9,6.1,2],'galaxy-z-fold8':[161.4,123.9,4.5,2],
+ 'iphone-16':[71.6,147.6,7.8,2],'iphone-16-plus':[77.8,160.9,7.8,2],'iphone-16-pro':[71.5,149.6,8.25,3],
+ 'galaxy-s25':[70.5,146.9,7.2,3],'galaxy-s25-plus':[75.8,158.4,7.3,3],'galaxy-s25-ultra':[77.6,162.8,8.2,4]
+}
+assert.deepEqual(Object.keys(layouts).sort(),items.map(m=>m.id).sort())
+const thumbs=new Set(),cells=new Set(),guides=new Set()
+for(const {id,name} of items){
+ const layout=layouts[id]
+ assert.deepEqual([...layout.size.slice(0,3),layout.lenses.length],sizes[id])
+ const [guide]=documents.filter(d=>d.variant===id&&d.scope==='structure')
+ assert.ok(guide.source.includes(name))
+ guides.add(refs[guide.ref])
+ if(layout.hinge){
+  const horizontal=id==='galaxy-z-flip8'
+  assert.equal(layout.hinge,horizontal?'horizontal':'vertical')
+  const axis=horizontal?1:0,mid=layout.size[axis]/2
+  const [first,second]=layout.cells
+  assert.ok(first[axis+2]<mid&&second[axis]>mid)
+  assert.equal(layout.usb,[123.4,37.7,41][['iphone-duo','galaxy-z-flip8','galaxy-z-fold8'].indexOf(id)])
+  assert.equal(layout.lenses[0][0]===layout.lenses[1][0],id==='galaxy-z-fold8')
+  assert.match(layout.labelsByKey['L0-1'],/힌지/)
+ }
+ const art=phoneDrawing(id)
+ assert.equal(art.variant,id)
+ assert.ok(art.alignedOrbit)
+ assert.deepEqual(art.skinKeys,['L0-0'])
+ const [open,seated]=art.frames
+ assert.deepEqual(new Set(seated.map(r=>r[0])),new Set(['L0-0','L0-1','L1-0','L1-1','L1-2','L1-3','L2-0','L2-1']))
+ assert.equal(open.length,art.shapes.length)
+ assert.equal(open.length,art.solidRows.length)
+ for(const [i,[key,[x,y,z],...geometry]] of art.solidRows.entries()){
+  assert.deepEqual(seated[i].slice(0,4),[key,i,0,0])
+  assert.deepEqual(open[i].slice(0,2),[key,i])
+  assert.ok(open[i].slice(2).every(Number.isFinite))
+  assert.ok(Math.abs((x-y)*Math.SQRT1_2-open[i][2])<.001)
+  assert.ok(Math.abs((x+y-2*z)/Math.sqrt(6)-open[i][3])<.001)
+  assert.ok(art.shapes[i]&&!/NaN|undefined|Infinity/.test(art.shapes[i]))
+  for(const [type,color,...xyz] of geometry){
+   assert.match(color,/^#[a-f0-9]{6}$/i)
+   assert.equal(xyz.length%3,type==='l'?1:0)
+   assert.ok(xyz.every(Number.isFinite))
+  }
+  if(key==='L1-2')cells.add(art.shapes[i])
+ }
+ const thumb=readFileSync(new URL('../phones/'+id+'.webp',desk))
+ assert.equal(thumb.toString('ascii',8,12),'WEBP')
+ thumbs.add(thumb.toString('base64'))
+}
+for(const unique of [thumbs,cells,guides])assert.equal(unique.size,items.length)
+console.log('Handsets verified: '+items.length+' layouts, service references and thumbnails')

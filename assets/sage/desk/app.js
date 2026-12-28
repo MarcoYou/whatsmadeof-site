@@ -1,10 +1,10 @@
-import {drawings,phone,modelFor,sceneScope} from './families.js?v=poc6'
+import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v=phone1'
 
 import {watchCloses} from './market.js'
 import shell from "./shell.js?v=info3"
 import index from "../supply/index.js?v=study1"
-import {rocketProjection} from "./drawing.js?v=study1"
-import {mount} from "./mount.js?v=poc6"
+import {rocketProjection} from "./drawing.js?v=phone1"
+import {mount} from "./mount.js?v=phone1"
 const aliases={phone,smartphone:phone,starlink:'space-starlink',models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 // The manufacturer is an evidence filter on a common EV platform.
 const platform='automotive-platform'
@@ -140,13 +140,17 @@ async function openRoute(back=true){
   if(!mounted||switched){
    document.documentElement.dataset.ready='loading'
    document.body.setAttribute('aria-busy','true')
-   const [data,rocket]=await Promise.all([sageCatalogue.load(slug,signal),slug==='space-starship'?rocketProjection():null])
+   // Load just the selected handset, including its matching rotatable mesh.
+   const buildPhone=slug===phone?(await import('./phone-geometry.js?v=phone1')).phoneDrawing:null
+   if(signal.aborted)return
+   const variant=next.variant||viewsByVisit.get(entry)?.phoneVariant
+   const [data,rocket]=await Promise.all([sageCatalogue.load(slug,signal,buildPhone?.(variant||preferredPhone())),slug==='space-starship'?rocketProjection():null])
    if(signal.aborted)return
    if(rocket)data.art=rocket
    mounted?.dispose()
    mounted=null
    document.body.innerHTML=shell
-   mounted=mount({slug,maker,makes,platform,data,index,href,go,initialRoute:route,initialView:viewsByVisit.get(entry),...assets})
+   mounted=mount({slug,maker,makes,platform,data,buildPhone,index,href,go,initialRoute:route,initialView:viewsByVisit.get(entry),...assets})
   }
   if(ticket!==id)return
   showVisits()

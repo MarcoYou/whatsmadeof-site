@@ -11,13 +11,13 @@
 | DGX 스파크 | 파운더스 에디션 | 18 |
 | 맥 스튜디오 | M4 Max | 11 |
 | LNG 운반선 | 모스형, 멤브레인형 | 4 |
-| 스마트폰 | 공통 구조 | 11 |
+| 스마트폰 | 갤럭시 S25 3종, 아이폰 16 3종, 아이폰 듀오, 갤럭시 Z 플립8·폴드8 | 11 |
 
-대표 8개와 하위 31개로 고유 도면은 39개다. 홈에는 대표 완제품만 표시한다. 스타링크처럼 하위에서 연결된 도면은 해당 제품군 필터나 상세를 통해 연다. 다른 129개는 일반 탐색에서 제외한다. 원본 파일을 직접 열거나 보관용 `?original=1`로 조회하는 것은 접근 제한 대상이 아니다.
+대표 8개와 하위 31개로 고유한 탐색 경로는 39개다. 스마트폰 경로 하나에서 모델별 도면 아홉 개를 전환한다. 홈에는 대표 완제품만 표시한다. 스타링크처럼 하위에서 연결된 도면은 해당 제품군 필터나 상세를 통해 연다. 다른 129개는 일반 탐색에서 제외한다. 원본 파일을 직접 열거나 보관용 `?original=1`로 조회하는 것은 접근 제한 대상이 아니다.
 
-스마트폰은 제품군 → 제조사 → 시리즈 → 모델 순으로 고른다. `_tools/evidence/phones.json`에는 제조사 ID, 시리즈, 변경하지 않을 모델 ID와 공식 사양 근거를 기록한다. `node _tools/evidence/build.mjs`로 반영한다. `explore.html#sage/electronics-phone?model=iphone-16-pro`처럼 선택 모델 주소를 공유할 수 있다. 공통 그림의 부품과 기업은 해당 모델에 실제로 장착된 부품이나 공급사로 확정하지 않는다.
+스마트폰은 제품군 → 제조사 → 시리즈 → 모델 순으로 고른다. `_tools/evidence/phones.json`에는 제조사 ID, 시리즈, 변경하지 않을 모델 ID와 공식 사양 근거를 기록한다. `node _tools/evidence/build.mjs`로 반영한다. `explore.html#sage/electronics-phone?model=iphone-16-pro`처럼 선택 모델 주소를 공유할 수 있다. 모델별 형상과 정비 자료 연결은 [스마트폰 도면 관리](phone-art.md)를 따른다. 부품의 기능 분류와 관련 기업은 제품군 기준이며 특정 모델의 공급사를 확정하는 근거가 되지 않는다.
 
-`node _tools/check_poc.mjs`로 범위와 검색을 검사한다. `python3 _tools/evidence/database.py ../outputs/WhatsMadeOf-POC6`는 전체 조사 자료와 POC를 구분해 내보낸다. `product_family`와 `family_drawing`에서 여러 제품군에 속한 도면을 조회한다. `poc_drawing`은 중복을 제거한 목록이다. `family_model`은 시리즈로 등록된 스마트폰의 제조사, 사양, 근거를 제공한다.
+`node _tools/check_poc.mjs`로 범위와 검색을 검사한다. `python3 _tools/evidence/database.py ../outputs/WhatsMadeOf-POC6`는 전체 조사 자료와 POC를 구분해 내보낸다. `product_family`와 `family_drawing`에서 여러 제품군에 속한 도면을 조회한다. `poc_drawing`은 중복을 제거한 목록이다. `family_model`은 시리즈로 등록된 스마트폰의 제조사, 사양, 사양 출처와 배치 출처를 제공한다.
 
 ## 화면 이동
 

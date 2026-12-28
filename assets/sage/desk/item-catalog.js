@@ -1,4 +1,4 @@
-import {profiles} from './item-evidence.js?v=poc6'
+import {profiles} from './item-evidence.js?v=phone1'
 // A drawing may illustrate a product family. Its example choices are local
 // to this node, never a bill of materials for another drawing linked to it.
 const samsung='005930', hynix='000660', micron='co-89642e90ff'

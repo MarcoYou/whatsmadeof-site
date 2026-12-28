@@ -1,5 +1,5 @@
-import {profiles,refs} from './item-evidence.js?v=poc6'
-import {itemCatalog} from './item-catalog.js?v=poc6'
+import {profiles,refs} from './item-evidence.js?v=phone1'
+import {itemCatalog} from './item-catalog.js?v=phone1'
 import {term} from './company-names.js'
 
 // Remember choices by drawing AND node. A model in a generic SSD drawing
@@ -11,6 +11,7 @@ const choices=new Map()
 // must belong to the same manufacturer/model pair, in either order.
 export function itemFilter(text,makers,findCompanies,companyName){
  const modelTerm=s=>term(String(s).replace(/galaxy/gi,'갤럭시').replace(/iphone/gi,'아이폰')
+  .replace(/(?:제트|지)\s*(?=플립|폴드)/g,'z').replace(/flip/gi,'플립').replace(/fold/gi,'폴드').replace(/duo/gi,'듀오')
   .replace(/플러스|[+]/g,'plus').replace(/ultra/gi,'울트라').replace(/프로/g,'pro'))
  const key=modelTerm(text)
  const whole=new Set(key?findCompanies(makers,key):[])
@@ -251,6 +252,7 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
   const selected=profile.items.filter(x=>x.id?x.id===state.model:x.firm===state.firm)
   const seen=new Set()
   return [...selected,...profile.documents].filter(x=>{
+   if(x.variant&&x.variant!==state.model)return false
    if(seen.has(x.ref))return false
    seen.add(x.ref)
    return true

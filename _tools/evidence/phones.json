@@ -7,8 +7,13 @@
     "spec": "스냅드래곤 8 엘리트 · 256 GB · 512 GB",
     "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EA%B0%A4%EB%9F%AD%EC%8B%9C-s25-%EC%8B%9C%EB%A6%AC%EC%A6%88-%EA%B3%B5%EA%B0%9C",
     "source": "삼성전자 뉴스룸 · 갤럭시 S25 시리즈 공개",
-    "reason": "삼성전자가 발표한 갤럭시 S25의 국내 출시 사양입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
-    "variant": "galaxy-s25"
+    "reason": "삼성전자가 발표한 갤럭시 S25의 국내 출시 사양입니다.",
+    "variant": "galaxy-s25",
+    "layout": {
+      "url": "https://www.samsung.com/uk/support/model/SM-S931BZKDEUB/",
+      "source": "갤럭시 S25 수리 가이드",
+      "reason": "수리 가이드의 분해도와 기판 사진을 바탕으로 그렸습니다. 부품의 세부 치수와 배선은 근사치입니다."
+    }
   },
   {
     "firm": "005930",
@@ -18,8 +23,13 @@
     "spec": "스냅드래곤 8 엘리트 · 256 GB · 512 GB",
     "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EA%B0%A4%EB%9F%AD%EC%8B%9C-s25-%EC%8B%9C%EB%A6%AC%EC%A6%88-%EA%B3%B5%EA%B0%9C",
     "source": "삼성전자 뉴스룸 · 갤럭시 S25 시리즈 공개",
-    "reason": "삼성전자가 발표한 갤럭시 S25+의 국내 출시 사양입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
-    "variant": "galaxy-s25-plus"
+    "reason": "삼성전자가 발표한 갤럭시 S25+의 국내 출시 사양입니다.",
+    "variant": "galaxy-s25-plus",
+    "layout": {
+      "url": "https://www.samsung.com/uk/support/model/SM-S936BZKDEUB/",
+      "source": "갤럭시 S25+ 수리 가이드",
+      "reason": "수리 가이드의 분해도와 기판 사진을 바탕으로 그렸습니다. 부품의 세부 치수와 배선은 근사치입니다."
+    }
   },
   {
     "firm": "005930",
@@ -29,8 +39,13 @@
     "spec": "스냅드래곤 8 엘리트 · 256 GB · 512 GB · 1 TB",
     "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EA%B0%A4%EB%9F%AD%EC%8B%9C-s25-%EC%8B%9C%EB%A6%AC%EC%A6%88-%EA%B3%B5%EA%B0%9C",
     "source": "삼성전자 뉴스룸 · 갤럭시 S25 시리즈 공개",
-    "reason": "삼성전자가 발표한 갤럭시 S25 울트라의 국내 출시 사양입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
-    "variant": "galaxy-s25-ultra"
+    "reason": "삼성전자가 발표한 갤럭시 S25 울트라의 국내 출시 사양입니다.",
+    "variant": "galaxy-s25-ultra",
+    "layout": {
+      "url": "https://www.samsung.com/uk/support/model/SM-S938BZKDEUB/",
+      "source": "갤럭시 S25 울트라 수리 가이드",
+      "reason": "수리 가이드의 분해도와 기판 사진을 바탕으로 그렸습니다. 부품의 세부 치수와 배선은 근사치입니다."
+    }
   },
   {
     "firm": "co-703850687b",
@@ -40,8 +55,13 @@
     "spec": "A18 · 15.5cm OLED",
     "url": "https://support.apple.com/ko-kr/121029",
     "source": "Apple · iPhone 16 기술 사양",
-    "reason": "애플이 공개한 아이폰 16의 칩과 화면 대각선 길이입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
-    "variant": "iphone-16"
+    "reason": "애플이 공개한 아이폰 16의 칩과 화면 대각선 길이입니다.",
+    "variant": "iphone-16",
+    "layout": {
+      "url": "https://support.apple.com/en-gb/120648",
+      "source": "아이폰 16 내부 보기",
+      "reason": "애플의 내부 배치도와 분해 사진을 바탕으로 그렸습니다. 부품의 세부 치수와 배선은 근사치입니다."
+    }
   },
   {
     "firm": "co-703850687b",
@@ -51,8 +71,13 @@
     "spec": "A18 · 17.0cm OLED",
     "url": "https://support.apple.com/ko-kr/121030",
     "source": "Apple · iPhone 16 Plus 기술 사양",
-    "reason": "애플이 공개한 아이폰 16 Plus의 칩과 화면 대각선 길이입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
-    "variant": "iphone-16-plus"
+    "reason": "애플이 공개한 아이폰 16 Plus의 칩과 화면 대각선 길이입니다.",
+    "variant": "iphone-16-plus",
+    "layout": {
+      "url": "https://support.apple.com/en-us/120665",
+      "source": "아이폰 16 Plus 내부 보기",
+      "reason": "애플의 내부 배치도와 분해 사진을 바탕으로 그렸습니다. 부품의 세부 치수와 배선은 근사치입니다."
+    }
   },
   {
     "firm": "co-703850687b",
@@ -62,7 +87,60 @@
     "spec": "A18 Pro · 15.9cm OLED",
     "url": "https://support.apple.com/ko-kr/121031",
     "source": "Apple · iPhone 16 Pro 기술 사양",
-    "reason": "애플이 공개한 아이폰 16 Pro의 칩과 화면 대각선 길이입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
-    "variant": "iphone-16-pro"
+    "reason": "애플이 공개한 아이폰 16 Pro의 칩과 화면 대각선 길이입니다.",
+    "variant": "iphone-16-pro",
+    "layout": {
+      "url": "https://support.apple.com/ko-kr/120805",
+      "source": "아이폰 16 Pro 내부 보기",
+      "reason": "애플의 내부 배치도와 분해 사진을 바탕으로 그렸습니다. 부품의 세부 치수와 배선은 근사치입니다."
+    }
+  },
+  {
+    "firm": "005930",
+    "series": "갤럭시",
+    "short": "Z 플립8",
+    "name": "갤럭시 Z 플립8",
+    "spec": "핑크 · 4,300 mAh · 후면 50 MP + 12 MP",
+    "url": "https://www.samsung.com/sec/smartphones/galaxy-z-flip8/specs/",
+    "source": "삼성전자 · 갤럭시 Z 플립8 스펙",
+    "reason": "제조사가 공개한 국내 출시 색상과 제품 사양입니다.",
+    "variant": "galaxy-z-flip8",
+    "layout": {
+      "url": "https://www.samsung.com/uk/support/model/SM-F776BZKGEUB/",
+      "source": "갤럭시 Z 플립8 수리 가이드",
+      "reason": "SM-F776X 수리 가이드 46·91·113·202쪽의 힌지와 위아래 기판 배치를 참고했습니다. 부품의 세부 치수와 배선은 근사치입니다."
+    }
+  },
+  {
+    "firm": "005930",
+    "series": "갤럭시",
+    "short": "Z 폴드8",
+    "name": "갤럭시 Z 폴드8",
+    "spec": "라벤더 · 4,800 mAh · 후면 50 MP + 50 MP",
+    "url": "https://www.samsung.com/sec/smartphones/galaxy-z-fold8/specs/",
+    "source": "삼성전자 · 갤럭시 Z 폴드8 스펙",
+    "reason": "제조사가 공개한 국내 출시 색상과 제품 사양입니다.",
+    "variant": "galaxy-z-fold8",
+    "layout": {
+      "url": "https://www.samsung.com/uk/support/model/SM-F971BLVBEUB/",
+      "source": "갤럭시 Z 폴드8 수리 가이드",
+      "reason": "SM-F971X 수리 가이드 104·121·137·145쪽의 기판과 리본 케이블 배치를 참고했습니다. 부품의 세부 치수와 배선은 근사치입니다."
+    }
+  },
+  {
+    "firm": "co-703850687b",
+    "series": "아이폰",
+    "short": "Duo",
+    "name": "아이폰 듀오",
+    "spec": "나이트 스카이 · A20 Pro · 후면 48 MP + 48 MP",
+    "url": "https://www.apple.com/kr/iphone-duo/specs/",
+    "source": "Apple · iPhone Duo 제품 사양",
+    "reason": "제조사가 공개한 국내 출시 색상과 제품 사양입니다.",
+    "variant": "iphone-duo",
+    "layout": {
+      "url": "https://support.apple.com/en-gb/127676",
+      "source": "아이폰 듀오 내부 보기",
+      "reason": "후면 유리와 커버 화면을 각각 분리한 애플 내부 배치도를 참고했습니다. 부품의 세부 치수와 배선은 근사치입니다."
+    }
   }
 ]

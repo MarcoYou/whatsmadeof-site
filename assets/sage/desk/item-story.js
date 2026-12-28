@@ -46,7 +46,7 @@ function example(slug,key){
  }
  if(slug==='space-starship'&&['root','L0','L3','L4'].includes(key))return launch
 }
-export function storyCard({slug,nodes,name,stage,groups,children,thumb,drawingView,esc,ic}){
+export function storyCard({slug,nodes,name,partSpec=k=>nodes[k].spec,stage,groups,children,thumb,drawingView,esc,ic}){
  const story=document.getElementById('story')
  function context(key){
   const whole=key==='root',parent=key.split('-')[0]
@@ -54,7 +54,7 @@ export function storyCard({slug,nodes,name,stage,groups,children,thumb,drawingVi
   if(stage){
    const i=Math.max(0,Math.min(groups.indexOf(key)-1,groups.length-3))
    const steps=groups.slice(i,i+3).map(k=>[k,name(k)])
-   return {heading:'공정 순서',steps,question:whole?'첫 단계에서는 무엇을 하나요?':'',answer:whole?nodes[groups[0]].spec:''}
+   return {heading:'공정 순서',steps,question:whole?'첫 단계에서는 무엇을 하나요?':'',answer:whole?partSpec(groups[0]):''}
   }
   if(!parts.length){
    const path=[...new Set(['root',parent,key])]
@@ -62,16 +62,16 @@ export function storyCard({slug,nodes,name,stage,groups,children,thumb,drawingVi
    // Use the local explanatory quote, never supplier claims from a different node.
    for(const {quote} of nodes[key].materials||[]){
     const match=quote?.match(/^([^:：]{2,22})[:：] (.{6,90}다\.)$/u)
-    if(match&&match[2]!==nodes[key].spec)return {...position,question:match[1]+'의 역할은?',answer:match[2]}
+    if(match&&match[2]!==partSpec(key))return {...position,question:match[1]+'의 역할은?',answer:match[2]}
    }
-   if(parent!==key&&nodes[parent].spec&&nodes[parent].spec!==nodes[key].spec){
-    return {...position,question:name(parent)+'의 구성은?',answer:nodes[parent].spec}
+   if(parent!==key&&partSpec(parent)&&partSpec(parent)!==partSpec(key)){
+    return {...position,question:name(parent)+'의 구성은?',answer:partSpec(parent)}
    }
    return position
   }
   const keys=parts.slice(0,3)
-  const focus=keys.find(k=>nodes[k].spec&&nodes[k].spec!==nodes[key].spec)
-  const answer=focus?nodes[focus].spec:''
+  const focus=keys.find(k=>partSpec(k)&&partSpec(k)!==partSpec(key))
+  const answer=focus?partSpec(focus):''
   return {heading:'주요 구성',steps:keys.map(k=>[k,name(k)]),siblings:true,
    question:answer?name(focus)+'의 특징은?':'',answer}
  }

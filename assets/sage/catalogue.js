@@ -69,12 +69,12 @@ const sageCatalogue=(()=>{
     cache.set(slug,data)
     return data
   }
-  async function load(slug,signal){
+  async function load(slug,signal,customArt){
     if(!/^[a-z0-9-]+$/.test(slug))throw Error('제품 주소를 확인하세요.')
     const stages=slug===process, starship=slug==="space-starship"
     const [data,art]=await Promise.all([
       page(slug,signal),
-      stages||starship?null:loadJson(base+'models/'+slug+'.json?v='+artVersion(slug),signal)
+      stages||starship?null:customArt||loadJson(base+'models/'+slug+'.json?v='+artVersion(slug),signal)
     ])
     const {page:info,companies}=data
     const {nodes,title,sector}=info

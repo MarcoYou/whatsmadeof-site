@@ -1,7 +1,7 @@
 // The archive remains complete. Only validated downward references expand
 // the POC. Sharing a material, a supplier or a part family is not containment.
 import db from './hierarchy-data.js?v=study1'
-import {profiles} from './item-evidence.js?v=poc6'
+import {profiles} from './item-evidence.js?v=phone1'
 
 export const phone='electronics-phone'
 export const handsets=profiles[phone+'/root'].items
@@ -28,6 +28,10 @@ for(const f of families){
 export const drawings=new Set([...roots,...[...membership.values()].flatMap(s=>[...s])])
 export const inFamily=(slug,id)=>!id||membership.get(id)?.has(slug)
 export const modelFor=id=>handsets.find(m=>m.id===id)
+export function preferredPhone(){
+ try{return modelFor(sessionStorage.getItem('wmo-phone'))?.id||handsets[0].id}
+ catch{return handsets[0].id}
+}
 export const pickProducts=(all,ids=drawings)=>Object.fromEntries([...ids].map(slug=>[slug,all[slug]]))
 
 export function sceneScope(views,places){

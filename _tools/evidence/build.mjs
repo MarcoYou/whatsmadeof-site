@@ -25,7 +25,9 @@ for(const {slug,market,production,source,url,note,scope} of read('regions.json')
 // These specifications describe marketed models, not part-level fitment.
 for(const phone of read('phones.json')){
  assert(phone.series && /^[a-z0-9-]+$/.test(phone.variant))
- claims.push({...phone,path:'electronics-phone/root',basis:'official',model:phone.name})
+ const path='electronics-phone/root'
+ claims.push({...phone,path,basis:'official',model:phone.name})
+ documents.push({...phone.layout,path,variant:phone.variant,scope:'structure'})
 }
 const mac=read('mac-studio.json')
 const source='Apple · Mac Studio (2025) 공식 분해도와 부품표'
@@ -56,7 +58,7 @@ for(const {path,source,url,reason,scope,basis,model,firm,spec,series,variant} of
  const profile=profiles[path]??={items:[],documents:[]}
  if(!Object.hasOwn(lookup,url)){lookup[url]=refs.length;refs.push(url)}
  const note={source,ref:lookup[url],reason}
- if(scope){profile.documents.push({...note,scope});continue}
+ if(scope){profile.documents.push({...note,scope,variant});continue}
  assert(['example','teardown','official'].includes(basis))
  assert(!firm||index.companies[firm]||firms[firm],path+' '+firm)
  assert(model?spec&&model.trim():firm,path)
