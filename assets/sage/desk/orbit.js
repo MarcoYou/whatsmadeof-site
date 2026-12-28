@@ -10,40 +10,34 @@ const ease=t=>t*t*(3-2*t)
 
 // Orthographic inspection of the original design geometry. A part always
 // uses the same ID as its SVG counterpart and the right-hand hierarchy.
-export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint,art}){
+export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,repaint,art}){
  const rocket=slug==='space-starship'
  const {outerMesh=[],partialMesh,panelOffsets}=art
  const car=slug.startsWith('automotive-tesla-model-')
- const section=car?['L8',0]:slug==='ai-dgx-spark'?['L8',74.8]:art.cutPlane
+ const spark=slug==='ai-dgx-spark'
+ const section=car?['L8',0]:spark?['L8',74.8]:art.cutPlane
  let sheet
- const projected=()=>!!sheet?.projected()
- function turn(){if(projected())zoom=sheet.start(quiet())}
  const life=new AbortController(),{signal}=life
  let scene,camera,renderer,material,picker,direction,parts=[],size,animation
  let selected=null,split=false,gap=0,yaw=home[0],pitch=home[1],zoom=1
- let pendingPose,sectionMaterial,sectioned=false
+ let pendingPose,sectionMaterial,outline,sectioned=false
  const upright=[false,false]
- let loading=false,enabled=false,disposed=false
+ let loading=false,disposed=false
  const panel=document.createElement('div')
  panel.className='orbit-panel'
  panel.hidden=true
- panel.innerHTML='<div class="orbit-head"><button type="button" class="kit-caption" aria-label="원래 도면으로 돌아가기"><i class="kit-icon" data-icon="arrow-left" aria-hidden="true"></i>도면</button><span class="kit-caption" role="status">입체 구조 예시</span><label class="orbit-angle"><select class="kit-caption" aria-label="입체도 보는 방향"><option value="custom" disabled>자유</option><option value="iso">기본</option><option value="front">앞</option><option value="back">뒤</option><option value="left">왼쪽</option><option value="right">오른쪽</option><option value="top">위</option><option value="bottom">아래</option></select><i class="kit-icon" data-icon="chevron-down" aria-hidden="true"></i></label></div>'
- const notice=panel.querySelector('span'),control=panel.querySelector('select')
- // A registered projection keeps its full stage. Share the header with the
- // part path and the assembly button instead of shrinking the canvas.
- const head=panel.querySelector('.orbit-head')
- if(aligned){
-  head.hidden=true
-  host.closest('.stage').querySelector('.stagehead').insertBefore(head,host.closest('.stage').querySelector('.drag-mode'))
- }
+ const angle=document.createElement('label')
+ angle.className='orbit-angle pill'
+ angle.hidden=true
+ angle.innerHTML='<select class="kit-caption" aria-label="회전 방향"><option value="custom" disabled>자유</option><option value="iso" selected>기본</option><option value="front">앞</option><option value="back">뒤</option><option value="left">왼쪽</option><option value="right">오른쪽</option><option value="top">위</option><option value="bottom">아래</option></select><i class="kit-icon" data-icon="chevron-down" aria-hidden="true"></i>'
+ const control=angle.querySelector('select')
+ host.closest('.stage').querySelector('.drag-mode').before(angle)
  host.append(panel)
- const hint=msg=>{notice.textContent=msg}
- const visible=()=>enabled&&!!renderer
+ const visible=()=>!panel.hidden
  function cancel(){cancelAnimationFrame(animation);animation=0}
  function frame(){
   if(!visible())return
   host.toggleAttribute('data-upright',!sheet&&!selected&&upright[Number(split>=.5)])
-  if(projected())return
   const el=renderer.domElement,W=el.clientWidth,H=el.clientHeight
   if(!W||!H)return
   if(!size||size[0]!==W||size[1]!==H){
@@ -55,7 +49,10 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
   const right=[-c,s,0],up=[-s*b,-c*b,a]
   direction.set(s*a,c*a,b)
   if(sectionMaterial){
-   for(const mesh of parts)if(mesh.userData.key.split('-')[0]===section[0])mesh.material=sectioned?sectionMaterial:material
+   for(const mesh of parts)if(mesh.userData.key.split('-')[0]===section[0]){
+    mesh.material=sectioned?sectionMaterial:material
+    if(mesh.children.length)mesh.children[0].visible=!sectioned
+   }
   }
   if(sheet){
    sheet.fit({parts,right,up,direction,selected,gap,W,H,camera,zoom,yaw,pitch})
@@ -63,10 +60,14 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
    return
   }
   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity,z1=-Infinity
+  const seated=!selected&&gap===0
+  // The closed Spark exposes the bottom, rear connectors and outer casing.
+  // Keep subpixel cooling fins from bleeding through its opaque lid at a tilt.
+  const closedSpark=spark&&seated&&!sectioned
   for(const mesh of parts){
    const {key,delta,center,half}=mesh.userData
-   const seated=!selected&&gap===0
    mesh.visible=(!selected||key===selected||key.split('-')[0]===selected)&&
+    (!closedSpark||/^L[048]-/.test(key))&&
     (!mesh.userData.skin||(seated&&!sectioned))&&
     (!art.replacePanels?.includes(key)||!seated||sectioned||mesh.userData.skin)&&
     (!art.solidShell||!seated||sectioned||mesh.userData.skin)&&
@@ -122,36 +123,42 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
   sectioned=section
   selected=key||null;split=open;zoom=1
   sheet?.center()
-  if(!visible()||projected()){gap=+open;return}
+  if(!visible()){gap=+open;return}
   if(moving&&gap!==+open)tween(yaw,pitch,+open,540)
   else{cancel();gap=+open;frame()}
  }
+ // Unlocking only enables input. The SVG remains visible and pickable
+ // until a real turn has an angle and a ready renderer.
  function restore(){
+  pendingPose=null
   cancel()
-  zoom=1;gap=+split
-  ;[yaw,pitch]=home
   control.value='iso'
+  angle.removeAttribute('aria-busy')
+  ;[yaw,pitch]=home
+  gap=+split
+  if(!visible())return
+  panel.hidden=true
   sheet?.home()
-  frame()
+  delete host.dataset.orbit
+  delete host.dataset.upright
+  delete host.dataset.projection
+  delete host.dataset.starship
+  repaint()
+ }
+ function setRotation(active){
+  angle.hidden=!active
+  if(!active)restore()
  }
  function drag(x,y){
-  if(!visible())return
-  turn()
-  cancel()
-  gap=+split
-  yaw=wrap(yaw+180*x/Math.max(1,renderer.domElement.clientWidth))
-  pitch=wrap(pitch+180*y/Math.max(1,renderer.domElement.clientHeight))
-  control.value='custom'
-  frame()
+  stepAngle(180*x/Math.max(1,host.clientWidth),180*y/Math.max(1,host.clientHeight))
  }
  function stepAngle(x,y){
-  if(!visible())return
-  turn()
-  control.value='custom'
-  cancel();yaw=wrap(yaw+x);pitch=wrap(pitch+y);gap=+split;frame()
+  // Keep the entire first gesture, even while geometry is decompressing.
+  const from=pendingPose||{yaw,pitch}
+  request({yaw:wrap(from.yaw+x),pitch:wrap(from.pitch+y),angle:'custom'})
  }
  function hit(e){
-  if(!visible()||projected())return null
+  if(!visible())return null
   const r=renderer.domElement.getBoundingClientRect()
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return null
   const targets=parts.filter(m=>m.visible)
@@ -177,58 +184,49 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
    if(neighbor)return neighbor
   }
  }
- // A visit can be restored after this product's WebGL scene was released.
- // Remember the angle in memory only, including a locked non-default view.
  function pose(){
-  return visible()?{yaw,pitch,angle:control.value,sheet:projected()}:pendingPose
- }
- function applyPose(){
-  if(!pendingPose||!visible())return
-  cancel()
-  const saved=pendingPose
-  pendingPose=null
-  yaw=saved.yaw;pitch=saved.pitch;control.value=saved.angle
-  if(saved.sheet)sheet?.home()
-  else if(projected())sheet.start(true)
-  frame()
- }
- function suspend(){
-  enabled=false;pendingPose=null
-  panel.hidden=true;head.hidden=true
-  delete host.dataset.orbit
-  delete host.dataset.upright
-  restore()
+  return pendingPose||(visible()?{yaw,pitch,angle:control.value}:null)
  }
  function restorePose(saved){
-  if(!saved){
-   if(enabled||!panel.hidden)suspend()
-   return
+  if(!saved||angle.hidden)return restore()
+  request(saved)
+ }
+ function request(next){
+  if(disposed||angle.hidden)return
+  pendingPose=next
+  control.value=next.angle
+  if(renderer)applyPose()
+  else if(!loading)open()
+ }
+ function applyPose(){
+  if(!pendingPose)return
+  const target=pendingPose
+  const moving=visible()&&target.angle!=='custom'
+  pendingPose=null
+  angle.removeAttribute('aria-busy')
+  cancel()
+  if(!visible()){
+   interrupt()
+   panel.hidden=false
+   const {box,view}=projection()
+   zoom=sheet?sheet.start(quiet()):box[2]/view[2]
+   host.dataset.orbit='ready'
   }
-  pendingPose=saved
-  if(visible())applyPose()
-  else open()
+  gap=+split
+  if(moving)tween(target.yaw,target.pitch,gap,360)
+  else{yaw=target.yaw;pitch=target.pitch;frame()}
  }
- function close(){
-  suspend()
-  original()
-  reset()
-  host.focus({preventScroll:true})
- }
- head.querySelector('button').onclick=close
  control.onchange=()=>{
-  if(sheet&&control.value==='iso'){
-   // Rejoin the original high-resolution layer at the matching camera
-   // angle. Unlike Reset, choosing an angle keeps the current zoom.
-   return tween(...home,+split,360,()=>{sheet.home();repaint()})
-  }
-  turn()
-  const target=sides[control.value]
-  if(target)tween(...target,+split,360)
+  const key=control.value
+  if(key==='iso')return restore()
+  const target=sides[key]
+  if(target)request({yaw:target[0],pitch:target[1],angle:key})
  }
  function cleanup(){
   observer.disconnect()
-  for(const part of parts)part.geometry.dispose()
+  for(const part of parts)part.traverse(object=>object.geometry.dispose())
   parts=[]
+  outline?.dispose();outline=null
   sectionMaterial?.dispose();sectionMaterial=null
   material?.dispose()
   if(renderer){
@@ -238,32 +236,21 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
    renderer=null;size=null
   }
  }
- async function open(slide){
-  if(visible())return
-  enabled=true;panel.hidden=false;head.hidden=false
-  if(rocket)host.dataset.starship='sheet'
-  if(aligned)host.dataset.projection='print'
-  if(loading)return
-  if(renderer){
-   host.dataset.orbit='ready';if(!sheet)reset();applyPose();return
-  }
-  loading=true;control.disabled=true;hint('입체도 준비 중')
+ async function open(){
+  loading=true
+  angle.setAttribute('aria-busy','true')
   try{
    const [rows,,rocketView]=await Promise.all([
     sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
-    rocket?import('./starship-orbit.js?v=layers3'):aligned?import('./aligned-orbit.js?v=link1'):null,
-    // Fetch in parallel, but do not block the control with WebGL setup.
-    slide
+    rocket?import('./starship-orbit.js?v=layers3'):aligned?import('./aligned-orbit.js?v=link1'):null
    ])
-   if(disposed||!enabled)return
+   if(disposed||!pendingPose)return
    const T=globalThis.THREE
    if(aligned){
     sheet=rocketView.alignedOrbit(T,host,projection)
-    sheet.home()
    }else if(rocket){
     sheet=await rocketView.starshipOrbit(T,rows,host,projection)
-    if(disposed||!enabled){sheet.material.dispose();return}
-    sheet.home()
+    if(disposed||!pendingPose){sheet.material.dispose();sheet=null;return}
    }
    renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})
    renderer.setPixelRatio(sheet?2:Math.min(2,window.devicePixelRatio||1))
@@ -296,6 +283,18 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
    }
    if(partialMesh)for(const row of partialMesh)add(row,false,true)
    if(!car)for(const row of outerMesh)add(row,true)
+   // Use the print's muted contour on structural edges. Skip tiny hardware
+   // and dense meshes where linework would obscure the drawing's colours.
+   if(!rocket){
+    outline=new T.LineBasicMaterial({color:0x23262b,transparent:true,opacity:.35,depthWrite:false})
+    const detail=bounds[0].getSize(new T.Vector3()).length()*.08
+    for(const mesh of parts){
+     if(spark&&mesh.userData.key==='L8-0')continue
+     if(mesh.userData.half.length()*2<detail||mesh.geometry.attributes.position.count>9000)continue
+     const edges=new T.EdgesGeometry(mesh.geometry,45)
+     mesh.add(new T.LineSegments(edges,outline))
+    }
+   }
    // Use the product dimensions, not the current camera angle, so dragging
    // and zooming never move a control under the user's finger.
    bounds.forEach((box,i)=>{
@@ -304,26 +303,27 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
    })
    const lamp=(x,y,z,power)=>{
     const l=new T.DirectionalLight(0xffffff,power)
-    l.position.set(x,y,z);camera.add(l)
+    // Aim in camera space too. A world-origin target would turn all three
+    // sources into one headlight on large assemblies, flattening the sides.
+    l.position.set(x,y,z);camera.add(l,l.target)
    }
-   scene.add(camera,new T.AmbientLight(0xffffff,.46))
-   lamp(-.6,1,1,.57);lamp(1,.4,-.5,.29);lamp(.2,-.7,.6,.16)
+   scene.add(camera,new T.AmbientLight(0xffffff,.35))
+   lamp(-.55,1,.75,.7);lamp(.8,.5,-.6,.18);lamp(-.2,-.7,.6,.12)
    panel.append(renderer.domElement)
    observer.observe(renderer.domElement)
-   control.disabled=false;hint('입체 구조 예시')
-   host.dataset.orbit='ready'
-   if(!sheet)reset()
    applyPose()
   }catch(e){
-   if(disposed||!enabled)return
-   cleanup();enabled=false;pendingPose=null;head.hidden=true;delete host.dataset.projection;original()
-   delete host.dataset.starship
-   hint('입체도를 열 수 없습니다')
+   if(disposed)return
+   const requested=!!pendingPose||visible()
+   restore()
+   cleanup()
+   if(!requested)return
+   original()
    console.warn('입체도 표시 실패',e)
   }finally{loading=false}
  }
- return {open,visible,projected,setView,restore,pose,restorePose,hit,drag,stepAngle,
+ return {setRotation,visible,setView,restore,pose,restorePose,hit,drag,stepAngle,
   scale(n){zoom=n;frame()},
-  dispose(){disposed=true;cancel();life.abort();cleanup();panel.remove();head.remove();delete host.dataset.projection;delete host.dataset.starship}
+  dispose(){disposed=true;cancel();life.abort();cleanup();panel.remove();angle.remove();delete host.dataset.projection;delete host.dataset.starship}
  }
 }

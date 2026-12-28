@@ -2,8 +2,8 @@
 import {watchCloses} from './market.js'
 import shell from "./shell.js?v=qty1"
 import index from "../supply/index.js?v=layers3"
-import {rocketProjection} from "./drawing.js?v=pad1"
-import {mount} from "./mount.js?v=tree2"
+import {rocketProjection} from "./drawing.js?v=orbit1"
+import {mount} from "./mount.js?v=orbit1"
 const aliases={starlink:'space-starlink',models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 // The manufacturer is an evidence filter on a common EV platform.
 const platform='automotive-platform'
@@ -147,7 +147,7 @@ export async function start(context){
   readJSON('brands/kinds.json').catch(()=>({})),readJSON('company-names.ko.json').catch(()=>({})),
   readJSON('company-markets.json').catch(()=>null),readJSON('movers.json?v=close1').catch(()=>null),
   request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
-  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live','starship'].map(n=>style(n+'.css'+(n==='supply'?'?v=seg2':n==='pages'?'?v=inset1':n==='live'?'?v=tree2':n==='screen'?'?v=pad1':n==='starship'?'?v=tree1':'')))
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live','starship'].map(n=>style(n+'.css'+(n==='supply'?'?v=seg2':n==='pages'?'?v=inset1':n==='live'?'?v=orbit1':n==='screen'?'?v=pad1':n==='starship'?'?v=orbit1':'')))
  ])
  assets={...context,geo,brands,kinds,names,markets,movers,trade}
  checkCloses=watchCloses(assets,data=>mounted?.updateMovers(data))

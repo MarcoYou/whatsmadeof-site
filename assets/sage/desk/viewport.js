@@ -4,8 +4,8 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.6,5]}){
   const pointers=new Map()
   let frame,scale=1,dx=0,dy=0,press,gesture
-  const in3D=()=>orbit?.visible()&&!orbit?.projected?.()
-  const canTurn=()=>orbit?.visible()&&host.dataset.drag==='rotate'
+  const in3D=()=>orbit?.visible()
+  const canTurn=()=>orbit&&host.dataset.drag==='rotate'
   const base=()=>frame||[0,0,host.clientWidth,host.clientHeight]
   function update(){
     const [x,y,w,h]=base()
@@ -57,7 +57,7 @@ export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.
   const on=(event,fn,opts)=>host.addEventListener(event,fn,{...opts,signal:life.signal})
   const near=e=>press&&Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)<5
   on('pointerdown',e=>{
-    if(e.button!==0||pointers.size>=2||e.target.closest('.orbit-head'))return
+    if(e.button!==0||pointers.size>=2)return
     // Browsers can retarget touches on narrow foil edges to adjacent shapes.
     const under=precise&&e.pointerType==='touch'?host.ownerDocument.elementFromPoint(e.clientX,e.clientY):null
     const fragment=(under&&host.contains(under)?under:e.target).closest('[data-piece]')
@@ -103,7 +103,7 @@ export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.
     zoom(Math.exp(-e.deltaY*.01),{x:e.clientX,y:e.clientY})
   },{passive:false})
   on('keydown',e=>{
-    if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('.orbit-head'))return
+    if(e.altKey||e.ctrlKey||e.metaKey)return
     if(e.key==='+'||e.key==='=')zoom(1.18)
     else if(e.key==='-')zoom(1/1.18)
     else if(e.key==='Home'||e.key==='0')reset()

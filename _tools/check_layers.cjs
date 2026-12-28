@@ -188,10 +188,11 @@ async function verify(browser){
    await press('#sgSplit')
    await checkMode(slug,'partial')
    await press('button.drag-mode[aria-pressed=false]')
-   await q('#model[data-orbit=ready]').waitFor()
+   assert.equal(await model.getAttribute('data-orbit'),null)
    // Use the same oblique angle across the cycle. A front/side view can
    // hide the gap between layers, especially on thin LNG panels.
    await model.press('ArrowLeft')
+   await q('#model[data-orbit=ready]').waitFor()
    const pictures=[]
    for(const expected of ['partial','exploded','assembled','partial']){
     if(pictures.length)await press('#sgSplit')
@@ -211,7 +212,7 @@ async function verify(browser){
    }
    assert.equal(new Set(pictures.slice(0,3)).size,3,slug+' 3D layers do not separate')
    assert(pictures[0]===pictures[3],slug+' partial 3D view changed after cycle')
-   await press('.orbit-head button')
+   await press('button.drag-mode[aria-pressed=true]')
    await checkMode(slug,'partial')
    console.log(engine,input,'PASS',slug,'three distinct rotated layers, angle and drawing recovery')
   }

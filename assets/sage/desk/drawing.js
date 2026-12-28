@@ -1,7 +1,7 @@
-import {orbit} from './orbit.js?v=pad1'
+import {orbit} from './orbit.js?v=orbit1'
 import {gapFor,stackBand} from './layer-control.js?v=layers3'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=sedan1'
-import {viewport} from './viewport.js?v=layers3'
+import {viewport} from './viewport.js?v=orbit1'
 import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
   return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))
@@ -109,7 +109,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
       return true
     }
     const solid=orbit(host,slug,{
-      art:data,aligned:data.alignedOrbit,reset:()=>camera.reset(),quiet,projection:()=>({box,view,fullBoxes,mode}),repaint:()=>camera.zoom(1),
+      art:data,aligned:data.alignedOrbit,interrupt:finish,quiet,projection:()=>({box,view,fullBoxes,mode}),repaint:()=>camera.zoom(1),
       original:onFixed
     })
     const camera=viewport(host,{
@@ -334,7 +334,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
     }
     function display(k,m,explicit=false,animate=true,tap){
       const movingSolid=explicit
-      if(solid.visible()&&!solid.projected()){animate=false;explicit=false;tap=null}
+      if(solid.visible()){animate=false;explicit=false;tap=null}
       if(transition&&!transition.assembly)finish()
       if(k||active){
         focus(k,tap,animate,m)
@@ -377,7 +377,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
       sampleCache.clear()
       projections.clear()
     }
-    return {sample,zoom:camera.zoom,reset:camera.reset,enableOrbit:solid.open,
+    return {sample,zoom:camera.zoom,reset:camera.reset,setRotation:solid.setRotation,
       pose:solid.pose,restorePose:solid.restorePose,dispose,
       select:(k,tap,animate)=>display(k,mode,false,animate,tap),
       separate:(m,explicit,animate)=>display(null,m,explicit,animate)}

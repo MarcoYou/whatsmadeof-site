@@ -36,31 +36,68 @@ export function hierarchy({slug,nodes,products,esc,ic,href}){
   }).join('')
  }
  function others(k,origin){
-  const parent=k==='root'
-  const matches=parent?parentsFor(slug):peersFor(slug,k)
+  // A drawing's incoming links live in the breadcrumb. Peer parts stay
+  // with the selected component, separate from physical containment.
+  if(k==='root')return ''
+  const matches=peersFor(slug,k)
   if(!matches.length)return ''
   const count=new Set(matches.map(id=>id.split('/')[0])).size
-  const label=parent?'이 구조를 참조한 도면':'같은 부품군의 다른 도면'
-  const note=parent?'구조를 비교하는 사례도 포함합니다.':'세부 규격과 제조사는 다를 수 있어요.'
-  return `<details class="peer-links"><summary class="kit-caption">${label} ${count}개</summary>
-   <p class="kit-caption">${note}</p>${related(k,matches,parent?'parent':'part',origin)}</details>`
+  return `<details class="peer-links"><summary class="kit-caption">같은 부품군의 다른 도면 ${count}개</summary>
+   <p class="kit-caption">세부 규격과 제조사는 다를 수 있어요.</p>${related(k,matches,'part',origin)}</details>`
  }
  function subtree(k,origin){
   return refs(k).map(link=>`<div class="next-drawing">${linkHTML(link,origin)}
     <p class="kit-caption">${esc(link.example)} · ${esc(link.reason)}</p></div>`).join('')+others(k,origin)
  }
  function historyPath(origin){
-  if(!origin)return ''
-  const steps=origin.via.split('~')
-  const links=steps.map((step,i)=>{
-   const [product,key]=step.split('!')[0].split('/')
-   const route=locationRoute(key,steps.slice(0,i).join('~'))
-   const part=key==='root'?'':' · '+nodeLabel(product,key)
-   return `<a class="connection kit-caption" data-action="inside" data-target="${product}" data-route="${route}" href="${esc(href(product,route))}">
-    <span>${i+1}. ${esc(title(product)+part)}</span>${ic('chevron-right')}</a>`
-  })
-  return `<details class="peer-links path-trail"><summary class="kit-caption">탐색 경로 · ${steps.length}단계</summary>
-   ${links.join('')}<p class="kit-caption">${esc(origin.example)} · ${esc(origin.reason)}</p></details>`
+  const steps=origin?.via.split('~')||[]
+  const addresses=steps.map(s=>s.split('!')[0])
+  const parents=parentsFor(slug).filter(addr=>!addresses.includes(addr))
+  if(!origin&&!parents.length)return ''
+
+  // A single known reference can be shown directly even on a fresh visit.
+  // With several sources, let the reader choose without guessing an origin.
+  const single=!origin&&parents.length===1
+  const source=single?structuresFor(...parents[0].split('/')).find(v=>v.product===slug):origin
+  const alternates=single?[]:parents
+  const earlier=addresses.slice(0,-1)
+  const sep=ic('chevron-right')
+  function link(product,route,caption,description){
+   return `<a class="path-back" data-action="inside" data-target="${product}" data-route="${route}" href="${esc(href(product,route))}"
+    title="${esc(description)}" aria-label="${esc(description)}"><span>${esc(caption)}</span></a>`
+  }
+  const prior=earlier.map((address,i)=>{
+   const [product,key]=address.split('/')
+   const name=title(product)+(key==='root'?'':' · '+nodeLabel(product,key))
+   return link(product,locationRoute(key,steps.slice(0,i).join('~')),name,name)
+  }).join('')
+  const more=earlier.length||alternates.length
+  const options=[earlier.length?'이전 경로':'',alternates.length?'참조 도면':''].filter(Boolean).join(' 및 ')
+  const picker=more?`<button class="path-options kit-caption" data-action="path-options" aria-expanded="false" aria-controls="path-list"
+   title="${options}" aria-label="${options}">${source?ic('more'):'참조 도면'+ic('chevron-down')}</button>`:''
+  let links='',current=title(slug)
+  if(source){
+   const {slug:product,key,relation,example,layer}=source
+   const name=title(product),part=nodeLabel(product,key)
+   const route=single?locationRoute(key,slug+'/root!'+key+'!parent'):locationRoute(key,origin.prior)
+   const productRoute=key==='root'?route:locationRoute('root',origin?.prior)
+   links=link(product,productRoute,name,name+' 전체 보기')+sep
+   // The Spark's fitted drive and the illustrated 990 PRO differ in length.
+   const drive=product==='ai-dgx-spark'&&key==='L1-2'&&slug==='semiconductor-nvme-ssd'
+   if(key!=='root')links+=link(product,route,drive?'SSD 2242':part,name+' · '+part)+sep
+   if(drive)current='2280 예시'
+   else if(product===slug)current=nodeLabel(slug,layer)
+   else if(relation==='example')current='구조 예시'
+   else if(relation==='detail'&&key!=='root')current='내부 구조'
+   else if(relation==='material'||relation==='part')current=example
+  }
+  const context=source?[title(slug),source.example,source.reason].join(' · '):title(slug)
+  const list=more?`<div id="path-list" hidden>
+   ${prior?'<p>이전 경로</p>'+prior:''}
+   ${alternates.length?(source?'<p>다른 참조 위치</p>':'')+related('root',alternates,'parent',origin):''}</div>`:''
+  return `<nav class="drawing-path kit-caption" aria-label="도면 경로">
+   <div class="path-line">${picker}${source?links:sep}<span class="path-current" aria-current="page" title="${esc(context)}" aria-label="${esc(context)}">${esc(current)}</span></div>
+   ${list}</nav>`
  }
  // Common materials can occur at hundreds of positions. Keep a short list
  // flat and group longer results by industry and drawing.

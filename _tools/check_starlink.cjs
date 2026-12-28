@@ -1,11 +1,13 @@
-// End-to-end contract of a product reached from an illustration. Chromium on localhost.
-const {chromium}=require('playwright')
+// End-to-end contract of a product reached from an illustration. Chromium or WebKit on localhost.
+const {chromium,webkit}=require('playwright')
 const assert=require('node:assert/strict')
 const {readFileSync}=require('node:fs')
 const {join}=require('node:path')
-const [base='http://127.0.0.1:8000/']=process.argv.slice(2)
+const [base='http://127.0.0.1:8000/',engine='chromium']=process.argv.slice(2)
 const pageFile=readFileSync(join(__dirname,'../assets/sage/supply/pages/space-starlink.js'),'utf8')
 const {page:{nodes}}=JSON.parse(pageFile.slice('window.WMChain='.length).trim().replace(/;$/,''))
+const labels=readFileSync(join(__dirname,'../assets/sage/desk/hierarchy-data.js'),'utf8')
+const {quantities}=JSON.parse(labels.replace(/^export default /,'').trim().replace(/;$/,''))
 const leaves=Object.keys(nodes).filter(k=>k.includes('-'))
 async function test(browser){
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'})
@@ -36,7 +38,7 @@ async function test(browser){
   const before=await layout()
   await click('.stagehead button.drag-mode[aria-pressed=false]')
   assert.equal(await q('button.drag-mode').getAttribute('aria-pressed'),'true')
-  await q('#model[data-orbit=ready][data-projection=print]').waitFor()
+  assert.equal(await q('#model').getAttribute('data-orbit'),null)
   assert.deepEqual(await layout(),before,'arming rotation must preserve the original print')
   const r=await q('#model').boundingBox()
   await page.mouse.move(r.x+r.width/2,r.y+r.height/2)
@@ -62,7 +64,7 @@ async function test(browser){
    })
    assert(bounds.every(v=>v>0),direction+' image missing or clipped '+bounds)
   }
-  await click('.orbit-head button')
+  await click('button.drag-mode[aria-pressed=true]')
   assert.equal(await q('button.drag-mode').getAttribute('aria-pressed'),'false')
   assert.deepEqual(await layout(),before)
  }
@@ -74,7 +76,9 @@ async function test(browser){
   await click(el)
   await q('#model[data-view=part][data-focus="'+key+'"]').waitFor()
   assert.equal(await q(el).getAttribute('aria-pressed'),'true')
-  assert.equal(await q('#part').textContent(),nodes[key].name)
+  const item=quantities['space-starlink/'+key]
+  assert.equal(await q('#part').textContent(),item?.name??nodes[key].name)
+  assert.equal(await q('#quantity').isVisible(),!!item?.counts.length)
   assert.equal(await q('.detail h2').innerText(),nodes[key].parts.length?'부품 정보':'소재 정보')
   await click('[data-action=overview]')
   await ready('exploded')
@@ -83,9 +87,9 @@ async function test(browser){
  await click('#sgSplit')
  await ready('assembled')
  assert.deepEqual(errors,[])
- console.log('Starlink PASS: illustration, three projections, six directions,',leaves.length,'parts and whole product recovery')
+ console.log(engine,'Starlink PASS: illustration, three projections, six directions,',leaves.length,'parts and whole product recovery')
 }
 ;(async()=>{
- const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+ const browser=await ({chromium,webkit})[engine].launch(engine==='chromium'?{args:['--enable-unsafe-swiftshader']}:{})
  try{await test(browser)}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -17,12 +17,22 @@ async function verify(browser){
  assert.equal(await page.locator('#model').getAttribute('data-view'),'partial')
  await split.tap()
  assert.equal(await page.locator('#model').getAttribute('data-view'),'exploded')
- await page.locator('.stagehead button.drag-mode[aria-pressed=false]').tap()
+ const model=page.locator('#model')
+ const before=await model.boundingBox()
+ const drag=page.locator('.stagehead button.drag-mode')
+ const angle=page.locator('.stagehead .orbit-angle select')
+ await drag.tap()
+ assert.equal(await drag.getAttribute('aria-pressed'),'true')
+ assert.equal(await model.getAttribute('data-orbit'),null)
+ assert.deepEqual(await model.boundingBox(),before)
+ assert.equal(await page.locator('.orbit-head').count(),0)
+ await angle.selectOption('front')
  await page.locator('#model[data-orbit=ready] canvas').waitFor()
  async function check(){
   const result=await page.evaluate(()=>{
    const rect=s=>document.querySelector(s).getBoundingClientRect()
    const canvas=rect('.orbit-panel canvas'),model=rect('#model')
+   const angle=rect('.orbit-angle select'),lock=rect('.drag-mode'),path=rect('#path')
    const obstacles=[...document.querySelectorAll('.stage :is(button,select,.drag-mode)')].filter(e=>e.getClientRects().length)
    const collisions=obstacles.filter(e=>{
     const b=e.getBoundingClientRect()
@@ -43,7 +53,8 @@ async function verify(browser){
     seamless,pad:[pad.width,pad.height,faceWidth,faceHeight],slots:keys.map(bounds),
     targets:keys.every((k,i)=>k.width>=24&&k.height>=24&&k.right<=innerWidth+.1&&
       !overlap(k,reset)&&keys.every((b,j)=>i===j||!overlap(k,b))),
-    contained:canvas.bottom<=model.bottom+.1&&canvas.top>=rect('.orbit-head').bottom-.1,
+    contained:canvas.bottom<=model.bottom+.1&&canvas.top>=model.top-.1,
+    aligned:angle.right<=lock.left+.1&&angle.left>=path.right-.1&&Math.abs((angle.top+angle.bottom)-(lock.top+lock.bottom))<2,
     bottom:reset.top>=canvas.bottom-.1&&keys.every(b=>b.top>=canvas.bottom-.1)&&reset.right<=prev.left+.1,
     direction:up.top<down.top&&prev.left<next.left&&next.right>model.left+model.width/2}
   })
@@ -52,7 +63,7 @@ async function verify(browser){
   assert(result.seamless)
   assert.deepEqual(result.pad,[96,48,88,36])
   assert.deepEqual(result.slots,[[32,0,32,24],[32,24,32,24],[0,0,32,48],[64,0,32,48]])
-  assert.ok(result.contained&&result.width>0&&result.height>0,JSON.stringify(result))
+  assert.ok(result.aligned&&result.contained&&result.width>0&&result.height>0,JSON.stringify(result))
   assert(result.bottom&&result.targets&&result.direction,JSON.stringify(result))
  }
  for(const [width,height] of [[440,748],[320,568],[390,844],[768,1024],[1024,768],[1440,900]]){
@@ -65,11 +76,48 @@ async function verify(browser){
  await check()
  await page.locator('[data-action=reset]').tap()
  assert.equal(await page.locator('.orbit-angle select').inputValue(),'iso')
+ assert.equal(await model.getAttribute('data-orbit'),null)
  await split.tap()
- assert.equal(await page.locator('#model').getAttribute('data-view'),'assembled')
+ assert.equal(await model.getAttribute('data-view'),'assembled')
+ await angle.selectOption('left')
  await check()
+ await drag.tap()
+ assert.equal(await angle.isVisible(),false)
+ assert.equal(await model.getAttribute('data-orbit'),null)
+ assert.deepEqual(await model.boundingBox(),before)
+
+ // A real turn on the DGX chassis must be reversible without a separate
+ // "drawing" button. Preserve the print, including its zoom, on relock.
+ await page.goto(new URL('explore.html#sage/ai-dgx-spark',url).href)
+ await page.locator('.desk[data-slug=ai-dgx-spark] #model[data-ready=true]').waitFor()
+ const print=page.locator('#model>svg')
+ const drawing=()=>print.evaluate(svg=>[getComputedStyle(svg).visibility,svg.getAttribute('viewBox'),
+   svg.parentElement.dataset.view,svg.parentElement.dataset.focus,svg.getBoundingClientRect().toJSON()])
+ const original=await drawing()
+ await page.locator('[data-action=in]').tap()
+ const zoomed=await drawing()
+ assert.notEqual(original[1],zoomed[1])
+ await drag.tap()
+ assert.deepEqual(await drawing(),zoomed)
+ assert.equal(await angle.inputValue(),'iso')
+ await model.press('ArrowLeft')
+ await model.locator('canvas').waitFor()
+ assert.equal(await angle.inputValue(),'custom')
+ assert.equal(await print.isVisible(),false)
+ await drag.tap()
+ assert.deepEqual(await drawing(),zoomed)
+ assert.equal(await angle.isVisible(),false)
+ assert.equal(await model.locator('canvas').isVisible(),false)
+ await drag.tap()
+ assert.equal(await angle.inputValue(),'iso')
+ await angle.selectOption('right')
+ await model.locator('canvas').waitFor()
+ await angle.selectOption('iso')
+ assert.deepEqual(await drawing(),zoomed)
+ await model.press('0')
+ assert.deepEqual(await drawing(),original)
  assert.deepEqual(errors,[])
- console.log(engine,'PASS 88×36 surface, 32×48 sides, 32×24 centre, viewport bounds, zoom, reset and assembly')
+ console.log(engine,'PASS pad, viewport bounds, zoom, assembly, DGX rotation, original print on relock, default and reset')
 }
 ;(async()=>{
  const browser=await ({webkit,chromium})[engine].launch(engine==='chromium'?{args:['--enable-unsafe-swiftshader']}:{})

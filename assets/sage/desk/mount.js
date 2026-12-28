@@ -1,7 +1,7 @@
 
 import {partNav} from './part-nav.js'
-import {selectSegment,segmentSettled} from './segments.js?v=seg1'
-import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=pad1'
+import {selectSegment} from './segments.js?v=seg1'
+import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=orbit1'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=layers3'
 import {viewDefaults} from './view-defaults.js?v=layers3'
 import {supplyPage} from './supply.js?v=seg2'
@@ -10,7 +10,7 @@ import {companyDirectory} from './company-names.js'
 import {homePanels,retainVisits} from './home.js?v=qty1'
 import {favorites} from './favorites.js'
 import {products,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=qty1'
-import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=tree2'
+import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=path1'
 import {mobileNav} from './mobile-nav.js?v=genie1'
 import {makerPicker,modelPicker} from './model-picker.js?v=genie1'
 import tesla from './tesla.js'
@@ -47,8 +47,11 @@ const name=k=>nodeLabel(slug,k)
 
 const modelS=slug==='automotive-tesla-model-s',modelY=slug==='automotive-tesla-model-y'
 const stage=data.stages,isTesla=modelS||modelY,label=stage?'공정':'부품'
-const desk=q('.desk'),workspace=q('#explorer'),panel=q('#page'),menus=qa('nav a')
-const dialog=q('dialog'),inside=q('#inside'),treeView=q('#tree'),host=q('#model')
+const desk=q('.desk'),workspace=q('#explorer'),panel=q('#page'),menus=qa('.kit-nav a')
+const dialog=q('dialog'),inside=q('#inside'),treePanel=q('#tree'),host=q('#model')
+const treeView=document.createElement('div')
+treeView.className='tree-scroll'
+treePanel.append(treeView)
 const life=new AbortController(),signal=life.signal
 const resetNav=mobileNav(q('.kit-nav'),signal)
 const saved=favorites(products,signal,syncFavorites)
@@ -149,7 +152,7 @@ q('.tray h2').innerHTML=ic('layers')+(stage?'제조 순서':sectionName?esc(sect
 q('#all').hidden=stage
 if(stage){
  q('.stage').setAttribute('aria-label','제조 공정도')
- treeView.setAttribute('aria-label','제조 순서')
+ treePanel.setAttribute('aria-label','제조 순서')
 }
 q('.earth').innerHTML=geo
 const globe='<div class="route-art">'+geo.replaceAll('sgGeo','sgLargeGeo')+'</div>'
@@ -164,11 +167,11 @@ function setDrag(value){
  host.dataset.drag=value
  const rotating=value==='rotate'
  mode.setAttribute('aria-pressed',String(rotating))
- mode.title=rotating?'회전 중 · 현재 방향 고정':'고정 중 · 회전 켜기'
+ mode.title=rotating?'회전 켜짐 · 원래 도면으로 고정':'고정 중 · 회전 켜기'
  mode.setAttribute('aria-label',mode.title)
  mode.firstElementChild.dataset.icon=rotating?'refresh':'lock'
+ drawingView.setRotation?.(rotating)
 }
-setDrag(initialView?.drag??defaults.drag)
 // A whole ship shows the location of the hold. Its silhouette is not a
 // physical part such as a double bottom or a membrane.
 function pickDrawing(key,tap){
@@ -176,6 +179,7 @@ function pickDrawing(key,tap){
  select(key,tap)
 }
 const drawingView=stage?processDiagram(host,nodes,select,initialPart):draw(data.art,host,pickDrawing,slug,{movable,modeAtRoot,initialPart,onFixed(){setDrag('fixed');describeDiagram()}})
+setDrag(initialView?.drag??defaults.drag)
 function describeDiagram(){
  const gesture=(host.dataset.drag==='rotate'?' 상하좌우로 끌거나 방향키로 회전.':'')+
   (sectionName&&!focused&&modeAtRoot==='assembled'?' 선박을 누르면 '+sectionName+' 단면을 엽니다.':'')
@@ -242,7 +246,10 @@ function tree(){
  const a=treeView.contains(document.activeElement)?document.activeElement.dataset:null
  const restore=a?.key?'[data-key="'+a.key+'"]':a?.fold?'[data-fold="'+a.fold+'"]':null
  const owner=current.split('-')[0]
- treeView.innerHTML=graph.historyPath(origin)+(focused?'':graph.subtree('root',origin))+groups.map(k=>{
+ // Keep the return path in view while revealing a selected part far down the tree.
+ treePanel.querySelector('.drawing-path')?.remove()
+ treeView.insertAdjacentHTML('beforebegin',graph.historyPath(origin))
+ treeView.innerHTML=(focused?'':graph.subtree('root',origin))+groups.map(k=>{
   const open=folders.has(k),root=owner===k
   const sub=children(k)
   const leaf=t=>{
@@ -523,7 +530,7 @@ function render(route,back,via,switched,view,keyboardStep){
  const viaPath=path.contains(document.activeElement)
  const viaPad=document.activeElement?.closest('.part-pad')
  const prev=screen,hadTree=treeView.contains(document.activeElement)
- const wasInside=!!origin,viaTree=document.activeElement?.matches('.inside-tree,.connection')
+ const wasInside=!!origin,viaTree=document.activeElement?.matches('.inside-tree,.connection,.path-back')
  const keyboard=document.activeElement?.matches(':focus-visible')
  if(dialog.open){opener=null;dialog.close()}
  if(view){
@@ -557,7 +564,6 @@ function render(route,back,via,switched,view,keyboardStep){
   const animate=prev==='products'&&!viaSearch
   refresh()
   if(view||fresh)drawingView.restorePose?.(view?.pose)
-  if(host.dataset.drag==='rotate')drawingView.enableOrbit()
   if(focused)drawingView.select(current,tap,animate)
   else drawingView.separate(modeAtRoot,false,animate)
   if(viaPath&&control&&!back){
@@ -659,6 +665,12 @@ function enlargeScene(){
 function act(a,control){
  if(a==='scene-zoom')return enlargeScene()
  if(a==='return-supply')return history.back()
+ if(a==='path-options'){
+  const list=q('#path-list')
+  list.hidden=!list.hidden
+  control.setAttribute('aria-expanded',String(!list.hidden))
+  return
+ }
  if(a==='inside'&&control)return go(control.dataset.target,control.dataset.route)
  if(a==='search')return search()
  if(a==='home')return renderRoute('home')
@@ -667,7 +679,6 @@ function act(a,control){
  if(a==='drag'&&!stage){
   setDrag(host.dataset.drag==='fixed'?'rotate':'fixed')
   describeDiagram()
-  if(host.dataset.drag==='rotate')drawingView.enableOrbit(segmentSettled(mode))
   return
  }
  if(a==='reset')return drawingView.reset()
@@ -687,7 +698,7 @@ function act(a,control){
  if(a==='companies')return renderRoute('supply/'+current+'/cards')
  if(a==='help'){
   const refs=(page.refs||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')
-  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. 아래쪽 방향 버튼으로 상하위 단계와 같은 단계의 부품을 오갈 수 있습니다. 경로의 이름을 누르면 같은 단계의 목록이 열립니다. Esc를 누르면 전체로 돌아옵니다.')+note('회전을 선택하면 원본 도면을 바탕으로 만든 입체 구조 예시가 열립니다. 상하좌우로 끌거나 방향키를 누르세요. 방향 목록에서 앞·뒤·좌·우·위·아래를 고를 수도 있습니다. 고정은 지금 방향을 유지하고, 도면은 원래 그림으로 돌아갑니다. 부품 배치와 두께는 설명을 위해 단순화했습니다. 두 손가락이나 +와 −로 확대·축소하고, 초기화 버튼이나 0으로 크기와 방향을 되돌리세요.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
+  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. 아래쪽 방향 버튼으로 상하위 단계와 같은 단계의 부품을 오갈 수 있습니다. 경로의 이름을 누르면 같은 단계의 목록이 열립니다. Esc를 누르면 전체로 돌아옵니다.')+note('자물쇠를 눌러 회전을 켠 다음 도면을 끌거나 방향키를 누르세요. 방향 목록에서 앞·뒤·왼쪽·오른쪽·위·아래를 고를 수도 있습니다. 기본을 선택하거나 회전을 끄면 확대 비율과 선택한 부품을 유지한 채 원래 도면으로 돌아갑니다. 부품 배치와 두께는 설명을 위해 단순화했습니다. 두 손가락이나 +와 −로 확대·축소하고, 초기화 버튼이나 0으로 크기와 방향을 되돌리세요.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
  }
 }
 split.onclick=()=>{
@@ -734,6 +745,13 @@ desk.addEventListener('click',e=>{
 },{signal})
 document.addEventListener('keydown',e=>{
  if(dialog.open||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input,textarea,select'))return
+ if(e.key==='Escape'&&screen==='products'&&q('#path-list:not([hidden])')){
+  e.preventDefault()
+  const trigger=q('.path-options')
+  act('path-options',trigger)
+  trigger.focus({preventScroll:true})
+  return
+ }
  if(e.key==='Escape'&&screen==='products'&&focused){e.preventDefault();origin?returnPart():act('overview')}
  if(e.key==='/'){e.preventDefault();search()}
 },{signal})
