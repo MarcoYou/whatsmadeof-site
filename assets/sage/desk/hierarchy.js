@@ -1,11 +1,11 @@
-import {categories,types,kindOf,directMaterials,materialLabel,nodeLabel,parentsFor,peersFor,usesFor,structuresFor,descend} from './structures.js?v=tree1'
+import {categories,types,kindOf,directMaterials,materialLabel,nodeLabel,parentsFor,peersFor,usesFor,structuresFor,descend} from './structures.js?v=qty1'
 
 export const typePicker=()=>`<select class="kit-label" id="kind" aria-label="품목 유형"><option value="">전체 유형</option>${Object.entries(categories).map(([id,t])=>`<option value="${id}">${t}</option>`).join('')}</select>`
 export const inType=(slug,kind)=>!kind||types[slug].includes(kind)
 export const locationRoute=(key,via)=>
  'products/'+(key==='root'?'all':key)+(via?'?via='+via:'')
 export function hierarchy({slug,nodes,products,esc,ic,href}){
- const label=key=>nodes[key].name
+ const label=key=>nodeLabel(slug,key)
  const title=s=>products[s][0]
  const refs=key=>structuresFor(slug,key)
  const materials=key=>{

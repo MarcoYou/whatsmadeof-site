@@ -42,3 +42,19 @@ CREATE VIEW steps AS
 CREATE VIEW shared_parts AS
  SELECT a.slug AS src,a.node_key AS src_key,b.slug AS dst,b.node_key AS dst_key,a.family_id
  FROM occurrence a JOIN occurrence b ON a.family_id=b.family_id AND a.slug<>b.slug;
+
+-- node.label is the source caption. A count belongs to a drawing position,
+-- never to its shared part family. Compound labels may count several things.
+CREATE TABLE component_name(
+ slug TEXT NOT NULL, node_key TEXT NOT NULL, name TEXT NOT NULL CHECK(length(name)>0),
+ PRIMARY KEY(slug,node_key), FOREIGN KEY(slug,node_key) REFERENCES node
+);
+CREATE TABLE node_quantity(
+ slug TEXT NOT NULL, node_key TEXT NOT NULL, subject TEXT NOT NULL DEFAULT '',
+ value INTEGER NOT NULL CHECK(typeof(value)='integer' AND value>0),
+ unit TEXT NOT NULL CHECK(length(unit)>0), PRIMARY KEY(slug,node_key,subject),
+ FOREIGN KEY(slug,node_key) REFERENCES component_name
+);
+CREATE VIEW display_node AS
+ SELECT n.slug,n.node_key,n.parent_key,coalesce(c.name,n.label) AS name,n.kind
+ FROM node n LEFT JOIN component_name c USING(slug,node_key);

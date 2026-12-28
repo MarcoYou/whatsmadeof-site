@@ -1,4 +1,4 @@
-import data from './industry-data.js?v=link1'
+import data from './industry-data.js?v=qty1'
 import supply from './supply/index.js?v=link1'
 
 export const types = {sector:'분야',scene:'풍경',place:'설비',page:'구조도',part:'부품',material:'소재',company:'기업'}
@@ -27,7 +27,10 @@ export function buildIndex({objects,views,places,viewGroups,lines,SECTORS}) {
     }
     if(record)a.neighbors.get(b).push(record)
   }
-  for(const [k,label] of Object.entries(data.parts))add('part',k,label)
+  // The family dictionary also names entries used only by the hierarchy.
+  // Only draw vertices for families referenced by this particular map.
+  const mapped=new Set(Object.values(data.pages).flatMap(rows=>rows.flatMap(row=>row[2])))
+  for(const [k,label] of Object.entries(data.parts))if(mapped.has('part/'+k))add('part',k,label)
   for(const [k,label] of Object.entries(data.materials))add('material',k,label)
   for(const [k,[label,ticker]] of Object.entries(data.companies))add('company',k,label,{subtitle:ticker})
   for(const sector of SECTORS){

@@ -7,10 +7,10 @@ import {viewDefaults} from './view-defaults.js?v=layers3'
 import {supplyPage} from './supply.js?v=seg2'
 import {marketView} from './market-view.js?v=inset1'
 import {companyDirectory} from './company-names.js'
-import {homePanels,retainVisits} from './home.js?v=seg1'
+import {homePanels,retainVisits} from './home.js?v=qty1'
 import {favorites} from './favorites.js'
-import {kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=tree1'
-import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=tree1'
+import {products,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=qty1'
+import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=qty1'
 import {mobileNav} from './mobile-nav.js?v=genie1'
 import {makerPicker,modelPicker} from './model-picker.js?v=genie1'
 import tesla from './tesla.js'
@@ -27,7 +27,7 @@ const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 export function mount({slug,maker,makes,platform,data,index,href,go,geo,brands,kinds,names,markets,movers,views,places,sceneAtlas,trade,initialRoute='',initialView}){
 const {companies,page}=data.data,{nodes,title,sector}=page
-const {products,companies:originals}=index
+const {companies:originals}=index
 const {labels:directory,find:findCompanies}=companyDirectory(originals,names,markets)
 const market=marketView({markets,esc,ic})
 let firmState={query:'',country:'',exchange:''}
@@ -43,7 +43,7 @@ const firms=k=>unique(edges(k).map(e=>e.id))
 const graph=hierarchy({slug,nodes,products,esc,ic,href})
 const graphNames=(s,k)=>directMaterials(s,k).map(m=>m.name)
 const recipes=k=>unique(family(k).flatMap(t=>graph.materials(t).map(m=>materialLabel(m.id))))
-const name=k=>nodes[k].name
+const name=k=>nodeLabel(slug,k)
 
 const modelS=slug==='automotive-tesla-model-s',modelY=slug==='automotive-tesla-model-y'
 const stage=data.stages,isTesla=modelS||modelY,label=stage?'공정':'부품'
@@ -285,6 +285,9 @@ function refreshInfo(k){
  const whole=k==='root',section=(stage?'공정':whole?kindOf(slug).split(' · ')[0]:nodes[k].parts.length||!k.includes('-')?'부품':'소재')+' 정보'
  q('.detail h2').innerHTML=ic(whole&&!stage?'cube':'flow')+section
  for(const attr of ['title','aria-label'])q('[data-action=detail]').setAttribute(attr,section+' 확대')
+ const qty=q('#quantity')
+ qty.textContent=quantityLabel(slug,k)
+ qty.parentElement.hidden=!qty.textContent
  q('#part').textContent=name(k)
  q('#part').parentElement.hidden=whole
  q('#location').previousElementSibling.innerHTML=ic('pin')+(whole?'산업 분야':'구조 위치')
@@ -336,8 +339,8 @@ function refresh(){
  reveal()
 }
 function details(){
- const k=current,targets=links(k)
- show(name(k),`<p class="kit-body">${esc(q('#spec').textContent)}</p>${note((k==='root'?'산업 분야':'구조 위치')+' · '+q('#location').textContent)}${note('구성 소재 · '+(recipes(k).join(' · ')||'미기재'))}${linkTo('supply/'+k+'/cards','관련 기업 '+firms(k).length+'곳','flow')}${(k==='root'?groups:children(k)).map(partRow).join('')}${targets.length?productList(targets):''}`)
+ const k=current,targets=links(k),qty=quantityLabel(slug,k)
+ show(name(k),`<p class="kit-body">${esc(q('#spec').textContent)}</p>${qty?note('수량 · '+qty):''}${note((k==='root'?'산업 분야':'구조 위치')+' · '+q('#location').textContent)}${note('구성 소재 · '+(recipes(k).join(' · ')||'미기재'))}${linkTo('supply/'+k+'/cards','관련 기업 '+firms(k).length+'곳','flow')}${(k==='root'?groups:children(k)).map(partRow).join('')}${targets.length?productList(targets):''}`)
 }
 function materials(){
  show(name(current)+' 구성 소재',graph.materialList(family(current),origin)||note('이 항목의 구성 소재는 확인되지 않았습니다.'))

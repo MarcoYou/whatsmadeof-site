@@ -1,6 +1,6 @@
 import {segment,selectSegment} from './segments.js?v=seg1'
 import {spotlight} from './spotlight.js?v=tree1'
-import {types} from './structures.js?v=tree1'
+import {types} from './structures.js?v=qty1'
 
 // A second role is searchable in the catalogue but does not promote a
 // component or a facility to a finished product on the home screen.

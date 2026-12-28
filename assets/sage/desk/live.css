@@ -704,8 +704,8 @@ html:has(.desk dialog[open]){overflow:hidden}
 .desk #path button{justify-content:center;min-width:var(--touch-target)}
 .desk #path .path-kind{color:inherit}
 .desk #path .path-choice{
- position:relative;display:inline-flex;min-width:var(--touch-target);min-height:var(--touch-target);
- align-items:center;gap:var(--space-1);border-radius:var(--radius-tile);color:var(--ink-2)
+ position:relative;display:inline-flex;overflow:hidden;min-width:var(--touch-target);min-height:var(--touch-target);
+ align-items:center;gap:var(--space-1);border-radius:0;color:var(--ink-2)
 }
 .desk #path .path-choice:last-child{color:var(--live-ink)}
 .desk #path .path-choice span{color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -723,28 +723,38 @@ html:has(.desk dialog[open]){overflow:hidden}
 .desk .drag-mode .kit-icon{pointer-events:none;transition:transform var(--settle) var(--spring)}
 .desk .drag-mode[aria-pressed=true] .kit-icon{transform:rotate(180deg)}
 .desk .controls{min-width:0;justify-content:space-between}
-/* One toggle-sized pad. Its central targets share the height, not hit areas. */
+.desk .part-quantity{margin:0;color:var(--ink-2)}
+.desk .part-quantity .kit-label{margin-inline-start:var(--space-1);color:var(--ink);font-variant-numeric:tabular-nums}
+/* One continuous surface at zoom-control height. Each centre key keeps
+   a full 24px hit area, extending 2px into the clear space outside. */
 .desk .controls .part-pad{
- display:grid;grid-template-columns:repeat(3,32px);grid-template-rows:repeat(2,24px);
- gap:2px;flex:none;border-radius:calc(var(--radius-tile) / 2);box-shadow:var(--pick-lift);background:var(--line)
+ position:relative;display:grid;grid-template-columns:repeat(3,32px);
+ grid-template-rows:repeat(2,24px);gap:0;flex:none
+}
+.desk .part-pad::before{
+ content:"";position:absolute;inset:calc((48px - var(--touch-target)) / 2) 0;
+ border-radius:var(--pill);background:var(--pick-look);box-shadow:var(--pick-lift);pointer-events:none
 }
 .desk .part-pad .tool{
- width:100%;height:100%;min-width:0;min-height:0;padding:0;
- border-radius:var(--space-1);box-shadow:var(--edge);background:var(--pick-look);
- transition:color var(--quick),background-color var(--quick)
+ position:relative;width:100%;height:100%;min-width:0;min-height:0;padding:0;
+ border-radius:var(--space-1);box-shadow:none;background:none;transition:color var(--quick)
 }
-.desk .part-pad .kit-icon{width:17px;height:17px;pointer-events:none}
-.desk .part-pad [data-action=prev]{border-radius:calc(var(--radius-tile) / 2) var(--space-1) var(--space-1) calc(var(--radius-tile) / 2)}
-.desk .part-pad [data-action=next]{border-radius:var(--space-1) calc(var(--radius-tile) / 2) calc(var(--radius-tile) / 2) var(--space-1)}
+.desk .part-pad .kit-icon{width:16px;height:16px;pointer-events:none}
 .part-pad [data-action=prev]{grid-area:1/1/3/2}
 .part-pad [data-action=up]{grid-area:1/2}
 .part-pad [data-action=down]{grid-area:2/2}
 .part-pad [data-action=next]{grid-area:1/3/3/4}
+.part-pad [data-action=up] i{transform:translateY(2px)}
+.part-pad [data-action=down] i{transform:translateY(-2px)}
+.part-pad [data-action=prev] i{transform:translateX(2px)}
+.part-pad [data-action=next] i{transform:translateX(-2px)}
 .desk .part-pad button:disabled{color:var(--idle-mark);cursor:default}
-.desk .part-pad .tool:enabled:active{box-shadow:var(--press-sm);color:var(--live-ink)}
+.desk .part-pad .tool:enabled:active{color:var(--live-ink)}
+.desk .part-pad .tool:enabled:active i{scale:.86}
 .desk :is(.drag-mode,.part-pad button):focus-visible{outline:2px solid var(--live-ink);outline-offset:-3px}
 @media(hover:hover){
- .desk .part-pad .tool:enabled:hover,.desk .drag-mode:hover,.desk #path .path-choice:has(select:enabled):hover{
+ .desk .part-pad .tool:enabled:hover{color:var(--live-ink)}
+ .desk .drag-mode:hover,.desk #path .path-choice:has(select:enabled):hover{
   color:var(--live-ink);background:var(--well)
  }
 }
@@ -767,6 +777,10 @@ html:has(.desk dialog[open]){overflow:hidden}
  .desk #path .path-choice span{
   white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere
  }
+}
+@container diagram (max-width:320px){
+ .desk .stagehead #path{gap:calc(var(--space-1) / 2)}
+ .desk #path .path-choice{gap:0}
 }
 @media(prefers-reduced-motion:reduce){
  .desk .drag-mode .kit-icon{transition:none}

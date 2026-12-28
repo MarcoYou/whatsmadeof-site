@@ -1,11 +1,13 @@
 // Downward links point to drawings, never to another product's supplier list.
 // Reverse, same-family and same-material navigation use different labels.
-import db from './hierarchy-data.js?v=tree1'
+import db from './hierarchy-data.js?v=qty1'
 import catalogue from '../supply/index.js?v=layers3'
 export const {categories,types}=db
 export const roleDescription=s=>db.descriptions[s]
 export const kindOf=s=>types[s].map(k=>categories[k]).join(' · ')
-const {products}=catalogue
+// Keep the source catalogue unchanged. Every display path, including saved
+// items and cross-drawing links, uses the same names keyed by drawing + node.
+export const products={}
 const labels=new Map(),down=new Map(),reverse=new Map(),siblings=new Map(),materials=new Map()
 const id=(s,k)=>s+'/'+k
 const append=(map,key,v)=>{
@@ -13,9 +15,18 @@ const append=(map,key,v)=>{
  map.get(key).push(v)
 }
 const relNames={detail:'내부 구조',system:'하위 구조',example:'구조 예시',stage:'공정 도면',part:'같은 부품군',material:'같은 소재 분류',parent:'연결된 도면'}
-for(const [s,[,,rows]] of Object.entries(products)){
- for(const [k,name] of rows)labels.set(id(s,k),name)
+for(const [s,[title,sector,rows]] of Object.entries(catalogue.products)){
+ products[s]=[title,sector,rows.map(row=>{
+  const [key,caption,...data]=row,address=id(s,key)
+  const item=db.quantities[address]
+  labels.set(address,item?.name??caption)
+  return item?[key,item.name,...data]:row
+ })]
 }
+export const countsFor=(slug,key)=>db.quantities[id(slug,key)]?.counts??[]
+export const quantityLabel=(slug,key)=>countsFor(slug,key).map(({subject,value,unit})=>
+ (subject?subject+' ':'')+value.toLocaleString('ko-KR')+unit
+).join(' · ')
 export const nodeLabel=(s,k)=>labels.get(id(s,k))
 export const materialLabel=m=>db.materials[m]
 export const directMaterials=(s,k)=>(db.direct[id(s,k)]||[]).map(mid=>({id:mid,name:db.materials[mid],basis:'direct'}))

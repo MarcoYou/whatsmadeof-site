@@ -49,14 +49,31 @@ console.log('Memory structures:',count,'source parts, return links and sample ke
 
 // Check every forward and reverse address against the same lookup used by the UI.
 // Only structural links can be descendants. A shared family/material is a peer.
-const {structuresFor,types,parentsFor,peersFor,usesFor,nodeLabel,descend}=await import(pathToFileURL(resolve(root,'desk/structures.js')))
+const {structuresFor,types,parentsFor,peersFor,usesFor,nodeLabel,descend,products:display,countsFor,quantityLabel}=await import(pathToFileURL(resolve(root,'desk/structures.js')))
 const {default:db}=await import(pathToFileURL(resolve(root,'desk/hierarchy-data.js')))
 const {inType,locationRoute}=await import(pathToFileURL(resolve(root,'desk/hierarchy.js')))
+const expectedName=(s,k)=>db.quantities[s+'/'+k]?.name??nodes(s)[k].name
+const explicitCount=/(?:\d[\d,]*\s*(?:개|쌍|곳|줄|짝|장|기|대|벌|가닥|면|뱅크)(?=\s|\)|$)|×\s*\d|한 가닥|한 장|세 겹)/
 for(const [slug,roles] of Object.entries(types)){
+ for(const [key,label] of display[slug][2]){
+  assert.equal(label,expectedName(slug,key))
+  assert.equal(nodeLabel(slug,key),label)
+  if(key==='root')continue
+  assert(!explicitCount.test(label),slug+'/'+key+' · check count in '+label)
+  for(const {value,unit} of countsFor(slug,key))assert(Number.isInteger(value)&&value>0&&unit)
+ }
  assert.ok(nodes(slug).root)
  assert.equal(inType(slug,''),true)
  for(const k of Object.keys(db.categories))assert.equal(inType(slug,k),roles.includes(k))
 }
+assert.equal(nodeLabel('ai-dgx-spark','L5-4'),'LPDDR5X 메모리')
+assert.deepEqual(countsFor('ai-dgx-spark','L5-4'),[{value:8,unit:'개'}])
+assert.equal(quantityLabel('ai-dgx-spark','L5-4'),'8개')
+assert.equal(quantityLabel('ai-dgx-spark','L5-3'),'')
+assert.equal(quantityLabel('semiconductor-cowos','L4'),'GPU 다이 2개 · HBM3E 8개')
+assert.equal(quantityLabel('power-genset-engine','L8-0'),'터보차저 3개 · 배기 출구 2개')
+assert.equal(quantityLabel('power-gas-engine','L1-4'),'자극 10개')
+console.log('Quantity metadata:',Object.keys(db.quantities).length,'locations')
 assert.deepEqual(types['automotive-platform'],['system'])
 assert.deepEqual(types['automotive-pack'],['module','system'])
 assert.deepEqual(types['battery-process'],['process'])
@@ -68,8 +85,8 @@ for(const [s,key,p,layer,relation,reason] of db.references){
  assert.equal(ref.reason,reason)
  assert.equal(ref.relation,relation)
  assert.equal(originFor(p,ref.via),ref)
- assert.equal(nodeLabel(p,layer),nodes(p)[layer].name)
- assert.equal(nodeLabel(s,key),nodes(s)[key].name)
+ assert.equal(nodeLabel(p,layer),expectedName(p,layer))
+ assert.equal(nodeLabel(s,key),expectedName(s,key))
  if(s!==p){
   assert.ok(parentsFor(p).includes(s+'/'+key))
   assert.equal(originFor(s,p+'/root!'+key+'!parent').relation,'parent')

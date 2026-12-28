@@ -6,7 +6,7 @@ const theme=segment({className:'theme',label:'화면 테마',name:'theme',iconOn
 ]})
 const directions=[['prev','left'],['up','up'],['down','down'],['next','right']]
 const pad=`<div class="part-pad" role="group" aria-label="위계 이동">${directions.map(([key,dir])=>
- `<button type="button" class="tool" data-action="${key}" disabled><i class="kit-icon" data-icon="arrow-${dir}" aria-hidden="true"></i></button>`
+ `<button type="button" class="tool" data-action="${key}" disabled><i class="kit-icon" data-icon="chevron-${dir}" aria-hidden="true"></i></button>`
 ).join('')}</div>`
 
 export default `<main class="desk"><div class="kit-shell surround" aria-hidden="true"></div>
@@ -21,7 +21,8 @@ export default `<main class="desk"><div class="kit-shell surround" aria-hidden="
 <div id="explorer"><div class="identity"></div>
 <section class="kit-card detail"><div class="line"><h2 class="kit-label"><i class="kit-icon" data-icon="flow" aria-hidden="true"></i>부품 정보</h2><button data-action="detail" class="tool flat" title="부품 정보 확대" aria-label="부품 정보 확대"><i class="kit-icon" data-icon="expand" aria-hidden="true"></i></button></div>
 <div class="reading"><div class="marked-name"><h3 id="part" class="kit-heading" aria-live="polite" aria-atomic="true"></h3></div>
-<p id="spec" class="kit-body"></p></div>
+<p id="spec" class="kit-body"></p>
+<p class="part-quantity kit-caption" hidden>수량 <span class="kit-label" id="quantity"></span></p></div>
 <div class="attributes">
 <div class="place"><span class="kit-caption"><i class="kit-icon" data-icon="pin" aria-hidden="true"></i>구조 위치</span><span class="kit-label" id="location"></span></div>
 <button class="place" data-action="materials"><span class="kit-caption"><i class="kit-icon" data-icon="layers" aria-hidden="true"></i>구성 소재 <i class="kit-icon" data-icon="chevron-right" aria-hidden="true"></i></span><span id="mats" class="kit-label"></span></button>

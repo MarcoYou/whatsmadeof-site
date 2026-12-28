@@ -90,6 +90,32 @@ def compile_db(assets):
             for m in node['materials']:
                 add_material(slug,key,m['id'],m['name'],m['basis'],m['quote'])
         assert all(row[0]=='상세도' for row in fields),slug
+    # Keep source captions intact for comparison with the drawing evidence.
+    # Parse no numbers here: pin counts, ordinals and model IDs are distinct.
+    quantities={}
+    for slug,key,caption,name,subject,value,unit in rows('quantities',7):
+        addr=slug+'/'+key
+        source_row=db.execute('SELECT label FROM node WHERE slug=? AND node_key=?',(slug,key)).fetchone()
+        if source_row!=(caption,) or key=='root' or not value.isdecimal() or not int(value):
+            raise ValueError(f'{addr}: check quantity against the source drawing')
+        if addr not in quantities:
+            db.execute('INSERT INTO component_name VALUES (?,?,?)',(slug,key,name))
+            quantities[addr]=dict(name=name,counts=[])
+        entry=quantities[addr]
+        if entry['name']!=name or (entry['counts'] and
+                                    (subject=='-' or 'subject' not in entry['counts'][0])):
+            raise ValueError(f'{addr}: compound counts require distinct subjects and a shared name')
+        amount=dict(value=int(value),unit=unit)
+        if subject!='-':
+            amount['subject']=subject
+        db.execute('INSERT INTO node_quantity VALUES (?,?,?,?,?)',
+                   (slug,key,amount.get('subject',''),amount['value'],unit))
+        entry['counts'].append(amount)
+    # A shared part family cannot inherit a counted occurrence as its name.
+    leaked=db.execute("""SELECT f.id, f.label FROM part_family f JOIN node n ON f.label=n.label
+                         JOIN component_name c USING(slug,node_key)""").fetchall()
+    if leaked:
+        raise ValueError(f'Add quantity-free part family names to industry-data.js: {leaked}')
     references=[]
     for row in [*rows('memory',6),*rows('-edges',6)]:
         try:
@@ -109,7 +135,7 @@ def compile_db(assets):
         return {k:list(dict.fromkeys(v)) for k,v in index.items() if len({i.split('/')[0] for i in v})>1}
     data=dict(categories=categories,types=types,references=references,materials=materials,
               descriptions=dict(db.execute("SELECT slug,rationale FROM drawing ORDER BY slug")),
-              direct=direct,parts=shared(by_family),uses=shared(by_material))
+              quantities=quantities,direct=direct,parts=shared(by_family),uses=shared(by_material))
     return db,'export default '+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n'
 
 
@@ -133,7 +159,7 @@ def main():
         web.write_text(text,encoding='utf8')
         with sqlite3.connect(target) as stored:
             db.backup(stored)
-    for table in ['drawing','membership','node','occurrence','part_family','composition','material','reference','shared_parts']:
+    for table in ['drawing','membership','node','component_name','node_quantity','occurrence','part_family','composition','material','reference','shared_parts']:
         print(table,db.execute('SELECT count(*) FROM '+table).fetchone()[0],end='  ')
     print()
 
