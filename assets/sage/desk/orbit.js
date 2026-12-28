@@ -12,14 +12,14 @@ const ease=t=>t*t*(3-2*t)
 // uses the same ID as its SVG counterpart and the right-hand hierarchy.
 export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,repaint,art,ghostKeys}){
  const rocket=slug==='space-starship'
- const {outerMesh=[],partialMesh,panelOffsets}=art
+ const {outerMesh=[],partialMesh,panelOffsets,hinge}=art
  const car=slug.startsWith('automotive-tesla-model-')
  const spark=slug==='ai-dgx-spark'
  let sheet
  const life=new AbortController(),{signal}=life
  let scene,camera,renderer,material,picker,direction,parts=[],size,animation
  let selected=null,split=false,gap=0,yaw=home[0],pitch=home[1],zoom=1
- let pendingPose,shellDepth,shellMaterial,outline,sectioned=false
+ let fold=0,pendingPose,shellDepth,shellMaterial,outline,sectioned=false
  const upright=[false,false]
  let loading=false,disposed=false
  const panel=document.createElement('div')
@@ -78,7 +78,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   const right=[-c,s,0],up=[-s*b,-c*b,a]
   direction.set(s*a,c*a,b)
   if(sheet){
-   sheet.fit({parts,right,up,direction,selected,gap,W,H,camera,zoom,yaw,pitch})
+   sheet.fit({parts,right,up,direction,selected,gap,W,H,camera,zoom,yaw,pitch,hinge,fold})
    paint()
    return
   }
@@ -143,6 +143,17 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   step(start)
  }
  function setView(key,open,moving,section=false){
+  if(hinge){
+   if(key||open){
+    if(fold&&angle.hidden)restore()
+    fold=0
+    delete host.dataset.hingeAngle
+    delete host.dataset.hinge
+   }else{
+    host.dataset.hinge=hinge.axis?'horizontal':'vertical'
+    host.dataset.hingeAngle=fold
+   }
+  }
   sectioned=section
   selected=key||null;split=open;zoom=1
   sheet?.center()
@@ -153,6 +164,8 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
  // Unlocking only enables input. The SVG remains visible and pickable
  // until a real turn has an angle and a ready renderer.
  function restore(){
+  fold=0
+  if(hinge&&!selected&&!split)host.dataset.hingeAngle=0
   pendingPose=null
   cancel()
   control.value='iso'
@@ -170,7 +183,21 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
  }
  function setRotation(active){
   angle.hidden=!active
-  if(!active)restore()
+  if(!active){
+   if(fold)request({yaw:home[0],pitch:home[1],angle:'iso'})
+   else restore()
+  }
+ }
+ function bend(value){
+  if(!hinge||selected||split||!angle.hidden)return
+  const next=Math.round(Math.min(180,Math.max(0,value))*10)/10
+  if(next===fold&&visible())return
+  fold=next
+  host.dataset.hingeAngle=fold
+  if(!fold)return restore()
+  if(!visible())return request({yaw:home[0],pitch:home[1],angle:'iso'})
+  // High-frequency pointer streams may deliver multiple positions per paint.
+  if(!animation)animation=requestAnimationFrame(()=>{animation=0;frame()})
  }
  function drag(x,y){
   stepAngle(180*x/Math.max(1,host.clientWidth),180*y/Math.max(1,host.clientHeight))
@@ -208,14 +235,19 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   }
  }
  function pose(){
-  return pendingPose||(visible()?{yaw,pitch,angle:control.value}:null)
+  const p=pendingPose||(visible()?{yaw,pitch,angle:control.value}:null)
+  return fold?{...p,fold,variant:art.variant}:p
  }
  function restorePose(saved){
-  if(!saved||angle.hidden)return restore()
+  if(!saved)return restore()
+  const savedFold=hinge&&saved.variant===art.variant?saved.fold||0:0
+  if(angle.hidden)return savedFold?bend(savedFold):restore()
+  fold=savedFold
+  if(hinge&&!selected&&!split)host.dataset.hingeAngle=fold
   request(saved)
  }
  function request(next){
-  if(disposed||angle.hidden)return
+  if(disposed||angle.hidden&&!fold)return
   pendingPose=next
   control.value=next.angle
   if(renderer)applyPose()
@@ -224,7 +256,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
  function applyPose(){
   if(!pendingPose)return
   const target=pendingPose
-  const moving=visible()&&target.angle!=='custom'
+  const moving=visible()&&!angle.hidden&&target.angle!=='custom'
   pendingPose=null
   angle.removeAttribute('aria-busy')
   cancel()
@@ -241,7 +273,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
  }
  control.onchange=()=>{
   const key=control.value
-  if(key==='iso')return restore()
+  if(key==='iso'&&!fold)return restore()
   const target=sides[key]
   if(target)request({yaw:target[0],pitch:target[1],angle:key})
  }
@@ -259,15 +291,23 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
    renderer=null;size=null
   }
  }
- async function open(){
+ // Prepare the two leaves only on a visible foldable. The original print
+ // stays on screen until the user actually moves a finger.
+ if(hinge&&window.requestIdleCallback){
+  const idle=requestIdleCallback(()=>{
+   if(!disposed&&!loading&&!renderer&&host.clientWidth&&!selected&&!split)open(true)
+  })
+  signal.addEventListener('abort',()=>cancelIdleCallback(idle),{once:true})
+ }
+ async function open(warm=false){
   loading=true
-  angle.setAttribute('aria-busy','true')
+  if(!warm)angle.setAttribute('aria-busy','true')
   try{
    const [rows,,rocketView]=await Promise.all([
     art.solidRows||sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
-    rocket?import('./starship-orbit.js?v=study1'):aligned?import('./aligned-orbit.js?v=study1'):null
+    rocket?import('./starship-orbit.js?v=study1'):aligned?import('./aligned-orbit.js?v=hinge1'):null
    ])
-   if(disposed||!pendingPose)return
+   if(disposed||!pendingPose&&!warm)return
    const T=globalThis.THREE
    if(aligned){
     sheet=rocketView.alignedOrbit(T,host,projection)
@@ -290,15 +330,21 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
    Object.assign(shellMaterial,{transparent:true,opacity:.5,depthWrite:false,depthFunc:T.EqualDepth,forceSinglePass:true})
    if(rocket)shellMaterial.uniforms.alpha.value=.5
    const bounds=[new T.Box3(),new T.Box3()]
-   function add(row,skin=false,seated=false){
+   function add(row,skin=false,seated=false,leaf=0){
     const mesh=partMesh(T,row,material)
-    Object.assign(mesh.userData,{skin,seated})
+    Object.assign(mesh.userData,{skin,seated,leaf})
     parts.push(mesh);scene.add(mesh)
     const box=mesh.geometry.boundingBox
     bounds[0].union(box)
     if(!skin&&!seated)bounds[1].union(box.clone().translate(mesh.userData.delta))
    }
    for(const row of rows){
+    if(hinge){
+     const [first,second]=hinge.splitLeaves(row,hinge)
+     if(first.length>2)add(first,false,false,1)
+     if(second.length>2)add(second,false,false,-1)
+     continue
+    }
     const extras=car?outerMesh.filter(([id])=>id===row[0]).flatMap(r=>r.slice(2)):[]
     add(extras.length?[...row,...extras]:row)
    }
@@ -315,6 +361,12 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
      const edges=new T.EdgesGeometry(mesh.geometry,45)
      mesh.add(new T.LineSegments(edges,outline))
     }
+   }
+   if(hinge){
+    const spine=hinge.spine(T,hinge,material)
+    spine.mesh.userData.bend=spine.bend
+    scene.add(spine.mesh)
+    parts.push(spine.mesh)
    }
    // Use the product dimensions, not the current camera angle, so dragging
    // and zooming never move a control under the user's finger.
@@ -343,13 +395,14 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
    console.warn('입체도 표시 실패',e)
   }finally{loading=false}
  }
- return {setRotation,visible,setView,restore,pose,restorePose,hit,drag,stepAngle,
+ return {hinge,setRotation,visible,bend,setView,restore,pose,restorePose,hit,drag,stepAngle,
   scale(n){zoom=n;frame()},
   dispose(){
    disposed=true;cancel();life.abort();cleanup();panel.remove();angle.remove()
    // A replacement sheet can reuse this host before its first WebGL frame.
    delete host.dataset.orbit;delete host.dataset.upright
    delete host.dataset.projection;delete host.dataset.starship
+   delete host.dataset.hinge;delete host.dataset.hingeAngle
   }
  }
 }

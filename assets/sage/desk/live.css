@@ -523,6 +523,11 @@ html:has(.desk dialog[open]){overflow:hidden}
 
 /* Let a vertical swipe over a drawing scroll the dashboard. */
 .desk #model{touch-action:pan-y;cursor:default}
+/* Keep page scrolling at the sides. The Flip needs vertical travel on
+   the phone itself, while a book fold leaves vertical panning native. */
+.desk #model[data-hinge=horizontal][data-drag=fixed] :is([data-piece],canvas){cursor:ns-resize}
+.desk #model[data-hinge=vertical][data-drag=fixed] :is([data-piece],canvas){cursor:ew-resize}
+.desk #model[data-hinge] [data-piece]:hover{opacity:1}
 .desk #model[data-orbit=ready]>svg{visibility:hidden}
 @media(max-width:720px){
  .desk[data-screen=products]{reading-flow:flex-visual}

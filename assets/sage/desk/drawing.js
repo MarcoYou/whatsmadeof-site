@@ -1,8 +1,8 @@
 import {shellKeys} from './skin.js?v=study1'
-import {orbit} from './orbit.js?v=phone1'
+import {orbit} from './orbit.js?v=hinge1'
 import {gapFor,stackBand} from './layer-control.js?v=study1'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=study1'
-import {viewport} from './viewport.js?v=study1'
+import {viewport} from './viewport.js?v=hinge1'
 import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
   return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))

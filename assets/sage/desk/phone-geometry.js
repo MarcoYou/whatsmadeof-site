@@ -2,6 +2,7 @@
 // display face, in mm. Outer dimensions are published. Inner landmarks are
 // fitted to repair photographs, not metrology. See _tools/phone-art.md.
 import {orthographic} from './orthographic.js'
+import {phoneHinge,splitLeaves,articulate,spine} from './hinge.js'
 import {foldables,drawFoldable} from './foldables.js'
 export const layouts={
  ...foldables,
@@ -524,7 +525,8 @@ export function phoneDrawing(id){
  }
  return sheet()
  function sheet(){
-  return {variant:id,skinKeys:[SHAPE.cover],alignedOrbit:true,frames,shapes,defs:defs.join(''),solidRows:rows,
+  const hinge=layout.hinge&&{...phoneHinge(layout),splitLeaves,articulate,spine}
+  return {variant:id,hinge,skinKeys:[SHAPE.cover],alignedOrbit:true,frames,shapes,defs:defs.join(''),solidRows:rows,
    description:layout.note,labelsByKey:layout.labelsByKey,notesByKey:layout.notesByKey}
  }
 }

@@ -6,7 +6,7 @@ import {itemFilter,itemPicker} from './item-picker.js?v=phone1'
 import {storyCard} from './item-story.js?v=fold1'
 import {partNav} from './part-nav.js'
 import {segment,selectSegment} from './segments.js?v=seg1'
-import {draw,processDiagram,productPreview} from './drawing.js?v=phone1'
+import {draw,processDiagram,productPreview} from './drawing.js?v=hinge1'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=study1'
 import {viewDefaults} from './view-defaults.js?v=study1'
 import {supplyPage} from './supply.js?v=seg2'
@@ -225,7 +225,10 @@ let drawingView=stage?processDiagram(host,nodes,select,initialPart):drawSheet(in
 const samples={sample:(el,key)=>drawingView.sample(el,key)}
 setDrag(initialView?.drag??defaults.drag)
 function describeDiagram(){
- const gesture=(host.dataset.drag==='rotate'?' 상하좌우로 끌거나 방향키로 회전.':'')+
+ const flip=data.art?.hinge?.axis===1
+ const bend=data.art?.hinge&&!focused&&modeAtRoot!=='exploded'&&host.dataset.drag==='fixed'
+ const gesture=(bend?(flip?' 위아래로 끌어 접고 펴기. 위쪽 키로 접기, 아래쪽 키로 펼치기.':' 좌우로 끌어 접고 펴기. 왼쪽 키로 접기, 오른쪽 키로 펼치기.'):'')+
+  (host.dataset.drag==='rotate'?' 상하좌우로 끌거나 방향키로 회전.':'')+
   (sectionName&&!focused&&modeAtRoot==='assembled'?' 선박을 누르면 '+sectionName+' 위치를 반투명 선체 안에서 봅니다.':'')
  host.setAttribute('aria-label',(focused?name(current)+' 확대도':(phoneVariant?phoneTitle():title)+' '+(movable?layerName[modeAtRoot]:'전체')+' 구조도')+'.'+gesture+' 두 손가락 또는 더하기와 빼기로 확대와 축소. 0으로 초기화.')
 }
@@ -706,9 +709,13 @@ function render(route,back,via,switched,view,keyboardStep,variant){
   pendingTap=null
   const animate=prev==='products'&&!viaSearch
   refresh()
-  if(view||fresh)drawingView.restorePose?.(view?.pose)
+  // Back from a part must put the two chassis halves back in place
+  // before re-applying their hinge angle.
+  const folded=!focused&&view?.pose?.fold
+  if(!folded&&(view||fresh))drawingView.restorePose?.(view?.pose)
   if(focused)drawingView.select(current,tap,animate)
-  else drawingView.separate(modeAtRoot,false,animate)
+  else drawingView.separate(modeAtRoot,false,animate&&!folded)
+  if(folded)drawingView.restorePose(view.pose)
   if(viaPath&&control&&!back){
    const picker=document.getElementById(control)||q('#part-choice')
    ;(picker&&!picker.disabled?picker:host).focus({preventScroll:true})

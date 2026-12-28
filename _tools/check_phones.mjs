@@ -34,6 +34,30 @@ for(const {id,name} of items){
  assert.equal(art.variant,id)
  assert.ok(art.alignedOrbit)
  assert.deepEqual(art.skinKeys,['L0-0'])
+ assert.equal(!!art.hinge,!!layout.hinge)
+ if(art.hinge){
+  const {axis,mid,span,splitLeaves}=art.hinge
+  assert.equal(axis,id==='galaxy-z-flip8'?1:0)
+  assert.equal(mid,layout.size[axis]/2)
+  assert.equal(span,layout.size[1-axis])
+  const keys=[new Set(),new Set()]
+  for(const row of art.solidRows){
+   const halves=splitLeaves(row,art.hinge)
+   for(const [side,[key,offset,...faces]] of halves.entries()){
+    assert.equal(key,row[0])
+    assert.deepEqual(offset,row[1])
+    if(faces.length)keys[side].add(key)
+    for(const [kind,paint,...points] of faces){
+     const start=kind==='l'?1:0
+     assert.ok(points.length>=(start?7:9)&&points.every(Number.isFinite))
+     for(let i=start+axis;i<points.length;i+=3){
+      assert.ok((points[i]-mid)*(side?1:-1)>=-1e-7,id+' crosses the hinge')
+     }
+    }
+   }
+  }
+  for(const half of keys)for(const key of ['L0-0','L0-1','L1-2','L2-0','L2-1'])assert.ok(half.has(key),id+' '+key)
+ }
  const [open,seated]=art.frames
  assert.deepEqual(new Set(seated.map(r=>r[0])),new Set(['L0-0','L0-1','L1-0','L1-1','L1-2','L1-3','L2-0','L2-1']))
  assert.equal(open.length,art.shapes.length)
