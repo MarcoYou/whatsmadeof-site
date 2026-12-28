@@ -26,13 +26,13 @@ async function test(browser){
  const root='explore.html#sage/starship/scenes/orbit'
  await page.goto(new URL(root,base).href)
  await click('.scene-figure .scene-product[data-location=starlink]')
- await ready('assembled')
+ await ready('partial')
  await page.evaluate(()=>document.fonts.ready)
  assert.equal(await q('#model').getAttribute('data-drag'),'fixed')
  assert.equal(await q('.detail h2').innerText(),'완제품 정보')
  assert.equal(await page.locator('#tree [aria-pressed=true]').count(),0)
- for(const state of ['assembled','partial','exploded']){
-  if(state!=='assembled')await click('#sgSplit')
+ for(const state of ['partial','exploded','assembled']){
+  if(state!=='partial')await click('#sgSplit')
   await ready(state)
   assert.equal(await q('#sgSplit').getAttribute('data-mode'),state)
   const before=await layout()
@@ -68,6 +68,10 @@ async function test(browser){
   assert.equal(await q('button.drag-mode').getAttribute('aria-pressed'),'false')
   assert.deepEqual(await layout(),before)
  }
+ await click('#sgSplit')
+ await ready('partial')
+ await click('#sgSplit')
+ await ready('exploded')
  await click('#all')
  const drawn=await page.locator('#model [data-piece]').evaluateAll(els=>els.map(e=>e.dataset.piece))
  assert.deepEqual(drawn.sort(),leaves.slice().sort())

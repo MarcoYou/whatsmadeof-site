@@ -48,7 +48,7 @@ async function check(browser,touch){
    for(const selector of ['.scene-figure .scene-product[data-location=starlink]',row,tile]){
     if(!touch&&selector===row)await q(selector).press('Enter')
     else await press(selector)
-    await q('.desk[data-slug=space-starlink] #model[data-view=assembled][data-drag=fixed]').waitFor()
+    await q('.desk[data-slug=space-starlink] #model[data-view=partial][data-drag=fixed]').waitFor()
     await press('header [data-action=back]')
     await picker.waitFor()
     assert.equal(new URL(page.url()).hash,hash)

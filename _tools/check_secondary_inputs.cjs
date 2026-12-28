@@ -25,8 +25,13 @@ async function check(browser,touch,errors){
    const c=await p.context().newCDPSession(p)
    const move=(type,points)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:points})
    await move('touchStart',[{x,y,id:1}])
+   // End a deliberate drag at rest. A zero-duration CDP fling can swallow
+   // the next unrelated tap even though the button receives pointerup.
+   await p.waitForTimeout(40)
    await move('touchMove',[{x:x+38,y:y+8,id:1}])
+   await p.waitForTimeout(40)
    await move('touchMove',[{x:x+60,y:y+8,id:1}])
+   await p.waitForTimeout(125)
    await move('touchEnd',[])
    await c.detach()
   }else{

@@ -2,21 +2,15 @@
 const {chromium,webkit}=require('playwright')
 const assert=require('node:assert/strict')
 const {readFileSync}=require('node:fs')
-const {gunzipSync}=require('node:zlib')
+const {checkProjection}=require('./check_transparency.cjs')
 const {join}=require('node:path')
 const [base='http://127.0.0.1:8000/',engine='chromium',mode='mouse',subset='all']=process.argv.slice(2)
 const touch=mode==='touch'
 const read=name=>readFileSync(join(__dirname,'../assets/sage',name),'utf8')
 const {categories,types}=JSON.parse(read('desk/hierarchy-data.js').replace(/^export default /,'').trim().replace(/;$/,''))
 const {products}=JSON.parse(read('supply/index.js').replace(/^export default /,'').trim().replace(/;$/,''))
-const stateFor=slug=>slug==='battery-process'?'process':'assembled'
+const stateFor=slug=>slug==='battery-process'?'process':'partial'
 
-function closedFrame(slug){
- const source=JSON.parse(read('models/'+slug+'.json'))
- const art=source.gzip?JSON.parse(gunzipSync(Buffer.from(source.gzip,'base64'))):source
- // A dedicated exterior can cover components visible in the cutaway.
- return (art.exterior||art.frames[1]).map(([key,index,x,y])=>[key,index,'translate('+x+' '+y+')'])
-}
 async function verify(browser){
  const errors=[],requests=[]
  const page=await browser.newPage({viewport:touch?{width:390,height:844}:{width:1440,height:900},
@@ -40,19 +34,7 @@ async function verify(browser){
  const q=s=>page.locator(s).first()
  const press=s=>q(s)[touch?'tap':'click']()
  const model=q('#model')
- const checkRocketFrame=async mode=>{
-  const {expected,actual}=await model.evaluate((m,mode)=>{
-   const items=sageRocketArt.frames[1].items
-   const source=mode==='assembled'?items.filter(([id])=>id==='ref'):items
-   return {
-    expected:source.map(([id,x,y])=>[id,'translate('+x+' '+y+')']),
-    actual:[...m.querySelectorAll('svg [data-piece]')].map(n=>[n.dataset.piece,n.getAttribute('transform')])
-   }
-  },mode)
-  if(mode==='assembled')assert.equal(expected.length,1,'one complete Starship silhouette')
-  else assert(expected.length>1,'Starship comparison drawing')
-  assert.deepEqual(actual,expected,'Starship '+mode+' source and coordinates')
- }
+ const checkRocketFrame=mode=>checkProjection(model,'space-starship',mode)
  const ready=async(slug,view,part)=>{
   await q('html[data-ready=yes] .desk[data-slug="'+slug+'"][data-screen=products] #model[data-ready=true][data-view="'+view+'"]'+(part?'[data-focus="'+part+'"]':'')).waitFor()
  }
@@ -66,12 +48,11 @@ async function verify(browser){
   const view=part?'part':stateFor(slug)
   const v=await model.evaluate(m=>{
    const btn=document.querySelector('#sgSplit'),lock=document.querySelector('.stagehead button.drag-mode')
-   const groups=[...m.querySelectorAll('svg [data-piece]')].map(n=>[n.dataset.piece,+n.dataset.shape,n.getAttribute('transform')])
    const rect=selector=>document.querySelector(selector).getBoundingClientRect()
    const detail=rect('#explorer .detail'),lower=rect('.lower'),stage=rect('.stage')
    const info=innerWidth>=1180?detail.left<stage.left&&detail.top<stage.bottom&&Math.abs(detail.bottom-lower.bottom)<2:
     detail.top>=stage.bottom-1&&detail.bottom<=lower.top+1
-   return {info,stats:document.querySelectorAll('#explorer .facts,#explorer .metric').length,groups,drag:m.dataset.drag,radio:document.querySelector('[name=drag-mode]')!==null,
+   return {info,stats:document.querySelectorAll('#explorer .facts,#explorer .metric').length,drag:m.dataset.drag,radio:document.querySelector('[name=drag-mode]')!==null,
     locked:lock?.getAttribute('aria-pressed'),lockVisible:!!lock?.getClientRects().length,
     orbit:m.dataset.orbit,changes:window.modelChanges,split:!btn.hidden,caption:btn.innerText.trim(),
     state:btn.dataset.mode,description:btn.getAttribute('aria-label'),cube:!!document.querySelector('#path [data-icon=cube]')?.getClientRects().length,
@@ -91,10 +72,10 @@ async function verify(browser){
   assert.equal(v.focus,part||undefined,slug)
   assert.deepEqual(v.pressed,part?[part]:[],slug+' hierarchy selection')
   assert.equal(v.title,products[slug][2].find(([id])=>id===(part||'root'))[1],slug+' information panel')
-  assert.equal(v.split,view==='assembled',slug)
+  assert.equal(v.split,view==='partial',slug)
   if(v.split){
    assert.equal(v.caption,'',slug+' icon-only control')
-   assert.equal(v.state,'assembled',slug)
+   assert.equal(v.state,'partial',slug)
    assert.equal(v.path,categories[types[slug][0]],slug+' root category')
    assert(v.cube,slug+' root icon')
    assert.match(v.description,/반분해/,slug+' next action')
@@ -103,10 +84,7 @@ async function verify(browser){
    const expected=name==='data-view'?view:name==='data-drag'?'fixed':null
    assert((old===null||old===expected)&&current===expected,slug+' changed on first frame '+[name,old,current])
   }
-  if(view==='assembled'){
-   if(slug==='space-starship')await checkRocketFrame('assembled')
-   else assert.deepEqual(v.groups,closedFrame(slug),slug)
-  }
+  if(view==='partial')await checkProjection(model,slug,view)
  }
  if(subset!=='history'){
   const totals={}
@@ -128,11 +106,16 @@ async function verify(browser){
   await fresh(rocket,'L0-1')
   assert.equal(await q('[data-action=overview]').isHidden(),touch)
   await press(touch?'#path [data-action=vehicle]':'[data-action=overview]')
+  await ready(rocket,'partial')
+  await checkRocketFrame('partial')
+  await press('#sgSplit')
+  await ready(rocket,'exploded')
+  assert.equal(await model.locator('[data-piece=ref],svg text').count(),0)
+  await press('#sgSplit')
   await ready(rocket,'assembled')
   await checkRocketFrame('assembled')
   await press('#sgSplit')
   await ready(rocket,'partial')
-  await checkRocketFrame('partial')
   await press('#sgSplit')
   await ready(rocket,'exploded')
   await press('button.drag-mode[aria-pressed=false]')
@@ -154,7 +137,7 @@ async function verify(browser){
   await q('#catalogResults').waitFor()
   await page.evaluate(()=>window.modelChanges.length=0)
   await press('#catalogResults a[href="#sage/starship"]')
-  await ready(rocket,'assembled')
+  await ready(rocket,'partial')
   assert.equal(await model.getAttribute('data-drag'),'fixed')
   assert.equal(await model.getAttribute('data-orbit'),null)
   await page.goBack()
@@ -166,7 +149,7 @@ async function verify(browser){
   assert.equal(await q('.orbit-angle select').inputValue(),'left')
   await page.evaluate(()=>history.replaceState({...history.state,assembled:false,modeAtRoot:'exploded'},''))
   await page.reload({waitUntil:'domcontentloaded'})
-  await ready(rocket,'assembled')
+  await ready(rocket,'partial')
   await fresh(rocket)
   console.log(engine,mode,'PASS direct part, fresh catalogue entry, angle and assembly history, reload')
  }

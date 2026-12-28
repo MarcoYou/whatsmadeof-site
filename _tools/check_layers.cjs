@@ -4,7 +4,7 @@ const {chromium,webkit}=require('playwright')
 const assert=require('node:assert/strict')
 const {readFileSync}=require('node:fs')
 const {join}=require('node:path')
-const {gunzipSync}=require('node:zlib')
+const {checkProjection,observeScene,readScene,checkOrbit}=require('./check_transparency.cjs')
 const [base='http://127.0.0.1:8000/',engine='chromium',input='mouse',suite='all',...only]=process.argv.slice(2)
 const touch=input==='touch'
 const read=name=>readFileSync(join(__dirname,'../assets/sage',name),'utf8')
@@ -13,19 +13,12 @@ const {products}=JSON.parse(read('supply/index.js').replace(/^export default /,'
 const modes=['assembled','partial','exploded']
 const labels=['외관','반분해','분해']
 const processPage='battery-process'
-const examples=['automotive-tesla-model-y','automotive-tesla-model-s','space-starship','space-starlink','semiconductor-hbm','lng-invar','lng-sus304l']
-
-function carFrames(slug){
- const source=JSON.parse(read('models/'+slug+'.json'))
- const art=source.gzip?JSON.parse(gunzipSync(Buffer.from(source.gzip,'base64'))):source
- const closed=art.exterior||art.frames[1]
- const cutaway=slug.endsWith('-s')&&art.partial?art.partial:art.frames[1]
- return [closed,cutaway,art.frames[0]].map(rows=>rows.map(([key,i,x,y])=>[key,i,'translate('+x+' '+y+')']))
-}
+const examples=['automotive-tesla-model-y','automotive-tesla-model-s','space-starship','space-starlink',
+ 'ai-mac-studio','ai-dgx-spark','ai-cdu','semiconductor-hbm','lng-carrier','lng-invar','lng-sus304l']
 
 // Sample actual rendered parts. A changed mode or a new viewBox by itself
 // cannot make an empty layer count as a successful transition.
-function readDrawing(inspectCar){
+function readDrawing(){
  const m=document.querySelector('#model'),b=document.querySelector('#sgSplit')
  const svg=m.querySelector(':scope>svg'),bounds=m.getBoundingClientRect()
  const r=b.getBoundingClientRect()
@@ -61,8 +54,7 @@ function readDrawing(inspectCar){
   cube:!!document.querySelector('#path [data-icon=cube]')?.getClientRects().length,
   path:document.querySelector('#path').innerText.trim(),drag:m.dataset.drag,shown:!!(r.width&&r.height),
   instances:document.querySelectorAll('#sgSplit').length,size:[r.width,r.height],visible,
-  overflow:document.documentElement.scrollWidth-innerWidth,geometry:JSON.stringify(geometry),
-  rows:inspectCar?parts.map(el=>[el.dataset.piece,+el.dataset.shape,el.getAttribute('transform')]):null}
+  overflow:document.documentElement.scrollWidth-innerWidth,geometry:JSON.stringify(geometry)}
 }
 
 // A real click/tap, including a hit test of the visible control, avoids
@@ -95,8 +87,9 @@ async function verify(browser){
   await q('html[data-ready=yes] .desk[data-slug="'+slug+'"][data-screen=products] #model[data-ready=true]').waitFor({state:'attached'})
   await page.evaluate(()=>document.fonts.ready)
  }
- const checkMode=async(slug,mode,car=null)=>{
-  const v=await page.evaluate(readDrawing,!!car)
+ const framing=new Map()
+ const checkMode=async(slug,mode)=>{
+  const v=await page.evaluate(readDrawing)
   const message=slug+' '+mode
   assert.equal(v.view,mode,message+' diagram')
   assert.equal(v.drag,'fixed',message+' gesture')
@@ -117,8 +110,12 @@ async function verify(browser){
   assert.equal(v.label,'현재 '+labels[index]+', '+next+(next==='외관'?'으로':'로')+' 전환',message+' accessible state and next action')
   if(touch)assert(v.size.every(n=>n>=44),message+' small touch target '+v.size)
   assert(v.visible>0,message+' empty or outside stage')
-  if(car)assert.deepEqual(v.rows,car[index],message+' shape order and coordinates')
-  return v.geometry
+  const {box,signature}=await checkProjection(model,slug,mode)
+  if(mode!=='exploded'&&slug!=='space-starship'){
+   if(framing.has(slug))assert.equal(box,framing.get(slug),message+' camera framing changed')
+   else framing.set(slug,box)
+  }
+  return v.geometry+signature
  }
  if(suite==='all'||suite==='catalog'){
   const list=only.length?only:Object.keys(products)
@@ -131,14 +128,13 @@ async function verify(browser){
      sheets++
      continue
     }
-    const car=slug.startsWith('automotive-tesla-model-')?carFrames(slug):null
-    const signatures=[await checkMode(slug,'assembled',car)]
-    for(const mode of ['partial','exploded','assembled']){
+    const signatures=[await checkMode(slug,'partial')]
+    for(const mode of ['exploded','assembled','partial']){
      await press('#sgSplit')
-     signatures.push(await checkMode(slug,mode,car))
+     signatures.push(await checkMode(slug,mode))
     }
     assert.equal(new Set(signatures.slice(0,3)).size,3,slug+' identical renderings')
-    assert(signatures[0]===signatures[3],slug+' exterior not restored')
+    assert(signatures[0]===signatures[3],slug+' partial not restored')
     cycles++
     if(cycles%20===0)console.log(engine,input,cycles,'cycles',slug)
    }catch(e){console.error('Failed product',slug);throw e}
@@ -150,10 +146,15 @@ async function verify(browser){
  if(suite==='all'||suite==='history'){
   for(const slug of samples){
    await open(slug)
-   await checkMode(slug,'assembled')
+   const initial=await checkMode(slug,'partial')
    if(touch)await press('#sgSplit')
    else await button.press('Enter')
+   await checkMode(slug,'exploded')
+   await press('#sgSplit')
+   const exterior=await checkMode(slug,'assembled')
+   await press('#sgSplit')
    const partial=await checkMode(slug,'partial')
+   assert.equal(partial,initial,slug+' partial before selecting a part')
    for(const action of ['up','prev','next'])assert(await q('[data-action='+action+']').isDisabled(),slug+' root '+action)
    const first=await q('#tree .root-label[data-key]').getAttribute('data-key')
    await press('[data-action=down]')
@@ -178,14 +179,16 @@ async function verify(browser){
    else await button.press('Space')
    await checkMode(slug,'exploded')
    await press('#sgSplit')
-   await checkMode(slug,'assembled')
+   assert.equal(await checkMode(slug,'assembled'),exterior,slug+' exterior not restored')
+   // A single-slug run reuses this URL in the orbit suite.
+   await press('#sgSplit')
+   assert.equal(await checkMode(slug,'partial'),initial,slug+' partial not restored after history')
    console.log(engine,input,'PASS',slug,'partial, part, back, forward and overview')
   }
  }
  if(suite==='all'||suite==='orbit'){
   for(const slug of samples){
    await open(slug)
-   await press('#sgSplit')
    await checkMode(slug,'partial')
    await press('button.drag-mode[aria-pressed=false]')
    assert.equal(await model.getAttribute('data-orbit'),null)
@@ -193,7 +196,9 @@ async function verify(browser){
    // hide the gap between layers, especially on thin LNG panels.
    await model.press('ArrowLeft')
    await q('#model[data-orbit=ready]').waitFor()
-   const pictures=[]
+   await page.evaluate(observeScene)
+   await model.press('ArrowLeft')
+   const pictures=[],scenes=[]
    for(const expected of ['partial','exploded','assembled','partial']){
     if(pictures.length)await press('#sgSplit')
     assert.equal(await model.getAttribute('data-view'),expected,slug)
@@ -209,7 +214,9 @@ async function verify(browser){
     })
     assert(frame,slug+' empty 3D view in '+expected)
     pictures.push(frame)
+    scenes.push(await page.evaluate(readScene))
    }
+   await checkOrbit(slug,scenes)
    assert.equal(new Set(pictures.slice(0,3)).size,3,slug+' 3D layers do not separate')
    assert(pictures[0]===pictures[3],slug+' partial 3D view changed after cycle')
    await press('button.drag-mode[aria-pressed=true]')

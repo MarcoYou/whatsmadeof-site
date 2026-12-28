@@ -1,0 +1,23 @@
+[
+ {
+  "label": "전력단 위치 미확인",
+  "model": "AOZ5516QI_2, AOZ5310NQI-A",
+  "firm": "co-67cffae1fc",
+  "reason": "상·하단 전원부의 DrMOS 두 품번을 확인했지만 도면 앞·뒤 열과 일대일로 대응하는 근거는 부족하다. L3-2나 L3-3에 개별 품번으로 지정하지 않는다.",
+  "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/"
+ },
+ {
+  "label": "무선 모듈",
+  "model": "AW-EM637-NV",
+  "firm": "",
+  "reason": "MT7925는 무선 모듈에 탑재된 미디어텍 칩의 품번이다. 모듈 자체의 제조사는 별도 확인이 필요하다.",
+  "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/"
+ },
+ {
+  "label": "외부 어댑터",
+  "model": "ADP-240LB B",
+  "firm": "co-e6bb47b90e",
+  "reason": "분해도 바깥의 48 V · 5 A 어댑터로 본체 내부 전원부와 다르다.",
+  "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/"
+ }
+]

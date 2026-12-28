@@ -62,7 +62,8 @@ const card={id,group,t:title,s:nodes.root.spec,kind:'제품',suppliers:brand,key
  svg:'<img loading="lazy" alt="" width="100%" height="138" src="'+thumbnail+'">',scene}
 const source=read('explore.html').split('\n')
 const entry=source.findIndex(s=>s.startsWith('{"id":"'+id+'",')&&s.includes('"url":"'+slug+'.html"'))
-const header=source.findIndex(s=>s.startsWith('{const s=SECTORS.find(s=>s.slug==="'+category+'"')&&s.endsWith('s.items.push('))
+const header=source.findIndex(s=>s.startsWith('{const s=SECTORS.find(s=>s.slug==="'+category+'"')&&s.endsWith('s.items.push(')
+ ||s.startsWith('SECTORS.push({slug:"'+category+'"')&&s.endsWith('items:['))
 assert(header>=0,category)
 source.splice(entry<0?header+1:entry,entry<0?0:1,json(card)+',')
 out.set('explore.html',source.join('\n'))

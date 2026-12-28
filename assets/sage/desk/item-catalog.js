@@ -1,3 +1,4 @@
+import {profiles} from './item-evidence.js'
 // A drawing may illustrate a product family. Its example choices are local
 // to this node, never a bill of materials for another drawing linked to it.
 const samsung='005930', hynix='000660', micron='co-89642e90ff'
@@ -210,6 +211,10 @@ export function modelIndex(products){
    }
   }
  }
+ for(const [address,{items}] of Object.entries(profiles)){
+  const models=items.filter(m=>m.id)
+  if(models.length)index.set(address.replace(/\/root$/,''),models)
+ }
  return index
 }
 
@@ -217,6 +222,13 @@ export function itemCatalog({slug,key='root',page,companyName=id=>id}){
  const node=page?.nodes?.[key]
  if(!node || !Array.isArray(node.edges))return {models:[],makers:[]}
  const root=key==='root', path=root?slug:slug+'/'+key
+ // Prefer an identified part on this exact drawing. Do not copy a parent
+ // maker to a child, or attach suppliers to a service part number.
+ const supplement=profiles[slug+'/'+key]?.items
+ if(supplement?.length){
+  const models=supplement.filter(m=>m.id).map(m=>({...m}))
+  return {models,makers:[...new Set(supplement.map(m=>m.firm).filter(Boolean))]}
+ }
  const edges=node.edges.filter(e=>e.id && companyName(e.id) && makerEdge(e,root,node.name))
  const models=Object.hasOwn(examples,path)?examples[path].map(m=>({...m})):[]
  if(!models.length){

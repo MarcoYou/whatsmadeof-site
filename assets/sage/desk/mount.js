@@ -1,24 +1,33 @@
+import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js'
 
-import {modelIndex} from './item-catalog.js'
-import {itemFilter,itemPicker} from './item-picker.js'
+import {modelIndex} from './item-catalog.js?v=study1'
+import {itemFilter,itemPicker} from './item-picker.js?v=study1'
 import {storyCard} from './item-story.js'
 import {partNav} from './part-nav.js'
 import {selectSegment} from './segments.js?v=seg1'
-import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=orbit1'
-import {showLayer,layerName,nextLayer} from './layer-control.js?v=layers3'
-import {viewDefaults} from './view-defaults.js?v=layers3'
+import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=study1'
+import {showLayer,layerName,nextLayer} from './layer-control.js?v=study1'
+import {viewDefaults} from './view-defaults.js?v=study1'
 import {supplyPage} from './supply.js?v=seg2'
-import {marketView} from './market-view.js?v=inset1'
+import {marketView} from './market-view.js?v=study1'
 import {companyDirectory} from './company-names.js'
-import {homePanels,retainVisits} from './home.js?v=qty1'
+import {homePanels,retainVisits} from './home.js?v=study1'
 import {favorites} from './favorites.js'
-import {products,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=qty1'
-import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=path1'
+import {products,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=study1'
+import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=study1'
 import {mobileNav} from './mobile-nav.js?v=genie1'
 import {makerPicker,modelPicker} from './model-picker.js?v=genie1'
 import tesla from './tesla.js'
 const indexedModels=modelIndex(products)
-const indexedMakers=[...new Set([...indexedModels.values()].flat().map(m=>m.firm).filter(Boolean))]
+const examplesByFirm=new Map()
+for(const [path,{items}] of Object.entries(profiles)){
+ for(const {firm} of items){
+  if(!firm)continue
+  if(!examplesByFirm.has(firm))examplesByFirm.set(firm,new Set())
+  examplesByFirm.get(firm).add(path)
+ }
+}
+const indexedMakers=[...new Set([...indexedModels.values()].flat().map(m=>m.firm).filter(Boolean).concat([...examplesByFirm.keys()]))]
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
 const ic=k=>`<i class="kit-icon" data-icon="${k}" aria-hidden="true"></i>`
 // Keep the device picker and give its closed state the same inset in every browser.
@@ -32,8 +41,9 @@ const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 export function mount({slug,maker,makes,platform,data,index,href,go,geo,brands,kinds,names,markets,movers,views,places,sceneAtlas,trade,initialRoute='',initialView}){
 const {companies,page}=data.data,{nodes,title,sector}=page
-const {companies:originals}=index
-const {labels:directory,find:findCompanies}=companyDirectory(originals,names,markets)
+const originals={...index.companies,...comparisonFirms}
+markets={...markets,companies:{...markets?.companies,...extraMarkets}}
+const {labels:directory,find:findCompanies}=companyDirectory(originals,{...names,...comparisonNames},markets)
 const market=marketView({markets,esc,ic})
 let firmState={query:'',country:'',exchange:''}
 const companyName=id=>directory[id]?.[0]||companies[id]?.name||''
@@ -46,6 +56,9 @@ function modelHits(text){
    hits.add(path)
    hits.add(path.split('/')[0])
   }
+ }
+ for(const [id,paths] of examplesByFirm){
+  if(matches(id,null))for(const path of paths){hits.add(path);hits.add(path.split('/')[0])}
  }
  return hits
 }
@@ -199,7 +212,7 @@ const drawingView=stage?processDiagram(host,nodes,select,initialPart):draw(data.
 setDrag(initialView?.drag??defaults.drag)
 function describeDiagram(){
  const gesture=(host.dataset.drag==='rotate'?' 상하좌우로 끌거나 방향키로 회전.':'')+
-  (sectionName&&!focused&&modeAtRoot==='assembled'?' 선박을 누르면 '+sectionName+' 단면을 엽니다.':'')
+  (sectionName&&!focused&&modeAtRoot==='assembled'?' 선박을 누르면 '+sectionName+' 위치를 반투명 선체 안에서 봅니다.':'')
  host.setAttribute('aria-label',(focused?name(current)+' 확대도':title+' '+(movable?layerName[modeAtRoot]:'전체')+' 구조도')+'.'+gesture+' 두 손가락 또는 더하기와 빼기로 확대와 축소. 0으로 초기화.')
 }
 const parent=k=>k.split('-')[0]
@@ -360,7 +373,7 @@ function details(){
  const k=current,targets=links(k),qty=quantityLabel(slug,k)
  const description=(modelY&&tesla[k]?.role)||nodes[k].spec
  const selection=q('#announcement').textContent,spec=q('#model-spec').textContent
- show(name(k),`<p class="kit-body">${esc(q('#spec').textContent)}</p>${selection?note('선택 · '+selection):''}${spec?note('사양 · '+spec):''}${description&&description!==q('#spec').textContent?note(description):''}${qty?note('수량 · '+qty):''}${note((k==='root'?'산업 분야':'구조 위치')+' · '+q('#location').textContent)}${note('소재 · '+(recipes(k).join(' · ')||'미기재'))}${linkTo('supply/'+k+'/cards','관련 기업 '+firms(k).length+'곳','flow')}${(k==='root'?groups:children(k)).map(partRow).join('')}${targets.length?productList(targets):''}`)
+ show(name(k),`<p class="kit-body">${esc(q('#spec').textContent)}</p>${selection?note('선택 · '+selection):''}${spec?note('사양 · '+spec):''}${picker.sources()}${description&&description!==q('#spec').textContent?note(description):''}${qty?note('수량 · '+qty):''}${note((k==='root'?'산업 분야':'구조 위치')+' · '+q('#location').textContent)}${note('소재 · '+(recipes(k).join(' · ')||'미기재'))}${linkTo('supply/'+k+'/cards','관련 기업 '+firms(k).length+'곳','flow')}${(k==='root'?groups:children(k)).map(partRow).join('')}${targets.length?productList(targets):''}`)
 }
 function materials(){
  show(name(current)+' 소재',graph.materialList(family(current),origin)||note('이 항목의 소재는 확인되지 않았습니다.'))
@@ -372,7 +385,8 @@ function productList(keys){
  return `<div class="catalog-tiles">${keys.filter(s=>products[s]).map(s=>productLink(s)).join('')}</div>`
 }
 const allKeys=Object.keys(products),sectors=unique(allKeys.map(s=>products[s][1]))
-const allFirms=Object.keys(directory).sort((a,b)=>directory[a][0].localeCompare(directory[b][0],'ko'))
+const priority=id=>({KR:0,US:1}[markets?.companies?.[id]?.country]??2)
+const allFirms=Object.keys(directory).sort((a,b)=>priority(a)-priority(b)||directory[a][0].localeCompare(directory[b][0],'ko'))
 const firmRow=(k,active=false)=>{
  const sub=[alternate(k),market.symbols(k)].filter(Boolean).join(' · ')
  return `<a class="page-row kit-label" data-go="firms/${esc(k)}" ${active?'aria-current="true"':''}>${logo(k)}<span class="firm-label">${esc(companyName(k))}${sub?`<span class="kit-caption">${esc(sub)}</span>`:''}</span>${ic('chevron-right')}</a>`
@@ -398,12 +412,16 @@ function otherPage(which,arg,subkey){
   const firm=Object.hasOwn(directory,arg)?arg:first[0]||firms('root')[0]
   const relatedKeys=allKeys.filter(s=>matches(s,firm).length)
   const info=directory[firm]
+  const examples=[...(examplesByFirm.get(firm)||[])].map(path=>path.split('/')).filter(([s,key])=>!matches(s,firm).some(row=>row[0]===key))
+  const additional=examples.length?'<h3 class="kit-label">모델·제조 사례</h3><div class="catalog-tiles">'+examples.map(([s,k])=>
+   productLink(s,k==='root'?'products/all':'products/'+k,k==='root'?products[s][0]:nodeLabel(s,k))).join('')+'</div>':''
+  const total=new Set([...relatedKeys,...examples.map(([s])=>s)]).size
   const ordered=unique([slug,...relatedKeys]).filter(s=>relatedKeys.includes(s))
   const listing=ordered.map(s=>{
    const found=matches(s,firm)
    return `<div class="cross-firm">${productLink(s,firmRoute(firm),`근거 ${found.flatMap(r=>r[3].filter(e=>e[0]===firm)).length}건`)}<div>${found.map(([k,n])=>`<a class="kit-label" href="${href(s,firmRoute(firm,k))}">${esc(n)}${ic('chevron-right')}</a>`).join('')}</div></div>`
   }).join('')
-  return block('기업 '+allFirms.length+'곳',input('firmSearch','기업명, 티커, 종목코드 검색')+market.controls(filterPicker)+'<div class="firm-list"></div>','firm-choices')+block(info[0],`<div class="company-summary kit-label">${logo(firm)}<div class="firm-label">${alternate(firm)?`<div class="original-name" lang="en">${esc(alternate(firm))}</div>`:''}<span class="kit-caption">관련 제품 ${ordered.length}종</span></div></div>${market.details(firm)}${scope}${listing}`,'firm-detail')
+  return block('기업 '+allFirms.length+'곳',input('firmSearch','기업명, 티커, 종목코드 검색')+market.controls(filterPicker)+'<div class="firm-list"></div>','firm-choices')+block(info[0],`<div class="company-summary kit-label">${logo(firm)}<div class="firm-label">${alternate(firm)?`<div class="original-name" lang="en">${esc(alternate(firm))}</div>`:''}<span class="kit-caption">관련 제품 ${total}종</span></div></div>${market.details(firm)}${scope}${listing}${additional}`,'firm-detail')
  }
  if(which==='scenes'){
   const v=Object.hasOwn(views,arg)?arg:defaultScene
@@ -421,9 +439,6 @@ function otherPage(which,arg,subkey){
   const productsHere=places[key][3].split(' ').filter(s=>Object.hasOwn(products,s))
   const examples=key==='booster'
     ?`<div class="catalog-tiles">${productLink('space-starship','products/L0','부스터 엔진부')}</div>`
-    :key==='mac'&&!productsHere.length
-    ?`<p class="kit-label">맥 스튜디오 전용 도면은 아직 없어요. 통합 메모리 구조를 비교해 보세요.</p>
-      <div class="catalog-tiles">${productLink('ai-dgx-spark','products/all','구조 비교 예시')}</div>`
     :productList(productsHere)
   return block('산업 분야',filterPicker(sel)+scene+list)+block(places[key][0],`<p class="kit-body">${esc(places[key][2])}</p>`+examples)
  }

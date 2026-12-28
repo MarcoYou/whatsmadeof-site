@@ -1,4 +1,4 @@
-import {stackBand} from './layer-control.js?v=layers3'
+import {stackBand} from './layer-control.js?v=study1'
 import {partMesh} from './solid-mesh.js'
 
 const home=[-45,Math.atan(Math.SQRT1_2)*180/Math.PI]
@@ -10,17 +10,16 @@ const ease=t=>t*t*(3-2*t)
 
 // Orthographic inspection of the original design geometry. A part always
 // uses the same ID as its SVG counterpart and the right-hand hierarchy.
-export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,repaint,art}){
+export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,repaint,art,ghostKeys}){
  const rocket=slug==='space-starship'
  const {outerMesh=[],partialMesh,panelOffsets}=art
  const car=slug.startsWith('automotive-tesla-model-')
  const spark=slug==='ai-dgx-spark'
- const section=car?['L8',0]:spark?['L8',74.8]:art.cutPlane
  let sheet
  const life=new AbortController(),{signal}=life
  let scene,camera,renderer,material,picker,direction,parts=[],size,animation
  let selected=null,split=false,gap=0,yaw=home[0],pitch=home[1],zoom=1
- let pendingPose,sectionMaterial,outline,sectioned=false
+ let pendingPose,shellDepth,shellMaterial,outline,sectioned=false
  const upright=[false,false]
  let loading=false,disposed=false
  const panel=document.createElement('div')
@@ -35,6 +34,36 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
  host.append(panel)
  const visible=()=>!panel.hidden
  function cancel(){cancelAnimationFrame(animation);animation=0}
+ const shell=mesh=>mesh.userData.skin||ghostKeys.has(mesh.userData.key)
+ function paint(){
+  if(!sectioned||selected||gap!==0)return renderer.render(scene,camera)
+  const outside=[],inside=[]
+  for(const mesh of parts)if(mesh.visible)(shell(mesh)?outside:inside).push(mesh)
+  if(!outside.length)return renderer.render(scene,camera)
+  // Paint the interior first, then find the nearest surface of the casing.
+  // Applying alpha to that surface only prevents stacked backfaces from
+  // darkening the interior when the camera turns.
+  const edges=[]
+  try{
+   for(const mesh of outside)mesh.visible=false
+   renderer.render(scene,camera)
+   renderer.autoClear=false
+   for(const mesh of inside)mesh.visible=false
+   for(const mesh of outside){
+    mesh.visible=true
+    mesh.material=shellDepth
+    for(const edge of mesh.children)if(edge.visible){edge.visible=false;edges.push(edge)}
+   }
+   renderer.render(scene,camera)
+   for(const mesh of outside)mesh.material=shellMaterial
+   renderer.render(scene,camera)
+  }finally{
+   renderer.autoClear=true
+   for(const mesh of inside)mesh.visible=true
+   for(const mesh of outside){mesh.material=material;mesh.visible=true}
+   for(const edge of edges)edge.visible=true
+  }
+ }
  function frame(){
   if(!visible())return
   host.toggleAttribute('data-upright',!sheet&&!selected&&upright[Number(split>=.5)])
@@ -48,15 +77,9 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   // The up vector stays defined even when looking straight down the Z axis.
   const right=[-c,s,0],up=[-s*b,-c*b,a]
   direction.set(s*a,c*a,b)
-  if(sectionMaterial){
-   for(const mesh of parts)if(mesh.userData.key.split('-')[0]===section[0]){
-    mesh.material=sectioned?sectionMaterial:material
-    if(mesh.children.length)mesh.children[0].visible=!sectioned
-   }
-  }
   if(sheet){
    sheet.fit({parts,right,up,direction,selected,gap,W,H,camera,zoom,yaw,pitch})
-   renderer.render(scene,camera)
+   paint()
    return
   }
   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity,z1=-Infinity
@@ -68,14 +91,14 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
    const {key,delta,center,half}=mesh.userData
    mesh.visible=(!selected||key===selected||key.split('-')[0]===selected)&&
     (!closedSpark||/^L[048]-/.test(key))&&
-    (!mesh.userData.skin||(seated&&!sectioned))&&
-    (!art.replacePanels?.includes(key)||!seated||sectioned||mesh.userData.skin)&&
+    (!mesh.userData.skin||seated)&&
+    (!art.replacePanels?.includes(key)||!seated||mesh.userData.skin)&&
     (!art.solidShell||!seated||sectioned||mesh.userData.skin)&&
     (!partialMesh||mesh.userData.skin||mesh.userData.seated===seated)
    if(!mesh.visible)continue
    const d=mesh.position.copy(delta).multiplyScalar(gap)
    const offset=panelOffsets?.[key]
-   if(seated&&!sectioned&&offset)d.set(-offset[0],offset[1],offset[2])
+   if(seated&&offset)d.set(-offset[0],offset[1],offset[2])
    const x=center.x+d.x,y=center.y+d.y,z=center.z+d.z
    x0=Math.min(x0,x-half.x);x1=Math.max(x1,x+half.x)
    y0=Math.min(y0,y-half.y);y1=Math.max(y1,y+half.y)
@@ -102,7 +125,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   camera.position.set(cx,cy,cz).addScaledVector(direction,distance*2)
   camera.lookAt(cx,cy,cz)
   camera.updateProjectionMatrix()
-  renderer.render(scene,camera)
+  paint()
  }
  const observer=new ResizeObserver(frame)
  function tween(toYaw,toPitch,toGap,time,done){
@@ -165,8 +188,8 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   const x=e.clientX-r.left,y=e.clientY-r.top
   function sample(u,v){
    picker.setFromCamera({x:2*u/r.width-1,y:1-2*v/r.height},camera)
-   const hit=picker.intersectObjects(targets,false).find(h=>
-    !sectionMaterial||h.object.material!==sectionMaterial||h.point.x>=-section[1])
+   const hits=picker.intersectObjects(targets,false)
+   const hit=sectioned&&!gap?hits.find(h=>!shell(h.object))||hits[0]:hits[0]
    const key=hit?.object.userData.key
    if(key!=='ref')return key
    if(host.dataset.view!=='assembled')return null
@@ -227,7 +250,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   for(const part of parts)part.traverse(object=>object.geometry.dispose())
   parts=[]
   outline?.dispose();outline=null
-  sectionMaterial?.dispose();sectionMaterial=null
+  shellMaterial?.dispose();shellDepth?.dispose()
   material?.dispose()
   if(renderer){
    renderer.domElement.remove()
@@ -242,7 +265,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   try{
    const [rows,,rocketView]=await Promise.all([
     sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
-    rocket?import('./starship-orbit.js?v=layers3'):aligned?import('./aligned-orbit.js?v=link1'):null
+    rocket?import('./starship-orbit.js?v=study1'):aligned?import('./aligned-orbit.js?v=study1'):null
    ])
    if(disposed||!pendingPose)return
    const T=globalThis.THREE
@@ -261,13 +284,11 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
    direction=new T.Vector3()
    picker=new T.Raycaster()
    material=sheet?.material||new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,shininess:28,specular:0x060707})
-   if(section){
-    // Match the open passenger side of the drawing without ghosting the
-    // far side, or letting a hidden panel intercept a tap on the cabin.
-    sectionMaterial=material.clone()
-    renderer.localClippingEnabled=true
-    sectionMaterial.clippingPlanes=[new T.Plane(new T.Vector3(1,0,0),section[1])]
-   }
+   shellDepth=material.clone()
+   shellDepth.colorWrite=false
+   shellMaterial=material.clone()
+   Object.assign(shellMaterial,{transparent:true,opacity:.5,depthWrite:false,depthFunc:T.EqualDepth,forceSinglePass:true})
+   if(rocket)shellMaterial.uniforms.alpha.value=.5
    const bounds=[new T.Box3(),new T.Box3()]
    function add(row,skin=false,seated=false){
     const mesh=partMesh(T,row,material)

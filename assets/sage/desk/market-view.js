@@ -8,7 +8,8 @@ const title = l => ['XNAS','XNYS'].includes(l.mic)?l.market:marketNames[l.mic]||
 export function marketView({markets,esc,ic}){
  const records=markets?.companies||{}
  const entries=Object.values(records)
- const countries=[...new Set(entries.map(z=>z.country).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'ko'))
+ const priority=code=>code==='KR'?0:code==='US'?1:2
+ const countries=[...new Set(entries.map(z=>z.country).filter(Boolean))].sort((a,b)=>priority(a)-priority(b)||countryName(a).localeCompare(countryName(b),'ko'))
  const exchanges=new Map(entries.flatMap(z=>z.listings.map(l=>[l.mic,title(l)])))
  const option=(value,label)=>`<option value="${esc(value)}">${esc(label)}</option>`
  const controls=filterPicker=>!entries.length?'':`<div class="market-filters">

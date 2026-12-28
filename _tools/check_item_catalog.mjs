@@ -7,7 +7,8 @@ import {pathToFileURL} from 'node:url'
 const base=process.argv[2]?pathToFileURL(resolve(process.argv[2],'assets/sage')+'/'):new URL('../assets/sage/',import.meta.url)
 const {itemCatalog,modelIndex}=await import(new URL('desk/item-catalog.js',base))
 const {default:{products,companies}}=await import(new URL('supply/index.js',base))
-const companyName=id=>companies[id]?.[0]
+const {firms,profiles,refs}=await import(new URL('desk/item-evidence.js',base))
+const companyName=id=>companies[id]?.[0]||firms[id]?.[0]
 const slugs=Object.keys(products)
 assert(slugs.length>=167)
 const count=()=>({nodes:0,withInfo:0,models:0,makers:0,both:0,multipleModels:0,multipleMakers:0,multipleBoth:0,multipleEither:0,options:0,withoutEdges:0})
@@ -42,7 +43,9 @@ for(const slug of slugs){
    assert(typeof id==='string'&&companyName(id),path+' invalid maker '+id)
    if(slug!==nvme||key!=='root'){
     const local=node.edges.filter(e=>e.id===id)
-    if(!referenceOnly.has(path+'/'+id)){
+    const proof=profiles[path]?.items.filter(r=>r.firm===id)
+    if(proof?.length)assert(proof.every(r=>r.source&&r.reason&&refs[r.ref].startsWith('https://')))
+    else if(!referenceOnly.has(path+'/'+id)){
      assert(local.some(e=>['제조 예시','도감 예시','공시 제품군','공식 확인','분해 확인','소재 예시'].includes(e.kind)),path+' unsupported maker '+id)
     }
    }
@@ -86,9 +89,10 @@ assert.deepEqual(get(dgx,'L2-4').models.map(m=>m.name),['MT6363CFW','MEC1723'])
 assert.equal(get(nvme,'L2-0').models[0].name,'K9DVGY8JRD-DCK0')
 assert.deepEqual(get(y).makers,['co-1156dec907'])
 assert.deepEqual(get(y,'L0').makers,[])
-assert.deepEqual(get(y,'L0-1').makers,[]) // cell supply is not module manufacture
-assert.deepEqual(get(y,'L6-2'),empty)
-assert.deepEqual(get('automotive-tesla-model-s','L0'),empty)
+assert.deepEqual(get(y,'L0-1').makers,['co-1156dec907']) // direct module producer, no cell makers
+assert.deepEqual(get(y,'L6-2').makers,[])
+assert.equal(get(y,'L6-2').models[0].name,'HW4')
+assert.deepEqual(get('automotive-tesla-model-s','L0').makers,['co-1156dec907'])
 assert.deepEqual(get('automotive-pack').makers,['co-b8f89edec0'])
 assert.deepEqual(get('ai-euv').makers,['co-cb410daeb2'])
 assert.deepEqual(get('battery-process','L0').makers,['co-e7d834ff45','co-17ff2038a1'])

@@ -78,3 +78,6 @@
 .desk :is(#findProduct,#inside input[type=search])::placeholder{color:var(--ink-2);opacity:1}
 .desk #findProduct::placeholder{font-size:var(--fs-caption)}
 .desk #inside input[type=search]:focus-visible{outline:2px solid var(--live-ink);outline-offset:-2px}
+
+.item-reference { overflow-wrap:anywhere; line-height:1.6 }
+.item-reference a { color:inherit; text-decoration:underline; text-underline-offset:.18em }

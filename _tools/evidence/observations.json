@@ -1,0 +1,2866 @@
+{
+ "companies": {
+  "co-ff57765296": [
+   "General Dynamics",
+   "제너럴 다이내믹스"
+  ],
+  "co-970b71d7e7": [
+   "Michelin",
+   "미쉐린"
+  ],
+  "co-c19d53eaf0": [
+   "Kawasaki Heavy Industries",
+   "가와사키중공업"
+  ],
+  "co-b4f11b85d6": [
+   "UPM Plywood",
+   "유피엠 플라이우드"
+  ],
+  "co-2d959b8bc5": [
+   "Carpenter Technology",
+   "카펜터 테크놀로지"
+  ]
+ },
+ "claims": [
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "HYUNDAI UTOPIA",
+   "spec": "모스형 · 1994년 6월 건조",
+   "url": "https://www.hls.co.kr/kr/ship/view.do?m=ship",
+   "source": "현대LNG해운 · LNG선 선대 현황",
+   "reason": "현대LNG해운이 공개한 현대 유토피아호의 건조사는 현대중공업이며 화물창은 모스형입니다. 선박 등록 국가는 대한민국입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "HYUNDAI OCEANPIA",
+   "spec": "모스형 · 2000년 7월 건조",
+   "url": "https://www.hls.co.kr/kr/ship/view.do?m=ship",
+   "source": "현대LNG해운 · LNG선 선대 현황",
+   "reason": "현대LNG해운이 공개한 현대 오션피아호의 건조사는 현대중공업이며 화물창은 모스형입니다. 선박 등록 국가는 파나마입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "YK SOVEREIGN",
+   "spec": "모스형 · 127,125 m³ · 1994년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 22쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 YK SOVEREIGN의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "HYUNDAI GREENPIA",
+   "spec": "모스형 · 125,000 m³ · 1996년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 22쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 HYUNDAI GREENPIA의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "HYUNDAI TECHNOPIA",
+   "spec": "모스형 · 135,000 m³ · 1999년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 23쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 HYUNDAI TECHNOPIA의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "HYUNDAI AQUAPIA",
+   "spec": "모스형 · 135,000 m³ · 2000년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 23쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 HYUNDAI AQUAPIA의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "HYUNDAI COSMOPIA",
+   "spec": "모스형 · 135,000 m³ · 2000년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 23쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 HYUNDAI COSMOPIA의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "LNG RIVERS",
+   "spec": "모스형 · 137,231 m³ · 2002년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 23쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 LNG RIVERS의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "LNG SOKOTO",
+   "spec": "모스형 · 137,231 m³ · 2002년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 23쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 LNG SOKOTO의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "LNG BAYELSA",
+   "spec": "모스형 · 137,500 m³ · 2003년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 23쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 LNG BAYELSA의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "LNG AKWA IBOM",
+   "spec": "모스형 · 141,038 m³ · 2004년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 23쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 LNG AKWA IBOM의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "LNG ADAMAWA",
+   "spec": "모스형 · 142,656 m³ · 2005년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 23쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 LNG ADAMAWA의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "LNG CROSS RIVER",
+   "spec": "모스형 · 141,000 m³ · 2005년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 23쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 LNG CROSS RIVER의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "LNG RIVER NIGER",
+   "spec": "모스형 · 141,000 m³ · 2006년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 24쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 LNG RIVER NIGER의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "SERI CAMELLIA",
+   "spec": "모스형 · 150,200 m³ · 2016년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 28쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 SERI CAMELLIA의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "SERI CEMPAKA",
+   "spec": "모스형 · 150,200 m³ · 2017년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 28쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 SERI CEMPAKA의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "SERI CENDERAWASIH",
+   "spec": "모스형 · 150,200 m³ · 2017년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 28쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 SERI CENDERAWASIH의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "SERI CAMAR",
+   "spec": "모스형 · 150,200 m³ · 2018년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 29쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 SERI CAMAR의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "329180",
+   "model": "SERI CEMARA",
+   "spec": "모스형 · 150,200 m³ · 2018년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 29쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 SERI CEMARA의 화물창은 모스형으로, 건조사는 현대중공업(HHI)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-ff57765296",
+   "model": "LNG AQUARIUS",
+   "spec": "모스형 · 126,300 m³ · 1977년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 22쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 LNG AQUARIUS의 화물창은 모스형으로, 건조사는 제너럴 다이내믹스(General Dynamics)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-ff57765296",
+   "model": "BERING ENERGY",
+   "spec": "모스형 · 126,400 m³ · 1978년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 22쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 BERING ENERGY의 화물창은 모스형으로, 건조사는 제너럴 다이내믹스(General Dynamics)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-ff57765296",
+   "model": "GULF ENERGY",
+   "spec": "모스형 · 126,300 m³ · 1978년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 22쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 GULF ENERGY의 화물창은 모스형으로, 건조사는 제너럴 다이내믹스(General Dynamics)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-ff57765296",
+   "model": "LNG CAPRICORN",
+   "spec": "모스형 · 126,300 m³ · 1978년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 22쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 LNG CAPRICORN의 화물창은 모스형으로, 건조사는 제너럴 다이내믹스(General Dynamics)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-ff57765296",
+   "model": "CORAL ENERGY",
+   "spec": "모스형 · 126,400 m³ · 1979년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 22쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 CORAL ENERGY의 화물창은 모스형으로, 건조사는 제너럴 다이내믹스(General Dynamics)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-ff57765296",
+   "model": "GCL",
+   "spec": "모스형 · 126,400 m³ · 1979년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 22쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 GCL의 화물창은 모스형으로, 건조사는 제너럴 다이내믹스(General Dynamics)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-ff57765296",
+   "model": "LNG TAURUS",
+   "spec": "모스형 · 126,300 m³ · 1979년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 22쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 LNG TAURUS의 화물창은 모스형으로, 건조사는 제너럴 다이내믹스(General Dynamics)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-ff57765296",
+   "model": "CARIBBEAN ENERGY",
+   "spec": "모스형 · 126,530 m³ · 1980년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 22쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 CARIBBEAN ENERGY의 화물창은 모스형으로, 건조사는 제너럴 다이내믹스(General Dynamics)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-ff57765296",
+   "model": "SOUTH ENERGY",
+   "spec": "모스형 · 126,530 m³ · 1980년 건조",
+   "url": "https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf",
+   "source": "GIIGNL · 2020 연보 22쪽 · LNG carrier fleet",
+   "reason": "국제 LNG 수입자 그룹의 2020년 선박 명부에서 SOUTH ENERGY의 화물창은 모스형으로, 건조사는 제너럴 다이내믹스(General Dynamics)로 확인됩니다. 당시 선명 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-cowos/L5",
+   "firm": "co-b957aaabbb",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumibe.co.jp/english/product/it-materials/epoxy/sumikon-eme/",
+   "source": "스미토모베이크라이트 반도체 봉지용 수지",
+   "reason": "반도체를 감싸는 에폭시 몰딩 컴파운드를 생산한다. 개별 패키지의 배합과 공급사는 별도 확인이 필요하다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-cowos/L5-0",
+   "firm": "co-b957aaabbb",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumibe.co.jp/english/product/it-materials/epoxy/sumikon-eme/",
+   "source": "스미토모베이크라이트 반도체 봉지용 수지",
+   "reason": "반도체를 감싸는 에폭시 몰딩 컴파운드를 생산한다. 개별 패키지의 배합과 공급사는 별도 확인이 필요하다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-hbm/L5",
+   "firm": "co-b957aaabbb",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumibe.co.jp/english/product/it-materials/epoxy/sumikon-eme/",
+   "source": "스미토모베이크라이트 반도체 봉지용 수지",
+   "reason": "반도체를 감싸는 에폭시 몰딩 컴파운드를 생산한다. 개별 패키지의 배합과 공급사는 별도 확인이 필요하다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-hbm/L5-0",
+   "firm": "co-b957aaabbb",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumibe.co.jp/english/product/it-materials/epoxy/sumikon-eme/",
+   "source": "스미토모베이크라이트 반도체 봉지용 수지",
+   "reason": "반도체를 감싸는 에폭시 몰딩 컴파운드를 생산한다. 개별 패키지의 배합과 공급사는 별도 확인이 필요하다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-hbm4/L5",
+   "firm": "co-b957aaabbb",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumibe.co.jp/english/product/it-materials/epoxy/sumikon-eme/",
+   "source": "스미토모베이크라이트 반도체 봉지용 수지",
+   "reason": "반도체를 감싸는 에폭시 몰딩 컴파운드를 생산한다. 개별 패키지의 배합과 공급사는 별도 확인이 필요하다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-hbm4/L5-0",
+   "firm": "co-b957aaabbb",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumibe.co.jp/english/product/it-materials/epoxy/sumikon-eme/",
+   "source": "스미토모베이크라이트 반도체 봉지용 수지",
+   "reason": "반도체를 감싸는 에폭시 몰딩 컴파운드를 생산한다. 개별 패키지의 배합과 공급사는 별도 확인이 필요하다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-npu-card/L5-3",
+   "firm": "co-b957aaabbb",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumibe.co.jp/english/product/it-materials/epoxy/sumikon-eme/",
+   "source": "스미토모베이크라이트 반도체 봉지용 수지",
+   "reason": "반도체를 감싸는 에폭시 몰딩 컴파운드를 생산한다. 개별 패키지의 배합과 공급사는 별도 확인이 필요하다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-socamm/L8-0",
+   "firm": "co-b957aaabbb",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumibe.co.jp/english/product/it-materials/epoxy/sumikon-eme/",
+   "source": "스미토모베이크라이트 반도체 봉지용 수지",
+   "reason": "반도체를 감싸는 에폭시 몰딩 컴파운드를 생산한다. 개별 패키지의 배합과 공급사는 별도 확인이 필요하다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-cowos/L0",
+   "firm": "009150",
+   "model": "",
+   "spec": "",
+   "url": "https://www.samsungsem.com/global/product/substrate/package-substrate/fcbga.do",
+   "source": "삼성전기 FC-BGA 기판",
+   "reason": "플립칩과 메인보드를 잇는 고집적 다층 패키지 기판을 생산한다. 도면과 같은 역할을 하는 기판 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-hbm/L0",
+   "firm": "009150",
+   "model": "",
+   "spec": "",
+   "url": "https://www.samsungsem.com/global/product/substrate/package-substrate/fcbga.do",
+   "source": "삼성전기 FC-BGA 기판",
+   "reason": "플립칩과 메인보드를 잇는 고집적 다층 패키지 기판을 생산한다. 도면과 같은 역할을 하는 기판 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-hbm4/L0",
+   "firm": "009150",
+   "model": "",
+   "spec": "",
+   "url": "https://www.samsungsem.com/global/product/substrate/package-substrate/fcbga.do",
+   "source": "삼성전기 FC-BGA 기판",
+   "reason": "플립칩과 메인보드를 잇는 고집적 다층 패키지 기판을 생산한다. 도면과 같은 역할을 하는 기판 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-npu-card/L3",
+   "firm": "009150",
+   "model": "",
+   "spec": "",
+   "url": "https://www.samsungsem.com/global/product/substrate/package-substrate/fcbga.do",
+   "source": "삼성전기 FC-BGA 기판",
+   "reason": "플립칩과 메인보드를 잇는 고집적 다층 패키지 기판을 생산한다. 도면과 같은 역할을 하는 기판 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-underfill/L0-0",
+   "firm": "009150",
+   "model": "",
+   "spec": "",
+   "url": "https://www.samsungsem.com/global/product/substrate/package-substrate/fcbga.do",
+   "source": "삼성전기 FC-BGA 기판",
+   "reason": "플립칩과 메인보드를 잇는 고집적 다층 패키지 기판을 생산한다. 도면과 같은 역할을 하는 기판 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-cowos/L0",
+   "firm": "co-4585ec0b9b",
+   "model": "",
+   "spec": "",
+   "url": "https://spain.kyocera.com/uploads/eu/DB_SC_FCBGA_organic_substrates_A4_2024_web.pdf",
+   "source": "교세라 FC-BGA 기술자료",
+   "reason": "다층 빌드업과 플립칩 접속을 지원하는 패키지 기판을 제공한다. 해당 칩의 납품사로 특정하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-hbm/L0",
+   "firm": "co-4585ec0b9b",
+   "model": "",
+   "spec": "",
+   "url": "https://spain.kyocera.com/uploads/eu/DB_SC_FCBGA_organic_substrates_A4_2024_web.pdf",
+   "source": "교세라 FC-BGA 기술자료",
+   "reason": "다층 빌드업과 플립칩 접속을 지원하는 패키지 기판을 제공한다. 해당 칩의 납품사로 특정하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-hbm4/L0",
+   "firm": "co-4585ec0b9b",
+   "model": "",
+   "spec": "",
+   "url": "https://spain.kyocera.com/uploads/eu/DB_SC_FCBGA_organic_substrates_A4_2024_web.pdf",
+   "source": "교세라 FC-BGA 기술자료",
+   "reason": "다층 빌드업과 플립칩 접속을 지원하는 패키지 기판을 제공한다. 해당 칩의 납품사로 특정하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-npu-card/L3",
+   "firm": "co-4585ec0b9b",
+   "model": "",
+   "spec": "",
+   "url": "https://spain.kyocera.com/uploads/eu/DB_SC_FCBGA_organic_substrates_A4_2024_web.pdf",
+   "source": "교세라 FC-BGA 기술자료",
+   "reason": "다층 빌드업과 플립칩 접속을 지원하는 패키지 기판을 제공한다. 해당 칩의 납품사로 특정하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-underfill/L0-0",
+   "firm": "co-4585ec0b9b",
+   "model": "",
+   "spec": "",
+   "url": "https://spain.kyocera.com/uploads/eu/DB_SC_FCBGA_organic_substrates_A4_2024_web.pdf",
+   "source": "교세라 FC-BGA 기술자료",
+   "reason": "다층 빌드업과 플립칩 접속을 지원하는 패키지 기판을 제공한다. 해당 칩의 납품사로 특정하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-hbm/L2",
+   "firm": "co-2055fdad42",
+   "model": "",
+   "spec": "",
+   "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+   "source": "TSMC CoWoS-S 양산 공정",
+   "reason": "CoWoS-S에서 로직과 메모리를 연결하는 대면적 실리콘 인터포저를 제작한다. 실리콘 구조의 생산 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-hbm4/L2",
+   "firm": "co-2055fdad42",
+   "model": "",
+   "spec": "",
+   "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+   "source": "TSMC CoWoS-S 양산 공정",
+   "reason": "CoWoS-S에서 로직과 메모리를 연결하는 대면적 실리콘 인터포저를 제작한다. 실리콘 구조의 생산 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-npu-card/L4",
+   "firm": "co-2055fdad42",
+   "model": "",
+   "spec": "",
+   "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+   "source": "TSMC CoWoS-S 양산 공정",
+   "reason": "CoWoS-S에서 로직과 메모리를 연결하는 대면적 실리콘 인터포저를 제작한다. 실리콘 구조의 생산 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-npu-card/L4-0",
+   "firm": "co-2055fdad42",
+   "model": "",
+   "spec": "",
+   "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+   "source": "TSMC CoWoS-S 양산 공정",
+   "reason": "CoWoS-S에서 로직과 메모리를 연결하는 대면적 실리콘 인터포저를 제작한다. 실리콘 구조의 생산 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-interposer/root",
+   "firm": "co-2055fdad42",
+   "model": "",
+   "spec": "",
+   "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+   "source": "TSMC CoWoS-L 양산 공정",
+   "reason": "TSMC가 RDL 인터포저에 고밀도 국소 실리콘 연결 칩을 매립한 구조를 양산한다고 밝혔다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-cowos/L2",
+   "firm": "co-2055fdad42",
+   "model": "",
+   "spec": "",
+   "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+   "source": "TSMC CoWoS-L 양산 공정",
+   "reason": "TSMC가 RDL 인터포저에 고밀도 국소 실리콘 연결 칩을 매립한 구조를 양산한다고 밝혔다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-cowos/L2-1",
+   "firm": "co-2055fdad42",
+   "model": "",
+   "spec": "",
+   "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+   "source": "TSMC CoWoS-L 실리콘 연결 구조",
+   "reason": "칩 사이를 잇는 국소 실리콘 브리지를 RDL 인터포저에 매립해 생산한다. 브리지 제작 공정 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-interposer/L1",
+   "firm": "co-2055fdad42",
+   "model": "",
+   "spec": "",
+   "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm",
+   "source": "TSMC CoWoS-L 실리콘 연결 구조",
+   "reason": "칩 사이를 잇는 국소 실리콘 브리지를 RDL 인터포저에 매립해 생산한다. 브리지 제작 공정 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-glass-substrate/L0-1",
+   "firm": "co-cb80d95e19",
+   "model": "",
+   "spec": "",
+   "url": "https://www.taiyo-hd.co.jp/en/business/electronics/solderresist.html",
+   "source": "다이요홀딩스 솔더 레지스트",
+   "reason": "패키지 기판의 회로를 덮어 납땜을 막고 배선을 보호하는 솔더 레지스트를 공급한다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-glass-substrate/L4-0",
+   "firm": "co-cb80d95e19",
+   "model": "",
+   "spec": "",
+   "url": "https://www.taiyo-hd.co.jp/en/business/electronics/solderresist.html",
+   "source": "다이요홀딩스 솔더 레지스트",
+   "reason": "패키지 기판의 회로를 덮어 납땜을 막고 배선을 보호하는 솔더 레지스트를 공급한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-nand/L0-0",
+   "firm": "co-01dfd6906a",
+   "model": "",
+   "spec": "",
+   "url": "https://www.indium.com/products/solder-spheres/",
+   "source": "인듐코퍼레이션 솔더 구슬 사양",
+   "reason": "BGA 패키지와 기판을 접합하는 합금 솔더볼을 생산한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-nand/L1-0",
+   "firm": "co-3432f82e95",
+   "model": "EM-500",
+   "spec": "비경화형 다이 접착 필름 · 10~40 µm",
+   "url": "https://www.nitto.com/us/en/products/semicon/dicing002/",
+   "source": "닛토전공 ELEP MOUNT 제품표",
+   "reason": "다이싱 테이프와 한 장으로 만든 다이 부착용 접착 필름이다. 적층 다이 접착재의 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-laser/L0-1",
+   "firm": "co-c6e0166f07",
+   "model": "",
+   "spec": "",
+   "url": "https://www.axt.com/products",
+   "source": "AXT 화합물 반도체 기판",
+   "reason": "반도체 레이저에 사용하는 인화인듐 단결정 기판을 제공한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-ccl/L2-0",
+   "firm": "co-3f766a0f8c",
+   "model": "ECD 900 1/0 1.0Z",
+   "spec": "유리사 · 5.3 µm × 100가닥",
+   "url": "https://www.nittobo.co.jp/eng/business/electronicmaterials/yarn/index.htm",
+   "source": "니토보 전자기판용 유리사 규격표",
+   "reason": "전자기판 직물에 쓰는 유리사 중 가닥 지름 5.3 µm, 한 실에 100가닥인 규격이다. 실제 적층판 사용 여부와는 구분한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-ccl/L2-1",
+   "firm": "co-3f766a0f8c",
+   "model": "ECD 900 1/0 1.0Z",
+   "spec": "유리사 · 5.3 µm × 100가닥",
+   "url": "https://www.nittobo.co.jp/eng/business/electronicmaterials/yarn/index.htm",
+   "source": "니토보 전자기판용 유리사 규격표",
+   "reason": "전자기판 직물에 쓰는 유리사 중 가닥 지름 5.3 µm, 한 실에 100가닥인 규격이다. 실제 적층판 사용 여부와는 구분한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-ccl/L4-0",
+   "firm": "co-3f766a0f8c",
+   "model": "ECD 900 1/0 1.0Z",
+   "spec": "유리사 · 5.3 µm × 100가닥",
+   "url": "https://www.nittobo.co.jp/eng/business/electronicmaterials/yarn/index.htm",
+   "source": "니토보 전자기판용 유리사 규격표",
+   "reason": "전자기판 직물에 쓰는 유리사 중 가닥 지름 5.3 µm, 한 실에 100가닥인 규격이다. 실제 적층판 사용 여부와는 구분한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-ccl/L4-1",
+   "firm": "co-3f766a0f8c",
+   "model": "ECD 900 1/0 1.0Z",
+   "spec": "유리사 · 5.3 µm × 100가닥",
+   "url": "https://www.nittobo.co.jp/eng/business/electronicmaterials/yarn/index.htm",
+   "source": "니토보 전자기판용 유리사 규격표",
+   "reason": "전자기판 직물에 쓰는 유리사 중 가닥 지름 5.3 µm, 한 실에 100가닥인 규격이다. 실제 적층판 사용 여부와는 구분한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-ccl/L2-2",
+   "firm": "co-3f766a0f8c",
+   "model": "",
+   "spec": "",
+   "url": "https://www.nittobo.co.jp/eng/business/electronicmaterials/yarn/index.htm",
+   "source": "니토보 전자기판용 유리사 규격표",
+   "reason": "니토보가 기판용 유리 실에 쓰는 지름 5.3 µm 유리섬유를 100가닥으로 묶은 규격을 제시한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-pcb/L2-2",
+   "firm": "co-2aa3e8fdd7",
+   "model": "EM-892K",
+   "spec": "저손실 적층판 · 유리 전이 온도 180 °C (TMA)",
+   "url": "https://insulectro.com/wp-content/uploads/2025/06/EM-892K-Datasheet.pdf",
+   "source": "엘리트머티리얼 EM-892K 사양서",
+   "reason": "서버·고속 네트워크용 초저손실 적층판으로 도면의 저손실 절연부에 명시된 규격이다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-pcb/L3-2",
+   "firm": "co-2aa3e8fdd7",
+   "model": "EM-892K",
+   "spec": "저손실 적층판 · 유리 전이 온도 180 °C (TMA)",
+   "url": "https://insulectro.com/wp-content/uploads/2025/06/EM-892K-Datasheet.pdf",
+   "source": "엘리트머티리얼 EM-892K 사양서",
+   "reason": "서버·고속 네트워크용 초저손실 적층판으로 도면의 저손실 절연부에 명시된 규격이다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-wafer/L0-0",
+   "firm": "co-69674d3581",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumcosi.com/english/products/",
+   "source": "SUMCO 실리콘 원판 생산 공정",
+   "reason": "실리콘 웨이퍼의 모재가 되는 고순도 실리콘 잉곳을 제조하고 얇은 원판으로 절단한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-wafer/L0-1",
+   "firm": "co-69674d3581",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumcosi.com/english/products/",
+   "source": "SUMCO 실리콘 웨이퍼 제품 안내",
+   "reason": "잉곳을 얇게 절단하고 표면을 연마한 실리콘 원판을 생산한다. 가공 대상 웨이퍼의 제조사 예시이며 가공 장비나 회로 제조사를 지칭하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-foup/L0-2",
+   "firm": "co-69674d3581",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumcosi.com/english/products/",
+   "source": "SUMCO 실리콘 웨이퍼 제품 안내",
+   "reason": "잉곳을 얇게 절단하고 표면을 연마한 실리콘 원판을 생산한다. 가공 대상 웨이퍼의 제조사 예시이며 가공 장비나 회로 제조사를 지칭하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-ald/L0-2",
+   "firm": "co-69674d3581",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumcosi.com/english/products/",
+   "source": "SUMCO 실리콘 웨이퍼 제품 안내",
+   "reason": "잉곳을 얇게 절단하고 표면을 연마한 실리콘 원판을 생산한다. 가공 대상 웨이퍼의 제조사 예시이며 가공 장비나 회로 제조사를 지칭하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-cmp/L1-0",
+   "firm": "co-69674d3581",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumcosi.com/english/products/",
+   "source": "SUMCO 실리콘 웨이퍼 제품 안내",
+   "reason": "잉곳을 얇게 절단하고 표면을 연마한 실리콘 원판을 생산한다. 가공 대상 웨이퍼의 제조사 예시이며 가공 장비나 회로 제조사를 지칭하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-etch/L0-2",
+   "firm": "co-69674d3581",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumcosi.com/english/products/",
+   "source": "SUMCO 실리콘 웨이퍼 제품 안내",
+   "reason": "잉곳을 얇게 절단하고 표면을 연마한 실리콘 원판을 생산한다. 가공 대상 웨이퍼의 제조사 예시이며 가공 장비나 회로 제조사를 지칭하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-dicing/L0-2",
+   "firm": "co-69674d3581",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sumcosi.com/english/products/",
+   "source": "SUMCO 실리콘 웨이퍼 제품 안내",
+   "reason": "잉곳을 얇게 절단하고 표면을 연마한 실리콘 원판을 생산한다. 가공 대상 웨이퍼의 제조사 예시이며 가공 장비나 회로 제조사를 지칭하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "electronics-processor/root",
+   "firm": "005930",
+   "model": "Exynos 2400",
+   "spec": "모바일 프로세서 · 4 nm",
+   "url": "https://semiconductor.samsung.com/processor/mobile-processor/exynos-2400/",
+   "source": "삼성전자 엑시노스 2400 사양",
+   "reason": "삼성전자가 3세대 4 nm 저전력 공정으로 생산하는 모바일 애플리케이션 프로세서다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-gaa/root",
+   "firm": "005930",
+   "model": "",
+   "spec": "",
+   "url": "https://news.samsung.com/global/samsung-begins-chip-production-using-3nm-process-technology-with-gaa-architecture",
+   "source": "삼성전자 3 nm GAA 양산 발표",
+   "reason": "삼성전자가 나노시트 기반 GAA 트랜지스터를 적용한 3 nm 제품 생산을 발표했다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-tray/L1-0",
+   "firm": "co-05f5439f98",
+   "model": "GB200 Grace Blackwell",
+   "spec": "CPU 1개 · GPU 2개",
+   "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+   "source": "엔비디아 GB200 슈퍼칩 사양",
+   "reason": "Grace CPU 한 개와 Blackwell GPU 두 개를 연결한 슈퍼칩으로 수랭식 트레이용 CPU·GPU 모듈 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-storage/L1-1",
+   "firm": "co-945db7f673",
+   "model": "MCP-220-00188-0B",
+   "spec": "2.5인치 드라이브 트레이",
+   "url": "https://www.supermicro.com/en/products/chassis/1u/lb16/sclb16ac2-r504w",
+   "source": "슈퍼마이크로 드라이브 캐리어 부품표",
+   "reason": "섀시의 교체 부품 목록에 도구 없이 탈착하는 2.5인치 드라이브 트레이의 품번과 규격이 기재돼 있다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-storage/L1-0",
+   "firm": "co-945db7f673",
+   "model": "BPN-SAS3-116A-N2",
+   "spec": "1U 혼합형 드라이브 백플레인",
+   "url": "https://www.supermicro.com/en/products/chassis/1u/lb16/sclb16ac2-r504w",
+   "source": "슈퍼마이크로 드라이브 백플레인 사양",
+   "reason": "NVMe와 SAS 드라이브를 연결하는 혼합형 백플레인 제품 사양이다. 도면 서버의 실제 장착 여부는 별도다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-server/L2-1",
+   "firm": "co-945db7f673",
+   "model": "",
+   "spec": "",
+   "url": "https://www.supermicro.com/en/products/chassis/1u/lb16/sclb16ac2-r504w",
+   "source": "슈퍼마이크로 1U 섀시 사양",
+   "reason": "2.5인치 저장장치를 전면에서 탈착하는 핫스왑 드라이브 베이를 제공한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-storage/L1",
+   "firm": "co-945db7f673",
+   "model": "",
+   "spec": "",
+   "url": "https://www.supermicro.com/en/products/chassis/1u/lb16/sclb16ac2-r504w",
+   "source": "슈퍼마이크로 1U 섀시 사양",
+   "reason": "2.5인치 저장장치를 전면에서 탈착하는 핫스왑 드라이브 베이를 제공한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-optics/L3-0",
+   "firm": "co-bbf9cdf1b8",
+   "model": "Tflex 600",
+   "spec": "열전도율 3.0 W/(m·K)",
+   "url": "https://www.laird.com/products/thermal-interface-materials/gap-fillers",
+   "source": "레어드 열전달 갭 패드 제품표",
+   "reason": "칩과 금속 하우징의 간격을 메우는 열전달 패드 예시다. 흑연 시트나 장착 제품의 공급사로 특정하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-dgx-spark/L0-4",
+   "firm": "co-bbf9cdf1b8",
+   "model": "Tflex 600",
+   "spec": "열전도율 3.0 W/(m·K)",
+   "url": "https://www.laird.com/products/thermal-interface-materials/gap-fillers",
+   "source": "레어드 열전달 갭 패드 제품표",
+   "reason": "칩과 금속 하우징의 간격을 메우는 열전달 패드 예시다. 흑연 시트나 장착 제품의 공급사로 특정하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-chiller/L4-3",
+   "firm": "co-430ec6cc7b",
+   "model": "",
+   "spec": "",
+   "url": "https://www.ebmpapst.com/de/en/products/axial-fans.html",
+   "source": "ebm-papst 축류 팬 부속품",
+   "reason": "축류 팬용 보호 그릴을 부속품으로 제공한다. 도면 칠러의 공급사로 단정하지 않는다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-cdu/L1",
+   "firm": "co-08bf1ff073",
+   "model": "",
+   "spec": "",
+   "url": "https://www.alfalaval.com/products/heat-transfer/plate-heat-exchangers/gasketed-plate-and-frame-heat-exchangers/industrial-line/",
+   "source": "알파라발 산업용 판형 열교환기",
+   "reason": "개별 유로에서 물을 섞지 않고 열을 전달하는 산업용 가스켓식 판형 열교환기를 제작한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-exchanger/L0",
+   "firm": "co-08bf1ff073",
+   "model": "",
+   "spec": "",
+   "url": "https://www.alfalaval.com/products/heat-transfer/plate-heat-exchangers/gasketed-plate-and-frame-heat-exchangers/",
+   "source": "알파라발 판형 열교환기 구조",
+   "reason": "알파라발이 제작하는 판형 열교환기의 고정 프레임판과 압착판이 전열판 묶음을 지지하는 구조다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-exchanger/L0-0",
+   "firm": "co-08bf1ff073",
+   "model": "",
+   "spec": "",
+   "url": "https://www.alfalaval.com/products/heat-transfer/plate-heat-exchangers/gasketed-plate-and-frame-heat-exchangers/",
+   "source": "알파라발 판형 열교환기 구조",
+   "reason": "알파라발이 제작하는 판형 열교환기의 고정 프레임판과 압착판이 전열판 묶음을 지지하는 구조다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-exchanger/L1-0",
+   "firm": "co-08bf1ff073",
+   "model": "",
+   "spec": "",
+   "url": "https://www.alfalaval.com/products/heat-transfer/plate-heat-exchangers/gasketed-plate-and-frame-heat-exchangers/",
+   "source": "알파라발 판형 열교환기 구조",
+   "reason": "알파라발이 제작하는 판형 열교환기의 고정 프레임판과 압착판이 전열판 묶음을 지지하는 구조다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-cdu/L1-1",
+   "firm": "co-08bf1ff073",
+   "model": "",
+   "spec": "",
+   "url": "https://www.alfalaval.com/products/heat-transfer/plate-heat-exchangers/gasketed-plate-and-frame-heat-exchangers/",
+   "source": "알파라발 판형 열교환기 구조",
+   "reason": "알파라발이 제작하는 판형 열교환기의 고정 프레임판과 압착판이 전열판 묶음을 지지하는 구조다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-tower/L0-0",
+   "firm": "co-e4128a212a",
+   "model": "",
+   "spec": "",
+   "url": "https://baltimoreaircoil.com/parts/cold-water-basin",
+   "source": "BAC 냉각탑 냉수 집수조 부품",
+   "reason": "냉각탑 아래에서 냉수를 모으는 집수조를 교체 부품으로 제공한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-tower/L1-0",
+   "firm": "co-ceb2218dfe",
+   "model": "",
+   "spec": "",
+   "url": "https://spxcooling.com/cooling-tower-parts/nozzles-and-valves/counterflow-distribution-assembly/",
+   "source": "SPX 역류형 냉각탑 살수 장치",
+   "reason": "냉각탑에서 물을 분배하는 헤더와 분사 배관을 교체용 살수 장치로 제공한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-dgx-spark/L7",
+   "firm": "co-e6bb47b90e",
+   "model": "NS8CC50",
+   "spec": "12 V · 0.5 A · 분해 시료",
+   "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
+   "source": "ChargerLAB DGX Spark 분해",
+   "reason": "DGX 스파크 P4242 4 TB 분해 시료에서 델타전자의 원심 냉각 팬 품번을 확인했다.",
+   "basis": "teardown"
+  },
+  {
+   "path": "semiconductor-nvme-ssd/L2",
+   "firm": "005930",
+   "model": "K9DVGY8JRD-DCK0",
+   "spec": "1 TB × 2개 · 176단 TLC · 분해 시료",
+   "url": "https://www.kitguru.net/components/ssd-drives/simon-crisp/samsung-990-pro-2tb-review/2",
+   "source": "KitGuru 990 PRO 2 TB 분해",
+   "reason": "990 PRO 2 TB 분해 시료에서 동일 품번의 176단 TLC 낸드 패키지 두 개를 확인했다.",
+   "basis": "teardown"
+  },
+  {
+   "path": "ai-dgx-spark/L4-4",
+   "firm": "co-fd73bb66db",
+   "model": "CR2032",
+   "spec": "3 V · 225 mAh · 동전형 리튬 전지",
+   "url": "https://energy.panasonic.com/dam/master/pdf/en/datasheet/lithium/CR2032_Datasheet_EN.pdf",
+   "source": "파나소닉에너지 CR2032 사양표",
+   "reason": "분해한 P4242의 시계 전지는 CR2032 규격이다. 이에 맞는 전지 예시이며 분해 시료의 제조사 표식은 확인하지 못했다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-dgx-spark/L3-1",
+   "firm": "co-8816dde1af",
+   "model": "LV5144",
+   "spec": "입력 전력단의 제어기 · 6~95 V · 분해 시료",
+   "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
+   "source": "ChargerLAB DGX Spark 4 TB 분해",
+   "reason": "P4242 분해 원문의 입력 전력단에 명시된 TI 동기식 강압 제어기의 부품 번호다. 전력단 전체의 납품사로 특정하지 않는다.",
+   "basis": "teardown"
+  },
+  {
+   "path": "ai-dgx-spark/L2-5",
+   "firm": "co-2f879ac492",
+   "model": "2R5TPE470M9",
+   "spec": "470 µF · 2.5 V · 규격 비교용",
+   "url": "https://industrial.panasonic.com/ww/products/pt/poscap/models/2R5TPE470M9",
+   "source": "파나소닉 POSCAP 단품 사양",
+   "reason": "기판 뒷면의 여과용 커패시터와 정전용량 및 정격전압이 일치하는 비교품이다. 분해 시료의 품번과 제조사는 미확인이다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-dgx-spark/L7-2",
+   "firm": "co-3432f82e95",
+   "model": "685L",
+   "spec": "EPDM 밀폐용 폼 · 비접착형 예시",
+   "url": "https://www.nitto.com/us/en/products/sealing/eptsealer026/index.jsp",
+   "source": "닛토전공 685L 재료 사양",
+   "reason": "팬과 덕트 틈에 쓰는 기밀용 폼 비교품이다. 접착제 없는 반폐쇄셀 EPDM 발포 가스켓으로 분해본 소재는 미확인이다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-dgx-spark/L0-4",
+   "firm": "co-2f879ac492",
+   "model": "EYGR0204ZLSN",
+   "spec": "흑연 시트 · 24 × 36.5 mm · 규격 예시",
+   "url": "https://industrial.panasonic.com/ww/products/pt/pgs/models",
+   "source": "파나소닉 PGS 흑연 시트 제품표",
+   "reason": "흑연 시트와 패드 중 열을 분산시키는 시트의 비교품이다. 실제 장착 품번이나 제조사는 확인되지 않았다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-dgx-spark/L6",
+   "firm": "co-10e185a835",
+   "model": "",
+   "spec": "",
+   "url": "https://www.qats.com/Heat-Sinks/Zipper-Fin",
+   "source": "ATS 핀형 방열판 제조 안내",
+   "reason": "열원에 금속 받침을 맞대고 얇은 방열 핀을 결합하는 방열판을 맞춤 제작한다. 동일 용도의 예시로 설치 규격은 별도다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-npu-card/L6",
+   "firm": "co-10e185a835",
+   "model": "",
+   "spec": "",
+   "url": "https://www.qats.com/Heat-Sinks/Zipper-Fin",
+   "source": "ATS 핀형 방열판 제조 안내",
+   "reason": "열원에 금속 받침을 맞대고 얇은 방열 핀을 결합하는 방열판을 맞춤 제작한다. 동일 용도의 예시로 설치 규격은 별도다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-bbu/L5-4",
+   "firm": "co-10e185a835",
+   "model": "",
+   "spec": "",
+   "url": "https://www.qats.com/Heat-Sinks/Zipper-Fin",
+   "source": "ATS 핀형 방열판 제조 안내",
+   "reason": "열원에 금속 받침을 맞대고 얇은 방열 핀을 결합하는 방열판을 맞춤 제작한다. 동일 용도의 예시로 설치 규격은 별도다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-pcb/L0-2",
+   "firm": "co-10e185a835",
+   "model": "",
+   "spec": "",
+   "url": "https://www.qats.com/Heat-Sinks/Zipper-Fin",
+   "source": "ATS 핀형 방열판 제조 안내",
+   "reason": "열원에 금속 받침을 맞대고 얇은 방열 핀을 결합하는 방열판을 맞춤 제작한다. 동일 용도의 예시로 설치 규격은 별도다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-psu/L2-1",
+   "firm": "co-10e185a835",
+   "model": "",
+   "spec": "",
+   "url": "https://www.qats.com/Heat-Sinks/Zipper-Fin",
+   "source": "ATS 핀형 방열판 제조 안내",
+   "reason": "열원에 금속 받침을 맞대고 얇은 방열 핀을 결합하는 방열판을 맞춤 제작한다. 동일 용도의 예시로 설치 규격은 별도다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-dgx-spark/L6-0",
+   "firm": "co-10e185a835",
+   "model": "",
+   "spec": "",
+   "url": "https://www.qats.com/Heat-Sinks/Zipper-Fin",
+   "source": "ATS 방열판 베이스 구조",
+   "reason": "맞춤 방열판 제작에 사용하는 구리 받침판과 알루미늄 핀의 조합이 명시돼 있다. 금속 원료가 아닌 열전달 받침판 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "semiconductor-npu-card/L6-0",
+   "firm": "co-10e185a835",
+   "model": "",
+   "spec": "",
+   "url": "https://www.qats.com/Heat-Sinks/Zipper-Fin",
+   "source": "ATS 방열판 베이스 구조",
+   "reason": "맞춤 방열판 제작에 사용하는 구리 받침판과 알루미늄 핀의 조합이 명시돼 있다. 금속 원료가 아닌 열전달 받침판 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-fan/L0-0",
+   "firm": "co-10e185a835",
+   "model": "",
+   "spec": "",
+   "url": "https://www.qats.com/Heat-Sinks/Zipper-Fin",
+   "source": "ATS 방열판 베이스 구조",
+   "reason": "맞춤 방열판 제작에 사용하는 구리 받침판과 알루미늄 핀의 조합이 명시돼 있다. 금속 원료가 아닌 열전달 받침판 예시다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-dgx-spark/L8",
+   "firm": "co-486294b533",
+   "model": "",
+   "spec": "",
+   "url": "https://www.hammfg.com/electronics/small-case/extruded/1455",
+   "source": "해먼드 전자기기용 알루미늄 하우징 사양",
+   "reason": "전자기기 기판을 보호하는 알루미늄 외장 케이스 제조사 예시다. DGX 스파크 외장의 가공 방식이나 치수, 납품 여부와는 구분한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-dgx-spark/L8-0",
+   "firm": "co-486294b533",
+   "model": "",
+   "spec": "",
+   "url": "https://www.hammfg.com/electronics/small-case/extruded/1455",
+   "source": "해먼드 전자기기용 알루미늄 하우징 사양",
+   "reason": "전자기기 기판을 보호하는 알루미늄 외장 케이스 제조사 예시다. DGX 스파크 외장의 가공 방식이나 치수, 납품 여부와는 구분한다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-gpu/root",
+   "firm": "co-2055fdad42",
+   "model": "",
+   "spec": "",
+   "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/dgx-spark/nvidia-gb10-superchip-whitepaper.pdf",
+   "source": "엔비디아 GB10 슈퍼칩 백서 3쪽",
+   "reason": "백서에 명시된 GPU 연산용 G 다이의 TSMC 3 nm 위탁생산 사례다. 설계사와 구분한다.",
+   "basis": "example"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-3",
+   "firm": "co-50af7346e4",
+   "model": "EPSapa",
+   "spec": "벨트 구동 전동식 조향 기어 · 비교품",
+   "url": "https://www.bosch-mobility.com/en/solutions/steering-systems/electric-power-steering-with-belt-drive-servo-unit/",
+   "source": "보쉬 벨트 구동식 전동 조향 장치",
+   "reason": "테슬라의 속도 감응형 랙식 전동 조향과 같은 기능을 하는 보쉬의 상용 조향 기어다. 실제 납품·호환 여부는 확인되지 않았다.",
+   "basis": "example",
+   "crosscheck": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-3",
+   "firm": "co-50af7346e4",
+   "model": "EPSapa",
+   "spec": "벨트 구동 전동식 조향 기어 · 비교품",
+   "url": "https://www.bosch-mobility.com/en/solutions/steering-systems/electric-power-steering-with-belt-drive-servo-unit/",
+   "source": "보쉬 벨트 구동식 전동 조향 장치",
+   "reason": "테슬라의 속도 감응형 랙식 전동 조향과 같은 기능을 하는 보쉬의 상용 조향 기어다. 실제 납품·호환 여부는 확인되지 않았다.",
+   "basis": "example",
+   "crosscheck": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-5",
+   "firm": "161390",
+   "model": "iON evo AS SUV",
+   "spec": "255/45R19 XL 104W · 규격 예시",
+   "url": "https://www.hankooktire.com/kr/ko/tire/ion/evo-as-suv.html",
+   "source": "한국타이어 iON evo AS SUV 한국 사양",
+   "reason": "2025년형 모델 Y 5인승의 19인치 앞뒤 타이어 규격 및 하중 기준에 맞는 제품 예시다. 차량별 출고품을 특정하지 않는다.",
+   "basis": "example",
+   "crosscheck": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-5",
+   "firm": "161390",
+   "model": "iON evo AS",
+   "spec": "앞 255/45R19 · 뒤 285/40R19 · 규격 예시",
+   "url": "https://www.hankooktire.com/kr/ko/tire/ion/evo-as.html",
+   "source": "한국타이어 iON evo AS 한국 사양",
+   "reason": "모델 S의 국내 사계절 19인치 앞뒤 규격에 대응하는 상용 타이어다. 개별 차량의 출고품과 구분한다.",
+   "basis": "example",
+   "crosscheck": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-5",
+   "firm": "co-970b71d7e7",
+   "model": "Pilot Sport 4 S",
+   "spec": "앞 265/35ZR21 · 뒤 295/30ZR21 · 여름용",
+   "url": "https://www.michelinman.com/auto/browse-tires/by-vehicle/2024/tesla/model-s/base/265---35ZR21---XL-101(Y)_295---30ZR21---XL-102(Y)",
+   "source": "미쉐린 2024 Model S Base 21인치 카탈로그",
+   "reason": "미쉐린이 2024년형 모델 S 일반형의 Tesla용 원장착 규격으로 기재한 앞 28897, 뒤 60239 제품이다. 개별 차량의 장착은 미확인이다.",
+   "basis": "example",
+   "crosscheck": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-5",
+   "firm": "co-970b71d7e7",
+   "model": "Pilot Sport All-Season 4",
+   "spec": "앞 255/45ZR19 · 뒤 285/40ZR19 · 사계절용",
+   "url": "https://www.michelinman.com/auto/browse-tires/by-vehicle/2024/tesla/model-s/base/255---45R19---XL-104W_285---40R19---XL-107W",
+   "source": "미쉐린 2024 Model S Base 19인치 카탈로그",
+   "reason": "미쉐린이 모델 S 일반형 19인치용으로 안내한 앞 17344, 뒤 32309 규격으로 교체용 예시다.",
+   "basis": "example",
+   "crosscheck": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-5",
+   "firm": "co-970b71d7e7",
+   "model": "e.Primacy All Season",
+   "spec": "255/45R19 XL 104W · 사계절용",
+   "url": "https://www.michelinman.com/auto/browse-tires/by-vehicle/2025/tesla/model-y/long-range/255---45R19---XL-104W",
+   "source": "미쉐린 2025 Model Y Long Range 19인치 카탈로그",
+   "reason": "2025년형 롱레인지 19인치의 앞뒤 교체용으로 표시한 44803 규격이다. 상하이 생산분의 출고품을 특정하지 않는다.",
+   "basis": "example",
+   "crosscheck": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-5",
+   "firm": "co-970b71d7e7",
+   "model": "CrossClimate2",
+   "spec": "255/40R20 XL 101W · 사계절용",
+   "url": "https://www.michelinman.com/auto/browse-tires/by-vehicle/2025/tesla/model-y/long-range/255---40R20---XL-101W",
+   "source": "미쉐린 2025 Model Y Long Range 20인치 카탈로그",
+   "reason": "2025년형 롱레인지 20인치의 앞뒤 교체용으로 표시한 61274 규격이다. 상하이 생산분의 출고품을 특정하지 않는다.",
+   "basis": "example",
+   "crosscheck": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+  },
+  {
+   "path": "ai-dgx-spark/L2-3",
+   "firm": "co-ca07c68414",
+   "model": "CYPD8229",
+   "spec": "듀얼 USB-C 전원 제어 · 48 V · 분해 시료",
+   "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
+   "source": "ChargerLAB DGX Spark 4 TB 분해",
+   "reason": "USB-C 제어기가 CYPD8229로 확인됐다. TI는 해당 시료에서 포트 보호 소자 역할이다.",
+   "basis": "teardown"
+  },
+  {
+   "path": "ai-dgx-spark/L3-4",
+   "firm": "co-834102e416",
+   "model": "MP87993",
+   "spec": "ConnectX-7 전력단 · DrMOS · 분해 시료",
+   "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
+   "source": "ChargerLAB DGX Spark 4 TB 분해",
+   "reason": "ConnectX-7 전원부에서 MPS MP2975 제어기와 조합된 DrMOS는 MP87993이다.",
+   "basis": "teardown"
+  },
+  {
+   "path": "ai-dgx-spark/L5-5",
+   "firm": "co-05f5439f98",
+   "model": "CX07-V000S4N04C-A0",
+   "spec": "ConnectX-7 · 칩 표기 · 분해 시료",
+   "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
+   "source": "ChargerLAB DGX Spark 4 TB 분해",
+   "reason": "금속 덮개가 있는 ConnectX-7 제어기 칩에서 이 식별 번호를 확인했다. 보드 전체의 주문번호는 별개다.",
+   "basis": "teardown"
+  },
+  {
+   "path": "ai-dgx-spark/L6-3",
+   "firm": "co-10e185a835",
+   "model": "ATS-HP-F9L100S80W-012",
+   "spec": "납작한 히트파이프 · 길이 100 mm · 비교품",
+   "url": "https://www.qats.com/Products/Heat-Pipes-Vapor-Chambers/Heat-Pipes",
+   "source": "ATS 납작한 히트파이프 사양표",
+   "reason": "납작한 히트파이프의 형상과 길이가 공개된 전자기기용 예시다. DGX에 장착된 제품과의 호환성은 확인되지 않았다.",
+   "basis": "example"
+  },
+  {
+   "path": "ai-dgx-spark/L5-2",
+   "firm": "co-2055fdad42",
+   "model": "",
+   "spec": "",
+   "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/dgx-spark/nvidia-gb10-superchip-whitepaper.pdf",
+   "source": "엔비디아 GB10 슈퍼칩 백서",
+   "reason": "GB10의 S 다이(CPU)가 TSMC 3 nm 공정에서 제조됐다. 설계와 구분해 위탁생산 기업으로만 표시한다.",
+   "basis": "official"
+  },
+  {
+   "path": "ai-dgx-spark/L5-3",
+   "firm": "co-2055fdad42",
+   "model": "",
+   "spec": "",
+   "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/dgx-spark/nvidia-gb10-superchip-whitepaper.pdf",
+   "source": "엔비디아 GB10 슈퍼칩 백서",
+   "reason": "GB10의 G 다이(GPU)가 TSMC 3 nm 공정에서 제조됐다. 설계와 구분해 위탁생산 기업으로만 표시한다.",
+   "basis": "official"
+  },
+  {
+   "path": "fuel-cell-alkaline/root",
+   "firm": "co-20c34bc3dd",
+   "model": "",
+   "spec": "",
+   "url": "https://ntrs.nasa.gov/api/citations/20040010319/downloads/20040010319.pdf",
+   "source": "NASA · Space Shuttle Orbiter fuel cells",
+   "reason": "NASA는 우주왕복선의 12 kW 알칼라인 연료전지를 UTC Fuel Cells가 설계·제작했다고 명시합니다.",
+   "basis": "official"
+  },
+  {
+   "path": "fuel-cell-alkaline/L1",
+   "firm": "co-631cc576e8",
+   "model": "",
+   "spec": "",
+   "url": "https://www.precisionmicro.com/components/bipolar-plates/",
+   "source": "Precision Micro · Bipolar Plates",
+   "reason": "알칼라인 연료전지에 쓰이는 금속 분리판과 양면 가스 유로를 식각 가공하는 전문 제조사입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-alkaline/L1-1",
+   "firm": "co-631cc576e8",
+   "model": "",
+   "spec": "",
+   "url": "https://www.precisionmicro.com/components/bipolar-plates/",
+   "source": "Precision Micro · Bipolar Plates",
+   "reason": "알칼라인 연료전지에 쓰이는 금속 분리판과 양면 가스 유로를 식각 가공하는 전문 제조사입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-pem/L2",
+   "firm": "co-da3108d384",
+   "model": "SIGRACET 22BB",
+   "spec": "두께 215 μm · 면적당 질량 70 g/m²",
+   "url": "https://www.sglcarbon.com/en/markets-solutions/material/sigracet/",
+   "source": "SGL Carbon · SIGRACET GDL",
+   "reason": "탄소 종이에 미세다공층을 입힌 PEM 연료전지용 가스확산층의 제조사 사양표입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-pem/L4",
+   "firm": "co-da3108d384",
+   "model": "SIGRACET 22BB",
+   "spec": "두께 215 μm · 면적당 질량 70 g/m²",
+   "url": "https://www.sglcarbon.com/en/markets-solutions/material/sigracet/",
+   "source": "SGL Carbon · SIGRACET GDL",
+   "reason": "탄소 종이에 미세다공층을 입힌 PEM 연료전지용 가스확산층의 제조사 사양표입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-pem/L2",
+   "firm": "co-da3108d384",
+   "model": "SIGRACET 36BB",
+   "spec": "두께 280 μm · 면적당 질량 105 g/m²",
+   "url": "https://www.sglcarbon.com/en/markets-solutions/material/sigracet/",
+   "source": "SGL Carbon · SIGRACET GDL",
+   "reason": "탄소 종이에 미세다공층을 입힌 PEM 연료전지용 가스확산층의 제조사 사양표입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-pem/L4",
+   "firm": "co-da3108d384",
+   "model": "SIGRACET 36BB",
+   "spec": "두께 280 μm · 면적당 질량 105 g/m²",
+   "url": "https://www.sglcarbon.com/en/markets-solutions/material/sigracet/",
+   "source": "SGL Carbon · SIGRACET GDL",
+   "reason": "탄소 종이에 미세다공층을 입힌 PEM 연료전지용 가스확산층의 제조사 사양표입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-pem/L2-0",
+   "firm": "co-da3108d384",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sglcarbon.com/en/markets-solutions/material/sigracet/",
+   "source": "SGL Carbon · SIGRACET GDL",
+   "reason": "SGL Carbon은 탄소섬유로 가스확산층용 종이를 만들고 기재를 PTFE로 발수 처리하는 공정을 소개합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-pem/L4-1",
+   "firm": "co-da3108d384",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sglcarbon.com/en/markets-solutions/material/sigracet/",
+   "source": "SGL Carbon · SIGRACET GDL",
+   "reason": "SGL Carbon은 탄소섬유로 가스확산층용 종이를 만들고 기재를 PTFE로 발수 처리하는 공정을 소개합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-pem/L3",
+   "firm": "co-3d0d3a25c2",
+   "model": "",
+   "spec": "",
+   "url": "https://matthey.com/products-and-markets/hydrogen-solutions/fuel-cell-components/fuel-cells-technology/membrane-electrode-assembly-mea",
+   "source": "Johnson Matthey · Membrane electrode assembly",
+   "reason": "PEM 연료전지에 쓰이는 3층·5층·7층 막전극접합체를 생산합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-pem/L3",
+   "firm": "co-44e9d09c8f",
+   "model": "",
+   "spec": "",
+   "url": "https://www.fst.com/products/ccm-for-fuel-cell-and-electrolysis/ccm-for-pem-fuel-cells/",
+   "source": "Freudenberg · Fuel cell CCM",
+   "reason": "양면 촉매막과 가스확산층을 결합한 7층 막전극접합체를 양산합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "electrolyzer-pem/L2",
+   "firm": "co-dc000a787f",
+   "model": "",
+   "spec": "",
+   "url": "https://www.mottcorp.com/product/gas-diffusion-transport-layers/porous-transport-layers/",
+   "source": "Mott · Titanium Porous Transport Layers",
+   "reason": "PEM 수전해의 산소극에 사용하는 다공성 티타늄 수송층을 제조합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "electrolyzer-pem/L3",
+   "firm": "co-44e9d09c8f",
+   "model": "",
+   "spec": "",
+   "url": "https://www.fst.com/products/ccm-for-fuel-cell-and-electrolysis/ccm-for-electrolysis/",
+   "source": "Freudenberg · CCM for electrolysis",
+   "reason": "PEM 수전해용 막과 양면의 전극 촉매층을 결합한 3층 촉매 코팅막을 제조합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "electrolyzer-alkaline/L5",
+   "firm": "co-a96c8b5e73",
+   "model": "",
+   "spec": "",
+   "url": "https://www.thyssenkrupp-nucera.com/technologies/alkaline-water-electrolysis",
+   "source": "thyssenkrupp nucera · Alkaline water electrolysis",
+   "reason": "알칼라인 전해조를 구성하는 개별 셀의 자체 조립 시설과 단일 셀 구조를 소개합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-solid-oxide/L1",
+   "firm": "co-b5a22eb084",
+   "model": "",
+   "spec": "",
+   "url": "https://nexceris.com/product/esc-short-stack-kit/",
+   "source": "Nexceris · ESC Short Stack Kit",
+   "reason": "SOFC·SOEC 공용 시험 스택에 쓰이는 금속 인터커넥트를 공급합니다. 제조사 예시의 소재는 페라이트계 강입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-solid-oxide/L3-0",
+   "firm": "co-b5a22eb084",
+   "model": "",
+   "spec": "",
+   "url": "https://nexceris.com/product/esc-short-stack-kit/",
+   "source": "Nexceris · ESC Short Stack Kit",
+   "reason": "SOFC·SOEC 공용 시험 스택의 고온 밀봉용 유리·세라믹 복합 밀봉재를 공급합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-solid-oxide/L3-2",
+   "firm": "co-b5a22eb084",
+   "model": "",
+   "spec": "",
+   "url": "https://nexceris.com/product/esc-short-stack-kit/",
+   "source": "Nexceris · ESC Short Stack Kit",
+   "reason": "SOFC·SOEC 공용 시험 스택의 고온 밀봉용 유리·세라믹 복합 밀봉재를 공급합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "electrolyzer-solid-oxide/L1",
+   "firm": "co-b5a22eb084",
+   "model": "",
+   "spec": "",
+   "url": "https://nexceris.com/product/esc-short-stack-kit/",
+   "source": "Nexceris · ESC Short Stack Kit",
+   "reason": "SOFC·SOEC 공용 시험 스택에 쓰이는 금속 인터커넥트를 공급합니다. 제조사 예시의 소재는 페라이트계 강입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "electrolyzer-solid-oxide/L2-1",
+   "firm": "co-b5a22eb084",
+   "model": "",
+   "spec": "",
+   "url": "https://nexceris.com/product/esc-short-stack-kit/",
+   "source": "Nexceris · ESC Short Stack Kit",
+   "reason": "SOFC·SOEC 공용 시험 스택의 고온 밀봉용 유리·세라믹 복합 밀봉재를 공급합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "electrolyzer-solid-oxide/L4-1",
+   "firm": "co-b5a22eb084",
+   "model": "",
+   "spec": "",
+   "url": "https://nexceris.com/product/esc-short-stack-kit/",
+   "source": "Nexceris · ESC Short Stack Kit",
+   "reason": "SOFC·SOEC 공용 시험 스택의 고온 밀봉용 유리·세라믹 복합 밀봉재를 공급합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "electrolyzer-solid-oxide/L3",
+   "firm": "co-e33d2b9777",
+   "model": "ASC-300C",
+   "spec": "12 × 12 cm · 두께 315 μm",
+   "url": "https://www.elcogen.com/product/elcocell/",
+   "source": "Elcogen · elcoCell technical data",
+   "reason": "지르코니아 전해질과 니켈계 전극 지지체를 사용한 수전해용 셀의 제조사 사양입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "electrolyzer-solid-oxide/L3",
+   "firm": "co-e33d2b9777",
+   "model": "ASC-400B",
+   "spec": "12 × 12 cm · 두께 415 μm",
+   "url": "https://www.elcogen.com/product/elcocell/",
+   "source": "Elcogen · elcoCell technical data",
+   "reason": "지르코니아 전해질과 니켈계 전극 지지체를 사용한 수전해용 셀의 제조사 사양입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "electrolyzer-solid-oxide/L3-2",
+   "firm": "co-e33d2b9777",
+   "model": "",
+   "spec": "",
+   "url": "https://www.elcogen.com/product/elcocell/",
+   "source": "Elcogen · elcoCell technical data",
+   "reason": "Elcogen의 수전해 셀 사양표에 산소극과 전해질 사이의 GDC 장벽층이 명시돼 있습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "electrolyzer-solid-oxide/L5",
+   "firm": "co-e33d2b9777",
+   "model": "",
+   "spec": "",
+   "url": "https://www.elcogen.com/product/elcocell/",
+   "source": "Elcogen · elcoCell technical data",
+   "reason": "스택에 반복 적층하는 고체산화물 수전해 셀을 양산합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-solid-oxide/L2",
+   "firm": "co-e33d2b9777",
+   "model": "",
+   "spec": "",
+   "url": "https://www.elcogen.com/product/elcocell/",
+   "source": "Elcogen · elcoCell technical data",
+   "reason": "니켈산화물과 이트리아 안정화 지르코니아로 만든 고체산화물 연료전지용 연료극을 제조합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "fuel-cell-solid-oxide/L5",
+   "firm": "co-b5a22eb084",
+   "model": "",
+   "spec": "",
+   "url": "https://nexceris.com/product/esc-short-stack-kit/",
+   "source": "Nexceris · ESC Short Stack Kit",
+   "reason": "전해질 지지형 셀과 금속 인터커넥트를 반복 적층하는 5셀 시험 스택을 제작합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/L0",
+   "firm": "co-c19d53eaf0",
+   "model": "",
+   "spec": "",
+   "url": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba_c3051219-1.html",
+   "source": "Kawasaki · NIZWA LNG",
+   "reason": "가와사키가 건조한 NIZWA LNG는 이중 선측과 이중 바닥으로 구형 화물탱크를 보호합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/L0-0",
+   "firm": "co-c19d53eaf0",
+   "model": "",
+   "spec": "",
+   "url": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba_c3051219-1.html",
+   "source": "Kawasaki · NIZWA LNG",
+   "reason": "가와사키가 건조한 NIZWA LNG는 이중 선측과 이중 바닥으로 구형 화물탱크를 보호합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/L0-1",
+   "firm": "co-c19d53eaf0",
+   "model": "",
+   "spec": "",
+   "url": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba_c3051219-1.html",
+   "source": "Kawasaki · NIZWA LNG",
+   "reason": "가와사키가 건조한 NIZWA LNG는 이중 선측과 이중 바닥으로 구형 화물탱크를 보호합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/L1",
+   "firm": "co-c19d53eaf0",
+   "model": "",
+   "spec": "",
+   "url": "https://global.kawasaki.com/en/corp/newsroom/news/detail/20101004_1.html",
+   "source": "Kawasaki · TAITAR NO. 4",
+   "reason": "가와사키가 건조한 TAITAR NO. 4에는 자사 단열 패널을 갖춘 독립식 모스형 화물창 4기가 있습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/L1-1",
+   "firm": "co-c19d53eaf0",
+   "model": "",
+   "spec": "",
+   "url": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba_c3061018-1.html",
+   "source": "Kawasaki · 모스형 LNG선 2척 건조 계약",
+   "reason": "가와사키가 개발한 모스형 구형 화물탱크 4기와 자체 단열 패널을 적용한 건조 사례입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-membrane/root",
+   "firm": "010140",
+   "model": "MARVEL KYTE",
+   "spec": "Mark III · 174,000 m³ · 2019년 1월 인도",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT 인도 명부에 MARVEL KYTE의 조선소는 SHI, 화물창 기술은 Mark III로 기재돼 있습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-membrane/root",
+   "firm": "010140",
+   "model": "ASIA VENTURE",
+   "spec": "Mark III · 160,000 m³ · 2017년 6월 인도",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT 인도 명부에 ASIA VENTURE의 조선소는 SHI, 화물창 기술은 Mark III로 기재돼 있습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-membrane/root",
+   "firm": "329180",
+   "model": "AMADI",
+   "spec": "Mark III · 155,000 m³ · 2015년 7월 인도",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT 인도 명부에 AMADI의 조선소는 HD HHI, 화물창 기술은 Mark III로 기재돼 있습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-membrane/root",
+   "firm": "010140",
+   "model": "ASIA ENDEAVOUR",
+   "spec": "Mark III · 160,000 m³ · 2015년 6월 인도",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT 인도 명부에 ASIA ENDEAVOUR의 조선소는 SHI, 화물창 기술은 Mark III로 기재돼 있습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-membrane/root",
+   "firm": "329180",
+   "model": "AMANI",
+   "spec": "Mark III · 155,000 m³ · 2014년 11월 인도",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT 인도 명부에 AMANI의 조선소는 HD HHI, 화물창 기술은 Mark III로 기재돼 있습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-membrane/root",
+   "firm": "329180",
+   "model": "ARCTIC AURORA",
+   "spec": "Mark III · 155,000 m³ · 2013년 6월 인도",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT 인도 명부에 ARCTIC AURORA의 조선소는 HD HHI, 화물창 기술은 Mark III로 기재돼 있습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-membrane/L0",
+   "firm": "010140",
+   "model": "",
+   "spec": "",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT가 기록한 Mark III 방식 선박 MARVEL KYTE의 건조 조선소는 SHI입니다. 선체 건조사 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-membrane/L0-0",
+   "firm": "010140",
+   "model": "",
+   "spec": "",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT가 기록한 Mark III 방식 선박 MARVEL KYTE의 건조 조선소는 SHI입니다. 선체 건조사 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-membrane/L0",
+   "firm": "329180",
+   "model": "",
+   "spec": "",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT가 기록한 Mark III 방식 선박 AMADI의 건조 조선소는 HD HHI입니다. 선체 건조사 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-membrane/L0-0",
+   "firm": "329180",
+   "model": "",
+   "spec": "",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT가 기록한 Mark III 방식 선박 AMADI의 건조 조선소는 HD HHI입니다. 선체 건조사 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-no96/L0",
+   "firm": "042660",
+   "model": "",
+   "spec": "",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT가 기록한 NO96 방식 선박 WILPRIDE의 건조 조선소는 Hanwha Ocean입니다. 선체 건조사 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-no96/L0-0",
+   "firm": "042660",
+   "model": "",
+   "spec": "",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT가 기록한 NO96 방식 선박 WILPRIDE의 건조 조선소는 Hanwha Ocean입니다. 선체 건조사 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-no96/L0",
+   "firm": "co-99cc1facd8",
+   "model": "",
+   "spec": "",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT가 기록한 NO96 방식 선박 SERI BALQIS의 건조 조선소는 MHI입니다. 선체 건조사 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-no96/L0-0",
+   "firm": "co-99cc1facd8",
+   "model": "",
+   "spec": "",
+   "url": "https://www.gtt.fr/references-partners/built-vessels",
+   "source": "GTT · Built Vessels",
+   "reason": "GTT가 기록한 NO96 방식 선박 SERI BALQIS의 건조 조선소는 MHI입니다. 선체 건조사 기준입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-no96/L1-2",
+   "firm": "co-b4f11b85d6",
+   "model": "WISA-LNG GT NO96",
+   "spec": "극저온 LNG 단열 구조용 자작나무 합판",
+   "url": "https://www.wisa.com/products/wisa-lng-no96/",
+   "source": "UPM · WISA-LNG GT NO96",
+   "reason": "GTT가 NO96 단열 구조용으로 승인한 합판 제품입니다. 상판용 판재를 기준으로 합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-no96/L2-2",
+   "firm": "co-b4f11b85d6",
+   "model": "WISA-LNG GT NO96",
+   "spec": "극저온 LNG 단열 구조용 자작나무 합판",
+   "url": "https://www.wisa.com/products/wisa-lng-no96/",
+   "source": "UPM · WISA-LNG GT NO96",
+   "reason": "GTT가 NO96 단열 구조용으로 승인한 합판 제품입니다. 상판용 판재를 기준으로 합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-invar/L0-0",
+   "firm": "co-b4f11b85d6",
+   "model": "WISA-LNG GT NO96",
+   "spec": "극저온 LNG 단열 구조용 자작나무 합판",
+   "url": "https://www.wisa.com/products/wisa-lng-no96/",
+   "source": "UPM · WISA-LNG GT NO96",
+   "reason": "GTT가 NO96 단열 구조용으로 승인한 합판 제품입니다. 상판용 판재를 기준으로 합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-no96/L1-1",
+   "firm": "co-93dbb270c8",
+   "model": "",
+   "spec": "",
+   "url": "https://gulfperlite.com/perlite-cryogenic-insulation",
+   "source": "Gulf Perlite · Cryogenic Insulation",
+   "reason": "극저온 액화가스 단열에 쓰는 팽창 펄라이트를 제조합니다. 선박용 인증은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-no96/L2-1",
+   "firm": "co-93dbb270c8",
+   "model": "",
+   "spec": "",
+   "url": "https://gulfperlite.com/perlite-cryogenic-insulation",
+   "source": "Gulf Perlite · Cryogenic Insulation",
+   "reason": "극저온 액화가스 단열에 쓰는 팽창 펄라이트를 제조합니다. 선박용 인증은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-no96/L1-1",
+   "firm": "co-0d9577e799",
+   "model": "",
+   "spec": "",
+   "url": "https://www.cryoperl.com/",
+   "source": "CRYOPERL · Cryogenic insulation",
+   "reason": "LNG의 극저온 단열에 쓰는 팽창 펄라이트 전문 업체입니다. 특정 선박 납품은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-no96/L2-1",
+   "firm": "co-0d9577e799",
+   "model": "",
+   "spec": "",
+   "url": "https://www.cryoperl.com/",
+   "source": "CRYOPERL · Cryogenic insulation",
+   "reason": "LNG의 극저온 단열에 쓰는 팽창 펄라이트 전문 업체입니다. 특정 선박 납품은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-invar/root",
+   "firm": "co-2d959b8bc5",
+   "model": "",
+   "spec": "",
+   "url": "https://www.carpentertechnology.com/alloy-finder/invar-36",
+   "source": "Carpenter Technology · Invar 36",
+   "reason": "니켈 36% 저팽창 철합금의 띠판을 생산합니다. NO96용 성형·용접과 선박별 납품은 별도입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-c19d53eaf0",
+   "model": "TAITAR NO. 4 (H1626)",
+   "spec": "모스형 구형 탱크 4기 · 147,546 m³ · 2010년 인도",
+   "url": "https://global.kawasaki.com/en/corp/newsroom/news/detail/20101004_1.html",
+   "source": "Kawasaki · TAITAR NO. 4 인도 발표",
+   "reason": "가와사키는 TAITAR NO. 4 인도 자료에서 자사 건조 사실과 모스형 구형 탱크 4기를 명시합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-c19d53eaf0",
+   "model": "LNG DREAM (H1545)",
+   "spec": "모스형 구형 탱크 4기 · 145,254 m³ · 2006년 인도",
+   "url": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba_c3060913-1.html",
+   "source": "Kawasaki · LNG DREAM 인도 발표",
+   "reason": "가와사키는 LNG DREAM 인도 자료에서 자사 건조 사실과 모스형 구형 탱크 4기를 명시합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-c19d53eaf0",
+   "model": "NIZWA LNG (H1562)",
+   "spec": "모스형 구형 탱크 4기 · 2005년 인도",
+   "url": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba_c3051219-1.html",
+   "source": "Kawasaki · NIZWA LNG 인도 발표",
+   "reason": "가와사키는 NIZWA LNG 인도 자료에서 자사 건조 사실과 모스형 구형 탱크 4기를 명시합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-c19d53eaf0",
+   "model": "SUN ARROWS (H1593)",
+   "spec": "모스형 구형 탱크 3기 · 19,176 m³ · 2007년 인도",
+   "url": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba_c3071112-1.html",
+   "source": "Kawasaki · SUN ARROWS 인도 발표",
+   "reason": "가와사키는 SUN ARROWS 인도 자료에서 자사 건조 사실과 모스형 구형 탱크 3기를 명시합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "lng-carrier/root",
+   "firm": "co-c19d53eaf0",
+   "model": "ENERGY ADVANCE",
+   "spec": "모스형 구형 탱크 4기 · 145,410 m³ · 2005년 인도",
+   "url": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba0503-11.html",
+   "source": "Kawasaki · ENERGY ADVANCE 인도 발표",
+   "reason": "가와사키는 ENERGY ADVANCE 인도 자료에서 자사 건조 사실과 모스형 구형 탱크 4기를 명시합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "automotive-tesla-model-s/L0",
+   "firm": "co-1156dec907",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+   "source": "Tesla · 2024 Form 10-K",
+   "reason": "테슬라가 배터리 모듈·팩 및 구동 장치를 직접 생산한다고 공시했습니다. 해당 모델의 배터리 팩 생산 공장이나 특정 차량의 공급 이력은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "automotive-tesla-model-s/L0-1",
+   "firm": "co-1156dec907",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+   "source": "Tesla · 2024 Form 10-K",
+   "reason": "테슬라가 배터리 모듈·팩 및 구동 장치를 직접 생산한다고 공시했습니다. 해당 모델의 배터리 모듈 생산 공장이나 특정 차량의 공급 이력은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "automotive-tesla-model-s/L1",
+   "firm": "co-1156dec907",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+   "source": "Tesla · 2024 Form 10-K",
+   "reason": "테슬라가 배터리 모듈·팩 및 구동 장치를 직접 생산한다고 공시했습니다. 해당 모델의 후륜 구동 장치 생산 공장이나 특정 차량의 공급 이력은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "automotive-tesla-model-s/L2",
+   "firm": "co-1156dec907",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+   "source": "Tesla · 2024 Form 10-K",
+   "reason": "테슬라가 배터리 모듈·팩 및 구동 장치를 직접 생산한다고 공시했습니다. 해당 모델의 전륜 구동 장치 생산 공장이나 특정 차량의 공급 이력은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "automotive-tesla-model-y/L0-1",
+   "firm": "co-1156dec907",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+   "source": "Tesla · 2024 Form 10-K",
+   "reason": "테슬라가 배터리 모듈·팩 및 구동 장치를 직접 생산한다고 공시했습니다. 해당 모델의 배터리 모듈 생산 공장이나 특정 차량의 공급 이력은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "automotive-tesla-model-y/L1",
+   "firm": "co-1156dec907",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+   "source": "Tesla · 2024 Form 10-K",
+   "reason": "테슬라가 배터리 모듈·팩 및 구동 장치를 직접 생산한다고 공시했습니다. 해당 모델의 후륜 구동 장치 생산 공장이나 특정 차량의 공급 이력은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "automotive-tesla-model-y/L2",
+   "firm": "co-1156dec907",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+   "source": "Tesla · 2024 Form 10-K",
+   "reason": "테슬라가 배터리 모듈·팩 및 구동 장치를 직접 생산한다고 공시했습니다. 해당 모델의 전륜 구동 장치 생산 공장이나 특정 차량의 공급 이력은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "automotive-tesla-model-y/L6-2",
+   "firm": "",
+   "model": "HW4",
+   "spec": "좌핸들 차량용 컴퓨터 · 정비 명칭",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-A0942F3D-E7EE-4865-B732-A2950AFB7C23.html",
+   "source": "Tesla Model Y 2025+ · 정비 매뉴얼",
+   "reason": "2025년형 이후 정비서에 기재된 장치 형식입니다. 차량별 부품 번호와 외주 생산사는 확인되지 않았습니다.",
+   "basis": "official"
+  },
+  {
+   "path": "automotive-tesla-model-y/L4-2",
+   "firm": "",
+   "model": "Supermanifold V2",
+   "spec": "냉매 분배 모듈 · 정비형식 비교",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-46689CE5-9FEE-4051-9341-57765926A640.html",
+   "source": "Tesla Model Y 2025+ · 정비 매뉴얼",
+   "reason": "2025년형 이후 정비서에 기재된 장치 형식입니다. 차량별 부품 번호와 외주 생산사는 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starlink/L0",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "source": "SpaceX · 공모 투자설명서 206쪽",
+   "reason": "2025~2026년 레드먼드에서 위성 본체 구조, 추진계와 태양전지판을 제작한 사례입니다. 2020년 초기형의 실장 근거와 구분합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starlink/L2",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "source": "SpaceX · 공모 투자설명서 206쪽",
+   "reason": "2025~2026년 레드먼드에서 위성 본체 구조, 추진계와 태양전지판을 제작한 사례입니다. 2020년 초기형의 실장 근거와 구분합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starlink/L4",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "source": "SpaceX · 공모 투자설명서 206쪽",
+   "reason": "2025~2026년 레드먼드에서 위성 본체 구조, 추진계와 태양전지판을 제작한 사례입니다. 2020년 초기형의 실장 근거와 구분합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L8-0",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · SEC 424B4",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "reason": "스페이스X는 투자설명서에서 자사 베이커리 시설이 스타십 열차폐 타일을 직접 생산한다고 밝혔습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L7-1",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Composites Technician (COPV)",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8876266002",
+   "reason": "스페이스X가 자사 생산시설에서 스타십용 복합재 고압 용기를 제조한다고 명시합니다. 특정 장착 위치는 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L1-0",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Automated Welding Technician (Starship)",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8639955002",
+   "reason": "스페이스X는 스타십과 슈퍼헤비 주 탱크의 몸체 구간을 직접 제작·조립합니다. 해당 자료로 V3 개별 부품은 확인되지 않습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L2-0",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Automated Welding Technician (Starship)",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8639955002",
+   "reason": "스페이스X는 스타십과 슈퍼헤비 주 탱크의 몸체 구간을 직접 제작·조립합니다. 해당 자료로 V3 개별 부품은 확인되지 않습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L5-0",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Automated Welding Technician (Starship)",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8639955002",
+   "reason": "스페이스X는 스타십과 슈퍼헤비 주 탱크의 몸체 구간을 직접 제작·조립합니다. 해당 자료로 V3 개별 부품은 확인되지 않습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L1",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Automated Welding Technician (Starship)",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8639955002",
+   "reason": "스페이스X는 슈퍼헤비 추진제 탱크 구간을 직접 제작·조립합니다. 부속 배관의 제조사는 별도입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L2",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Automated Welding Technician (Starship)",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8639955002",
+   "reason": "스페이스X는 슈퍼헤비 추진제 탱크 구간을 직접 제작·조립합니다. 부속 배관의 제조사는 별도입니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L5",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Structures Design Engineer (Starship)",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8931443002",
+   "reason": "스페이스X의 스타십 구조팀은 비행용 추진제 탱크를 직접 설계하고 제작합니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L1-5",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Build Specialist, Barrel Production",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8686807002",
+   "reason": "스페이스X는 스타십 계열의 주 추진제 탱크용 돔을 생산합니다. V3의 위치별 돔 제작 내역은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L2-1",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Build Specialist, Barrel Production",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8686807002",
+   "reason": "스페이스X는 스타십 계열의 주 추진제 탱크용 돔을 생산합니다. V3의 위치별 돔 제작 내역은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L4-2",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Build Specialist, Barrel Production",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8686807002",
+   "reason": "스페이스X는 스타십 계열의 주 추진제 탱크용 돔을 생산합니다. V3의 위치별 돔 제작 내역은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L5-1",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Build Specialist, Barrel Production",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8686807002",
+   "reason": "스페이스X는 스타십 계열의 주 추진제 탱크용 돔을 생산합니다. V3의 위치별 돔 제작 내역은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L5-2",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Build Specialist, Barrel Production",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8686807002",
+   "reason": "스페이스X는 스타십 계열의 주 추진제 탱크용 돔을 생산합니다. V3의 위치별 돔 제작 내역은 확인되지 않았습니다.",
+   "basis": "example"
+  },
+  {
+   "path": "space-starship/L8",
+   "firm": "co-07db55ed85",
+   "model": "",
+   "spec": "",
+   "source": "SpaceX · Build Engineer (Starship Mechanisms)",
+   "url": "https://job-boards.greenhouse.io/spacex/jobs/8728763002",
+   "reason": "스페이스X는 스타십의 공력 조종면과 열보호 계통을 개발·생산하는 팀을 운영합니다. 개별 플랩 공급처는 미확인입니다.",
+   "basis": "example"
+  }
+ ],
+ "documents": [
+  {
+   "path": "automotive-tesla-model-y/L0",
+   "source": "Tesla Model Y · HV Battery (AWD)",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-E03025DA-073C-47E4-B097-D1EAAA108764.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L0-4",
+   "source": "Tesla Model Y · Power Conversion System",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-BDE1BE54-57EB-4FBD-934C-DC047B6142F8.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L0-5",
+   "source": "Tesla Model Y · Contactors - HV Battery - Pair",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-CADAD9B8-2D25-432C-9A75-3F3E98044F58.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L1",
+   "source": "Tesla Model Y · Rear Drive Unit - 3DU - High Current",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-0281A63A-AC0A-448F-84C7-A998CB9C4076.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L2",
+   "source": "Tesla Model Y · Front Drive Unit - 3DU",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-17E465FB-B1BF-47D6-8977-D0F256D9A993.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L2-1",
+   "source": "Tesla Model Y · Front Drive Unit - 3DU",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-17E465FB-B1BF-47D6-8977-D0F256D9A993.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-1",
+   "source": "Tesla Model Y · Front Knuckle - LH (AWD)",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-E406D9F6-716E-462B-9DE1-3B872E0CAC97.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-2",
+   "source": "Tesla Model Y · Rear Knuckle - LH",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-7FFEE7BA-6DE8-4413-AA22-24868951038E.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-3",
+   "source": "Tesla Model Y · Steering Gear - LHD",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-B853D624-DB89-41F6-8B07-09CDA404229F.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-4",
+   "source": "Tesla Model Y · Halfshaft - Front - LH",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-4EA88F8B-2E4B-471F-8FB6-DF5568BDC9D3.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-5",
+   "source": "Tesla Model Y · Seasonal Wheel and Tire Set (Swap)",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-6364B3CF-A497-4E47-A0C4-51312F2264BA.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L4-0",
+   "source": "Tesla Model Y · Radiator",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-6D0A5502-1C9D-49F8-9F6E-52F89119C943.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L4-1",
+   "source": "Tesla Model Y · A/C Compressor",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-B5C4EA80-9A74-4DC5-9DFC-C59387521D6A.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L4-2",
+   "source": "Tesla Model Y · Supermanifold",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-D2B8014D-B077-436A-B6F0-943EB05E8A78.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L4-3",
+   "source": "Tesla Model Y · Octovalve",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-901B621D-9492-4C0D-8E53-293A69DE6A34.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L4-4",
+   "source": "Tesla Model Y · Hose Radiator Inlet",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-0818076A-B0A9-4D3F-8FC8-50C933752A69.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L6-2",
+   "source": "Tesla Model Y · Car Computer - LHD - HW4",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-A0942F3D-E7EE-4865-B732-A2950AFB7C23.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L6-3",
+   "source": "Tesla Model Y · LV Battery",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-1BADBDE7-D07E-4315-B7FE-87541D273AEC.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L6-4",
+   "source": "Tesla Model Y · Camera - Front Fascia",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-DC5893F0-6BCE-4065-9AFF-63CA9A6963CF.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L6-5",
+   "source": "Tesla Model Y · Charge Port (GB)",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-88DD8395-4CB0-4A60-BA16-7CFDD1BAA8C4.html",
+   "reason": "지역별 정비 예시입니다. 해당 차량의 충전 규격은 차대번호와 판매 국가에 따라 별도 확인해야 합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L7-1",
+   "source": "Tesla Model Y · Seat Assembly - 2nd Row - LH (5-Seat)",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-307BFDE4-6352-4C22-B072-BDBA28B537EB.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L7-2",
+   "source": "Tesla Model Y · Center Display",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-D68EF636-7C5D-4E55-A7BF-54F92DA7B188.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L7-3",
+   "source": "Tesla Model Y · Steering Wheel",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-BCED3801-2334-4856-BDC6-315A9C9BFA60.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L8-0",
+   "source": "Tesla Model Y · Door - Front - LH",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-F1462900-0409-44C9-9844-5A3C0AC66FEE.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L8-2",
+   "source": "Tesla Model Y · Windshield (LHD)",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-ABDF968C-0A64-4145-B678-F7060075786A.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L8-3",
+   "source": "Tesla Model Y · Front Fascia",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-902204DF-3C47-4C82-A4F0-3CE502C3DDB6.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L8-4",
+   "source": "Tesla Model Y · Liftgate",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-71945A0F-B37F-4D2A-8EC6-01DFA511968C.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L8-5",
+   "source": "Tesla Model Y · Headlamp Assembly - LH",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-80B227AC-AF53-4B25-9434-1DF7AE6B3067.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-0",
+   "source": "Tesla Model Y · Front Subframe (Dual Motor)",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-23AA720D-7648-419B-B404-C8034585D705.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L7-0",
+   "source": "Tesla Model Y · 1st Row Seat - LH",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-9431E683-1A78-4B5B-825C-98B896506AFB.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-y/L8-1",
+   "source": "Tesla Model Y · Fender - LH",
+   "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-489C234D-0880-406B-AF19-07850CABD19C.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L0",
+   "source": "Tesla Model S · HV Battery (AWD)",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-06C85CCD-2624-47D3-8CAE-F3DC7879869D.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L0-4",
+   "source": "Tesla Model S · Power Conversion System",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-1F9EE450-613A-4A86-AB71-CE0F1482D166.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L0-5",
+   "source": "Tesla Model S · Contactor - Positive - HV Battery",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-1105DDFE-25D4-4D20-90AB-E11F37360D5A.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L1",
+   "source": "Tesla Model S · Drive Unit - Rear",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-01F8C2BD-5EDF-42F9-B1B2-CD4A7B24470D.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L1-4",
+   "source": "Tesla Model S · Inverter - Rear Drive Unit",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-5ADDE026-1FFC-4B87-8818-01310F1C2A77.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L2",
+   "source": "Tesla Model S · Drive Unit - Front",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-3DB61722-78F7-40D7-9B2E-C523D00C5097.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L2-1",
+   "source": "Tesla Model S · Drive Unit - Front",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-3DB61722-78F7-40D7-9B2E-C523D00C5097.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-0",
+   "source": "Tesla Model S · Subframe Assembly - Front",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-9CB093CC-34DD-4B72-AE1A-5CD266FD00B1.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-1",
+   "source": "Tesla Model S · Knuckle - Suspension - Front - LH",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-D53E713C-B514-4D3F-8578-3F148D55F4AE.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-2",
+   "source": "Tesla Model S · Knuckle - Suspension - Rear - LH",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-8DD2650D-89FF-4004-A002-D64622009587.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-3",
+   "source": "Tesla Model S · Steering Rack",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-40740C47-4CCA-412E-9E4E-25555BB6AE5B.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-4",
+   "source": "Tesla Model S · Halfshaft - Front Drive Unit - LH",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-EBE3B26E-1585-421B-867F-A30E9D03A896.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-5",
+   "source": "Tesla Model S · Seasonal Wheel and Tire Set (Swap)",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-6364B3CF-A497-4E47-A0C4-51312F2264BA.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L4-0",
+   "source": "Tesla Model S · 12mm Radiator",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-054CCD66-5863-47D1-B72B-7B0895B02C9B.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L4-1",
+   "source": "Tesla Model S · A/C Compressor",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-901D04F9-D1A6-433E-8480-5F915259BCEE.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L4-2",
+   "source": "Tesla Model S · Supermanifold",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-A53DD24E-24AA-4200-AB3E-36EA7450A5DD.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L4-3",
+   "source": "Tesla Model S · 3 Way Coolant Valve - Radiator Bypass",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-143C378E-2459-46ED-B2EE-B8B1C44DC074.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L4-4",
+   "source": "Tesla Model S · Hose - Supermanifold To 3 Way Valve And Radiator",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-2B49FB42-925C-4AB5-BE31-0F03E70A166F.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L5-3",
+   "source": "Tesla Model S · Bumper Beam - Front",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-8A9D73B5-5B6F-4E29-966A-C8F08B5364DF.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L6-2",
+   "source": "Tesla Model S · Car Computer",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-EC3B30B7-8F80-4B96-BA76-769E7BABE153.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L6-3",
+   "source": "Tesla Model S · Battery - LV",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-7CCA7945-F936-47B0-9878-FA85FCA1A10B.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L6-4",
+   "source": "Tesla Model S · Camera - B-Pillar - LH (HW4)",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-06BDAD02-2646-420C-B8AF-6C4EA3399527.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L6-5",
+   "source": "Tesla Model S · Charge Port (NACS)",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-9B84A64A-4567-4FBA-AF73-6D398DF4FDEA.html",
+   "reason": "지역별 정비 예시입니다. 해당 차량의 충전 규격은 차대번호와 판매 국가에 따라 별도 확인해야 합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L7-0",
+   "source": "Tesla Model S · Seat Assembly - 1st Row - LH",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-7B8A8033-A93A-407B-B5A1-EB7BC7FAEBA6.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L7-2",
+   "source": "Tesla Model S · Touchscreen (HW4)",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-63E78154-A2F6-43E4-9D9D-6B3B1651B280.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L7-4",
+   "source": "Tesla Model S · HVAC Assembly",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-5A45A3BC-1173-4290-9C8D-02AA92CB59DD.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L8-0",
+   "source": "Tesla Model S · Door Assembly - Front - LH",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-C4CFCC6A-D072-4A13-B4A7-0522441DB399.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L8-1",
+   "source": "Tesla Model S · Hood Assembly",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-69834C22-EFC6-4466-89A3-4B176D74609A.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L8-2",
+   "source": "Tesla Model S · Windshield",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-AED16E0F-33B4-4FA4-A90E-16F8BB2D494D.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L8-4",
+   "source": "Tesla Model S · Liftgate",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-71B79CC5-A1AF-463E-82F8-EE2D42222B6A.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L8-5",
+   "source": "Tesla Model S · Headlight - LH",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-1AB5E45E-C16F-4AC6-85CC-E86EF5CA846D.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L7-1",
+   "source": "Tesla Model S · Seat Back - 2nd Row - LH",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-C06635C8-3B18-44AE-8CBF-AF210CB8CCCE.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L7-3",
+   "source": "Tesla Model S · Steering Yoke/Wheel",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-68A42E0A-D1AE-4456-83D0-AF348F630C3C.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/L8-3",
+   "source": "Tesla Model S · Fascia Assembly - Front (HW4)",
+   "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-3590C6C2-4437-4A5F-94C7-14D29B5E5E5E.html",
+   "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-tesla-model-s/root",
+   "source": "테슬라 모델 S 사용자 매뉴얼 · 전기 차량 구성품",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-8FA15856-1720-440F-838B-ACFBA8D7D608.html",
+   "reason": "해당 차종에 대한 테슬라 공식 자료입니다. 사양은 판매 지역과 연식에 따라 달라집니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "automotive-tesla-model-y/root",
+   "source": "테슬라: 모델 Y 2025년형 구조 안내서 (겉모습, 배터리와 구동 장치의 자리)",
+   "url": "https://digitalassets.tesla.com/tesla-contents/image/upload/2025-Model-Y-Emergency-Response-Guide.pdf",
+   "reason": "해당 차종에 대한 테슬라 공식 자료입니다. 사양은 판매 지역과 연식에 따라 달라집니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/root",
+   "source": "SpaceX · 공모 투자설명서 203~204쪽",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/L0",
+   "source": "SpaceX · 공모 투자설명서 203~204쪽",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/L0-0",
+   "source": "SpaceX · 공모 투자설명서 203~204쪽",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/L0-1",
+   "source": "SpaceX · 공모 투자설명서 203~204쪽",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/L4",
+   "source": "SpaceX · 공모 투자설명서 203~204쪽",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/L4-0",
+   "source": "SpaceX · 공모 투자설명서 203~204쪽",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/L4-1",
+   "source": "SpaceX · 공모 투자설명서 203~204쪽",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/root",
+   "source": "Spaceflight Now · Flight 16",
+   "url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
+   "reason": "부스터 23호와 우주선 43호의 비행 기록입니다. 개별 부품의 납품 증거는 아닙니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/L0",
+   "source": "Spaceflight Now · Flight 16",
+   "url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
+   "reason": "부스터 23호와 우주선 43호의 비행 기록입니다. 개별 부품의 납품 증거는 아닙니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/L4",
+   "source": "Spaceflight Now · Flight 16",
+   "url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
+   "reason": "부스터 23호와 우주선 43호의 비행 기록입니다. 개별 부품의 납품 증거는 아닙니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/L8-0",
+   "source": "Spaceflight Now · Flight 16",
+   "url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
+   "reason": "부스터 23호와 우주선 43호의 비행 기록입니다. 개별 부품의 납품 증거는 아닙니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "space-starship/L6-2",
+   "source": "Spaceflight Now · Flight 16",
+   "url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
+   "reason": "부스터 23호와 우주선 43호의 비행 기록입니다. 개별 부품의 납품 증거는 아닙니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "ai-dgx-spark/root",
+   "source": "엔비디아: DGX 스파크 하드웨어 (뒷면 도면, 크기, 전력)",
+   "url": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+   "reason": "엔비디아의 DGX Spark 공식 사양입니다.",
+   "scope": "official"
+  },
+  {
+   "path": "ai-dgx-spark/L1-2",
+   "source": "체인저랩: DGX 스파크 4TB (2026-04-30)",
+   "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
+   "reason": "DGX Spark 4TB 분해 시료에서 확인했습니다. 생산 시기에 따라 다를 수 있습니다.",
+   "scope": "teardown"
+  },
+  {
+   "path": "ai-dgx-spark/L2-1",
+   "source": "체인저랩: DGX 스파크 4TB (2026-04-30)",
+   "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
+   "reason": "DGX Spark 4TB 분해 시료에서 확인했습니다. 생산 시기에 따라 다를 수 있습니다.",
+   "scope": "teardown"
+  },
+  {
+   "path": "ai-dgx-spark/L2-2",
+   "source": "체인저랩: DGX 스파크 4TB (2026-04-30)",
+   "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
+   "reason": "DGX Spark 4TB 분해 시료에서 확인했습니다. 생산 시기에 따라 다를 수 있습니다.",
+   "scope": "teardown"
+  },
+  {
+   "path": "ai-dgx-spark/L2-4",
+   "source": "체인저랩: DGX 스파크 4TB (2026-04-30)",
+   "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
+   "reason": "DGX Spark 4TB 분해 시료에서 확인했습니다. 생산 시기에 따라 다를 수 있습니다.",
+   "scope": "teardown"
+  },
+  {
+   "path": "ai-dgx-spark/L5",
+   "source": "엔비디아: DGX 스파크 하드웨어 (뒷면 도면, 크기, 전력)",
+   "url": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+   "reason": "엔비디아의 DGX Spark 공식 사양입니다.",
+   "scope": "official"
+  },
+  {
+   "path": "ai-dgx-spark/L5-4",
+   "source": "체인저랩: DGX 스파크 4TB (2026-04-30)",
+   "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
+   "reason": "DGX Spark 4TB 분해 시료에서 확인했습니다. 생산 시기에 따라 다를 수 있습니다.",
+   "scope": "teardown"
+  },
+  {
+   "path": "ai-dgx-spark/L5-5",
+   "source": "엔비디아: DGX 스파크 하드웨어 (뒷면 도면, 크기, 전력)",
+   "url": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+   "reason": "엔비디아의 DGX Spark 공식 사양입니다.",
+   "scope": "official"
+  },
+  {
+   "path": "ai-dgx-spark/L7-1",
+   "source": "체인저랩: DGX 스파크 4TB (2026-04-30)",
+   "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
+   "reason": "DGX Spark 4TB 분해 시료에서 확인했습니다. 생산 시기에 따라 다를 수 있습니다.",
+   "scope": "teardown"
+  },
+  {
+   "path": "automotive-tesla-model-s/L0",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "수냉식 리튬 이온 고전압 배터리 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-s/L1",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "후륜 영구자석 동기 모터 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-s/L1-2",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "후륜 영구자석 동기 모터의 회전자 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-s/L1-3",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "단속 고정 기어 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-s/L2",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "전륜 영구자석 동기 모터 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "전륜 더블 위시본 · 후륜 멀티링크 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-1",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "전륜 더블 위시본 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-2",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "후륜 멀티링크 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-3",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "랙 앤 피니언 방식의 전동식 조향 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-s/L3-4",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "4륜 ABS 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-s/L6-3",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "15.5 V · 6.9 Ah 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-y/L0",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "수냉식 리튬 이온 고전압 배터리 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-y/L1",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "후륜 영구자석 동기 모터 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-y/L1-2",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "후륜 영구자석 동기 모터의 회전자 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-y/L1-3",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "단속 고정 기어 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-y/L2",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "전륜 유도 모터 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "전륜 더블 위시본 · 후륜 멀티링크 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-1",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "전륜 더블 위시본 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-2",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "후륜 멀티링크 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-3",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "랙 앤 피니언 방식의 전동식 조향 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-y/L3-4",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "4륜 ABS 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-tesla-model-y/L6-3",
+   "source": "Tesla · 한국어 제원표",
+   "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+   "reason": "5인승 · 15.5 V · 6.9 Ah 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  }
+ ]
+}

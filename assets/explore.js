@@ -81,7 +81,7 @@ const places={
  spark:['DGX 스파크','lab','큰 AI 모델을 데이터센터가 아닌 책상 위에서 돌리는 컴퓨터입니다. CPU와 GPU가 메모리 128GB를 함께 써서, 모델이 배운 숫자(가중치)가 2,000억 개인 것까지 올립니다. 상자를 열면 팬과 방열 핀, 칩과 메모리까지 따라갈 수 있어요.',
   'ai-dgx-spark semiconductor-nvme-ssd ai-substrate ai-pcb ai-drmos ai-inductor ai-mlcc ai-tim'],
  link:['연결 케이블','lab','한 대에 들어가지 않는 모델은 두 대로 나눠 담습니다. 뒤쪽의 빠른 네트워크 단자(QSFP)끼리 짧은 구리 케이블로 잇습니다. 엔비디아가 승인한 선은 40~50cm입니다. 같은 단자에 광모듈을 꽂을 수도 있습니다.','ai-dac ai-optics ai-nic'],
- mac:['맥 스튜디오','lab','애플의 데스크톱 컴퓨터입니다. CPU와 GPU가 메모리를 함께 쓰는 점은 DGX 스파크와 같아요. 두 컴퓨터는 서로 다른 칩과 운영 체제를 사용합니다.',''],
+ mac:['맥 스튜디오','lab','애플의 데스크톱 컴퓨터입니다. CPU와 GPU가 메모리를 함께 쓰는 점은 DGX 스파크와 같아요. 두 컴퓨터는 서로 다른 칩과 운영 체제를 사용합니다.','ai-mac-studio'],
  screen:['모니터','lab','화면이 빛을 만드는 방식은 여러 가지입니다. 뒤에서 비추는 LCD와 스스로 빛나는 OLED를 나란히 살펴보세요.','display-lcd display-mini-led display-oled-tandem display-qd-oled'],
  handset:['스마트폰','phone','책상 위의 또 다른 컴퓨터입니다. 칩 하나가 앱과 그래픽, 카메라 영상을 모두 맡고, 메모리를 함께 쓰는 점은 스파크와 같습니다.','electronics-phone electronics-processor display-oled electronics-camera'],
  hall:['AI 서버실','hall','서버 랙 안에서 GPU가 연산하고, 스위치가 랙 사이로 데이터를 나릅니다. 건물 사이는 광케이블로 잇습니다. 랙을 열면 트레이와 칩까지 따라갈 수 있어요.',
@@ -182,7 +182,7 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
 if (window.useSage) {
  // Only the scene catalogue above is shared. The old view keeps its own event loop.
- import('./sage/desk/app.js?v=info3').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
+ import('./sage/desk/app.js?v=study1').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
    console.error(error)
    document.documentElement.classList.remove('sage-start')
    document.body.textContent='제품 화면을 불러올 수 없습니다. '
@@ -362,7 +362,7 @@ function showDetail(id){
  if(id==='trunk')next=link('전압을 낮추는 변전소',route('network','grid'))
  if(id==='grid'&&active!=='network')next=link('전력망에서 하는 일 보기',route('network','grid'))
  if(id==='spark')next=link('데이터센터에서는 무엇이 다를까?',route('campus','hall'))
- if(id==='mac')next=link('같은 방식의 DGX 스파크 열어 보기','ai-dgx-spark.html')
+ if(id==='mac')next=link('맥 스튜디오 열기','ai-mac-studio.html')
  if(id==='link')next=link('서버실의 랙 사이 연결',route('campus','hall'))
  if(id==='screen')next=link('디스플레이 7종 비교','compare.html#display')
  if(id==='handset')next=link('스마트폰 생산라인',route('phone','phone'))
@@ -387,9 +387,11 @@ function showDetail(id){
  if(globeKey)next+=link('관련 무역 흐름 · 지구본','#globe/'+globeKey)
  if(processStep)next=link('디램 공정 따라가기 · DDR5와 HBM','memory-process.html#'+processStep)+next
  const products=items.split(' ').filter(Boolean).map(k=>objects.get(k))
- const missing={trunk:'송전 철탑',mac:'맥 스튜디오'}[id]
- // 같은 쓰임의 두 컴퓨터를 숫자로 견준다. 근거는 data/pages/spark/refs.json (사양은 엔비디아와 애플, 가격은 보도)
- const versus=['spark','mac'].includes(id)?'<h3>개인용 AI 컴퓨터 비교</h3><table class="versus"><tr><th></th><th>DGX 스파크</th><th>맥 스튜디오<br>M5 Ultra</th></tr>'+[['통합 메모리','128GB','96~512GB'],['메모리 속도 (1초)','273GB','1,200GB'],['기기 간 연결 (1초)','25GB','10GB'],['미국 판매가','6,950달러<br>(SSD 4TB)','5,499달러부터<br>(96GB, SSD 1TB)']].map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table><small>통합 메모리는 CPU와 GPU가 함께 쓰는 메모리입니다. 메모리가 크면 더 큰 모델을 올리고, 빠르면 답이 빨리 나옵니다. 기기 간 연결은 선 하나, 한 방향 기준이며, 스파크는 단자 둘을 합쳐도 25GB입니다. 사양은 엔비디아와 애플의 자료(최대), 가격은 2026년 8월과 10월 보도 기준입니다.</small>':''
+ const missing={trunk:'송전 철탑'}[id]
+ // Compare the same configurations as the two linked drawings.
+ const versus=['spark','mac'].includes(id)?'<h3>개인용 AI 컴퓨터 비교</h3><table class="versus"><tr><th></th><th>DGX 스파크</th><th>맥 스튜디오<br>M4 Max</th></tr>'+
+  [['통합 메모리','128GB','36GB'],['SSD','4TB','512GB'],['CPU 코어','20개','14개']].map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+
+  '</table><small>DGX 스파크 파운더스 에디션과 2025년형 맥 스튜디오 M4 Max 기본 구성 기준입니다. 두 기기 모두 CPU와 GPU가 메모리를 함께 씁니다.</small>':''
  if(ship&&membraneShip)[products[0],products[1]]=[products[1],products[0]]
  const types=ship?`<div class="ship-style" role="group" aria-label="풍경 속 LNG선 형식"><button data-tank="moss" aria-pressed="${!membraneShip}">모스형</button><button data-tank="membrane" aria-pressed="${membraneShip}">멤브레인형</button></div>`:''
  // 맨 위 제품의 회사만 확인한 것이고 나머지는 부품군의 예시임을 앞에서 밝힌다

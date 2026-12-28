@@ -1,10 +1,11 @@
-import {itemCatalog} from './item-catalog.js'
+import {profiles,refs} from './item-evidence.js'
+import {itemCatalog} from './item-catalog.js?v=study1'
 import {term} from './company-names.js'
 
 // Remember choices by drawing AND node. A model in a generic SSD drawing
 // cannot become the installed drive in a computer that links to that drawing.
 const choices=new Map()
-const label=k=>k==='models'?'모델':'제조사'
+
 
 // Use the same search in both menus and the product catalogue. Each word
 // must belong to the same manufacturer/model pair, in either order.
@@ -23,9 +24,10 @@ export function itemFilter(text,makers,findCompanies,companyName){
 
 export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc,signal}){
  const q=s=>desk.querySelector(s)
+ const label=k=>k==='models'&&models[0]?.vessel?'선박':k==='makers'&&models[0]?.vessel?'건조사':k==='models'?'모델':'제조사'
  const rows={models:q('#models'),makers:q('#makers')}
  const pop=q('#popup'),query=q('#query'),opts=q('#options'),hide=q('#hide')
- let models=[],makers=[],state,kind,trigger,move,widths
+ let models=[],makers=[],profile,state,kind,trigger,move,widths
  const model=id=>models.find(m=>m.id===id)
  const current=k=>k==='models'?state.model:state.firm
  const target=id=>model(state.last.get(id))||models.find(m=>m.firm===id)
@@ -149,7 +151,7 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
   pop.hidden=false
   pop.setAttribute('aria-label',label(k)+' 선택')
   opts.setAttribute('aria-label',label(k)+' 목록')
-  query.value='';query.placeholder=models.length?'모델·기업 검색':'기업 검색';query.setAttribute('aria-label',query.placeholder)
+  query.value='';query.placeholder=models[0]?.vessel?'선박·건조사 검색':models.length?'모델·기업 검색':'기업 검색';query.setAttribute('aria-label',query.placeholder)
   layout();list()
   if(keyboard)query.focus({preventScroll:true})
  }
@@ -220,6 +222,7 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
  function show(key){
   close(false)
   const address=slug+'/'+key
+  profile=profiles[address]
   ;({models,makers}=itemCatalog({slug,key,page,companyName}))
   if(!choices.has(address)){
    const first=models[0]
@@ -227,8 +230,23 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
   }
   state=choices.get(address)
   q('.detail .sources').hidden=!makers.length
-  q('#maker-title').textContent=slug==='semiconductor-nvme-ssd'&&key==='root'?'SSD 제조사':models.length?'제조사':'제조사 예시'
+  q('#maker-title').textContent=models[0]?.vessel?'건조사':slug==='semiconductor-nvme-ssd'&&key==='root'?'SSD 제조사':
+   profile?.items.length?profile.items.every(x=>x.basis==='example')?'제조사 예시':
+   slug==='ai-dgx-spark'&&['L5-2','L5-3'].includes(key)?'위탁 생산':'제조사':models.length?'제조사':'제조사 예시'
   draw()
  }
- return {show,close}
+ function sources(){
+  if(!profile)return ''
+  const selected=profile.items.filter(x=>x.id?x.id===state.model:x.firm===state.firm)
+  const seen=new Set()
+  return [...selected,...profile.documents].filter(x=>{
+   if(seen.has(x.ref))return false
+   seen.add(x.ref)
+   return true
+  }).map(x=>{
+   const scope=x.basis==='example'?'비교 사례':x.basis==='teardown'?'분해 시료':x.scope==='service'?'정비 자료':'근거'
+   return '<p class="kit-caption item-reference">'+scope+' · <a href="'+esc(refs[x.ref])+'" target="_blank" rel="noopener noreferrer">'+esc(x.source)+'</a><br>'+esc(x.reason)+'</p>'
+  }).join('')
+ }
+ return {show,close,sources}
 }

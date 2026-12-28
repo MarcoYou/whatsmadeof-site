@@ -76,3 +76,4 @@ ai-underfill	material	-	칩 아래 미세 접점 사이를 메우고 굳혀 접�
 ai-etch	equipment	module	웨이퍼의 막을 깎는 공정 장비로 식각기 안에서는 진공과 플라스마를 유지하는 챔버 모듈입니다.
 ai-cmp	equipment	-	회전 패드와 연마액으로 웨이퍼 표면의 높이 차를 줄이는 생산 장비입니다.
 ai-resist	material	-	웨이퍼에 바른 뒤 빛에 따라 용해도가 달라져 회로 무늬가 남는 감광재입니다.
+ai-mac-studio	finished	-	통합 메모리와 자체 저장 장치를 갖추고 독립적으로 동작하는 데스크톱 컴퓨터입니다.

@@ -3,7 +3,7 @@
 const sequence=['assembled','partial','exploded']
 export const layerName={assembled:'외관',partial:'반분해',exploded:'분해'}
 export const nextLayer=mode=>sequence[(sequence.indexOf(mode)+1)%sequence.length]
-export const gapFor=mode=>mode==='exploded'?1:mode==='partial'?.5:0
+export const gapFor=mode=>mode==='exploded'?1:0
 
 // All three plates use the same silhouette. Each left half ends at x=12.
 // The contrasting keyline remains visible against the night surface.

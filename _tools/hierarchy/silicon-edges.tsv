@@ -167,3 +167,5 @@ ai-cpu	L0-1	ai-substrate	L4	example	CPU 다이 사이를 잇는 배선의 원리
 ai-cpu	L2-0	ai-tim	root	example	다이와 금속 덮개 사이에서 열을 전달하는 재료 중 고분자 복합재의 예입니다.
 ai-etch	L0-2	ai-wafer	root	detail	식각 챔버의 정전 척 위에 고정해 가공하는 실리콘 원판입니다.
 ai-cmp	L1-0	ai-wafer	root	detail	연마 패드에 회로 면을 맞대고 표면을 고르게 만드는 실리콘 원판입니다.
+ai-mac-studio	L6-1	ai-nand	root	example	SSD 모듈에서 데이터를 저장하는 낸드 플래시의 일반적인 내부 구조입니다.
+ai-mac-studio	L6-2	ai-pcb	root	example	메인 기판의 층 구성을 서버용 다층 기판 예시로 살펴봅니다.

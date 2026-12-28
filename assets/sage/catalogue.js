@@ -9,7 +9,8 @@ const sageCatalogue=(()=>{
   ])
   const revised=new Set(['automotive-tesla-model-y','automotive-tesla-model-s','lng-invar','lng-sus304l','ai-dgx-spark','ai-bonder','ai-switchgear','ai-ccl','ai-cdu','ai-bbu','ai-enterprise-ssd','ai-server','ai-storage','ai-switch','ai-psu','renewable-inverter','automotive-pack','port-container'])
   const vessels=new Set(['lng-carrier','lng-membrane','port-ship'])
-  const artVersion=slug=>vessels.has(slug)?'ships1':revised.has(slug)?'layers3':memoryArt.has(slug)?'chips1':'native1'
+  const updated=new Set(['space-starlink','ai-mac-studio'])
+  const artVersion=slug=>updated.has(slug)||vessels.has(slug)?'study1':revised.has(slug)?'layers3':memoryArt.has(slug)?'chips1':'native1'
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
   const group=id=>id.split('-')[0]
   const includes=(id,key)=>key===id||group(key)===id
@@ -22,6 +23,7 @@ const sageCatalogue=(()=>{
   const headlines={
     'automotive-tesla-model-s':['Tesla','S','테슬라 모델 S'],
     'automotive-tesla-model-y':['Tesla','Y','테슬라 모델 Y'],
+    'ai-mac-studio':['Mac Studio','애플','Apple','M4 Max','Mac16,9'],
     'ai-dgx-spark':['DGX','Spark','엔비디아 GB10'],
     'semiconductor-hbm4':['HBM4','12단','고대역폭 메모리'],
     'semiconductor-hbm':['HBM3E','8단','고대역폭 메모리 · 전체 패키지'],
@@ -230,6 +232,6 @@ const sageCatalogue=(()=>{
     }
     return {select,zoom,reset,separate}
   }
-  const solid=(slug,signal)=>loadJson(base+'solids/'+slug+'.json?v='+(revised.has(slug)?'layers3':'orbit1'),signal)
+  const solid=(slug,signal)=>loadJson(base+'solids/'+slug+'.json?v='+(updated.has(slug)?'study1':revised.has(slug)?'layers3':'orbit1'),signal)
   return {load,key,page,artVersion,solid}
 })()

@@ -22,7 +22,7 @@ function vessel(slug){
  const art=JSON.parse(gunzipSync(Buffer.from(JSON.parse(readFileSync(file)).gzip,'base64')))
  const first=art.shapes.findIndex(s=>s.startsWith('<g data-vessel='))
  if(first>=0)art.shapes.length=first
- const shapes=[],ink=[],X=[],Y=[]
+ let shapes=[],ink=[],X=[],Y=[]
  const project=([x,y,z])=>{
   const u=round((x-y)*Math.sqrt(.75)),v=round(.5*(x+y)-z)
   X.push(u);Y.push(v)
@@ -145,10 +145,12 @@ function vessel(slug){
 
  // The cargo envelope distinguishes spherical tanks from the long,
  // chamfered trunk deck of a membrane carrier.
+ const cargoStations=[-74,-23,28,79]
+ const bayStation=i=>-88+i*25.8
+ const colors=['#466e78','#c65e39','#388785','#d79c43','#b14335','#426687','#a4acac','#24566a']
  if(container){
-  const colors=['#466e78','#c65e39','#388785','#d79c43','#b14335','#426687','#a4acac','#24566a']
   for(let i=0;i<8;i++){
-   const y=-88+i*25.8
+   const y=bayStation(i)
    box('#445463',0,y,13.5,43,25.2,1.5)
    for(let j=0;j<7;j++){
     const x=-17.7+5.9*j
@@ -162,7 +164,7 @@ function vessel(slug){
    }
   }
  }else if(moss){
-  for(const y of [-74,-23,28,79]){
+  for(const y of cargoStations){
    tube('#758e99',0,y,13.5,21.9,3.8)
    // Curved aluminium insulation covers, meridians and servicing platforms.
    const rings=Array.from({length:13},(_,j)=>{
@@ -191,7 +193,7 @@ function vessel(slug){
   }
   for(const x of [-.72,.72])wire(steel,.43,[x,-105,14],[x,-100,37.6],[x,100,37.6],[x,104,14])
  }else{
-  for(const y of [-74,-23,28,79]){
+  for(const y of cargoStations){
    const ridges=[[22,13.5],[21.7,16.7],[16,22.7],[15.8,23]]
    for(let j=1;j<ridges.length;j++){
     const [w,z]=ridges[j-1],[v,h]=ridges[j]
@@ -260,8 +262,140 @@ function vessel(slug){
  art.solidShell=true
  art.sectionName='화물창'
  assert(shapes.every(([,c,...v])=>/^#[0-9a-f]{6}$/i.test(c)&&v.every(Number.isFinite)))
+ // The detail frames describe one isolated section in a different scale.
+ // Keep those drawings for focus and explosion. For a transparent hull,
+ // project each hold at its own station using the exterior's origin.
+ art.partial=[]
+ art.partialMesh=[]
+ function interior(id,paint){
+  shapes=[];ink=[];X=[];Y=[]
+  paint()
+  assert(shapes.length&&ink.length&&art.frames[0].some(([k])=>k===id),id)
+  assert(shapes.every(([,c,...v])=>/^#[0-9a-f]{6}$/i.test(c)&&v.every(Number.isFinite)))
+  const index=art.shapes.push(`<g transform="scale(${scale})" stroke-linejoin="round">${ink.join('')}</g>`)-1
+  art.partial.push([id,index,dx,dy,min(X)*scale-1,min(Y)*scale-1,span(X)*scale+2,span(Y)*scale+2])
+  art.partialMesh.push([id,[0,0,0],...shapes])
+ }
+ // Inboard longitudinal stringers and frames sit below the weather deck.
+ // Each bay is painted aft to forward, preserving registration and picking.
+ function hold(y,length){
+  interior('L0-0',()=>{
+   box('#627886',0,y,-10.35,38,length,1.55)
+   for(const x of [-12,-6,0,6,12])box('#859ba6',x,y,-8.8,.36,length,.24)
+  })
+  interior('L0-1',()=>{
+   twice(side=>{
+    const x=side*21.15
+    box(steel,x,y,-7.7,.6,length,.8)
+    box(grey,x,y,12.2,.7,length,1.15)
+    for(const d of [-.48,-.24,0,.24,.48])box(steel,x,y+d*length,-7.6,.47,.6,20.7)
+   })
+  })
+ }
+ if(container){
+  for(let j=0;j<8;j++){
+   const y=bayStation(j)
+   hold(y,25.2)
+   // Below-deck bays follow the hatch grid. Adjacent cargo units share
+   // the same block dimensions as the stacks on the weather deck.
+   interior('L1-1',()=>{
+    for(let k=0;k<7;k++){
+     const x=(k-3)*5.9
+     for(let level=0;level<4;level++){
+      const z=-8.5+5.45*level
+      const c=colors[(j*3+k*5+level*7)%colors.length]
+      box(c,x,y,z,5.53,23.7,5.29)
+      if(k===6)for(let d=-10.8;d<=11;d+=1.2)
+       wire(tone(c,.7),.095,[x+2.8,y+d,z+.23],[x+2.8,y+d,z+5.08])
+     }
+    }
+   })
+   interior('L0-2',()=>{
+    twice(d=>{
+     for(let k=0;k<=7;k++)box('#b9c6c7',(k-3.5)*5.9,y+d*12,-8.55,.27,.27,21.95)
+    })
+   })
+   interior('L1-0',()=>{
+    box('#647c88',0,y,13.2,42,24.8,.28)
+    for(let k=-3;k<=3;k++)box('#8ba0a7',5.9*k,y,13.15,.3,24.94,.33)
+   })
+  }
+ }else if(moss){
+  for(const y of cargoStations){
+   hold(y,48)
+   const center=13.5,r=19.65
+   interior('L1-0',()=>{
+    tube('#4b6b7b',0,y,-8.55,20.3,1.1)
+    for(let j=0;j<24;j++){
+     const a=j*Math.PI/12
+     box('#8da4a9',19.95*Math.cos(a),y+19.95*Math.sin(a),-7.48,.56,.56,center+7.48)
+    }
+    tube('#497583',0,y,center-.5,20.4,.75)
+   })
+   interior('L1-1',()=>{
+    shapes.push(['s','#76a3ad',0,y,center,r])
+    // Orthographic projection of a sphere in this basis is a circle.
+    const [cx,cy]=project([0,y,center]).split(',').map(Number)
+    const radius=round(r*Math.sqrt(1.5)),id='tank-'+(y+100)
+    X.push(cx-radius,cx+radius);Y.push(cy-radius,cy+radius)
+    ink.push(`<defs><radialGradient id="${id}" cx=".38" cy=".28" r=".72"><stop stop-color="#d2e2dd"/><stop offset=".58" stop-color="#76a3ad"/><stop offset="1" stop-color="#315265"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${radius}" fill="url(#${id})" stroke="${dark}" stroke-width=".24"/>`)
+    // Keep only the facing arc of each weld in the fixed projection.
+    for(const lat of [-.61,0,.61]){
+     const span=Math.acos(-Math.tan(lat)/Math.SQRT2)
+     const ring=circle(0,y,center+r*Math.sin(lat),r*Math.cos(lat),r*Math.cos(lat),40)
+     const c=lat?'#557a84':'#425e68',w=lat ? .11 : .3
+     shapes.push(['l',c,w,...[...ring,ring[0]].flat().map(round)])
+     const arc=Array.from({length:33},(_,j)=>{
+      const a=Math.PI/4+span*(j/16-1)
+      return project([r*Math.cos(lat)*Math.cos(a),y+r*Math.cos(lat)*Math.sin(a),center+r*Math.sin(lat)])
+     })
+     ink.push(`<polyline points="${arc.join(' ')}" fill="none" stroke="${c}" stroke-width="${w*2}"/>`)
+    }
+   })
+   interior('L1-2',()=>{
+    tube('#8eabb1',0,y,32.83,3.24,1.93)
+    tube('#355466',0,y,34.76,2.7,.72)
+    for(const x of [-1.22,1.22])tube(steel,x,y,35.48,.55,1.1)
+   })
+  }
+ }else{
+  // The membrane follows the chamfered hold. The support and insulation
+  // courses sit against the inner bottom, with no gaps between layers.
+  for(const y of cargoStations){
+   const courses=[['L0-0','#536977',.84],['L0-1','#606265',.09],['L0-2','#cfa567',.05],
+    ['L1-0','#dfba73',.17],['L1-1','#8596a1',.02],['L1-2','#efcc8e',.1],['L2-0','#d1b784',.05]]
+   let floor=-9.8
+   for(const [id,c,h] of courses){
+    interior(id,()=>box(c,0,y,floor,30.2,47.3,h))
+    floor+=h
+   }
+   interior('L2-1',()=>{
+    const cross=[[-15,floor],[15,floor],[20.8,-3.5],[20.8,15.7],[15.2,21.6],[-15.2,21.6],[-20.8,15.7],[-20.8,-3.5]]
+    const rib=t=>cross.map(([x,z])=>[x,y+t,z])
+    const aft=rib(-23.55),fore=rib(23.55)
+    const color=['#425c69','#4e7380','#6e929c','#9bb8bc','#bed2d3','#8ea7b5','#617f8c','#506677']
+    for(let j=0;j<cross.length;j++){
+     const k=(j+1)%cross.length,quad=[aft[j],aft[k],fore[k],fore[j]]
+     shapes.push(['p',color[j],...quad.flat().map(round)])
+     const [x,z]=cross[j],[nx,nz]=cross[k]
+     if(nz-z>nx-x)draw(color[j],quad)
+    }
+    shapes.push(['p','#688993',...aft.flat().map(round)])
+    polygon('#789ca4',fore)
+    for(let d=-22.5;d<23;d+=3){
+     const row=rib(d)
+     shapes.push(['l','#496f7f',.11,...[...row,row[0]].flat().map(round)])
+     ink.push(`<polyline points="${row.slice(2,6).map(project).join(' ')}" fill="none" stroke="#557785" stroke-width=".23"/>`)
+    }
+    for(let z=-2;z<16;z+=3)wire('#9ab6ba',.12,[20.82,y-23.55,z],[20.82,y+23.55,z],[-20.82,y+23.55,z])
+    for(let x=-12;x<=12;x+=4)wire('#89a7a9',.11,[x,y-23.55,21.63],[x,y+23.55,21.63],[x,y+23.55,floor])
+   })
+  }
+ }
+ const envelope=bounds(art.exterior,0)
+ assert.deepEqual(bounds([...art.partial,...art.exterior],0),envelope,slug+' interior exceeds exterior framing')
  const doc=JSON.stringify({gzip:gzipSync(JSON.stringify(art),{level:9}).toString('base64')})
  writeFileSync(file,doc)
- console.log(slug,shapes.length,'primitives',doc.length,'bytes')
+ console.log(slug,art.outerMesh[0].length-2,'exterior primitives',art.partialMesh.reduce((n,row)=>n+row.length-2,0),'interior primitives',doc.length,'bytes')
 }
 for(const s of ['lng-carrier','lng-membrane','port-ship'])vessel(s)

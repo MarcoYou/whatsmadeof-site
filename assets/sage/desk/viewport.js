@@ -60,8 +60,15 @@ export function viewport(host,{paint,tap,interrupt,orbit,precise=false,limits=[.
     if(e.button!==0||pointers.size>=2)return
     // Browsers can retarget touches on narrow foil edges to adjacent shapes.
     const under=precise&&e.pointerType==='touch'?host.ownerDocument.elementFromPoint(e.clientX,e.clientY):null
-    const fragment=(under&&host.contains(under)?under:e.target).closest('[data-piece]')
-    const piece=in3D()?'orbit':fragment?.dataset.piece
+    let fragment=(under&&host.contains(under)?under:e.target).closest('[data-piece],[data-cover-piece]')
+    if(fragment?.closest('[data-skin]')){
+      // Prefer the visible mechanism under a transparent panel. Retain the
+      // panel itself as a target at the edges of the product.
+      const inside=host.ownerDocument.elementsFromPoint(e.clientX,e.clientY)
+        .find(el=>host.contains(el)&&el.closest('[data-piece]')&&!el.closest('[data-skin]'))
+      fragment=inside?.closest('[data-piece]')||fragment
+    }
+    const piece=in3D()?'orbit':fragment?.dataset.piece||fragment?.dataset.coverPiece
     const moving=interrupt()
     press=!moving&&!pointers.size&&piece&&(piece!=='ref'||host.dataset.view==='assembled')?{clientX:e.clientX,clientY:e.clientY,piece,shape:Number(fragment?.dataset.shape)}:null
     pointers.set(e.pointerId,e)

@@ -1,0 +1,6 @@
+{
+ "General Dynamics":{"country":"US","countryBasis":"address","countrySource":"https://data.sec.gov/submissions/CIK0000040533.json","listings":[{"symbol":"GD","mic":"XNYS","market":"NYSE","marketCountry":"US","type":"common","source":"https://data.sec.gov/submissions/CIK0000040533.json","issuer":"General Dynamics Corporation"}]},
+ "Carpenter Technology":{"country":"US","countryBasis":"hq","countrySource":"https://www.carpentertechnology.com/contact","listings":[{"symbol":"CRS","mic":"XNYS","market":"NYSE","marketCountry":"US","type":"common","source":"https://data.sec.gov/submissions/CIK0000017843.json","issuer":"Carpenter Technology Corporation"}]},
+ "Kawasaki Heavy Industries":{"country":"JP","countryBasis":"hq","countrySource":"https://global.kawasaki.com/en/corp/profile/outline.html","listings":[]},
+ "Michelin":{"country":"FR","countryBasis":"registered","countrySource":"https://www.michelin.com/en/legal-notice","listings":[]}
+}

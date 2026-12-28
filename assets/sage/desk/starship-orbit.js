@@ -1,5 +1,5 @@
 // The Starship sheet is an orthographic composition of two separate
-// stages, a half-height reference stack and enlarged Raptor examples.
+// stages, a standalone exterior and enlarged Raptor examples.
 import samples from './rocket-mesh.js?v=atlas1'
 
 const unit=Math.sqrt(1.5)
@@ -11,7 +11,7 @@ const linear=(a,b,t)=>a+(b-a)*t
 // over the steel and remain subdued on the heat shield.
 function finish(T){
  return new T.ShaderMaterial({
-  side:T.DoubleSide,vertexColors:true,
+  side:T.DoubleSide,vertexColors:true,uniforms:{alpha:{value:1}},
   vertexShader:`
    varying vec3 n, ink;
    void main() {
@@ -21,6 +21,7 @@ function finish(T){
    }`,
   fragmentShader:`
    varying vec3 n,ink;
+   uniform float alpha;
    float lobe(float x,float w) { return exp(-x*x/(w*w)); }
    void main(){
     vec3 N = normalize(n);
@@ -35,7 +36,7 @@ function finish(T){
     vec3 diffuse=ink*(warm?vec3(1.):vec3(.95,1.012,1.01))*max(.18,key);
     vec3 reflection=spec*(warm?.37:dark?.47:.99)*vec3(.875,.867,.827);
     vec3 rim=vec3(pow(max(0.,1.-d),3.)*(dark?.078:.216))+(1.-z)*vec3(.008,.012,.014);
-    gl_FragColor=vec4(min(vec3(.989),diffuse+reflection+rim),1.);
+    gl_FragColor=vec4(min(vec3(.989),diffuse+reflection+rim),alpha);
    }`
  })
 }
@@ -96,15 +97,14 @@ export async function starshipOrbit(T,rows,host,read){
   const r=new T.Vector3(...right),u=new T.Vector3(...up)
   basis.makeBasis(r,u,direction).multiply(homeToView)
   let size=Math.max(w/W,h/H)
-  let fit=size/unit,top
-  // Keep the two inspection subjects and the scale reference side by
-  // side, as on the sheet. Each rotates around its own longitudinal axis.
+  let fit=size/unit
+  // Each stage rotates around its own axis. Only the exterior uses the stack.
   for(const [i,mesh] of parts.entries()){
    const {key,delta,center,half}=mesh.userData
    const sample=i>=count
    const engine=key==='L0-1'||key==='L4-1'
    const swap=engine||key==='L4-0'
-   mesh.visible=(!stacked||key==='ref')&&(!selected||key===selected||key.split('-')[0]===selected)&&
+   mesh.visible=(stacked===(key==='ref'))&&(!selected||key===selected||key.split('-')[0]===selected)&&
     (!swap||sample===(gap>.015))
    if(!mesh.visible)continue
    const loc=mesh.position.copy(delta).multiplyScalar(gap)
@@ -129,32 +129,12 @@ export async function starshipOrbit(T,rows,host,read){
    // At steep angles a narrow, isolated part can outgrow its original
    // silhouette. Allow room for its newly visible depth, retaining zoom.
    point.copy(center).multiplyScalar(scale).add(loc)
-   if(key==='ref'){
-    // A box overestimates the tip of the nose by the width of the fins.
-    // Project the actual reference outline to keep the label registered.
-    const vertices=mesh.geometry.attributes.position.array
-    let peak=-Infinity
-    for(let j=0;j<vertices.length;j+=3){
-     peak=Math.max(peak,u.x*vertices[j]+u.y*vertices[j+1]+u.z*vertices[j+2])
-    }
-    top=loc.dot(u)+peak
-   }
    const extent=(v,c)=>Math.abs(point.dot(v)-c)+scale*(
     Math.abs(v.x*half.x)+Math.abs(v.y*half.y)+Math.abs(v.z*half.z))
    fit=Math.max(fit,2.04*extent(r,targetX)/W,2.04*extent(u,targetY)/H)
   }
   const tilt=Math.min(1,Math.hypot(Math.sin((yaw+45)*Math.PI/360),Math.sin((pitch-35.26439)*Math.PI/360))*5)
   size=linear(size/unit,fit,tilt*tilt*(3-2*tilt))/zoom
-  // Keep the scale note just above the reference even in a pole view.
-  // All three lines share the same offset in the SVG's coordinate space.
-  const last=host.querySelector('svg text:last-child')
-  if(last&&top!==undefined){
-   const scale=Math.min(W/view[2],H/view[3])*size
-   const sx=view[0]+view[2]/2-(targetX+panX/unit)/scale
-   const sy=view[1]+view[3]/2-(top-targetY+panY/unit)/scale
-   host.style.setProperty('--stack-x',sx-Number(last.getAttribute('x'))+'px')
-   host.style.setProperty('--stack-y',sy-Number(last.getAttribute('y'))-9+'px')
-  }
   const target=r.clone().multiplyScalar(targetX+panX/unit).addScaledVector(u,targetY-panY/unit)
   camera.left=-size*W/2;camera.right=-camera.left
   camera.bottom=-size*H/2;camera.top=-camera.bottom

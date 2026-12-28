@@ -1,7 +1,8 @@
-import {orbit} from './orbit.js?v=orbit1'
-import {gapFor,stackBand} from './layer-control.js?v=layers3'
-import {assemblyPlan,ease,mix,pose} from './assembly.js?v=sedan1'
-import {viewport} from './viewport.js?v=orbit1'
+import {shellKeys} from './skin.js?v=study1'
+import {orbit} from './orbit.js?v=study1'
+import {gapFor,stackBand} from './layer-control.js?v=study1'
+import {assemblyPlan,ease,mix,pose} from './assembly.js?v=study1'
+import {viewport} from './viewport.js?v=study1'
 import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
   return shapes.map(s=>s.replace(/<polygon(?![^>]*\b(?:fill|stroke)=)/g,'<polygon fill="none" stroke="#23262b" stroke-width=".7" stroke-opacity=".62" stroke-linejoin="round"'))
@@ -22,9 +23,13 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
     host.append(svg)
     const primary=k=>k.split('-')[0]
     const part=(rows,k)=>k&&data.solo?.[k]&&rows===frames[0]?[data.solo[k]]:k?rows.filter(([id])=>id===k||primary(id)===k):rows
-    const geometry=outlines(shapes)
+    // enclosures.mjs marks source groups for regeneration. Keep that
+    // authoring marker out of runtime opacity and hit testing.
+    const geometry=outlines(shapes).map(s=>s.replaceAll('<g data-skin="">','<g>'))
     const pouch=slug==='battery-ncm-pouch'||slug==='battery-lfp-pouch'
-    const arrange=(rows,view)=>rows.map(([k,i,x,y])=>{
+    const ghostKeys=shellKeys(slug,data)
+    const skinStart='<g data-skin="" opacity=".5">'
+    const arrange=(rows,view,ghost=false)=>rows.map(([k,i,x,y],j)=>{
       // Electrolyte is absorbed into the electrode. Let taps pass through the
       // transparent pattern in the full view. Isolated dots need their substrate.
       const wet=pouch&&k==='L4-0'
@@ -32,7 +37,12 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
       const alone=wet&&view&&rows.length===1
       const backing=alone?`<g opacity=".48">${geometry[frames[0].find(([key])=>key==='L3-2')[1]]}</g>`:''
       const pores=alone?geometry[data.isolated?.[k]?.[view]]||'':''
-      return `<g data-piece="${k}" data-shape="${i}" transform="translate(${x} ${y})"${ignore}>${backing}${geometry[i]}${pores}</g>`
+      // Group adjacent facets once, so overlapping triangles don't build
+      // up opacity. Preserve the original depth order of every other part.
+      const skin=ghost&&ghostKeys.has(k)
+      const start=skin&&!ghostKeys.has(rows[j-1]?.[0])?skinStart:''
+      const end=skin&&!ghostKeys.has(rows[j+1]?.[0])?'</g>':''
+      return `${start}<g data-piece="${k}" data-shape="${i}" transform="translate(${x} ${y})"${ignore}>${backing}${geometry[i]}${pores}</g>${end}`
     }).join('')
     const rect=(k,rows,pad)=>tire(k)?[387,706,54,57]:bounds(rows,pad)
     const sampleCache=new Map()
@@ -50,13 +60,17 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
     const plan=assemblyPlan(frames,slug,bounds)
     const projections=new Map()
     const fullBoxes=labels?[[159,156,368,516],[172,210,268,425]]:frames.map(rows=>bounds(rows,.022))
-    // An authored cutaway can share the closed geometry (e.g. car body
-    // removed). Otherwise the middle stop is a real pose on the assembly path.
-    const cutaway=!!data.exterior
-    const timeAt=m=>cutaway&&m==='partial'?1:1-gapFor(m)
-    const outside=exteriorRows(data),inside=data.partial||frames[1]
-    const boxes={assembled:cutaway?bounds(outside,.022):fullBoxes[1],
-     partial:data.partial?bounds(inside,.022):fullBoxes[1],exploded:fullBoxes[0]}
+    // The middle stop is a material change at the fully seated pose.
+    // Only the rocket has a dedicated two-stage inspection composition.
+    const timeAt=m=>1-gapFor(m)
+    const outside=exteriorRows(data)
+    const overlay=data.exterior&&!labels&&!data.panelOffsets
+    // A legacy cutaway may retain part of a lid or door. It must not sit
+    // opaque under its new, complete translucent replacement.
+    const seated=data.panelOffsets?outside:data.partial||frames[1]
+    const inside=overlay?seated.filter(([key])=>!ghostKeys.has(key)):seated
+    const closedBox=data.exterior?bounds(outside,.022):fullBoxes[1]
+    const boxes={assembled:closedBox,partial:labels?fullBoxes[1]:closedBox,exploded:fullBoxes[0]}
     let active=null,mode=modeAtRoot,box,view,transition,cache
     const group=html=>{
       const g=document.createElementNS(NS,'g')
@@ -68,20 +82,15 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
       if(!k&&projections.has(m))return projections.get(m)
       const i=k||m==='exploded'?0:1
       const legend=labels&&!k&&m!=='assembled'?labels[i].map(([n,x,y])=>`<text x="${x}" y="${y}" font-size="10" fill="currentColor" text-anchor="middle">${n}</text>`).join(''):''
-      let g
-      if(!k&&m==='partial'&&!cutaway){
-        // The paused pose must remain vector and pickable, even if playback
-        // used a cached raster for a particularly detailed assembly.
-        const open=group(plan.groups.map(g=>`<g>${arrange(g.rows,'detail')}</g>`).join(''))
-        boxes.partial=pose(plan,{stages:[],open},timeAt(m),...fullBoxes)
-        g=group('')
-        if(labels)open.setAttribute('data-print','')
-        g.append(open)
-      }else{
-        const rows=i===0?frames[0]:m==='partial'?inside:outside
-        const art=arrange(part(rows,k),'detail')
-        g=group(labels?`<g data-print>${art}</g>${legend}`:art)
+      const ghost=!k&&m==='partial'
+      const rows=i===0?frames[0]:ghost?inside:outside
+      let art=arrange(part(rows,k),'detail',ghost&&!overlay)
+      if(ghost&&overlay){
+        // The authored outer print is one composite, even when it contains
+        // hundreds of fragments. Keep a single set of selectable part IDs.
+        art+=skinStart+arrange(outside,'detail').replaceAll('data-piece=','data-cover-piece=')+'</g>'
       }
+      const g=group(labels?`<g data-print>${art}</g>${legend}`:art)
       if(tire(k))g.setAttribute('clip-path','url(#oneTyre)')
       if(!k)projections.set(m,g)
       return g
@@ -109,7 +118,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
       return true
     }
     const solid=orbit(host,slug,{
-      art:data,aligned:data.alignedOrbit,interrupt:finish,quiet,projection:()=>({box,view,fullBoxes,mode}),repaint:()=>camera.zoom(1),
+      art:data,ghostKeys,aligned:data.alignedOrbit,interrupt:finish,quiet,projection:()=>({box,view,fullBoxes,mode}),repaint:()=>camera.zoom(1),
       original:onFixed
     })
     const camera=viewport(host,{
@@ -146,6 +155,17 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
       tick()
     }
     function cover(next,before){
+      // An exterior-to-inspection transition changes only the casing.
+      // Crossfading the entire print would dim the internal parts as well.
+      const skins=next.querySelectorAll('[data-skin]')
+      if(!labels&&skins.length){
+        install(next)
+        return run('cover',310,t=>{
+          const k=ease(t)
+          for(const shell of skins)shell.setAttribute('opacity',1-.5*k)
+          draw(box.map((v,i)=>mix(before[i],v,k)))
+        },()=>{for(const shell of skins)shell.setAttribute('opacity','.5')})
+      }
       const old=svg.lastElementChild
       install(old,next)
       run('cover',310,t=>{
@@ -176,8 +196,15 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
       const {art,time}=state
       const before=view
       const from=pose(plan,art,time,...fullBoxes)
-      // Seat the exterior on the last stage rather than flash a cutaway.
-      const skin=cutaway&&m==='assembled'?next:null
+      // Fade the seated shell before separating any pieces, also when
+      // the user reverses direction while the parts are moving.
+      if(state.skin){
+        state.skin.removeAttribute('opacity')
+        state.skin.remove()
+      }
+      const skin=state.skin=target===1&&data.exterior?next:
+        target===0&&previous==='partial'?layer(previous):null
+      for(const g of [...art.stages,art.open])g.style.removeProperty('opacity')
       if(skin)svg.append(skin)
       run(target<time?'separating':'assembling',Math.max(60,plan.duration*Math.abs(target-time)),t=>{
         state.time=mix(time,target,t)
@@ -186,12 +213,13 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
           const opacity=ease((state.time-.88)/.12)
           skin.setAttribute('opacity',opacity)
           for(const g of [...art.stages,art.open])g.style.opacity=String(1-opacity)
-          frame.forEach((v,i)=>frame[i]=mix(v,box[i],opacity))
+          if(target===1)frame.forEach((v,i)=>frame[i]=mix(v,box[i],opacity))
         }
         // If the user panned or pinched, ease out of that camera position.
         draw(frame.map((v,i)=>v+(before[i]-from[i])*(1-ease(t/.32))))
       },()=>{
         next.removeAttribute('opacity')
+        skin?.removeAttribute('opacity')
         if(skin)for(const g of [...art.stages,art.open])g.style.removeProperty('opacity')
         install(next)
         for(const node of art.open.children){
@@ -264,7 +292,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
         const clip=definitions.querySelector('#oneTyre rect')
         destination.forEach((v,i)=>clip.setAttribute(['x','y','width','height'][i],v))
       }else if(!wasSplit&&k){
-        const closed=part(mode==='assembled'?outside:inside,k)
+        const closed=part(mode==='assembled'||(overlay&&ghostKeys.has(k))?outside:inside,k)
         // A reused shape can have different metadata bounds when only part
         // of it was exposed. Its real screen position differs by translation.
         const source=closed.find(r=>r[1]===tap?.shape)
@@ -273,17 +301,6 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
           const [x,y,w,h]=destination
           origin=[x+source[2]-match[2],y+source[3]-match[3],w,h]
         }else if(closed.length)origin=bounds(closed,.07)
-      }
-      if(k&&!prev&&mode==='partial'&&!cutaway&&matrix?.a){
-        const visibleRows=[...old.querySelectorAll('[data-piece]')].filter(n=>{
-          const id=n.dataset.piece
-          return id===k||primary(id)===k
-        }).map(n=>n.getBoundingClientRect()).filter(r=>r.width&&r.height)
-        if(visibleRows.length){
-          const lo=Math.min(...visibleRows.map(r=>r.left)),hi=Math.max(...visibleRows.map(r=>r.right))
-          const top=Math.min(...visibleRows.map(r=>r.top)),end=Math.max(...visibleRows.map(r=>r.bottom))
-          origin=[(lo-matrix.e)/matrix.a,(top-matrix.f)/matrix.d,(hi-lo)/matrix.a,(end-top)/matrix.d]
-        }
       }
       active=k;box=destination
       camera.fit(box)
@@ -341,7 +358,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
       }else{
         const moving=explicit&&m!==mode&&!quiet()
         // A rapid cycle may reverse before the outer skin is seated.
-        if(!moving||cutaway)finish()
+        if(!moving||data.exterior)finish()
         const next=layer(m)
         box=boxes[m]
         camera.fit(box)
@@ -349,7 +366,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
         else{install(next);draw(box)}
       }
       mode=m
-      solid.setView(k,k?1:1-timeAt(m),movingSolid,!k&&cutaway&&m==='partial')
+      solid.setView(k,k?1:1-timeAt(m),movingSolid,!k&&m==='partial')
       if(k)host.dataset.focus=k
       else delete host.dataset.focus
       host.dataset.view=k?'part':!movable?'whole':m
@@ -403,12 +420,13 @@ export function rocketDrawing(art){
    const i=shapes.push(`<image width="${w}" height="${h}" preserveAspectRatio="none" href="${art.sprites[index]}"/>`)-1
    return [id,i,x,y,0,0,w,h]
  }))
- // The comparison drawing already contains a complete, stacked vehicle.
- // Keep its engine examples and both sectioned stages for the middle state.
+ // The scale reference is the standalone exterior. The two stages are
+ // the same vehicle, so never duplicate the stack on the inspection sheet.
  const exterior=frames[1].filter(([key])=>key==='ref')
- return {frames,shapes,defs:'',labels:art.frames.map(f=>f.labels),exterior}
+ const stages=frames.map(rows=>rows.filter(([key])=>key!=='ref'))
+ return {frames:stages,shapes,defs:'',labels:[[],[]],exterior}
 }
-export const productPreview=slug=>'assets/sage/supply/thumbs/'+slug+'.webp?v='+(sageCatalogue.artVersion(slug)==='ships1'?'ships1':'whole1')
+export const productPreview=slug=>'assets/sage/supply/thumbs/'+slug+'.webp?v='+(['ships1','study1'].includes(sageCatalogue.artVersion(slug))?sageCatalogue.artVersion(slug):'whole1')
 export function processDiagram(host,nodes,pick,initialPart){
  const keys=Object.keys(nodes).filter(k=>k!=='root')
  const source=k=>productPreview(k?nodes[k].links[0]:'battery-process')

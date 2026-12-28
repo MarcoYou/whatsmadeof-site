@@ -1,0 +1,83 @@
+[
+ {
+  "slug": "ai-dgx-spark",
+  "market": "KR",
+  "scope": "spec",
+  "source": "NVIDIA · DGX Spark",
+  "url": "https://www.nvidia.com/ko-kr/products/workstations/dgx-spark/",
+  "note": "GB10 · 128GB 통합 메모리. 4TB 분해품의 공급사는 개별 시료 기준입니다.",
+  "production": null
+ },
+ {
+  "slug": "ai-mac-studio",
+  "market": "KR",
+  "scope": "spec",
+  "source": "Apple · Mac Studio (2025)",
+  "url": "https://support.apple.com/ko-kr/122211",
+  "note": "M4 Max · 기본 통합 메모리 36GB · 512GB SSD.",
+  "production": null
+ },
+ {
+  "slug": "ai-dgx-spark",
+  "market": "US",
+  "scope": "spec",
+  "source": "NVIDIA · DGX Spark",
+  "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
+  "note": "GB10 · 128GB 통합 메모리. 4TB 분해품의 공급사는 개별 시료 기준입니다.",
+  "production": null
+ },
+ {
+  "slug": "ai-mac-studio",
+  "market": "US",
+  "scope": "spec",
+  "source": "Apple · Mac Studio (2025)",
+  "url": "https://support.apple.com/en-us/122211",
+  "note": "M4 Max · 기본 통합 메모리 36GB · 512GB SSD.",
+  "production": null
+ },
+ {
+  "slug": "automotive-tesla-model-y",
+  "market": "KR",
+  "scope": "spec",
+  "source": "Tesla · 한국어 사용자 매뉴얼",
+  "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+  "note": "한국어 제원 기준입니다. 개별 차대번호나 생산 공장과의 일치는 별도 확인이 필요합니다.",
+  "production": null
+ },
+ {
+  "slug": "automotive-tesla-model-y",
+  "market": "US",
+  "scope": "assembly",
+  "source": "NHTSA · 2025 AALA",
+  "url": "https://www.nhtsa.gov/document/2025-aala-listed-alphabetically",
+  "note": "미국 판매용 2025 Model Y Long Range AWD의 최종 조립지는 미국입니다. 상하이 생산분과 구분합니다.",
+  "production": "US"
+ },
+ {
+  "slug": "automotive-tesla-model-s",
+  "market": "KR",
+  "scope": "spec",
+  "source": "Tesla · 한국어 사용자 매뉴얼",
+  "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
+  "note": "한국어 제원 기준입니다. 개별 차대번호나 생산 공장과의 일치는 별도 확인이 필요합니다.",
+  "production": null
+ },
+ {
+  "slug": "automotive-tesla-model-s",
+  "market": "US",
+  "scope": "assembly",
+  "source": "NHTSA · 2024 AALA",
+  "url": "https://www.nhtsa.gov/document/2024-aala-listed-alphabetically",
+  "note": "미국 판매용 2024 Model S의 최종 조립지는 미국입니다. 한국 판매분의 생산지와 구분합니다.",
+  "production": "US"
+ },
+ {
+  "slug": "space-starship",
+  "scope": "facility",
+  "market": null,
+  "production": "US",
+  "source": "SpaceX · Starbase",
+  "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+  "note": "미국 텍사스 스타베이스에서 두 단을 제작합니다. 부품 생산지와는 구분합니다."
+ }
+]

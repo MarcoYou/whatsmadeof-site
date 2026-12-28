@@ -15,18 +15,30 @@ async function check(browser,touch){
  await page.goto(new URL('explore.html#sage/starship',url).href)
  await page.locator('#model[data-ready=true]').waitFor()
  await page.evaluate(()=>document.fonts.ready)
- assert.equal(await model.getAttribute('data-view'),'assembled')
+ const checkSheet=async mode=>{
+  assert.equal(await model.getAttribute('data-view'),mode)
+  assert.equal(await model.locator('svg text').count(),0,mode+' has drawing labels')
+  const keys=await model.locator('svg [data-piece]').evaluateAll(parts=>parts.map(p=>p.dataset.piece))
+  if(mode==='assembled'){
+   assert.deepEqual(keys,['ref'],'exterior must show the single stack')
+   assert(await model.locator('svg [data-piece=ref]').isVisible(),'exterior is hidden')
+  }else {
+   assert(!keys.includes('ref'),mode+' duplicates the stack')
+   for(const key of ['L0-1','L4-1'])assert(keys.includes(key),mode+' omits '+key)
+  }
+ }
  assert.equal(await model.getAttribute('data-drag'),'fixed')
- await press('#sgSplit')
- assert.equal(await model.getAttribute('data-view'),'partial')
- await press('#sgSplit')
- assert.equal(await model.getAttribute('data-view'),'exploded')
+ await checkSheet('partial')
+ for(const mode of ['exploded','assembled','partial','exploded']){
+  await press('#sgSplit')
+  await checkSheet(mode)
+ }
  const geometry=()=>model.evaluate(m=>{
   const rect=s=>{
    const {x,y,width,height}=document.querySelector(s).getBoundingClientRect()
    return [x,y,width,height]
   }
-  return [m.querySelector('svg').getAttribute('viewBox'),...['#model','.drag-mode','[data-action=reset]','#sgSplit','[data-piece=ref]','[data-piece=L4-1]','[data-piece=L0-1]'].map(rect)]
+  return [m.querySelector('svg').getAttribute('viewBox'),...['#model','.drag-mode','[data-action=reset]','#sgSplit','[data-piece=L0-0]','[data-piece=L4-1]','[data-piece=L0-1]'].map(rect)]
  })
  const initial=await geometry()
  const [[mx,my,mw,mh],[bx,by,bw,bh],[rx,ry],[sx,sy]]=initial.slice(1,5)
@@ -48,9 +60,8 @@ async function check(browser,touch){
  assert.deepEqual(await geometry(),zoomed)
  await press('[data-action=reset]')
  assert.deepEqual(await geometry(),initial)
- assert.equal(await model.locator('[data-piece=ref]').isVisible(),true)
- // The reference, the engine examples and the two stages all have solid
- // geometry. A camera turn must change pixels and retain the same frame.
+ await checkSheet('exploded')
+ // A camera turn must change pixels and retain the same frame.
  const frame=()=>model.locator('canvas').evaluate(c=>{
   const copy=document.createElement('canvas')
   copy.width=140;copy.height=120

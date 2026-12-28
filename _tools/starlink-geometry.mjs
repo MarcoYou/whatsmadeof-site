@@ -1,73 +1,12 @@
+import {orthographic} from './orthographic.mjs'
 // One geometric definition for the fixed drawing, assembly and the orbit mesh.
 // Local x is along the hinge, y is across the bus, z points out of its antenna face.
 // Distances are in drawing units. These are explanatory sections, not shop drawings.
 export function starlink(){
- const frames=[[],[]],shapes=[],rows=[],defs=[]
- const round=x=>Math.round(1000*x)/1000
- const angle=-62*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle)
- const world=([x,y,z])=>[c*x-s*y,s*x+c*y,z].map(round)
- const screen=([x,y,z])=>[(x-y)*Math.SQRT1_2,(x+y-2*z)/Math.sqrt(6)].map(round)
- const color=(hex,f)=>'#'+hex.slice(1).match(/../g).map(ch=>Math.min(255,Math.round(parseInt(ch,16)*f)).toString(16).padStart(2,'0')).join('')
- const ramp=(id,...colors)=>{
-  defs.push('<linearGradient id="'+id+'" x1="0%" y1="0%" x2="94%" y2="40%">'+colors.map((v,i)=>'<stop offset="'+Math.round(100*i/(colors.length-1))+'%" stop-color="'+v+'"/>').join('')+'</linearGradient>')
-  return 'url(#'+id+')'
- }
- const alloy=ramp('sl-alloy','#abb5c2','#eef1f5','#bdc6d0','#dee3ea')
- const gold=ramp('sl-gold','#a36828','#ffdb8d','#ecb155','#c78b3d')
- const ice=ramp('sl-ice','#edf2f7','#d9e1e9','#fbfcfe','#e4ebf1')
- const steel='#bdc8d4',silver='#e2e8ee',dark='#344150',brass='#d9a354',carbon='#536374'
- // Every leaf owns its mesh, projection and rigid exploded offset.
- let points,solid,svg
- function piece(key,offset,fn){
-  points=[];svg=[];solid=[key,world(offset)]
-  fn()
-  const i=shapes.push(svg.join(''))-1,X=points.map(p=>p[0]),Y=points.map(p=>p[1])
-  const x=Math.min(...X)-.5,y=Math.min(...Y)-.5
-  for(const [f,shift] of [screen(solid[1]),[0,0]].entries()){
-   frames[f].push([key,i,...shift,...[x,y,Math.max(...X)-x+1,Math.max(...Y)-y+1].map(round)])
-  }
-  rows.push(solid)
- }
- function face(coords,base,fill=base,edge='#485462',w=.44,visible=true){
-  const pts=coords.map(world),xy=pts.map(screen)
-  solid.push(['p',base,...pts.flat()])
-  points.push(...xy)
-  if(visible)svg.push('<polygon points="'+xy.join(' ')+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+w+'" stroke-linejoin="round"/>')
- }
- function wire(col,r,...coords){
-  const pts=coords.map(world),xy=pts.map(screen)
-  solid.push(['l',col,r,...pts.flat()])
-  points.push(...xy)
-  svg.push('<polyline points="'+xy.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+2*r+'" stroke-linecap="round" stroke-linejoin="round"/>')
- }
- function block(x,y,z,w,d,h,col,fill=col,T=(...p)=>p){
-  const X=x+w/2,Y=y+d/2,u=x-w/2,v=y-d/2
-  const base=t=>[T(u,v,t),T(X,v,t),T(X,Y,t),T(u,Y,t)]
-  const a=base(z),b=base(z+h)
-  face(a,color(col,.66),undefined,undefined,0,false)
-  for(let i=0;i<4;i++){
-   const j=(i+1)%4
-   face([a[i],a[j],b[j],b[i]],color(col,[.65,.77,.76,.56][i]),undefined,'#495564',.4,i>1)
-  }
-  face(b,col,fill,'#465464',.45)
- }
- const circle=(x,y,z,r,n=24)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(i*2*Math.PI/n),y+r*Math.sin(i*2*Math.PI/n),z])
- function barrel(x,y,z,r,h,col,r2=r,fill=col){
-  const a=circle(x,y,z,r),b=circle(x,y,z+h,r2)
-  face(a,color(col,.6),undefined,undefined,0,false)
-  a.forEach((p,i)=>{
-   const j=(i+1)%a.length
-   face([p,a[j],b[j],b[i]],color(col,.76+.21*Math.cos(i*.28-1.3)),undefined,'none',0,i>0&&i<14)
-  })
-  face(b,col,fill,'#53616e',.42)
- }
- function bolts(x,y,z,w,d){
-  for(const X of [x-w/2,x+w/2])for(const Y of [y-d/2,y+d/2])
-   face(circle(X,Y,z,.92,8),dark,dark,'#e6edf5',.21)
- }
+ const {frames,shapes,rows,defs,round,color,ramp,alloy,gold,ice,steel,silver,dark,brass,carbon,piece,face,wire,block,circle,barrel,bolts}=orthographic(-70)
  const lower=[0,0,-152],electronics=[0,0,-18],drive=[130,0,-24],radio=[0,0,114],panel=[0,0,210]
  // The single wing is tilted about its hinge. Its backsheet and rails have thickness.
- const wing=(x,h,t)=>[x,-70-.393*h+.92*t,22+.92*h+.393*t]
+ const wing=(x,h,t)=>[x,-70-.48*h+.877*t,22+.877*h+.48*t]
  piece('L4-1',panel,()=>{
   for(let i=0;i<4;i++){
    block(0,34+i*53,-2.6,329,52,2.6,carbon,dark,wing)
@@ -78,18 +17,25 @@ export function starlink(){
    block(x,h,0,8,3,.9,steel,alloy,wing)
  })
  piece('L4-2',panel,()=>{
-  const blues=['#284574','#233d68','#1c345d','#254579','#253e65','#244276']
+  // Bevelled cells and a restrained reflection across the entire wing.
   for(let i=3;i>=0;i--){
    const base=10+53*i
-   for(let j=0;j<16;j++){
-    const x=(j-7.5)*20.1
-    for(let k=0;k<3;k++){
-     const y=base+16.2*k,col=blues[(i*3+j+2*k)%6]
-     face([wing(x-9.62,y,.42),wing(x+9.62,y,.42),wing(x+9.62,y+15.7,.42),wing(x-9.62,y+15.7,.42)],col,col,'#91a4bd',.32)
+   for(let j=0;j<24;j++){
+    const x=(j-11.5)*13.4
+    for(let k=0;k<4;k++){
+     const y=base+12.17*k
+     const gloss=Math.exp(-Math.pow((x+.57*y-52)/55,2))
+     const col=color('#273e5b',.73+gloss*.61+.085*Math.cos(i*3+j*7+k*1.1))
+     const rect=[[-5.7,0],[5.7,0],[6.48,.78],[6.48,11.04],[5.7,11.8],[-5.7,11.8],[-6.48,11.04],[-6.48,.78]]
+     face(rect.map(([a,b])=>wing(x+a,y+b,.45)),col,col,'#627896',.19)
     }
-    for(const dx of [-5,5])wire('#6b83a5',.145,wing(x+dx,base,.67),wing(x+dx,base+48,.67))
+    for(const dx of [-3.27,3.27])wire('#8393a7',.083,wing(x+dx,base,.67),wing(x+dx,base+48,.67))
    }
-   for(const x of [-80.4,0,80.4])wire('#d8ad6e',.44,wing(x,base,.82),wing(x,base+48,.82))
+   for(const x of [-80.4,0,80.4]){
+    wire('#202c39',.96,wing(x,base,.72),wing(x,base+48,.72))
+    wire('#bf9960',.28,wing(x,base,.82),wing(x,base+48,.82))
+    for(const y of [base,base+47])block(x,y,.88,3.7,1.6,.5,steel,alloy,wing)
+   }
   }
  })
  piece('L4-0',panel,()=>{
@@ -98,6 +44,14 @@ export function starlink(){
    block(x,5,0,10,12,2,steel,alloy,wing)
    for(const dx of [-6,6])wire(steel,3,[x+dx-3.5,-70,22],[x+dx+3.5,-70,22])
    wire(brass,1.6,[x-2,-70,22],[x+2,-70,22])
+  }
+  for(const x of [-137,-84,84,137]){
+   for(const d of [-1,1]){
+    wire('#384754',1.6,[x+4*d,-68,21],wing(x+20*d,9,.4))
+    wire('#aeb9c7',.53,[x+4*d,-68,22.4],wing(x+20*d,9,1.6))
+   }
+   block(x,-64,22,10,6,1.5,steel,alloy)
+   bolts(x,-64,23.6,7,3)
   }
   for(const x of [-20,-13,13,20])wire(brass,1.2,wing(x,9,1),[x,-59,21],[x,-52,15])
  })
@@ -192,9 +146,16 @@ export function starlink(){
   block(0,0,21,340,134,3,carbon)
   block(0,0,24,342,136,2.2,steel,alloy)
   for(const y of [-63,63])block(0,y,26.2,338,4,1.5,silver)
+  // Stand-offs, mounting seams, fins and cable shields share a rigid deck.
+  for(const y of [-64,64]){
+   for(let x=-164;x<=164;x+=9)face(circle(x,y,27.8,.79,8),carbon,carbon,'none',0)
+   wire(dark,.52,[-166,y,27.8],[166,y,27.8])
+  }
   for(const x of [-145,145])for(const y of [-43,43]){
    block(x,y,26.2,35,24,2.5,carbon)
-   for(let i=-13;i<=13;i+=4)block(x+i,y,28.7,2,20,1.9,steel)
+   for(let i=-14;i<=14;i+=2.25)block(x+i,y,28.7,.95,20,2.8,steel)
+   for(const dir of [-1,1])block(x+16*dir,y,28.7,1.6,22,2,brass,gold)
+   bolts(x,y,31.8,31,20)
   }
  })
  piece('L3-3',radio,()=>{
@@ -205,12 +166,18 @@ export function starlink(){
   }
  })
  piece('L3-1',radio,()=>{
+  const surface=ramp('sl-ceramic','#a8b3bd','#e3e7e6','#c4ced4','#dbe3e8')
   for(const x of [57,-57])for(const y of [-30,30]){
    block(x,y,26.2,111,58,2.8,carbon)
    block(x,y,29,109,56,2.2,steel,alloy)
-   block(x,y,31.2,106,53,.65,silver,ice)
-   for(let i=-39;i<=39;i+=13)wire('#c7d0db',.15,[x+i,y-24,32],[x+i,y+24,32])
-   for(let i=-12;i<=12;i+=12)wire('#c7d0db',.15,[x-51,y+i,32],[x+51,y+i,32])
+   block(x,y,31.2,106,53,.65,silver,surface)
+   for(const s of [-1,1]){
+    block(x+s*52.6,y,31.9,.8,53,.66,steel,alloy)
+    block(x,y+s*26,31.9,105,.9,.66,steel,alloy)
+    for(let j=-4;j<=4;j++)face(circle(x+11*j,y+s*25,32.2,.48,6),carbon,carbon,'none',0)
+   }
+   for(let i=-39;i<=39;i+=13)wire('#92a0ac',.11,[x+i,y-24,32],[x+i,y+24,32])
+   for(let i=-12;i<=12;i+=12)wire('#92a0ac',.11,[x-51,y+i,32],[x+51,y+i,32])
    bolts(x,y,32.1,100,47)
   }
  })
@@ -219,7 +186,13 @@ export function starlink(){
    barrel(x,0,26.2,13,3,carbon)
    barrel(x,0,29.2,8,4.8,steel,21,alloy)
    face(circle(x,0,34.1,19),carbon,carbon,'#edf4fa')
-   face(circle(x,0,34.2,16),steel,alloy)
+   // Concave reflector with progressively lighter outer facets.
+   for(let i=0;i<24;i++){
+    const point=(n,r,z)=>[x+r*Math.cos(n*Math.PI/12),r*Math.sin(n*Math.PI/12),z]
+    const col=color('#c5cfd8',.91+.24*Math.cos(i*.262-.68))
+    face([point(i,17.8,36),point(i+1,17.8,36),point(i+1,5,34.3),point(i,5,34.3)],col,col,col,.26)
+   }
+   barrel(x,0,34.5,4,.8,dark)
    for(let a=0;a<6;a++){
     const t=a*Math.PI/3
     wire(dark,.52,[x+18*Math.cos(t),18*Math.sin(t),34.3],[x,0,48])

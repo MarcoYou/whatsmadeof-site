@@ -94,6 +94,8 @@ assert b'sage/panel.js' in pages['explore.html'] and b'sage/panel.css' in pages[
 assert not re.search(rb'href="[^"]*\.html(?:[?#]|")', board)
 if base == Path(__file__).resolve().parents[1]:
     subprocess.run(['node', str(Path(__file__).with_name('build-product.mjs')), 'starlink', '--check-data'], check=True)
+    subprocess.run(['node', str(Path(__file__).with_name('build-product.mjs')), 'mac-studio', '--check-data'], check=True)
+    subprocess.run(['node', str(Path(__file__).with_name('evidence')/'build.mjs'), '--check'], check=True)
 subprocess.run(['node', str(Path(__file__).with_name('check_industry.mjs')),str(base)],check=True)
 subprocess.run([sys.executable, str(Path(__file__).with_name('check_supply.py')),str(base)],check=True)
 subprocess.run([sys.executable, str(Path(__file__).with_name('check_sage.py')), str(base)], check=True)
