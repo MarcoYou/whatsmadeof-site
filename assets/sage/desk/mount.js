@@ -10,7 +10,7 @@ import {companyDirectory} from './company-names.js'
 import {homePanels,retainVisits} from './home.js?v=qty1'
 import {favorites} from './favorites.js'
 import {products,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=qty1'
-import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=qty1'
+import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=tree2'
 import {mobileNav} from './mobile-nav.js?v=genie1'
 import {makerPicker,modelPicker} from './model-picker.js?v=genie1'
 import tesla from './tesla.js'
@@ -206,15 +206,6 @@ function withOrigin(route){
 }
 const renderRoute=route=>go(slug,withOrigin(route))
 const deeper=()=>graph.refs(current)[0]
-const bridge=document.createElement('div')
-bridge.className='structure-link'
-bridge.hidden=true
-host.after(bridge)
-function structureLink(){
- bridge.innerHTML=graph.controls(current,origin)
- bridge.hidden=!bridge.childElementCount
- host.parentElement.classList.toggle('has-structure',!bridge.hidden)
-}
 function returnPart(){
  if(!origin)return
  const route=locationRoute(origin.key,origin.prior)
@@ -234,7 +225,10 @@ const navigation=partNav({
  path,pad:q('.part-pad'),groups,children,name,ic,esc,stage,select,
  rootName:stage?'제조 공정':kindOf(slug).split(' · ')[0],
  overview:()=>renderRoute('products/all'),back:returnPart,
- inside:()=>act('inside',bridge.querySelector('[data-action=inside]'))
+ inside:()=>{
+  const link=deeper()
+  if(link)go(link.product,graph.routeFor(link,origin))
+ }
 })
 function syncPath(){
  navigation.render(current,origin,deeper())
@@ -327,7 +321,6 @@ function select(k,tap){if(stable(k)){pendingTap=tap;renderRoute('products/'+k)}}
 function refresh(){
  tree()
  syncPath()
- structureLink()
  relatedItems(origin?.samples||related)
  refreshInfo(current)
  for(const item of qa('[data-related]')){
@@ -520,7 +513,7 @@ function snapshot(){
  const anchorIndex=screen==='scenes'&&source?qa('.page-layout a').filter(a=>a.hash===anchor).indexOf(source):-1
  return {...productView,catalog,cards,anchor,anchorIndex,y:scrollY,trends:stopHome?.snapshot()}
 }
-function render(route,back,via,switched,view){
+function render(route,back,via,switched,view,keyboardStep){
  stopHome?.()
  stopHome=null
  const [id,arg='',more='']=route.split('/')
@@ -575,8 +568,7 @@ function render(route,back,via,switched,view){
     viaPad.querySelector('button:not(:disabled)')?.focus({preventScroll:true})
    }
   }else if(!hadTree||viaTree||(wasInside&&deeper())){
-   if(deeper()&&(switched||wasInside))bridge.querySelector('[data-action=inside]').focus({preventScroll:true})
-   else if(prev||switched&&origin)host.focus({preventScroll:true})
+   if(prev||keyboardStep||switched&&origin)host.focus({preventScroll:true})
    if(!tap){
     if(innerWidth<1180&&(focused||origin))revealStage()
     else window.scrollTo(0,0)
@@ -668,14 +660,6 @@ function act(a,control){
  if(a==='scene-zoom')return enlargeScene()
  if(a==='return-supply')return history.back()
  if(a==='inside'&&control)return go(control.dataset.target,control.dataset.route)
- if(a==='more-drawings'){
-  const first=treeView.querySelector('.inside-tree')
-  first?.focus({preventScroll:true})
-  first?.scrollIntoView({block:'center'})
-  resetNav()
-  return
- }
- if(a==='return-part')return returnPart()
  if(a==='search')return search()
  if(a==='home')return renderRoute('home')
  if(a==='close')return dialog.close()

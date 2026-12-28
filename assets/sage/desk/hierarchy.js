@@ -17,12 +17,13 @@ export function hierarchy({slug,nodes,products,esc,ic,href}){
  function target(link){
   return link.layer==='root'||link.samples?link.label:title(link.product)+' · '+link.label
  }
- function linkHTML(link,origin,short=false){
-  const route=locationRoute(link.layer,descend(origin,link.via))
+ const routeFor=(link,origin)=>locationRoute(link.layer,descend(origin,link.via))
+ function linkHTML(link,origin){
+  const route=routeFor(link,origin)
   const full=target(link)
-  return `<a class="${short?'pill kit-label':'inside-tree kit-caption'}" data-action="inside" data-target="${link.product}" data-route="${route}"
+  return `<a class="inside-tree kit-caption" data-action="inside" data-target="${link.product}" data-route="${route}"
    href="${esc(href(link.product,route))}" aria-label="${esc(link.example+' · '+full)}" title="${esc(link.reason)}">
-   ${short?'':ic('layers')}<span>${esc(short?link.label:full)}</span>${ic('chevron-right')}</a>`
+   ${ic('layers')}<span>${esc(full)}</span>${ic('chevron-right')}</a>`
  }
  // Disclose alternate drawings separately from physical containment.
  function related(src,addresses,relation,origin,compact=false){
@@ -60,16 +61,6 @@ export function hierarchy({slug,nodes,products,esc,ic,href}){
   })
   return `<details class="peer-links path-trail"><summary class="kit-caption">탐색 경로 · ${steps.length}단계</summary>
    ${links.join('')}<p class="kit-caption">${esc(origin.example)} · ${esc(origin.reason)}</p></details>`
- }
- function controls(key,origin){
-  const links=refs(key)
-  const first=links[0]
-  const back=origin?`<a class="pill kit-label" data-action="return-part"
-   href="${esc(href(origin.slug,locationRoute(origin.key,origin.prior)))}"
-   aria-label="${esc(title(origin.slug)+' · '+origin.back)}" title="${esc(title(origin.slug)+' · '+origin.back)}">${ic('chevron-left')}<span>${esc(first?'이전 구조':origin.back)}</span></a>`:''
-  if(!first)return origin?back+`<span class="kit-caption">${esc(origin.example)}</span>`:''
-  const more=links.length>1?`<button class="pill kit-label" data-action="more-drawings" aria-label="연결된 도면 ${links.length}개 모두 보기">+${links.length-1}</button>`:''
-  return back+`<span class="kit-caption">${esc(first.example)}</span>`+linkHTML(first,origin,true)+more
  }
  // Common materials can occur at hundreds of positions. Keep a short list
  // flat and group longer results by industry and drawing.
@@ -112,5 +103,5 @@ export function hierarchy({slug,nodes,products,esc,ic,href}){
    return `<details${groups.size===1?' open':''}><summary class="kit-label">${esc(materialLabel(mid))}</summary>${slots}${across}</details>`
   }).join('')
  }
- return {historyPath,indicator,subtree,controls,materials,materialList,refs}
+ return {historyPath,indicator,subtree,routeFor,materials,materialList,refs}
 }

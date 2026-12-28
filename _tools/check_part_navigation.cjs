@@ -15,6 +15,8 @@ async function verify(browser,touch){
  const ready=async(part,slug=spark)=>{
   const filter=part?'[data-focus="'+part+'"]':':not([data-focus])'
   await q('html[data-ready=yes] .desk[data-slug="'+slug+'"] #model[data-ready=true]'+filter).waitFor()
+  assert.equal(await q('.stage .structure-link, .stage [data-action=inside], .stage [data-action=return-part]').count(),0)
+  assert.equal(await q('.stage #model + .controls').count(),1)
   if(part){
    assert.equal(await q('#part-choice').inputValue(),part)
    assert.equal(await q('#tree [data-key="'+part+'"]').getAttribute('aria-pressed'),'true')
@@ -47,12 +49,18 @@ async function verify(browser,touch){
  await ready('L5-0')
  await q('#part-choice').selectOption('L5-4')
  await ready('L5-4')
- const destination=await q('.structure-link [data-action=inside]').getAttribute('href')
+ const destination=await q('#tree .inside-tree').first().getAttribute('href')
  await move('down')
  await ready('L7','semiconductor-socamm')
  assert.equal(new URL(page.url()).hash,destination)
- await move('up')
+ if(touch)await move('up')
+ else await key('up').press('Enter')
  await ready('L5-4')
+ if(!touch){
+  assert(await q('#model').evaluate(e=>document.activeElement===e))
+  await page.keyboard.press('Tab')
+  assert(await q('.zoom-keys').evaluate(e=>e.contains(document.activeElement)))
+ }
  await move('up')
  await ready('L5')
  await move('up')

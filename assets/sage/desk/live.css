@@ -8,7 +8,8 @@
 .choose-product .kit-icon{width:18px;height:18px;flex:none}
 .choose-product:hover .kit-icon,.choose-product:hover .kit-label{color:var(--live-ink)}
 .desk .identity .origin h1{margin:0;overflow-wrap:anywhere;word-break:keep-all;text-wrap:balance}
-.desk .long-title .kit-heading{font-size:var(--fs-body);line-height:var(--lh-label)}
+.desk .identity h1{font-size:calc(19px * var(--text));line-height:1.32}
+.desk .long-title .kit-heading{font-size:var(--fs-label);line-height:var(--lh-label)}
 #path button{overflow-wrap:anywhere;text-align:left}
 .desk .identity{min-width:0}
 /* Keep the title and close button in place. A long list scrolls as one
@@ -104,7 +105,7 @@ html:has(.desk dialog[open]){overflow:hidden}
 @media(max-width:1179px){
  .desk .identity{align-self:center}
  .desk .choose-product .kit-display{font-size:var(--fs-value);line-height:var(--lh-value)}
- .desk .identity .origin .kit-heading{font-size:var(--fs-body);line-height:var(--lh-label)}
+ .desk .identity .origin .kit-heading{font-size:var(--fs-label);line-height:var(--lh-label)}
  .desk .tray h2,.desk .tray #all{font-size:var(--fs-caption)}
  .desk .company .kit-caption{max-width:40%;white-space:normal}
 }
@@ -121,7 +122,7 @@ html:has(.desk dialog[open]){overflow:hidden}
  .desk .identity .choose-product{max-width:44%;flex:none}
  .desk .choose-product .kit-display{font-size:var(--fs-heading);line-height:var(--lh-heading)}
  .desk .identity .origin{flex:1}
- .desk .identity .origin .kit-heading{font-size:var(--fs-label)}
+ .desk .identity .origin .kit-heading{font-size:calc(14px * var(--text))}
  .desk .identity .kit-caption{font-size:var(--fs-caption)}
  .desk .supply-sheet .badge{display:none}
  .desk .tray h2{font-size:var(--fs-label)}
@@ -512,21 +513,13 @@ html:has(.desk dialog[open]){overflow:hidden}
 }
 .trend-summary summary:focus-visible{outline-offset:-2px}
 
-/* The reference belongs to the selected package, outside the zoom surface. */
-.desk .stage.has-structure{grid-template-rows:auto minmax(0,1fr) auto auto}
-.desk .structure-link:not([hidden]),.desk .inside-tree{
- display:flex;align-items:center;gap:var(--space-2);min-height:var(--touch-target)
+/* Linked drawings belong in the component tree. */
+.desk .inside-tree{
+ display:flex;align-items:center;gap:var(--space-2);min-height:var(--touch-target);
+ width:fit-content;border-radius:var(--radius-tile);color:var(--live-ink);text-decoration:none
 }
-.desk .structure-link{justify-content:center;flex-wrap:wrap;color:var(--ink-2)}
-.desk .structure-link a,.desk .inside-tree{color:var(--live-ink);text-decoration:none}
-.desk .inside-tree{width:fit-content;padding-inline:var(--space-3);margin-inline-start:var(--space-3);border-radius:var(--radius-tile)}
-.desk .inside-tree:hover,.desk .structure-link a:hover{background:var(--well)}
-.desk .inside-tree .kit-icon{width:1em;height:1em}
-.desk .structure-link a:focus-visible,.desk .inside-tree:focus-visible{outline:2px solid var(--live-ink);outline-offset:2px}
-@media(max-width:420px){
- .desk .structure-link{gap:var(--space-1)}
- .desk .structure-link a{padding-inline:var(--space-2)}
-}
+.desk .inside-tree:hover{background:var(--well)}
+.desk .inside-tree:focus-visible{outline:2px solid var(--live-ink);outline-offset:2px}
 
 /* Let a vertical swipe over a drawing scroll the dashboard. */
 .desk #model{touch-action:pan-y;cursor:default}
@@ -661,7 +654,7 @@ html:has(.desk dialog[open]){overflow:hidden}
 }
 /* Keep the button, hit target and icon centre fixed as the drawing changes. */
 .desk #sgSplit{width:var(--touch-target);padding:0;--layer-ink:var(--ink)}
-.desk #sgSplit svg{pointer-events:none}
+.desk #sgSplit svg{width:22px;height:22px;pointer-events:none}
 [data-theme=dark] .desk #sgSplit{--layer-ink:var(--surface);--layer-rim:var(--ink)}
 .desk #sgSplit:focus-visible{outline:2px solid var(--live-ink);outline-offset:var(--space-1)}
 
@@ -670,11 +663,7 @@ html:has(.desk dialog[open]){overflow:hidden}
 .desk .deep-mark{flex:none;color:var(--live-ink);width:var(--space-4);height:var(--space-4)}
 .desk .root-label:has(.deep-mark)>span:first-child{flex:1;text-align:left}
 .desk .root-label .deep-mark{margin-inline:var(--space-1)}
-.desk .structure-link{min-width:0;max-width:100%;gap:var(--space-1)}
-.desk .structure-link .pill{flex:0 1 auto;min-width:0;max-width:54%;color:var(--live-ink);padding-inline:var(--space-3)}
-.desk .structure-link [data-action=more-drawings]{min-width:var(--touch-target);flex-shrink:0}
-.desk .structure-link .pill span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.desk .structure-link .kit-icon,.desk .inside-tree .kit-icon,.desk .connection .kit-icon{flex:none;width:var(--space-4);height:var(--space-4)}
+.desk .inside-tree .kit-icon,.desk .connection .kit-icon{flex:none;width:var(--space-4);height:var(--space-4)}
 .desk .next-drawing,.desk .peer-links{margin:var(--space-1) 0 var(--space-2);padding-inline:var(--space-3);word-break:keep-all;overflow-wrap:anywhere}
 .desk .next-drawing{padding-bottom:var(--space-2);border-left:2px solid var(--line)}
 .desk .inside-tree{margin:0;padding:0;max-width:100%;font-weight:var(--weight-semibold)}
@@ -684,17 +673,23 @@ html:has(.desk dialog[open]){overflow:hidden}
 .desk .connection:hover,.desk .connection:focus-visible{color:var(--live-ink)}
 .desk .peer-links[open] summary{font-weight:var(--weight-semibold)}
 .desk .branch-active .next-drawing,.desk .branch-active .peer-links{margin-inline-start:var(--space-2)}
-.desk .structure-link:has([data-action=return-part]):has([data-action=inside]) .pill{max-width:40%}
-@media(max-width:620px){
- .desk .structure-link .pill{padding-inline:var(--space-2)}
- .desk .structure-link .pill span{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
- .desk .structure-link:has([data-action=return-part]):has([data-action=inside]) .kit-caption{flex-basis:100%;text-align:center;order:-1}
-}
 .desk .peer-links .material-fold{padding:0 0 0 var(--space-2);background:none}
 .desk .peer-links .material-fold:not([open]) summary{font-weight:var(--weight-medium)}
 
 /* The left side identifies the selection. The right side controls the drawing. */
-.desk .stage{min-width:0;container:diagram / inline-size}
+.desk .stage{min-width:0;container:diagram / inline-size;--face-inset:var(--space-1)}
+/* Keep the full touch target. Only the visible Sage surface is inset. */
+.desk .stagehead>:is(.tool,.pill),.desk .zoom-keys .tool{
+ position:relative;isolation:isolate;background:none;box-shadow:none
+}
+.desk .stagehead>:is(.tool,.pill)::before,
+.desk .zoom-keys .tool::before,.desk .zoom-keys::before,.desk .part-pad::before{
+ content:"";position:absolute;inset:var(--face-inset);z-index:-1;pointer-events:none;
+ border-radius:var(--pill);background:var(--face-bg,var(--pick-look));box-shadow:var(--face-shadow,var(--pick-lift))
+}
+.desk .zoom-keys::before{content:none}
+.desk .stagehead>.pill{font-size:var(--fs-caption);gap:var(--space-1)}
+.desk .stagehead>.pill .kit-icon,.desk .zoom-keys .kit-icon,.desk .drag-mode .kit-icon{width:18px;height:18px}
 .desk .stagehead{min-width:0;align-items:center;gap:var(--space-3)}
 .desk .stagehead #path{
  flex:1;min-width:0;align-items:center;flex-wrap:nowrap;gap:var(--space-2);
@@ -716,45 +711,41 @@ html:has(.desk dialog[open]){overflow:hidden}
 .desk .drag-mode{width:var(--touch-target);padding:0}
 /* A tall shackle and a keyhole distinguish the drawing lock from a bag. */
 .desk .drag-mode [data-icon=lock]{
- --_i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' fill='none'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3'/%3E%3Crect x='4' y='10' width='16' height='12' rx='3'/%3E%3Ccircle cx='12' cy='15' r='1.8' fill='black' stroke='none'/%3E%3Cpath d='M12 16v2' stroke-linecap='round'/%3E%3C/svg%3E");
- width:22px;height:22px
+ --_i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' fill='none'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3'/%3E%3Crect x='4' y='10' width='16' height='12' rx='3'/%3E%3Ccircle cx='12' cy='15' r='1.8' fill='black' stroke='none'/%3E%3Cpath d='M12 16v2' stroke-linecap='round'/%3E%3C/svg%3E")
 }
-.desk .drag-mode[aria-pressed=true]{color:var(--live-ink);background:var(--well);box-shadow:var(--press-sm)}
+.desk .drag-mode[aria-pressed=true]{color:var(--live-ink);--face-bg:var(--well);--face-shadow:var(--press-sm)}
 .desk .drag-mode .kit-icon{pointer-events:none;transition:transform var(--settle) var(--spring)}
 .desk .drag-mode[aria-pressed=true] .kit-icon{transform:rotate(180deg)}
 .desk .controls{min-width:0;justify-content:space-between}
 .desk .part-quantity{margin:0;color:var(--ink-2)}
 .desk .part-quantity .kit-label{margin-inline-start:var(--space-1);color:var(--ink);font-variant-numeric:tabular-nums}
-/* One continuous surface at zoom-control height. Each centre key keeps
-   a full 24px hit area, extending 2px into the clear space outside. */
+/* One surface at zoom-control height, with two full 24px centre targets. */
 .desk .controls .part-pad{
  position:relative;display:grid;grid-template-columns:repeat(3,32px);
- grid-template-rows:repeat(2,24px);gap:0;flex:none
+ grid-template-rows:repeat(2,24px);gap:0;flex:none;isolation:isolate
 }
-.desk .part-pad::before{
- content:"";position:absolute;inset:calc((48px - var(--touch-target)) / 2) 0;
- border-radius:var(--pill);background:var(--pick-look);box-shadow:var(--pick-lift);pointer-events:none
-}
+.desk .part-pad::before{inset-block:calc((48px - var(--touch-target)) / 2 + var(--face-inset))}
 .desk .part-pad .tool{
  position:relative;width:100%;height:100%;min-width:0;min-height:0;padding:0;
  border-radius:var(--space-1);box-shadow:none;background:none;transition:color var(--quick)
 }
-.desk .part-pad .kit-icon{width:16px;height:16px;pointer-events:none}
+.desk .part-pad .kit-icon{width:14px;height:14px;pointer-events:none}
 .part-pad [data-action=prev]{grid-area:1/1/3/2}
 .part-pad [data-action=up]{grid-area:1/2}
 .part-pad [data-action=down]{grid-area:2/2}
 .part-pad [data-action=next]{grid-area:1/3/3/4}
-.part-pad [data-action=up] i{transform:translateY(2px)}
-.part-pad [data-action=down] i{transform:translateY(-2px)}
-.part-pad [data-action=prev] i{transform:translateX(2px)}
-.part-pad [data-action=next] i{transform:translateX(-2px)}
+.part-pad [data-action=up] i{transform:translateY(3px)}
+.part-pad [data-action=down] i{transform:translateY(-3px)}
+.part-pad [data-action=prev] i{transform:translateX(4px)}
+.part-pad [data-action=next] i{transform:translateX(-4px)}
 .desk .part-pad button:disabled{color:var(--idle-mark);cursor:default}
 .desk .part-pad .tool:enabled:active{color:var(--live-ink)}
 .desk .part-pad .tool:enabled:active i{scale:.86}
 .desk :is(.drag-mode,.part-pad button):focus-visible{outline:2px solid var(--live-ink);outline-offset:-3px}
 @media(hover:hover){
  .desk .part-pad .tool:enabled:hover{color:var(--live-ink)}
- .desk .drag-mode:hover,.desk #path .path-choice:has(select:enabled):hover{
+ .desk .drag-mode:hover{color:var(--live-ink);--face-bg:var(--well)}
+ .desk #path .path-choice:has(select:enabled):hover{
   color:var(--live-ink);background:var(--well)
  }
 }
@@ -766,11 +757,11 @@ html:has(.desk dialog[open]){overflow:hidden}
  .desk .stagehead>.orbit-head button{width:var(--touch-target);justify-content:center;font-size:0;gap:0}
  .desk .stagehead:has(>.orbit-head:not([hidden])){flex-wrap:wrap}
  .desk .stagehead>.orbit-head:not([hidden]){order:2;flex-basis:100%;justify-content:space-between}
- .desk .controls .zoom-keys{
-  gap:0;background:var(--pick-look);border-radius:var(--pill);box-shadow:var(--pick-lift)
- }
- .desk .controls .zoom-keys .tool{padding:0;width:var(--touch-target);background:none;box-shadow:none}
- .desk .controls .zoom-keys button:active{box-shadow:var(--press-sm)}
+ .desk .controls .zoom-keys{position:relative;isolation:isolate;gap:0}
+ .desk .controls .zoom-keys::before{content:""}
+ .desk .controls .zoom-keys .tool{padding:0;width:var(--touch-target)}
+ .desk .zoom-keys .tool:not(:active)::before{content:none}
+ .desk .zoom-keys .tool:active{--face-shadow:var(--press-sm)}
  /* At a leaf the breadcrumb cube already returns to the whole drawing. */
  .desk .stagehead:has(#group-choice) [data-action=overview]{display:none}
  .desk #path:has(#group-choice) .path-kind{display:none}

@@ -31,7 +31,8 @@ async function verify(browser){
    const keys=['up','down','prev','next'].map(k=>rect('[data-action='+k+']'))
    const [up,down,prev,next]=keys,reset=rect('[data-action=reset]'),pad=rect('.controls .part-pad')
    const back=getComputedStyle(document.querySelector('.part-pad'),'::before')
-   const visible=pad.height-parseFloat(back.top)-parseFloat(back.bottom)
+   const faceWidth=pad.width-parseFloat(back.left)-parseFloat(back.right)
+   const faceHeight=pad.height-parseFloat(back.top)-parseFloat(back.bottom)
    const seamless=Array.from(document.querySelectorAll('.part-pad .tool')).every(e=>{
     const s=getComputedStyle(e)
     return s.backgroundImage==='none'&&s.boxShadow==='none'&&e.firstElementChild.dataset.icon.startsWith('chevron-')
@@ -39,7 +40,7 @@ async function verify(browser){
    const bounds=b=>[b.left-pad.left,b.top-pad.top,b.width,b.height]
    const overlap=(a,b)=>a.left<b.right-.1&&a.right>b.left+.1&&a.top<b.bottom-.1&&a.bottom>b.top+.1
    return {collisions,width:canvas.width,height:canvas.height,
-    seamless,pad:[pad.width,pad.height,visible],slots:keys.map(bounds),
+    seamless,pad:[pad.width,pad.height,faceWidth,faceHeight],slots:keys.map(bounds),
     targets:keys.every((k,i)=>k.width>=24&&k.height>=24&&k.right<=innerWidth+.1&&
       !overlap(k,reset)&&keys.every((b,j)=>i===j||!overlap(k,b))),
     contained:canvas.bottom<=model.bottom+.1&&canvas.top>=rect('.orbit-head').bottom-.1,
@@ -47,9 +48,9 @@ async function verify(browser){
     direction:up.top<down.top&&prev.left<next.left&&next.right>model.left+model.width/2}
   })
   assert.deepEqual(result.collisions,[])
-  // Visible surface follows the zoom control. Hit areas extend 2px on each side.
+  // Only the visible surface shrinks. The four touch targets retain their size.
   assert(result.seamless)
-  assert.deepEqual(result.pad,[96,48,44])
+  assert.deepEqual(result.pad,[96,48,88,36])
   assert.deepEqual(result.slots,[[32,0,32,24],[32,24,32,24],[0,0,32,48],[64,0,32,48]])
   assert.ok(result.contained&&result.width>0&&result.height>0,JSON.stringify(result))
   assert(result.bottom&&result.targets&&result.direction,JSON.stringify(result))
@@ -68,7 +69,7 @@ async function verify(browser){
  assert.equal(await page.locator('#model').getAttribute('data-view'),'assembled')
  await check()
  assert.deepEqual(errors,[])
- console.log(engine,'PASS 96×44 surface, 32×48 sides, 32×24 centre, viewport bounds, zoom, reset and assembly')
+ console.log(engine,'PASS 88×36 surface, 32×48 sides, 32×24 centre, viewport bounds, zoom, reset and assembly')
 }
 ;(async()=>{
  const browser=await ({webkit,chromium})[engine].launch(engine==='chromium'?{args:['--enable-unsafe-swiftshader']}:{})
