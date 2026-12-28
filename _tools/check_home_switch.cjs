@@ -103,6 +103,13 @@ async function check(browser,touch){
  await reduce(false)
  await press(page.locator('[data-action=route]'))
  const supply=await watch('.supply-views')
+ const choices=page.locator('.supply-views label')
+ assert.deepEqual(await choices.allTextContents(),['','',''])
+ for(const name of ['지도','카드','표']){
+  const item=page.locator('.supply-views').getByRole('radio',{name,exact:true})
+  assert(await item.isVisible())
+  assert(await item.locator('..').locator('i.kit-icon').isVisible())
+ }
  const view=async(value,slides)=>{
   await supply.state(value,slides)
   assert.equal(await page.locator('.supply-body').getAttribute('data-view'),value)

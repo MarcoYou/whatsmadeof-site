@@ -39,7 +39,7 @@ import {segment, selectSegment} from './segments.js?v=seg1'
 
 const picker = segment({
   className: 'supply-views', name: 'supplyView', label: '공급망 보기 방식',
-  selected: 'cards',
+  selected: 'cards', iconOnly: true,
   options: [
     {value: 'map', label: '지도', icon: 'globe'},
     {value: 'cards', label: '카드', icon: 'grid'},

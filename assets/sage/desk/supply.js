@@ -65,7 +65,7 @@ function updateHeader(){
  const link=partAnchor(part,ic('cube')+back,'kit-label pill')
  const head=panel.querySelector('.supply-head')
  if(!head){
-  const seg=segment({className:'supply-views',label:'공급망 보기 방식',name:'supplyView',options:views,selected:view})
+  const seg=segment({className:'supply-views',label:'공급망 보기 방식',name:'supplyView',iconOnly:true,options:views,selected:view})
   panel.innerHTML=`<div class="subhead supply-head"><h1 class="kit-title" tabindex="-1">공급망</h1>${seg}${link}</div>`
   q('.supply-views').onchange=e=>changeSupply(e.target,{view:e.target.value})
   return
