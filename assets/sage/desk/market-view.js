@@ -11,9 +11,9 @@ export function marketView({markets,esc,ic}){
  const countries=[...new Set(entries.map(z=>z.country).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'ko'))
  const exchanges=new Map(entries.flatMap(z=>z.listings.map(l=>[l.mic,title(l)])))
  const option=(value,label)=>`<option value="${esc(value)}">${esc(label)}</option>`
- const controls=()=>!entries.length?'':`<div class="market-filters">
-  <select id="firmCountry" class="kit-label" aria-label="기업 소재 국가">${option('','모든 국가')}${countries.map(c=>option(c,countryName(c))).join('')}${entries.some(z=>!z.country)?option('-','소재지 미확인'):''}</select>
-  <select id="firmMarket" class="kit-label" aria-label="상장시장">${option('','모든 시장')}${[...exchanges].sort((a,b)=>a[1].localeCompare(b[1],'ko')).map(([k,n])=>option(k,n)).join('')}${entries.some(z=>!z.listings.length)?option('-','상장 미확인'):''}</select></div>`
+ const controls=filterPicker=>!entries.length?'':`<div class="market-filters">
+  ${filterPicker(`<select id="firmCountry" class="kit-label" aria-label="기업 소재 국가">${option('','모든 국가')}${countries.map(c=>option(c,countryName(c))).join('')}${entries.some(z=>!z.country)?option('-','소재지 미확인'):''}</select>`)}
+  ${filterPicker(`<select id="firmMarket" class="kit-label" aria-label="상장시장">${option('','모든 시장')}${[...exchanges].sort((a,b)=>a[1].localeCompare(b[1],'ko')).map(([k,n])=>option(k,n)).join('')}${entries.some(z=>!z.listings.length)?option('-','상장 미확인'):''}</select>`)}</div>`
  function filter(ids,country,market){
   return ids.filter(id=>{
    const row=records[id]

@@ -43,7 +43,24 @@
 .scene-part [data-img]{height:130px}
 .scene-part .kit-body{display:block;color:var(--ink-2);margin-top:var(--space-2)}
 .page-card input,.page-card select{background:var(--well);border:0;min-height:var(--space-9);padding:var(--space-3) var(--space-5);width:100%;border-radius:var(--pill);box-shadow:var(--press-sm)}
-.page-card select{margin-top:var(--space-2)}
+/* Keep the label out of the inset arrow, even when the option is long. */
+.filter-picker{
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-width:0;margin-top:var(--space-2);
+ --picker-inset:var(--space-4);--picker-icon:16px
+}
+.filter-picker>select,.filter-picker>.kit-icon{grid-area:1/1}
+.filter-picker>select{
+ appearance:none;-webkit-appearance:none;min-width:0;cursor:pointer;text-overflow:ellipsis;
+ padding-inline-end:calc(var(--picker-inset) + var(--picker-icon) + var(--space-2))
+}
+.filter-picker>.kit-icon{
+ justify-self:end;margin-inline-end:var(--picker-inset);pointer-events:none;
+ width:var(--picker-icon);height:var(--picker-icon);color:var(--ink-2)
+}
+@media(forced-colors:active){
+ .filter-picker>select{appearance:auto;-webkit-appearance:auto;padding-inline-end:var(--space-3)}
+ .filter-picker>.kit-icon{display:none}
+}
 .desk .page-card .firm-list{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .page-card details>p,.page-card .quote{margin:0;color:var(--ink-2)}
 .page-card table{border-collapse:collapse;width:100%;table-layout:auto;font-variant-numeric:tabular-nums}

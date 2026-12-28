@@ -4,7 +4,7 @@ import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=seg1'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=layers3'
 import {viewDefaults} from './view-defaults.js?v=layers3'
 import {supplyPage} from './supply.js?v=seg2'
-import {marketView} from './market-view.js?v=input1'
+import {marketView} from './market-view.js?v=inset1'
 import {companyDirectory} from './company-names.js'
 import {homePanels,retainVisits} from './home.js?v=seg1'
 import {favorites} from './favorites.js'
@@ -15,6 +15,8 @@ import {makerPicker,modelPicker} from './model-picker.js?v=genie1'
 import tesla from './tesla.js'
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
 const ic=k=>`<i class="kit-icon" data-icon="${k}" aria-hidden="true"></i>`
+// Keep the device picker and give its closed state the same inset in every browser.
+const filterPicker=select=>`<span class="filter-picker">${select}${ic('chevron-down')}</span>`
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 
 const norm=s=>String(s).toLowerCase().replace(/[\s·.()_-]/g,'').replaceAll('스타쉽','스타십')
@@ -356,7 +358,8 @@ function otherPage(which,arg,subkey){
  const input=(id,text)=>`<input class="kit-label" type="search" aria-label="${text}" placeholder="${text}" id="${id}">`
  if(which==='catalog'){
   const filter=+arg>=0&&arg!==''&&sectors[+arg]?sectors[+arg]:''
-  return block('검색과 필터',savedLink(arg==='saved')+`<select class="kit-label" id="sector" aria-label="제품 분야"><option value="">전체 분야</option>${sectors.map((s,i)=>`<option value="${i}" ${s===filter?'selected':''}>${esc(s)}</option>`).join('')}</select>${typePicker()}${input('findProduct','품목명, 부품, 소재 검색')}${arg==='saved'?'':productList(unique([...recent,...links('root')]).slice(0,4))}`,'catalog-controls')+block('품목과 공정',`<div id="catalogResults"></div>`,'catalog-results')
+  const sectorPicker=`<select class="kit-label" id="sector" aria-label="제품 분야"><option value="">전체 분야</option>${sectors.map((s,i)=>`<option value="${i}" ${s===filter?'selected':''}>${esc(s)}</option>`).join('')}</select>`
+  return block('검색과 필터',savedLink(arg==='saved')+filterPicker(sectorPicker)+filterPicker(typePicker())+`${input('findProduct','품목명, 부품, 소재 검색')}${arg==='saved'?'':productList(unique([...recent,...links('root')]).slice(0,4))}`,'catalog-controls')+block('품목과 공정',`<div id="catalogResults"></div>`,'catalog-results')
  }
  if(which==='home')return ['recent','trends'].map(key=>`<section class="kit-card page-card home-${key}"></section>`).join('')
  if(which==='firms'){
@@ -369,7 +372,7 @@ function otherPage(which,arg,subkey){
    const found=matches(s,firm)
    return `<div class="cross-firm">${productLink(s,firmRoute(firm),`근거 ${found.flatMap(r=>r[3].filter(e=>e[0]===firm)).length}건`)}<div>${found.map(([k,n])=>`<a class="kit-label" href="${href(s,firmRoute(firm,k))}">${esc(n)}${ic('chevron-right')}</a>`).join('')}</div></div>`
   }).join('')
-  return block('기업 '+allFirms.length+'곳',input('firmSearch','기업명, 티커, 종목코드 검색')+market.controls()+'<div class="firm-list"></div>','firm-choices')+block(info[0],`<div class="company-summary kit-label">${logo(firm)}<div class="firm-label">${alternate(firm)?`<div class="original-name" lang="en">${esc(alternate(firm))}</div>`:''}<span class="kit-caption">관련 제품 ${ordered.length}종</span></div></div>${market.details(firm)}${scope}${listing}`,'firm-detail')
+  return block('기업 '+allFirms.length+'곳',input('firmSearch','기업명, 티커, 종목코드 검색')+market.controls(filterPicker)+'<div class="firm-list"></div>','firm-choices')+block(info[0],`<div class="company-summary kit-label">${logo(firm)}<div class="firm-label">${alternate(firm)?`<div class="original-name" lang="en">${esc(alternate(firm))}</div>`:''}<span class="kit-caption">관련 제품 ${ordered.length}종</span></div></div>${market.details(firm)}${scope}${listing}`,'firm-detail')
  }
  if(which==='scenes'){
   const v=Object.hasOwn(views,arg)?arg:defaultScene
@@ -391,7 +394,7 @@ function otherPage(which,arg,subkey){
     ?`<p class="kit-label">맥 스튜디오 전용 도면은 아직 없어요. 통합 메모리 구조를 비교해 보세요.</p>
       <div class="catalog-tiles">${productLink('ai-dgx-spark','products/all','구조 비교 예시')}</div>`
     :productList(productsHere)
-  return block('산업 분야',sel+scene+list)+block(places[key][0],`<p class="kit-body">${esc(places[key][2])}</p>`+examples)
+  return block('산업 분야',filterPicker(sel)+scene+list)+block(places[key][0],`<p class="kit-body">${esc(places[key][2])}</p>`+examples)
  }
  const topic=tradeKeys.includes(arg)?arg:tradeKeys.find(t=>topics[t]?.includes(slug))||tradeKeys[0]
  const group=trade.products[topic],yr=trade.years.includes(subkey)?subkey:trade.years.at(-1)
@@ -402,7 +405,7 @@ function otherPage(which,arg,subkey){
   const i=trade.years.indexOf(yr),n=values[i]
   return `<tr><td>${esc(country(start))} → ${esc(country(end))}<small class="kit-caption">${esc(ref[kind]||kind)} · ${esc(code)}${months?' · '+esc(months[i])+'개월':''}</small></td><td>${n==null?'미수록':esc(n.toLocaleString('ko-KR',{maximumFractionDigits:2}))+(unit==='NO'?'개':' USD')}</td></tr>`
  }).join('')
- return block('교역 품목',tradeKeys.map(k=>linkTo('world/'+k+'/'+yr,trade.products[k].title,'globe',k===topic)).join(''))+block(group.title,`<select class="kit-label" id="trade-year" data-topic="${topic}" aria-label="교역 연도">${trade.years.map(y=>`<option value="${y}" ${yr===y?'selected':''}>${y}년</option>`).join('')}</select>`+note(group.note)+`<table class="trade-list"><thead><tr><th>수출국 → 수입국</th><th>교역 규모</th></tr></thead><tbody>${rows}</tbody></table>`+note('품목별 국가 통계로 개별 기업의 거래를 확인할 수 없습니다.')+productList(topics[topic]||[]))
+ return block('교역 품목',tradeKeys.map(k=>linkTo('world/'+k+'/'+yr,trade.products[k].title,'globe',k===topic)).join(''))+block(group.title,filterPicker(`<select class="kit-label" id="trade-year" data-topic="${topic}" aria-label="교역 연도">${trade.years.map(y=>`<option value="${y}" ${yr===y?'selected':''}>${y}년</option>`).join('')}</select>`)+note(group.note)+`<table class="trade-list"><thead><tr><th>수출국 → 수입국</th><th>교역 규모</th></tr></thead><tbody>${rows}</tbody></table>`+note('품목별 국가 통계로 개별 기업의 거래를 확인할 수 없습니다.')+productList(topics[topic]||[]))
 }
 function setupPage(which,arg,view){
  if(which==='catalog'){
