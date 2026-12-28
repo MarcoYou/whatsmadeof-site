@@ -15,7 +15,7 @@ const notesByKey={
 }
 export const foldables={
  'iphone-duo':{
-  size:[164.6,117.8,5.2,12.1],finish:['#303e5b','#1c263b','#7786a2'],apple:true,hinge:'vertical',
+  size:[164.6,117.8,5.2,12.1],finish:['#f3f1ed','#a8a59f','#fffefa'],apple:true,hinge:'vertical',
   lenses:[[14.2,14.7,8.55],[32.3,14.7,8.55]],flash:[48.8,20],usb:123.4,inner:[49.1,10.1],outer:[154.3,10],
   cells:[[5.2,30.8,69.8,99.6],[95,18,161,99]],coil:[39,61,21],
   note:'힌지 왼쪽의 L자형 배터리가 로직보드를 감싸고, 오른쪽 커버 화면 아래에는 더 큰 배터리가 있습니다.',

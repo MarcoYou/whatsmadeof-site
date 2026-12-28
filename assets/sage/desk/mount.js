@@ -1,8 +1,8 @@
-import {families,roots,drawings,handsets,phone,modelFor,preferredPhone,inFamily,pickProducts} from './families.js?v=phone1'
-import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js?v=phone1'
+import {families,roots,drawings,handsets,phone,modelFor,preferredPhone,inFamily,pickProducts} from './families.js?v=duo2'
+import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js?v=duo2'
 
-import {modelIndex} from './item-catalog.js?v=phone1'
-import {itemFilter,itemPicker} from './item-picker.js?v=phone1'
+import {modelIndex} from './item-catalog.js?v=duo2'
+import {itemFilter,itemPicker} from './item-picker.js?v=duo2'
 import {storyCard} from './item-story.js?v=fold1'
 import {partNav} from './part-nav.js'
 import {segment,selectSegment} from './segments.js?v=seg1'
@@ -45,7 +45,7 @@ const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 export function mount({slug,maker,makes,platform,data,buildPhone,index,href,go,geo,brands,kinds,names,markets,movers,views,places,sceneAtlas,trade,initialRoute='',initialView}){
 let phoneVariant=data.art?.variant
-const thumb=(s,variant)=>s===phone?'assets/sage/phones/'+(variant||phoneVariant||preferredPhone())+'.webp?v=phone1':productPreview(s)
+const thumb=(s,variant)=>s===phone?'assets/sage/phones/'+(variant||phoneVariant||preferredPhone())+'.webp?v=duo2':productPreview(s)
 const {companies,page}=data.data,{nodes,title,sector}=page
 const localFirms=all=>Object.fromEntries(Object.entries(all).filter(([id])=>companyIDs.has(id)))
 const originals=localFirms({...index.companies,...comparisonFirms})

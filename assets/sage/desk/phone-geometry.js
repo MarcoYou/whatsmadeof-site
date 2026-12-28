@@ -3,7 +3,7 @@
 // fitted to repair photographs, not metrology. See _tools/phone-art.md.
 import {orthographic} from './orthographic.js'
 import {phoneHinge,splitLeaves,articulate,spine} from './hinge.js'
-import {foldables,drawFoldable} from './foldables.js'
+import {foldables,drawFoldable} from './foldables.js?v=duo2'
 export const layouts={
  ...foldables,
  'iphone-16':{

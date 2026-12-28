@@ -28,7 +28,7 @@
 
 `foldables.js`에서 모델별 치수와 셀 윤곽, 케이블, 충전 단자, 힌지, 외부 화면, 카메라 위치를 정의한다. 바깥쪽에서 펼쳐 본 좌표를 사용한다. 외관과 반분해는 펼친 상태로 시작하며 외부 커버 화면은 꺼진 상태다. 기존 탐색과 즐겨찾기 경로를 유지하기 위해 프레임과 힌지는 `L0-1`로, 후면과 바깥 화면은 `L0-0`으로, 두 셀은 `L1-2`로 함께 선택한다.
 
-- [아이폰 듀오 국내 사양](https://www.apple.com/kr/iphone-duo/specs/)과 [Apple 내부 사진](https://support.apple.com/en-gb/127676), [iFixit 분해](https://www.ifixit.com/News/119895/iphone-duo-teardown)를 대조했다. 후면 유리와 커버 화면을 분리한 서로 다른 사진을 세로 힌지를 기준으로 맞췄다. 선택한 색은 나이트 스카이다.
+- [아이폰 듀오 국내 사양](https://www.apple.com/kr/iphone-duo/specs/)과 [Apple 내부 사진](https://support.apple.com/en-gb/127676), [iFixit 분해](https://www.ifixit.com/News/119895/iphone-duo-teardown)를 대조했다. 후면 유리와 커버 화면을 분리한 서로 다른 사진을 세로 힌지를 기준으로 맞췄다. 후면과 힌지는 스타 화이트로 표현했다.
 - [갤럭시 Z 플립8 국내 사양](https://www.samsung.com/sec/smartphones/galaxy-z-flip8/specs/)과 SM-F776X 수리 가이드 1.0의 46·91·98·113·185·202쪽을 참고했다. 위쪽 카메라 두 개의 크기, 상단 보드와 배터리, 아래쪽 단자와 리본을 대조했다. 선택한 색은 핑크다.
 - [갤럭시 Z 폴드8 국내 사양](https://www.samsung.com/sec/smartphones/galaxy-z-fold8/specs/)과 SM-F971X 수리 가이드 1.1의 104·121·129·137·145쪽에서 앞뒤 카메라, 배터리 옆 기판과 무선충전 코일 둘레의 케이블 위치를 확인했다. 일반형의 라벤더를 선택했다. 표면 색은 제품 사진과 대조한 근사값이다.
 
