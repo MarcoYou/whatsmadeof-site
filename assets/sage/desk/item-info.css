@@ -1,0 +1,80 @@
+/* The 03 information card shares the desk's typography, wells and logo recess. */
+.desk .detail{gap:var(--space-3);overscroll-behavior:contain}
+.desk .detail :is(.reading,.attributes){gap:var(--space-2);grid-template-columns:minmax(0,1fr)}
+.desk .detail :is(#spec,.story-step small,.single-model){color:var(--ink-2)}
+.desk .detail .sources h3{margin:0 0 var(--space-2)}
+.desk .detail #story{display:grid;gap:var(--space-3)}
+.desk #story:empty{display:none}
+.desk .story-title{display:flex;align-items:center;gap:var(--space-1);color:var(--live-ink);font-weight:var(--weight-semibold)}
+.desk .story-flow{display:flex;gap:var(--space-1);align-items:flex-start}
+.desk .story-step{flex:1;display:grid;justify-items:center;text-align:center;gap:var(--space-1);overflow-wrap:anywhere;word-break:keep-all;text-wrap:balance}
+.desk .story-step img{width:100%;max-width:84px;height:var(--space-9);object-fit:contain}
+[data-theme=dark] .desk .story-step img{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ink) 42%,transparent))}
+.desk .story-step span{display:grid;place-items:center;width:100%}
+.desk #story i{flex:none;width:var(--space-4);height:var(--space-4)}
+.desk .story-flow>i{margin-top:var(--space-4);color:var(--ink-2)}
+.desk .story-step :is(b,small){font-weight:var(--weight-semibold);line-height:1.42}
+.desk .story-qa{display:grid;gap:var(--space-1)}
+.desk .story-qa h3{word-break:keep-all;overflow-wrap:anywhere}
+.desk .attributes:not(:has(>.place:not([hidden]))){display:none}
+.desk .item-chips{display:flex;align-items:center;gap:var(--space-1);white-space:nowrap}
+.desk .item-chips button,.desk #hide{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:var(--touch-target);min-width:var(--touch-target);border-radius:var(--radius-full);color:var(--ink-2);touch-action:manipulation}
+.desk .item-chips .chip-face{display:block;min-width:var(--touch-target);padding:var(--space-1) var(--space-2);border-radius:var(--radius-full);background:var(--well);font-weight:var(--weight-semibold);line-height:20px;white-space:nowrap}
+.desk .item-chips .more{margin-left:auto}
+.desk .item-chips button[aria-expanded=true] .chip-face{box-shadow:var(--press-sm);color:var(--live-ink)}
+.desk .item-chips [aria-pressed=true] .chip-face,.desk .item-chips .maker[aria-pressed=true]{
+ box-shadow:var(--edge),var(--lift-sm);color:var(--live-ink);background:var(--surface)
+}
+.desk .item-chips .maker{gap:var(--space-2);height:var(--space-9);font-weight:var(--weight-semibold)}
+.desk .item-chips .maker:has(.firm-title){padding-inline:6px var(--space-2);gap:var(--space-1)}
+.desk .item-chips .maker[aria-pressed=false] .badge{opacity:.75}
+.desk #makers{gap:calc(var(--space-1) / 2)}
+.desk .item-chips.short-row button:first-child{flex:0 1 auto}
+.desk .item-chips.short-row :is(.chip-face,.firm-title){overflow:hidden;text-overflow:ellipsis}
+.desk .item-chips :is(.single-model,.single-maker){white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.desk .single-maker{display:inline-flex;gap:var(--space-2);align-items:center}
+.desk :is(.item-chips,#popup) .badge{height:28px;width:28px}
+.desk #popup{position:fixed;z-index:20;padding:var(--space-2);border-radius:var(--radius-tile);box-shadow:var(--edge),var(--lift-sm),0 9px 21px color-mix(in srgb,var(--shade) 28%,transparent);background:var(--surface)}
+.desk .picker-search{display:flex;align-items:center;margin:0 0 var(--space-3);padding-left:var(--space-3);background:var(--well);box-shadow:var(--press-sm);border-radius:var(--radius-full);gap:var(--space-2);height:var(--touch-target);color:var(--ink-2);cursor:text}
+.desk #popup .kit-icon{width:var(--space-4);height:var(--space-4);flex:none}
+.desk #query{min-width:0;flex:1;height:var(--touch-target);padding:0;border:0;outline:none;background:none;color:var(--ink);font:inherit;font-size:16px;appearance:none}
+#query::-webkit-search-cancel-button{display:none}
+#query::placeholder{font-size:var(--fs-label);color:var(--ink-2);opacity:1}
+.picker-search:has(:focus-visible){outline:2px solid var(--live-ink);outline-offset:1px}
+#options{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--ink-2) transparent}
+.desk #options button{display:flex;align-items:center;gap:var(--space-2);min-height:var(--touch-target);width:100%;padding:var(--space-2);text-align:left;border-radius:var(--radius-tile);word-break:keep-all;overflow-wrap:anywhere}
+#options button[aria-selected=true]{background:var(--well);color:var(--live-ink)}
+#options .opt-main{flex:1;min-width:0;line-height:19px}
+#options .opt-note{color:var(--ink-2);text-align:right;max-width:44%;line-height:17px}
+#options button[aria-selected=true] .opt-main{font-weight:var(--weight-bold)}
+#options button.key{outline:2px solid var(--live-ink);outline-offset:-2px}
+#empty{text-align:center;color:var(--ink-2);margin:var(--space-5) 0}
+@media(hover:hover){
+ .desk #options button:hover,.desk #hide:hover,.desk .item-chips:not(:has([aria-expanded=true])) button:hover{color:var(--live-ink)}
+ .desk .item-chips button.maker:hover .badge{opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ .desk .item-chips :is(.chip-face,.maker){transition:background-color var(--quick),color var(--quick),box-shadow var(--quick)}
+ .desk .item-chips:has([aria-expanded=true]) :is(.chip-face,.maker){transition:none}
+}
+@media(min-width:721px) and (max-width:1179px){
+ .desk .detail{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;align-items:start}
+ .desk .detail .reading{grid-row:2/4}
+ .desk .detail .sources{grid-column:2}
+}
+@media(max-width:355px){
+ .desk #options button{padding-inline:var(--space-1);gap:var(--space-1)}
+}
+@container info (max-height:660px){
+ .desk .detail #story{gap:var(--space-2)}
+ .desk .detail .story-step{gap:0}
+ .desk .detail .story-step img{height:var(--space-8)}
+ .desk .detail .story-flow>i{margin-top:var(--space-3)}
+ .desk .detail .sources h3{margin-bottom:var(--space-1)}
+ .desk .detail #models{margin-block-end:calc(-1 * var(--space-1))}
+}
+/* Keep both shared searches legible inside the narrow catalogue and dialog. */
+.desk #findProduct{padding-inline:var(--space-3)}
+.desk :is(#findProduct,#inside input[type=search])::placeholder{color:var(--ink-2);opacity:1}
+.desk #findProduct::placeholder{font-size:var(--fs-caption)}
+.desk #inside input[type=search]:focus-visible{outline:2px solid var(--live-ink);outline-offset:-2px}

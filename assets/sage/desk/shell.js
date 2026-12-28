@@ -21,14 +21,17 @@ export default `<main class="desk"><div class="kit-shell surround" aria-hidden="
 <div id="explorer"><div class="identity"></div>
 <section class="kit-card detail"><div class="line"><h2 class="kit-label"><i class="kit-icon" data-icon="flow" aria-hidden="true"></i>부품 정보</h2><button data-action="detail" class="tool flat" title="부품 정보 확대" aria-label="부품 정보 확대"><i class="kit-icon" data-icon="expand" aria-hidden="true"></i></button></div>
 <div class="reading"><div class="marked-name"><h3 id="part" class="kit-heading" aria-live="polite" aria-atomic="true"></h3></div>
+<div id="models" class="item-chips" role="group" aria-label="모델" hidden></div>
 <p id="spec" class="kit-body"></p>
+<div id="story"></div>
 <p class="part-quantity kit-caption" hidden>수량 <span class="kit-label" id="quantity"></span></p></div>
 <div class="attributes">
+<div class="place" hidden><span class="kit-caption"><i class="kit-icon" data-icon="ruler" aria-hidden="true"></i>사양</span><span class="kit-label" id="model-spec"></span></div>
 <div class="place"><span class="kit-caption"><i class="kit-icon" data-icon="pin" aria-hidden="true"></i>구조 위치</span><span class="kit-label" id="location"></span></div>
-<button class="place" data-action="materials"><span class="kit-caption"><i class="kit-icon" data-icon="layers" aria-hidden="true"></i>구성 소재 <i class="kit-icon" data-icon="chevron-right" aria-hidden="true"></i></span><span id="mats" class="kit-label"></span></button>
+<button class="place" data-action="materials"><span class="kit-caption"><i class="kit-icon" data-icon="layers" aria-hidden="true"></i>소재 <i class="kit-icon" data-icon="chevron-right" aria-hidden="true"></i></span><span id="mats" class="kit-label"></span></button>
 </div>
-<div class="sources"><button class="line kit-label" data-action="companies"><span>관련 기업 <span id="companies"></span></span><i class="kit-icon" data-icon="chevron-right" aria-hidden="true"></i></button>
-<div id="sourceRows"></div></div></section>
+<div class="sources" hidden><h3 class="kit-label" id="maker-title"></h3>
+<div id="makers" class="item-chips" role="group" aria-labelledby="maker-title"></div></div></section>
 <section class="stage" aria-label="제품 구조도"><div class="line stagehead"><h2 class="kit-label" id="path"></h2>
 <button type="button" class="tool drag-mode" data-action="drag" aria-pressed="false" hidden><i class="kit-icon" data-icon="lock" aria-hidden="true"></i></button>
 <button type="button" class="tool" id="sgSplit" hidden></button>
@@ -42,5 +45,12 @@ ${pad}</div></section>
 <section class="kit-card also"><div class="line"><h2 class="kit-label"><i class="kit-icon" data-icon="grid" aria-hidden="true"></i>연관 품목</h2><button data-action="related" class="tool flat" title="연관 품목 더 보기" aria-label="연관 품목 더 보기"><i class="kit-icon" data-icon="expand" aria-hidden="true"></i></button></div><div class="items"></div></section></section>
 <aside class="kit-card tray"><div class="line"><h2 class="kit-label"><i class="kit-icon" data-icon="layers" aria-hidden="true"></i>구성 부품 <span class="kit-caption"></span></h2><button class="kit-caption" id="all" data-action="parts">모두 펼치기</button></div>
 <div id="tree" aria-label="구성 부품 계층"></div></aside></div><article id="page" hidden></article>
+<div id="popup" role="dialog" hidden>
+ <div class="picker-search"><i class="kit-icon" aria-hidden="true" data-icon="search"></i>
+ <input id="query" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="options" aria-autocomplete="list">
+ <button type="button" id="hide" aria-label="목록 닫기"><i class="kit-icon" aria-hidden="true" data-icon="close"></i></button></div>
+ <div id="options" role="listbox"></div><p id="empty" class="kit-caption" role="status" hidden>검색 결과가 없습니다.</p>
+</div>
+<span id="announcement" class="kit-hide" role="status"></span>
 <dialog aria-labelledby="heading"><div class="line"><h2 class="kit-heading" id="heading"></h2><button data-action="close" class="tool " title="닫기" aria-label="닫기"><i class="kit-icon" data-icon="close" aria-hidden="true"></i></button></div><div id="inside"></div></dialog>
 </main>`

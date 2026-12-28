@@ -1,4 +1,7 @@
 
+import {modelIndex} from './item-catalog.js'
+import {itemFilter,itemPicker} from './item-picker.js'
+import {storyCard} from './item-story.js'
 import {partNav} from './part-nav.js'
 import {selectSegment} from './segments.js?v=seg1'
 import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=orbit1'
@@ -14,6 +17,8 @@ import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=path1'
 import {mobileNav} from './mobile-nav.js?v=genie1'
 import {makerPicker,modelPicker} from './model-picker.js?v=genie1'
 import tesla from './tesla.js'
+const indexedModels=modelIndex(products)
+const indexedMakers=[...new Set([...indexedModels.values()].flat().map(m=>m.firm).filter(Boolean))]
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
 const ic=k=>`<i class="kit-icon" data-icon="${k}" aria-hidden="true"></i>`
 // Keep the device picker and give its closed state the same inset in every browser.
@@ -32,6 +37,18 @@ const {labels:directory,find:findCompanies}=companyDirectory(originals,names,mar
 const market=marketView({markets,esc,ic})
 let firmState={query:'',country:'',exchange:''}
 const companyName=id=>directory[id]?.[0]||companies[id]?.name||''
+function modelHits(text){
+ const hits=new Set()
+ if(!norm(text))return hits
+ const matches=itemFilter(text,indexedMakers,findCompanies,companyName)
+ for(const [path,models] of indexedModels){
+  if(models.some(m=>matches(m.firm,m))){
+   hits.add(path)
+   hits.add(path.split('/')[0])
+  }
+ }
+ return hits
+}
 const originalName=id=>originals[id]?.[0]||companyName(id)
 const alternate=id=>originalName(id)===companyName(id)?'':originalName(id)
 const companyLabel=id=>[companyName(id),alternate(id)].filter(Boolean).join(' · ')
@@ -279,10 +296,11 @@ function reveal(){
  scrollIn(treeView,branch.querySelector('[data-key][aria-pressed=true]'))
  scrollIn(treeView,branch.querySelector('.inside-tree'))
 }
+const picker=itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc,signal})
+const story=storyCard({slug,nodes,name,stage,groups,children,thumb,drawingView,esc,ic})
 function refreshInfo(k){
  q('.detail').scrollTop=0
- const ms=recipes(k),refs=edges(k)
- const ids=firms(k)
+ const ms=recipes(k)
  const whole=k==='root',section=(stage?'공정':whole?kindOf(slug).split(' · ')[0]:nodes[k].parts.length||!k.includes('-')?'부품':'소재')+' 정보'
  q('.detail h2').innerHTML=ic(whole&&!stage?'cube':'flow')+section
  for(const attr of ['title','aria-label'])q('[data-action=detail]').setAttribute(attr,section+' 확대')
@@ -295,13 +313,13 @@ function refreshInfo(k){
  q('.reading .favorite')?.remove()
  if(!whole)q('#part').insertAdjacentHTML('afterend',star(slug,k,name(k)))
  const spec=(modelY&&tesla[k]?.role)||nodes[k].spec
- q('#spec').textContent=whole&&(!spec||spec==='일반 구조 (특정 모델 없음)')?roleDescription(slug):spec||page.model||title
+ q('#spec').textContent=whole?(slug==='semiconductor-nvme-ssd'?'전원을 꺼도 데이터가 남는 반도체 저장장치입니다.':roleDescription(slug)):spec||name(k)
+ const showsPath=story(k)
+ picker.show(k)
+ q('#location').parentElement.hidden=whole||showsPath&&!(modelY&&tesla[k]?.location)
  q('#location').textContent=whole?sector+' · '+kindOf(slug):(modelY&&tesla[k]?.location)||(stage?(groups.indexOf(k)+1)+'번째 공정':parent(k)===k?title:name(parent(k)))
- q('#mats').textContent=ms.slice(0,3).join(' · ')+(ms.length>3?' 외 '+(ms.length-3)+'종':'')||'자료 없음'
- q('#companies').textContent=ids.length?ids.length+'곳':'미확인'
- const rank=['보도','사양 자료','정비 자료','타 연식 보도','공시 제품군','제조 예시','설계 예시','소재 예시']
- const uniqueRecords=ids.map(id=>refs.find(e=>e.id===id)).sort((a,b)=>(rank.indexOf(a.kind)+1||99)-(rank.indexOf(b.kind)+1||99))
- q('#sourceRows').innerHTML=uniqueRecords.slice(0,5).map(e=>`<button class="company" title="${esc(companyLabel(e.id))}" data-firm="${esc(e.id)}">${logo(e.id)}<span class="kit-label">${esc(companyName(e.id))}</span><span class="kit-caption">${esc(e.kind)}</span></button>`).join('')||`<p class="kit-caption">연결된 기업 자료가 없습니다.</p>`
+ q('#mats').textContent=ms.slice(0,3).map(m=>m.replace(/ [(][^)]*미기재[)]$/,'')).join(' · ')+(ms.length>3?' 외 '+(ms.length-3)+'종':'')
+ q('#mats').parentElement.hidden=!ms.length
 }
 
 const supply=supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView,slug,logo,stage,label,publicTitle:title})
@@ -340,10 +358,12 @@ function refresh(){
 }
 function details(){
  const k=current,targets=links(k),qty=quantityLabel(slug,k)
- show(name(k),`<p class="kit-body">${esc(q('#spec').textContent)}</p>${qty?note('수량 · '+qty):''}${note((k==='root'?'산업 분야':'구조 위치')+' · '+q('#location').textContent)}${note('구성 소재 · '+(recipes(k).join(' · ')||'미기재'))}${linkTo('supply/'+k+'/cards','관련 기업 '+firms(k).length+'곳','flow')}${(k==='root'?groups:children(k)).map(partRow).join('')}${targets.length?productList(targets):''}`)
+ const description=(modelY&&tesla[k]?.role)||nodes[k].spec
+ const selection=q('#announcement').textContent,spec=q('#model-spec').textContent
+ show(name(k),`<p class="kit-body">${esc(q('#spec').textContent)}</p>${selection?note('선택 · '+selection):''}${spec?note('사양 · '+spec):''}${description&&description!==q('#spec').textContent?note(description):''}${qty?note('수량 · '+qty):''}${note((k==='root'?'산업 분야':'구조 위치')+' · '+q('#location').textContent)}${note('소재 · '+(recipes(k).join(' · ')||'미기재'))}${linkTo('supply/'+k+'/cards','관련 기업 '+firms(k).length+'곳','flow')}${(k==='root'?groups:children(k)).map(partRow).join('')}${targets.length?productList(targets):''}`)
 }
 function materials(){
- show(name(current)+' 구성 소재',graph.materialList(family(current),origin)||note('이 항목의 구성 소재는 확인되지 않았습니다.'))
+ show(name(current)+' 소재',graph.materialList(family(current),origin)||note('이 항목의 소재는 확인되지 않았습니다.'))
 }
 
 // A product switch always goes through the same in-page router.
@@ -370,7 +390,7 @@ function otherPage(which,arg,subkey){
  if(which==='catalog'){
   const filter=+arg>=0&&arg!==''&&sectors[+arg]?sectors[+arg]:''
   const sectorPicker=`<select class="kit-label" id="sector" aria-label="제품 분야"><option value="">전체 분야</option>${sectors.map((s,i)=>`<option value="${i}" ${s===filter?'selected':''}>${esc(s)}</option>`).join('')}</select>`
-  return block('검색과 필터',savedLink(arg==='saved')+filterPicker(sectorPicker)+filterPicker(typePicker())+`${input('findProduct','품목명, 부품, 소재 검색')}${arg==='saved'?'':productList(unique([...recent,...links('root')]).slice(0,4))}`,'catalog-controls')+block('품목과 공정',`<div id="catalogResults"></div>`,'catalog-results')
+  return block('검색과 필터',savedLink(arg==='saved')+filterPicker(sectorPicker)+filterPicker(typePicker())+`${input('findProduct','품목명, 부품, 소재, 기업 검색')}${arg==='saved'?'':productList(unique([...recent,...links('root')]).slice(0,4))}`,'catalog-controls')+block('품목과 공정',`<div id="catalogResults"></div>`,'catalog-results')
  }
  if(which==='home')return ['recent','trends'].map(key=>`<section class="kit-card page-card home-${key}"></section>`).join('')
  if(which==='firms'){
@@ -428,10 +448,13 @@ function setupPage(which,arg,view){
   }
   const run=()=>{
    const word=norm(search.value)
+   const models=modelHits(search.value)
+   const companyHits=new Set(word?findCompanies(allFirms,search.value):[])
+   const relatedFirm=row=>row[3].some(([id])=>companyHits.has(id))
    if(arg==='saved'){
     const hits=saved.list().filter(({slug:s,id,title,sector,name})=>
      inType(s,kind.value)&&(!selector.value||sectors[Number(selector.value)]===sector)&&
-     (!word||norm([s,title,name,sector,...(products[s][2].find(row=>row[0]===id)?.[2]||[])].join(' ')).includes(word)))
+     (!word||models.has(id==='root'?s:s+'/'+id)||products[s][2].some(row=>(id==='root'||row[0]===id)&&relatedFirm(row))||norm([s,title,name,sector,...(products[s][2].find(row=>row[0]===id)?.[2]||[])].join(' ')).includes(word)))
     q('.catalog-results h2').textContent='즐겨찾기 '+hits.length+'개'
     display.innerHTML=hits.length?savedRows(hits):note(saved.count()?'검색 결과가 없습니다.':'제품명이나 부품명 옆의 별표를 누르면 여기에 저장돼요.')
     return
@@ -440,7 +463,7 @@ function setupPage(which,arg,view){
    const hits=options.filter(k=>{
     const [n,s,items]=products[k]
     if(!inType(k,kind.value)||selector.value&&sectors[Number(selector.value)]!==s)return false
-    return !word||norm([n,s,k,kindOf(k),...items.flatMap(v=>[v[1],...v[2],...graphNames(k,v[0])])].join(' ')).includes(word)
+    return !word||models.has(k)||items.some(relatedFirm)||norm([n,s,k,kindOf(k),...items.flatMap(v=>[v[1],...v[2],...graphNames(k,v[0])])].join(' ')).includes(word)
    })
    q('.catalog-results h2').textContent='품목과 공정 '+hits.length+'종'
    display.innerHTML=hits.length?productList(hits):note('검색 결과가 없습니다.')
@@ -479,12 +502,12 @@ function setupPage(which,arg,view){
  }
 }
 function search(){
- show('제품과 부품 찾기','<input type="search" aria-label="제품, 부품, 소재, 기업 검색" placeholder="제품, 부품, 소재, 기업 검색"><div id="matches"></div>')
+ show('제품, 부품, 소재, 기업 찾기','<input type="search" aria-label="제품, 부품, 소재, 기업 검색" placeholder="제품, 부품, 소재, 기업 검색"><div id="matches"></div>')
  const field=inside.querySelector('input'),out=q('#matches')
  function update(){
-  const word=norm(field.value)
-  const matches=ids.filter(k=>stable(k)&&(!word?groups.includes(k):norm([name(k),...recipes(k)].join(' ')).includes(word)))
-  const keys=allKeys.filter(k=>norm([products[k][0],k,products[k][1],kindOf(k),highlight[k]||''].join(' ')).includes(word))
+  const word=norm(field.value),models=modelHits(field.value)
+  const matches=ids.filter(k=>stable(k)&&(!word?groups.includes(k):models.has(slug+'/'+k)||norm([name(k),...recipes(k)].join(' ')).includes(word)))
+  const keys=allKeys.filter(k=>models.has(k)||norm([products[k][0],k,products[k][1],kindOf(k),highlight[k]||''].join(' ')).includes(word))
   const firms=word?findCompanies(allFirms,field.value):[]
   const outside=word?allKeys.filter(k=>k!==slug&&products[k][2].some(([t,n,m])=>norm([n,...m,...graphNames(k,t)].join(' ')).includes(word))):[]
   out.innerHTML=(matches.length?note(title)+matches.map(partRow).join(''):'')+(firms.length?note('기업')+firms.map(k=>firmRow(k)).join(''):'')+note('품목과 공정 '+unique([...keys,...outside]).length+'종')+productList(unique([...keys,...outside]))
@@ -521,6 +544,7 @@ function snapshot(){
  return {...productView,catalog,cards,anchor,anchorIndex,y:scrollY,trends:stopHome?.snapshot()}
 }
 function render(route,back,via,switched,view,keyboardStep){
+ picker.close(false)
  stopHome?.()
  stopHome=null
  const [id,arg='',more='']=route.split('/')
@@ -695,7 +719,6 @@ function act(a,control){
   return show('연관 품목',(targets.length?productList(targets):'')+note(title+' · '+label)+groups.map(partRow).join(''))
  }
  if(a==='route')return renderRoute('supply/'+(focused?current:'root')+'/map')
- if(a==='companies')return renderRoute('supply/'+current+'/cards')
  if(a==='help'){
   const refs=(page.refs||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')
   show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. 아래쪽 방향 버튼으로 상하위 단계와 같은 단계의 부품을 오갈 수 있습니다. 경로의 이름을 누르면 같은 단계의 목록이 열립니다. Esc를 누르면 전체로 돌아옵니다.')+note('자물쇠를 눌러 회전을 켠 다음 도면을 끌거나 방향키를 누르세요. 방향 목록에서 앞·뒤·왼쪽·오른쪽·위·아래를 고를 수도 있습니다. 기본을 선택하거나 회전을 끄면 확대 비율과 선택한 부품을 유지한 채 원래 도면으로 돌아갑니다. 부품 배치와 두께는 설명을 위해 단순화했습니다. 두 손가락이나 +와 −로 확대·축소하고, 초기화 버튼이나 0으로 크기와 방향을 되돌리세요.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
