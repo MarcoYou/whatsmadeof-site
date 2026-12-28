@@ -1,10 +1,11 @@
+import {drawings,phone,modelFor,sceneScope} from './families.js?v=poc6'
 
 import {watchCloses} from './market.js'
 import shell from "./shell.js?v=info3"
 import index from "../supply/index.js?v=study1"
 import {rocketProjection} from "./drawing.js?v=study1"
-import {mount} from "./mount.js?v=study1"
-const aliases={starlink:'space-starlink',models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
+import {mount} from "./mount.js?v=poc6"
+const aliases={phone,smartphone:phone,starlink:'space-starlink',models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 // The manufacturer is an evidence filter on a common EV platform.
 const platform='automotive-platform'
 const makes=['005380','000270','003620']
@@ -29,6 +30,8 @@ function parse(){
  const params=new URLSearchParams(query)
  const requested=params.get('maker')
  params.delete('maker')
+ const variant=modelFor(params.get('model'))?.id
+ params.delete('model')
  const via=params.get('via')
  params.delete('via')
  const [,id,...segments]=path.split('/')
@@ -38,11 +41,14 @@ function parse(){
   slug='semiconductor-hbm'
   route=memory[id]||'L4-'+(Number(id.slice(4))-1)
  }
- if(!Object.hasOwn(index.products,slug))return {slug:'space-starship',route:'catalog'}
+ if(!drawings.has(slug)){
+  history.replaceState(history.state,'','#sage/starship/catalog')
+  return {slug:'space-starship',route:'catalog'}
+ }
  if(!route||route==='root'||route==='all'||/^L\d+(-\d+)?$/.test(route))route='products/'+(route&&route!=='root'?route:'all')
  else if(params.size)route+='?'+params
  const maker=slug===platform&&makes.includes(requested)?requested:null
- return {slug,route,via,maker}
+ return {slug,route,via,maker,variant:slug===phone?variant:null}
 }
 function href(slug,route='products/all',maker=mounted?.maker){
  const path=route==='products/all'?'':route.replace(/^products\//,'')
@@ -55,10 +61,11 @@ let visit,tip=0
 // The back stack can contain the same hash several times with different
 // filters. Keep short-lived UI state per entry, outside the shared URL.
 const viewsByVisit=new Map()
-let renderedVisit
-function remember(){
+let renderedVisit,leavingY
+function remember(y){
  if(!renderedVisit||!mounted||loading?.signal.aborted)return
  const view=mounted.snapshot()
+ if(view?.catalog&&y!==undefined)view.y=y
  if(view)viewsByVisit.set(renderedVisit,view)
  if(viewsByVisit.size>100)viewsByVisit.delete(viewsByVisit.keys().next().value)
 }
@@ -82,14 +89,29 @@ function showVisits(){
  const back=document.querySelector('[data-action=back]')
  const forward=document.querySelector('[data-action=forward]')
  if(!back||!forward)return
+ const label=catalogueDistance()===1?'제품 탐색으로 돌아가기':'뒤로 가기'
+ back.title=label
+ back.setAttribute('aria-label',label)
  back.disabled=visit.at===0
  forward.disabled=visit.at>=tip
  back.onclick=()=>history.back()
  forward.onclick=()=>history.forward()
 }
+// The arrows always follow individual browser entries. The cube returns to
+// the last list in this visit even after several levels of part inspection.
+function catalogueDistance(){
+ for(let i=1;i<=Math.min(100,visit.at);i++){
+  if(viewsByVisit.get(visit.key+'/'+(visit.at-i))?.catalog)return i
+ }
+ return 0
+}
 function go(slug,route){
  const hash=href(slug,route)
  const current=parse()
+ if(route==='catalog'&&current?.route.startsWith('products/')){
+  const distance=catalogueDistance()
+  if(distance)return history.go(-distance)
+ }
  if(location.hash!==hash&&(current?.slug!==slug||current?.route!==route)){
   history.pushState({from:location.hash},'',hash)
  }
@@ -99,7 +121,8 @@ let checkCloses,mounted,loading,id=0,assets
 async function openRoute(back=true){
  const next=parse()
  if(!next)return location.reload()
- remember()
+ remember(leavingY)
+ leavingY=undefined
  renderedVisit=null
  const returning=!!history.state?.visit
  trackVisit()
@@ -109,7 +132,7 @@ async function openRoute(back=true){
  const {slug,route,maker=null}=next
  const switched=!!mounted&&(mounted.slug!==slug||mounted.maker!==maker)
  // The old navigation control is removed when the destination uses another drawing.
- const keyboardStep=switched&&document.activeElement?.matches('.part-pad button:focus-visible, #tree a[data-action=inside]:focus-visible, #model:focus-visible')
+ const keyboardStep=switched&&document.activeElement?.matches('.catalog-tile:focus-visible, [data-variant]:focus-visible, .part-pad button:focus-visible, #tree a[data-action=inside]:focus-visible, #model:focus-visible')
  loading?.abort()
  loading=new AbortController()
  const {signal}=loading
@@ -127,7 +150,7 @@ async function openRoute(back=true){
   }
   if(ticket!==id)return
   showVisits()
-  mounted.render(route,back,next.via,switched,viewsByVisit.get(entry),keyboardStep)
+  mounted.render(route,back,next.via,switched,viewsByVisit.get(entry),keyboardStep,next.variant)
   renderedVisit=entry
   if(route==='home')checkCloses()
   document.documentElement.dataset.ready='yes'
@@ -147,9 +170,9 @@ export async function start(context){
   readJSON('brands/kinds.json').catch(()=>({})),readJSON('company-names.ko.json').catch(()=>({})),
   readJSON('company-markets.json').catch(()=>null),readJSON('movers.json?v=close1').catch(()=>null),
   request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
-  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live','starship','item-info'].map(n=>style(n+'.css'+(n==='item-info'?'?v=study1':n==='supply'?'?v=seg2':n==='pages'?'?v=inset1':n==='live'?'?v=orbit1':n==='screen'?'?v=pad1':n==='starship'?'?v=orbit1':'')))
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live','starship','item-info'].map(n=>style(n+'.css'+(n==='item-info'?'?v=study1':n==='supply'?'?v=seg2':n==='pages'?'?v=poc6':n==='live'?'?v=orbit1':n==='screen'?'?v=pad1':n==='starship'?'?v=orbit1':'')))
  ])
- assets={...context,geo,brands,kinds,names,markets,movers,trade}
+ assets={...context,...sceneScope(context.views,context.places),geo,brands,kinds,names,markets,movers,trade}
  checkCloses=watchCloses(assets,data=>mounted?.updateMovers(data))
  oldStyles.forEach(n=>n.remove())
  if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
@@ -157,6 +180,8 @@ export async function start(context){
  document.body.innerHTML='<main class="load-message kit-heading" role="status">구조도를 불러오는 중입니다.</main>'
  document.documentElement.classList.remove('sage-start')
  history.scrollRestoration='manual'
+ // WebKit may reset the outgoing catalogue scroll between these events.
+ window.addEventListener('popstate',()=>{leavingY=window.scrollY})
  window.addEventListener('hashchange',()=>openRoute())
  if(!location.hash)history.replaceState(null,'','#sage/starship')
  await openRoute()

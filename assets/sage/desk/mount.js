@@ -1,10 +1,11 @@
-import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js'
+import {families,roots,drawings,handsets,phone,inFamily,pickProducts} from './families.js?v=poc6'
+import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js?v=poc6'
 
-import {modelIndex} from './item-catalog.js?v=study1'
-import {itemFilter,itemPicker} from './item-picker.js?v=study1'
+import {modelIndex} from './item-catalog.js?v=poc6'
+import {itemFilter,itemPicker} from './item-picker.js?v=poc6'
 import {storyCard} from './item-story.js'
 import {partNav} from './part-nav.js'
-import {selectSegment} from './segments.js?v=seg1'
+import {segment,selectSegment} from './segments.js?v=seg1'
 import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=study1'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=study1'
 import {viewDefaults} from './view-defaults.js?v=study1'
@@ -12,15 +13,17 @@ import {supplyPage} from './supply.js?v=seg2'
 import {marketView} from './market-view.js?v=study1'
 import {companyDirectory} from './company-names.js'
 import {homePanels,retainVisits} from './home.js?v=study1'
-import {favorites} from './favorites.js'
-import {products,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=study1'
-import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=study1'
+import {favorites} from './favorites.js?v=poc6'
+import {products as archive,types,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=study1'
+import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=poc6'
 import {mobileNav} from './mobile-nav.js?v=genie1'
 import {makerPicker,modelPicker} from './model-picker.js?v=genie1'
 import tesla from './tesla.js'
+const products=pickProducts(archive)
 const indexedModels=modelIndex(products)
 const examplesByFirm=new Map()
 for(const [path,{items}] of Object.entries(profiles)){
+ if(!drawings.has(path.split("/")[0]))continue
  for(const {firm} of items){
   if(!firm)continue
   if(!examplesByFirm.has(firm))examplesByFirm.set(firm,new Set())
@@ -28,6 +31,7 @@ for(const [path,{items}] of Object.entries(profiles)){
  }
 }
 const indexedMakers=[...new Set([...indexedModels.values()].flat().map(m=>m.firm).filter(Boolean).concat([...examplesByFirm.keys()]))]
+const companyIDs=new Set([...indexedMakers,...Object.values(products).flatMap(p=>p[2].flatMap(row=>row[3].map(e=>e[0])))])
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
 const ic=k=>`<i class="kit-icon" data-icon="${k}" aria-hidden="true"></i>`
 // Keep the device picker and give its closed state the same inset in every browser.
@@ -41,8 +45,9 @@ const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 export function mount({slug,maker,makes,platform,data,index,href,go,geo,brands,kinds,names,markets,movers,views,places,sceneAtlas,trade,initialRoute='',initialView}){
 const {companies,page}=data.data,{nodes,title,sector}=page
-const originals={...index.companies,...comparisonFirms}
-markets={...markets,companies:{...markets?.companies,...extraMarkets}}
+const localFirms=all=>Object.fromEntries(Object.entries(all).filter(([id])=>companyIDs.has(id)))
+const originals=localFirms({...index.companies,...comparisonFirms})
+markets={...markets,companies:localFirms({...markets?.companies,...extraMarkets})}
 const {labels:directory,find:findCompanies}=companyDirectory(originals,{...names,...comparisonNames},markets)
 const market=marketView({markets,esc,ic})
 let firmState={query:'',country:'',exchange:''}
@@ -140,7 +145,7 @@ const logo=id=>{
 }
 const auto=isTesla||slug===platform
 const makerTitle=maker?companyName(maker):page.brand||highlight[slug]
-const sub=page.brand?page.model:modelS?'2024년형 · 듀얼 모터 · 사륜구동':modelY?'2025년형 · 상하이 생산 · 사륜구동':slug==='space-starship'?'스타십 V3 · 부스터와 우주선':highlight[slug]?sector:''
+const sub=slug===phone?'스마트폰 공통 구조':page.brand?page.model:modelS?'2024년형 · 듀얼 모터 · 사륜구동':modelY?'2025년형 · 상하이 생산 · 사륜구동':slug==='space-starship'?'스타십 V3 · 부스터와 우주선':highlight[slug]?sector:''
 const modelTitle=isTesla?`<button type="button" class="choose-model" aria-label="차종 선택 · ${esc(title)}" aria-expanded="false" aria-controls="model-choices">${esc(title)}${ic('chevron-down')}</button>`:esc(title)
 const id=q('.identity')
 id.classList.toggle('long-title',title.length>17)
@@ -309,7 +314,19 @@ function reveal(){
  scrollIn(treeView,branch.querySelector('[data-key][aria-pressed=true]'))
  scrollIn(treeView,branch.querySelector('.inside-tree'))
 }
-const picker=itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc,signal})
+let phoneVariant
+function onVariant(m,edited){
+ if(slug!==phone||current!=='root')return
+ phoneVariant=m.id
+ spec.textContent=companyName(m.firm)+' · '+m.name
+ if(edited){
+  const [path,query]=location.hash.split('?')
+  const params=new URLSearchParams(query)
+  params.set('model',m.id)
+  history.replaceState(history.state,'',path+'?'+params)
+ }
+}
+const picker=itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc,signal,onVariant})
 const story=storyCard({slug,nodes,name,stage,groups,children,thumb,drawingView,esc,ic})
 function refreshInfo(k){
  q('.detail').scrollTop=0
@@ -328,7 +345,8 @@ function refreshInfo(k){
  const spec=(modelY&&tesla[k]?.role)||nodes[k].spec
  q('#spec').textContent=whole?(slug==='semiconductor-nvme-ssd'?'전원을 꺼도 데이터가 남는 반도체 저장장치입니다.':roleDescription(slug)):spec||name(k)
  const showsPath=story(k)
- picker.show(k)
+ if(whole&&slug===phone)q('#spec').textContent+=' 그림은 스마트폰의 공통 구조입니다.'
+ picker.show(k,k==='root'?phoneVariant:null)
  q('#location').parentElement.hidden=whole||showsPath&&!(modelY&&tesla[k]?.location)
  q('#location').textContent=whole?sector+' · '+kindOf(slug):(modelY&&tesla[k]?.location)||(stage?(groups.indexOf(k)+1)+'번째 공정':parent(k)===k?title:name(parent(k)))
  q('#mats').textContent=ms.slice(0,3).map(m=>m.replace(/ [(][^)]*미기재[)]$/,'')).join(' · ')+(ms.length>3?' 외 '+(ms.length-3)+'종':'')
@@ -380,11 +398,28 @@ function materials(){
 }
 
 // A product switch always goes through the same in-page router.
-const productLink=(s,route='products/all',caption='')=>`<a class="catalog-tile kit-label" href="${esc(href(s,route))}"><img loading="lazy" src="${thumb(s)}" alt=""><span>${esc(products[s][0])}<small class="kit-caption">${esc(caption||kindOf(s)+' · '+products[s][1])}</small></span></a>`
-function productList(keys){
- return `<div class="catalog-tiles">${keys.filter(s=>products[s]).map(s=>productLink(s)).join('')}</div>`
+const productLink=(s,route='products/all',caption='',variant)=>`<a class="catalog-tile kit-label" href="${esc(href(s,route)+(variant?'?model='+variant.id:''))}"><img loading="lazy" src="${thumb(s)}" alt=""><span>${esc(products[s][0])}<small class="kit-caption">${esc(caption||kindOf(s)+' · '+products[s][1])}</small></span></a>`
+function productList(keys,query=''){
+ const match=query&&itemFilter(query,indexedMakers,findCompanies,companyName)
+ const model=match&&handsets.find(m=>match(m.firm,m))
+ return `<div class="catalog-tiles">${keys.filter(s=>products[s]).map(s=>s===phone&&model?
+  productLink(s,'products/all',companyName(model.firm)+' · '+model.name,model):productLink(s)).join('')}</div>`
 }
-const allKeys=Object.keys(products),sectors=unique(allKeys.map(s=>products[s][1]))
+const allKeys=Object.keys(products)
+const familyName=s=>families.find(f=>f.roots.includes(s))?.name||''
+function familyCard({name,id,roots:group,caption}){
+ const first=group[0]
+ const variants=first===phone?unique(handsets.map(m=>m.firm)).map(firm=>{
+  const series=handsets.filter(m=>m.firm===firm)
+  return `<optgroup label="${esc(companyName(firm)+' · '+series[0].series)}">${series.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</optgroup>`
+ }).join(''):group.length>1?group.map(s=>`<option value="${s}">${esc(products[s][0])}</option>`).join(''):''
+ const label=id==='lng'?'유형 선택':'모델 선택'
+ const subtitle=variants?`<label class="family-variants">${esc(caption)}${ic('chevron-down')}
+  <select data-variant="${id}" aria-label="${esc(name)} ${label}"><option value="">${label}</option>${variants}</select></label>`:esc(caption)
+ return `<div class="family-card" data-family="${id}">
+  <a class="catalog-tile kit-label" href="${esc(href(first))}"><img src="${thumb(first)}" alt="">${esc(name)}</a>
+  <div class="family-sub kit-caption">${subtitle}</div></div>`
+}
 const priority=id=>({KR:0,US:1}[markets?.companies?.[id]?.country]??2)
 const allFirms=Object.keys(directory).sort((a,b)=>priority(a)-priority(b)||directory[a][0].localeCompare(directory[b][0],'ko'))
 const firmRow=(k,active=false)=>{
@@ -393,23 +428,23 @@ const firmRow=(k,active=false)=>{
 }
 const matches=(s,firm)=>products[s][2].filter(row=>row[3].some(e=>e[0]===firm))
 const firmRoute=(f,k='root')=>`supply/${k}/cards?firm=${encodeURIComponent(f)}`
-const defaultScene=Object.keys(views).find(v=>views[v][1].some(([key])=>places[key]?.[3].split(' ').includes(slug)))||'campus'
+const defaultScene=Object.keys(views).find(v=>views[v][1].some(([key])=>places[key]?.[3].split(' ').includes(slug)))||Object.keys(views)[0]
 const placeHref=(v,key)=>'scenes/'+v+(key?'/'+key:'')
-const tradeKeys=Object.keys(trade.products)
-const topics={memory:['semiconductor-hbm','semiconductor-hbm4'],battery:['battery-process','battery-ncm-pouch','battery-lfp-pouch','automotive-pack'],phone:['electronics-phone'],tire:['automotive-platform','automotive-tesla-model-y'],dram:['semiconductor-ddr5-rdimm'],silicon:['renewable-solar','ai-wafer'],robot:[]}
+const topics={memory:['ai-nand','semiconductor-socamm'],battery:['battery-ncm-pouch','battery-lfp-pouch','automotive-pack'],phone:[phone],tire:['automotive-platform','automotive-tesla-model-y'],dram:['semiconductor-socamm']}
+const tradeKeys=Object.keys(trade.products).filter(t=>topics[t]?.some(s=>drawings.has(s)))
 const titleOf={products:'제품 구조',catalog:'제품 탐색',home:'홈',firms:'기업 탐색',scenes:'산업 전경',supply:'공급망',world:'세계 교역'}
 const activeProduct=()=>focused?'products/'+current:'products/all'
 function otherPage(which,arg,subkey){
  const input=(id,text)=>`<input class="kit-label" type="search" aria-label="${text}" placeholder="${text}" id="${id}">`
  if(which==='catalog'){
-  const filter=+arg>=0&&arg!==''&&sectors[+arg]?sectors[+arg]:''
-  const sectorPicker=`<select class="kit-label" id="sector" aria-label="제품 분야"><option value="">전체 분야</option>${sectors.map((s,i)=>`<option value="${i}" ${s===filter?'selected':''}>${esc(s)}</option>`).join('')}</select>`
-  return block('검색과 필터',savedLink(arg==='saved')+filterPicker(sectorPicker)+filterPicker(typePicker())+`${input('findProduct','품목명, 부품, 소재, 기업 검색')}${arg==='saved'?'':productList(unique([...recent,...links('root')]).slice(0,4))}`,'catalog-controls')+block('품목과 공정',`<div id="catalogResults"></div>`,'catalog-results')
+  const selector=`<select class="kit-label" id="sector" aria-label="제품군"><option value="">전체 제품군</option>${families.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select>`
+  const available=new Set(allKeys.flatMap(k=>types[k]))
+  return block('검색과 필터',input('findProduct','제품, 부품, 소재, 기업 검색')+filterPicker(selector)+filterPicker(typePicker(available))+savedLink(arg==='saved'),'catalog-controls')+block('제품군','<div id="catalogResults"></div>','catalog-results')
  }
  if(which==='home')return ['recent','trends'].map(key=>`<section class="kit-card page-card home-${key}"></section>`).join('')
  if(which==='firms'){
   const first=firms(focused?current:'root')
-  const firm=Object.hasOwn(directory,arg)?arg:first[0]||firms('root')[0]
+  const firm=Object.hasOwn(directory,arg)?arg:first[0]||firms('root')[0]||allFirms[0]
   const relatedKeys=allKeys.filter(s=>matches(s,firm).length)
   const info=directory[firm]
   const examples=[...(examplesByFirm.get(firm)||[])].map(path=>path.split('/')).filter(([s,key])=>!matches(s,firm).some(row=>row[0]===key))
@@ -456,6 +491,24 @@ function otherPage(which,arg,subkey){
 function setupPage(which,arg,view){
  if(which==='catalog'){
   const selector=q('#sector'),kind=q('#kind'),search=q('#findProduct'),display=q('#catalogResults')
+  if(arg!=='saved'){
+   const layout=(view?.catalog?.layout||stored('wmo-catalog-view','cards'))==='list'?'list':'cards'
+   const head=q('.catalog-results h2')
+   const line=document.createElement('div')
+   line.className='catalog-head'
+   head.replaceWith(line)
+   line.append(head)
+   line.insertAdjacentHTML('beforeend',segment({
+    className:'catalog-switch',label:'제품 탐색 보기 방식',name:'catalogView',iconOnly:true,
+    options:[{value:'list',label:'리스트 보기',icon:'menu'},{value:'cards',label:'카드 보기',icon:'grid'}],selected:layout
+   }))
+   display.dataset.layout=layout
+   line.querySelector('.catalog-switch').onchange=e=>{
+    display.dataset.layout=e.target.value
+    save('wmo-catalog-view',e.target.value)
+    q('.catalog-results').scrollTop=0
+   }
+  }
   if(view?.catalog){
    selector.value=view.catalog.sector
    kind.value=view.catalog.kind||''
@@ -463,25 +516,36 @@ function setupPage(which,arg,view){
   }
   const run=()=>{
    const word=norm(search.value)
+   if(arg!=='saved'&&!word&&!selector.value&&!kind.value){
+    q('.catalog-results h2').textContent='제품군 '+families.length+'개'
+    display.innerHTML=`<div class="catalog-tiles family-grid">${families.map(familyCard).join('')}</div>`
+    for(const select of display.querySelectorAll('[data-variant]'))select.onchange=()=>{
+     const value=select.value
+     if(!value)return
+     sceneSource=select
+     select.value=''
+     location.hash=select.dataset.variant==='phone'?href(phone)+'?model='+value:href(value)
+    }
+    return
+   }
    const models=modelHits(search.value)
    const companyHits=new Set(word?findCompanies(allFirms,search.value):[])
    const relatedFirm=row=>row[3].some(([id])=>companyHits.has(id))
    if(arg==='saved'){
     const hits=saved.list().filter(({slug:s,id,title,sector,name})=>
-     inType(s,kind.value)&&(!selector.value||sectors[Number(selector.value)]===sector)&&
+     inType(s,kind.value)&&inFamily(s,selector.value)&&
      (!word||models.has(id==='root'?s:s+'/'+id)||products[s][2].some(row=>(id==='root'||row[0]===id)&&relatedFirm(row))||norm([s,title,name,sector,...(products[s][2].find(row=>row[0]===id)?.[2]||[])].join(' ')).includes(word)))
     q('.catalog-results h2').textContent='즐겨찾기 '+hits.length+'개'
     display.innerHTML=hits.length?savedRows(hits):note(saved.count()?'검색 결과가 없습니다.':'제품명이나 부품명 옆의 별표를 누르면 여기에 저장돼요.')
     return
    }
-   const options=unique([...(view?.catalog?.recent||recent),'space-starship','automotive-tesla-model-y','semiconductor-hbm','ai-dgx-spark',...allKeys])
-   const hits=options.filter(k=>{
+   const hits=allKeys.filter(k=>{
     const [n,s,items]=products[k]
-    if(!inType(k,kind.value)||selector.value&&sectors[Number(selector.value)]!==s)return false
-    return !word||models.has(k)||items.some(relatedFirm)||norm([n,s,k,kindOf(k),...items.flatMap(v=>[v[1],...v[2],...graphNames(k,v[0])])].join(' ')).includes(word)
+    if(!inType(k,kind.value)||!inFamily(k,selector.value))return false
+    return !word||models.has(k)||items.some(relatedFirm)||norm([n,s,k,familyName(k),highlight[k],kindOf(k),...items.flatMap(v=>[v[1],...v[2],...graphNames(k,v[0])])].join(' ')).includes(word)
    })
-   q('.catalog-results h2').textContent='품목과 공정 '+hits.length+'종'
-   display.innerHTML=hits.length?productList(hits):note('검색 결과가 없습니다.')
+   q('.catalog-results h2').textContent='도면 '+hits.length+'개'
+   display.innerHTML=hits.length?productList(hits,search.value):note('검색 결과가 없습니다.')
   }
   selector.onchange=kind.onchange=search.oninput=()=>{
    run()
@@ -522,10 +586,10 @@ function search(){
  function update(){
   const word=norm(field.value),models=modelHits(field.value)
   const matches=ids.filter(k=>stable(k)&&(!word?groups.includes(k):models.has(slug+'/'+k)||norm([name(k),...recipes(k)].join(' ')).includes(word)))
-  const keys=allKeys.filter(k=>models.has(k)||norm([products[k][0],k,products[k][1],kindOf(k),highlight[k]||''].join(' ')).includes(word))
+  const keys=allKeys.filter(k=>models.has(k)||norm([products[k][0],k,products[k][1],familyName(k),kindOf(k),highlight[k]||''].join(' ')).includes(word))
   const firms=word?findCompanies(allFirms,field.value):[]
   const outside=word?allKeys.filter(k=>k!==slug&&products[k][2].some(([t,n,m])=>norm([n,...m,...graphNames(k,t)].join(' ')).includes(word))):[]
-  out.innerHTML=(matches.length?note(title)+matches.map(partRow).join(''):'')+(firms.length?note('기업')+firms.map(k=>firmRow(k)).join(''):'')+note('품목과 공정 '+unique([...keys,...outside]).length+'종')+productList(unique([...keys,...outside]))
+  out.innerHTML=(matches.length?note(title)+matches.map(partRow).join(''):'')+(firms.length?note('기업')+firms.map(k=>firmRow(k)).join(''):'')+note('도면 '+unique([...keys,...outside]).length+'개')+productList(unique([...keys,...outside]),field.value)
   attachLinks(out)
  }
  field.oninput=update;update();field.focus()
@@ -542,23 +606,27 @@ function revealStage(){
 }
 // Save positions on the history entry that owns them. A new search starts
 // clean even if a different entry has the same catalogue address.
-let sceneSource
+let sceneSource,restoredTarget
 function snapshot(){
  if(!screen)return
- const productView={modeAtRoot,drag:host.dataset.drag,pose:drawingView.pose?.(),folders:[...folders],focused,current}
+ const productView={phoneVariant,modeAtRoot,drag:host.dataset.drag,pose:drawingView.pose?.(),folders:[...folders],focused,current}
  if(screen==='products')return productView
  if(screen==='supply')return {...productView,supply:supply.snapshot()}
- const catalog=screen==='catalog'?{query:q('#findProduct').value,sector:q('#sector').value,kind:q('#kind').value,recent}:null
+ const catalog=screen==='catalog'?{query:q('#findProduct').value,sector:q('#sector').value,kind:q('#kind').value,layout:q('#catalogResults').dataset.layout}:null
  const cards=qa('.page-layout>section,.firm-list').map(el=>el.scrollTop)
  // One scene may offer a hotspot, list row and tile with the same URL.
  // Capture the actual link, including touch browsers that don't focus it.
- const source=sceneSource||(panel.contains(document.activeElement)?document.activeElement.closest('a'):null)
+ // Header Forward takes focus out of the list. Remember the control on a repeated Back.
+ const source=sceneSource||(panel.contains(document.activeElement)?document.activeElement.closest('a,[data-variant]'):null)||
+  (restoredTarget?.isConnected?restoredTarget:null)
  sceneSource=null
  const anchor=source?.hash
- const anchorIndex=screen==='scenes'&&source?qa('.page-layout a').filter(a=>a.hash===anchor).indexOf(source):-1
- return {...productView,catalog,cards,anchor,anchorIndex,y:scrollY,trends:stopHome?.snapshot()}
+ const anchorIndex=source?qa('.page-layout a').filter(a=>a.hash===anchor).indexOf(source):-1
+ return {...productView,catalog,cards,anchor,anchorIndex,variantSource:source?.dataset.variant,y:scrollY,trends:stopHome?.snapshot()}
 }
-function render(route,back,via,switched,view,keyboardStep){
+function render(route,back,via,switched,view,keyboardStep,variant){
+ restoredTarget=null
+ if(slug===phone)phoneVariant=variant||view?.phoneVariant||phoneVariant
  picker.close(false)
  stopHome?.()
  stopHome=null
@@ -580,7 +648,8 @@ function render(route,back,via,switched,view,keyboardStep){
  }
  screen=next
  const product=next==='products'
- origin=product||next==='supply'?originFor(slug,via):null
+ const allowedOrigin=via&&via.split('~').every(segment=>drawings.has(segment.split('/')[0]))
+ origin=(product||next==='supply')&&allowedOrigin?originFor(slug,via):null
  desk.classList.toggle('route-open',!product);desk.dataset.screen=next
  workspace.hidden=!product;panel.hidden=product
  document.title=(product?(maker?makerTitle+' · '+title:title):titleOf[next]+' · '+title)+' · WhatsMadeOf'
@@ -588,7 +657,8 @@ function render(route,back,via,switched,view,keyboardStep){
   if(prev!=='products'){
    visits=retainVisits(unique([slug,...visits]))
    recent=visits.slice(0,18)
-   save('wmo-recent-products',visits)
+   const hidden=Array.isArray(seen)?seen.filter(s=>Object.hasOwn(archive,s)&&!drawings.has(s)):[]
+   save('wmo-recent-products',[...visits,...hidden])
   }
   panel.replaceChildren()
   focused=stable(arg);current=focused?arg:'root'
@@ -633,7 +703,7 @@ function render(route,back,via,switched,view,keyboardStep){
   }
   setupPage(next,arg,view)
   if(next==='home')stopHome=homePanels(panel,{
-   data:movers,expanded:view?.trends,products,markets,companyName,logo,href,esc,ic,thumb,star,recent:visits,stored,save,attachLinks,
+   data:movers,expanded:view?.trends,products:pickProducts(products,roots),markets,companyName,logo,href,esc,ic,thumb,star,recent:visits.filter(s=>roots.has(s)),stored,save,attachLinks,
    actions:'<div class="recent-actions">'+savedLink()+linkTo('catalog','제품 탐색','cube')+'</div>'
   })
   const picker=!back&&prev===next&&['scene-select','trade-year'].includes(control)?document.getElementById(control):null
@@ -643,7 +713,9 @@ function render(route,back,via,switched,view,keyboardStep){
     next==='scenes'&&more||next==='world'&&prev===next)
   if(view?.cards){
    const anchors=qa('.page-layout a').filter(a=>a.hash===view.anchor)
-   const target=anchors[view.anchorIndex]||anchors.find(a=>a.closest('.catalog-results'))||anchors[0]||q('.subhead h1')
+   const source=view.variantSource&&q(`[data-variant="${view.variantSource}"]`)
+   const target=source||anchors[view.anchorIndex]||anchors.find(a=>a.closest('.catalog-results'))||anchors[0]||q('.subhead h1')
+   if(next==='catalog')restoredTarget=target
    target.focus({preventScroll:true})
    qa('.page-layout>section,.firm-list').forEach((el,i)=>el.scrollTop=view.cards[i]||0)
    window.scrollTo(0,view.y)
@@ -758,7 +830,7 @@ desk.addEventListener('click',e=>{
  if(e.altKey||e.ctrlKey||e.shiftKey||e.metaKey)return
  if(e.defaultPrevented)return
  const anchor=e.target.closest('a[href]')
- sceneSource=screen==='scenes'&&anchor?.hash&&anchor.closest('.page-layout, .scene-large')?anchor:null
+ sceneSource=['scenes','catalog'].includes(screen)&&anchor?.hash&&anchor.closest('.page-layout, .scene-large')?anchor:null
  if(dialog.open&&anchor?.hash===location.hash&&!anchor.target){
   e.preventDefault();dialog.close();return
  }

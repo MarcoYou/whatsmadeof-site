@@ -1,4 +1,4 @@
-import {profiles} from './item-evidence.js'
+import {profiles} from './item-evidence.js?v=poc6'
 // A drawing may illustrate a product family. Its example choices are local
 // to this node, never a bill of materials for another drawing linked to it.
 const samsung='005930', hynix='000660', micron='co-89642e90ff'
@@ -199,7 +199,8 @@ function makerEdge({kind,role},root,name){
 // The search index also includes comparison models whose manufacturers
 // aren't listed as suppliers of the drawing (e.g. Solidigm for M.2).
 export function modelIndex(products){
- const index=new Map(Object.entries(examples))
+ const allowed=path=>Object.hasOwn(products,path.split('/')[0])
+ const index=new Map(Object.entries(examples).filter(([path])=>allowed(path)))
  for(const [slug,[,,rows]] of Object.entries(products)){
   for(const [key,,,edges] of rows){
    const path=key==='root'?slug:slug+'/'+key
@@ -212,6 +213,7 @@ export function modelIndex(products){
   }
  }
  for(const [address,{items}] of Object.entries(profiles)){
+  if(!allowed(address))continue
   const models=items.filter(m=>m.id)
   if(models.length)index.set(address.replace(/\/root$/,''),models)
  }

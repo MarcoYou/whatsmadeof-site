@@ -56,8 +56,10 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 
 운영 주소는 [WhatsMadeOf](https://marcoyou.github.io/whatsmadeof-site/)다. 공개 저장소의 main 브랜치 루트를 GitHub Pages가 빌드한다. 원본 자료와 검사 로그는 올리지 않는다.
 
-- 처음에는 금속 질감의 [스타십 V3](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/starship)를 연다. HBM3E는 `explore.html#sage`, 기존 풍경은 `explore.html#scene`에서 연다.
-- 제품 목록은 `explore.html#sage/starship/catalog`다. 제품 구조 오른쪽에는 계층만 표시한다. 그림과 연관 품목, 오른쪽 목록이 같은 부품을 선택한다. 배터리 제조 공정은 단계 순서로 표시한다.
+- 시작 화면은 `explore.html#sage/starship`이다. 제품 탐색은 `explore.html#sage/starship/catalog`에서 연다.
+- POC에서는 테슬라 전기차, 스타십, DGX 스파크, 맥 스튜디오, LNG 운반선, 스마트폰 여섯 제품군을 먼저 보여 준다. 오른쪽 위에서 리스트와 카드를 전환한다. 그림이나 이름은 상세로 바로 연결하고 아래의 선택기에서는 모델 또는 유형을 고른다.
+- 상단 뒤로가기와 브라우저 뒤로가기는 한 단계씩 이동한다. 상세에서 제품 탐색 메뉴를 누르면 마지막 목록의 검색어, 필터, 보기 방식, 스크롤과 선택 위치로 돌아간다. 제품 탐색에서 들어온 이력이 없으면 새 목록을 연다.
+- [POC 범위와 모델 등록](_tools/product-entry.md)에서 대표 도면과 하위 도면을 확인한다. 168개 원본을 보존하고 일반 탐색은 39개 도면으로 제한한다. 대상 외 도면 주소는 제품 탐색으로 연결한다.
 - DGX 스파크에서 `explore.html#sage/ai-dgx-spark/L5-4`를 열고 **LPDDR5X 내부 보기**를 누르면 SOCAMM2의 적층 예시가 열린다. 오른쪽 경로의 **LPDDR5X 메모리**를 누르면 처음 선택한 부품으로 돌아온다. 예시의 칩 수와 공급사는 예시 제품에만 해당한다. RDIMM, CoWoS, SSD의 메모리에도 내부 도면을 연결했다. 연결과 역할은 [분류 및 위계 데이터](_tools/hierarchy/README.md)에서 관리하고 `node _tools/check_structures.mjs .`로 확인한다.
 - 제품 탐색의 **품목 유형**에서 대표 역할과 추가 역할을 모두 찾을 수 있다. 오른쪽 계층의 레이어 표시가 있는 부품에서 상세 구조와 비교 예시를 연다. 구성 부품 위의 한 줄 경로에서 제품명은 전체 도면, 부품명은 해당 위치로 연결된다. **…**에서 이전 단계와 다른 참조 위치를 선택한다. 출처가 여러 개인 도면을 바로 열면 **참조 도면**에서 출처를 고른다. 같은 부품군과 같은 소재 분류는 별도 목록으로 조회한다.
 - 화면 폭이 979px 이하이면 아래로 스크롤할 때 하단 메뉴가 아래 중앙으로 모여 긴 유리 막대로 접힌다. SVG 배경 필터를 지원하는 브라우저에서는 막대 아래가 살짝 굴절된다. 그 외에는 반투명 표시와 지원되는 흐림 효과를 사용한다. 위로 스크롤하거나 막대를 탭하면 다시 열린다. 키보드로는 막대에 초점을 두고 `Enter` 또는 `Space`를 누른다. 동작 줄이기 설정에서는 애니메이션을 생략한다.
@@ -112,9 +114,11 @@ python3 _tools/check_pages.py
 
 DGX와 SOCAMM2만 다시 만들려면 기준 커밋이 있는 저장소에서 `node _tools/build-native.mjs '' ai-dgx-spark semiconductor-socamm`, `node _tools/dgx-exterior.mjs`, `node _tools/assembled-thumbs.mjs ai-dgx-spark semiconductor-socamm` 순서로 실행한다. 생성한 JSON과 WebP를 함께 반영하고 `assets/sage/catalogue.js`의 도면 캐시 버전을 함께 관리한다. `node _tools/check_memory_art.mjs .`는 두 프레임의 도형 참조, 썸네일, 칩 수와 가림 처리를 검사한다. 같은 검사가 `check_pages.py`에도 포함된다.
 
-## 산업 연결 지도
+## 산업 연결 지도 원본
 
-[산업 연결 지도](https://marcoyou.github.io/whatsmadeof-site/explore.html#industry)에서 소재, 부품, 구조도, 설비, 풍경, 분야, 기업을 양방향으로 탐색한다. 예를 들어 `#industry/material/copper`는 구리, `#industry/part/tsv`는 관통 전극, `#industry/place/grid`는 변전소를 연다. 연결 수는 중복을 뺀 이웃 수다. 한 구조도에 여러 부품이나 근거가 있어 세부 항목의 합계와 다를 수 있다.
+전체 자료를 보관하기 위한 기능이다. POC에서 예전 `#industry` 주소는 제품 탐색으로 연결한다.
+
+기존 산업 연결 지도에서 소재, 부품, 구조도, 설비, 풍경, 분야, 기업을 양방향으로 탐색한다. 예를 들어 `#industry/material/copper`는 구리, `#industry/part/tsv`는 관통 전극, `#industry/place/grid`는 변전소를 연다. 연결 수는 중복을 뺀 이웃 수다. 한 구조도에 여러 부품이나 근거가 있어 세부 항목의 합계와 다를 수 있다.
 
 - 구조도에 명시한 소재, 공통 대표 단면, 대안 소재, 운전 중 사용하는 물질은 구분해서 표시한다. 기업의 역할은 연결된 제품과 부품에만 적용한다. 산업 예시만으로 납품 여부를 판단할 수 없다.
 - `assets/sage/industry-data.js`는 공개 구조도와 기업별 근거 화면에서 대조한 읽기 전용 데이터다. 도면이나 근거가 바뀌면 내보내기 결과를 다시 대조한다. 풍경과 제품 목록은 기존 탐색 화면에서 읽고 `industry-index.js`에서 양방향으로 연결한다. 지도 화면과 데이터는 지도를 열 때 불러온다.

@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs'
 import {itemCatalog} from '../../assets/sage/desk/item-catalog.js'
 import {profiles,refs,firms} from '../../assets/sage/desk/item-evidence.js'
 import idx from '../../assets/sage/supply/index.js'
+import {families,membership} from '../../assets/sage/desk/families.js'
 import {keys} from '../mac-studio.mjs'
 const directory={...idx.companies,...firms}
 const cards=[]
@@ -16,4 +17,4 @@ for(const slug of Object.keys(idx.products)){
   cards.push({slug,key,models,makers,citations,spec:node.spec||'',edges:node.edges})
  }
 }
-console.log(JSON.stringify({cards,keys}))
+console.log(JSON.stringify({cards,keys,families:families.map(({id,name,roots})=>({id,name,roots,drawings:[...membership.get(id)]}))}))

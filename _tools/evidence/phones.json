@@ -1,0 +1,68 @@
+[
+  {
+    "firm": "005930",
+    "series": "갤럭시",
+    "short": "S25",
+    "name": "갤럭시 S25",
+    "spec": "스냅드래곤 8 엘리트 · 256 GB · 512 GB",
+    "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EA%B0%A4%EB%9F%AD%EC%8B%9C-s25-%EC%8B%9C%EB%A6%AC%EC%A6%88-%EA%B3%B5%EA%B0%9C",
+    "source": "삼성전자 뉴스룸 · 갤럭시 S25 시리즈 공개",
+    "reason": "삼성전자가 발표한 갤럭시 S25의 국내 출시 사양입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
+    "variant": "galaxy-s25"
+  },
+  {
+    "firm": "005930",
+    "series": "갤럭시",
+    "short": "S25+",
+    "name": "갤럭시 S25+",
+    "spec": "스냅드래곤 8 엘리트 · 256 GB · 512 GB",
+    "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EA%B0%A4%EB%9F%AD%EC%8B%9C-s25-%EC%8B%9C%EB%A6%AC%EC%A6%88-%EA%B3%B5%EA%B0%9C",
+    "source": "삼성전자 뉴스룸 · 갤럭시 S25 시리즈 공개",
+    "reason": "삼성전자가 발표한 갤럭시 S25+의 국내 출시 사양입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
+    "variant": "galaxy-s25-plus"
+  },
+  {
+    "firm": "005930",
+    "series": "갤럭시",
+    "short": "S25 울트라",
+    "name": "갤럭시 S25 울트라",
+    "spec": "스냅드래곤 8 엘리트 · 256 GB · 512 GB · 1 TB",
+    "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EA%B0%A4%EB%9F%AD%EC%8B%9C-s25-%EC%8B%9C%EB%A6%AC%EC%A6%88-%EA%B3%B5%EA%B0%9C",
+    "source": "삼성전자 뉴스룸 · 갤럭시 S25 시리즈 공개",
+    "reason": "삼성전자가 발표한 갤럭시 S25 울트라의 국내 출시 사양입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
+    "variant": "galaxy-s25-ultra"
+  },
+  {
+    "firm": "co-703850687b",
+    "series": "아이폰",
+    "short": "16",
+    "name": "아이폰 16",
+    "spec": "A18 · 15.5cm OLED",
+    "url": "https://support.apple.com/ko-kr/121029",
+    "source": "Apple · iPhone 16 기술 사양",
+    "reason": "애플이 공개한 아이폰 16의 칩과 화면 대각선 길이입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
+    "variant": "iphone-16"
+  },
+  {
+    "firm": "co-703850687b",
+    "series": "아이폰",
+    "short": "16 Plus",
+    "name": "아이폰 16 Plus",
+    "spec": "A18 · 17.0cm OLED",
+    "url": "https://support.apple.com/ko-kr/121030",
+    "source": "Apple · iPhone 16 Plus 기술 사양",
+    "reason": "애플이 공개한 아이폰 16 Plus의 칩과 화면 대각선 길이입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
+    "variant": "iphone-16-plus"
+  },
+  {
+    "firm": "co-703850687b",
+    "series": "아이폰",
+    "short": "16 Pro",
+    "name": "아이폰 16 Pro",
+    "spec": "A18 Pro · 15.9cm OLED",
+    "url": "https://support.apple.com/ko-kr/121031",
+    "source": "Apple · iPhone 16 Pro 기술 사양",
+    "reason": "애플이 공개한 아이폰 16 Pro의 칩과 화면 대각선 길이입니다. 도면은 스마트폰의 공통 구조를 보여 줍니다.",
+    "variant": "iphone-16-pro"
+  }
+]

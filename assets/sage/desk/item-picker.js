@@ -1,5 +1,5 @@
-import {profiles,refs} from './item-evidence.js'
-import {itemCatalog} from './item-catalog.js?v=study1'
+import {profiles,refs} from './item-evidence.js?v=poc6'
+import {itemCatalog} from './item-catalog.js?v=poc6'
 import {term} from './company-names.js'
 
 // Remember choices by drawing AND node. A model in a generic SSD drawing
@@ -10,19 +10,21 @@ const choices=new Map()
 // Use the same search in both menus and the product catalogue. Each word
 // must belong to the same manufacturer/model pair, in either order.
 export function itemFilter(text,makers,findCompanies,companyName){
- const key=term(text)
+ const modelTerm=s=>term(String(s).replace(/galaxy/gi,'갤럭시').replace(/iphone/gi,'아이폰')
+  .replace(/플러스|[+]/g,'plus').replace(/ultra/gi,'울트라').replace(/프로/g,'pro'))
+ const key=modelTerm(text)
  const whole=new Set(key?findCompanies(makers,key):[])
- const terms=text.trim().split(/\s+/).map(term).filter(Boolean)
+ const terms=text.trim().split(/\s+/).map(modelTerm).filter(Boolean)
  const hits=terms.map(word=>[word,word===key?whole:new Set(findCompanies(makers,word))])
  return (firm,m)=>{
   if(!key||whole.has(firm))return true
-  const names=m?[m.name,m.short,companyName(firm)+m.name].map(term):[]
+  const names=m?[m.name,m.short,companyName(firm)+m.name].map(modelTerm):[]
   return names.some(s=>s.includes(key))||
    hits.every(([word,firms])=>firms.has(firm)||names.some(s=>s.includes(word)))
  }
 }
 
-export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc,signal}){
+export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc,signal,onVariant}){
  const q=s=>desk.querySelector(s)
  const label=k=>k==='models'&&models[0]?.vessel?'선박':k==='makers'&&models[0]?.vessel?'건조사':k==='models'?'모델':'제조사'
  const rows={models:q('#models'),makers:q('#makers')}
@@ -75,6 +77,7 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
   state.model=m?.id||''
   if(m?.firm)state.last.set(m.firm,m.id)
   draw()
+  if(m?.series)onVariant?.(m,true)
   rows[k].querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
  }
 
@@ -219,7 +222,7 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
  window.visualViewport?.addEventListener('resize',layout,{signal})
  window.addEventListener('scroll',layout,{passive:true,capture:true,signal})
  window.addEventListener('resize',resize,{signal})
- function show(key){
+ function show(key,preferred){
   close(false)
   const address=slug+'/'+key
   profile=profiles[address]
@@ -229,6 +232,14 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
    choices.set(address,{model:first?.id||'',firm:first?.firm||makers[0]||'',last:new Map()})
   }
   state=choices.get(address)
+  const variant=model(preferred)
+  if(variant?.series){
+   state.model=variant.id
+   state.firm=variant.firm
+   state.last.set(variant.firm,variant.id)
+  }
+  const selected=model(state.model)
+  if(selected?.series)onVariant?.(selected,false)
   q('.detail .sources').hidden=!makers.length
   q('#maker-title').textContent=models[0]?.vessel?'건조사':slug==='semiconductor-nvme-ssd'&&key==='root'?'SSD 제조사':
    profile?.items.length?profile.items.every(x=>x.basis==='example')?'제조사 예시':

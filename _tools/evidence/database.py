@@ -39,6 +39,18 @@ CREATE TABLE card_option(
  id INTEGER PRIMARY KEY,slug TEXT, node_key TEXT, model TEXT, issuer_id TEXT REFERENCES issuer,
  spec TEXT, qualification TEXT NOT NULL, evidence_id INTEGER REFERENCES evidence,
  FOREIGN KEY(slug,node_key) REFERENCES node, CHECK(issuer_id IS NOT NULL OR model IS NOT NULL));
+CREATE TABLE product_family(id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE);
+CREATE TABLE family_drawing(
+ family_id TEXT REFERENCES product_family, slug TEXT REFERENCES drawing, is_root INTEGER NOT NULL CHECK(is_root IN (0,1)),
+ PRIMARY KEY(family_id,slug));
+CREATE VIEW poc_drawing AS SELECT DISTINCT slug FROM family_drawing;
+CREATE TABLE model_series(
+ variant_id TEXT PRIMARY KEY, option_id INTEGER NOT NULL UNIQUE REFERENCES card_option, series TEXT NOT NULL);
+CREATE VIEW family_model AS
+ SELECT f.name AS family, i.ko AS maker, m.series, c.model, c.spec, m.variant_id, c.slug, e.url
+ FROM model_series m JOIN card_option c ON c.id=m.option_id JOIN issuer i ON i.id=c.issuer_id
+ JOIN family_drawing d ON d.slug=c.slug AND d.is_root JOIN product_family f ON f.id=d.family_id
+ JOIN evidence e ON c.evidence_id=e.id;
 CREATE TABLE supply_reference(
  slug TEXT, node_key TEXT, issuer_id TEXT REFERENCES issuer, kind TEXT, role TEXT, note TEXT, url TEXT,
  FOREIGN KEY(slug,node_key) REFERENCES node);
@@ -66,12 +78,17 @@ CREATE VIEW kr_us_research AS
  e.basis,e.source,e.url,e.reason FROM evidence e JOIN issuer i ON i.id=e.issuer_id WHERE i.country IN ('KR','US');
 CREATE VIEW fleet AS SELECT v.*,i.ko,i.country AS company_country FROM vessel v LEFT JOIN issuer i ON v.builder_id=i.id;
 """)
+for family in snapshot['families']:
+    db.execute('INSERT INTO product_family VALUES (?,?)',(family['id'],family['name']))
+    db.executemany('INSERT INTO family_drawing VALUES (?,?,?)',
+        [(family['id'],slug,slug in family['roots']) for slug in family['drawings']])
 db.executemany('INSERT INTO focus VALUES (?,?,?)', [
  ('automotive-tesla-model-y','테슬라','모델 Y · 2025 상하이 생산 롱레인지 AWD'),
  ('automotive-tesla-model-s','테슬라','모델 S · 2024 듀얼 모터 AWD'),
  ('space-starship','스페이스X 스타십','스타십 V3 · 슈퍼 헤비와 상단 우주선'),
  ('ai-dgx-spark','DGX 스파크','파운더스 에디션 · 128 GB / 4 TB'),
  ('ai-mac-studio','맥 스튜디오','2025 M4 Max · 36 GB / 512 GB'),
+ ('electronics-phone','스마트폰','공통 구조 · 갤럭시와 아이폰'),
  ('lng-carrier','LNG 운반선','모스형'), ('lng-membrane','LNG 운반선','멤브레인형 · Mark III')])
 markets=load('companies.json')
 for ident,(en,ko) in load('observations.json')['companies'].items():
@@ -105,8 +122,10 @@ for card in snapshot['cards']:
         code=choice['firm'] or None
         number=choice.get('name')
         qualification,ref=refs.get((code,number),(choice.get('basis','catalogue'),None))
-        db.execute('INSERT INTO card_option VALUES(NULL,?,?,?,?,?,?,?)',
+        option=db.execute('INSERT INTO card_option VALUES(NULL,?,?,?,?,?,?,?)',
             (*loc,number,code,choice.get('spec'),qualification,ref))
+        if choice.get('series'):
+            db.execute('INSERT INTO model_series VALUES (?,?,?)',(choice['id'],option.lastrowid,choice['series']))
 for region in load('regions.json'):
     db.execute('INSERT INTO market_record VALUES(:slug,:market,:production,:scope,:source,:url,:note)',region)
 for v in load('vessels.json'):
@@ -120,6 +139,8 @@ for x in mac['screws']:
     db.execute('INSERT INTO service_fastener VALUES(?,?,?,?)',('ai-mac-studio',x['number'],x['name'],mac['sources']['macscrews']))
 for x in load('deferred-dgx.json'):
     db.execute('INSERT INTO unresolved VALUES(?,?,?,?,?)',('ai-dgx-spark',x['label'],x['model'],x['reason'],x['url']))
+assert {r[0] for r in db.execute('SELECT slug FROM focus')} == {r[0] for r in db.execute('SELECT slug FROM family_drawing WHERE is_root')}
+assert db.execute('SELECT count(*) FROM family_model WHERE slug=?', ('electronics-phone',)).fetchone()==(len(load('phones.json')),)
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
 assert db.execute('PRAGMA integrity_check').fetchone()==('ok',)
 assert db.execute('SELECT count(*),count(DISTINCT part_number) FROM service_part').fetchone()==(39,36)
@@ -132,6 +153,8 @@ def export(name, headings, sql):
         w=csv.writer(f)
         w.writerow(headings.split('|'))
         w.writerows(db.execute(sql))
+export('families','제품군|도면|대표 도면 여부','SELECT f.name,d.slug,d.is_root FROM family_drawing d JOIN product_family f ON f.id=d.family_id ORDER BY f.rowid,d.is_root DESC,d.slug')
+export('models','제품군|제조사|시리즈|모델|사양|모델 ID|도면|출처','SELECT * FROM family_model')
 export('priority','제품군|기준 모델|도면|위치|상위 위치|이름|분류|모델·품번·선명 있음|제조사·사례 있음|검수 근거 수|공급망 참고 수|설명|모델·품번·선명|제조사·비교 사례',
  """SELECT s.*,(SELECT group_concat(model,' / ') FROM card_option a WHERE (a.slug,a.node_key)=(s.slug,s.node_key)),
  (SELECT group_concat(DISTINCT i.ko) FROM card_option a JOIN issuer i ON i.id=a.issuer_id WHERE (a.slug,a.node_key)=(s.slug,s.node_key))

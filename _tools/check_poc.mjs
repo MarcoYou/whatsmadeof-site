@@ -1,0 +1,46 @@
+// Run with Node 22+. Review changes to the POC when adding archive references.
+import assert from 'node:assert/strict'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+const desk=process.argv[2]?pathToFileURL(resolve(process.argv[2],'assets/sage/desk')+'/'):new URL('../assets/sage/desk/',import.meta.url)
+const read=file=>import(new URL(file,desk))
+const {default:db}=await read('hierarchy-data.js')
+const {products}=await read('structures.js')
+const {modelIndex}=await read('item-catalog.js')
+const {itemFilter}=await read('item-picker.js')
+const {roots,families,membership,drawings,inFamily,pickProducts,handsets,phone,modelFor,sceneScope}=await read('families.js')
+
+assert.deepEqual(families.map(f=>f.id),['tesla','starship','spark','studio','lng','phone'])
+assert.deepEqual([...roots],['automotive-tesla-model-y','automotive-tesla-model-s','space-starship','ai-dgx-spark','ai-mac-studio','lng-carrier','lng-membrane','electronics-phone'])
+assert.equal(drawings.size,39)
+assert.ok(Object.keys(products).length>drawings.size)
+for(const {id,roots:start} of families){
+ const active=new Set(start)
+ for(const slug of active)for(const [parent,,child] of db.references)if(parent===slug)active.add(child)
+ assert.deepEqual(membership.get(id),active)
+ for(const key of active)assert.ok(products[key]&&drawings.has(key)&&inFamily(key,id))
+}
+assert.ok(inFamily('space-starlink','starship')&&!roots.has('space-starlink'))
+assert.ok(inFamily('ai-nand','studio')&&inFamily('ai-nand','spark'))
+const available=pickProducts(products)
+assert.equal(Object.values(available).reduce((n,p)=>n+p[2].length,0),732)
+assert.equal(db.references.filter(([s])=>drawings.has(s)).length,82)
+for(const address of modelIndex(available).keys())assert.ok(drawings.has(address.split('/')[0]),address)
+const scene=sceneScope({v:['visit',[['keep'],['old']]],o:['old',[['old']]]},{
+ keep:['','','','ai-server electronics-phone'],old:['','','','ai-server']})
+assert.deepEqual(Object.keys(scene.views),['v'])
+assert.deepEqual(scene.views.v[1],[['keep']])
+assert.equal(scene.places.keep[3],phone)
+
+assert.deepEqual(new Set(handsets.map(m=>m.series)),new Set(['갤럭시','아이폰']))
+assert.equal(handsets.length,6)
+for(const m of handsets){
+ assert.equal(modelFor(m.id),m)
+ assert.equal(m.firm,m.series==='갤럭시'?'005930':'co-703850687b')
+ assert.equal(m.basis,'official')
+}
+for(const [query,id] of [['갤럭시 S25+','galaxy-s25-plus'],['Galaxy S25 Ultra','galaxy-s25-ultra'],['아이폰 16 프로','iphone-16-pro'],['iPhone 16 Plus','iphone-16-plus']]){
+ const matches=itemFilter(query,[],()=>[],()=>'')
+ assert.deepEqual(handsets.filter(m=>matches(m.firm,m)).map(m=>m.id),[id])
+}
+console.log('POC verified',families.length,'families,',drawings.size,'drawings,',handsets.length,'handsets')

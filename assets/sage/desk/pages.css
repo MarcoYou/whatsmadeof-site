@@ -89,3 +89,59 @@
 
 .desk .page-card th,.desk .page-card strong{font-weight:var(--weight-semibold)}
 @media(min-width:980px) and (max-width:1179px){.desk.route-open{grid-template-rows:48px minmax(0,1fr)}}
+
+/* The first catalogue page is one entry per product family. */
+.desk .page-layout.catalog .family-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6) var(--space-4)}
+.desk .family-grid .family-card{min-width:0;text-align:center}
+.desk .family-grid .catalog-tile{padding:var(--space-2);gap:var(--space-4)}
+.desk .family-grid .catalog-tile img{height:clamp(104px,calc(50dvh - 276px),220px)}
+.desk .family-sub,.desk .family-variants{display:flex;align-items:center;justify-content:center;min-height:var(--touch-target);color:var(--ink-2)}
+.desk .family-variants{position:relative;gap:var(--space-1);padding-inline:var(--space-2);border-radius:var(--radius-tile)}
+.desk .family-variants:is(:hover,:focus-within){background:var(--well);color:var(--live-ink)}
+.desk .family-variants:has(:focus-visible){outline:2px solid var(--live);outline-offset:2px}
+.desk .family-variants .kit-icon{width:1em;height:1em;flex:none}
+.desk .family-variants select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+@media(min-width:680px) and (max-width:1179px){
+ .desk .page-layout.catalog .family-grid{gap:var(--space-3) var(--space-1)}
+ .desk .family-grid .catalog-tile{padding:var(--space-1);gap:var(--space-2)}
+ .desk .family-grid .catalog-tile img{height:clamp(94px,15vh,152px)}
+}
+@media(max-width:679px){
+ .desk .page-layout.catalog .family-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+ .desk .family-grid .catalog-tile img{height:124px}
+}
+@media(max-width:540px){
+ .desk .page-layout.catalog .family-grid{gap:var(--space-3) var(--space-1)}
+ .desk .family-grid .catalog-tile{padding:var(--space-1);gap:var(--space-2)}
+ .desk .family-grid .catalog-tile img{height:26vw}
+ .desk .family-variants{padding-inline:0}
+}
+@media(max-width:800px){
+ .desk .page-layout .catalog-controls{display:grid;grid-template-columns:minmax(0,1.11fr) minmax(0,.89fr);align-items:center;gap:var(--space-2)}
+ .desk .catalog-controls #findProduct{grid-column:1/-1}
+ .desk .catalog-controls .saved-link{grid-area:1/2;justify-self:end}
+ .desk .catalog-controls .filter-picker{margin:0}
+ .desk .catalog-controls .filter-picker>select{padding-inline-start:var(--space-3);text-overflow:ellipsis}
+}
+
+/* Use the same Sage track and keep all links in place during a view change. */
+.desk .catalog-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.desk .catalog-switch{--seg-height:var(--touch-target);width:calc(2 * var(--touch-target) + 6px);flex:none}
+.desk .catalog-switch label{padding:0}
+.desk .catalog-switch .kit-icon{width:19px;height:19px}
+.desk .page-layout.catalog #catalogResults[data-layout=list] .catalog-tiles{grid-template-columns:minmax(0,1fr);gap:0}
+#catalogResults[data-layout=list] :is(.family-card,.catalog-tile){display:flex;align-items:center;flex-direction:row;text-align:left;min-width:0}
+#catalogResults[data-layout=list] .family-card{gap:var(--space-2)}
+#catalogResults[data-layout=list] :is(.family-card,.catalog-tiles:not(.family-grid)>.catalog-tile)+*{border-top:1px solid var(--line)}
+#catalogResults[data-layout=list] .catalog-tile{flex:1;gap:var(--space-5);padding:var(--space-3) var(--space-2);min-height:var(--touch-target);overflow-wrap:anywhere}
+#catalogResults[data-layout=list] .catalog-tile img{width:clamp(70px,8vw,110px);height:clamp(48px,7vh,76px);flex:none}
+#catalogResults[data-layout=list] .family-sub{justify-content:end;padding-inline-end:var(--space-2)}
+@media(max-width:560px){
+ #catalogResults[data-layout=list] .catalog-tile{gap:var(--space-2);padding:var(--space-3) 0}
+ #catalogResults[data-layout=list] .catalog-tile img{width:14vw;height:var(--touch-target)}
+ #catalogResults[data-layout=list] .family-sub{padding-inline-end:0}
+}
+@media(max-width:360px){
+ #catalogResults[data-layout=list] .family-card{gap:var(--space-1)}
+ #catalogResults[data-layout=list] .family-sub{max-width:42%;word-break:keep-all;text-align:end}
+}

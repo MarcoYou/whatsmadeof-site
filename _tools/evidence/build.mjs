@@ -22,6 +22,11 @@ for(const {slug,market,production,source,url,note,scope} of read('regions.json')
  const region=({KR:'한국',US:'미국'})[market]||'생산지'
  documents.push({path:slug+'/root',url,source:region+' · '+source,reason:note,scope})
 }
+// These specifications describe marketed models, not part-level fitment.
+for(const phone of read('phones.json')){
+ assert(phone.series && /^[a-z0-9-]+$/.test(phone.variant))
+ claims.push({...phone,path:'electronics-phone/root',basis:'official',model:phone.name})
+}
 const mac=read('mac-studio.json')
 const source='Apple · Mac Studio (2025) 공식 분해도와 부품표'
 const add=(key,model,spec,reason,url=mac.sources.macparts,caption=source,firm='')=>{
@@ -43,7 +48,7 @@ for(const [id,[name,ko]] of Object.entries(companies)){
  aliases[id]={original:name,stockCode:'',ko,aliases:[name,ko]}
 }
 const seen=new Set(),refs=[],profiles={}
-for(const {path,source,url,reason,scope,basis,model,firm,spec} of [...claims,...documents]){
+for(const {path,source,url,reason,scope,basis,model,firm,spec,series,variant} of [...claims,...documents]){
  const [slug,key]=path.split('/')
  assert(index.products[slug]?.[2].some(row=>row[0]===key),path)
  assert.equal(new URL(url).protocol,'https:',path+' '+url)
@@ -62,6 +67,7 @@ for(const {path,source,url,reason,scope,basis,model,firm,spec} of [...claims,...
   const ship=/^lng-(carrier|membrane)\/root$/.test(path)
   Object.assign(entry,{id:'source-'+firm+'-'+model.toLowerCase().replace(/\s+/g,'-'),short:model,name:model,spec})
   if(ship)entry.vessel=true
+  if(series)Object.assign(entry,{series,id:variant})
  }
  profile.items.push(entry)
 }

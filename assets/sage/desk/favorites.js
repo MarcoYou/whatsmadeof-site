@@ -7,10 +7,13 @@ export function favorites(products,signal,changed){
  for(const [slug,[title,sector,nodes]] of Object.entries(products)){
   for(const [id,name] of nodes)entries.set(slug+'/'+id,{slug,id,title,sector,name:id==='root'?title:name})
  }
- function read(){
+ function stored(){
   let values=temporary
   if(!values)try{values=JSON.parse(localStorage.getItem(key))}catch{}
-  return new Set((Array.isArray(values)?values:[]).filter(v=>entries.has(v)))
+  return (Array.isArray(values)?values:[]).filter(v=>typeof v==='string')
+ }
+ function read(){
+  return new Set(stored().filter(v=>entries.has(v)))
  }
  let saved=read()
  const sync=()=>{saved=read();changed()}
@@ -21,10 +24,12 @@ export function favorites(products,signal,changed){
   saved=read()
   if(saved.has(value))saved.delete(value)
   else saved.add(value)
+  // Changing a visible star must not erase archived favourites.
+  const all=[...stored().filter(v=>!entries.has(v)),...saved]
   try{
-   localStorage.setItem(key,JSON.stringify([...saved]))
+   localStorage.setItem(key,JSON.stringify(all))
    temporary=null
-  }catch{temporary=[...saved]}
+  }catch{temporary=all}
   changed()
   return !temporary
  }

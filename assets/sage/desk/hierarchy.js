@@ -1,13 +1,14 @@
 import {categories,types,kindOf,directMaterials,materialLabel,nodeLabel,parentsFor,peersFor,usesFor,structuresFor,descend} from './structures.js?v=study1'
 
-export const typePicker=()=>`<select class="kit-label" id="kind" aria-label="품목 유형"><option value="">전체 유형</option>${Object.entries(categories).map(([id,t])=>`<option value="${id}">${t}</option>`).join('')}</select>`
+export const typePicker=available=>`<select class="kit-label" id="kind" aria-label="품목 유형"><option value="">전체 유형</option>${Object.entries(categories).filter(([id])=>!available||available.has(id)).map(([id,t])=>`<option value="${id}">${t}</option>`).join('')}</select>`
 export const inType=(slug,kind)=>!kind||types[slug].includes(kind)
 export const locationRoute=(key,via)=>
  'products/'+(key==='root'?'all':key)+(via?'?via='+via:'')
 export function hierarchy({slug,nodes,products,esc,ic,href}){
  const label=key=>nodeLabel(slug,key)
  const title=s=>products[s][0]
- const refs=key=>structuresFor(slug,key)
+ const allowed=address=>Object.hasOwn(products,address.split('/')[0])
+ const refs=key=>structuresFor(slug,key).filter(r=>Object.hasOwn(products,r.product))
  const materials=key=>{
   const all=[...directMaterials(slug,key),...nodes[key].materials]
   return all.filter((m,i)=>all.findIndex(x=>x.id===m.id)===i)
@@ -39,7 +40,7 @@ export function hierarchy({slug,nodes,products,esc,ic,href}){
   // A drawing's incoming links live in the breadcrumb. Peer parts stay
   // with the selected component, separate from physical containment.
   if(k==='root')return ''
-  const matches=peersFor(slug,k)
+  const matches=peersFor(slug,k).filter(allowed)
   if(!matches.length)return ''
   const count=new Set(matches.map(id=>id.split('/')[0])).size
   return `<details class="peer-links"><summary class="kit-caption">같은 부품군의 다른 도면 ${count}개</summary>
@@ -52,7 +53,7 @@ export function hierarchy({slug,nodes,products,esc,ic,href}){
  function historyPath(origin){
   const steps=origin?.via.split('~')||[]
   const addresses=steps.map(s=>s.split('!')[0])
-  const parents=parentsFor(slug).filter(addr=>!addresses.includes(addr))
+  const parents=parentsFor(slug).filter(addr=>allowed(addr)&&!addresses.includes(addr))
   if(!origin&&!parents.length)return ''
 
   // A single known reference can be shown directly even on a fresh visit.
@@ -135,7 +136,7 @@ export function hierarchy({slug,nodes,products,esc,ic,href}){
   return [...groups].map(([mid,entries])=>{
    const slots=entries.map(([k,m])=>`<button class="row kit-label" data-key="${k}"><span>${esc(label(k))}</span>${ic('chevron-right')}</button>
     <p class="kit-caption quote">${esc(basis[m.basis])}${m.quote?' · '+esc(m.quote):''}</p>`).join('')
-   const matches=usesFor(slug,mid)
+   const matches=usesFor(slug,mid).filter(allowed)
    const across=materialLinks(entries[0][0],matches,origin)
    return `<details${groups.size===1?' open':''}><summary class="kit-label">${esc(materialLabel(mid))}</summary>${slots}${across}</details>`
   }).join('')
