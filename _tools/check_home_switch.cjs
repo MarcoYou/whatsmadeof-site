@@ -2,6 +2,29 @@
 const {chromium,webkit}=require('playwright')
 const assert=require('node:assert/strict')
 const [base='http://127.0.0.1:8000/',engine='chromium']=process.argv.slice(2)
+
+// Read the actual SVG mask: an empty rectangular lock and a solid lock
+// both lack the isolated mark in the middle of the body.
+async function hasKeyhole(icon){
+ const css=getComputedStyle(icon)
+ const url=(css.maskImage||css.webkitMaskImage).match(/^url\(["']?(.*?)["']?\)$/)
+ if(!url)return false
+ const image=new Image()
+ image.src=url[1]
+ await image.decode()
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.height=64
+ const ctx=canvas.getContext('2d')
+ ctx.drawImage(image,0,0,64,64)
+ const {data}=ctx.getImageData(0,0,64,64)
+ const ink=(x,y)=>data[(y*64+x)*4+3]>127
+ let rows=0
+ for(let y=28;y<48;y++){
+  if(ink(32,y)&&!ink(20,y)&&!ink(44,y))rows++
+ }
+ return rows>=3
+}
+
 async function check(browser,touch){
  const page=await browser.newPage({viewport:touch?{width:390,height:844}:{width:1440,height:900},
   hasTouch:touch,isMobile:touch,colorScheme:touch?'dark':'light',reducedMotion:'no-preference'})
@@ -87,19 +110,50 @@ async function check(browser,touch){
  }
  await page.goto(new URL('explore.html#sage/automotive-tesla-model-y',base).href)
  await page.locator('.desk[data-slug=automotive-tesla-model-y] .drag-mode').waitFor()
- const drag=await watch('.drag-mode')
- await drag.state('fixed',0)
- await drag.act('rotate')
- await drag.state('rotate',1)
+ const drag=page.locator('.stagehead button.drag-mode[data-action=drag]')
+ assert.equal(await drag.count(),1)
+ assert.equal(await page.locator('.controls .drag-mode,[name=drag-mode]').count(),0)
+ await drag.locator('.kit-icon').evaluate(icon=>{
+  icon.turns=0
+  icon.addEventListener('transitionend',e=>{
+   if(e.target===icon&&e.propertyName==='transform')icon.turns++
+  })
+ })
+ const checkDrag=async (rotating,turns)=>{
+  await page.waitForFunction(n=>document.querySelector('button.drag-mode .kit-icon')?.turns===n,turns,{timeout:15000})
+  const state=await drag.evaluate(button=>{
+   const b=button.getBoundingClientRect(),head=button.closest('.stagehead').getBoundingClientRect()
+   const split=document.querySelector('#sgSplit').getBoundingClientRect(),path=document.querySelector('#path').getBoundingClientRect()
+   const icon=button.querySelector('.kit-icon')
+   const visible=icon?.getBoundingClientRect()
+   return {pressed:button.getAttribute('aria-pressed'),mode:document.querySelector('#model').dataset.drag,
+    label:button.getAttribute('aria-label'),caption:button.innerText.trim(),
+    reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,duration:getComputedStyle(icon).transitionDuration,
+    topRight:b.right<=split.left+.1&&Math.abs(b.top-split.top)<1&&Math.abs(head.right-split.right)<8,
+    rootPath:path.right<=b.left+.1&&Math.abs(path.left-head.left)<8,
+    target:b.width>=44&&b.height>=44,icon:visible?.width&&visible.height&&icon.dataset.icon}
+  })
+  assert.equal(state.pressed,String(rotating))
+  assert.equal(state.mode,rotating?'rotate':'fixed')
+  assert.equal(state.duration==='0s',state.reduced)
+  assert(state.label&&state.icon&&state.topRight&&state.rootPath&&state.target,JSON.stringify(state))
+  assert.equal(state.caption,'')
+  return state.icon
+ }
+ const locked=await checkDrag(false,0)
+ assert.equal(locked,'lock')
+ assert(await drag.locator('.kit-icon').evaluate(hasKeyhole),'lock has a visible keyhole')
+ await press(drag)
+ const turning=await checkDrag(true,1)
+ assert.notEqual(turning,locked)
  await page.locator('#model[data-drag=rotate][data-orbit=ready]').waitFor()
- await drag.act('fixed')
- await drag.state('fixed',2)
- assert.equal(await page.locator('#model').getAttribute('data-drag'),'fixed')
+ await press(drag)
+ assert.equal(await checkDrag(false,2),locked)
  await reduce(true)
- await drag.act('rotate')
- await drag.state('rotate',2)
- await drag.act('fixed')
- await drag.state('fixed',2)
+ await drag.press('Enter')
+ assert.equal(await checkDrag(true,2),turning)
+ await drag.press('Space')
+ assert.equal(await checkDrag(false,2),locked)
  await reduce(false)
  await press(page.locator('[data-action=route]'))
  const supply=await watch('.supply-views')

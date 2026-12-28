@@ -60,7 +60,7 @@ async function check(browser,touch){
  await press('.subhead a')
  await ready('products')
  assert.equal(await q('#model').getAttribute('data-focus'),key)
- await action('overview')
+ await action(touch?'vehicle':'overview')
  assert.equal(await state(),before)
  await action('in')
  const svg=q('#model>svg')

@@ -48,7 +48,7 @@ async function run(browser,mode,errors){
    await press('#tree [data-key="'+first.select+'"]')
    const check=await page.evaluate(()=>[document.querySelector('#model').dataset.focus,document.querySelector('#tree [aria-pressed=true][data-key]')?.dataset.key])
    assert.deepEqual(check,[first.select,first.select])
-   await press('[data-action=overview]')
+   await press(touch?'#path [data-action=vehicle]':'[data-action=overview]')
    assert.equal(await page.evaluate(()=>document.querySelector('#model').dataset.focus),undefined)
    assert.equal(await page.locator('#model').getAttribute('data-view'),first.initial)
    passed++

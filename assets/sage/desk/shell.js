@@ -4,10 +4,10 @@ const theme=segment({className:'theme',label:'화면 테마',name:'theme',iconOn
  {value:'sun',label:'라이트',icon:'sun'},
  {value:'moon',label:'다크',icon:'moon'}
 ]})
-const drag=segment({className:'drag-mode',label:'도면 조작',name:'drag-mode',selected:'fixed',options:[
- {value:'fixed',label:'고정',title:'현재 방향 고정'},
- {value:'rotate',label:'회전',title:'상하좌우로 끌어 입체도 회전'}
-]})
+const directions=[['prev','left'],['up','up'],['down','down'],['next','right']]
+const pad=`<div class="part-pad" role="group" aria-label="위계 이동">${directions.map(([key,dir])=>
+ `<button type="button" class="tool" data-action="${key}" disabled><i class="kit-icon" data-icon="arrow-${dir}" aria-hidden="true"></i></button>`
+).join('')}</div>`
 
 export default `<main class="desk"><div class="kit-shell surround" aria-hidden="true"></div>
 <header><div class="brand-area"><button class="brand kit-heading kit-semibold" data-action="home" aria-label="WhatsMadeOf 처음으로"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 34 34"><path d="M17 1 33 9.5 17 18 1 9.5Z" fill="var(--live)"/><path d="M1 13 17 21.5 33 13V18L17 26.5 1 18ZM1 21 17 29.5 33 21V26L17 34 1 26Z" fill="currentColor"/></svg><span>WhatsMadeOf</span></button>
@@ -29,12 +29,12 @@ export default `<main class="desk"><div class="kit-shell surround" aria-hidden="
 <div class="sources"><button class="line kit-label" data-action="companies"><span>관련 기업 <span id="companies"></span></span><i class="kit-icon" data-icon="chevron-right" aria-hidden="true"></i></button>
 <div id="sourceRows"></div></div></section>
 <section class="stage" aria-label="제품 구조도"><div class="line stagehead"><h2 class="kit-label" id="path"></h2>
+<button type="button" class="tool drag-mode" data-action="drag" aria-pressed="false" hidden><i class="kit-icon" data-icon="lock" aria-hidden="true"></i></button>
 <button type="button" class="tool" id="sgSplit" hidden></button>
-<button class="pill kit-label" data-action="overview" hidden><i class="kit-icon" data-icon="cube" aria-hidden="true"></i>전체 보기</button></div>
+<button class="pill kit-label" data-action="overview" aria-label="전체 보기" hidden><i class="kit-icon" data-icon="cube" aria-hidden="true"></i><span>전체 보기</span></button></div>
 <div id="model" tabindex="0" role="group" aria-label="제품 구조도"></div>
-<div class="line controls"><div><button data-action="out" class="tool " title="축소" aria-label="축소"><i class="kit-icon" data-icon="minus" aria-hidden="true"></i></button><button data-action="in" class="tool " title="확대" aria-label="확대"><i class="kit-icon" data-icon="plus" aria-hidden="true"></i></button><button data-action="reset" class="tool " title="크기와 방향 초기화" aria-label="크기와 방향 초기화"><i class="kit-icon" data-icon="reset" aria-hidden="true"></i></button></div>
-${drag}
-<div class="mobile-links"><button class="pill kit-label" data-action="jumpInfo">정보</button><button class="pill kit-label" data-action="jumpTree">계층</button></div><div><button data-action="prev" class="tool " title="이전 부품" aria-label="이전 부품"><i class="kit-icon" data-icon="chevron-left" aria-hidden="true"></i></button><button data-action="next" class="tool " title="다음 부품" aria-label="다음 부품"><i class="kit-icon" data-icon="chevron-right" aria-hidden="true"></i></button></div></div></section>
+<div class="line controls"><div class="zoom-keys"><button data-action="out" class="tool " title="축소" aria-label="축소"><i class="kit-icon" data-icon="minus" aria-hidden="true"></i></button><button data-action="in" class="tool " title="확대" aria-label="확대"><i class="kit-icon" data-icon="plus" aria-hidden="true"></i></button><button data-action="reset" class="tool " title="크기와 방향 초기화" aria-label="크기와 방향 초기화"><i class="kit-icon" data-icon="reset" aria-hidden="true"></i></button></div>
+${pad}</div></section>
 <section class="lower" aria-label="공급망과 연관 품목">
 <button class="kit-card map" data-action="route" aria-label="공급망 경로 예시와 관련 기업"><span class="line"><span class="kit-label cap"><i class="kit-icon" data-icon="globe" aria-hidden="true"></i>공급망</span><span class="kit-caption example">경로 예시</span><i class="kit-icon" data-icon="expand" aria-hidden="true"></i></span>
 <span class="earth"></span></button>

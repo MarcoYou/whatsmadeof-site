@@ -184,7 +184,6 @@ kbd{margin-left:auto;font:inherit;font-size:var(--fs-caption);color:var(--ink-2)
 #path button:hover,#path span{color:var(--live-ink)}
 #path>.kit-icon[data-icon=chevron-right]{width:14px;height:14px;color:var(--ink-2)}
 .desk #model{overflow:hidden}
-.desk .controls .mobile-links{display:none}
 .desk .controls>[hidden]{display:none}
 .desk .map .example{color:var(--ink-2)}
 /* Expandable group list */
@@ -218,24 +217,12 @@ kbd{margin-left:auto;font:inherit;font-size:var(--fs-caption);color:var(--ink-2)
  .desk .stagehead{align-items:flex-start}
  .desk .stagehead #path{gap:var(--space-1)}
 }
-@media(max-width:1179px){
- .desk .controls .mobile-links{display:flex;gap:var(--space-2)}
- .controls .mobile-links .pill{padding-inline:var(--space-3)}
- .desk.part-focus .controls>div:last-child{display:none}
- .desk:not(.part-focus) .controls .mobile-links{display:none}
-}
 @media(max-width:720px){
  .desk .detail{overflow:visible}
  .desk.part-focus .tray{order:4}
  .desk.part-focus .lower{order:5}
  .desk .controls>div{gap:var(--space-2)}
  .desk .stagehead #path{gap:var(--space-1) var(--space-2)}
- .part-focus .stagehead{flex-direction:column;align-items:flex-start;gap:var(--space-1)}
- .part-focus #path button:first-child,.part-focus #path button:first-child+i{display:none}
- .desk .stagehead [data-action=overview]{order:-1}
- .part-focus #path:has(button:nth-child(3)){flex-wrap:wrap}
- .desk.part-focus .stage{height:min(130vw,550px)}
- .desk .controls .mobile-links .pill{padding-inline:var(--space-3)}
 }
 
 /* Three named weight steps, using the kit's sizes and leading for each role. */

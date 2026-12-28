@@ -34,7 +34,7 @@ export function orbit(host,slug,{aligned,reset,original,quiet,projection,repaint
  const head=panel.querySelector('.orbit-head')
  if(aligned){
   head.hidden=true
-  host.closest('.stage').querySelector('.stagehead').insertBefore(head,host.closest('.stage').querySelector('#sgSplit'))
+  host.closest('.stage').querySelector('.stagehead').insertBefore(head,host.closest('.stage').querySelector('.drag-mode'))
  }
  host.append(panel)
  const hint=msg=>{notice.textContent=msg}

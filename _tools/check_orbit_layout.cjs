@@ -17,9 +17,9 @@ async function verify(browser){
  assert.equal(await page.locator('#model').getAttribute('data-view'),'partial')
  await split.tap()
  assert.equal(await page.locator('#model').getAttribute('data-view'),'exploded')
- await page.locator('.drag-mode [value=rotate]').tap()
+ await page.locator('.stagehead button.drag-mode[aria-pressed=false]').tap()
  await page.locator('#model[data-orbit=ready] canvas').waitFor()
- async function check(side){
+ async function check(){
   const result=await page.evaluate(()=>{
    const rect=s=>document.querySelector(s).getBoundingClientRect()
    const canvas=rect('.orbit-panel canvas'),model=rect('#model')
@@ -28,29 +28,40 @@ async function verify(browser){
     const b=e.getBoundingClientRect()
     return b.left<canvas.right&&b.right>canvas.left&&b.top<canvas.bottom&&b.bottom>canvas.top
    }).map(e=>e.getAttribute('aria-label')||e.className)
+   const keys=['up','down','prev','next'].map(k=>rect('[data-action='+k+']'))
+   const [up,down,prev,next]=keys,reset=rect('[data-action=reset]'),pad=rect('.controls .part-pad')
+   const bounds=b=>[b.left-pad.left,b.top-pad.top,b.width,b.height]
+   const overlap=(a,b)=>a.left<b.right-.1&&a.right>b.left+.1&&a.top<b.bottom-.1&&a.bottom>b.top+.1
    return {collisions,width:canvas.width,height:canvas.height,
+    pad:[pad.width,pad.height],slots:keys.map(bounds),
+    targets:keys.every((k,i)=>k.width>=24&&k.height>=24&&k.right<=innerWidth+.1&&
+      !overlap(k,reset)&&keys.every((b,j)=>i===j||!overlap(k,b))),
     contained:canvas.bottom<=model.bottom+.1&&canvas.top>=rect('.orbit-head').bottom-.1,
-    side:rect('[data-action=reset]').right<=canvas.left&&rect('[data-action=next]').left>=canvas.right}
+    bottom:reset.top>=canvas.bottom-.1&&keys.every(b=>b.top>=canvas.bottom-.1)&&reset.right<=prev.left+.1,
+    direction:up.top<down.top&&prev.left<next.left&&next.right>model.left+model.width/2}
   })
   assert.deepEqual(result.collisions,[])
+  // The 2px key gaps leave both middle controls at least 24px high.
+  assert.deepEqual(result.pad,[100,50])
+  assert.deepEqual(result.slots,[[34,0,32,24],[34,26,32,24],[0,0,32,50],[68,0,32,50]])
   assert.ok(result.contained&&result.width>0&&result.height>0,JSON.stringify(result))
-  assert.equal(result.side,side)
+  assert(result.bottom&&result.targets&&result.direction,JSON.stringify(result))
  }
  for(const [width,height] of [[440,748],[320,568],[390,844],[768,1024],[1024,768],[1440,900]]){
   await page.setViewportSize({width,height})
-  await check(width<=720)
+  await check()
  }
  await page.setViewportSize({width:440,height:748})
  await page.locator('.orbit-angle select').selectOption('bottom')
  await page.locator('[data-action=in]').tap()
- await check(true)
+ await check()
  await page.locator('[data-action=reset]').tap()
  assert.equal(await page.locator('.orbit-angle select').inputValue(),'iso')
  await split.tap()
  assert.equal(await page.locator('#model').getAttribute('data-view'),'assembled')
- await check(false)
+ await check()
  assert.deepEqual(errors,[])
- console.log(engine,'PASS mobile rails, viewport bounds, zoom, reset and assembly')
+ console.log(engine,'PASS 100×50 bottom pad, 32×50 sides, 32×24 centre, viewport bounds, zoom, reset and assembly')
 }
 ;(async()=>{
  const browser=await ({webkit,chromium})[engine].launch(engine==='chromium'?{args:['--enable-unsafe-swiftshader']}:{})

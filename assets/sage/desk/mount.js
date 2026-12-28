@@ -1,6 +1,7 @@
 
+import {partNav} from './part-nav.js'
 import {selectSegment,segmentSettled} from './segments.js?v=seg1'
-import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=seg1'
+import {draw,processDiagram,productPreview as thumb} from './drawing.js?v=pad1'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=layers3'
 import {viewDefaults} from './view-defaults.js?v=layers3'
 import {supplyPage} from './supply.js?v=seg2'
@@ -161,7 +162,11 @@ const mode=q('.drag-mode')
 mode.hidden=stage
 function setDrag(value){
  host.dataset.drag=value
- selectSegment(mode,value)
+ const rotating=value==='rotate'
+ mode.setAttribute('aria-pressed',String(rotating))
+ mode.title=rotating?'회전 중 · 현재 방향 고정':'고정 중 · 회전 켜기'
+ mode.setAttribute('aria-label',mode.title)
+ mode.firstElementChild.dataset.icon=rotating?'refresh':'lock'
 }
 setDrag(initialView?.drag??defaults.drag)
 // A whole ship shows the location of the hold. Its silhouette is not a
@@ -170,7 +175,7 @@ function pickDrawing(key,tap){
  if(sectionName&&!focused&&modeAtRoot==='assembled')return split.click()
  select(key,tap)
 }
-const drawingView=stage?processDiagram(host,nodes,select,initialPart):draw(data.art,host,pickDrawing,slug,{movable,modeAtRoot,initialPart})
+const drawingView=stage?processDiagram(host,nodes,select,initialPart):draw(data.art,host,pickDrawing,slug,{movable,modeAtRoot,initialPart,onFixed(){setDrag('fixed');describeDiagram()}})
 function describeDiagram(){
  const gesture=(host.dataset.drag==='rotate'?' 상하좌우로 끌거나 방향키로 회전.':'')+
   (sectionName&&!focused&&modeAtRoot==='assembled'?' 선박을 누르면 '+sectionName+' 단면을 엽니다.':'')
@@ -225,11 +230,14 @@ const routeInfo=note('이 지구본의 선은 연결 방식을 보여주는 예�
 const linkTo=(pageId,text,icon='chevron-right',active=false)=>`<a class="page-row kit-label" href="#${esc(pageId)}" data-go="${esc(pageId)}" ${active?'aria-current="true"':''}><span>${esc(text)}</span>${ic(icon)}</a>`
 const block=(title,contents,extra='')=>`<section class="kit-card page-card ${extra}"><h2 class="kit-heading">${esc(title)}</h2>${contents}</section>`
 const openPart=k=>linkTo('products/'+k,name(k)+' 확대 보기','cube')
+const navigation=partNav({
+ path,pad:q('.part-pad'),groups,children,name,ic,esc,stage,select,
+ rootName:stage?'제조 공정':kindOf(slug).split(' · ')[0],
+ overview:()=>renderRoute('products/all'),back:returnPart,
+ inside:()=>act('inside',bridge.querySelector('[data-action=inside]'))
+})
 function syncPath(){
- const parent=current.split('-')[0]
- const root=`<button data-action="vehicle" class="kit-label">${ic('cube')}${stage?'공정':kindOf(slug).split(' · ')[0]}</button>`
- const link=`<button data-key="${parent}" class="kit-label">${esc(name(parent))}</button>`
- path.innerHTML=focused?root+ic('chevron-right')+(parent===current?'':link+ic('chevron-right'))+`<span>${esc(name(current))}</span>`:ic('cube')+(stage?'제조 공정':movable?(sectionName&&modeAtRoot!=='assembled'?esc(sectionName)+' · ':'')+layerName[modeAtRoot]:'제품 구조')
+ navigation.render(current,origin,deeper())
  full.hidden=!focused;split.hidden=focused||!movable
  if(movable)showLayer(split,modeAtRoot)
  describeDiagram()
@@ -516,6 +524,8 @@ function render(route,back,via,switched,view){
  const next=Object.hasOwn(titleOf,id)?id:'products'
  const viaSearch=dialog.open
  const control=document.activeElement?.id
+ const viaPath=path.contains(document.activeElement)
+ const viaPad=document.activeElement?.closest('.part-pad')
  const prev=screen,hadTree=treeView.contains(document.activeElement)
  const wasInside=!!origin,viaTree=document.activeElement?.matches('.inside-tree,.connection')
  const keyboard=document.activeElement?.matches(':focus-visible')
@@ -554,7 +564,14 @@ function render(route,back,via,switched,view){
   if(host.dataset.drag==='rotate')drawingView.enableOrbit()
   if(focused)drawingView.select(current,tap,animate)
   else drawingView.separate(modeAtRoot,false,animate)
-  if(!hadTree||viaTree||(wasInside&&deeper())){
+  if(viaPath&&control&&!back){
+   const picker=document.getElementById(control)||q('#part-choice')
+   ;(picker&&!picker.disabled?picker:host).focus({preventScroll:true})
+  }else if(viaPad&&!back&&!switched){
+   if(!viaPad.contains(document.activeElement)||document.activeElement.disabled){
+    viaPad.querySelector('button:not(:disabled)')?.focus({preventScroll:true})
+   }
+  }else if(!hadTree||viaTree||(wasInside&&deeper())){
    if(deeper()&&(switched||wasInside))bridge.querySelector('[data-action=inside]').focus({preventScroll:true})
    else if(prev||switched&&origin)host.focus({preventScroll:true})
    if(!tap){
@@ -660,22 +677,15 @@ function act(a,control){
  if(a==='home')return renderRoute('home')
  if(a==='close')return dialog.close()
  if(a==='overview'||a==='vehicle')return renderRoute('products/all')
- if(a==='jumpInfo'||a==='jumpTree'){
-  const hierarchy=a==='jumpTree'
-  const slot=hierarchy?treeView.querySelector('[data-key][aria-pressed=true]')||treeView.querySelector('.branch-active .root-label'):q('.detail [data-action=detail]')
-  slot?.focus({preventScroll:true})
-  q(hierarchy?'.tray':'.detail').scrollIntoView({block:'center'})
-  resetNav()
+ if(a==='drag'&&!stage){
+  setDrag(host.dataset.drag==='fixed'?'rotate':'fixed')
+  describeDiagram()
+  if(host.dataset.drag==='rotate')drawingView.enableOrbit(segmentSettled(mode))
   return
  }
  if(a==='reset')return drawingView.reset()
  if(a==='in'||a==='out')return drawingView.zoom(a==='in'?1.18:1/1.18)
- if(a==='prev'||a==='next'){
-  const choices=focused&&current.includes('-')?children(parent(current)):groups
-  const i=choices.indexOf(current)
-  if(i<0)return select(a==='prev'?choices.at(-1):choices[0])
-  return select(choices[(i+(a==='prev'?-1:1)+choices.length)%choices.length])
- }
+ if(['prev','next','up','down'].includes(a))return navigation.move(a)
  if(a==='detail')return details()
  if(a==='materials')return materials()
  if(a==='parts'){
@@ -690,7 +700,7 @@ function act(a,control){
  if(a==='companies')return renderRoute('supply/'+current+'/cards')
  if(a==='help'){
   const refs=(page.refs||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')
-  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. Esc를 누르면 전체로 돌아옵니다.')+note('회전을 선택하면 원본 도면을 바탕으로 만든 입체 구조 예시가 열립니다. 상하좌우로 끌거나 방향키를 누르세요. 방향 목록에서 앞·뒤·좌·우·위·아래를 고를 수도 있습니다. 고정은 지금 방향을 유지하고, 도면은 원래 그림으로 돌아갑니다. 부품 배치와 두께는 설명을 위해 단순화했습니다. 두 손가락이나 +와 −로 확대·축소하고, 초기화 버튼이나 0으로 크기와 방향을 되돌리세요.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
+  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. 아래쪽 방향 버튼으로 상하위 단계와 같은 단계의 부품을 오갈 수 있습니다. 경로의 이름을 누르면 같은 단계의 목록이 열립니다. Esc를 누르면 전체로 돌아옵니다.')+note('회전을 선택하면 원본 도면을 바탕으로 만든 입체 구조 예시가 열립니다. 상하좌우로 끌거나 방향키를 누르세요. 방향 목록에서 앞·뒤·좌·우·위·아래를 고를 수도 있습니다. 고정은 지금 방향을 유지하고, 도면은 원래 그림으로 돌아갑니다. 부품 배치와 두께는 설명을 위해 단순화했습니다. 두 손가락이나 +와 −로 확대·축소하고, 초기화 버튼이나 0으로 크기와 방향을 되돌리세요.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
  }
 }
 split.onclick=()=>{
@@ -702,11 +712,6 @@ split.onclick=()=>{
 selectSegment(q('.theme'),document.documentElement.dataset.theme==='dark'?'moon':'sun')
 desk.addEventListener('change',e=>{
  const x=e.target
- if(x.name==='drag-mode'){
-  setDrag(x.value)
-  if(x.value==='rotate')drawingView.enableOrbit(segmentSettled(mode))
-  describeDiagram()
- }
  if(x.name==='theme'){
   const t=x.value==='sun'?'light':'dark'
   document.documentElement.dataset.theme=t

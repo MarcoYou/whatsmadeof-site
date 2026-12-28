@@ -1,0 +1,78 @@
+// node _tools/check_part_navigation.cjs http://127.0.0.1:8000/ [chromium|webkit]
+const assert=require('node:assert/strict')
+const {chromium,webkit}=require('playwright')
+const [base='http://127.0.0.1:8000/',engine='chromium']=process.argv.slice(2)
+
+async function verify(browser,touch){
+ const page=await browser.newPage({viewport:touch?{width:320,height:568}:{width:1440,height:900},
+  hasTouch:touch,isMobile:touch,reducedMotion:'reduce'})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ const q=s=>page.locator(s)
+ const key=dir=>q('.part-pad [data-action='+dir+']')
+ const move=async dir=>key(dir)[touch?'tap':'click']()
+ const spark='ai-dgx-spark'
+ const ready=async(part,slug=spark)=>{
+  const filter=part?'[data-focus="'+part+'"]':':not([data-focus])'
+  await q('html[data-ready=yes] .desk[data-slug="'+slug+'"] #model[data-ready=true]'+filter).waitFor()
+  if(part){
+   assert.equal(await q('#part-choice').inputValue(),part)
+   assert.equal(await q('#tree [data-key="'+part+'"]').getAttribute('aria-pressed'),'true')
+  }
+ }
+ await page.goto(new URL('explore.html#sage/'+spark,base).href)
+ await ready()
+ assert.equal(await q('.controls').innerText(),'')
+ assert.equal(await q('.stagehead .drag-mode [data-icon=lock]').count(),1)
+ for(const k of ['up','prev','next'])assert(await key(k).isDisabled())
+ if(touch)await move('down')
+ else await key('down').press('Enter')
+ await ready('L0')
+ await q('#part-choice').selectOption('L8')
+ await ready('L8')
+ await move('next')
+ await ready('L0')
+ await move('prev')
+ await ready('L8')
+ await move('down')
+ await ready('L8-0')
+ assert(await key('down').isDisabled())
+ await move('prev')
+ await ready('L8-2')
+ await move('next')
+ await ready('L8-0')
+ await q('#group-choice').selectOption('L5')
+ await ready('L5')
+ await move('down')
+ await ready('L5-0')
+ await q('#part-choice').selectOption('L5-4')
+ await ready('L5-4')
+ const destination=await q('.structure-link [data-action=inside]').getAttribute('href')
+ await move('down')
+ await ready('L7','semiconductor-socamm')
+ assert.equal(new URL(page.url()).hash,destination)
+ await move('up')
+ await ready('L5-4')
+ await move('up')
+ await ready('L5')
+ await move('up')
+ await ready()
+ await page.goBack()
+ await ready('L5')
+ await page.goForward()
+ await ready()
+ const single='lng-invar'
+ await page.goto(new URL('explore.html#sage/'+single,base).href)
+ await ready(null,single)
+ await move('down')
+ await q('#part-choice:disabled').waitFor({state:'attached'})
+ for(const k of ['prev','next'])assert(await key(k).isDisabled())
+ assert.deepEqual(errors,[])
+ console.log(engine,touch?'touch':'keyboard + mouse','PASS')
+ await page.close()
+}
+;(async()=>{
+ const browser=await (engine==='webkit'?webkit:chromium).launch()
+ try{for(const touch of [false,true])await verify(browser,touch)}
+ finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

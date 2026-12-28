@@ -1,4 +1,4 @@
-import {orbit} from './orbit.js?v=seg1'
+import {orbit} from './orbit.js?v=pad1'
 import {gapFor,stackBand} from './layer-control.js?v=layers3'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=sedan1'
 import {viewport} from './viewport.js?v=layers3'
@@ -13,7 +13,7 @@ export function bounds(rows,pad=.05){
   return [x-d,y-d,w+2*d,h+2*d]
 }
 export const exteriorRows=art=>art.exterior||art.frames[1]
-  export function draw(data,host,pick,slug,{movable,modeAtRoot,initialPart}){
+  export function draw(data,host,pick,slug,{movable,modeAtRoot,initialPart,onFixed}){
     const {frames,shapes,defs,labels}=data
     const tire=k=>slug==='automotive-tesla-model-y'&&k==='L3-5'
     const NS='http://www.w3.org/2000/svg'
@@ -110,11 +110,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
     }
     const solid=orbit(host,slug,{
       art:data,aligned:data.alignedOrbit,reset:()=>camera.reset(),quiet,projection:()=>({box,view,fullBoxes,mode}),repaint:()=>camera.zoom(1),
-      original:()=>{
-        const fixed=host.closest('.stage').querySelector('[name=drag-mode][value=fixed]')
-        fixed.checked=true
-        fixed.dispatchEvent(new Event('change',{bubbles:true}))
-      }
+      original:onFixed
     })
     const camera=viewport(host,{
       orbit:solid,

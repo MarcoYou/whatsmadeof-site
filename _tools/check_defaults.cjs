@@ -7,6 +7,7 @@ const {join}=require('node:path')
 const [base='http://127.0.0.1:8000/',engine='chromium',mode='mouse',subset='all']=process.argv.slice(2)
 const touch=mode==='touch'
 const read=name=>readFileSync(join(__dirname,'../assets/sage',name),'utf8')
+const {categories,types}=JSON.parse(read('desk/hierarchy-data.js').replace(/^export default /,'').trim().replace(/;$/,''))
 const {products}=JSON.parse(read('supply/index.js').replace(/^export default /,'').trim().replace(/;$/,''))
 const stateFor=slug=>slug==='battery-process'?'process':'assembled'
 
@@ -64,15 +65,17 @@ async function verify(browser){
  const fresh=async(slug,part=null)=>{
   const view=part?'part':stateFor(slug)
   const v=await model.evaluate(m=>{
-   const btn=document.querySelector('#sgSplit')
+   const btn=document.querySelector('#sgSplit'),lock=document.querySelector('.stagehead button.drag-mode')
    const groups=[...m.querySelectorAll('svg [data-piece]')].map(n=>[n.dataset.piece,+n.dataset.shape,n.getAttribute('transform')])
    const rect=selector=>document.querySelector(selector).getBoundingClientRect()
    const detail=rect('#explorer .detail'),lower=rect('.lower'),stage=rect('.stage')
    const info=innerWidth>=1180?detail.left<stage.left&&detail.top<stage.bottom&&Math.abs(detail.bottom-lower.bottom)<2:
     detail.top>=stage.bottom-1&&detail.bottom<=lower.top+1
-   return {info,stats:document.querySelectorAll('#explorer .facts,#explorer .metric').length,groups,drag:m.dataset.drag,radio:document.querySelector('[name=drag-mode]:checked')?.value,
+   return {info,stats:document.querySelectorAll('#explorer .facts,#explorer .metric').length,groups,drag:m.dataset.drag,radio:document.querySelector('[name=drag-mode]')!==null,
+    locked:lock?.getAttribute('aria-pressed'),lockVisible:!!lock?.getClientRects().length,
     orbit:m.dataset.orbit,changes:window.modelChanges,split:!btn.hidden,caption:btn.innerText.trim(),
-    state:btn.dataset.mode,description:btn.getAttribute('aria-label'),path:document.querySelector('#path').innerText.trim(),
+    state:btn.dataset.mode,description:btn.getAttribute('aria-label'),cube:!!document.querySelector('#path [data-icon=cube]')?.getClientRects().length,
+    path:document.querySelector('#path').innerText.trim(),
     title:document.querySelector('#part').textContent,
     pressed:[...document.querySelectorAll('#tree [data-key][aria-pressed=true]')].map(n=>n.dataset.key),
     focus:m.dataset.focus,visible:!!m.getBoundingClientRect().height}
@@ -81,7 +84,9 @@ async function verify(browser){
   assert.equal(v.stats,0,slug+' standalone summary card removed')
   assert(v.info,slug+' expanded information card layout')
   assert.equal(v.drag,'fixed',slug)
-  assert.equal(v.radio,'fixed',slug)
+  assert.equal(v.radio,false,slug+' removed the lower switch')
+  assert.equal(v.lockVisible,slug!=='battery-process',slug+' lock visibility')
+  if(v.lockVisible)assert.equal(v.locked,'false',slug+' rotation off')
   assert.equal(v.orbit,undefined,slug)
   assert.equal(v.focus,part||undefined,slug)
   assert.deepEqual(v.pressed,part?[part]:[],slug+' hierarchy selection')
@@ -90,7 +95,8 @@ async function verify(browser){
   if(v.split){
    assert.equal(v.caption,'',slug+' icon-only control')
    assert.equal(v.state,'assembled',slug)
-   assert.equal(v.path,'외관',slug)
+   assert.equal(v.path,categories[types[slug][0]],slug+' root category')
+   assert(v.cube,slug+' root icon')
    assert.match(v.description,/반분해/,slug+' next action')
   }
   for(const [name,old,current] of v.changes){
@@ -120,7 +126,8 @@ async function verify(browser){
   const rocket='space-starship',other='semiconductor-hbm'
   await go(rocket,'starship/L0-1','L0-1')
   await fresh(rocket,'L0-1')
-  await press('[data-action=overview]')
+  assert.equal(await q('[data-action=overview]').isHidden(),touch)
+  await press(touch?'#path [data-action=vehicle]':'[data-action=overview]')
   await ready(rocket,'assembled')
   await checkRocketFrame('assembled')
   await press('#sgSplit')
@@ -128,10 +135,10 @@ async function verify(browser){
   await checkRocketFrame('partial')
   await press('#sgSplit')
   await ready(rocket,'exploded')
-  await press('[name=drag-mode][value=rotate]')
+  await press('button.drag-mode[aria-pressed=false]')
   await q('#model[data-orbit=ready]').waitFor()
   await q('.orbit-angle select').selectOption('left')
-  await press('[name=drag-mode][value=fixed]')
+  await press('button.drag-mode[aria-pressed=true]')
   await go(other)
   await fresh(other)
   await page.goBack()
@@ -139,7 +146,7 @@ async function verify(browser){
   await q('#model[data-orbit=ready][data-starship=solid]').waitFor()
   assert.equal(await q('.orbit-angle select').inputValue(),'left')
   assert.equal(await model.getAttribute('data-drag'),'fixed')
-  await press('[name=drag-mode][value=rotate]')
+  await press('button.drag-mode[aria-pressed=false]')
   await press('nav [data-action=products]')
   await q('#catalogResults').waitFor()
   await page.evaluate(()=>window.modelChanges.length=0)

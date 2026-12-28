@@ -34,7 +34,8 @@ async function test(browser){
   await ready(state)
   assert.equal(await q('#sgSplit').getAttribute('data-mode'),state)
   const before=await layout()
-  await click('.drag-mode label:has([value=rotate])')
+  await click('.stagehead button.drag-mode[aria-pressed=false]')
+  assert.equal(await q('button.drag-mode').getAttribute('aria-pressed'),'true')
   await q('#model[data-orbit=ready][data-projection=print]').waitFor()
   assert.deepEqual(await layout(),before,'arming rotation must preserve the original print')
   const r=await q('#model').boundingBox()
@@ -62,6 +63,7 @@ async function test(browser){
    assert(bounds.every(v=>v>0),direction+' image missing or clipped '+bounds)
   }
   await click('.orbit-head button')
+  assert.equal(await q('button.drag-mode').getAttribute('aria-pressed'),'false')
   assert.deepEqual(await layout(),before)
  }
  await click('#all')

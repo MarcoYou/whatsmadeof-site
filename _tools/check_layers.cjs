@@ -8,6 +8,7 @@ const {gunzipSync}=require('node:zlib')
 const [base='http://127.0.0.1:8000/',engine='chromium',input='mouse',suite='all',...only]=process.argv.slice(2)
 const touch=input==='touch'
 const read=name=>readFileSync(join(__dirname,'../assets/sage',name),'utf8')
+const {categories,types}=JSON.parse(read('desk/hierarchy-data.js').replace(/^export default /,'').trim().replace(/;$/,''))
 const {products}=JSON.parse(read('supply/index.js').replace(/^export default /,'').trim().replace(/;$/,''))
 const modes=['assembled','partial','exploded']
 const labels=['외관','반분해','분해']
@@ -57,7 +58,8 @@ function readDrawing(inspectCar){
    Math.round((left-bounds.left)*100),Math.round((top-bounds.top)*100)]
  })
  return {view:m.dataset.view,mode:b.dataset.mode,caption:b.innerText.trim(),label:b.getAttribute('aria-label'),plates,
-  path:document.querySelector('#path').textContent.trim(),drag:m.dataset.drag,shown:!!(r.width&&r.height),
+  cube:!!document.querySelector('#path [data-icon=cube]')?.getClientRects().length,
+  path:document.querySelector('#path').innerText.trim(),drag:m.dataset.drag,shown:!!(r.width&&r.height),
   instances:document.querySelectorAll('#sgSplit').length,size:[r.width,r.height],visible,
   overflow:document.documentElement.scrollWidth-innerWidth,geometry:JSON.stringify(geometry),
   rows:inspectCar?parts.map(el=>[el.dataset.piece,+el.dataset.shape,el.getAttribute('transform')]):null}
@@ -100,13 +102,18 @@ async function verify(browser){
   assert.equal(v.drag,'fixed',message+' gesture')
   assert(v.overflow<2,message+' horizontal overflow')
   assert.equal(v.shown,slug!==processPage,message+' control visibility')
-  if(!v.shown)return
+  if(!v.shown){
+   assert.equal(v.path,'제조 공정',message+' process label')
+   assert(v.cube,message+' process icon')
+   return
+  }
   const index=modes.indexOf(mode),next=labels[(index+1)%3]
   assert.equal(v.instances,1,message+' control count')
   assert.equal(v.mode,mode,message+' control state')
   assert.deepEqual(v.plates,Array(3).fill(['BB','BW','WW'][index]),message+' icon fill')
   assert.equal(v.caption,'',message+' icon only')
-  assert.equal(v.path,labels[index],message+' visible state')
+  assert.equal(v.path,categories[types[slug][0]],message+' root category independent of assembly')
+  assert(v.cube,message+' root icon')
   assert.equal(v.label,'현재 '+labels[index]+', '+next+(next==='외관'?'으로':'로')+' 전환',message+' accessible state and next action')
   if(touch)assert(v.size.every(n=>n>=44),message+' small touch target '+v.size)
   assert(v.visible>0,message+' empty or outside stage')
@@ -147,8 +154,16 @@ async function verify(browser){
    if(touch)await press('#sgSplit')
    else await button.press('Enter')
    const partial=await checkMode(slug,'partial')
-   await press('[data-action=next]')
+   for(const action of ['up','prev','next'])assert(await q('[data-action='+action+']').isDisabled(),slug+' root '+action)
+   const first=await q('#tree .root-label[data-key]').getAttribute('data-key')
+   await press('[data-action=down]')
    await q('#model[data-view=part]').waitFor()
+   assert.equal(await page.locator('.controls :is([data-action=jumpInfo],[data-action=jumpTree])').count(),0,slug+' redundant shortcuts')
+   assert.equal(await model.getAttribute('data-focus'),first,slug+' first child')
+   assert.equal(await q('#part-choice').inputValue(),first,slug+' breadcrumb selection')
+   const alone=await page.locator('#tree .root-label[data-key]').count()===1
+   assert.equal(await q('#part-choice').isDisabled(),alone,slug+' peer picker availability')
+   for(const action of ['prev','next'])assert.equal(await q('[data-action='+action+']').isDisabled(),alone,slug+' '+action)
    const key=await model.getAttribute('data-focus')
    assert(key&&await button.isHidden(),slug+' detail should replace layer control')
    assert.equal(await q('#tree [data-key="'+key+'"]').getAttribute('aria-pressed'),'true')
@@ -172,7 +187,7 @@ async function verify(browser){
    await open(slug)
    await press('#sgSplit')
    await checkMode(slug,'partial')
-   await press('.drag-mode label:has([value=rotate])')
+   await press('button.drag-mode[aria-pressed=false]')
    await q('#model[data-orbit=ready]').waitFor()
    // Use the same oblique angle across the cycle. A front/side view can
    // hide the gap between layers, especially on thin LNG panels.
