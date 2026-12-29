@@ -10,7 +10,8 @@ const sageCatalogue=(()=>{
   const revised=new Set(['automotive-tesla-model-y','automotive-tesla-model-s','lng-invar','lng-sus304l','ai-dgx-spark','ai-bonder','ai-switchgear','ai-ccl','ai-cdu','ai-bbu','ai-enterprise-ssd','ai-server','ai-storage','ai-switch','ai-psu','renewable-inverter','automotive-pack','port-container'])
   const vessels=new Set(['lng-carrier','lng-membrane','port-ship'])
   const updated=new Map([['space-starlink','study1'],['space-starship','depth2'],['ai-mac-studio','m5'],
-    ['ai-dgx-spark','depth1'],['automotive-tesla-model-y','depth2'],['automotive-tesla-model-s','depth2']])
+    ['ai-dgx-spark','depth1'],['automotive-tesla-model-y','depth2'],['automotive-tesla-model-s','depth2'],
+    ['battery-ncm-pouch','closed1'],['battery-lfp-pouch','closed1'],['ai-mlcc','closed1']])
   const artVersion=slug=>updated.get(slug)??(vessels.has(slug)?'study1':revised.has(slug)?'layers3':memoryArt.has(slug)?'chips1':'native1')
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
   const group=id=>id.split('-')[0]

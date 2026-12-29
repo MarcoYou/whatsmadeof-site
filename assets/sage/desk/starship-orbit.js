@@ -1,6 +1,6 @@
 // The Starship sheet is an orthographic composition of two separate
 // stages, a standalone exterior and enlarged Raptor examples.
-import samples from './rocket-mesh.js?v=atlas1'
+import samples from './rocket-mesh.js?v=line1'
 
 const unit=Math.sqrt(1.5)
 const root2=Math.SQRT1_2, root3=Math.sqrt(1/3), root6=Math.sqrt(1/6)

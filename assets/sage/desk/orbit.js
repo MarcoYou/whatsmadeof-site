@@ -86,13 +86,13 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   }
   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity,z1=-Infinity
   const seated=!selected&&gap===0
-  // The closed Spark exposes the bottom, rear connectors and outer casing.
+  // The closed Spark exposes the bottom plate, rear connectors and outer casing.
   // Keep subpixel cooling fins from bleeding through its opaque lid at a tilt.
   const closedSpark=spark&&seated&&!sectioned
   for(const mesh of parts){
    const {key,delta,center,half}=mesh.userData
    mesh.visible=(!selected||holds(selected,key))&&
-    (!closedSpark||/^(L4-3|L8-[03])$/.test(key))&&
+    (!closedSpark||/^(L4-3|L8-[03])$/.test(key)||key==='L8-4'&&center.z-half.z<5)&&
     (!mesh.userData.skin||seated)&&
     (!art.replacePanels?.includes(key)||!seated||mesh.userData.skin)&&
     (!art.solidShell||!seated||sectioned||mesh.userData.skin)&&
