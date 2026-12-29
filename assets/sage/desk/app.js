@@ -3,7 +3,7 @@ import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v
 import {watchCloses} from './market.js'
 import shell from "./shell.js?v=info3"
 import index from "../supply/index.js?v=depth1"
-import {rocketProjection} from "./drawing.js?v=hinge1"
+import {rocketProjection} from "./drawing.js?v=depth1"
 import {mount} from "./mount.js?v=depth1"
 import {movedRoute} from "./moved.js?v=depth1"
 const aliases={phone,smartphone:phone,starlink:'space-starlink',models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}

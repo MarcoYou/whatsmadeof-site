@@ -5,13 +5,13 @@ import {phoneRows,phoneFirms,phoneNames,phoneMarkets} from './phone-supply.js?v=
 import {foldables} from './foldables.js'
 import {modelIndex} from './item-catalog.js?v=depth1'
 import {itemFilter,itemPicker} from './item-picker.js?v=depth1'
-import {storyCard} from './item-story.js?v=fold1'
+import {storyCard} from './item-story.js?v=depth1'
 import {partNav} from './part-nav.js'
 import {segment,selectSegment} from './segments.js?v=seg1'
-import {draw,processDiagram,productPreview} from './drawing.js?v=hinge1'
+import {draw,processDiagram,productPreview} from './drawing.js?v=depth1'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=study1'
 import {viewDefaults} from './view-defaults.js?v=study1'
-import {supplyPage} from './supply.js?v=ch1'
+import {supplyPage} from './supply.js?v=depth1'
 import {marketView} from './market-view.js?v=study1'
 import {companyDirectory} from './company-names.js'
 import {homePanels,retainVisits} from './home.js?v=depth1'
@@ -50,7 +50,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&
 
 const norm=s=>String(s).toLowerCase().replace(/[\s·.()_-]/g,'').replaceAll('스타쉽','스타십')
 const highlight={'automotive-tesla-model-s':'Tesla','automotive-tesla-model-y':'Tesla','space-starship':'SpaceX','semiconductor-hbm':'SK hynix','ai-dgx-spark':'NVIDIA','semiconductor-cowos':'NVIDIA','semiconductor-npu-card':'FuriosaAI'}
-const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L2':'구동 장치','L7-0':'시트','L4-0':'라디에이터','L7-3':'스티어링 휠'}
+const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L1':'구동 장치','L7-5':'시트','L4-0':'라디에이터','L7-3':'스티어링 휠'}
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 export function mount({slug,maker,makes,platform,data,buildPhone,index,href,go,geo,brands,kinds,names,markets,movers,views,places,sceneAtlas,trade,initialRoute='',initialView}){

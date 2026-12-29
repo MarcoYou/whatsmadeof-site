@@ -5,7 +5,9 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import index from '../../assets/sage/supply/index.js'
 import {keys} from '../mac-studio.mjs'
 const read=file=>JSON.parse(readFileSync(new URL(file,import.meta.url),'utf8'))
-const {claims,documents,companies}=read('observations.json')
+const {claims:records,documents:sheets,companies}=read('observations.json')
+// A source about one small part stays in the record but does not describe the bundle.
+const [claims,documents]=[records,sheets].map(list=>list.filter(x=>!x.bundled))
 const markets=read('../../assets/sage/desk/company-markets.json').companies
 const supplementary=read('companies.json')
 const extraMarkets={}

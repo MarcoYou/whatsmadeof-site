@@ -37,17 +37,11 @@ const nand990=model(samsung,'K9DVGY8JRD-DCK0','1 TB · 176단 TLC · 990 PRO 분
 const examples={
  'semiconductor-nvme-ssd':nvme,
  'ai-dgx-spark':[model(nvidia,'DGX Spark','통합 메모리 128 GB · SSD 4 TB','DGX 스파크 파운더스 에디션')],
- 'ai-dgx-spark/L1-2':[dgxPart(samsung,'PM9E1','4 TB · M.2 2242 (22 × 42 mm)')],
- 'ai-dgx-spark/L2-1':[dgxPart('co-830df19ba1','MT7925','AW-EM637-NV 모듈의 무선 칩')],
- 'ai-dgx-spark/L2-2':[dgxPart('co-404865caad','RTL8127','10 Gbps · PCIe 4.0')],
- 'ai-dgx-spark/L2-4':[
-  dgxPart('co-830df19ba1','MT6363CFW','전원 관리 칩'),
-  dgxPart('co-e0cc80fdd9','MEC1723','기기 관리 칩 · 144핀')
- ],
+ 'ai-dgx-spark/L5-6':[dgxPart(samsung,'PM9E1','4 TB · M.2 2242 (22 × 42 mm)')],
  'ai-dgx-spark/L5':[model(nvidia,'GB10','CPU와 GPU 통합 · 메모리 128 GB','GB10 Grace Blackwell','official')],
  'ai-dgx-spark/L5-4':[dgxPart(hynix,'H58G78CK8BX185','LPDDR5X · 16 GB × 8개 · 315볼')],
- 'ai-dgx-spark/L5-5':[model(nvidia,'ConnectX-7','DGX 스파크 네트워크 인터페이스','ConnectX-7','official')],
- 'ai-dgx-spark/L7-1':[dgxPart('co-e6bb47b90e','NS8CC50','12 V · 0.5 A')],
+ 'ai-dgx-spark/L4-7':[model(nvidia,'ConnectX-7','DGX 스파크 네트워크 인터페이스','ConnectX-7','official')],
+ 'ai-dgx-spark/L6-7':[dgxPart('co-e6bb47b90e','NS8CC50','12 V · 0.5 A')],
  'automotive-tesla-model-y':[model(tesla,'모델 Y','2025년 부분변경 · 상하이 생산','모델 Y 프리미엄 롱레인지 사륜구동')],
  'automotive-tesla-model-y/L0':[model('','모델 Y용','원통형 셀 4,416개 · 모듈 4개','모델 Y 롱레인지용 배터리 팩')],
  'automotive-tesla-model-s':[model(tesla,'모델 S','2024년형 · 듀얼 모터 사륜구동','모델 S 듀얼 모터')],

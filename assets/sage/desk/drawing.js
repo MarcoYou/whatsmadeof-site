@@ -1,7 +1,7 @@
 import {shellKeys} from './skin.js?v=study1'
-import {orbit} from './orbit.js?v=hinge1'
+import {orbit} from './orbit.js?v=depth1'
 import {gapFor,stackBand} from './layer-control.js?v=study1'
-import {assemblyPlan,ease,mix,pose} from './assembly.js?v=study1'
+import {assemblyPlan,ease,mix,pose} from './assembly.js?v=depth1'
 import {viewport} from './viewport.js?v=hinge1'
 import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
@@ -22,7 +22,13 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
     svg.setAttribute('aria-hidden','true')
     host.append(svg)
     const primary=k=>k.split('-')[0]
-    const part=(rows,k)=>k&&data.solo?.[k]&&rows===frames[0]?[data.solo[k]]:k?rows.filter(([id])=>id===k||primary(id)===k):rows
+    // Pieces of several layers that form one entry stand as they are fitted.
+    const fitted=rows=>rows.map(r=>[r[0],r[1],rows[0][2],rows[0][3],...r.slice(4)])
+    const part=(rows,k)=>{
+      const own=pieces(rows,k)
+      return data.together&&k?.includes('-')&&rows===frames[0]&&own.length?fitted(own):own
+    }
+    const pieces=(rows,k)=>k&&data.solo?.[k]&&rows===frames[0]?Array.isArray(data.solo[k][0])?data.solo[k]:[data.solo[k]]:k?rows.filter(([id])=>id===k||primary(id)===k):rows
     // enclosures.mjs marks source groups for regeneration. Keep that
     // authoring marker out of runtime opacity and hit testing.
     const geometry=outlines(shapes).map(s=>s.replaceAll('<g data-skin="">','<g>'))

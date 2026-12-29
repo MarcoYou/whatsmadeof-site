@@ -24,8 +24,8 @@ for(const {id,roots:start} of families){
 assert.ok(inFamily('space-starlink','starship')&&!roots.has('space-starlink'))
 assert.ok(inFamily('ai-nand','studio')&&inFamily('ai-nand','spark'))
 const available=pickProducts(products)
-assert.equal(Object.values(available).reduce((n,p)=>n+p[2].length,0),697)
-assert.equal(db.references.filter(([s])=>drawings.has(s)).length,84)
+assert.equal(Object.values(available).reduce((n,p)=>n+p[2].length,0),623)
+assert.equal(db.references.filter(([s])=>drawings.has(s)).length,80)
 for(const address of modelIndex(available).keys())assert.ok(drawings.has(address.split('/')[0]),address)
 const scene=sceneScope({v:['visit',[['keep'],['old']]],o:['old',[['old']]]},{
  keep:['','','','ai-server electronics-phone'],old:['','','','ai-server']})
@@ -53,5 +53,7 @@ for(const [slug,map] of Object.entries(moved)){
 }
 assert.equal(movedRoute('ai-mac-studio','L4-1'),'L7-2')
 assert.equal(movedRoute('ai-mac-studio','L6-1'),'L6-1')
-assert.equal(movedRoute('ai-dgx-spark','L4-1'),'L4-1')
+assert.equal(movedRoute('ai-dgx-spark','L4-1'),'L8-3')
+assert.equal(movedRoute('automotive-tesla-model-y','L0-1'),'L0-1')
+assert.equal(movedRoute('lng-carrier','L1-1'),'L1-1')
 console.log('POC verified',families.length,'families,',drawings.size,'drawings,',handsets.length,'handsets')

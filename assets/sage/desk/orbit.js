@@ -77,8 +77,10 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   // The up vector stays defined even when looking straight down the Z axis.
   const right=[-c,s,0],up=[-s*b,-c*b,a]
   direction.set(s*a,c*a,b)
+  // Pieces of several layers that form one entry stand as they are fitted.
+  const lead=art.together&&selected?.includes('-')&&parts.find(m=>m.userData.key===selected)?.userData.delta
   if(sheet){
-   sheet.fit({parts,right,up,direction,selected,gap,W,H,camera,zoom,yaw,pitch,hinge,fold})
+   sheet.fit({parts,right,up,direction,selected,lead,gap,W,H,camera,zoom,yaw,pitch,hinge,fold})
    paint()
    return
   }
@@ -90,13 +92,13 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   for(const mesh of parts){
    const {key,delta,center,half}=mesh.userData
    mesh.visible=(!selected||key===selected||key.split('-')[0]===selected)&&
-    (!closedSpark||/^L[048]-/.test(key))&&
+    (!closedSpark||/^(L4-3|L8-[03])$/.test(key))&&
     (!mesh.userData.skin||seated)&&
     (!art.replacePanels?.includes(key)||!seated||mesh.userData.skin)&&
     (!art.solidShell||!seated||sectioned||mesh.userData.skin)&&
     (!partialMesh||mesh.userData.skin||mesh.userData.seated===seated)
    if(!mesh.visible)continue
-   const d=mesh.position.copy(delta).multiplyScalar(gap)
+   const d=mesh.position.copy(lead||delta).multiplyScalar(gap)
    const offset=panelOffsets?.[key]
    if(seated&&offset)d.set(-offset[0],offset[1],offset[2])
    const x=center.x+d.x,y=center.y+d.y,z=center.z+d.z
@@ -305,7 +307,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   try{
    const [rows,,rocketView]=await Promise.all([
     art.solidRows||sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
-    rocket?import('./starship-orbit.js?v=study1'):aligned?import('./aligned-orbit.js?v=hinge1'):null
+    rocket?import('./starship-orbit.js?v=study1'):aligned?import('./aligned-orbit.js?v=depth1'):null
    ])
    if(disposed||!pendingPose&&!warm)return
    const T=globalThis.THREE
@@ -345,7 +347,8 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
      if(second.length>2)add(second,false,false,-1)
      continue
     }
-    const extras=car?outerMesh.filter(([id])=>id===row[0]).flatMap(r=>r.slice(2)):[]
+    const first=row===rows.find(r=>r[0]===row[0])
+    const extras=car&&first?outerMesh.filter(([id])=>id===row[0]).flatMap(r=>r.slice(2)):[]
     add(extras.length?[...row,...extras]:row)
    }
    if(partialMesh)for(const row of partialMesh)add(row,false,true)

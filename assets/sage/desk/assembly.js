@@ -4,6 +4,8 @@ const clamp=t=>Math.max(0,Math.min(1,t))
 export const ease=t=>{t=clamp(t);return t*t*(3-2*t)}
 export const mix=(a,b,t)=>a+(b-a)*t
 const parent=k=>k.split('-')[0]
+// A regrouped drawing keeps the layer of each piece for the motion.
+const seat=row=>row[8]||row[0]
 const tesla='automotive-tesla-model-y'
 
 // A stage contains the systems that have already arrived, in the depth order
@@ -25,11 +27,11 @@ export function assemblyPlan(frames,slug,bounds){
   const [spread,solid]=frames
   const sedan=slug==='automotive-tesla-model-s'
   const vehicle=slug===tesla||sedan,rocket=slug==='space-starship'
-  const groups=[],keys=[...new Set(spread.map(r=>parent(r[0])))]
+  const groups=[],keys=[...new Set(spread.map(r=>parent(seat(r))))]
   const seats=vehicle?[.44,.64,.79,.96]:[.96]
-  const stages=seats.map((at,i)=>({at,rows:vehicle?solid.filter(([key])=>car[+parent(key).slice(1)][2]<=i):solid}))
+  const stages=seats.map((at,i)=>({at,rows:vehicle?solid.filter(row=>car[+parent(seat(row)).slice(1)][2]<=i):solid}))
   for(const row of spread){
-    const [key,,x,y]=row
+    const [,,x,y]=row,key=seat(row)
     const id=parent(key)
     const lid=vehicle&&!sedan&&id==='L0'&&Number(key.split('-')[1])>=3
     const tag=rocket?key:lid?'lid':id

@@ -84,7 +84,7 @@ export function hierarchy({slug,nodes,products,esc,ic,href}){
    const productRoute=key==='root'?route:locationRoute('root',origin?.prior)
    links=link(product,productRoute,name,name+' 전체 보기')+sep
    // The Spark's fitted drive and the illustrated 990 PRO differ in length.
-   const drive=product==='ai-dgx-spark'&&key==='L1-2'&&slug==='semiconductor-nvme-ssd'
+   const drive=product==='ai-dgx-spark'&&key==='L5-6'&&slug==='semiconductor-nvme-ssd'
    if(key!=='root')links+=link(product,route,drive?'SSD 2242':part,name+' · '+part)+sep
    if(drive)current='2280 예시'
    else if(product===slug)current=nodeLabel(slug,layer)

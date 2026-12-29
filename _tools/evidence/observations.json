@@ -833,14 +833,15 @@
    "basis": "example"
   },
   {
-   "path": "ai-dgx-spark/L0-4",
+   "path": "ai-dgx-spark/L8-4",
    "firm": "co-bbf9cdf1b8",
    "model": "Tflex 600",
    "spec": "열전도율 3.0 W/(m·K)",
    "url": "https://www.laird.com/products/thermal-interface-materials/gap-fillers",
    "source": "레어드 열전달 갭 패드 제품표",
    "reason": "칩과 금속 하우징의 간격을 메우는 열전달 패드 예시다. 흑연 시트나 장착 제품의 공급사로 특정하지 않는다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
    "path": "ai-chiller/L4-3",
@@ -923,7 +924,7 @@
    "basis": "example"
   },
   {
-   "path": "ai-dgx-spark/L7",
+   "path": "ai-dgx-spark/L6-7",
    "firm": "co-e6bb47b90e",
    "model": "NS8CC50",
    "spec": "12 V · 0.5 A · 분해 시료",
@@ -943,17 +944,18 @@
    "basis": "teardown"
   },
   {
-   "path": "ai-dgx-spark/L4-4",
+   "path": "ai-dgx-spark/L8-4",
    "firm": "co-fd73bb66db",
    "model": "CR2032",
    "spec": "3 V · 225 mAh · 동전형 리튬 전지",
    "url": "https://energy.panasonic.com/dam/master/pdf/en/datasheet/lithium/CR2032_Datasheet_EN.pdf",
    "source": "파나소닉에너지 CR2032 사양표",
    "reason": "분해한 P4242의 시계 전지는 CR2032 규격이다. 이에 맞는 전지 예시이며 분해 시료의 제조사 표식은 확인하지 못했다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
-   "path": "ai-dgx-spark/L3-1",
+   "path": "ai-dgx-spark/L6-8",
    "firm": "co-8816dde1af",
    "model": "LV5144",
    "spec": "입력 전력단의 제어기 · 6~95 V · 분해 시료",
@@ -963,34 +965,37 @@
    "basis": "teardown"
   },
   {
-   "path": "ai-dgx-spark/L2-5",
+   "path": "ai-dgx-spark/L8-4",
    "firm": "co-2f879ac492",
    "model": "2R5TPE470M9",
    "spec": "470 µF · 2.5 V · 규격 비교용",
    "url": "https://industrial.panasonic.com/ww/products/pt/poscap/models/2R5TPE470M9",
    "source": "파나소닉 POSCAP 단품 사양",
    "reason": "기판 뒷면의 여과용 커패시터와 정전용량 및 정격전압이 일치하는 비교품이다. 분해 시료의 품번과 제조사는 미확인이다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
-   "path": "ai-dgx-spark/L7-2",
+   "path": "ai-dgx-spark/L8-4",
    "firm": "co-3432f82e95",
    "model": "685L",
    "spec": "EPDM 밀폐용 폼 · 비접착형 예시",
    "url": "https://www.nitto.com/us/en/products/sealing/eptsealer026/index.jsp",
    "source": "닛토전공 685L 재료 사양",
    "reason": "팬과 덕트 틈에 쓰는 기밀용 폼 비교품이다. 접착제 없는 반폐쇄셀 EPDM 발포 가스켓으로 분해본 소재는 미확인이다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
-   "path": "ai-dgx-spark/L0-4",
+   "path": "ai-dgx-spark/L8-4",
    "firm": "co-2f879ac492",
    "model": "EYGR0204ZLSN",
    "spec": "흑연 시트 · 24 × 36.5 mm · 규격 예시",
    "url": "https://industrial.panasonic.com/ww/products/pt/pgs/models",
    "source": "파나소닉 PGS 흑연 시트 제품표",
    "reason": "흑연 시트와 패드 중 열을 분산시키는 시트의 비교품이다. 실제 장착 품번이나 제조사는 확인되지 않았다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
    "path": "ai-dgx-spark/L6",
@@ -1043,7 +1048,7 @@
    "basis": "example"
   },
   {
-   "path": "ai-dgx-spark/L6-0",
+   "path": "ai-dgx-spark/L6-6",
    "firm": "co-10e185a835",
    "model": "",
    "spec": "",
@@ -1191,17 +1196,18 @@
    "crosscheck": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
   },
   {
-   "path": "ai-dgx-spark/L2-3",
+   "path": "ai-dgx-spark/L8-4",
    "firm": "co-ca07c68414",
    "model": "CYPD8229",
    "spec": "듀얼 USB-C 전원 제어 · 48 V · 분해 시료",
    "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
    "source": "ChargerLAB DGX Spark 4 TB 분해",
    "reason": "USB-C 제어기가 CYPD8229로 확인됐다. TI는 해당 시료에서 포트 보호 소자 역할이다.",
-   "basis": "teardown"
+   "basis": "teardown",
+   "bundled": true
   },
   {
-   "path": "ai-dgx-spark/L3-4",
+   "path": "ai-dgx-spark/L6-8",
    "firm": "co-834102e416",
    "model": "MP87993",
    "spec": "ConnectX-7 전력단 · DrMOS · 분해 시료",
@@ -1211,7 +1217,7 @@
    "basis": "teardown"
   },
   {
-   "path": "ai-dgx-spark/L5-5",
+   "path": "ai-dgx-spark/L4-7",
    "firm": "co-05f5439f98",
    "model": "CX07-V000S4N04C-A0",
    "spec": "ConnectX-7 · 칩 표기 · 분해 시료",
@@ -1221,7 +1227,7 @@
    "basis": "teardown"
   },
   {
-   "path": "ai-dgx-spark/L6-3",
+   "path": "ai-dgx-spark/L6-6",
    "firm": "co-10e185a835",
    "model": "ATS-HP-F9L100S80W-012",
    "spec": "납작한 히트파이프 · 길이 100 mm · 비교품",
@@ -1861,7 +1867,7 @@
    "basis": "example"
   },
   {
-   "path": "automotive-tesla-model-s/L2",
+   "path": "automotive-tesla-model-s/L1-6",
    "firm": "co-1156dec907",
    "model": "",
    "spec": "",
@@ -1891,7 +1897,7 @@
    "basis": "example"
   },
   {
-   "path": "automotive-tesla-model-y/L2",
+   "path": "automotive-tesla-model-y/L1-6",
    "firm": "co-1156dec907",
    "model": "",
    "spec": "",
@@ -1911,7 +1917,7 @@
    "basis": "official"
   },
   {
-   "path": "automotive-tesla-model-y/L4-2",
+   "path": "automotive-tesla-model-y/L4-5",
    "firm": "",
    "model": "Supermanifold V2",
    "spec": "냉매 분배 모듈 · 정비형식 비교",
@@ -2121,28 +2127,28 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L2",
+   "path": "automotive-tesla-model-y/L1-6",
    "source": "Tesla Model Y · Front Drive Unit - 3DU",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-17E465FB-B1BF-47D6-8977-D0F256D9A993.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L2-1",
+   "path": "automotive-tesla-model-y/L1-6",
    "source": "Tesla Model Y · Front Drive Unit - 3DU",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-17E465FB-B1BF-47D6-8977-D0F256D9A993.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L3-1",
+   "path": "automotive-tesla-model-y/L3-6",
    "source": "Tesla Model Y · Front Knuckle - LH (AWD)",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-E406D9F6-716E-462B-9DE1-3B872E0CAC97.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L3-2",
+   "path": "automotive-tesla-model-y/L3-6",
    "source": "Tesla Model Y · Rear Knuckle - LH",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-7FFEE7BA-6DE8-4413-AA22-24868951038E.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2184,21 +2190,21 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L4-2",
+   "path": "automotive-tesla-model-y/L4-5",
    "source": "Tesla Model Y · Supermanifold",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-D2B8014D-B077-436A-B6F0-943EB05E8A78.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L4-3",
+   "path": "automotive-tesla-model-y/L4-5",
    "source": "Tesla Model Y · Octovalve",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-901B621D-9492-4C0D-8E53-293A69DE6A34.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L4-4",
+   "path": "automotive-tesla-model-y/L4-5",
    "source": "Tesla Model Y · Hose Radiator Inlet",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-0818076A-B0A9-4D3F-8FC8-50C933752A69.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2233,7 +2239,7 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L7-1",
+   "path": "automotive-tesla-model-y/L7-5",
    "source": "Tesla Model Y · Seat Assembly - 2nd Row - LH (5-Seat)",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-307BFDE4-6352-4C22-B072-BDBA28B537EB.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2254,7 +2260,7 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L8-0",
+   "path": "automotive-tesla-model-y/L8-6",
    "source": "Tesla Model Y · Door - Front - LH",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-F1462900-0409-44C9-9844-5A3C0AC66FEE.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2268,14 +2274,14 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L8-3",
+   "path": "automotive-tesla-model-y/L8-6",
    "source": "Tesla Model Y · Front Fascia",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-902204DF-3C47-4C82-A4F0-3CE502C3DDB6.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L8-4",
+   "path": "automotive-tesla-model-y/L8-6",
    "source": "Tesla Model Y · Liftgate",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-71945A0F-B37F-4D2A-8EC6-01DFA511968C.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2289,21 +2295,21 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L3-0",
+   "path": "automotive-tesla-model-y/L3-6",
    "source": "Tesla Model Y · Front Subframe (Dual Motor)",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-23AA720D-7648-419B-B404-C8034585D705.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L7-0",
+   "path": "automotive-tesla-model-y/L7-5",
    "source": "Tesla Model Y · 1st Row Seat - LH",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-9431E683-1A78-4B5B-825C-98B896506AFB.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L8-1",
+   "path": "automotive-tesla-model-y/L8-6",
    "source": "Tesla Model Y · Fender - LH",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-489C234D-0880-406B-AF19-07850CABD19C.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2345,35 +2351,35 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L2",
+   "path": "automotive-tesla-model-s/L1-6",
    "source": "Tesla Model S · Drive Unit - Front",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-3DB61722-78F7-40D7-9B2E-C523D00C5097.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L2-1",
+   "path": "automotive-tesla-model-s/L1-6",
    "source": "Tesla Model S · Drive Unit - Front",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-3DB61722-78F7-40D7-9B2E-C523D00C5097.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L3-0",
+   "path": "automotive-tesla-model-s/L3-6",
    "source": "Tesla Model S · Subframe Assembly - Front",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-9CB093CC-34DD-4B72-AE1A-5CD266FD00B1.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L3-1",
+   "path": "automotive-tesla-model-s/L3-6",
    "source": "Tesla Model S · Knuckle - Suspension - Front - LH",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-D53E713C-B514-4D3F-8578-3F148D55F4AE.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L3-2",
+   "path": "automotive-tesla-model-s/L3-6",
    "source": "Tesla Model S · Knuckle - Suspension - Rear - LH",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-8DD2650D-89FF-4004-A002-D64622009587.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2415,28 +2421,28 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L4-2",
+   "path": "automotive-tesla-model-s/L4-5",
    "source": "Tesla Model S · Supermanifold",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-A53DD24E-24AA-4200-AB3E-36EA7450A5DD.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L4-3",
+   "path": "automotive-tesla-model-s/L4-5",
    "source": "Tesla Model S · 3 Way Coolant Valve - Radiator Bypass",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-143C378E-2459-46ED-B2EE-B8B1C44DC074.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L4-4",
+   "path": "automotive-tesla-model-s/L4-5",
    "source": "Tesla Model S · Hose - Supermanifold To 3 Way Valve And Radiator",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-2B49FB42-925C-4AB5-BE31-0F03E70A166F.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L5-3",
+   "path": "automotive-tesla-model-s/L5-5",
    "source": "Tesla Model S · Bumper Beam - Front",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-8A9D73B5-5B6F-4E29-966A-C8F08B5364DF.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2471,7 +2477,7 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L7-0",
+   "path": "automotive-tesla-model-s/L7-5",
    "source": "Tesla Model S · Seat Assembly - 1st Row - LH",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-7B8A8033-A93A-407B-B5A1-EB7BC7FAEBA6.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2492,14 +2498,14 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L8-0",
+   "path": "automotive-tesla-model-s/L8-6",
    "source": "Tesla Model S · Door Assembly - Front - LH",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-C4CFCC6A-D072-4A13-B4A7-0522441DB399.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L8-1",
+   "path": "automotive-tesla-model-s/L8-6",
    "source": "Tesla Model S · Hood Assembly",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-69834C22-EFC6-4466-89A3-4B176D74609A.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2513,7 +2519,7 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L8-4",
+   "path": "automotive-tesla-model-s/L8-6",
    "source": "Tesla Model S · Liftgate",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-71B79CC5-A1AF-463E-82F8-EE2D42222B6A.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2527,7 +2533,7 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L7-1",
+   "path": "automotive-tesla-model-s/L7-5",
    "source": "Tesla Model S · Seat Back - 2nd Row - LH",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-C06635C8-3B18-44AE-8CBF-AF210CB8CCCE.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2541,7 +2547,7 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L8-3",
+   "path": "automotive-tesla-model-s/L8-6",
    "source": "Tesla Model S · Fascia Assembly - Front (HW4)",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-3590C6C2-4437-4A5F-94C7-14D29B5E5E5E.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
@@ -2653,32 +2659,35 @@
    "scope": "official"
   },
   {
-   "path": "ai-dgx-spark/L1-2",
+   "path": "ai-dgx-spark/L5-6",
    "source": "체인저랩: DGX 스파크 4TB (2026-04-30)",
    "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
    "reason": "DGX Spark 4TB 분해 시료에서 확인했습니다. 생산 시기에 따라 다를 수 있습니다.",
    "scope": "teardown"
   },
   {
-   "path": "ai-dgx-spark/L2-1",
+   "path": "ai-dgx-spark/L8-4",
    "source": "체인저랩: DGX 스파크 4TB (2026-04-30)",
    "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
    "reason": "DGX Spark 4TB 분해 시료에서 확인했습니다. 생산 시기에 따라 다를 수 있습니다.",
-   "scope": "teardown"
+   "scope": "teardown",
+   "bundled": true
   },
   {
-   "path": "ai-dgx-spark/L2-2",
+   "path": "ai-dgx-spark/L8-4",
    "source": "체인저랩: DGX 스파크 4TB (2026-04-30)",
    "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
    "reason": "DGX Spark 4TB 분해 시료에서 확인했습니다. 생산 시기에 따라 다를 수 있습니다.",
-   "scope": "teardown"
+   "scope": "teardown",
+   "bundled": true
   },
   {
-   "path": "ai-dgx-spark/L2-4",
+   "path": "ai-dgx-spark/L8-4",
    "source": "체인저랩: DGX 스파크 4TB (2026-04-30)",
    "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
    "reason": "DGX Spark 4TB 분해 시료에서 확인했습니다. 생산 시기에 따라 다를 수 있습니다.",
-   "scope": "teardown"
+   "scope": "teardown",
+   "bundled": true
   },
   {
    "path": "ai-dgx-spark/L5",
@@ -2695,14 +2704,14 @@
    "scope": "teardown"
   },
   {
-   "path": "ai-dgx-spark/L5-5",
+   "path": "ai-dgx-spark/L4-7",
    "source": "엔비디아: DGX 스파크 하드웨어 (뒷면 도면, 크기, 전력)",
    "url": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
    "reason": "엔비디아의 DGX Spark 공식 사양입니다.",
    "scope": "official"
   },
   {
-   "path": "ai-dgx-spark/L7-1",
+   "path": "ai-dgx-spark/L6-7",
    "source": "체인저랩: DGX 스파크 4TB (2026-04-30)",
    "url": "https://www.chargerlab.com/teardown-of-nvidia-dgx-spark-4tb/",
    "reason": "DGX Spark 4TB 분해 시료에서 확인했습니다. 생산 시기에 따라 다를 수 있습니다.",
@@ -2723,21 +2732,21 @@
    "scope": "spec"
   },
   {
-   "path": "automotive-tesla-model-s/L1-2",
+   "path": "automotive-tesla-model-s/L1-5",
    "source": "Tesla · 한국어 제원표",
    "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
    "reason": "후륜 영구자석 동기 모터의 회전자 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
    "scope": "spec"
   },
   {
-   "path": "automotive-tesla-model-s/L1-3",
+   "path": "automotive-tesla-model-s/L1-5",
    "source": "Tesla · 한국어 제원표",
    "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
    "reason": "단속 고정 기어 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
    "scope": "spec"
   },
   {
-   "path": "automotive-tesla-model-s/L2",
+   "path": "automotive-tesla-model-s/L1-6",
    "source": "Tesla · 한국어 제원표",
    "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
    "reason": "전륜 영구자석 동기 모터 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
@@ -2751,14 +2760,14 @@
    "scope": "spec"
   },
   {
-   "path": "automotive-tesla-model-s/L3-1",
+   "path": "automotive-tesla-model-s/L3-6",
    "source": "Tesla · 한국어 제원표",
    "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
    "reason": "전륜 더블 위시본 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
    "scope": "spec"
   },
   {
-   "path": "automotive-tesla-model-s/L3-2",
+   "path": "automotive-tesla-model-s/L3-6",
    "source": "Tesla · 한국어 제원표",
    "url": "https://www.tesla.com/ownersmanual/models/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
    "reason": "후륜 멀티링크 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
@@ -2800,21 +2809,21 @@
    "scope": "spec"
   },
   {
-   "path": "automotive-tesla-model-y/L1-2",
+   "path": "automotive-tesla-model-y/L1-5",
    "source": "Tesla · 한국어 제원표",
    "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
    "reason": "후륜 영구자석 동기 모터의 회전자 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
    "scope": "spec"
   },
   {
-   "path": "automotive-tesla-model-y/L1-3",
+   "path": "automotive-tesla-model-y/L1-5",
    "source": "Tesla · 한국어 제원표",
    "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
    "reason": "단속 고정 기어 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
    "scope": "spec"
   },
   {
-   "path": "automotive-tesla-model-y/L2",
+   "path": "automotive-tesla-model-y/L1-6",
    "source": "Tesla · 한국어 제원표",
    "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
    "reason": "전륜 유도 모터 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
@@ -2828,14 +2837,14 @@
    "scope": "spec"
   },
   {
-   "path": "automotive-tesla-model-y/L3-1",
+   "path": "automotive-tesla-model-y/L3-6",
    "source": "Tesla · 한국어 제원표",
    "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
    "reason": "전륜 더블 위시본 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
    "scope": "spec"
   },
   {
-   "path": "automotive-tesla-model-y/L3-2",
+   "path": "automotive-tesla-model-y/L3-6",
    "source": "Tesla · 한국어 제원표",
    "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
    "reason": "후륜 멀티링크 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",

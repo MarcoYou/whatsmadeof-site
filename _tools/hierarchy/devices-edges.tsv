@@ -1,21 +1,20 @@
 automotive-tesla-model-y	root	automotive-platform	root	system	모델 Y의 앞뒤 구동계 중 뒷바퀴로 힘이 전달되는 경로를 후륜 구동 플랫폼의 일반 구조로 살펴봅니다.
 automotive-tesla-model-y	L0	automotive-pack	root	example	모델 Y는 원통형 셀 사이에 냉각관을 두며, 비교할 팩은 모듈 아래에 수랭판을 둡니다.
-automotive-tesla-model-y	L0-0	automotive-pack	L0	example	바닥판이 셀을 받치는 방식을 하부 케이스와 수랭판을 겹친 다른 팩에서 살펴봅니다.
+automotive-tesla-model-y	L0-6	automotive-pack	L0	example	바닥판이 셀을 받치는 방식을 하부 케이스와 수랭판을 겹친 다른 팩에서 살펴봅니다.
 automotive-tesla-model-y	L0-1	battery-ncm-pouch	L3	example	모델 Y의 셀은 원통형이며, 니켈·코발트·망간을 쓰는 양극만 파우치 셀의 단면으로 비교합니다.
 automotive-tesla-model-y	L1	automotive-motor	root	detail	후륜 구동 장치에서 모터만 따로 열어 고정자 안쪽에 놓인 영구자석 회전자를 봅니다.
-automotive-tesla-model-y	L1-1	automotive-motor	L0	detail	후륜 모터의 고정자에서 철심과 그 둘레에 감긴 구리 권선을 나눠 봅니다.
-automotive-tesla-model-y	L1-2	automotive-motor	L1	detail	후륜 모터의 회전자에서 영구자석을 지지하는 철심과 회전력을 전달하는 축을 봅니다.
+automotive-tesla-model-y	L1-5	automotive-motor	L0	detail	후륜 모터의 고정자에서 철심과 그 둘레에 감긴 구리 권선을 나눠 봅니다.
+automotive-tesla-model-y	L1-5	automotive-motor	L1	detail	후륜 모터의 회전자에서 영구자석을 지지하는 철심과 회전력을 전달하는 축을 봅니다.
 automotive-tesla-model-s	root	automotive-platform	root	system	앞뒤 모터를 쓰는 모델 S의 구동계 중 배터리에서 후륜으로 이어지는 부분을 일반 구조로 봅니다.
 automotive-tesla-model-s	L0	automotive-pack	root	detail	차량 바닥의 고전압 팩에서 셀 모듈과 관리 회로를 배치하는 일반적인 구조를 살펴봅니다.
-automotive-tesla-model-s	L0-0	automotive-pack	L0	example	하부 케이스 위에 수랭판을 얹어 배터리를 받치는 다른 팩의 바닥 구조를 봅니다.
+automotive-tesla-model-s	L0-6	automotive-pack	L0	example	하부 케이스 위에 수랭판을 얹어 배터리를 받치는 다른 팩의 바닥 구조를 봅니다.
 automotive-tesla-model-s	L0-1	automotive-pack	L1	example	셀을 모듈로 묶고 관리 회로에서 전압과 온도를 확인하는 구성을 예로 봅니다.
-automotive-tesla-model-s	L0-2	automotive-pack	L0-1	example	열을 옮기는 냉각수의 경로를 다른 팩의 수랭판 내부 유로로 살펴봅니다.
+automotive-tesla-model-s	L0-6	automotive-pack	L0-1	example	열을 옮기는 냉각수의 경로를 다른 팩의 수랭판 내부 유로로 살펴봅니다.
 automotive-tesla-model-s	L1	automotive-motor	root	detail	후륜 구동 장치에서 감속기에 회전력을 보내는 영구자석 모터의 내부를 살펴봅니다.
-automotive-tesla-model-s	L1-1	automotive-motor	L0	detail	후륜 모터에서 자기장을 만드는 고정자의 철심과 권선을 나눠 봅니다.
-automotive-tesla-model-s	L1-2	automotive-motor	L1	detail	후륜 모터 회전자의 철심과 영구자석, 출력축이 어떻게 연결되는지 살펴봅니다.
-automotive-tesla-model-s	L2	automotive-motor	root	detail	모델 S 도면에서 앞바퀴를 구동하는 영구자석 동기 모터의 구조를 살펴봅니다.
-automotive-tesla-model-s	L2-0	automotive-motor	L1	detail	전륜 모터의 회전자에서 영구자석과 철심이 축을 중심으로 놓이는 모습을 봅니다.
-automotive-tesla-model-s	L2-1	automotive-motor	root	detail	전륜 구동 장치 본체 안에서 감속 기어에 힘을 전달하는 모터 부분을 살펴봅니다.
+automotive-tesla-model-s	L1-5	automotive-motor	L0	detail	후륜 모터에서 자기장을 만드는 고정자의 철심과 권선을 나눠 봅니다.
+automotive-tesla-model-s	L1-5	automotive-motor	L1	detail	후륜 모터 회전자의 철심과 영구자석, 출력축이 어떻게 연결되는지 살펴봅니다.
+automotive-tesla-model-s	L1-6	automotive-motor	root	detail	모델 S 도면에서 앞바퀴를 구동하는 영구자석 동기 모터의 구조를 살펴봅니다.
+automotive-tesla-model-s	L1-6	automotive-motor	L1	detail	전륜 모터의 회전자에서 영구자석과 철심이 축을 중심으로 놓이는 모습을 봅니다.
 automotive-platform	L0-2	automotive-motor	root	example	차축에 회전력을 보내는 구동 모터 중 회전자에 영구자석을 넣은 방식을 예로 봅니다.
 automotive-platform	L1-0	automotive-pack	root	detail	차체 아래에 고정한 팩을 열어 셀 모듈과 냉각판, 배터리 관리 회로를 봅니다.
 automotive-pack	L1-0	battery-ncm-pouch	root	example	셀 모듈을 이루는 전지의 한 예로 니켈·코발트·망간 계열 양극을 넣은 파우치 셀을 봅니다.

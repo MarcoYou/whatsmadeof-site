@@ -1,15 +1,11 @@
-ai-dgx-spark	L0-4	ai-tim	root	example	흑연 시트와 함께 쓰는 열 패드가 틈을 메우는 원리를 복합 소재 예시로 보여 줍니다.
-ai-dgx-spark	L1-2	semiconductor-nvme-ssd	root	example	스파크의 M.2 2242보다 긴 2280 규격의 990 PRO로 SSD 내부를 살펴봅니다.
-ai-dgx-spark	L3	ai-vrm	root	example	전력 칩과 인덕터 여러 쌍을 묶어 전압을 낮추는 다상 전원 회로의 예입니다.
-ai-dgx-spark	L3-0	ai-pcb	L3	example	기판 속 구리 신호선과 절연층이 겹치는 모습은 스위치용 다층 기판을 예로 듭니다.
-ai-dgx-spark	L3-2	ai-drmos	root	detail	후면 전력 칩에서 구동기와 두 트랜지스터를 한데 묶은 DrMOS 구조를 봅니다.
-ai-dgx-spark	L3-2	ai-inductor	root	detail	후면 전력 칩과 짝을 이룬 인덕터의 구리 권선과 자심을 보여 줍니다.
-ai-dgx-spark	L3-3	ai-drmos	root	example	전면 전력단이 전류를 빠르게 켜고 끄는 방식을 DrMOS 회로로 살펴봅니다.
-ai-dgx-spark	L3-3	ai-inductor	root	detail	전면 전력단에서 전류의 변화를 줄여 주는 인덕터의 내부 구조입니다.
-ai-dgx-spark	L3-4	ai-drmos	root	example	보조 전원부의 전력 칩을 설명하는 예로 구동기와 스위치를 묶은 DrMOS를 봅니다.
+ai-dgx-spark	L5-6	semiconductor-nvme-ssd	root	example	스파크의 M.2 2242보다 긴 2280 규격의 990 PRO로 SSD 내부를 살펴봅니다.
+ai-dgx-spark	L6-8	ai-vrm	root	example	전력 칩과 인덕터 여러 쌍을 묶어 전압을 낮추는 다상 전원 회로의 예입니다.
+ai-dgx-spark	L5-7	ai-pcb	L3	example	기판 속 구리 신호선과 절연층이 겹치는 모습은 스위치용 다층 기판을 예로 듭니다.
+ai-dgx-spark	L6-8	ai-drmos	root	detail	후면 전력 칩에서 구동기와 두 트랜지스터를 한데 묶은 DrMOS 구조를 봅니다.
+ai-dgx-spark	L6-8	ai-inductor	root	detail	후면 전력 칩과 짝을 이룬 인덕터의 구리 권선과 자심을 보여 줍니다.
 ai-dgx-spark	L5-0	ai-substrate	root	example	GB10 기판이 칩 배선을 보드 쪽으로 넓히는 원리를 B200용 기판으로 살펴봅니다.
 ai-dgx-spark	L5-3	ai-gpu	root	detail	GPU 다이 안에서 연산 블록과 메모리 인터페이스를 잇는 배선을 보여 줍니다.
-ai-dgx-spark	L6-4	ai-fan	L0-1	example	원심 팬을 쓰는 스파크의 방열 핀을 다른 공랭 장치의 핀과 비교합니다.
+ai-dgx-spark	L6-6	ai-fan	L0-1	example	원심 팬을 쓰는 스파크의 방열 핀을 다른 공랭 장치의 핀과 비교합니다.
 semiconductor-hbm4	L0	ai-substrate	root	example	HBM4 아래 패키지 기판의 적층 원리를 다른 모델인 B200용 기판으로 살펴봅니다.
 semiconductor-hbm4	L0-1	ai-abf	root	detail	패키지 기판의 아래쪽 구리 배선을 절연하는 ABF 필름의 단면입니다.
 semiconductor-hbm4	L0-2	ai-ccl	root	example	코어의 유리 직물과 양면 동박을 다른 규격의 저손실 동박적층판으로 살펴봅니다.
@@ -171,3 +167,4 @@ ai-mac-studio	L6-3	electronics-processor	root	example	다이와 기판을 쌓는
 ai-mac-studio	L6-4	semiconductor-socamm	L7	example	LPDDR5X 칩을 쌓은 모습을 SOCAMM2의 메모리 패키지 예시로 살펴봅니다.
 ai-mac-studio	L6-1	ai-nand	root	example	SSD 모듈에서 데이터를 저장하는 낸드 플래시의 일반적인 내부 구조입니다.
 ai-mac-studio	L6-2	ai-pcb	root	example	메인 기판의 층 구성을 서버용 다층 기판 예시로 살펴봅니다.
+ai-dgx-spark	L6-6	ai-tim	root	example	칩과 구리 받침 사이의 틈을 메워 열을 넘기는 소재를 복합 소재 예시로 보여 줍니다.

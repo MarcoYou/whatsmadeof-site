@@ -200,5 +200,5 @@ export function studio(keys){
   mark([[0,-10],[7,-12],[12,-11],[15,-8],[12,-6],[10,-2],[11,3],[15,6],[12,12],[8,16],[5,16],[0,14],[-6,16],[-10,15],[-14,9],[-17,2],[-17,-5],[-14,-10],[-8,-12]])
   mark([[0,-12],[1,-17],[5,-20],[9,-21],[8,-17],[5,-14]])
  })
- return {art:{alignedOrbit:true,frames,shapes,defs:defs.join('')},rows}
+ return {art:{alignedOrbit:true,together:true,frames,shapes,defs:defs.join('')},rows}
 }

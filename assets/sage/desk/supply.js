@@ -47,7 +47,7 @@ function changeSupply(control,changes){
 function records({part,firm,sort}){
  const data=edges(part).filter(e=>!firm||e.id===firm)
  // Start the whole-vehicle overview with examples from different systems.
- const gallery=slug==='automotive-tesla-model-y'?['root','L0-1','L3-5','L1-1','L4-1','L7-3']:['root',...groups.map(g=>data.find(e=>e.key.split('-')[0]===g)?.key)]
+ const gallery=slug==='automotive-tesla-model-y'?['root','L0-1','L3-5','L1-5','L4-1','L7-3']:['root',...groups.map(g=>data.find(e=>e.key.split('-')[0]===g)?.key)]
  if(part==='root'&&!firm){
   const examples=gallery.map(key=>data.find(e=>e.key===key))
   data.sort((a,b)=>(examples.indexOf(a)+1||100)-(examples.indexOf(b)+1||100))

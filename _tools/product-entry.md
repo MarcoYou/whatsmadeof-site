@@ -25,6 +25,9 @@
 
 - 모듈 3~9개, 모듈마다 항목 2~6개, 제품 전체로 10~30개로 맞춘다.
 - `node _tools/check_piece_size.cjs http://127.0.0.1:8000/ ai-mac-studio`로 휴대폰의 분해 화면에서 항목의 크기를 잰다. 절반 이상이 24px 이상, 16px 미만은 넷 가운데 하나 이하, 가려진 항목은 없어야 한다. 제품 이름을 빼면 대표 도면을 모두 재서 알려 주기만 한다.
+- 자동차처럼 큰 제품은 모듈을 한 번 누른 화면에서 이 기준을 맞추면 된다. 검사가 `PASS after one press`로 알린다. 스타십은 아직 맞추지 못한다.
+- 이미 그린 제품의 묶음을 바꿀 때는 `_tools/depth/<제품>.json`에 계획을 쓰고 `node _tools/regroup.mjs <제품>`을 한 번 돌린다. 이어서 `evidence/build.mjs`와 `hierarchy/build.py`를 돌린다. `--check`는 올린 파일이 계획과 같은지 본다. 조각의 원래 층은 도면 자료의 아홉째 값에 남아 조립 동작에 쓰인다.
+- `dgx-exterior.mjs`, `project-sedan.mjs`처럼 다시 묶기 전에 쓰던 생성기는 옛 번호로 되돌린다. 다시 돌렸다면 묶기도 다시 한다.
 - 자리가 바뀐 부품은 새 번호를 쓰고 옛 번호를 [moved.js](../assets/sage/desk/moved.js)에 적는다. 저장한 주소와 즐겨찾기가 새 항목으로 이어진다. 옛 번호를 다른 부품에 다시 쓰지 않는다. `check_poc.mjs`와 `check_part_navigation.cjs`가 확인한다.
 - `_tools/mac-studio.mjs`의 소재는 자료가 이름을 밝힌 것만 `[소재, 근거]`로 적는다. 소재만 적으면 기능에 따른 일반 소재로 표시된다.
 

@@ -132,13 +132,13 @@ for(const [relation,groups] of [['part',db.parts],['material',db.uses]]){
  }
 }
 const ssd='semiconductor-nvme-ssd'
-const source=new URLSearchParams('via=ai-dgx-spark%2FL1-2').get('via')
+const source=new URLSearchParams('via=ai-dgx-spark%2FL5-6').get('via')
 for(const steps of [[],[source]]){
  const example=text(check(ssd,steps))
  assert.match(example,/DGX 스파크.*SSD 2242.*2280 예시/)
 }
 for(const bad of ['missing/root','ai-dgx-spark/L5-4',source+'~'+source,source+'!root!material!x',
- '../other/root','ai-dgx-spark/L1-2" onmouseover="oops','__proto__/root','x'.repeat(8193)]){
+ '../other/root','ai-dgx-spark/L5-6" onmouseover="oops','__proto__/root','x'.repeat(8193)]){
  const origin=originFor(ssd,bad)
  assert.equal(origin,null,bad.slice(0,100))
  assert.equal(render.get(ssd)(origin),render.get(ssd)(null))

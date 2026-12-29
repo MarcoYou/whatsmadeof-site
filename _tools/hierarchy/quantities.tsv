@@ -63,21 +63,6 @@ ai-chiller	L4-0	외층 코일 28장	외층 코일	-	28	장
 ai-chiller	L4-1	내층 코일 28장	내층 코일	-	28	장
 ai-chiller	L5-0	팬 링 28개	팬 링	-	28	개
 ai-chiller	L6-1	인버터 2벌	인버터	-	2	벌
-ai-dgx-spark	L0-1	고정 자석 4개	고정 자석	-	4	개
-ai-dgx-spark	L0-2	안테나 2개	안테나	-	2	개
-ai-dgx-spark	L1-1	고정 기둥 8개	고정 기둥	-	8	개
-ai-dgx-spark	L2-3	USB 전원 제어 칩 2개	USB 전원 제어 칩	-	2	개
-ai-dgx-spark	L2-5	대용량 커패시터 7개 (하면)	대용량 커패시터 (하면)	-	7	개
-ai-dgx-spark	L3-2	후면 전력단 6쌍	후면 전력단	-	6	쌍
-ai-dgx-spark	L3-3	전면 전력단 5쌍	전면 전력단	-	5	쌍
-ai-dgx-spark	L3-5	대용량 커패시터 9개	대용량 커패시터	-	9	개
-ai-dgx-spark	L4-0	USB-C 단자 4개	USB-C 단자	-	4	개
-ai-dgx-spark	L5-4	LPDDR5X 메모리 8개	LPDDR5X 메모리	-	8	개
-ai-dgx-spark	L6-3	히트파이프 2개	히트파이프	-	2	개
-ai-dgx-spark	L6-4	방열 핀 68장	방열 핀	-	68	장
-ai-dgx-spark	L7-0	날개바퀴 2개	날개바퀴	-	2	개
-ai-dgx-spark	L7-1	원심 팬 2개	원심 팬	-	2	개
-ai-dgx-spark	L8-2	전면 손잡이 패널 2개	전면 손잡이 패널	-	2	개
 ai-enterprise-ssd	L0-1	나사 기둥 4개	나사 기둥	-	4	개
 ai-enterprise-ssd	L0-3	방열 젤 (하부 8곳)	방열 젤 (하부)	-	8	곳
 ai-enterprise-ssd	L0-4	고정 탭 4개	고정 탭	-	4	개
@@ -316,3 +301,5 @@ space-starlink	L3-2	접시 안테나 2개	접시 안테나	-	2	개
 space-starship	L0-0	랩터 3 배열 33기	랩터 3 배열	-	33	기
 space-starship	L4-0	우주선 엔진 6기	우주선 엔진	-	6	기
 ai-mac-studio	L6-4	통합 메모리 3개	통합 메모리	-	3	개
+ai-dgx-spark	L5-4	LPDDR5X 메모리 8개	LPDDR5X 메모리	-	8	개
+ai-dgx-spark	L6-7	원심 팬 2개	원심 팬	-	2	개

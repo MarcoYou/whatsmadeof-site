@@ -2,7 +2,7 @@
 // Sibling components are deliberately shown side by side without arrows.
 const ai={
  heading:'AI 모델을 실행할 때',
- steps:[['L1-2','SSD','저장'],['L5-4','메모리','불러오기'],['L5-3','GPU','연산']],
+ steps:[['L5-6','SSD','저장'],['L5-4','메모리','불러오기'],['L5-3','GPU','연산']],
  text:'한 번 내려받은 AI 모델은 다음에도 SSD에서 바로 불러올 수 있습니다.',
  question:'SSD가 빠르면 답변도 빨라질까요?',
  answer:'모델은 빨리 불러옵니다. 답변 속도는 주로 GPU와 메모리가 좌우합니다.'
@@ -39,7 +39,7 @@ function example(slug,key){
  if(slug==='ai-dgx-spark'){
   if(key==='L5-4')return memory
   if(key==='L5-3')return gpu
-  if(key==='root'||key==='L1-2')return ai
+  if(key==='root'||key==='L5-6')return ai
  }
  if(/^automotive-tesla-model-[ys]$/.test(slug)&&['root','L0','L1','L2','L3'].includes(key)){
   return key==='L2'?{...drive,steps:[drive.steps[0],['L2','전륜 모터','회전'],drive.steps[2]]}:drive

@@ -69,7 +69,7 @@ for(const slug of slugs){
  assert.deepEqual(itemCatalog({slug,key:'L999-99',page,companyName}),empty)
  assert.equal(JSON.stringify(page),before,slug+' mutated')
 }
-assert(stats.total.nodes>=2839)
+assert(stats.total.nodes>=2779)
 const disk=get(nvme)
 assert.deepEqual(disk.makers,['005930','000660','co-89642e90ff','co-0a90571788','co-3a4cf6eb2c','co-eecddd10d7'])
 assert.deepEqual(disk.models.map(m=>[m.id,m.short,m.name,disk.makers.indexOf(m.firm),m.spec]),[
@@ -81,11 +81,12 @@ assert.deepEqual(disk.models.map(m=>[m.id,m.short,m.name,disk.makers.indexOf(m.f
  ['p41plus','P41 Plus','P41 Plus',4,2],['evo','990 EVO','990 EVO',0,1]
 ].map(([id,short,name,i,tb])=>[id,short,name,i,tb+' TB · M.2 2280 (22 × 80 mm)']))
 const dgx='ai-dgx-spark',y='automotive-tesla-model-y'
-assert.deepEqual(get(dgx,'L1-2').models.map(m=>m.name),['PM9E1'])
-assert.match(get(dgx,'L1-2').models[0].spec,/4 TB · M.2 2242/)
+assert.deepEqual(get(dgx,'L5-6').models.map(m=>m.name),['PM9E1'])
+assert.match(get(dgx,'L5-6').models[0].spec,/4 TB · M.2 2242/)
 assert.deepEqual(get(dgx,'L5-4').makers,['000660'])
 assert.equal(get(dgx,'L5-4').models[0].name,'H58G78CK8BX185')
-assert.deepEqual(get(dgx,'L2-4').models.map(m=>m.name),['MT6363CFW','MEC1723'])
+// A bundle of small parts does not name one of them as its model.
+assert.deepEqual(get(dgx,'L8-4').models,[])
 assert.equal(get(nvme,'L2-0').models[0].name,'K9DVGY8JRD-DCK0')
 assert.deepEqual(get(y).makers,['co-1156dec907'])
 assert.deepEqual(get(y,'L0').makers,[])

@@ -9,10 +9,10 @@ import {chipModels} from './native-memory.mjs'
 const root=resolve(process.argv[2]||'.','assets/sage')
 const artVersion=runInNewContext(readFileSync(resolve(root,'catalogue.js'),'utf8')+'\nsageCatalogue.artVersion')
 const products=JSON.parse(readFileSync(resolve(root,'supply/index.js'),'utf8').replace(/^export default /,'').trim().replace(/;$/,'')).products
-const updated=new Set(['ai-dgx-spark','ai-enterprise-ssd'])
+const updated=new Map([['ai-dgx-spark','depth1'],['ai-enterprise-ssd','layers3']])
 for(const slug of Object.keys(products)){
  const version=artVersion(slug)
- if(updated.has(slug))assert.equal(version,'layers3',slug+' exterior cache key')
+ if(updated.has(slug))assert.equal(version,updated.get(slug),slug+' exterior cache key')
  else assert.equal(version==='chips1',chipModels.has(slug),slug+' chip cache key')
 }
 
