@@ -1,10 +1,10 @@
 import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v=car30'
 
 import {watchCloses} from './market.js'
-import shell from "./shell.js?v=phone28"
+import shell from "./shell.js?v=fold32"
 import index from "../supply/index.js?v=car30"
 import {rocketProjection} from "./drawing.js?v=car30"
-import {mount} from "./mount.js?v=wide31"
+import {mount} from "./mount.js?v=fold32"
 import {movedRoute} from "./moved.js?v=depth2"
 const aliases={phone,smartphone:phone,starlink:'space-starlink',// The Model S left the tour when its production ended. Its old links open the other Tesla, whose parts have the same numbers.
  models:'automotive-tesla-model-y','model-s':'automotive-tesla-model-y','tesla-model-s':'automotive-tesla-model-y','automotive-tesla-model-s':'automotive-tesla-model-y',ioniq5:'automotive-hyundai-ioniq5','ioniq-5':'automotive-hyundai-ioniq5','hyundai-ioniq5':'automotive-hyundai-ioniq5',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
@@ -181,7 +181,7 @@ export async function start(context){
   readJSON('brands/kinds.json').catch(()=>({})),readJSON('company-names.ko.json').catch(()=>({})),
   readJSON('company-markets.json').catch(()=>null),readJSON('movers.json?v=close1').catch(()=>null),
   request('../../globe-data.js').then(r=>r.text()).then(t=>JSON.parse(t.replace(/^\s*const\s+atlas\s*=\s*/,'').trim().replace(/;$/,''))),
-  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live','starship','item-info','sizes'].map(n=>style(n+'.css'+(n==='item-info'?'?v=study2':n==='supply'?'?v=seg2':n==='pages'?'?v=poc6':n==='live'?'?v=hinge1':n==='screen'?'?v=pad1':n==='starship'?'?v=orbit1':n==='sizes'?'?v=wide31':'')))
+  ...['fonts','soft-sage','icons-sage','screen','pages','supply','live','starship','item-info','sizes'].map(n=>style(n+'.css'+(n==='item-info'?'?v=study2':n==='supply'?'?v=seg2':n==='pages'?'?v=poc6':n==='live'?'?v=hinge1':n==='screen'?'?v=pad1':n==='starship'?'?v=orbit1':n==='sizes'?'?v=fold32':'')))
  ])
  assets={...context,...sceneScope(context.views,context.places),geo,brands,kinds,names,markets,movers,trade}
  checkCloses=watchCloses(assets,data=>mounted?.updateMovers(data))

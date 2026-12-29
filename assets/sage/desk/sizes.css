@@ -167,8 +167,14 @@
  .desk :is(#findProduct,#firmSearch,#inside input[type=search])::placeholder{font-size:var(--fs-label)}
 }
 
-/* 11. A product that lies open gets the height. The cards below it shrink to bars:
-   a bar shows the name of its card, and a press opens the whole of it. */
+/* 11. The button between the drawing and the cards folds the cards to bars, and the drawing gets the height.
+   A bar shows the name of its card, and a press opens the whole of it. */
+.desk .controls{display:grid;grid-template-columns:1fr auto 1fr}
+.desk .controls>:first-child{justify-self:start}
+.desk .controls>.fold-lower{grid-column:2;position:relative;isolation:isolate;background:none;box-shadow:none}
+.desk .controls>.fold-lower::before{content:"";position:absolute;inset:var(--face-inset);z-index:-1;pointer-events:none;border-radius:var(--pill);background:var(--pick-look);box-shadow:var(--pick-lift)}
+.desk .fold-lower .kit-icon{width:16px;height:16px}
+.desk .controls>.part-pad{grid-column:3;justify-self:end}
 .desk{--bar-card:var(--touch-target)}
 .desk.wide-stage .lower>.kit-card{padding-block:0;height:var(--bar-card);min-height:0;gap:0;justify-content:center;border-radius:var(--radius-tile);box-shadow:var(--pick-lift);background:var(--pick-look)}
 .desk.wide-stage .lower>.kit-card::before{content:none}
@@ -202,6 +208,10 @@
  .desk.wide-stage:not(.route-open){height:100svh;min-height:700px;grid-template-columns:repeat(6,1fr);
   grid-template-areas:"head head head head head head" "id id id id tray tray" "model model model model tray tray" "detail detail map map also also";
   grid-template-rows:var(--bar) 92px minmax(0,1fr) var(--bar-card)}
+}
+@media(max-width:365px){
+ .desk .controls{grid-template-columns:auto 1fr auto}
+ .desk .controls>.fold-lower{justify-self:center}
 }
 @media(max-width:720px){
  .desk.wide-stage:not(.route-open){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--d-stack) var(--space-2);row-gap:var(--space-3);

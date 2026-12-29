@@ -10,7 +10,7 @@ export function mobileNav(nav,signal){
  nav.prepend(handle)
  const animate=dockMotion(nav,links,mobile,signal)
 
- let folded=false,travel=0
+ let folded=false,travel=0,hold=0
  const positions=new WeakMap()
  const page=document.scrollingElement
  const lists='#tree,.firm-list,.source-list'
@@ -38,7 +38,7 @@ export function mobileNav(nav,signal){
   if(el!==page&&!el.matches(lists))return
   const y=position(el),dy=y-(positions.get(el)??0)
   positions.set(el,y)
-  if(!dy)return
+  if(!dy||event.timeStamp<hold)return
   if((el===page&&y<=4)||nav.querySelector('a:focus-visible'))return fold(false)
   // Require deliberate travel down. Reveal sooner on the way back up.
   travel=Math.max(0,travel+(folded?-dy:dy))
@@ -47,5 +47,6 @@ export function mobileNav(nav,signal){
  handle.addEventListener('click',()=>fold(false),{signal})
  document.addEventListener('scroll',scroll,{signal,capture:true,passive:true})
  mobile.addEventListener('change',reset,{signal})
- return reset
+ // The page glides to the drawing. That movement is not the reader's, so it does not bring the menu back.
+ return {reset,tuck(){if(mobile.matches){hold=performance.now()+800;fold(true)}}}
 }

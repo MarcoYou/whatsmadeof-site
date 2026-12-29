@@ -38,6 +38,7 @@ export default `<main class="desk"><div class="kit-shell surround" aria-hidden="
 <button class="pill kit-label" data-action="overview" aria-label="전체 보기" hidden><i class="kit-icon" data-icon="cube" aria-hidden="true"></i><span>전체 보기</span></button></div>
 <div id="model" tabindex="0" role="group" aria-label="제품 구조도"></div>
 <div class="line controls"><div class="zoom-keys"><button data-action="out" class="tool " title="축소" aria-label="축소"><i class="kit-icon" data-icon="minus" aria-hidden="true"></i></button><button data-action="in" class="tool " title="확대" aria-label="확대"><i class="kit-icon" data-icon="plus" aria-hidden="true"></i></button><button data-action="reset" class="tool " title="크기와 방향 초기화" aria-label="크기와 방향 초기화"><i class="kit-icon" data-icon="reset" aria-hidden="true"></i></button></div>
+<button type="button" class="tool fold-lower" data-action="fold-lower"></button>
 ${pad}</div></section>
 <section class="lower" aria-label="공급망과 연관 품목">
 <button class="kit-card map" data-action="route" aria-label="공급망 경로 예시와 관련 기업"><span class="line"><span class="kit-label cap"><i class="kit-icon" data-icon="globe" aria-hidden="true"></i>공급망</span><span class="kit-caption example">경로 예시</span><i class="kit-icon" data-icon="expand" aria-hidden="true"></i></span>

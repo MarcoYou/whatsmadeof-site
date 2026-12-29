@@ -18,7 +18,7 @@ import {homePanels,retainVisits} from './home.js?v=car30'
 import {favorites} from './favorites.js?v=depth2'
 import {products as archive,types,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=car30'
 import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=car30'
-import {mobileNav} from './mobile-nav.js?v=genie1'
+import {mobileNav} from './mobile-nav.js?v=fold32'
 import {makerPicker,modelPicker} from './model-picker.js?v=car30'
 import tesla from './tesla.js'
 const products=pickProducts(archive)
@@ -54,6 +54,8 @@ const carItems={'automotive-tesla-model-y':{'L0':'배터리 팩','L3-5':'타이�
  'automotive-hyundai-ioniq5':{'L0':'고전압 배터리','L2-3':'타이어','L1':'구동 장치','L6-0':'좌석','L3-0':'라디에이터','L6-2':'운전대'}}
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+// Kept from product to product until the page loads again.
+let lowerFolded=false
 export function mount({slug,maker,makes,platform,data,buildPhone,index,href,go,geo,brands,kinds,names,markets,movers,views,places,sceneAtlas,trade,initialRoute='',initialView}){
 let phoneVariant=data.art?.variant
 const thumb=(s,variant)=>s===phone?'assets/sage/phones/'+(variant||phoneVariant||preferredPhone())+'.webp?v=duo2':productPreview(s)
@@ -119,7 +121,7 @@ const treeView=document.createElement('div')
 treeView.className='tree-scroll'
 treePanel.append(treeView)
 const life=new AbortController(),signal=life.signal
-const resetNav=mobileNav(q('.kit-nav'),signal)
+const dock=mobileNav(q('.kit-nav'),signal)
 const saved=favorites(products,signal,syncFavorites)
 function star(product,key,caption){
  const value=product+'/'+key,on=saved.has(value)
@@ -321,14 +323,22 @@ function productLine(){
  const line=lines.find(l=>l.products.some(([s])=>s===slug))
  return line&&{name:line.name,products:line.products.map(([s,label,variant])=>({id:variant?s+'?'+variant:s,name:label,get current(){return s===slug&&(!variant||variant===phoneVariant)}}))}
 }
+// The cards below the drawing stay open until the reader folds them to bars.
+function showLower(){
+ const button=q('.fold-lower'),text=lowerFolded?'아래 칸 펼치기':'아래 칸 접고 그림 크게 보기'
+ q('.desk').classList.toggle('wide-stage',lowerFolded)
+ button.setAttribute('aria-expanded',String(!lowerFolded))
+ button.setAttribute('aria-label',text)
+ button.title=text
+ button.innerHTML=ic(lowerFolded?'chevron-up':'chevron-down')
+}
 function syncPath(){
  navigation.render(current,origin,deeper())
  full.hidden=!focused;split.hidden=focused||!movable
  if(movable)showLayer(split,modeAtRoot)
  describeDiagram()
  q('.desk').classList.toggle('part-focus',focused)
- // A product that lies open needs the height: the cards below the drawing become bars.
- q('.desk').classList.toggle('wide-stage',movable&&!focused&&modeAtRoot==='exploded')
+ showLower()
 }
 function tree(){
  q("#all").textContent=groups.every(k=>folders.has(k))?"모두 접기":"모두 펼치기"
@@ -854,7 +864,7 @@ function render(route,back,via,switched,view,keyboardStep,variant){
   a.dataset.go=k==='products'?'catalog':k==='supply'?(product&&part!==supply.state().part?'supply/'+part+'/'+supply.state().view:supply.link()):k
  }
  attachLinks()
- resetNav()
+ dock.reset()
 }
 function sceneTargets(v){
  return views[v][1].map(([id])=>{
@@ -899,6 +909,16 @@ function act(a,control){
  if(a==='home')return renderRoute('home')
  if(a==='close')return dialog.close()
  if(a==='overview'||a==='vehicle')return renderRoute('products/all')
+ if(a==='fold-lower'){
+  lowerFolded=!lowerFolded
+  showLower()
+  // On a phone the page moves up, so that the drawing and its bars fill the screen.
+  if(lowerFolded&&innerWidth<=720){
+   dock.tuck()
+   q('.stage').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+  }
+  return
+ }
  if(a==='drag'&&!stage){
   setDrag(host.dataset.drag==='fixed'?'rotate':'fixed')
   describeDiagram()
@@ -930,8 +950,6 @@ split.onclick=()=>{
  modeAtRoot=nextLayer(modeAtRoot)
  drawingView.separate(modeAtRoot,true)
  syncPath()
- // On a phone the page moves up, so that the drawing and its bars fill the screen.
- if(modeAtRoot==='exploded'&&innerWidth<=720)q('.stage').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
 }
 selectSegment(q('.theme'),document.documentElement.dataset.theme==='dark'?'moon':'sun')
 desk.addEventListener('change',e=>{

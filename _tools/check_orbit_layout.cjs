@@ -3,30 +3,35 @@
 const assert=require('node:assert/strict')
 const {webkit,chromium}=require('playwright')
 const [url='http://127.0.0.1:8000/',engine='webkit']=process.argv.slice(2)
-// A product that lies open gets the height, and the cards below it become bars.
-// A bar still opens its card, and the cards return with the closed product.
+// The cards below the drawing stay open until the reader folds them. Folded, they are
+// bars that still open their card, and the drawing gets the height.
 async function bars(browser,width,height){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'})
  await page.goto(new URL('explore.html#sage/automotive-hyundai-ioniq5',url).href)
  await page.locator('#model[data-ready=true]').waitFor()
+ const fold=page.locator('.fold-lower'),size=width+'x'+height
  const read=()=>page.evaluate(()=>{
   const box=s=>document.querySelector(s).getBoundingClientRect()
   return {drawing:box('#model').height,bars:['.map','.also',...(innerWidth<1180?['.detail']:[])].map(s=>box('.desk '+s)).map(b=>[b.height,b.top,b.bottom]),
    sideways:document.documentElement.scrollWidth-innerWidth}
  })
- const closed=await read()
+ const heights=r=>[r.drawing,...r.bars.map(([h])=>h)]
+ const open=await read()
  await page.click('#sgSplit')
- const open=await read(),size=width+'x'+height
- assert(open.drawing>closed.drawing*1.2,size+' drawing '+closed.drawing+' > '+open.drawing)
- assert(open.bars.every(([h,top,bottom])=>h<=44&&Math.abs(top-open.bars[0][1])<1&&bottom<=height),size+' bars '+JSON.stringify(open.bars))
- assert.equal(open.sideways,0)
+ assert.deepEqual(heights(await read()),heights(open),size+' opening the product must not fold the cards')
+ assert.equal(await fold.getAttribute('aria-expanded'),'true')
+ await fold.click()
+ assert.equal(await fold.getAttribute('aria-expanded'),'false')
+ const folded=await read()
+ assert(folded.drawing>open.drawing*1.2,size+' drawing '+open.drawing+' > '+folded.drawing)
+ assert(folded.bars.every(([h,top,bottom])=>h<=44&&Math.abs(top-folded.bars[0][1])<1&&bottom<=height),size+' bars '+JSON.stringify(folded.bars))
+ assert.equal(folded.sideways,0)
+ if(width<=720)assert(await page.locator('.kit-nav.is-folded').count(),size+' the menu must not cover the bars')
  await page.locator('.also').click({position:{x:12,y:12}})
  assert.equal(await page.locator('#heading').textContent(),'연관 품목')
  await page.click('dialog [data-action=close]')
- await page.click('#sgSplit')
- const back=await read()
- for(const b of [back,closed])b.bars=b.bars.map(([h])=>h)
- assert.deepEqual(back,closed)
+ await fold.click()
+ assert.deepEqual(heights(await read()),heights(open))
  await page.close()
 }
 async function verify(browser){
@@ -39,7 +44,6 @@ async function verify(browser){
  await page.evaluate(()=>document.fonts.ready)
  assert.equal(await page.locator('#model').getAttribute('data-view'),'partial')
  assert.equal(await page.locator('#model').getAttribute('data-drag'),'fixed')
- const closed=await page.locator('#model').boundingBox()
  await split.tap()
  assert.equal(await page.locator('#model').getAttribute('data-view'),'exploded')
  const model=page.locator('#model')
@@ -109,7 +113,7 @@ async function verify(browser){
  await drag.tap()
  assert.equal(await angle.isVisible(),false)
  assert.equal(await model.getAttribute('data-orbit'),null)
- assert.deepEqual(await model.boundingBox().then(b=>[b.width,b.height].map(Math.round)),[closed.width,closed.height].map(Math.round))
+ assert.deepEqual(await model.boundingBox(),before)
 
  // A real turn on the DGX chassis must be reversible without a separate
  // "drawing" button. Preserve the print, including its zoom, on relock.
