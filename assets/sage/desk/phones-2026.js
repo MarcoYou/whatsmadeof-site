@@ -4,7 +4,7 @@
 
 // Flat parts of any outline: a cut corner, an L, a window. The mesh gets triangles
 // between the corners of the outline, the print gets one closed shape.
-function platework({face,surface,color,corners}){
+export function platework({face,surface,color,corners,wire}){
  const area=p=>p.reduce((s,[x,y],i)=>{const [u,v]=p[(i+1)%p.length];return s+x*v-u*y},0)
  const turned=(p,sign)=>Math.sign(area(p))===sign?p:[...p].reverse()
  function soft(points,R=1,n=3){
@@ -69,16 +69,6 @@ function platework({face,surface,color,corners}){
   surface(at([...loops[0],loops[0][0],...loops.slice(1).flatMap(c=>[...c,c[0],loops[0][0]])],Z),fill)
   if(stroke)for(const p of loops)surface(at(p,Z),'none',line,stroke)
  }
- return {plate,soft,box}
-}
-
-// Galaxy S26. The glass and the side rails come from the shared drawing. The display
-// back, the floor, the boards, the cables, the cameras and the charging sheet are here.
-export function galaxyS26(layout,tools){
- const {face,surface,ramp,wire,patch,slab,trace,chip,shieldCan,screw,disk,fleck,serial,matrix,port,tube,ink,edge,steel,bright,weld,satin,grip,alloy,gold,black,lens}=tools
- const {size:[w,h,d,r],finish:[,rim],lenses}=layout,mid=w/2,bed=2.05,deck=d-1.35
- const {plate,soft,box}=platework(tools)
- const teal='#1d6f7c',tide=ramp('ph-teal','#2a8794','#1c6b78','#237a88'),cream='#ddcfb0',copper='#c07a35',night='#25242f'
  // A flat cable whose width changes on the way: each stop is [x, y, width].
  function ribbon(path,z,col,line){
   const sides=path.map(([x,y,W],i)=>{
@@ -86,9 +76,19 @@ export function galaxyS26(layout,tools){
    return [[x+u,y+v,z],[x-u,y-v,z]]
   })
   for(let i=1;i<sides.length;i++)face([sides[i-1][0],sides[i][0],sides[i][1],sides[i-1][1]],col,col,col,0,false)
-  surface([...sides.map(q=>q[0]),...sides.map(q=>q[1]).reverse()],col,ink,.1)
+  surface([...sides.map(q=>q[0]),...sides.map(q=>q[1]).reverse()],col,'#1b2028',.1)
   for(const k of [.36,-.3,-.38])wire(line,.06,...sides.map(([a,b])=>[(a[0]+b[0])/2+(a[0]-b[0])*k,(a[1]+b[1])/2+(a[1]-b[1])*k,z+.05]))
  }
+ return {plate,soft,box,ribbon}
+}
+
+// Galaxy S26. The glass and the side rails come from the shared drawing. The display
+// back, the floor, the boards, the cables, the cameras and the charging sheet are here.
+export function galaxyS26(layout,tools){
+ const {face,surface,ramp,wire,patch,slab,trace,chip,shieldCan,screw,disk,fleck,serial,matrix,port,tube,ink,edge,steel,bright,weld,satin,grip,alloy,gold,black,lens}=tools
+ const {size:[w,h,d,r],finish:[,rim],lenses}=layout,mid=w/2,bed=2.05,deck=d-1.35
+ const {plate,soft,box,ribbon}=platework(tools)
+ const teal='#1d6f7c',tide=ramp('ph-teal','#2a8794','#1c6b78','#237a88'),cream='#ddcfb0',copper='#c07a35',night='#25242f'
  return {
   oled(){
    // Copper foil behind the panel, the fingerprint sensor and the driver board.

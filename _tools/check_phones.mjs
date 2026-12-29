@@ -76,8 +76,9 @@ for(const {id,name} of items){
    assert.equal(xyz.length%3,type==='l'?1:0)
    assert.ok(xyz.every(Number.isFinite))
   }
-  if(key==='L1-2')cells.add(art.shapes[i])
  }
+ // One battery per handset, whose lead may be a piece of its own.
+ cells.add(art.solidRows.flatMap(([key],i)=>key==='L1-2'?[art.shapes[i]]:[]).join(''))
  const thumb=readFileSync(new URL('../phones/'+id+'.webp',desk))
  assert.equal(thumb.toString('ascii',8,12),'WEBP')
  thumbs.add(thumb.toString('base64'))

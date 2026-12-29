@@ -20,15 +20,20 @@
 | `galaxy-z-flip8` | 75.4 × 166.9 × 6.1 | 가로 힌지, 위쪽 커버 화면과 카메라, 아래쪽 큰 배터리 | [삼성 SM-F776B](https://www.samsung.com/uk/support/model/SM-F776BZKGEUB/) |
 | `galaxy-z-fold8` | 161.4 × 123.9 × 4.5 | 왼쪽 세로형 듀얼 카메라와 충전 기판, 오른쪽 외부 화면과 보조 기판 | [삼성 SM-F971B](https://www.samsung.com/uk/support/model/SM-F971BLVBEUB/) |
 
-삼성 S25 3종은 각 기종의 Repair Guide 2.0 45~47쪽 분해도·부품표, 86쪽 코일과 95쪽 기판 사진을 우선했다. 제조사 도면에 보이지 않는 부분은 다음 자료로 대조했다. 원본 사진이나 영상을 사이트에 포함하지 않는다.
+원본 사진이나 영상을 사이트에 포함하지 않는다.
 
-- [iFixit 아이폰 16·Plus](https://www.ifixit.com/News/100352/we-hot-wired-the-iphone-16)의 두 모델 병렬 스캔과 회전 영상, [16 Pro](https://www.ifixit.com/News/100693/more-modular-than-ever-before-iphone-16-pro-and-pro-max-teardown)의 Lumafield CT 영상에서 배터리 형태, 탭틱 엔진 방향과 맥세이프 자석의 위치를 확인했다. 16 Pro Max의 검은 배터리와 16 Pro의 금속 배터리를 구분했다.
-- [VRM24 S25](https://vrm24.com/instructions/how-to-disassemble-samsung-galaxy-s25-sm-s931) 4·9단계와 [S25 Ultra](https://vrm24.com/instructions/how-to-disassemble-samsung-galaxy-s25-ultra-sm-s938) 5·10단계 사진으로 코일 아래의 배선과 망원부 방향을 확인했다.
-- 유튜브 직접 재생이 차단되어 SamMobile에 공개된 [PBKreviews의 S25+ 분해 장면](https://www.sammobile.com/news/galaxy-s25-teardown-video-shows-easier-repair/)과 [JerryRigEverything의 울트라 카메라 링 분리 장면](https://www.sammobile.com/news/galaxy-s25-ultra-camera-rings-fake-teardown-video/)으로 케이블 경로와 렌즈 바깥쪽 링을 확인했다.
+## S25 세 기종과 아이폰 16 세 기종
+
+`phones-earlier.js`에서 여섯 기종의 속을 그린다. 2026-12-29에 정비 사진에서 다시 쟀다. 그전에는 한 밑그림을 함께 써서 금색 바닥판, 검은 화면 뒷면, 옆면 구멍의 자리가 실물과 달랐다.
+
+- **S25 3종**: 각 기종의 Repair Guide 2.0을 썼다. 분해도와 부품표(45~47쪽), 뒷면(75쪽), 기판(118, 121, 123쪽), 케이블이 꽂힌 상태(126, 129, 131쪽), 화면 뒷면(153, 159, 161쪽), 무선충전 시트(168, 174, 178쪽), 배터리를 들어낸 바닥(174~175, 181, 184~185쪽)이다. 판매 제품은 [VRM24의 S25](https://vrm24.com/instructions/how-to-disassemble-samsung-galaxy-s25-sm-s931)와 [S25 Ultra](https://vrm24.com/instructions/how-to-disassemble-samsung-galaxy-s25-ultra-sm-s938) 분해 사진으로 대조했다. 넓은 케이블 두 개 가운데 하나는 화면으로, 하나는 충전 기판으로 간다. 부품표에 「Screen to Main Board」로 나온다.
+- **아이폰 16 3종**: 겉모습은 애플의 [치수 도면](https://developer.apple.com/accessories/dimensional-drawings/)을 따랐다. 카메라가 튀어나온 높이도 공식 수치다. 속은 애플의 부품별 정비 사진([16](https://support.apple.com/en-us/120648), [16 Plus](https://support.apple.com/en-us/120665), [16 Pro](https://support.apple.com/en-us/120805))을 본체 크기로 펴서 읽고, [iFixit 16·Plus](https://www.ifixit.com/News/100352/we-hot-wired-the-iphone-16)와 [16 Pro](https://www.ifixit.com/News/100693/more-modular-than-ever-before-iphone-16-pro-and-pro-max-teardown)의 CT 영상으로 코일과 자석을 확인했다.
+- **추정한 곳**: 아이폰 16 Plus의 코일 폭과 기판 아래쪽 끝, S25 Ultra의 코일 안쪽 지름. 속의 높이 배분은 여섯 기종 모두 설명용이다.
+- **그리지 않은 것**: 갤럭시 하단 스피커를 감싼 검은 틀, 미국 모델에만 있는 갤럭시의 주황색 안테나 배선, 본체 옆면의 배선과 스프링.
 
 ## 2026년 기종 두 개
 
-`phones-2026.js`에서 갤럭시 S26의 화면 뒷면, 바닥, 기판과 케이블, 하단 충전부, 카메라, 무선충전 시트와 아이폰 18 Pro 전체를 그린다. S26의 유리, 옆면 틀, 배터리 몸체는 다른 갤럭시와 같은 코드를 쓰고 구멍과 절연선의 자리만 따로 준다. 오목한 윤곽과 뚫린 구멍은 같은 파일의 `plate`가 고정 그림과 회전 모형을 함께 만든다. 자리는 정비 사진 위에 본체 크기의 5mm 모눈을 얹어 읽었다. 화면 쪽에서 찍은 애플 사진은 좌우를 바꿔 읽었다.
+`phones-2026.js`에서 갤럭시 S26의 화면 뒷면, 바닥, 기판과 케이블, 하단 충전부, 카메라, 무선충전 시트와 아이폰 18 Pro 전체를 그린다. S26의 유리, 옆면 틀, 배터리 몸체는 S25와 같은 코드를 쓰고 구멍과 절연선의 자리만 따로 준다. 오목한 윤곽과 뚫린 구멍은 같은 파일의 `plate`가 고정 그림과 회전 모형을 함께 만든다. 자리는 정비 사진 위에 본체 크기의 5mm 모눈을 얹어 읽었다. 화면 쪽에서 찍은 애플 사진은 좌우를 바꿔 읽었다.
 
 - **갤럭시 S26**: SM-S942X 수리 가이드 1.0(2026-03-06)의 45, 46, 57, 74, 84, 92, 115, 127~129, 145, 158, 161, 162쪽을 썼다. 분해도와 부품표, 무선충전 시트, 케이블이 꽂힌 상태와 뺀 상태, 기판의 양면, 화면 뒷면, 배터리를 들어낸 바닥이 나온다. 카메라 받침과 플래시, 옆 버튼은 [삼성 뉴스룸](https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-3%ec%84%b8%eb%8c%80-ai%ed%8f%b0-%ea%b0%a4%eb%9f%ad%ec%8b%9c-s26-%ec%8b%9c%eb%a6%ac%ec%a6%88-%ea%b3%b5%ea%b0%9c)의 공개 사진에서 쟀다. 왼쪽 검은 케이블(UB)은 화면으로, 두 갈래로 갈라지는 오른쪽 케이블(USB, SUB)과 주황색 케이블은 충전 기판으로 간다.
 - **아이폰 18 Pro**: 애플의 [분해도와 내부 사진](https://support.apple.com/en-us/127390), [뒷면 유리](https://support.apple.com/en-us/127397), [배터리](https://support.apple.com/en-us/127398), [카메라](https://support.apple.com/en-us/127399), [상단 스피커](https://support.apple.com/en-us/127401), 하단 스피커와 탭틱 엔진, 로직 보드 정비 사진과 [iFixit의 분해와 CT 촬영](https://www.ifixit.com/News/119329/inside-the-tiny-unfixable-eye-iphone-18-pro-and-pro-max-teardown)을 대조했다. 조립 순서는 [본체 교체 지침](https://support.apple.com/en-us/127413)을 따랐다. 배터리와 기판은 iFixit이 분해한 미국 eSIM 모델(4,288 mAh)이 기준이다. 유심 칸이 있는 모델은 [4,056 mAh](https://www.macrumors.com/2026/09/10/iphone-18-pro-max-battery-capacities-ram/)로 배터리가 작다. 배터리 받침은 애플의 정비 부품 구성에 따라 배터리와 함께 고른다.
