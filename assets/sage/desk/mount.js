@@ -1,23 +1,23 @@
-import {families,roots,drawings,handsets,phone,modelFor,preferredPhone,inFamily,pickProducts} from './families.js?v=depth2'
-import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js?v=depth2'
+import {families,roots,drawings,handsets,phone,modelFor,preferredPhone,inFamily,pickProducts,lines} from './families.js?v=line1'
+import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js?v=line1'
 
 import {phoneRows,phoneFirms,phoneNames,phoneMarkets} from './phone-supply.js?v=ch1'
 import {foldables} from './foldables.js'
-import {modelIndex} from './item-catalog.js?v=depth2'
-import {itemFilter,itemPicker} from './item-picker.js?v=depth2'
-import {storyCard} from './item-story.js?v=depth2'
+import {modelIndex} from './item-catalog.js?v=line1'
+import {itemFilter,itemPicker} from './item-picker.js?v=line1'
+import {storyCard} from './item-story.js?v=line1'
 import {partNav} from './part-nav.js'
 import {segment,selectSegment} from './segments.js?v=seg1'
-import {draw,processDiagram,productPreview} from './drawing.js?v=depth2'
+import {draw,processDiagram,productPreview} from './drawing.js?v=line1'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=depth2'
 import {viewDefaults} from './view-defaults.js?v=study1'
 import {supplyPage} from './supply.js?v=depth1'
 import {marketView} from './market-view.js?v=study1'
 import {companyDirectory} from './company-names.js'
-import {homePanels,retainVisits} from './home.js?v=depth2'
+import {homePanels,retainVisits} from './home.js?v=line1'
 import {favorites} from './favorites.js?v=depth2'
-import {products as archive,types,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=depth2'
-import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=depth2'
+import {products as archive,types,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=line1'
+import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=line1'
 import {mobileNav} from './mobile-nav.js?v=genie1'
 import {makerPicker,modelPicker} from './model-picker.js?v=genie1'
 import tesla from './tesla.js'
@@ -89,7 +89,11 @@ const originalName=id=>originals[id]?.[0]||companyName(id)
 const alternate=id=>originalName(id)===companyName(id)?'':originalName(id)
 const companyLabel=id=>[companyName(id),alternate(id)].filter(Boolean).join(' · ')
 const ids=Object.keys(nodes),groups=ids.filter(k=>k!=='root'&&!k.includes('-'))
-const unique=a=>[...new Set(a)],children=k=>ids.filter(t=>t.startsWith(k+'-'))
+// Parts that touch each other, such as a chip and its memory, are first seen together.
+const clusters=phoneVariant?{}:page.clusters||{}
+for(const [k,{name,spec}] of Object.entries(clusters))Object.defineProperty(nodes,k,{configurable:true,value:{name,spec,parts:[],materials:[],links:[],edges:[]}})
+const clusterOf=k=>Object.keys(clusters).find(c=>clusters[c].items.includes(k))
+const unique=a=>[...new Set(a)],children=k=>clusters[k]?.items||ids.filter(t=>t.startsWith(k+'-'))
 const family=k=>k==='root'?ids:[k,...children(k)]
 // An unverified part in a reviewed model stays empty. Never merge in
 // manufacturer examples from the generic smartphone diagram.
@@ -102,7 +106,7 @@ const firms=k=>unique(edges(k).map(e=>e.id))
 const graph=hierarchy({slug,nodes,products,esc,ic,href})
 const graphNames=(s,k)=>directMaterials(s,k).map(m=>m.name)
 const recipes=k=>unique(family(k).flatMap(t=>graph.materials(t).map(m=>materialLabel(m.id))))
-const name=k=>data.art?.labelsByKey?.[k]||nodeLabel(slug,k)
+const name=k=>clusters[k]?.name||data.art?.labelsByKey?.[k]||nodeLabel(slug,k)
 
 const modelS=slug==='automotive-tesla-model-s',modelY=slug==='automotive-tesla-model-y'
 const stage=data.stages,isTesla=modelS||modelY,label=stage?'공정':'부품'
@@ -216,7 +220,7 @@ if(stage){
 }
 q('.earth').innerHTML=geo
 const globe='<div class="route-art">'+geo.replaceAll('sgGeo','sgLargeGeo')+'</div>'
-const stable=id=>groups.includes(id)||ids.includes(id)&&id!=='root'
+const stable=id=>Object.hasOwn(clusters,id)||ids.includes(id)&&id!=='root'
 const defaults=viewDefaults(slug,data),{movable}=defaults
 const keyAtEntry=initialRoute.startsWith('products/')?initialRoute.split('/')[1]:null
 const initialPart=stable(keyAtEntry)?keyAtEntry:null
@@ -236,11 +240,13 @@ function setDrag(value){
 // physical part such as a double bottom or a membrane.
 function pickDrawing(key,tap){
  if(sectionName&&!focused&&modeAtRoot==='assembled')return split.click()
- select(key,tap)
+ // One press goes one step down: product, module, parts that touch each other, part.
+ const group=parent(key),way=[groups.length>1&&children(group).length>1&&group,clusterOf(key),key].filter(Boolean)
+ select(current.includes('-')?key:way[way.indexOf(current)+1]||key,tap)
 }
 function drawSheet(key){
  if(phoneVariant)host.dataset.variant=phoneVariant
- return draw(data.art,host,pickDrawing,slug,{movable,modeAtRoot,initialPart:key,onFixed(){setDrag('fixed');describeDiagram()}})
+ return draw(data.art,host,pickDrawing,slug,{lumps:Object.fromEntries(Object.entries(clusters).map(([k,c])=>[k,c.items])),movable,modeAtRoot,initialPart:key,onFixed(){setDrag('fixed');describeDiagram()}})
 }
 let drawingView=stage?processDiagram(host,nodes,select,initialPart):drawSheet(initialPart)
 // Story and supply thumbnails always sample the currently mounted sheet.
@@ -254,7 +260,7 @@ function describeDiagram(){
   (sectionName&&!focused&&modeAtRoot==='assembled'?' 선박을 누르면 '+sectionName+' 위치를 반투명 선체 안에서 봅니다.':'')
  host.setAttribute('aria-label',(focused?name(current)+' 확대도':(phoneVariant?phoneTitle():title)+' '+(movable?layerName[modeAtRoot]:'전체')+' 구조도')+'.'+gesture+' 두 손가락 또는 더하기와 빼기로 확대와 축소. 0으로 초기화.')
 }
-const parent=k=>k.split('-')[0]
+const parent=k=>k.split(/[-~]/)[0]
 const links=k=>unique(family(k).flatMap(key=>[...(nodes[key].links||[]),...(nodes[key].peers||[]).map(x=>x.slug)])).filter(s=>s!==slug&&Object.hasOwn(products,s))
 const related=isTesla?Object.keys(teslaItems):[...groups,...ids.filter(k=>k.includes('-'))].slice(0,6)
 let displayed,origin=null
@@ -298,14 +304,24 @@ const linkTo=(pageId,text,icon='chevron-right',active=false)=>`<a class="page-ro
 const block=(title,contents,extra='')=>`<section class="kit-card page-card ${extra}"><h2 class="kit-heading">${esc(title)}</h2>${contents}</section>`
 const openPart=k=>linkTo('products/'+k,name(k)+' 확대 보기','cube')
 const navigation=partNav({
- path,pad:q('.part-pad'),groups,children,name,ic,esc,stage,select,
+ path,pad:q('.part-pad'),groups,children,owner:parent,clusterOf,name,ic,esc,stage,select,
  rootName:stage?'제조 공정':kindOf(slug).split(' · ')[0],
+ line:productLine(),
+ open(id){
+  const [next,variant]=id.split('?')
+  if(variant)location.hash=href(next)+'?model='+variant
+  else go(next,'products/all')
+ },
  overview:()=>renderRoute('products/all'),back:returnPart,
  inside:()=>{
   const link=deeper()
   if(link)go(link.product,graph.routeFor(link,origin))
  }
 })
+function productLine(){
+ const line=lines.find(l=>l.products.some(([s])=>s===slug))
+ return line&&{name:line.name,products:line.products.map(([s,label,variant])=>({id:variant?s+'?'+variant:s,name:label,get current(){return s===slug&&(!variant||variant===phoneVariant)}}))}
+}
 function syncPath(){
  navigation.render(current,origin,deeper())
  full.hidden=!focused;split.hidden=focused||!movable
@@ -317,7 +333,7 @@ function tree(){
  q("#all").textContent=groups.every(k=>folders.has(k))?"모두 접기":"모두 펼치기"
  const a=treeView.contains(document.activeElement)?document.activeElement.dataset:null
  const restore=a?.key?'[data-key="'+a.key+'"]':a?.fold?'[data-fold="'+a.fold+'"]':null
- const owner=current.split('-')[0]
+ const owner=parent(current)
  // Keep the return path in view while revealing a selected part far down the tree.
  treePanel.querySelector('.drawing-path')?.remove()
  treeView.insertAdjacentHTML('beforebegin',graph.historyPath(origin))
@@ -325,7 +341,7 @@ function tree(){
   const open=folders.has(k),root=owner===k
   const sub=children(k)
   const leaf=t=>{
-   return `<div class="leaf-line"><button class="leaf row kit-label" data-key="${t}" aria-pressed="${current===t}"><span>${esc(name(t))}</span>${current===t?ic('check'):graph.indicator(t)}</button>${star(slug,t,name(t))}</div>${focused&&current===t?graph.subtree(t,origin):''}`
+   return `<div class="leaf-line"><button class="leaf row kit-label${clusters[current]?.items.includes(t)?' leaf-near':''}" data-key="${t}" aria-pressed="${current===t}"><span>${esc(name(t))}</span>${current===t?ic('check'):graph.indicator(t)}</button>${star(slug,t,name(t))}</div>${focused&&current===t?graph.subtree(t,origin):''}`
   }
   return `<div class="branch${root?' branch-active':''}">
   <div class="parent${k===current?' chosen':''}">
@@ -404,7 +420,7 @@ function refreshInfo(k){
  q('#part').parentElement.hidden=whole
  q('#location').previousElementSibling.innerHTML=ic('pin')+(whole?'산업 분야':'구조 위치')
  q('.reading .favorite')?.remove()
- if(!whole)q('#part').insertAdjacentHTML('afterend',star(slug,k,name(k)))
+ if(!whole&&!k.includes('~'))q('#part').insertAdjacentHTML('afterend',star(slug,k,name(k)))
  const spec=(modelY&&tesla[k]?.role)||partSpec(k)
  q('#spec').textContent=whole?(slug==='semiconductor-nvme-ssd'?'전원을 꺼도 데이터가 남는 반도체 저장장치입니다.':roleDescription(slug)):spec||name(k)
  const showsPath=story(k)
@@ -951,7 +967,7 @@ document.addEventListener('keydown',e=>{
   trigger.focus({preventScroll:true})
   return
  }
- if(e.key==='Escape'&&screen==='products'&&focused){e.preventDefault();origin?returnPart():act('overview')}
+ if(e.key==='Escape'&&screen==='products'&&focused){e.preventDefault();navigation.move('up')}
  if(e.key==='/'){e.preventDefault();search()}
 },{signal})
 window.addEventListener('resize',()=>{

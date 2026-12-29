@@ -1,10 +1,10 @@
-import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v=depth2'
+import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v=line1'
 
 import {watchCloses} from './market.js'
 import shell from "./shell.js?v=info3"
-import index from "../supply/index.js?v=depth2"
-import {rocketProjection} from "./drawing.js?v=depth2"
-import {mount} from "./mount.js?v=depth2"
+import index from "../supply/index.js?v=line1"
+import {rocketProjection} from "./drawing.js?v=line1"
+import {mount} from "./mount.js?v=line1"
 import {movedRoute} from "./moved.js?v=depth2"
 const aliases={phone,smartphone:phone,starlink:'space-starlink',models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 // The manufacturer is an evidence filter on a common EV platform.
@@ -51,7 +51,7 @@ function parse(){
   history.replaceState(history.state,'','#sage/starship/catalog')
   return {slug:'space-starship',route:'catalog'}
  }
- if(!route||route==='root'||route==='all'||/^L\d+(-\d+)?$/.test(route))route='products/'+(route&&route!=='root'?route:'all')
+ if(!route||route==='root'||route==='all'||/^L\d+([-~]\d+)?$/.test(route))route='products/'+(route&&route!=='root'?route:'all')
  else if(params.size)route+='?'+params
  const maker=slug===platform&&makes.includes(requested)?requested:null
  return {slug,route,via,maker,variant:slug===phone?variant:null}

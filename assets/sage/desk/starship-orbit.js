@@ -93,7 +93,7 @@ export async function starshipOrbit(T,rows,host,read){
    0,0,0,1
  )
  const point=new T.Vector3()
- function fit({parts,right,up,direction,selected,gap,W,H,camera,zoom,yaw,pitch}){
+ function fit({parts,holds,right,up,direction,selected,gap,W,H,camera,zoom,yaw,pitch}){
   const {box,view,fullBoxes,mode}=read()
   const stacked=!selected&&mode==='assembled'
   const [x,y,w,h]=selected||stacked?box:fullBoxes[1].map((v,i)=>linear(v,fullBoxes[0][i],gap))
@@ -109,7 +109,7 @@ export async function starshipOrbit(T,rows,host,read){
    const sample=i>=count
    const engine=was==='L0-1'||was==='L4-1'
    const swap=engine||was==='L4-0'
-   mesh.visible=(stacked===(key==='ref'))&&(!selected||key===selected||key.split('-')[0]===selected)&&
+   mesh.visible=(stacked===(key==='ref'))&&(!selected||holds(selected,key))&&
     (!swap||sample===(gap>.015))
    if(!mesh.visible)continue
    const loc=mesh.position.copy(delta).multiplyScalar(gap)

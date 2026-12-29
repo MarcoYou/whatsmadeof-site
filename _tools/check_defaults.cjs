@@ -59,7 +59,7 @@ async function verify(browser){
     locked:lock?.getAttribute('aria-pressed'),lockVisible:!!lock?.getClientRects().length,
     orbit:m.dataset.orbit,changes:window.modelChanges,split:!btn.hidden,caption:btn.innerText.trim(),
     state:btn.dataset.mode,description:btn.getAttribute('aria-label'),cube:!!document.querySelector('#path [data-icon=cube]')?.getClientRects().length,
-    path:document.querySelector('#path').innerText.trim(),
+    path:[...document.querySelectorAll('#path .path-name')].map(e=>e.textContent.trim()),
     title:document.querySelector('#part').textContent,
     pressed:[...document.querySelectorAll('#tree [data-key][aria-pressed=true]')].map(n=>n.dataset.key),
     focus:m.dataset.focus,visible:!!m.getBoundingClientRect().height}
@@ -79,8 +79,9 @@ async function verify(browser){
   if(v.split){
    assert.equal(v.caption,'',slug+' icon-only control')
    assert.equal(v.state,'partial',slug)
-   assert.equal(v.path,categories[types[slug][0]],slug+' root category')
-   assert(v.cube,slug+' root icon')
+   const start=site.start(slug,categories[types[slug][0]])
+   assert.deepEqual(v.path,start,slug+' path of the whole product')
+   assert.equal(v.cube,start.length===1,slug+' icon of a part on its own')
    assert.match(v.description,/반분해/,slug+' next action')
   }
   for(const [name,old,current] of v.changes){

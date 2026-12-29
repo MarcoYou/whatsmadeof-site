@@ -10,7 +10,7 @@ const sagePanel=(()=>{
   let ctx,dlg,body,head,back,close,serial=0,icon,active,opener,indexPromise
   const stack=()=>history.state?.sagePanels||[]
   const usable=()=>dlg?.isConnected&&!byId('sageBoard').hidden
-  const getIndex=()=>indexPromise??=import('./supply/index.js?v=depth2').then(m=>m.default).catch(e=>{indexPromise=null;throw e})
+  const getIndex=()=>indexPromise??=import('./supply/index.js?v=line1').then(m=>m.default).catch(e=>{indexPromise=null;throw e})
   function restoreFocus(){
     if(opener?.isConnected)opener.focus({preventScroll:true})
     opener=null

@@ -52,7 +52,7 @@ function readDrawing(){
  })
  return {view:m.dataset.view,mode:b.dataset.mode,caption:b.innerText.trim(),label:b.getAttribute('aria-label'),plates,
   cube:!!document.querySelector('#path [data-icon=cube]')?.getClientRects().length,
-  path:document.querySelector('#path').innerText.trim(),drag:m.dataset.drag,shown:!!(r.width&&r.height),
+  path:[...document.querySelectorAll('#path .path-name')].map(e=>e.textContent.trim()),drag:m.dataset.drag,shown:!!(r.width&&r.height),
   instances:document.querySelectorAll('#sgSplit').length,size:[r.width,r.height],visible,
   overflow:document.documentElement.scrollWidth-innerWidth,geometry:JSON.stringify(geometry)}
 }
@@ -97,7 +97,7 @@ async function verify(browser){
   assert(v.overflow<2,message+' horizontal overflow')
   assert.equal(v.shown,slug!==processPage,message+' control visibility')
   if(!v.shown){
-   assert.equal(v.path,'제조 공정',message+' process label')
+   assert.deepEqual(v.path,['제조 공정'],message+' process label')
    assert(v.cube,message+' process icon')
    return
   }
@@ -106,8 +106,9 @@ async function verify(browser){
   assert.equal(v.mode,mode,message+' control state')
   assert.deepEqual(v.plates,Array(3).fill(['BB','BW','WW'][index]),message+' icon fill')
   assert.equal(v.caption,'',message+' icon only')
-  assert.equal(v.path,categories[types[slug][0]],message+' root category independent of assembly')
-  assert(v.cube,message+' root icon')
+  const start=site.start(slug,categories[types[slug][0]])
+  assert.deepEqual(v.path,start,message+' path independent of assembly')
+  assert.equal(v.cube,start.length===1,message+' icon of a part on its own')
   assert.equal(v.label,'현재 '+labels[index]+', '+next+(next==='외관'?'으로':'로')+' 전환',message+' accessible state and next action')
   if(touch)assert(v.size.every(n=>n>=44),message+' small touch target '+v.size)
   assert(v.visible>0,message+' empty or outside stage')

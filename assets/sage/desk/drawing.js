@@ -1,5 +1,5 @@
 import {shellKeys} from './skin.js?v=study1'
-import {orbit} from './orbit.js?v=depth2'
+import {orbit} from './orbit.js?v=line1'
 import {gapFor,stackBand} from './layer-control.js?v=depth2'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=depth2'
 import {viewport} from './viewport.js?v=hinge1'
@@ -14,21 +14,23 @@ export function bounds(rows,pad=.05){
   return [x-d,y-d,w+2*d,h+2*d]
 }
 export const exteriorRows=art=>art.exterior||art.frames[1]
-  export function draw(data,host,pick,slug,{movable,modeAtRoot,initialPart,onFixed}){
+  export function draw(data,host,pick,slug,{movable,modeAtRoot,initialPart,onFixed,lumps={}}){
     const {frames,shapes,defs,labels}=data
     const tire=k=>slug==='automotive-tesla-model-y'&&k==='L3-5'
     const NS='http://www.w3.org/2000/svg'
     const svg=document.createElementNS(NS,'svg')
     svg.setAttribute('aria-hidden','true')
     host.append(svg)
-    const primary=k=>k.split('-')[0]
+    const primary=k=>k.split(/[-~]/)[0]
+    // A lump is a step between the module and its parts: the module holds it, it holds them.
+    const holds=(k,id)=>id===k||(lumps[k]?lumps[k].includes(id):primary(id)===k)
     // Pieces of several layers that form one entry stand as they are fitted.
     const fitted=rows=>rows.map(r=>[r[0],r[1],rows[0][2],rows[0][3],...r.slice(4)])
     const part=(rows,k)=>{
       const own=pieces(rows,k)
-      return data.together&&k?.includes('-')&&rows===frames[0]&&own.length?fitted(own):own
+      return data.together&&!data.apart?.includes(k)&&k?.includes('-')&&rows===frames[0]&&own.length?fitted(own):own
     }
-    const pieces=(rows,k)=>k&&data.solo?.[k]&&rows===frames[0]?Array.isArray(data.solo[k][0])?data.solo[k]:[data.solo[k]]:k?rows.filter(([id])=>id===k||primary(id)===k):rows
+    const pieces=(rows,k)=>k&&data.solo?.[k]&&rows===frames[0]?Array.isArray(data.solo[k][0])?data.solo[k]:[data.solo[k]]:k?rows.filter(([id])=>holds(k,id)):rows
     // enclosures.mjs marks source groups for regeneration. Keep that
     // authoring marker out of runtime opacity and hit testing.
     const geometry=outlines(shapes).map(s=>s.replaceAll('<g data-skin="">','<g>'))
@@ -125,7 +127,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
       return true
     }
     const solid=orbit(host,slug,{
-      art:data,ghostKeys,aligned:data.alignedOrbit,interrupt:finish,quiet,projection:()=>({box,view,fullBoxes,mode}),repaint:()=>camera.zoom(1),
+      art:data,ghostKeys,holds,aligned:data.alignedOrbit,interrupt:finish,quiet,projection:()=>({box,view,fullBoxes,mode}),repaint:()=>camera.zoom(1),
       original:onFixed
     })
     const camera=viewport(host,{
@@ -289,7 +291,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
       const matrix=tap?.matrix||svg.getScreenCTM()
       const from=view
       const next=layer(m,k)
-      const entering=!!k,visible=!prev||primary(k||'')===prev
+      const entering=!!k,visible=!prev||holds(prev,k||'')
       const rows=part(frames[0],k)
       let destination=entering?rect(k,rows,.07):boxes[m]
       let origin=destination

@@ -49,7 +49,7 @@ function example(slug,key){
 export function storyCard({slug,nodes,name,partSpec=k=>nodes[k].spec,stage,groups,children,thumb,drawingView,esc,ic}){
  const story=document.getElementById('story')
  function context(key){
-  const whole=key==='root',parent=key.split('-')[0]
+  const whole=key==='root',parent=key.split(/[-~]/)[0]
   const parts=whole?groups:children(key)
   if(stage){
    const i=Math.max(0,Math.min(groups.indexOf(key)-1,groups.length-3))

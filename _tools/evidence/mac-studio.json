@@ -2,22 +2,23 @@
  "title": "맥 스튜디오",
  "manufacturer": "Apple",
  "companyID": "co-703850687b",
- "year": 2025,
- "model": "Mac Studio (2025) · M4 Max",
- "identifier": "Mac16,9",
- "orderPattern": "MU963xx/A",
+ "year": 2026,
+ "model": "Mac Studio (2026) · M5 Max",
+ "identifier": "Mac17,14",
+ "orderPattern": "MHL64xx/A",
  "orderNote": "xx는 지역 코드 자리",
  "dimensions": "가로 19.7 cm · 세로 19.7 cm · 높이 9.5 cm",
- "weight": "2.74 kg",
+ "weight": "2.7 kg",
  "finish": "실버",
  "chip": {
-  "name": "Apple M4 Max",
-  "cpu": 14,
-  "performance": 10,
-  "efficiency": 4,
+  "name": "Apple M5 Max",
+  "cpu": 18,
+  "super": 6,
+  "performance": 12,
   "gpu": 32,
   "neural": 16,
-  "bandwidth": "410 GB/s",
+  "dies": 2,
+  "bandwidth": "460 GB/s",
   "memory": "36 GB",
   "storage": "512 GB",
   "ssdModules": 1
@@ -36,29 +37,30 @@
   "전원 버튼"
  ],
  "radio": [
-  "Wi-Fi 6E",
-  "Bluetooth 5.3"
+  "Wi-Fi 7",
+  "Bluetooth 6",
+  "Thread"
  ],
  "power": "100~240 V AC · 50~60 Hz · 최대 연속 출력 480 W",
  "sources": {
-  "applekr": "https://support.apple.com/ko-kr/122211",
-  "apman6": "https://support.apple.com/ko-kr/102231",
-  "applenews": "https://www.apple.com/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/",
-  "repmackr": "https://support.apple.com/ko-kr/122001",
-  "macparts": "https://support.apple.com/ko-kr/122125",
-  "macpartsgb": "https://support.apple.com/en-gb/122125",
-  "macssd": "https://support.apple.com/ko-kr/121989",
-  "macboard": "https://support.apple.com/ko-kr/121996",
-  "macbattery": "https://support.apple.com/ko-kr/121986",
-  "macscrews": "https://support.apple.com/ko-kr/122126",
-  "macframe": "https://support.apple.com/ko-kr/121982",
+  "applekr": "https://support.apple.com/ko-kr/128107",
+  "apman": "https://support.apple.com/ko-kr/102231",
+  "repair": "https://support.apple.com/ko-kr/127339",
+  "macparts": "https://support.apple.com/ko-kr/127342",
+  "macpartsus": "https://support.apple.com/en-us/127342",
+  "macssd": "https://support.apple.com/ko-kr/127352",
+  "macboard": "https://support.apple.com/ko-kr/127358",
+  "macfan": "https://support.apple.com/ko-kr/127361",
+  "macbattery": "https://support.apple.com/ko-kr/127349",
+  "macscrews": "https://support.apple.com/ko-kr/127341",
+  "macframe": "https://support.apple.com/ko-kr/127347",
   "drawing": "https://cdsassets.apple.com/live/SZLF0YNV/service-documentation/mac-studio/122125/122125_EV.png",
-  "specs": "https://support.apple.com/ko-kr/122211",
-  "m4max": "https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/",
-  "memory": "https://www.itmedia.co.jp/news/articles/2411/06/news140.html",
-  "n3e": "https://www.techinsights.com/blog/introducing-tsmc-n3e-seen-apple-m4-soc"
+  "specs": "https://support.apple.com/ko-kr/128107",
+  "m5max": "https://www.apple.com/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows/",
+  "n3p": "https://counterpointresearch.com/cn/insights/apple-m5-pro-chip-teardown-analysis",
+  "teardown": "https://www.chargerlab.com/teardown-of-the-apple-mac-studio-m5-max-a3545/"
  },
- "scope": "2025년 M4 Max 기본 구성. number는 Apple 정비용 주문번호이며 실제 제조 공급사나 원재료를 특정하지 않는다. 도면 위치 번호가 달라도 같은 덮개를 쓸 수 있다. 39개 그림 번호를 기준으로 하며 나사와 전지는 별도 목록이다.",
+ "scope": "2026년 M5 Max 기본 구성. number는 Apple 정비용 주문번호이며 실제 제조 공급사나 원재료를 특정하지 않는다. 도면 위치 번호가 달라도 같은 덮개를 쓸 수 있다. 39개 그림 번호를 기준으로 하며 나사와 전지는 별도 목록이다.",
  "groups": [
   {
    "key": "L6",
@@ -123,28 +125,28 @@
    "no": 1,
    "name": "하단 덮개 나사 패드",
    "en": "Bottom cover screw pad",
-   "number": "923-12474",
+   "number": "923-15359",
    "spec": "바닥의 고정 나사를 덮는 패드",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 2,
    "name": "하단 덮개 나사 패드 접착식 테이프",
    "en": "Bottom cover screw pad adhesive strips",
-   "number": "923-08926",
+   "number": "923-15988",
    "spec": "나사 패드와 하단 덮개를 고정하는 접착띠",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 3,
    "name": "하단 덮개",
    "en": "Bottom cover",
-   "number": "923-12470",
-   "spec": "M4 Max 모델 하부를 닫는 덮개",
+   "number": "923-15280",
+   "spec": "M5 Max 모델 하부를 닫는 덮개",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 4,
@@ -153,7 +155,7 @@
    "number": "661-50886",
    "spec": "본체에 전원을 공급한다. 본체 입력은 100~240 V AC다.",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 5,
@@ -162,7 +164,7 @@
    "number": "923-12481",
    "spec": "전류가 흐르는 버스 막대를 절연하는 덮개",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 6,
@@ -171,7 +173,7 @@
    "number": "923-12473",
    "spec": "내부 부품을 지지하는 구조물",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 7,
@@ -180,7 +182,7 @@
    "number": "923-12627",
    "spec": "프레임을 구성하는 내부 판",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 8,
@@ -189,7 +191,7 @@
    "number": "923-12489",
    "spec": "내부 프레임 쪽 무선 안테나",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 9,
@@ -198,7 +200,7 @@
    "number": "923-12490",
    "spec": "내부 프레임 쪽 무선 안테나",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 10,
@@ -207,7 +209,7 @@
    "number": "923-12478",
    "spec": "SDXC 연결부의 첫 번째 덮개",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 11,
@@ -216,7 +218,7 @@
    "number": "923-12478",
    "spec": "SDXC 연결부의 두 번째 덮개",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 12,
@@ -225,7 +227,7 @@
    "number": "923-12521",
    "spec": "카드 슬롯 보드의 신호를 전달하는 유연한 케이블",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 13,
@@ -234,25 +236,25 @@
    "number": "923-07026",
    "spec": "전면 USB-C 연결부 보호판",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 14,
    "name": "SDXC 카드 슬롯 보드",
    "en": "SDXC card slot board",
-   "number": "923-12479",
+   "number": "923-15284",
    "spec": "UHS-II SDXC 카드를 읽는 전면 슬롯",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 15,
    "name": "전면 USB-C 포트",
    "en": "Front USB-C ports",
-   "number": "923-12480",
+   "number": "923-15285",
    "spec": "최대 10 Gb/s USB-C 단자 2개",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 16,
@@ -261,7 +263,7 @@
    "number": "923-12483",
    "spec": "전면 USB-C 단자의 위치를 잡는 지지대",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 17,
@@ -270,7 +272,7 @@
    "number": "923-12485",
    "spec": "후면 Thunderbolt 연결부 보호판",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 18,
@@ -279,16 +281,16 @@
    "number": "923-12484",
    "spec": "후면 Thunderbolt 5 포트 4개를 구성하는 두 개 단위의 부품",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 19,
    "name": "이더넷 보드",
    "en": "Ethernet board",
-   "number": "923-12482",
+   "number": "923-15286",
    "spec": "RJ-45로 최대 10 Gb/s 유선 네트워크 연결",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 20,
@@ -297,16 +299,16 @@
    "number": "923-12478",
    "spec": "이더넷 연결부의 첫 번째 덮개",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 21,
    "name": "이더넷 보드 플렉스 케이블",
    "en": "Ethernet board flex cable",
-   "number": "923-12524",
+   "number": "923-15991",
    "spec": "이더넷 보드의 신호를 전달하는 유연한 케이블",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 22,
@@ -315,7 +317,7 @@
    "number": "923-07086",
    "spec": "이더넷 연결부의 두 번째 덮개",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 23,
@@ -324,25 +326,25 @@
    "number": "923-12520",
    "spec": "전원 케이블을 연결하는 후면 단자",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 24,
    "name": "콤비네이션 입/출력 보드",
    "en": "Combination input/output board",
-   "number": "923-12486",
+   "number": "923-15989",
    "spec": "후면의 여러 입출력 신호를 처리하는 보드",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 25,
    "name": "전원 버튼",
    "en": "Power button",
-   "number": "923-12488",
+   "number": "923-15287",
    "spec": "기기의 전원을 켜는 후면 버튼",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 26,
@@ -351,7 +353,7 @@
    "number": "923-12487",
    "spec": "입출력 보드의 첫 번째 커넥터 보호판",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 27,
@@ -360,7 +362,7 @@
    "number": "923-12523",
    "spec": "HDMI 2.1 화면 신호를 전달하는 케이블",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 28,
@@ -369,7 +371,7 @@
    "number": "923-12522",
    "spec": "USB-A 포트 신호를 전달하는 케이블",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 29,
@@ -378,7 +380,7 @@
    "number": "923-12487",
    "spec": "입출력 보드의 두 번째 커넥터 보호판",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 30,
@@ -387,7 +389,7 @@
    "number": "923-12519",
    "spec": "전원 공급 장치와 로직 보드를 잇는 도체",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 31,
@@ -396,16 +398,16 @@
    "number": "923-12516",
    "spec": "플래시 저장 모듈의 필름 덮개",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 32,
    "name": "SSD 모듈(플래시 저장 장치)",
    "en": "SSD modules (flash storage)",
-   "number": "661-50214",
+   "number": "661-63353",
    "spec": "기본형의 플래시 저장장치. 512 GB 모듈 한 개를 사용한다.",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 33,
@@ -414,7 +416,7 @@
    "number": "923-12515",
    "spec": "전원 공급 장치의 동작 신호를 전달하는 케이블",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 34,
@@ -423,7 +425,7 @@
    "number": "923-12475",
    "spec": "본체 내장 스피커",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 35,
@@ -432,49 +434,49 @@
    "number": "923-12476",
    "spec": "BR1632A 동전형 전지를 감싸는 덮개",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 36,
    "name": "로직 보드",
    "en": "Logic board",
-   "number": "661-50201",
-   "spec": "M4 Max 칩과 36 GB 통합 메모리가 있는 보드",
+   "number": "661-63335",
+   "spec": "M5 Max 칩과 36 GB 통합 메모리가 있는 보드",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 37,
    "name": "안테나 1",
    "en": "Antenna 1",
-   "number": "923-12526",
+   "number": "923-15289",
    "spec": "하우징 쪽 무선 안테나",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 38,
    "name": "팬",
    "en": "Fan",
-   "number": "923-12527",
+   "number": "923-15290",
    "spec": "본체 내부에 공기를 순환시키는 팬 조립체",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   },
   {
    "no": 39,
    "name": "하우징",
    "en": "Housing",
-   "number": "923-12472",
+   "number": "923-15282",
    "spec": "본체의 바깥쪽을 감싸는 실버 하우징",
    "basis": "official",
-   "source": "https://support.apple.com/ko-kr/122125"
+   "source": "https://support.apple.com/ko-kr/127342"
   }
  ],
  "battery": {
   "name": "동전형 전지",
   "model": "BR1632A",
-  "source": "https://support.apple.com/ko-kr/121986",
+  "source": "https://support.apple.com/ko-kr/127349",
   "scope": "배터리 덮개와 별개인 셀. Apple 수리 문서에서 BR1632A만 지정한다."
  },
  "screws": [
@@ -491,16 +493,8 @@
    "name": "Torx Plus 10IP 전원 공급 장치(4개)"
   },
   {
-   "number": "923-12494",
-   "name": "Torx Plus 10IP 전원 공급 장치-버스 막대 연결용 나사(2개)"
-  },
-  {
    "number": "923-12495",
    "name": "Torx Plus 10IP 버스 막대-로직 보드 연결용 나사(2개)"
-  },
-  {
-   "number": "923-12496",
-   "name": "Torx Plus 6IP 이더넷 보드-전원 코드 포트 연결용 나사(2개)"
   },
   {
    "number": "923-12497",
@@ -512,27 +506,23 @@
   },
   {
    "number": "923-12499",
-   "name": "Torx Plus 3IP 안테나 동축 케이블 커넥터 덮개(2개) 후면 Thunderbolt 포트 커넥터 덮개 연결용 나사(2개) 콤비네이션 I/O 보드 커넥터 덮개(2개) 이더넷 보드 커넥터 덮개(2개) 전면 USB-C 포트 커넥터 덮개 연결용 나사(2개) SDXC 카드 슬롯 보드 커넥터 덮개(4개)"
+   "name": "Torx Plus 3IP 안테나 커넥터 덮개(2) 후면 Thunderbolt 포트 커넥터 덮개 연결용 나사(2개) 콤비네이션 I/O 보드 커넥터 덮개(2개 또는 4개) 이더넷 보드 커넥터 덮개(2개) 전면 USB-C 포트 커넥터 덮개 연결용 나사(2개) SDXC 카드 슬롯 보드 커넥터 덮개(4개)"
   },
   {
    "number": "923-12501",
    "name": "Torx Plus 8IP 하우징-콤비네이션 I/O 보드 절연체 연결용 나사(1개) 스피커 절연체 연결용 나사(1개)"
   },
   {
-   "number": "923-12502",
-   "name": "Torx Plus 5IP SDXC 카드 슬롯 보드(2개)"
-  },
-  {
    "number": "923-12503",
-   "name": "T7 별모양 하우징(2개)"
+   "name": "T7 별모양 하우징 절연체(2개)"
   },
   {
-   "number": "923-12505",
-   "name": "Torx Plus 6IP 내부 프레임(전원 코드 포트 위)(1개)"
+   "number": "923-12504",
+   "name": "Torx Plus 4IP 콤비네이션 I/O 보드 연결용 나사(2개)"
   },
   {
    "number": "923-12506",
-   "name": "Torx Plus 4IP 이더넷 보드(2개) 콤보 I/O 보드(2개)"
+   "name": "Torx Plus 4IP 이더넷 보드(2개)"
   },
   {
    "number": "923-12507",
@@ -540,7 +530,7 @@
   },
   {
    "number": "923-12508",
-   "name": "Torx Plus 3IP 나사 키트 1 배터리 연결용 나사(2개)"
+   "name": "Torx Plus 3IP 배터리 연결용 나사(2)"
   },
   {
    "number": "923-12509",
@@ -548,7 +538,7 @@
   },
   {
    "number": "923-12510",
-   "name": "Torx Plus 20IP 로직 보드 연결용 나사(4개)"
+   "name": "Torx Plus 20IP 로직 보드 연결용 나사(4)"
   },
   {
    "number": "923-12513",
@@ -560,14 +550,30 @@
   },
   {
    "number": "923-12528",
-   "name": "T10 별모양 팬(3개)"
+   "name": "T10 별모양 팬(3)"
   },
   {
    "number": "923-12530",
    "name": "T6 별모양 안테나 1 동축 케이블 접지 클립(1개)"
   },
   {
-   "number": "923-12739",
+   "number": "923-15357",
+   "name": "Torx Plus 6IP 이더넷 보드-전원 코드 포트 연결용 나사(2개) 콤비네이션 I/O 보드-전원 코드 포트(2)"
+  },
+  {
+   "number": "923-15358",
+   "name": "Torx Plus 5IP SDXC 카드 슬롯 보드(2개)"
+  },
+  {
+   "number": "923-15363",
+   "name": "Torx Plus 10IP 전원 공급 장치-버스 막대 연결용 나사(2개)"
+  },
+  {
+   "number": "923-15885",
+   "name": "Torx Plus 6IP 내부 프레임(전원 코드 포트 위)(1개)"
+  },
+  {
+   "number": "923-16083",
    "name": "Torx Plus 3IP 전원 버튼 연결용 나사(3개)"
   }
  ]

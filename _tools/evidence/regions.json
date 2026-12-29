@@ -12,9 +12,9 @@
   "slug": "ai-mac-studio",
   "market": "KR",
   "scope": "spec",
-  "source": "Apple · Mac Studio (2025)",
-  "url": "https://support.apple.com/ko-kr/122211",
-  "note": "M4 Max · 기본 통합 메모리 36GB · 512GB SSD.",
+  "source": "Apple · Mac Studio (2026)",
+  "url": "https://support.apple.com/ko-kr/128107",
+  "note": "M5 Max · 기본 통합 메모리 36GB · 512GB SSD.",
   "production": null
  },
  {
@@ -30,9 +30,9 @@
   "slug": "ai-mac-studio",
   "market": "US",
   "scope": "spec",
-  "source": "Apple · Mac Studio (2025)",
-  "url": "https://support.apple.com/en-us/122211",
-  "note": "M4 Max · 기본 통합 메모리 36GB · 512GB SSD.",
+  "source": "Apple · Mac Studio (2026)",
+  "url": "https://support.apple.com/en-us/128107",
+  "note": "M5 Max · 기본 통합 메모리 36GB · 512GB SSD.",
   "production": null
  },
  {

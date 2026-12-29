@@ -32,20 +32,25 @@ for(const phone of read('phones.json')){
  documents.push({...phone.layout,path,variant:phone.variant,scope:'structure'})
 }
 const mac=read('mac-studio.json')
-const source='Apple · Mac Studio (2025) 공식 분해도와 부품표'
+const source='Apple · Mac Studio (2026) 공식 분해도와 부품표'
 const add=(key,model,spec,reason,url=mac.sources.macparts,caption=source,firm='')=>{
  claims.push({path:'ai-mac-studio/'+key,firm,model,spec,reason,url,source:caption,basis:'official'})
 }
-add('root','M4 Max','36 GB · SSD 512 GB · Mac16,9','2025년 기본 구성입니다. MU963xx/A의 xx는 지역에 따라 달라집니다.',mac.sources.applekr,'Apple · Mac Studio (2025) 사양',mac.companyID)
-documents.push({path:'ai-mac-studio/root',url:mac.sources.apman6,source:'Apple · Mac Studio 식별하기',reason:'모델 식별자 Mac16,9 · 주문번호 MU963xx/A',scope:'official'})
+add('root','M5 Max','36 GB · SSD 512 GB · '+mac.identifier,'2026년 기본 구성입니다. '+mac.orderPattern+'의 xx는 지역에 따라 달라집니다.',mac.sources.applekr,'Apple · Mac Studio (2026) 사양',mac.companyID)
+documents.push({path:'ai-mac-studio/root',url:mac.sources.apman,source:'Apple · Mac Studio 식별하기',reason:'모델 식별자 '+mac.identifier+' · 주문번호 '+mac.orderPattern,scope:'official'})
 for(const {no,number,spec} of mac.parts){
  // An entry that holds several parts keeps their order numbers in the database only.
  if(mac.parts.filter(p=>keys[p.no]===keys[no]).length>1)continue
- add(keys[no],number,'서비스 부품 번호 · '+number,'분해도 '+no+'번 · '+spec+'. Apple의 정비용 주문번호이며 실제 제조사는 공개 자료에서 확인되지 않았습니다.')
+ add(keys[no],number,'서비스 부품 번호 · '+number,'분해도 '+no+'번 · '+spec+'. Apple의 정비용 주문번호이며 부품표에는 만든 회사가 적혀 있지 않습니다.')
 }
 documents.push({path:'ai-mac-studio/'+keys[40],url:mac.battery.source,source:'Apple · 배터리 교체 지침',reason:'동전형 전지 '+mac.battery.model+'. '+mac.battery.scope,scope:'structure'},
- {path:'ai-mac-studio/L6-4',url:mac.sources.memory,source:'ITmedia · M4 시리즈의 메모리 구성',reason:'14코어 CPU와 32코어 GPU 구성은 메모리 3개로 초당 410GB를 냅니다.',scope:'spec'},
- {path:'ai-mac-studio/L1-6',url:mac.sources.specs,source:'Apple · Mac Studio (2025) 사양',reason:'방열 모듈의 몸체 소재를 재생 알루미늄으로 적습니다.',scope:'spec'})
+ {path:'ai-mac-studio/L6-3',url:mac.sources.teardown,source:'ChargerLAB · Mac Studio (M5 Max) 분해',reason:'기사에 따르면 금속 방열 덮개 아래에 프로세서와 메모리가 함께 있습니다.',scope:'structure'},
+ {path:'ai-mac-studio/L6-4',url:mac.sources.specs,source:'Apple · Mac Studio (2026) 사양',reason:'32코어 GPU 구성의 메모리 대역폭은 초당 460GB, 40코어 GPU 구성은 초당 614GB입니다.',scope:'spec'},
+ {path:'ai-mac-studio/L6-1',url:mac.sources.macssd,source:'Apple · SSD 모듈 교체 지침',reason:'512GB, 1TB, 2TB 구성은 모듈 한 장, 그보다 큰 구성은 두 장을 씁니다.',scope:'structure'},
+ {path:'ai-mac-studio/L6-4',url:mac.sources.n3p,source:'Counterpoint · M5 Pro 칩 분해 분석',reason:'같은 세대의 M5 Pro에서 LPDDR5X-9600 메모리를 확인했습니다. M5 Max를 분석한 자료는 아닙니다.',scope:'spec'},
+ {path:'ai-mac-studio/L1-7',url:mac.sources.macfan,source:'Apple · 팬 교체 지침',reason:'팬은 방열 모듈에 나사 3개로 고정됩니다.',scope:'structure'},
+ {path:'ai-mac-studio/L1-7',url:mac.sources.teardown,source:'ChargerLAB · Mac Studio (M5 Max) 분해',reason:'한 몸체에 임펠러가 둘 있고 위아래 양쪽에 흡입구가 있습니다.',scope:'structure'},
+ {path:'ai-mac-studio/L1-6',url:mac.sources.specs,source:'Apple · Mac Studio (2026) 사양',reason:'방열 모듈의 시트와 섀시는 재생 알루미늄, 받침은 재생 구리입니다.',scope:'spec'})
 for(const g of mac.groups){
  documents.push({path:'ai-mac-studio/'+g.key,url:mac.sources.macparts,source,reason:'분해도 위치 '+g.numbers.join(', ')+'번을 기능별로 묶었습니다.',scope:'structure'})
 }

@@ -23,12 +23,12 @@ export function alignedOrbit(T,host,read){
   return vertices.get(mesh)
  }
  const target=new T.Vector3()
- function fit({parts,right,up,direction,selected,lead,gap,W,H,camera,zoom,hinge,fold}){
+ function fit({parts,holds,right,up,direction,selected,lead,gap,W,H,camera,zoom,hinge,fold}){
   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity,z1=-Infinity
   for(const mesh of parts){
    const {key,delta,bend}=mesh.userData
    if(bend) bend(fold)
-   else mesh.visible=!selected||key===selected||key.split('-')[0]===selected
+   else mesh.visible=!selected||holds(selected,key)
    if(!mesh.visible)continue
    const a=bend?mesh.geometry.attributes.position.array:positions(mesh)
    if(hinge&&!bend)hinge.articulate(mesh,hinge,fold)

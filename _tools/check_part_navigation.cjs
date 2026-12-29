@@ -13,6 +13,12 @@ async function verify(browser,touch){
  const key=dir=>q('.part-pad [data-action='+dir+']')
  const move=async dir=>key(dir)[touch?'tap':'click']()
  const spark='ai-dgx-spark'
+ const names=()=>q('#path .path-name').allTextContents()
+ const press=async s=>s.startsWith('#model')?q(s).first().evaluate(e=>{
+  const r=e.getBoundingClientRect()
+  const at={bubbles:true,cancelable:true,pointerId:1,isPrimary:true,button:0,clientX:r.x+r.width/2,clientY:r.y+r.height/2}
+  for(const type of ['pointerdown','pointerup','click'])e.dispatchEvent(new (type==='click'?MouseEvent:PointerEvent)(type,at))
+ }):q(s)[touch?'tap':'click']()
  const ready=async(part,slug=spark)=>{
   const filter=part?'[data-focus="'+part+'"]':':not([data-focus])'
   await q('html[data-ready=yes] .desk[data-slug="'+slug+'"] #model[data-ready=true]'+filter).waitFor()
@@ -20,7 +26,8 @@ async function verify(browser,touch){
   assert.equal(await q('.stage #model + .controls').count(),1)
   if(part){
    assert.equal(await q('#part-choice').inputValue(),part)
-   assert.equal(await q('#tree [data-key="'+part+'"]').getAttribute('aria-pressed'),'true')
+   if(part.includes('~'))assert(await q('#tree .leaf-near').count()>1)
+   else assert.equal(await q('#tree [data-key="'+part+'"]').getAttribute('aria-pressed'),'true')
   }
  }
  await page.goto(new URL('explore.html#sage/'+spark,base).href)
@@ -46,6 +53,10 @@ async function verify(browser,touch){
  await ready('L8-3')
  await q('#group-choice').selectOption('L5')
  await ready('L5')
+ // The chip and its memory stand together: first the lump, then one part of it.
+ await move('down')
+ await ready('L5~1')
+ assert.deepEqual(await names(),['개인용 AI 컴퓨터','DGX 스파크','연산과 저장','GB10과 메모리'])
  await move('down')
  await ready('L5-2')
  await q('#part-choice').selectOption('L5-4')
@@ -63,13 +74,56 @@ async function verify(browser,touch){
   assert(await q('.zoom-keys').evaluate(e=>e.contains(document.activeElement)))
  }
  await move('up')
+ await ready('L5~1')
+ assert.equal(await key('up').getAttribute('title'),'상위 단계 · 연산과 저장')
+ // The arrows step over the lump as one, and stay inside it once it is open.
+ await move('next')
+ await ready('L5-6')
+ await move('prev')
+ await ready('L5~1')
+ if(touch)await move('up')
+ else await page.keyboard.press('Escape')
  await ready('L5')
+ assert.equal(await key('up').getAttribute('title'),'상위 단계 · DGX 스파크')
+ await press('#model [data-piece="L5-2"]')
+ await ready('L5~1')
+ await press('#model [data-piece="L5-2"]')
+ await ready('L5-2')
+ // One press on the whole product goes to a module, not past it.
+ await press('#path [data-action=vehicle]')
+ await ready()
+ await press('#model [data-piece="L5-2"], #model [data-piece="L8-0"]')
+ assert.match(await q('#model').getAttribute('data-focus'),/^L\d+$/)
+ await page.goBack()
+ await ready()
+ await page.goBack()
+ await ready('L5-2')
+ // A name in the path goes to its step.
+ await press('#path [data-step="L5~1"]')
+ await ready('L5~1')
+ await press('#path [data-step="L5"]')
+ await ready('L5')
+ await press('#model [data-piece="L5-6"]')
+ await ready('L5-6')
  await move('up')
+ await ready('L5')
+ await press('#path [data-action=vehicle]')
  await ready()
  await page.goBack()
  await ready('L5')
  await page.goForward()
  await ready()
+ // The product beside it opens from the path, a handset too.
+ await q('#product-choice').selectOption('ai-mac-studio')
+ await ready(null,'ai-mac-studio')
+ await page.goto(new URL('explore.html#sage/electronics-phone/L1',base).href)
+ await ready('L1','electronics-phone')
+ const [,first]=await names(),other=await q('#product-choice option:not(:checked)').first()
+ const wanted=await other.textContent()
+ assert.notEqual(first,wanted)
+ await q('#product-choice').selectOption(await other.getAttribute('value'))
+ await q('#path .path-here',{hasText:wanted}).waitFor()
+ assert.deepEqual(await names(),['스마트폰',wanted])
  // One group only: there is no sibling to step to.
  const {single}=await offered()
  assert(single,'the site offers no drawing with one group')

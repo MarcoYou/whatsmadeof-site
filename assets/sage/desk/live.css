@@ -732,9 +732,14 @@ html:has(.desk dialog[open]){overflow:hidden}
  position:relative;display:inline-flex;overflow:hidden;min-width:var(--touch-target);min-height:var(--touch-target);
  align-items:center;gap:var(--space-1);border-radius:0;color:var(--ink-2)
 }
-.desk #path .path-choice:last-child{color:var(--live-ink)}
-.desk #path .path-choice span{color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desk #path .path-here{color:var(--live-ink)}
+.desk #path .path-name{color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .desk #path .path-choice .kit-icon{width:16px;height:16px;flex:none}
+/* A name goes to its step, the arrow beside it lists what else stands there. */
+.desk #path .path-row{display:flex;align-items:center;gap:inherit;min-width:0}
+.desk #path .path-choice button{min-width:0;flex:0 1 auto;color:inherit}
+.desk #path .path-more{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:24px;margin-inline:calc(var(--space-1) * -1) -6px;min-height:var(--touch-target)}
+.desk #path .path-here .path-more{position:static;min-width:0;margin-inline:0}
 .path-choice select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 .path-choice select:disabled{cursor:default}
 .path-choice:has(select:focus-visible){outline:2px solid var(--live-ink);outline-offset:2px}
@@ -775,9 +780,22 @@ html:has(.desk dialog[open]){overflow:hidden}
 @media(hover:hover){
  .desk .part-pad .tool:enabled:hover{color:var(--live-ink)}
  .desk .drag-mode:hover{color:var(--live-ink);--face-bg:var(--well)}
- .desk #path .path-choice:has(select:enabled):hover{
+ .desk #path :is(.path-choice button,.path-line-name,.path-more:has(select:enabled),.path-here:has(select:enabled)):hover{
   color:var(--live-ink);background:var(--well)
  }
+}
+@container diagram (max-width:720px){
+ /* Two lines: product line and product, then module and part. */
+ .desk .stagehead #path.path-two{flex-direction:column;align-items:flex-start;gap:0}
+ .desk #path.path-two>.kit-icon{display:none}
+ .desk #path.path-two .path-row{width:100%;gap:var(--space-1)}
+ .desk #path.path-two .path-row:first-child{font-size:var(--fs-caption)}
+ .desk #path.path-two .path-row :is(button,.path-choice,.path-more){min-height:32px}
+ .desk #path.path-two .path-choice{flex:0 1 auto}
+ .desk #path.path-two .path-row>:is(button,.path-choice):first-child{justify-content:flex-start}
+ .desk #path.path-two .path-line-name{min-width:0;flex-shrink:0}
+ .desk #path.path-two .path-here{flex-shrink:0;max-width:62%}
+ .desk #path.path-two .path-here:first-child{max-width:100%}
 }
 @container diagram (max-width:540px){
  .desk .stagehead{gap:var(--space-2)}
@@ -791,10 +809,6 @@ html:has(.desk dialog[open]){overflow:hidden}
  .desk .zoom-keys .tool:active{--face-shadow:var(--press-sm)}
  /* At a leaf the breadcrumb cube already returns to the whole drawing. */
  .desk .stagehead:has(#group-choice) [data-action=overview]{display:none}
- .desk #path:has(#group-choice) .path-kind{display:none}
- .desk #path .path-choice span{
-  white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere
- }
 }
 @container diagram (max-width:410px){
  .desk .stagehead{gap:var(--space-1)}
@@ -805,9 +819,10 @@ html:has(.desk dialog[open]){overflow:hidden}
 }
 @container diagram (max-width:320px){
  .desk .stagehead #path{gap:calc(var(--space-1) / 2)}
+ .desk #path.path-two .path-row{gap:1px}
+ .desk #path.path-two .path-row>.kit-icon{width:10px}
+ .desk #path.path-two .path-lump~.path-here{max-width:46%}
  .desk #path .path-choice{gap:0}
- .desk #path:has(#part-choice) .path-kind{display:none}
- .desk #path:has(#group-choice) button+.kit-icon{display:none}
  .desk .stagehead .orbit-angle{width:64px}
  .desk .orbit-angle select{padding-inline:var(--space-2) var(--space-4)}
  .desk .stagehead .orbit-angle .kit-icon{right:var(--space-1);width:12px}

@@ -1,5 +1,6 @@
 // Run with Node 22+. Review changes to the POC when adding archive references.
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 const desk=process.argv[2]?pathToFileURL(resolve(process.argv[2],'assets/sage/desk')+'/'):new URL('../assets/sage/desk/',import.meta.url)
@@ -9,9 +10,22 @@ const {products}=await read('structures.js')
 const {modelIndex}=await read('item-catalog.js')
 const {itemFilter}=await read('item-picker.js')
 const {moved,movedRoute,movedPart}=await read('moved.js')
-const {roots,families,membership,drawings,inFamily,pickProducts,handsets,phone,modelFor,sceneScope}=await read('families.js')
+const {roots,lines,families,membership,drawings,inFamily,pickProducts,handsets,phone,modelFor,sceneScope}=await read('families.js')
 
 assert.deepEqual(families.map(f=>f.id),['tesla','starship','spark','studio','lng','phone'])
+// Every product on the home screen has its line and its short name for the path above the drawing.
+for(const slug of roots)assert.equal(lines.filter(l=>l.products.some(([s])=>s===slug)).length,1,slug+' stands in one line of products')
+// A lump holds two or more entries of its own module, and no entry stands in two lumps.
+for(const slug of drawings){
+ const text=readFileSync(new URL('../supply/pages/'+slug+'.js',desk),'utf8')
+ const {nodes,clusters={}}=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1)).page
+ const held=Object.entries(clusters).flatMap(([key,{name,spec,items}])=>{
+  assert(/^L\d+~\d+$/.test(key)&&name&&spec&&items.length>1,slug+' '+key)
+  for(const id of items)assert(nodes[id]&&id.split('-')[0]===key.split('~')[0],slug+' '+key+' '+id)
+  return items
+ })
+ assert.equal(held.length,new Set(held).size,slug+' puts one entry into two lumps')
+}
 assert.deepEqual([...roots],['automotive-tesla-model-y','automotive-tesla-model-s','space-starship','ai-dgx-spark','ai-mac-studio','lng-carrier','lng-membrane','electronics-phone'])
 assert.equal(drawings.size,39)
 assert.ok(Object.keys(products).length>drawings.size)

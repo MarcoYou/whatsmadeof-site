@@ -1,5 +1,5 @@
-import {profiles,refs} from './item-evidence.js?v=depth2'
-import {itemCatalog} from './item-catalog.js?v=depth2'
+import {profiles,refs} from './item-evidence.js?v=line1'
+import {itemCatalog} from './item-catalog.js?v=line1'
 import {term} from './company-names.js'
 
 // Remember choices by drawing AND node. A model in a generic SSD drawing

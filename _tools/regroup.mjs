@@ -153,6 +153,7 @@ for(const module of plan.modules){
  }
 }
 page.value.page.nodes=made
+if(plan.clusters)page.value.page.clusters=plan.clusters
 page.save(page.value)
 redraw()
 // search, names and materials

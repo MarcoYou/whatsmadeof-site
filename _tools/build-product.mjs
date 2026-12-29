@@ -49,7 +49,7 @@ if(scene){
 const keys=Object.keys(nodes).filter(k=>k.includes('-')).sort()
 // An entry may hold several drawn pieces, but none may be empty or unknown.
 for(const projection of [rows,...art.frames])assert.deepEqual([...new Set(projection.map(row=>row[0]))].sort(),keys)
-const page={title,sector,model,brand,facts,refs,examples,nodes}
+const page={title,sector,model,brand,facts,refs,examples,nodes,...(product.clusters&&{clusters:product.clusters})}
 out.set('assets/sage/supply/pages/'+slug+'.js','window.WMChain='+json({slug,page,titles,companies})+';\n')
 industry.pages[slug]=lines
 index.products[slug]=[title,sector,Object.entries(nodes).map(([k,n])=>[k,n.name,n.materials.map(m=>m.name),n.edges.map(e=>[e.id,e.kind,e.role])])]

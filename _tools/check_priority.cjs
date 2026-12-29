@@ -2,6 +2,8 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const base=process.argv[2]||'http://127.0.0.1:4397/'
+// The present model decides the number and the page of the logic board.
+const mac=require('./evidence/mac-studio.json'),board=mac.parts.find(p=>p.no===36).number,view=mac.sources.macparts.split('/').pop()
 async function run(b,width){
  const mobile=width<600,errors=[]
  const page=await b.newPage({viewport:{width,height:940},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'})
@@ -14,10 +16,10 @@ async function run(b,width){
   await q('html[data-ready=yes] .desk[data-slug="'+path.split('/')[0]+'"]').waitFor()
  }
  await go('ai-mac-studio/L6-2')
- await page.getByText('661-50201',{exact:true}).first().waitFor()
+ await page.getByText(board,{exact:true}).first().waitFor()
  assert(await q('#makers').isHidden())
  await press('[data-action=detail]')
- await q('.item-reference a[href*="122125"]').waitFor()
+ await q('.item-reference a[href*="'+view+'"]').waitFor()
  await page.keyboard.press('Escape')
  await go('automotive-tesla-model-y/L6-2')
  await page.getByText('HW4',{exact:true}).first().waitFor()

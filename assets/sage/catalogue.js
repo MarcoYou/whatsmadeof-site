@@ -9,7 +9,7 @@ const sageCatalogue=(()=>{
   ])
   const revised=new Set(['automotive-tesla-model-y','automotive-tesla-model-s','lng-invar','lng-sus304l','ai-dgx-spark','ai-bonder','ai-switchgear','ai-ccl','ai-cdu','ai-bbu','ai-enterprise-ssd','ai-server','ai-storage','ai-switch','ai-psu','renewable-inverter','automotive-pack','port-container'])
   const vessels=new Set(['lng-carrier','lng-membrane','port-ship'])
-  const updated=new Map([['space-starlink','study1'],['space-starship','depth2'],['ai-mac-studio','depth1'],
+  const updated=new Map([['space-starlink','study1'],['space-starship','depth2'],['ai-mac-studio','m5'],
     ['ai-dgx-spark','depth1'],['automotive-tesla-model-y','depth2'],['automotive-tesla-model-s','depth2']])
   const artVersion=slug=>updated.get(slug)??(vessels.has(slug)?'study1':revised.has(slug)?'layers3':memoryArt.has(slug)?'chips1':'native1')
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
@@ -24,7 +24,7 @@ const sageCatalogue=(()=>{
   const headlines={
     'automotive-tesla-model-s':['Tesla','S','테슬라 모델 S'],
     'automotive-tesla-model-y':['Tesla','Y','테슬라 모델 Y'],
-    'ai-mac-studio':['Mac Studio','애플','Apple','M4 Max','Mac16,9'],
+    'ai-mac-studio':['Mac Studio','애플','Apple','M5 Max','Mac17,14'],
     'ai-dgx-spark':['DGX','Spark','엔비디아 GB10'],
     'semiconductor-hbm4':['HBM4','12단','고대역폭 메모리'],
     'semiconductor-hbm':['HBM3E','8단','고대역폭 메모리 · 전체 패키지'],

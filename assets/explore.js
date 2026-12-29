@@ -182,7 +182,7 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
 if (window.useSage) {
  // Only the scene catalogue above is shared. The old view keeps its own event loop.
- import('./sage/desk/app.js?v=depth2').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
+ import('./sage/desk/app.js?v=line1').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
    console.error(error)
    document.documentElement.classList.remove('sage-start')
    document.body.textContent='제품 화면을 불러올 수 없습니다. '
@@ -642,7 +642,7 @@ function display(event){
    document.title='산업 연결 지도 · WhatsMadeOf'
    scrollTo(0,0)
    if(!root.children.length)root.textContent='연결 지도를 불러오는 중…'
-   import('./sage/industry.js?v=depth2').then(({show})=>{
+   import('./sage/industry.js?v=line1').then(({show})=>{
      if(location.hash===hash)show(root,{objects,views,places,viewGroups,lines,SECTORS},key,id)
    }).catch(error=>{
      console.error(error)

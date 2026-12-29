@@ -6,12 +6,18 @@ const assert=require('node:assert/strict')
 const load=file=>import(pathToFileURL(join(__dirname,'../assets/sage',file)))
 
 exports.offered=async()=>{
- const {drawings}=await load('desk/families.js')
+ const {drawings,lines}=await load('desk/families.js')
  const {products}=(await load('supply/index.js')).default
  assert(drawings.size>0,'the site offers no drawing')
  const groups=slug=>new Set(products[slug][2].map(([key])=>key.split('-')[0]).filter(key=>key!=='root')).size
  return {
   drawings:[...drawings],
+  // What the path above the whole drawing reads: line of products, then product.
+  // A part that is drawn on its own has only its category there.
+  start:(slug,category)=>{
+   const line=lines.find(l=>l.products.some(([s])=>s===slug))
+   return line?[line.name,line.products.find(([s])=>s===slug)[1]]:[category]
+  },
   archived:Object.keys(products).filter(slug=>!drawings.has(slug)),
   has:slug=>drawings.has(slug),
   // A named example says which kind of drawing it stands for. Choose another

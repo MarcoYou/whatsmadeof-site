@@ -10,7 +10,7 @@ const ease=t=>t*t*(3-2*t)
 
 // Orthographic inspection of the original design geometry. A part always
 // uses the same ID as its SVG counterpart and the right-hand hierarchy.
-export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,repaint,art,ghostKeys}){
+export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,repaint,art,ghostKeys,holds}){
  const rocket=slug==='space-starship'
  const {outerMesh=[],partialMesh,panelOffsets,hinge}=art
  const car=slug.startsWith('automotive-tesla-model-')
@@ -78,9 +78,9 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   const right=[-c,s,0],up=[-s*b,-c*b,a]
   direction.set(s*a,c*a,b)
   // Pieces of several layers that form one entry stand as they are fitted.
-  const lead=art.together&&selected?.includes('-')&&parts.find(m=>m.userData.key===selected)?.userData.delta
+  const lead=art.together&&!art.apart?.includes(selected)&&selected?.includes('-')&&parts.find(m=>m.userData.key===selected)?.userData.delta
   if(sheet){
-   sheet.fit({parts,right,up,direction,selected,lead,gap,W,H,camera,zoom,yaw,pitch,hinge,fold})
+   sheet.fit({parts,holds,right,up,direction,selected,lead,gap,W,H,camera,zoom,yaw,pitch,hinge,fold})
    paint()
    return
   }
@@ -91,7 +91,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   const closedSpark=spark&&seated&&!sectioned
   for(const mesh of parts){
    const {key,delta,center,half}=mesh.userData
-   mesh.visible=(!selected||key===selected||key.split('-')[0]===selected)&&
+   mesh.visible=(!selected||holds(selected,key))&&
     (!closedSpark||/^(L4-3|L8-[03])$/.test(key))&&
     (!mesh.userData.skin||seated)&&
     (!art.replacePanels?.includes(key)||!seated||mesh.userData.skin)&&
@@ -144,6 +144,50 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   }
   step(start)
  }
+ // Where the camera and every piece stand now.
+ const place=()=>({position:camera.position.clone(),wide:camera.right,tall:camera.top,far:camera.far,
+  shown:new Set(parts.filter(m=>m.visible)),at:new Map(parts.map(m=>[m,m.position.clone()]))})
+ // Move to the pressed part as one motion. What is left behind fades while the camera
+ // travels, and comes back the same way.
+ let veil
+ function travel(from){
+  const to=place(),both=parts.filter(m=>from.shown.has(m)&&to.shown.has(m)),other=parts.filter(m=>from.shown.has(m)!==to.shown.has(m))
+  if(!both.length)return
+  const T=globalThis.THREE,leaving=from.shown.size>to.shown.size
+  if(!veil){
+   const material=new T.MeshBasicMaterial({transparent:true,depthTest:false,depthWrite:false,blending:T.CustomBlending,
+    blendSrc:T.ZeroFactor,blendDst:T.SrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.SrcAlphaFactor})
+   veil={scene:new T.Scene(),camera:new T.OrthographicCamera(-1,1,1,-1,0,1),material,mesh:new T.Mesh(new T.PlaneGeometry(2,2),material)}
+   veil.scene.add(veil.mesh)
+  }
+  const ratio=to.wide/from.wide,straight=Math.abs(ratio-1)<.001,began=performance.now()
+  const back=direction.clone().multiplyScalar(Math.max(from.far,to.far))
+  function step(now){
+   const t=Math.min(1,(now-began)/480),k=ease(t)
+   if(t===1){animation=0;for(const [m,at] of to.at)m.position.copy(at);frame();return}
+   // The point under the finger keeps a straight way to its new place.
+   const scale=Math.pow(ratio,k),rest=straight?1-k:(scale-ratio)/(1-ratio)
+   camera.right=from.wide*scale;camera.left=-camera.right
+   camera.top=from.tall*scale;camera.bottom=-camera.top
+   camera.position.copy(to.position).lerp(from.position,rest).add(back)
+   camera.near=.1;camera.far=(from.far+to.far)*4
+   camera.updateProjectionMatrix()
+   for(const m of parts)m.position.copy(from.at.get(m)).lerp(to.at.get(m),k)
+   for(const m of parts)m.visible=other.includes(m)
+   renderer.autoClear=true
+   renderer.render(scene,camera)
+   renderer.autoClear=false
+   veil.material.opacity=leaving?1-k:k
+   renderer.render(veil.scene,veil.camera)
+   renderer.clearDepth()
+   for(const m of parts)m.visible=both.includes(m)
+   renderer.render(scene,camera)
+   renderer.autoClear=true
+   for(const m of parts)m.visible=to.shown.has(m)
+   animation=requestAnimationFrame(step)
+  }
+  step(began)
+ }
  function setView(key,open,moving,section=false){
   if(hinge){
    if(key||open){
@@ -156,12 +200,13 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
     host.dataset.hingeAngle=fold
    }
   }
+  const start=visible()&&camera&&!fold&&!quiet()&&selected!==(key||null)&&place()
   sectioned=section
   selected=key||null;split=open;zoom=1
   sheet?.center()
   if(!visible()){gap=+open;return}
   if(moving&&gap!==+open)tween(yaw,pitch,+open,540)
-  else{cancel();gap=+open;frame()}
+  else{cancel();gap=+open;frame();if(start)travel(start)}
  }
  // Unlocking only enables input. The SVG remains visible and pickable
  // until a real turn has an angle and a ready renderer.
@@ -285,6 +330,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   parts=[]
   outline?.dispose();outline=null
   shellMaterial?.dispose();shellDepth?.dispose()
+  veil?.material.dispose();veil?.mesh.geometry.dispose();veil=null
   material?.dispose()
   if(renderer){
    renderer.domElement.remove()
@@ -307,7 +353,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   try{
    const [rows,,rocketView]=await Promise.all([
     art.solidRows||sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
-    rocket?import('./starship-orbit.js?v=depth2'):aligned?import('./aligned-orbit.js?v=depth1'):null
+    rocket?import('./starship-orbit.js?v=line1'):aligned?import('./aligned-orbit.js?v=line1'):null
    ])
    if(disposed||!pendingPose&&!warm)return
    const T=globalThis.THREE
