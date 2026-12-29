@@ -4,8 +4,8 @@
 import {orthographic} from './orthographic.js'
 import {phoneHinge,splitLeaves,articulate,spine} from './hinge.js'
 import {foldables,drawFoldable} from './foldables.js?v=duo2'
-import {galaxyS26,iphone18Pro} from './phones-2026.js?v=phone27'
-import {iphone16,galaxyS25} from './phones-earlier.js?v=phone27'
+import {galaxyS26,galaxyS26Ultra,iphone18Pro} from './phones-2026.js?v=phone29'
+import {iphone16,galaxyS25} from './phones-earlier.js?v=phone29'
 export const layouts={
  ...foldables,
  'iphone-16':{
@@ -42,6 +42,14 @@ export const layouts={
   keys:[[1,34.3,6],[1,47.6,10.5],[1,62.7,10.5],[-1,55.5,17],[-1,97,15]],
   ends:{holes:[5,5],feet:[],right:[15.5,134],left:[15.5,134],top:[]},
   note:'알루미늄 본체와 카메라 부분이 한 덩어리입니다. 화면 쪽에서 기판과 카메라를 먼저 넣고, 배터리가 붙은 냉각판 겸 받침을 그 위에 나사로 고정합니다. 뒷면은 유리로 닫습니다. 유심 칸이 있는 국내 모델은 배터리가 이보다 조금 작습니다.'
+ },
+ 'galaxy-s26-ultra':{
+  size:[78.1,163.6,7.9,8.6],finish:['#cfdeea','#7f95a8','#f4fafe'],parts:galaxyS26Ultra,ultra:true,apart:{battery:[-41,40,51],board:[39,-39,76],camera:[-16,-27,62]},
+  lenses:[[14.5,14.4,8.5],[14.5,32.8,8.5],[14.5,51.2,8.5],[33,32.9,4.6]],flash:[33.1,23.9],sensor:[33,14.5,4.6],island:[4.7,4.2,25.3,61.8],rise:2.1,glass:1.8,mark:[39.05,130.9,1.17],
+  blocks:[[8,8.6,19.8,21.3],[5.5,24,24.2,42],[7,43.4,25.2,59.2],[27,28.1,38.2,38.8]],front:[34.6,3.2,43.8,13.2],
+  cell:[5.4,67.2,68.4,141.2],coil:[38.6,86.2,21.4],band:14.5,eye:5.2,keys:[[-1,41,20],[-1,67.2,13.4]],
+  ends:{feet:[12.8,65.1],speaker:57,sim:21.6,pins:[31],right:[14.7],left:[14.7,148.4],top:[51.3],pen:71.9},
+  note:'뒷면의 카메라 세 개는 높이 솟은 받침 위에 놓이고, 3배 망원 카메라는 그 옆에 따로 있습니다. 배터리 위를 지나는 넓은 케이블 두 개 중 오른쪽은 화면으로, 두 갈래로 갈라지는 왼쪽은 하단 충전 기판으로 이어집니다. 배터리 오른쪽의 긴 관에는 S펜이 들어갑니다.'
  },
  'galaxy-s26':{
   size:[71.7,149.6,7.2,8.4],finish:['#cfe0ec','#7f95a8','#f4fafe'],parts:galaxyS26,apart:{battery:[-41,40,51],board:[37,-37,67]},
@@ -210,7 +218,7 @@ export function phoneDrawing(id){
    port(ends.speaker,h+.035,z,11.2,1.78,.8,ink,shine)
    for(const x of ends.pins)port(x,h+.04,z,.92,.92,.45,ink)
    port(ends.sim,h+.05,z,15,2,.74,paint,rim)
-   if(ultra)port(w-6.35,h+.08,z,6.9,4.12,2,rim,bright)
+   if(ultra)port(ends.pen||w-6.35,h+.08,z,6.9,4.12,2,rim,bright)
   }
   // Power and volume keys are on the right from the front of a Galaxy.
   if(ends.tray)port(w+.04,ends.tray[0],z,ends.tray[1],2.4,1.1,paint,edge,true)
@@ -271,16 +279,21 @@ export function phoneDrawing(id){
  }
  // Cable ends lie on the lower board of the S26.
  if(own.eye)part('camera',own.eye)
+ if(own.motor)part('frame',own.motor)
  if(own.fold)part('board',own.fold)
  if(!apple)part('usb',own.usb)
  part('board',own.board)
- if(own.lead)part('battery',own.lead)
+ if(own.lead&&!own.over)part('battery',own.lead)
+ // The tube of the pen stands nearer than the battery and the boards.
+ if(own.silo)part('frame',own.silo)
  if(apple)part('usb',own.usb)
  // Paint the near edge over the seated USB socket and the pen channel.
  part('frame',rails)
  // The camera blocks are below the rear glass. Their protective bezels
  // sit above it, but both travel with the optics when the camera is picked.
  part('camera',own.camera)
+ // On an Ultra the battery lead and the narrow cable run nearer than the camera modules.
+ if(own.over){part('battery',own.lead);part('board',own.over)}
  function ring(x,y,z,R,W,col,parts=68){
   const a=circle(x,y,z,R,parts),b=circle(x,y,z,R-W,parts)
   for(let i=0;i<parts;i++){
@@ -292,7 +305,12 @@ export function phoneDrawing(id){
  // with the cover, but lift the Galaxy charging sheet separately in the spread.
  part('cover',()=>{
   const [x,y,R]=coil||[mid,h/2,21],z=d-(own.sheet?.66:.81)
-  const winding=(r,col)=>wire(col,.148,...circle(x,y,z,r,52),[x+r,y,z])
+  // Flat rings. Round wires as thin as this leave specks on the glass above them.
+  const winding=(r,col)=>{
+   const a=circle(x,y,z,r-.148,52),b=circle(x,y,z,r+.148,52)
+   for(let i=0;i<52;i++){const j=(i+1)%52;face([a[i],a[j],b[j],b[i]],col,col,'none',0,false)}
+   surface([...circle(x,y,z,r,52),[x+r,y,z]],'none',col,.296)
+  }
   if(apple){
    for(let i=0;i<36;i++){
     if((layout.skip||[31,32]).includes(i))continue
@@ -337,21 +355,25 @@ export function phoneDrawing(id){
    face(at(foot,d+.03),paint,ceramic,rim,.12);wall(at(foot,d+.04),at(top,d+rise),paint,grip);face(at(top,d+rise),paint,ceramic,shine,.2)
    disk(layout.mike[0],layout.mike[1],d+rise+.05,layout.mike[2],ink)
   }
-  if(layout.island)slab(...layout.island,d+.02,d+1,10.1,paint,ceramic,grip,shine,.2)
+  if(layout.island)slab(...layout.island,d+.02,d+(layout.rise||1),10.1,paint,ceramic,grip,shine,.2)
   const [x,y]=flash,z=d+(pro?layout.hump.rise+.08:.13)
   disk(x,y,z,pro?3.46:apple?3.14:2.41,steel,satin,rim,.23)
   disk(x,y,z+.06,pro?2.88:apple?2.6:1.98,'#f5eee0',ice,bright,.12)
   for(const t of [-.58,.58])disk(x+t,y,z+.13,.57,'#f6e2bb')
-  if(pro||ultra){
+  // The range finder of the newer Ultra stands up like the lens below it.
+  if(layout.sensor){const [X,Y,R]=layout.sensor;tube(X,Y,d+.02,d+1.29,R,graphite,black,black,R-.17);disk(X,Y,d+1.32,R-.5,ink,glass,edge,.16,48)}
+  else if(pro||ultra){
    const y=pro?38.4:14.45
    disk(x,y,z+.09,pro?3.46:4.2,ink,black,rim,.32)
    disk(x,y,z+.15,pro?2.8:2.9,ink,lens)
    disk(x-1,y-1,z+.22,.55,edge)
   }
  })
- part('camera',()=>optics(d+(layout.island?1.01:layout.hump?layout.hump.rise+.02:.02),layout.hump&&layout.hump.glass-layout.hump.rise))
- function optics(z,lift){
+ part('camera',()=>optics(d+(layout.island?(layout.rise||1)+.01:layout.hump?layout.hump.rise+.02:.02),layout.glass||layout.hump&&layout.hump.glass-layout.hump.rise))
+ function optics(base,step){
   for(const [i,[x,y,R]] of lenses.entries()){
+   // The fourth lens of an Ultra stands on the glass, beside the others.
+   const alone=ultra&&i===3,z=alone?d+.02:base,lift=alone?undefined:step
    const Z=z+(lift??(pro?2.2:apple?2.03:ultra&&i===3?1.27:2.26))
    tube(x,y,z,Z-.27,R,apple?rim:graphite,apple?grip:black,apple?grip:black,R-.17)
    tube(x,y,Z-.28,Z,R-.21,apple?paint:ink,apple?grip:black,grip,R-.38)

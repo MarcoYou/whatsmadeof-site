@@ -1,7 +1,7 @@
 // The iPhone 16 and Galaxy S25 families. Rear view in mm, connector down, z from the
 // display to the back, as in phone-geometry.js. The outside of the iPhones follows Apple's
 // dimensional drawings, the insides were read from repair photographs. See _tools/phone-art.md.
-import {platework} from './phones-2026.js?v=phone27'
+import {platework} from './phones-2026.js?v=phone29'
 
 // What differs between the models. Outlines run around the part, seen from the back.
 const INSIDE={
@@ -261,6 +261,11 @@ export function galaxyS25(layout,tools){
  const strap=(points,z)=>{plate(soft(points,1.6),z-.06,z,dark,{fill:'#262a31',line:ink,under:dark})}
  const arrow=(x,y,s=1)=>{face([[x-2.1*s,y+3*s],[x+2.1*s,y+3*s],[x,y]].map(p=>[...p,top+.08]),bright,bright,bright,0);fleck(x-.8*s,y+3*s,top+.08,1.6*s,5*s,bright)}
  const [k,l,K,L]=it.link
+ const antenna=()=>{
+   ribbon(it.antenna,top-.04,'#245367','#5f8b9b')
+   for(const t of it.tags){patch(...t,top+.02,'#1f6f74',tide,.4,edge,.1);serial(t[0]+.8,t[1]+1.6,top+.05,t[2]-t[0]-1.6,'#c8dedd')}
+   for(const p of [it.antenna.slice(0,ultra?5:2).map(([x,y,W],i)=>ultra?[x,y,W]:[x,i?59:y,W]),it.antenna.slice(ultra?6:-2)])ribbon(p,top,'#a07f3a','#d6bb78')
+ }
  return {
   oled(){
    // Copper foil behind the panel, the fingerprint sensor and the panel's own board.
@@ -290,10 +295,13 @@ export function galaxyS25(layout,tools){
    if(ultra)patch(x,y,X,Y,bed+.11,'#d6d5d1',undefined,.6,'#a9a8a3',.1)
    else for(let i=0;i<9;i++)for(let j=0;j<13;j++)disk(x+1+i*(X-x-2)/8,y+j*3.4,bed+.11,.42,'#b08a3f',undefined,'#b08a3f',.03,6)
    patch(it.eye[0]-.6,it.eye[1]-.4,it.eye[2]+.6,it.eye[3]+.6,bed+.03,'#15161b',undefined,1)
-   if(ultra){
+  },
+  ...ultra&&{
+   silo(){
     slab(67.4,53,75.2,160.8,2.45,deck,2.5,ink,black);slab(68.25,56,74.2,161,deck+.04,deck+.2,2.5,edge,black)
     patch(69.8,142,72.7,155,deck+.28,ink,glass,1.4);patch(68.35,157,74,160.4,deck+.28,steel,alloy,1.1);for(const y of [72,96,130])fleck(68.6,y,deck+.22,5.2,.29,edge)
-   }
+   },
+   over:antenna
   },
   battery(draw){draw();patch(...it.head,deck-.38,'#2f3137',black,1,edge,.1)},
   // The battery's own lead lies over the edge of the main board.
@@ -316,9 +324,7 @@ export function galaxyS25(layout,tools){
    plate(soft(it.carrier,1),z-.44,z+.1,ink,{fill:black,holes:hole});plate(soft(it.voice,1),z+.1,z+.3,steel,{fill:satin});disk(...it.port,z+.34,1.7,'#c9ccd8',alloy,edge,.12)
    // Cables: the narrow one joins the antennas, one wide one the display, one the charging board.
    for(const p of it.plugs)plate(box(...p,.4),z-.44,deck+.2,steel,{fill:satin})
-   ribbon(it.antenna,top-.04,'#245367','#5f8b9b')
-   for(const t of it.tags){patch(...t,top+.02,'#1f6f74',tide,.4,edge,.1);serial(t[0]+.8,t[1]+1.6,top+.05,t[2]-t[0]-1.6,'#c8dedd')}
-   for(const p of [it.antenna.slice(0,ultra?5:2).map(([x,y,W],i)=>ultra?[x,y,W]:[x,i?59:y,W]),it.antenna.slice(ultra?6:-2)])ribbon(p,top,'#a07f3a','#d6bb78')
+   if(!ultra)antenna()
    if(ultra){
     strap(it.right,top-.02);plate(box(48,55,61.2,58.7,.4),top-.1,top+.04,steel,{fill:satin})
     strap(it.wide,top+.02);wire('#c9ced6',.3,...it.slit.map(p=>[...p,top+.05]))

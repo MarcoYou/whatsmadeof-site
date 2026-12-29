@@ -1,10 +1,10 @@
-import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v=phone27'
+import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v=phone29'
 
 import {watchCloses} from './market.js'
 import shell from "./shell.js?v=phone28"
 import index from "../supply/index.js?v=line1"
 import {rocketProjection} from "./drawing.js?v=line1"
-import {mount} from "./mount.js?v=phone28"
+import {mount} from "./mount.js?v=phone29"
 import {movedRoute} from "./moved.js?v=depth2"
 const aliases={phone,smartphone:phone,starlink:'space-starlink',models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 // The manufacturer is an evidence filter on a common EV platform.
@@ -147,7 +147,7 @@ async function openRoute(back=true){
    document.documentElement.dataset.ready='loading'
    document.body.setAttribute('aria-busy','true')
    // Load just the selected handset, including its matching rotatable mesh.
-   const buildPhone=slug===phone?(await import('./phone-geometry.js?v=phone27')).phoneDrawing:null
+   const buildPhone=slug===phone?(await import('./phone-geometry.js?v=phone29')).phoneDrawing:null
    if(signal.aborted)return
    const variant=next.variant||viewsByVisit.get(entry)?.phoneVariant
    const [data,rocket]=await Promise.all([sageCatalogue.load(slug,signal,buildPhone?.(variant||preferredPhone())),slug==='space-starship'?rocketProjection():null])

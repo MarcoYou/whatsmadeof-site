@@ -8,7 +8,7 @@ const {layouts,phoneDrawing}=await import(new URL('phone-geometry.js',desk))
 const {profiles,refs}=await import(new URL('item-evidence.js',desk))
 const {items,documents}=profiles['electronics-phone/root']
 const sizes={
- 'iphone-18-pro':[71.9,150,8.75,3],'galaxy-s26':[71.7,149.6,7.2,3],
+ 'iphone-18-pro':[71.9,150,8.75,3],'galaxy-s26':[71.7,149.6,7.2,3],'galaxy-s26-ultra':[78.1,163.6,7.9,4],
  'iphone-duo':[164.6,117.8,5.2,2],'galaxy-z-flip8':[75.4,166.9,6.1,2],'galaxy-z-fold8':[161.4,123.9,4.5,2],
  'iphone-16':[71.6,147.6,7.8,2],'iphone-16-plus':[77.8,160.9,7.8,2],'iphone-16-pro':[71.5,149.6,8.25,3],
  'galaxy-s25':[70.5,146.9,7.2,3],'galaxy-s25-plus':[75.8,158.4,7.3,3],'galaxy-s25-ultra':[77.6,162.8,8.2,4]

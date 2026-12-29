@@ -332,3 +332,140 @@ export function iphone18Pro(layout,tools){
  })
  return inner
 }
+
+// Galaxy S26 Ultra. Only the glass, the rails and the body of the battery are shared.
+// Read from the maker's repair guide for this very model, laid under a millimetre grid.
+export function galaxyS26Ultra(layout,tools){
+ const {face,surface,ramp,wire,patch,slab,trace,chip,shieldCan,screw,disk,fleck,serial,matrix,port,tube,ink,edge,steel,bright,weld,satin,grip,alloy,gold,black,glass,lens}=tools
+ const {size:[w,h,d,r],finish:[,rim],lenses,flash}=layout,mid=w/2,bed=2.05,deck=d-1.35,top=deck+.1
+ const {plate,soft,box,ribbon}=platework(tools)
+ const teal='#1d6f7c',tide=ramp('ph-teal','#2a8794','#1c6b78','#237a88'),copper='#c07a35',night='#25242f',dark='#24272d',film={fill:black,line:'#3b4049'}
+ const strap=(points,z)=>plate(soft(points,1.4),z-.06,z,dark,{fill:'#262a31',line:ink,under:dark})
+ const arrow=(x,y,s=1)=>{face([[x-2.8*s,y+5*s],[x+2.8*s,y+5*s],[x,y]].map(p=>[...p,top+.12]),bright,bright,bright,0);fleck(x-1.1*s,y+5*s,top+.12,2.2*s,5.6*s,bright)}
+ return {
+  oled(){
+   // Copper film, the ultrasonic fingerprint sensor and the panel's own board.
+   const z=1.16
+   slab(.75,.75,w-.75,h-.75,.73,1.1,r-.75,'#1b242c',black)
+   slab(1.5,1.5,w-1.5,h-1.5,1.1,z,r-1.5,'#e0b5a9',ramp('ph-foil','#f0cdc3','#e2b4a8','#efc9bf','#dcab9e'),undefined,'#c99487')
+   plate(box(9.4,154.4,68.2,161.2,.8),z,z+.05,ink,film)
+   plate(soft([[5.2,143.8],[68.8,143.8],[69.2,145],[69.2,154.6],[9,154.6],[9,153],[4.8,152.6],[4.8,144.4]],.8),z,z+.1,'#17191e',film)
+   plate(soft([[26.2,122],[17,122],[13.8,125],[13.8,137],[17.2,140.6],[30,140.8],[30,145],[37.6,145],[37.6,139],[34.4,135],[19.6,134.6],[19.6,128],[26.2,128]],1.6),z,z+.09,'#17191e',film)
+   // The sensor is a golden module with a row of contacts above and below.
+   plate(box(25.3,118.2,45.2,132.8,.5),z,z+.18,'#6a4a2c',{fill:ramp('ph-sensor','#7a5836','#5b3f26','#6d4e30')})
+   for(const x of [30.6,34.9,38.6,42.4])patch(x,119.8,x+1.7,131.2,z+.21,'#a5723a',gold,.2,'#7d4a1e',.06)
+   for(const y of [118.7,131.6])for(let i=0;i<14;i++)fleck(26.3+i*1.32,y,z+.21,.74,.7,'#d9b777')
+   plate(box(46.8,23.6,66.8,28.4,.6),z,z+.12,copper,{fill:'#d08a3c',line:'#7d4a1e'});plate(box(46,28.2,68,34.1,.4),z,z+.14,'#5a3524',{fill:'#6b4029',line:'#38200f'})
+   serial(51.8,29.2,z+.17,14,'#d8c2a8');fleck(46,32.6,z+.17,22,.9,'#a38c6c')
+   ribbon([[66,25.4,4],[70.6,24.6,4],[71.4,22.4,3.4]],z+.15,copper,'#eebd7c')
+   patch(53,145.4,65.2,148,z+.13,'#b59a66',gold,.3,edge,.08);trace(53.8,146.1,z+.16,12,.9)
+   plate(box(29.8,144.8,38.6,151.8,.8),z+.1,z+.3,steel,{fill:satin});matrix(31.4,146.2,z+.33,.3,ink)
+   patch(41,145.4,45.8,151.8,z+.13,'#36549b','#4668b4',.6)
+   for(const [x,y,X,Y] of [[13,145.6,17.4,151],[18.8,147.4,21.6,150.6],[23.4,148.4,27.4,151.2]])patch(x,y,X,Y,z+.13,'#0f1115',undefined,.3,'#4b515b',.08)
+   trace(53.6,150.2,z+.13,13,.94)
+   patch(37.4,15,45.8,20,z+.04,'#22252b','#2b2a22',.2,'#55503c',.12)
+   disk(mid,layout.eye,z+.04,2.6,'#6b625d',undefined,'#6b625d');disk(mid,layout.eye,z+.07,1.8,ink,lens,steel,.12)
+  },
+  floor(){
+   // Towards the display: a dark graphite plate, bare metal at both ends of it, a blue film beside it.
+   for(const p of [[[40.4,24],[44,22.6],[49.6,21.6],[65.8,21.6],[67.8,24],[67.8,37],[40.4,37]],[[15,115],[59.6,115],[52,133],[48.4,137.4],[22,138.4],[17,136],[15,131.6]]])plate(soft(p,1.4),1.13,1.17,'#8c8468',{under:'#8c8468'})
+   patch(47.4,7.7,63.6,17.4,1.16,'#0f1014',undefined,1.2,'#8d8f98',.16);disk(mid,layout.eye,1.16,2.6,'#0f1014',undefined,'#4b4d58',.1);patch(20.6,117,48.6,134,1.12,'#8a8779',undefined,1.4,'#b3ac90',.2)
+   plate(soft([[34.2,36.6],[68.4,36.6],[71.4,38.4],[71.6,43],[70.4,46],[70.6,50.4],[66,52],[65.2,54],[65.2,65.5],[59.6,76],[59.6,115.4],[15.2,115.4],[15.2,65],[34.2,63.6]],1),1.11,1.16,'#3d3f45',{under:'#3d3f45'})
+   plate(soft([[10.2,9.5],[18,9.5],[20.8,12],[23,16],[31,16],[34,17.8],[34.2,22],[36,23],[40.6,23],[40.6,38.5],[39.3,40.3],[34,40.3],[34,61],[31,63.6],[6.5,63.6],[6.2,45],[5.3,43],[5.3,20],[9.5,16]],.8),1.1,1.15,'#9aa6bb',{under:'#9aa6bb'})
+   plate(box(.3,.3,w-.3,h-.3,r-.3,9),1.18,bed,rim,{fill:satin,holes:[box(52.2,142.8,66.8,151.8,1.4)],under:night,edge:rim,stroke:0})
+   plate(box(1.5,1.5,w-1.5,h-1.5,r-1.5,9),bed+.01,bed+.03,night,{holes:[box(52.2,142.8,66.8,151.8,1.4)],stroke:0})
+   patch(5,61,69,141.6,bed+.06,'#2f2e3b',undefined,1.4,'#494857',.14)
+   // The vapour chamber shows its olive back in the bay of the battery.
+   plate(soft([[18.2,67.4],[30,66.6],[34.2,62],[64.8,62],[64.6,65.4],[57.6,78.8],[57.6,114.4],[50.2,133.6],[48.4,134.6],[21.4,134.6],[19.4,133],[18.8,98.4]],1.6),bed+.06,bed+.14,'#a3987a',{fill:ramp('ph-vapor','#b8ad8d','#968b6c','#a99e7f','#8d8265'),line:'#6d6349'})
+   // Seats of the cameras, and the paste between the processor and the plate.
+   plate(soft([[5.6,23],[24.2,23],[24.2,26.8],[9,26.8],[9,38.9],[24.2,38.9],[24.2,42],[5.6,42]],.8),bed+.04,bed+.1,'#8c9cc4',{line:'#5f6d92'});patch(8.5,44,25.8,59,bed+.07,'#8a8b90',undefined,.5,'#606268',.1)
+   patch(27.4,27.2,41.4,40,bed+.05,'#15161b',undefined,1);patch(32,20,44,27,bed+.05,'#7d7a72',undefined,.8);patch(43.2,27,47.2,35.8,bed+.07,'#8c9cc4',undefined,.6,'#5f6d92',.1)
+   patch(52,37,65.6,56,bed+.07,'#c6c7cb',undefined,.8,'#96979c',.1)
+   patch(...layout.front.map((v,i)=>v+(i<2?-.6:.6)),bed+.05,'#15161b',undefined,1)
+  },
+  // The linear motor beside the charging board, and the closed tube of the pen.
+  motor(){
+   slab(33,142.7,47.5,150.2,bed+.1,deck-.5,.6,'#c9ccd0',satin);patch(33.6,143.3,46.9,149.4,deck-.46,'#22242a',black,.4)
+  },
+  silo(){
+   slab(68.9,52,75.4,161.4,2.45,deck,2.6,'#3b3e49',ramp('ph-silo','#4a4e5b','#383b46','#5a5f6d','#30333d'));slab(69.6,54.6,74.7,161.6,deck+.02,deck+.16,2.4,edge,ramp('ph-silo','#4a4e5b','#383b46','#5a5f6d','#30333d'))
+   patch(70.6,143,73.6,155,deck+.24,ink,glass,1.4);patch(69.7,157.6,74.6,161,deck+.24,steel,alloy,1.1);for(const y of [74,98,122])fleck(69.8,y,deck+.18,4.7,.29,edge)
+  },
+  battery(draw){draw();patch(5.4,60.8,68.4,67.4,deck-.4,'#2f3137',black,1,edge,.1)},
+  // Two leads, one from each upper corner of the battery to its own socket.
+  lead(){
+   ribbon([[11.6,63.4,3.7],[36.6,63.4,3.7],[38.4,61.8,4],[38.4,57,4.2]],deck-.1,copper,'#eebd7c');ribbon([[68,63.4,3.7],[63.2,63.4,3.7],[61.6,61.8,3.7],[61.6,56,3.8]],deck-.1,copper,'#eebd7c')
+   for(const [x,y,X,Y] of [[35.6,53,41,57.2],[59,51.8,64.2,56.2]])patch(x,y,X,Y,deck+.02,'#8d8f92',alloy,.4,edge,.12)
+  },
+  // The right cable dives through the window to the board of the panel.
+  fold(){face([[53.2,140,top],[65.2,140,top],[65.2,145.2,1.6],[53.2,145.2,1.6]],dark,dark,ink,.1);patch(53,145.4,65.2,148,1.62,steel,alloy,.3,edge,.1)},
+  board(){
+   const z=deck-.33
+   plate(soft([[42,31],[56,31],[66,36],[66,56],[44,57],[38,50],[38,40]],1.4),bed+.16,bed+.28,'#a9abb0',{under:'#a9abb0'})
+   plate(soft([[19.6,3.6],[26.8,3.6],[27.2,7],[28.7,9.4],[30.4,7.4],[30.4,3.7],[33.6,3.7],[33.8,8.6],[35.2,9.8],[35.2,13.6],[36.8,15],[37.3,16.5],[44.8,16.5],[46,18.3],[46.2,20],[66.5,20.2],[68,20.8],[68,31],[67.3,31.6],[67.3,33.2],[69.4,33.7],[70,34.6],[70,37],[68.9,39],[68.8,43.8],[70.4,45],[70.7,48.4],[71.2,49],[70.5,51.4],[68,52],[67.5,57.8],[66,60.2],[35.2,60.2],[34,58.6],[34,55.4],[30.3,55.2],[30.3,46.2],[36.3,45],[36.4,40.4],[39.6,40.2],[39.6,27],[38.5,26.4],[27,26],[25.7,25],[25.6,23],[21.8,22.4],[21.3,20],[21.3,10],[22.4,9.5],[20,7.4],[19.6,6.5]],.7),bed+.28,z-.46,teal,{fill:tide})
+   // Small parts, sockets and the code label.
+   patch(22.7,4.2,26.1,6.4,z-.42,'#d9c08a',gold,.3);chip(23,10.2,25,12.2,z-.42);trace(23.4,13.6,z-.42,6,.8);matrix(26.7,22,z-.42,.22,'#b8803f');patch(31.6,19.4,36,20.9,z-.4,'#a9a59c',undefined,.3)
+   for(const x of [46.6,49.6,52.2])patch(x,20.8,x+1.3,22.9,z-.4,'#d6d8da',alloy,.2,edge,.08);patch(55.2,20.6,57.6,23,z-.38,'#8b8078',undefined,.2)
+   for(const [x,y,X,Y] of [[60,21.1,64.9,23.3],[40.3,23.8,43,29],[34,47.7,36.2,52],[37,54,41.6,56],[59,52.4,64.6,55.2],[44,50.2,56.2,52.4]]){patch(x,y,X,Y,z-.36,'#b59a66',gold,.4,edge,.1);patch(x+.6,y+.6,X-.6,Y-.6,z-.33,'#5d5648',undefined,.2)}
+   chip(64.4,40.8,66.8,43.9,z-.38);chip(63.9,47.5,66.6,50.2,z-.38);patch(38.1,41,40.4,43.6,z-.36,'#c8c9cb',alloy,.3,edge,.1)
+   for(const [x,y,n] of [[40.6,31.6,1],[37.8,46.4,3],[37.8,50.8,5],[58,30.4,8],[49.6,54.8,9],[65.6,45.4,4],[36.8,58.4,6]])trace(x,y,z-.42,n,.8)
+   // Laser range finder and flash sit on the upper arm of the board.
+   plate(box(30.8,10.6,34.7,19,.5),z-.44,deck+.1,'#8e8266',{fill:weld});for(const y of [12.6,16.6])disk(32.7,y,deck+.13,.7,ink,lens,edge,.1)
+   plate(soft([[30.3,21.7],[34.8,21.7],[36.3,23.2],[36.3,26.4],[31.6,26.4],[30.3,25.2]],.4),z-.44,deck,'#efe9d6',{fill:'#f8f3e2'});disk(...flash,deck+.03,1.5,'#f3dfa8')
+   plate(soft([[45,24.1],[54.2,24.1],[55.2,25],[55.2,29.7],[57.5,32.6],[64.4,33],[65.1,33.8],[65.1,37.9],[63.3,39.9],[63.3,47.7],[62.5,48.6],[42.3,48.6],[40.9,47.2],[40.9,38.2],[41.9,37],[41.9,32.8],[44.3,30.3],[44.3,25]],.5),z-.46,z+.06,'#ddcfb0',{fill:weld})
+   patch(53,33.5,64.2,37.6,z+.09,'#b9b8b3',undefined,.2,edge,.06);wire('#f4efdd',.22,[44.6,33.4,z+.12],[44.6,39.2,z+.12]);for(const [x,y] of [[51.7,25.6],[53.5,32.4],[51.7,33.3]])disk(x,y,z+.1,.32,edge,undefined,edge,.04,8)
+   // The digitiser cable comes round the rim, the key cable below it.
+   patch(55.7,24.6,66.4,28.5,z-.1,'#d08a3c',gold,.4,'#7d4a1e',.12);patch(66.2,23.6,70.6,30.2,z-.16,copper,'#d9955a',1,'#7d4a1e',.12);patch(63.6,40.2,70,44,z-.2,'#d08a3c',gold,.4,'#7d4a1e',.1)
+   patch(37.7,18.8,44.9,22.4,z-.2,'#a5a19a',alloy,.6,edge,.12)
+   // Black carrier with the ear speaker and the upper antennas.
+   plate(soft([[36,2.6],[72.6,2.6],[75,5.6],[75,31],[71,31],[71,23.4],[67.6,19.8],[46.4,19.8],[45.6,16.4],[37.2,16.2],[36.2,14.6],[35.6,9]],.9),z-.44,z+.08,ink,{fill:black})
+   plate(soft([[45.4,8.6],[56,8.6],[57.4,7.2],[62.4,7.2],[63,8.4],[69.2,8.4],[69.2,18.8],[46.6,18.8],[46.6,16],[45.4,15]],.6),z+.08,z+.3,steel,{fill:satin})
+   disk(51,12.2,z+.34,.7,ink,undefined,edge,.08);patch(58.3,10.4,60.5,14.2,z+.34,'#d3d5d8',alloy,1,edge,.1);patch(62.4,9.6,66.6,14.6,z+.34,'#7f9cc0','#93b0d2',.7,edge,.1);matrix(50,14,z+.34,.38,'#8b8e92')
+   for(const [x,y] of [[15.8,5.7],[28.8,6.2],[45.9,5.3],[69.6,6.2],[44.2,15]])if(x>35)screw(x,y,z+.12,.95)
+   // Cables. The white tape holds the wide one on its socket.
+   for(const p of [[46.3,56.3,58.7,58.6]])plate(box(...p,.4),z-.44,top-.12,steel,{fill:satin})
+   strap([[46.4,55.4],[58.4,55.4],[58.4,60],[65.2,66],[65.2,140.4],[53,140.4],[53,66],[46.4,60.6]],top-.04);arrow(58.8,77.4,.78);serial(56.6,96,top+.02,6,'#c9ced6')
+   strap([[43,52],[58,52],[58,65],[52.4,66],[48.6,69.4],[42.2,78.6],[41,82],[41,110.6],[42.8,115.8],[42.8,152.4],[36,152.4],[34.6,144],[33.6,137],[29.2,129.4],[28.6,82],[27.9,82],[27.9,137],[25.8,142.4],[25.8,147.6],[16.2,147.6],[16.2,102.5],[17.4,89],[17.6,79.4],[25,69],[30.4,64.4],[42,64.4]],top+.03)
+   plate(soft([[43.6,41],[56,41],[56,52.4],[58.6,53.4],[58.6,64.6],[42,64.6],[42.4,53.4],[43.6,52.4]],.6),top+.04,top+.09,'#eceef0',{fill:'#f3f4f5',line:'#a9adb3'})
+   wire(copper,.44,[52.6,53.4,top+.16],[52.6,57.8,top+.16],[45.7,65.4,top+.16],[36,71.7,top+.16],[31.2,76.4,top+.16],[29.8,80,top+.16],[29.8,129,top+.16],[34.4,137,top+.16],[35.2,144.4,top+.16],[39.6,151.6,top+.16])
+   arrow(36.4,72.6,1.1);for(let i=0;i<7;i++)fleck(36,88.6+i*5.95,top+.12,4,4.2,bright);serial(20,98,top+.12,6,'#c9ced6')
+   patch(16.3,145,25.9,148.8,top+.08,'#3f7d5c',undefined,.3,edge,.1);patch(36,150.4,42.9,154,top+.08,'#2a2d33',alloy,.4,edge,.1)
+  },
+  over(){
+   // The narrow cable lies above all others, along the left side.
+   ribbon([[34,49.9,4.6],[29,49.9,4.8],[25.8,52,5],[23.6,56.4,5],[12.6,68.6,5.2],[12.2,72,5],[12.2,146.6,5],[13.8,150.4,5],[19.6,152.1,4.8]],top+.2,copper,'#eebd7c')
+   for(const [x,y,X,Y] of [[32.4,47.3,37,52.3],[18.8,149.6,24,154.7]])patch(x,y,X,Y,top+.26,'#d8904a',gold,.8,'#7d4a1e',.12)
+  },
+  usb(){
+   const z=deck-.18,y0=z-.3
+   plate(soft([[10,142.4],[31.2,142.4],[32.3,144.5],[32.3,150.6],[47,150.8],[48.3,152.5],[48.3,157],[46.8,158.4],[33.4,158.5],[32.8,159.4],[17.2,159.4],[17,157.9],[7.5,157.9],[7.3,154.3],[4.4,153.8],[4.4,147.4],[8.5,147.3],[8.6,143.2]],.8),bed+.38,y0,teal,{fill:tide})
+   for(const [x,y,X,Y] of [[15.6,145.4,25.1,147.8],[18.5,150.2,23.4,152.6],[35.8,151.2,42.9,153.3]]){patch(x,y,X,Y,y0+.06,'#c9a35a',gold,.3,edge,.08);patch(x+.7,y+.6,X-.7,Y-.6,y0+.09,'#5d5648',undefined,.2)}
+   chip(10.7,147.2,14,150.2,y0+.06);chip(20.6,154.8,22.4,157,y0+.06);chip(25.2,155.2,26.6,157,y0+.06);patch(30.1,154.8,32.9,158.2,y0+.08,'#8d877f',undefined,.2,edge,.08)
+   patch(27.4,145.2,28.8,147.2,y0+.08,'#d6d8da',alloy,.2,edge,.08);for(const x of [25.1,27])patch(x,149.4,x+1.4,151.6,y0+.08,'#d9c08a',gold,.2)
+   for(const x of [18.2,22,25.8])patch(x,158.2,x+3.2,159.2,y0+.1,'#d9c08a',gold,.4);patch(10.1,157,13.4,157.8,y0+.1,'#d9c08a',gold,.3)
+   for(const [x,y] of [[32.6,152.5],[45.9,152.5]])screw(x,y,y0+.1,1.4);for(const [x,y] of [[30.8,149.6],[11,154]])disk(x,y,y0+.1,1,ink,undefined,'#b08a4a',.4,16)
+   slab(mid-4.4,h-8.4,mid+4.6,h-2.1,bed+.3,z,.74,steel,satin)
+   port(mid,h-2.04,(d+.7)/2,9.04,3.01,1.46,ink,steel);port(mid,h-2.01,(d+.7)/2,6.6,.78,.3,steel)
+   // The loudspeaker at the lower right. Its black carrier, which hides the board, is left out.
+   plate(soft([[50.4,150],[67.4,150],[67.4,158.2],[49,158.2],[49,154.8],[50.4,154.4]],.7),bed+.38,z+.12,steel,{fill:satin});for(const x of [52.8,55,59.4,61.6])patch(x,150.8,x+.7,154.6,z+.15,'#f1f3f4',undefined,.3,edge,.06)
+  },
+  eye(){disk(mid,layout.eye,1.39,1.9,'#0a0c12',lens);slab(...layout.front,1.42,deck-.5,.9,ink,black)},
+  camera(){
+   // Three pale frames hook into each other: the wide pair, the three times and the long five times module.
+   const z=deck-.06
+   plate(soft([[14,4],[18.4,4],[19.2,7.2],[22.2,8.2],[22.4,9.8],[21.2,10],[21,21.4],[25.4,22.8],[25.6,26.5],[39.2,26.7],[39.2,39.6],[35.9,39.8],[35.9,43.6],[34.3,45],[29.8,45.2],[29.8,60.4],[25.4,60.8],[7,60.8],[6,59.6],[6,53],[4.7,50],[4.7,47.6],[3.4,45.6],[3.4,43],[4.1,41.6],[3.9,19.4],[5.4,15.4],[5.5,10.6],[6.9,10.2],[7,8],[13,7.6]],.6),bed+.39,z-.5,'#c9beb2',{fill:ramp('ph-bracket','#ddd3c8','#bdb1a4','#d6cbbf')})
+   wire('#8f8478',.13,[5.2,42.6,z-.47],[25.4,42.6,z-.47],[25.4,27,z-.47]);wire('#8f8478',.13,[26.2,42.6,z-.47],[35.8,42.6,z-.47])
+   for(const [x,y,X,Y] of layout.blocks){plate(box(x,y,X,Y,.8),z-.5,z,steel,{fill:satin});patch(x+1.7,y+1.7,Math.min(X,x+19)-1.7,Y-1.7,z+.05,ink,black,3)}
+   patch(20.2,48.4,24,54.2,z+.07,ink,black,.3);plate(box(25.3,43.4,29.4,59.2,.4),z-.5,z-.04,'#33353c',{fill:black});wire('#8d9096',.16,[27.6,43.8,z],[27.6,58.6,z])
+   for(const [x,y] of [[16.2,5.9],[5.3,45.5],[33.4,42.4]])screw(x,y,z-.42,.95);disk(6.3,20.3,z-.44,1.2,ink,undefined,edge,.2)
+   for(const [i,[x,y]] of lenses.entries())tube(x,y,z+.05,d+.03,[5,6.6,6,3.8][i],ink,black,black)
+  },
+  sheet(){
+   // Charging coil, near field antenna and shielding in one black sheet. It leaves the cable at the left free.
+   const z=d-1.09
+   for(const p of [[[43.7,24.4],[50.2,24.4],[50.2,26.8],[46.2,26.8],[46.2,40.2],[43.7,40.2]],[[64,23],[69.6,23],[69.6,30.6],[70.4,33.6],[66,34.4],[64,30]]])plate(soft(p,.5),z-.1,z-.05,steel,{fill:satin})
+   plate(soft([[50.2,10.3],[62,10.3],[62.6,14.6],[64.2,16.1],[64.5,29.5],[65.2,33.4],[66.6,34.6],[68.3,35.5],[68.6,51],[69.4,53.2],[73.4,53.6],[73.4,77.8],[66.4,78],[66.4,100.4],[73.5,101],[73.4,125.4],[66.4,126],[66.2,142],[63,143.2],[62.8,148.8],[34.7,148.8],[31.7,146.6],[16,146],[15.3,141.5],[15.3,72.6],[27,61.2],[33.4,60.9],[34.3,59.6],[34.3,56.2],[33,54.9],[33,46.7],[36.9,45.4],[37.6,41.1],[39.6,40.3],[39.6,27.9],[43.6,27.9],[43.6,40.4],[46,40.4],[46,27.1],[49.8,26.5]],.7),z,z+.05,'#26282d',{fill:black,line:'#565b64',holes:[box(66.4,57.5,68.3,66.1,.9)]})
+   patch(56.7,69.3,61.7,72.6,z+.08,'#c9a55c',gold,1.5,'#8a6a2c',.1)
+  }
+ }
+}

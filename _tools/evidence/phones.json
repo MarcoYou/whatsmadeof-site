@@ -18,6 +18,22 @@
   {
     "firm": "005930",
     "series": "갤럭시",
+    "short": "S26 울트라",
+    "name": "갤럭시 S26 울트라",
+    "spec": "스카이 블루 · 스냅드래곤 8 엘리트 5세대 · 후면 200 MP + 50 MP + 50 MP + 10 MP",
+    "url": "https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-3%ec%84%b8%eb%8c%80-ai%ed%8f%b0-%ea%b0%a4%eb%9f%ad%ec%8b%9c-s26-%ec%8b%9c%eb%a6%ac%ec%a6%88-%ea%b3%b5%ea%b0%9c",
+    "source": "삼성전자 뉴스룸 · 갤럭시 S26 시리즈 공개",
+    "reason": "삼성전자가 발표한 갤럭시 S26 울트라의 국내 출시 사양입니다.",
+    "variant": "galaxy-s26-ultra",
+    "layout": {
+      "url": "https://www.samsung.com/uk/support/model/SM-S948BZKDEUB/",
+      "source": "갤럭시 S26 울트라 수리 가이드",
+      "reason": "SM-S948X 수리 가이드 1.0의 분해도와 사진을 본체 크기에 맞춰 놓고 부품의 자리를 읽었습니다. 카메라가 튀어나온 높이, 세부 치수와 배선은 근사치입니다."
+    }
+  },
+  {
+    "firm": "005930",
+    "series": "갤럭시",
     "short": "S25",
     "name": "갤럭시 S25",
     "spec": "스냅드래곤 8 엘리트 · 256 GB · 512 GB",
