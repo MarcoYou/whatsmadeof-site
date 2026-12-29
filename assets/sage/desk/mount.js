@@ -3,8 +3,8 @@ import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonName
 
 import {phoneRows,phoneFirms,phoneNames,phoneMarkets} from './phone-supply.js?v=ch1'
 import {foldables} from './foldables.js'
-import {modelIndex} from './item-catalog.js?v=phone27'
-import {itemFilter,itemPicker} from './item-picker.js?v=phone27'
+import {modelIndex} from './item-catalog.js?v=phone28'
+import {itemFilter,itemPicker} from './item-picker.js?v=phone28'
 import {storyCard} from './item-story.js?v=line1'
 import {partNav} from './part-nav.js'
 import {segment,selectSegment} from './segments.js?v=seg1'

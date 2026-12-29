@@ -1,5 +1,5 @@
 import {profiles,refs} from './item-evidence.js?v=phone27'
-import {itemCatalog} from './item-catalog.js?v=phone27'
+import {itemCatalog,leadingFirm} from './item-catalog.js?v=phone28'
 import {term} from './company-names.js'
 
 // Remember choices by drawing AND node. A model in a generic SSD drawing
@@ -229,7 +229,8 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
   // A model-specific empty list must not fall back to family examples.
   observations=records
   const path=slug+'/'+key
-  const address=records?path+'/'+preferred:path
+  // Phones that start with another example also remember their own choice.
+  const address=records?path+'/'+preferred:[path,leadingFirm(path,preferred)].filter(Boolean).join('/')
   profile=profiles[path]
   if(records){
    models=records.map((e,i)=>({
@@ -238,7 +239,7 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
    }))
    makers=[...new Set(records.map(e=>e.id))]
   }else{
-   ;({models,makers}=itemCatalog({slug,key,page,companyName}))
+   ;({models,makers}=itemCatalog({slug,key,page,companyName,variant:preferred}))
   }
   if(!choices.has(address)){
    const first=models[0]
@@ -257,6 +258,9 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
   q('#maker-title').textContent=records?'관련 기업':models[0]?.vessel?'건조사':slug==='semiconductor-nvme-ssd'&&key==='root'?'SSD 제조사':
    profile?.items.length?profile.items.every(x=>x.basis==='example')?'제조사 예시':
    slug==='ai-dgx-spark'&&['L5-2','L5-3'].includes(key)?'위탁 생산':'제조사':models.length?'제조사':'제조사 예시'
+  const exampleOnly=slug==='electronics-phone'&&q('#maker-title').textContent==='제조사 예시'
+  q('#maker-note').hidden=!exampleOnly
+  q('#maker-note').textContent=exampleOnly?'이런 부품을 만드는 회사의 예시입니다. 이 기종의 납품사를 뜻하지 않습니다.':''
   draw()
  }
  function sources(){

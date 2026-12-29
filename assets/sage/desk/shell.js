@@ -31,7 +31,8 @@ export default `<main class="desk"><div class="kit-shell surround" aria-hidden="
 <button class="place" data-action="materials"><span class="kit-caption"><i class="kit-icon" data-icon="layers" aria-hidden="true"></i>소재 <i class="kit-icon" data-icon="chevron-right" aria-hidden="true"></i></span><span id="mats" class="kit-label"></span></button>
 </div>
 <div class="sources" hidden><h3 class="kit-label" id="maker-title"></h3>
-<div id="makers" class="item-chips" role="group" aria-labelledby="maker-title"></div></div></section>
+<div id="makers" class="item-chips" role="group" aria-labelledby="maker-title"></div>
+<p class="kit-caption" id="maker-note" hidden></p></div></section>
 <section class="stage" aria-label="제품 구조도"><div class="line stagehead"><h2 class="kit-label" id="path"></h2>
 <button type="button" class="tool drag-mode" data-action="drag" aria-pressed="false" hidden><i class="kit-icon" data-icon="lock" aria-hidden="true"></i></button>
 <button type="button" class="tool" id="sgSplit" hidden></button>

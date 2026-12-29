@@ -214,7 +214,12 @@ export function modelIndex(products){
  return index
 }
 
-export function itemCatalog({slug,key='root',page,companyName=id=>id}){
+// Every phone shares one list of example companies per part. This only says which
+// example a line of phones shows first. It does not say who supplies the phone.
+const firstExample=[{path:'electronics-phone/L2-0',phones:/^galaxy-/,firm:'co-dd210c5581'}]
+export const leadingFirm=(path,variant)=>firstExample.find(e=>e.path===path&&e.phones.test(variant||''))?.firm||''
+
+export function itemCatalog({slug,key='root',page,companyName=id=>id,variant}){
  const node=page?.nodes?.[key]
  if(!node || !Array.isArray(node.edges))return {models:[],makers:[]}
  const root=key==='root', path=root?slug:slug+'/'+key
@@ -236,5 +241,6 @@ export function itemCatalog({slug,key='root',page,companyName=id=>id}){
   }
  }
  const ids=models.length?models.map(m=>m.firm):edges.map(e=>e.id)
- return {models,makers:[...new Set(ids.filter(Boolean))]}
+ const lead=leadingFirm(path,variant)
+ return {models,makers:[...new Set([ids.includes(lead)?lead:'',...ids].filter(Boolean))]}
 }
