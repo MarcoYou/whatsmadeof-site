@@ -5,7 +5,7 @@
 // Heights inside the drive units and places noted in vehicle-art.md are estimates.
 import {kit,table,span,lerp,mix,tint} from './car-kit.mjs'
 
-const AXLE=1500,TRACK=[819,824],WHEEL=369,HUB=366
+const AXLE=1500,TRACK=[814,818.5],WHEEL=369,HUB=366
 const paint='#d6d1c9',shade='#bdb8b0',clad='#7b7f84',dark='#2a2d32',rubber='#24262a',glass='#39424d'
 const steel='#b9bfc4',cast='#aeb4b9',silver='#d9dde0',black='#33363c',orange='#ef7f22',copper='#c67a3e',seat='#c9c5c0'
 
@@ -60,13 +60,13 @@ export function ioniq5(){
   bolts([-9,425,-442].flatMap(y=>[[218,y],[-218,y]]),317,15);bolts([[372,825],[-372,825]],311,15)
   both(()=>{for(const y of span(-860,800,14))dot('#cfd4d8',[600,y,310],8)});for(const x of span(-250,250,4)){dot('#cfd4d8',[x,1040,310],8);dot('#cfd4d8',[x,-1054,310],8)}
  })
- // Contactors, fuse and the battery controller at the front end of the pack.
- part('L0-2',PLACE.cells,()=>{
+ // Contactors, fuse and the battery controller at the rear end of the pack.
+ part('L0-2',PLACE.cells,()=>within(([x,y,z])=>[x,-y,z],()=>{
   soft('#5c626b',-250,868,186,60,1010,272,12,{top:'#6d747e'})
   for(const x of [-190,-110,-30])turned('#d8dcdf',[x,940,272],[x,940,292],[[0,30],[20,30]],14)
   slab(orange,80,880,240,1000,186,262,10,{top:'#f79a4a'})
   slab('#e8ebed',110,912,210,968,262,270,6)
- })
+ }))
  const iccu=()=>{
   soft('#a7adb2',-222,-800,338,222,-512,452,14,{top:'#ced3d6'})
   slab('#dfe3e5',-196,-776,196,-536,452,458,14);slab('#b7bdc2',-196,-660,20,-655,458,460);slab('#b7bdc2',16,-660,21,-536,458,460)
@@ -425,7 +425,7 @@ function outside(car){
    // Dark liners close the wheel housings.
    for(const k of [1,-1]){const ring=x=>[[x,k*AXLE+k*500,300],[x,k*AXLE+k*420,250],...span(0,Math.PI,12).map(q=>[x,k*(AXLE+420*Math.cos(q)),HUB+432*Math.sin(q)]),[x,k*AXLE-k*420,250],[x,k*AXLE-k*500,300]];skin('#2e3136',[ring(864),ring(590)]);face('#26292d',...ring(590))}
    // Wheel arch lips.
-   for(const k of [1,-1])skin((i,j)=>i===1?clad:tint(clad,i?.7:.9),[span(-.09,3.23,18).map(q=>arch(k,OUT,q,850)),span(-.09,3.23,18).map(q=>arch(k,OUT,q,922)),span(-.09,3.23,18).map(q=>arch(k,IN,q,926)),span(-.09,3.23,18).map(q=>arch(k,IN-14,q,860))])
+   for(const k of [1,-1])skin((i,j)=>i===1?clad:tint(clad,i?.7:.9),[span(-.09,3.23,18).map(q=>arch(k,OUT,q,850)),span(-.09,3.23,18).map(q=>arch(k,OUT,q,941)),span(-.09,3.23,18).map(q=>arch(k,IN,q,945)),span(-.09,3.23,18).map(q=>arch(k,IN-14,q,860))])
    skin((i)=>[clad,'#3b3e43','#303338','#2a2d31'][i],[span(1078,-1078,6).map(y=>[902,y,sill(y)]),span(1078,-1078,6).map(y=>[906,y,sill(y)-26]),span(1078,-1078,6).map(y=>[900,y,214]),span(1078,-1078,6).map(y=>[830,y,190])])
    for(const y of [1078,-1078])face('#303338',[902,y,sill(y)],[906,y,sill(y)-26],[900,y,214],[830,y,190],[700,y,190],[700,y,sill(y)])
   })

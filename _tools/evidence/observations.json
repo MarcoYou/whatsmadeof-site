@@ -2112,7 +2112,7 @@
    "spec": "2027년형 · 롱레인지 사륜구동",
    "url": "https://www.hyundai.com/contents/repn-car/catalog/spec/ioniq5-27my-spec.pdf",
    "source": "현대자동차 · 2027 아이오닉 5 제원",
-   "reason": "롱레인지 사륜구동의 최고출력은 239kW, 최대토크는 605Nm입니다.",
+   "reason": "길이 4,655mm, 너비 1,890mm, 높이 1,605mm, 축간거리 3,000mm입니다. 롱레인지 사륜구동의 최고출력은 239kW, 최대토크는 605Nm입니다.",
    "basis": "official"
   }
  ],
@@ -2893,13 +2893,6 @@
    "scope": "spec"
   },
   {
-   "path": "automotive-hyundai-ioniq5/root",
-   "source": "현대자동차 · 2027 아이오닉 5 제원",
-   "url": "https://www.hyundai.com/contents/repn-car/catalog/spec/ioniq5-27my-spec.pdf",
-   "reason": "길이 4,655mm, 너비 1,890mm, 높이 1,605mm, 축간거리 3,000mm입니다.",
-   "scope": "spec"
-  },
-  {
    "path": "automotive-hyundai-ioniq5/L0",
    "source": "현대자동차 · 전기차 배터리 정보",
    "url": "https://www.hyundai.com/kr/ko/service-membership/ev/ev-battery-cell-information.html",
@@ -2945,14 +2938,14 @@
    "path": "automotive-hyundai-ioniq5/L1-1",
    "source": "마크라인즈 · 먼로 분해 보고서 요약",
    "url": "https://www.marklines.com/en/report/Munro014_202309",
-   "reason": "뒤 인버터에서 탄화규소 MOSFET 모듈을 확인했습니다. 2023년에 나온 보고서입니다.",
+   "reason": "72.6kWh 모델의 뒤 인버터에서 탄화규소 MOSFET 모듈을 확인한 2023년 보고서입니다.",
    "scope": "teardown"
   },
   {
    "path": "automotive-hyundai-ioniq5/L1-2",
    "source": "마크라인즈 · 먼로 분해 보고서 요약",
    "url": "https://www.marklines.com/en/report/Munro014_202309",
-   "reason": "앞 인버터에서 IGBT 모듈을 확인했습니다. 2023년에 나온 보고서입니다.",
+   "reason": "72.6kWh 모델의 앞 인버터에서 IGBT 모듈을 확인한 2023년 보고서입니다.",
    "scope": "teardown"
   },
   {
@@ -3003,6 +2996,27 @@
    "url": "https://www.hyundai.com/kr/ko/e/vehicles/the-new-ioniq5/intro",
    "reason": "350kW 급속 충전기로 10%에서 80%까지 18분 이내라고 안내합니다.",
    "scope": "spec"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L1-2",
+   "source": "현대자동차그룹 · E-GMP에 담긴 기술",
+   "url": "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000088798",
+   "reason": "뒤 모터에는 탄화규소, 앞 모터에는 자체 개발한 실리콘 파워 모듈을 쓴다고 설명합니다. 2020년에 나온 글입니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L0-2",
+   "source": "현대자동차 홍콩 · 비상 대응 안내서 (2022)",
+   "url": "https://www.hyundai.com.hk/web/uploads/emergency-response/IONIQ_5_Electric_Emergency_Response_Guide.pdf",
+   "reason": "고전압 회로를 잇고 끊는 장치가 배터리 팩의 뒤쪽에 있다고 설명합니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L0-0",
+   "source": "현대자동차 · 아이오닉 5 N 비상 대응 안내서 (2024)",
+   "url": "https://hyundai.com/content/dam/hyundai/au/en/documents/Hyundai_Emergency_Response_Guide_IONIQ_5_N.pdf",
+   "reason": "같은 84.0kWh, 697V 배터리의 셀 384개와 모듈 32개를 적었습니다.",
+   "scope": "structure"
   }
  ]
 }

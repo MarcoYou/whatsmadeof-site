@@ -165,7 +165,7 @@ function showSupply(route,keepFocus,saved){
  const slice=source.slice((supply.p-1)*size,supply.p*size)
  const body=!groups.length?`<section class="kit-card no-evidence"><h2 class="kit-heading">${esc(name(supply.part))}</h2><p class="kit-body">이 항목에 연결된 기업 자료가 없습니다.</p>${linkTo('supply/root/'+supply.view,'제품 전체 공급망 보기','flow')}${openPart(supply.part)}</section>`:isMap?mapPanel(groups):isTable?evidenceTable(slice):`<div class="supplier-grid">${slice.map(companyCard).join('')}</div>`
  updateHeader()
- panel.insertAdjacentHTML('beforeend',supplyTools(all,groups.length,data.length,total)+`<p class="scope-note kit-caption">${ic('info')}<span>${esc(publicTitle())} · ${reviewed()?'판매 지역과 분해한 기기에 따라 부품이 다를 수 있습니다.':'소재·공정 예시와 공시 제품군만으로는 실제 납품 여부를 확인할 수 없습니다.'}</span></p><div class="supply-body" data-view="${supply.view}">${body}</div>`)
+ panel.insertAdjacentHTML('beforeend',supplyTools(all,groups.length,data.length,total)+(reviewed()?`<p class="scope-note kit-caption">${ic('info')}<span>${esc(publicTitle())} · 판매 지역과 분해한 기기에 따라 부품이 다를 수 있습니다.</span></p>`:'')+`<div class="supply-body" data-view="${supply.view}">${body}</div>`)
  // Safari doesn't always focus a tapped link before the page changes.
  lastControl=null
  q('.supply-body').addEventListener('click',e=>{

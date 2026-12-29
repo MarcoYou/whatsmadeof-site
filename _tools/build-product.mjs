@@ -17,7 +17,7 @@ const catalog=name=>JSON.parse(read('assets/sage/'+name+'.js').slice('export def
 const index=catalog('supply/index'),industry=catalog('industry-data')
 const {art,rows}=product.geometry()
 const nodes={},titles={},companies={},lines=[],out=new Map()
-const materialNames={krypton:'크립톤'}
+const materialNames={krypton:'크립톤','seat-foam':'시트 폼'}
 for(const [key,[name,spec,part,materials=[],links=[],edges=[]]] of Object.entries(product.nodes)){
  assert.match(key,/^(root|L\d+(-\d+)?)$/)
  const parent=key.split('-')[0],parts=part?[part]:[]
