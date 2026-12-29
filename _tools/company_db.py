@@ -4,6 +4,7 @@ from datetime import date
 import json
 from pathlib import Path
 import re
+import runpy
 import sqlite3
 from urllib.parse import urlsplit
 
@@ -86,6 +87,10 @@ def build(db, desk):
             db.execute('INSERT INTO listings VALUES (?,?,?,?,?,?,?,?,?,?)', (
                 key, s['mic'], s['symbol'], *exchange, s['type'], s['issuer'], since,
                 public_url(s['source']), as_of))
+    # Publish handset-specific evidence alongside the existing directory.
+    # Keep the generic supply graph independent of model selection.
+    install = runpy.run_path(str(Path(__file__).parent / 'evidence/phone-supply.py'))['install_phone_supply']
+    install(db)
     db.commit()
 
 

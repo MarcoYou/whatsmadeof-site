@@ -27,10 +27,10 @@ export function itemFilter(text,makers,findCompanies,companyName){
 
 export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc,signal,onVariant}){
  const q=s=>desk.querySelector(s)
- const label=k=>k==='models'&&models[0]?.vessel?'선박':k==='makers'&&models[0]?.vessel?'건조사':k==='models'?'모델':'제조사'
+ const label=k=>observations?(k==='models'?'부품':'관련 기업'):k==='models'&&models[0]?.vessel?'선박':k==='makers'&&models[0]?.vessel?'건조사':k==='models'?'모델':'제조사'
  const rows={models:q('#models'),makers:q('#makers')}
  const pop=q('#popup'),query=q('#query'),opts=q('#options'),hide=q('#hide')
- let models=[],makers=[],profile,state,kind,trigger,move,widths
+ let models=[],makers=[],profile,observations,state,kind,trigger,move,widths
  const model=id=>models.find(m=>m.id===id)
  const current=k=>k==='models'?state.model:state.firm
  const target=id=>model(state.last.get(id))||models.find(m=>m.firm===id)
@@ -223,11 +223,22 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
  window.visualViewport?.addEventListener('resize',layout,{signal})
  window.addEventListener('scroll',layout,{passive:true,capture:true,signal})
  window.addEventListener('resize',resize,{signal})
- function show(key,preferred){
+ function show(key,preferred,records){
   close(false)
-  const address=slug+'/'+key
-  profile=profiles[address]
-  ;({models,makers}=itemCatalog({slug,key,page,companyName}))
+  // A model-specific empty list must not fall back to family examples.
+  observations=records
+  const path=slug+'/'+key
+  const address=records?path+'/'+preferred:path
+  profile=profiles[path]
+  if(records){
+   models=records.map((e,i)=>({
+    id:'observation-'+i, firm:e.id, short:e.code||e.part, name:e.role,
+    spec:e.part+' · '+e.scope+' · '+e.kind, observation:e
+   }))
+   makers=[...new Set(records.map(e=>e.id))]
+  }else{
+   ;({models,makers}=itemCatalog({slug,key,page,companyName}))
+  }
   if(!choices.has(address)){
    const first=models[0]
    choices.set(address,{model:first?.id||'',firm:first?.firm||makers[0]||'',last:new Map()})
@@ -242,12 +253,19 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
   const selected=model(state.model)
   if(selected?.series)onVariant?.(selected,false)
   q('.detail .sources').hidden=!makers.length
-  q('#maker-title').textContent=models[0]?.vessel?'건조사':slug==='semiconductor-nvme-ssd'&&key==='root'?'SSD 제조사':
+  q('#maker-title').textContent=records?'관련 기업':models[0]?.vessel?'건조사':slug==='semiconductor-nvme-ssd'&&key==='root'?'SSD 제조사':
    profile?.items.length?profile.items.every(x=>x.basis==='example')?'제조사 예시':
    slug==='ai-dgx-spark'&&['L5-2','L5-3'].includes(key)?'위탁 생산':'제조사':models.length?'제조사':'제조사 예시'
   draw()
  }
  function sources(){
+  if(observations){
+   const e=model(state.model)?.observation
+   if(!e)return ''
+   return '<p class="kit-caption item-reference">'+esc(e.note)+'<br>'+[e,...e.refs].map(r=>
+    '<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.source)+'</a>'
+   ).join('<br>')+'</p>'
+  }
   if(!profile)return ''
   const selected=profile.items.filter(x=>x.id?x.id===state.model:x.firm===state.firm)
   const seen=new Set()

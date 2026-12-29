@@ -156,3 +156,11 @@ FROM directory WHERE name_ko = '오토리브';
 - [Market closes](https://github.com/MarcoYou/whatsmadeof-site/actions/workflows/market-close.yml)가 평일에 거래소별 달력과 조기 종료, 서머타임을 확인한다. 장 마감 20분 이후 첫 예약 실행부터 Yahoo Finance의 일봉을 검증한다. 예약 실행이나 시세 제공이 늦어질 수 있다. 일부 종목이 빠지면 다음 실행에서 다시 확인한다. 달력이 만료되거나 시장별 유효 비율이 90% 미만이면 해당 시장의 마지막 검증일을 유지한다.
 - 홈은 저장된 시세로 시작하고 화면이 열려 있을 때 5분마다 main의 최신 검증 자료를 확인해 관련 제품을 다시 정렬한다. GitHub Pages 재빌드가 늦거나 시세 조회가 실패해도 마지막 기준일을 표시한다. 거래소 휴장 공지에 따라 `_tools/market_sessions.py`의 한시적 달력 보정을 갱신한다.
 - 마지막 종가와 5거래일 전 종가로 계산한 상승률에 반올림 전 기준을 적용한다. 선은 같은 6개 종가를 첫날 대비 등락률로 표시한다. 전일 대비는 마지막 두 종가를 비교한다. 거래량이 없거나 가격이 누락된 종목, 주식 분할이 있었거나 거래일이 시장과 다른 종목을 제외한다. 검사 가능한 보통주가 대상의 90% 미만이면 기존 파일을 유지한다.
+
+## 기종별 스마트폰 공급망
+
+[아이폰 듀오 배터리](https://marcoyou.github.io/whatsmadeof-site/explore.html#sage/electronics-phone/supply/L1-2/cards?model=iphone-duo)처럼 주소의 `model`로 기종을 구분한다. 듀오와 갤럭시 Z 플립8·폴드8에서는 해당 기종의 근거만 표시한다. 확인되지 않은 부품에 스마트폰 공통 기업을 채우지 않는다. 분해 표본, 판매 지역, 본체 제조 표시, 인증 등록, 원재료 발표는 근거마다 적용 범위가 다르다.
+
+- 원본은 [기종별 근거](_tools/evidence/phone-supply.json)다. 공개 기업 DB와 조사 DB에서 `phone_supply`로 기종·구조 위치·기업·대표 출처를 조회한다. 보조 출처는 `phone_citation`과 `phone_source`에 보존한다.
+- 근거를 변경하면 `python3 _tools/evidence/phone-supply.py`와 `python3 _tools/company_db.py`로 화면 데이터와 공개 DB를 생성한다. 조사 DB는 `python3 _tools/evidence/database.py /tmp/wmo-evidence`로 생성한다.
+- `python3 _tools/check_pages.py`로 공개 파일을 검사한다. 로컬 서버를 실행한 후 `node _tools/check_phone_supply.cjs http://127.0.0.1:8317/`로 기종별 근거와 배터리 화면의 기업 이동·복귀를 확인한다.

@@ -1,6 +1,6 @@
 import {segment,selectSegment} from './segments.js?v=seg1'
 
-export function supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView,slug,logo,stage,label,publicTitle}){
+export function supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView,slug,logo,stage,label,publicTitle,reviewed}){
 
 // Scope, company and sort travel with the view, including browser history.
 const views=[
@@ -22,9 +22,11 @@ const byName=(a,b)=>companyName(a).localeCompare(companyName(b),'ko',{numeric:tr
 const partRoute=k=>'products/'+(k==='root'?'all':k)
 const partAnchor=(k,str,cls='')=>`<a class="${cls}" data-go="${partRoute(k)}" href="#${partRoute(k)}" aria-label="${esc(name(k))} ${k==='root'?'전체':'확대'} 보기">${str}</a>`
 const thumb=k=>`<span aria-hidden="true" data-img="${k==='root'?'all':k}"></span>`
+const reference=(url,label)=>/^https?:\/\//.test(url)?
+ `<a class="origin-link kit-label" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${ic('link')}${esc(label)}<span class="kit-hide"> (새 탭)</span> ↗</a>`:''
 const original=e=>e.url===slug+'.html'
  ?partAnchor('root',ic('cube')+'제품 구조 보기','kit-label source-part')
- :/^https?:\/\//.test(e.url)?`<a class="origin-link kit-label" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${ic('link')}원문 보기<span class="kit-hide"> (새 탭)</span> ↗</a>`:''
+ :e.variant?[e,...e.refs].map(r=>reference(r.url,r.source)).join(''):reference(e.url,'원문 보기')
 const sortBy={firm:(a,b)=>byName(a.id,b.id),piece:(a,b)=>name(a.key).localeCompare(name(b.key),'ko'),kind:(a,b)=>a.kind.localeCompare(b.kind,'ko')}
 function encodeSupply({part,view,firm,sort,p}){
  const query=new URLSearchParams()
@@ -124,7 +126,7 @@ function evidenceTable(rows){
  return `<section class="kit-card supply-sheet"><table class="kit-table"><caption class="kit-hide">${esc(name(supply.part))} 관련 기업과 근거</caption>
  <thead><tr>${sortHead('firm','기업명')}${sortHead('piece',stage?'관련 공정':'관련 부품')}<th class="col-role" scope="col">제품·역할</th>${sortHead('kind','근거 유형')}<th class="col-more" scope="col">상세</th></tr></thead>
  <tbody>${rows.map((e,i)=>`<tr class="record" data-company="${esc(e.id)}">
-  <th scope="row">${companyTitle(e.id)}<span class="mobile-kind kit-caption">${esc(e.kind)}</span></th>
+  <th scope="row">${companyTitle(e.id)}<span class="mobile-kind kit-caption">${esc(e.variant?e.scope+' · '+e.kind:e.kind)}</span></th>
   <td>${partAnchor(e.key,thumb(e.key)+`<span>${esc(name(e.key))}</span>`,'table-part kit-label')}</td>
   <td class="col-role">${esc(e.role)}</td><td class="col-kind">${evidenceKind(e)}</td>
   <td class="col-more"><button aria-label="${esc(companyName(e.id)+' '+name(e.key))} 근거 상세" class="disclosure" aria-expanded="false" aria-controls="proof-row-${i}">${ic('chevron-down')}</button></td>
@@ -163,7 +165,7 @@ function showSupply(route,keepFocus,saved){
  const slice=source.slice((supply.p-1)*size,supply.p*size)
  const body=!groups.length?`<section class="kit-card no-evidence"><h2 class="kit-heading">${esc(name(supply.part))}</h2><p class="kit-body">이 항목에 연결된 기업 자료가 없습니다.</p>${linkTo('supply/root/'+supply.view,'제품 전체 공급망 보기','flow')}${openPart(supply.part)}</section>`:isMap?mapPanel(groups):isTable?evidenceTable(slice):`<div class="supplier-grid">${slice.map(companyCard).join('')}</div>`
  updateHeader()
- panel.insertAdjacentHTML('beforeend',supplyTools(all,groups.length,data.length,total)+`<p class="scope-note kit-caption">${ic('info')}<span>${esc(publicTitle)} · 소재·공정 예시와 공시 제품군만으로는 실제 납품 여부를 확인할 수 없습니다.</span></p><div class="supply-body" data-view="${supply.view}">${body}</div>`)
+ panel.insertAdjacentHTML('beforeend',supplyTools(all,groups.length,data.length,total)+`<p class="scope-note kit-caption">${ic('info')}<span>${esc(publicTitle())} · ${reviewed()?'판매 지역과 분해한 기기에 따라 부품이 다를 수 있습니다.':'소재·공정 예시와 공시 제품군만으로는 실제 납품 여부를 확인할 수 없습니다.'}</span></p><div class="supply-body" data-view="${supply.view}">${body}</div>`)
  // Safari doesn't always focus a tapped link before the page changes.
  lastControl=null
  q('.supply-body').addEventListener('click',e=>{
@@ -229,6 +231,6 @@ function showSupply(route,keepFocus,saved){
 }
 
 
-return {showSupply,snapshot,link:()=>encodeSupply(supply),state:()=>supply,
+return {showSupply,snapshot,reset(){supply={part:'root',view:supply.view,firm:'',sort:'',p:1}},link:()=>encodeSupply(supply),state:()=>supply,
  dispose(){for(const media of [compactSheet,tabletSheet])media.removeEventListener('change',syncColumns)}}
 }

@@ -1,15 +1,17 @@
 import {families,roots,drawings,handsets,phone,modelFor,preferredPhone,inFamily,pickProducts} from './families.js?v=duo2'
 import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js?v=duo2'
 
+import {phoneRows,phoneFirms,phoneNames,phoneMarkets} from './phone-supply.js?v=ch1'
+import {foldables} from './foldables.js'
 import {modelIndex} from './item-catalog.js?v=duo2'
-import {itemFilter,itemPicker} from './item-picker.js?v=duo2'
+import {itemFilter,itemPicker} from './item-picker.js?v=ch1'
 import {storyCard} from './item-story.js?v=fold1'
 import {partNav} from './part-nav.js'
 import {segment,selectSegment} from './segments.js?v=seg1'
 import {draw,processDiagram,productPreview} from './drawing.js?v=hinge1'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=study1'
 import {viewDefaults} from './view-defaults.js?v=study1'
-import {supplyPage} from './supply.js?v=seg2'
+import {supplyPage} from './supply.js?v=ch1'
 import {marketView} from './market-view.js?v=study1'
 import {companyDirectory} from './company-names.js'
 import {homePanels,retainVisits} from './home.js?v=study1'
@@ -30,7 +32,15 @@ for(const [path,{items}] of Object.entries(profiles)){
   examplesByFirm.get(firm).add(path)
  }
 }
-const indexedMakers=[...new Set([...indexedModels.values()].flat().map(m=>m.firm).filter(Boolean).concat([...examplesByFirm.keys()]))]
+const byHandset=new Map()
+for(const row of phoneRows){
+ if(!byHandset.has(row.variant))byHandset.set(row.variant,[])
+ byHandset.get(row.variant).push(row)
+}
+const indexedMakers=[...new Set([
+ ...[...indexedModels.values()].flat().map(m=>m.firm).filter(Boolean),
+ ...examplesByFirm.keys(),...phoneRows.map(e=>e.id)
+])]
 const companyIDs=new Set([...indexedMakers,...Object.values(products).flatMap(p=>p[2].flatMap(row=>row[3].map(e=>e[0])))])
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)]
 const ic=k=>`<i class="kit-icon" data-icon="${k}" aria-hidden="true"></i>`
@@ -48,12 +58,14 @@ let phoneVariant=data.art?.variant
 const thumb=(s,variant)=>s===phone?'assets/sage/phones/'+(variant||phoneVariant||preferredPhone())+'.webp?v=duo2':productPreview(s)
 const {companies,page}=data.data,{nodes,title,sector}=page
 const localFirms=all=>Object.fromEntries(Object.entries(all).filter(([id])=>companyIDs.has(id)))
-const originals=localFirms({...index.companies,...comparisonFirms})
-markets={...markets,companies:localFirms({...markets?.companies,...extraMarkets})}
-const {labels:directory,find:findCompanies}=companyDirectory(originals,{...names,...comparisonNames},markets)
+const originals=localFirms({...index.companies,...comparisonFirms,...phoneFirms})
+markets={...markets,companies:localFirms({...markets?.companies,...extraMarkets,...phoneMarkets})}
+const {labels:directory,find:findCompanies}=companyDirectory(originals,{...names,...comparisonNames,...phoneNames},markets)
 const market=marketView({markets,esc,ic})
 let firmState={query:'',country:'',exchange:''}
 const companyName=id=>directory[id]?.[0]||companies[id]?.name||''
+// Both the drawing and its supplier list must use the same handset.
+const phoneMatch=(match,e)=>match(e.id,{name:e.role,short:modelFor(e.variant).name})
 function modelHits(text){
  const hits=new Set()
  if(!norm(text))return hits
@@ -67,6 +79,10 @@ function modelHits(text){
  for(const [id,paths] of examplesByFirm){
   if(matches(id,null))for(const path of paths){hits.add(path);hits.add(path.split('/')[0])}
  }
+ for(const e of phoneRows)if(phoneMatch(matches,e)){
+  hits.add(phone)
+  if(e.variant===phoneVariant)hits.add(phone+'/'+e.key)
+ }
  return hits
 }
 const originalName=id=>originals[id]?.[0]||companyName(id)
@@ -75,7 +91,13 @@ const companyLabel=id=>[companyName(id),alternate(id)].filter(Boolean).join(' ·
 const ids=Object.keys(nodes),groups=ids.filter(k=>k!=='root'&&!k.includes('-'))
 const unique=a=>[...new Set(a)],children=k=>ids.filter(t=>t.startsWith(k+'-'))
 const family=k=>k==='root'?ids:[k,...children(k)]
-const edges=k=>family(k).flatMap(t=>nodes[t].edges.map(e=>({...e,key:t})))
+// An unverified part in a reviewed model stays empty. Never merge in
+// manufacturer examples from the generic smartphone diagram.
+const handsetRows=()=>byHandset.get(phoneVariant)
+const edges=k=>{
+ const rows=handsetRows(),keys=family(k)
+ return rows?rows.filter(e=>keys.includes(e.key)):keys.flatMap(t=>nodes[t].edges.map(e=>({...e,key:t})))
+}
 const firms=k=>unique(edges(k).map(e=>e.id))
 const graph=hierarchy({slug,nodes,products,esc,ic,href})
 const graphNames=(s,k)=>directMaterials(s,k).map(m=>m.name)
@@ -248,8 +270,11 @@ relatedItems(related)
 let current='root',focused=false,screen='',folders=new Set([groups[0]]),opener=null
 const path=q('#path'),full=q('[data-action=overview]'),split=q('#sgSplit')
 function withOrigin(route){
+ const screen=route.split(/[/?]/)[0]
+ if(phoneVariant&&['products','supply','firms'].includes(screen)){
+  route+= (route.includes('?')?'&':'?')+'model='+phoneVariant
+ }
  if(!origin)return route
- const [screen,key]=route.split('?')[0].split('/')
  if(screen==='supply'||screen==='products'){
   return route+(route.includes('?')?'&':'?')+'via='+origin.via
  }
@@ -334,6 +359,7 @@ function switchPhone(id){
  host.replaceChildren()
  data.art=art
  phoneVariant=id
+ supply.reset()
  spec.textContent=phoneTitle()
  drawingView=drawSheet(focused?current:null)
  setDrag(rotating)
@@ -355,6 +381,7 @@ function onVariant(m,edited){
  if(!edited)return
  switchPhone(m.id)
  rememberPhone()
+ attachLinks()
  q('#spec').textContent=data.art.description
  tree()
  relatedItems(related)
@@ -382,14 +409,14 @@ function refreshInfo(k){
  q('#spec').textContent=whole?(slug==='semiconductor-nvme-ssd'?'전원을 꺼도 데이터가 남는 반도체 저장장치입니다.':roleDescription(slug)):spec||name(k)
  const showsPath=story(k)
  if(whole&&slug===phone)q('#spec').textContent=data.art.description
- picker.show(k,k==='root'?phoneVariant:null)
+ picker.show(k,phoneVariant,k==='root'?undefined:handsetRows()?.filter(e=>e.key===k))
  q('#location').parentElement.hidden=whole||showsPath&&!(modelY&&tesla[k]?.location)
  q('#location').textContent=whole?sector+' · '+kindOf(slug):(modelY&&tesla[k]?.location)||(stage?(groups.indexOf(k)+1)+'번째 공정':parent(k)===k?title:name(parent(k)))
  q('#mats').textContent=ms.slice(0,3).map(m=>m.replace(/ [(][^)]*미기재[)]$/,'')).join(' · ')+(ms.length>3?' 외 '+(ms.length-3)+'종':'')
  q('#mats').parentElement.hidden=!ms.length
 }
 
-const supply=supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView:samples,slug,logo,stage,label,publicTitle:title})
+const supply=supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView:samples,slug,logo,stage,label,publicTitle:()=>phoneVariant?modelFor(phoneVariant).name:title,reviewed:()=>!!handsetRows()})
 function show(t,content){
  q('#heading').textContent=t
  inside.innerHTML=content;attachLinks(inside);inside.scrollTop=0
@@ -434,12 +461,12 @@ function materials(){
 }
 
 // A product switch always goes through the same in-page router.
-const productLink=(s,route='products/all',caption='',variant)=>`<a class="catalog-tile kit-label" href="${esc(href(s,route)+(variant?'?model='+variant.id:''))}"><img loading="lazy" src="${thumb(s,variant?.id)}" alt=""><span>${esc(products[s][0])}<small class="kit-caption">${esc(caption||kindOf(s)+' · '+products[s][1])}</small></span></a>`
+const productLink=(s,route='products/all',caption='',variant)=>`<a class="catalog-tile kit-label" href="${esc(href(s,route)+(variant?(route.includes('?')?'&':'?')+'model='+variant.id:''))}"><img loading="lazy" src="${thumb(s,variant?.id)}" alt=""><span>${esc(variant?.name||products[s][0])}<small class="kit-caption">${esc(caption||kindOf(s)+' · '+products[s][1])}</small></span></a>`
 function productList(keys,query=''){
  const match=query&&itemFilter(query,indexedMakers,findCompanies,companyName)
- const model=match&&handsets.find(m=>match(m.firm,m))
+ const model=match&&(handsets.find(m=>match(m.firm,m))||modelFor(phoneRows.find(e=>phoneMatch(match,e))?.variant))
  return `<div class="catalog-tiles">${keys.filter(s=>products[s]).map(s=>s===phone&&model?
-  productLink(s,'products/all',companyName(model.firm)+' · '+model.name,model):productLink(s)).join('')}</div>`
+  productLink(s,'products/all',companyName(model.firm)+' · '+model.series,model):productLink(s)).join('')}</div>`
 }
 const allKeys=Object.keys(products)
 const familyName=s=>families.find(f=>f.roots.includes(s))?.name||''
@@ -486,13 +513,26 @@ function otherPage(which,arg,subkey){
   const examples=[...(examplesByFirm.get(firm)||[])].map(path=>path.split('/')).filter(([s,key])=>!matches(s,firm).some(row=>row[0]===key))
   const additional=examples.length?'<h3 class="kit-label">모델·제조 사례</h3><div class="catalog-tiles">'+examples.map(([s,k])=>
    productLink(s,k==='root'?'products/all':'products/'+k,k==='root'?products[s][0]:nodeLabel(s,k))).join('')+'</div>':''
-  const total=new Set([...relatedKeys,...examples.map(([s])=>s)]).size
+  const phones=[...byHandset].filter(([,rows])=>rows.some(e=>e.id===firm))
+  const phoneLinks=phones.map(([variant,rows])=>{
+   const records=rows.filter(e=>e.id===firm)
+   const parts=unique(records.map(e=>e.key))
+   return `<div class="cross-firm">${productLink(phone,firmRoute(firm),'근거 '+records.length+'건',modelFor(variant))}<div>${parts.map(k=>{
+    const caption=k==='root'?'본체':foldables[variant].labelsByKey[k]||nodeLabel(phone,k)
+    return `<a class="kit-label" href="${esc(href(phone,firmRoute(firm,k)+'&model='+variant))}">${esc(caption)}${ic('chevron-right')}</a>`
+   }).join('')}</div></div>`
+  }).join('')
+  const total=phones.length+new Set([...relatedKeys,...examples.map(([s])=>s)]).size
   const ordered=unique([slug,...relatedKeys]).filter(s=>relatedKeys.includes(s))
   const listing=ordered.map(s=>{
    const found=matches(s,firm)
-   return `<div class="cross-firm">${productLink(s,firmRoute(firm),`근거 ${found.flatMap(r=>r[3].filter(e=>e[0]===firm)).length}건`)}<div>${found.map(([k,n])=>`<a class="kit-label" href="${href(s,firmRoute(firm,k))}">${esc(n)}${ic('chevron-right')}</a>`).join('')}</div></div>`
+   // Common smartphone examples belong to the older, unscoped drawings.
+   const fallback=s===phone&&handsets.filter(m=>!byHandset.has(m.id))
+   const generic=fallback&&(fallback.find(m=>m.firm===firm)||fallback[0])
+   const route=k=>firmRoute(firm,k)+(generic?'&model='+generic.id:'')
+   return `<div class="cross-firm">${productLink(s,route(),`${generic?'제품군 예시 · ':''}근거 ${found.flatMap(r=>r[3].filter(e=>e[0]===firm)).length}건`)}<div>${found.map(([k,n])=>`<a class="kit-label" href="${esc(href(s,route(k)))}">${esc(n)}${ic('chevron-right')}</a>`).join('')}</div></div>`
   }).join('')
-  return block('기업 '+allFirms.length+'곳',input('firmSearch','기업명, 티커, 종목코드 검색')+market.controls(filterPicker)+'<div class="firm-list"></div>','firm-choices')+block(info[0],`<div class="company-summary kit-label">${logo(firm)}<div class="firm-label">${alternate(firm)?`<div class="original-name" lang="en">${esc(alternate(firm))}</div>`:''}<span class="kit-caption">관련 제품 ${total}종</span></div></div>${market.details(firm)}${scope}${listing}${additional}`,'firm-detail')
+  return block('기업 '+allFirms.length+'곳',input('firmSearch','기업명, 티커, 종목코드 검색')+market.controls(filterPicker)+'<div class="firm-list"></div>','firm-choices')+block(info[0],`<div class="company-summary kit-label">${logo(firm)}<div class="firm-label">${alternate(firm)?`<div class="original-name" lang="en">${esc(alternate(firm))}</div>`:''}<span class="kit-caption">관련 제품 ${total}종</span></div></div>${market.details(firm)}${scope}${phoneLinks}${listing}${additional}`,'firm-detail')
  }
  if(which==='scenes'){
   const v=Object.hasOwn(views,arg)?arg:defaultScene
@@ -733,6 +773,10 @@ function render(route,back,via,switched,view,keyboardStep,variant){
    }
   }else if(hadTree&&innerWidth<1180&&!keyboard)revealStage()
  }else if(next==='supply'){
+  if(phoneVariant){
+   rememberPhone()
+   document.title='공급망 · '+phoneTitle()+' · WhatsMadeOf'
+  }
   if(stable(arg))current=arg
   supply.showSupply(route,prev===next&&!back,view?.supply)
  }else{
@@ -850,8 +894,10 @@ function act(a,control){
  }
  if(a==='route')return renderRoute('supply/'+(focused?current:'root')+'/map')
  if(a==='help'){
-  const refs=(page.refs||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')
-  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. 아래쪽 방향 버튼으로 상하위 단계와 같은 단계의 부품을 오갈 수 있습니다. 경로의 이름을 누르면 같은 단계의 목록이 열립니다. Esc를 누르면 전체로 돌아옵니다.')+note('자물쇠를 눌러 회전을 켠 다음 도면을 끌거나 방향키를 누르세요. 방향 목록에서 앞·뒤·왼쪽·오른쪽·위·아래를 고를 수도 있습니다. 기본을 선택하거나 회전을 끄면 확대 비율과 선택한 부품을 유지한 채 원래 도면으로 돌아갑니다. 부품 배치와 두께는 설명을 위해 단순화했습니다. 두 손가락이나 +와 −로 확대·축소하고, 초기화 버튼이나 0으로 크기와 방향을 되돌리세요.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(page.model||title)+refs)
+  const citations=handsetRows()?.flatMap(e=>[e,...e.refs])
+  const sources=citations?[...new Map(citations.map(e=>[e.url,e.source]))].map(([url,t])=>[t,url]):page.refs
+  const refs=(sources||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')
+  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. 아래쪽 방향 버튼으로 상하위 단계와 같은 단계의 부품을 오갈 수 있습니다. 경로의 이름을 누르면 같은 단계의 목록이 열립니다. Esc를 누르면 전체로 돌아옵니다.')+note('자물쇠를 눌러 회전을 켠 다음 도면을 끌거나 방향키를 누르세요. 방향 목록에서 앞·뒤·왼쪽·오른쪽·위·아래를 고를 수도 있습니다. 기본을 선택하거나 회전을 끄면 확대 비율과 선택한 부품을 유지한 채 원래 도면으로 돌아갑니다. 부품 배치와 두께는 설명을 위해 단순화했습니다. 두 손가락이나 +와 −로 확대·축소하고, 초기화 버튼이나 0으로 크기와 방향을 되돌리세요.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(phoneVariant?phoneTitle():page.model||title)+refs)
  }
 }
 split.onclick=()=>{

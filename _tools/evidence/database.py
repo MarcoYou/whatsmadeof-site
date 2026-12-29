@@ -1,6 +1,7 @@
 """Build an offline research database without changing the public company or supply graph."""
 import csv
 import json
+import runpy
 import sqlite3
 import subprocess
 import sys
@@ -13,6 +14,7 @@ out.mkdir(parents=True, exist_ok=True)
 load = lambda filename: json.loads((here / filename).read_text(encoding='utf8'))
 subprocess.run(['node', str(here/'build.mjs'), '--check'], check=True)
 snapshot = json.loads(subprocess.check_output(['node', str(here/'catalog.mjs')]))
+subprocess.run([sys.executable,str(here/'phone-supply.py'),'--check'],check=True)
 db = sqlite3.connect(':memory:', uri=True)
 with sqlite3.connect((desk/'hierarchy.sqlite').as_uri()+'?mode=ro', uri=True) as hierarchy:
     hierarchy.backup(db)
@@ -129,6 +131,7 @@ for card in snapshot['cards']:
             (*loc,number,code,choice.get('spec'),qualification,ref))
         if choice.get('series'):
             db.execute('INSERT INTO model_series VALUES (?,?,?,?)',(choice['id'],option.lastrowid,choice['series'],layouts[choice['id']]))
+runpy.run_path(str(here/'phone-supply.py'))['install_phone_supply'](db)
 for region in load('regions.json'):
     db.execute('INSERT INTO market_record VALUES(:slug,:market,:production,:scope,:source,:url,:note)',region)
 for v in load('vessels.json'):
