@@ -23,11 +23,12 @@ const car=[
   [.53,.79,2],                 // cabin
   [.65,.96,3]                  // outer shell
 ]
-export function assemblyPlan(frames,slug,bounds){
+// sequence: the layers in the order in which they are fitted, if the print order is another one.
+export function assemblyPlan(frames,slug,bounds,sequence){
   const [spread,solid]=frames
   const sedan=slug==='automotive-tesla-model-s'
   const vehicle=slug===tesla||sedan,rocket=slug==='space-starship'
-  const groups=[],keys=[...new Set(spread.map(r=>parent(seat(r))))]
+  const groups=[],keys=sequence||[...new Set(spread.map(r=>parent(seat(r))))]
   const seats=vehicle?[.44,.64,.79,.96]:[.96]
   const stages=seats.map((at,i)=>({at,rows:vehicle?solid.filter(row=>car[+parent(seat(row)).slice(1)][2]<=i):solid}))
   for(const row of spread){

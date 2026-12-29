@@ -90,7 +90,7 @@ const clusters={
 }
 export default {
  id:'hyundai-ioniq5',slug:'automotive-hyundai-ioniq5',category:'automotive',group:'전기차',title:'현대 아이오닉 5',model:'2027년형 롱레인지 사륜구동 (AWD)',brand:'현대자동차',sector:'자동차 · 전장',
- refs,nodes,clusters,geometry:()=>{const rows=ioniq5();return {rows,art:printVehicle(rows,{turns:{'L5-4':135,'L6-1':135,'L6-2':135}})}},
+ refs,nodes,clusters,geometry:()=>{const rows=ioniq5();return {rows,art:printVehicle(rows,{sequence:['L2','L0','L1','L3','L4','L5','L6','L7'],turns:{'L5-4':135,'L6-1':135,'L6-2':135}})}},
  keywords:'현대차 아이오닉5 IONIQ 5 NE EV Hyundai E-GMP 800V 전기차',
  facts:[['bolt','배터리 전압',697,'V','롱레인지 모델의 정격 전압입니다.'],['layers','배터리 용량',84,'kWh','롱레인지 모델 기준입니다.']],
  examples:['현대자동차의 2027년형 제원 도면에서 겉모습을, 현대자동차그룹이 공개한 하부 사진과 비상 대응 안내서에서 배터리와 구동 장치, 골조의 자리를 재어 그린 구조도입니다.',

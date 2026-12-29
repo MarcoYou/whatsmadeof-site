@@ -332,9 +332,9 @@ export function ioniq5(){
   })
  })
  part('L6-2',inside,()=>{
-  const c=[382,560,930],q=(r,a,d=0)=>[c[0]+r*Math.cos(a),c[1]-d*.92-r*Math.sin(a)*.4,c[2]+r*Math.sin(a)*.92-d*.4]
+  const c=[382,560,930],q=(r,a,d=0)=>[c[0]+r*Math.cos(a),c[1]-d*.92+r*Math.sin(a)*.4,c[2]+r*Math.sin(a)*.92+d*.4]
   tube('#33363c',15,...circle(28,a=>q(182-(Math.sin(a)<-.72?16:0),a)));skin('#4a4e54',[circle(14,a=>q(74,a,14)),circle(14,a=>q(60,a,30))]);face('#565b62',...circle(14,a=>q(60,a,30)).slice(1))
-  for(const a of [.12,Math.PI-.12,-1.75,-1.39])tube('#565b62',14,q(66,a,12),q(172,a,2));for(const k of [-24,-8,8,24])dot('#d9dde0',[382+k,532,922],4,'y',6)
+  for(const a of [.12,Math.PI-.12,-1.75,-1.39])tube('#565b62',14,q(66,a,12),q(172,a,2));for(const k of [-24,-8,8,24])dot('#d9dde0',[382+k,530,943],4,'y',6)
   rod('#33363c',[382,585,920],[382,820,820],36,12);rod('#26292d',[382,640,910],[200,650,930],8,6);rod('#26292d',[382,640,910],[560,650,930],8,6)
  })
  part('L6-3',inside,()=>{

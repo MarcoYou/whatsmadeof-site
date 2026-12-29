@@ -1,7 +1,7 @@
 import {shellKeys} from './skin.js?v=study1'
 import {orbit} from './orbit.js?v=car30'
 import {gapFor,stackBand} from './layer-control.js?v=depth2'
-import {assemblyPlan,ease,mix,pose} from './assembly.js?v=depth2'
+import {assemblyPlan,ease,mix,pose} from './assembly.js?v=car30'
 import {viewport} from './viewport.js?v=hinge1'
 import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
@@ -66,7 +66,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
     }
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
     const quiet=()=>reduced.matches||host.closest('[data-motion="none"]')
-    const plan=assemblyPlan(frames,slug,bounds)
+    const plan=assemblyPlan(frames,slug,bounds,data.sequence)
     const projections=new Map()
     const fullBoxes=labels?[data.box,[172,210,268,425]]:frames.map(rows=>bounds(rows,.022))
     // The middle stop is a material change at the fully seated pose.

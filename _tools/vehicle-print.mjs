@@ -7,8 +7,9 @@ import {projector} from './tesla-exterior.mjs'
 import {partMesh} from '../assets/sage/desk/solid-mesh.js'
 const round=v=>Math.round(v*100)/100
 
+// sequence: the layers in the order in which they are fitted, the shell last.
 // turns: parts whose face looks away from the reader, and the side (degrees) to print them from.
-export function printVehicle(rows,{shell=['L7-0','L7-1','L7-2'],turns={}}={}){
+export function printVehicle(rows,{shell=['L7-0','L7-1','L7-2'],turns={},sequence}={}){
  if(!globalThis.THREE)runInThisContext(readFileSync(new URL('../vendor/three-r147.js',import.meta.url),'utf8'))
  const T=globalThis.THREE,meshes=rows.map(row=>partMesh(T,row,new T.MeshBasicMaterial()))
  const {project,faces,sheets,bake}=projector(T,meshes)
@@ -59,5 +60,5 @@ export function printVehicle(rows,{shell=['L7-0','L7-1','L7-2'],turns={}}={}){
  const partial=seated.map(i=>row(i,inside[i]))
  frames[1]=[...partial,...all.filter(isShell).map(i=>row(i,closed[i]))]
  const exterior=all.filter(i=>closed[i]).map(i=>row(i,closed[i]))
- return {shapes,defs:'',frames,solo,exterior,partial,skinKeys:shell,turns:Object.fromEntries(Object.entries(turns).map(([k,yaw])=>[k,[yaw,Math.atan(Math.SQRT1_2)*180/Math.PI]]))}
+ return {shapes,defs:'',frames,solo,exterior,partial,skinKeys:shell,...(sequence&&{sequence}),turns:Object.fromEntries(Object.entries(turns).map(([k,yaw])=>[k,[yaw,Math.atan(Math.SQRT1_2)*180/Math.PI]]))}
 }
