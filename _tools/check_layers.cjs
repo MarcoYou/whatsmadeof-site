@@ -5,16 +5,16 @@ const assert=require('node:assert/strict')
 const {readFileSync}=require('node:fs')
 const {join}=require('node:path')
 const {checkProjection,observeScene,readScene,checkOrbit}=require('./check_transparency.cjs')
+const {offered}=require('./offered.cjs')
 const [base='http://127.0.0.1:8000/',engine='chromium',input='mouse',suite='all',...only]=process.argv.slice(2)
 const touch=input==='touch'
 const read=name=>readFileSync(join(__dirname,'../assets/sage',name),'utf8')
 const {categories,types}=JSON.parse(read('desk/hierarchy-data.js').replace(/^export default /,'').trim().replace(/;$/,''))
-const {products}=JSON.parse(read('supply/index.js').replace(/^export default /,'').trim().replace(/;$/,''))
 const modes=['assembled','partial','exploded']
 const labels=['외관','반분해','분해']
 const processPage='battery-process'
 const examples=['automotive-tesla-model-y','automotive-tesla-model-s','space-starship','space-starlink',
- 'ai-mac-studio','ai-dgx-spark','ai-cdu','semiconductor-hbm','lng-carrier','lng-invar','lng-sus304l']
+ 'ai-mac-studio','ai-dgx-spark','ai-gpu','semiconductor-socamm','lng-carrier','lng-membrane','lng-sus304l','electronics-phone']
 
 // Sample actual rendered parts. A changed mode or a new viewBox by itself
 // cannot make an empty layer count as a successful transition.
@@ -67,6 +67,7 @@ function hitPoint(selector){
  return el.contains(document.elementFromPoint(x,y))?[x,y]:null
 }
 async function verify(browser){
+ const site=await offered()
  const errors=[]
  const page=await browser.newPage({viewport:touch?{width:390,height:844}:{width:1440,height:900},isMobile:touch,hasTouch:touch,reducedMotion:'reduce'})
  page.setDefaultTimeout(45000)
@@ -80,7 +81,7 @@ async function verify(browser){
   else await page.mouse.click(...point)
  }
  const open=async slug=>{
-  assert(Object.hasOwn(products,slug),'Unknown product '+slug)
+  assert(site.has(slug),slug+' is not offered')
   const url=new URL('explore.html#sage/'+slug,base).href
   if(page.url()==='about:blank')await page.goto(url,{waitUntil:'domcontentloaded'})
   else await page.evaluate(href=>{location.href=href},url)
@@ -118,7 +119,7 @@ async function verify(browser){
   return v.geometry+signature
  }
  if(suite==='all'||suite==='catalog'){
-  const list=only.length?only:Object.keys(products)
+  const list=only.length?only:site.drawings
   let cycles=0,sheets=0
   for(const slug of list){
    try{
@@ -142,7 +143,7 @@ async function verify(browser){
   assert.equal(cycles+sheets,list.length)
   console.log(engine,input,'PASS',list.length,'products,',cycles,'three-state controls,',sheets,'process pages')
  }
- const samples=(only.length?only:examples).filter(s=>s!==processPage)
+ const samples=(only.length?only:site.examples(examples)).filter(s=>s!==processPage)
  if(suite==='all'||suite==='history'){
   for(const slug of samples){
    await open(slug)
@@ -216,7 +217,7 @@ async function verify(browser){
     pictures.push(frame)
     scenes.push(await page.evaluate(readScene))
    }
-   await checkOrbit(slug,scenes)
+   await checkOrbit(slug,scenes,await model.getAttribute('data-variant'))
    assert.equal(new Set(pictures.slice(0,3)).size,3,slug+' 3D layers do not separate')
    assert(pictures[0]===pictures[3],slug+' partial 3D view changed after cycle')
    await press('button.drag-mode[aria-pressed=true]')

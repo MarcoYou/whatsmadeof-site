@@ -86,7 +86,7 @@ python3 _tools/check_pages.py .
 git diff --check
 ```
 
-제품 한정 재검 예시는 `node _tools/check_product_inputs.cjs "$base" touch automotive-tesla-model-s battery-process`다. 제품 검사기는 주소별 첫 번째 접근 가능한 세부 부품을 선택한다. 세부 부품이 없으면 첫 단계를 선택한다. 별도 화면 검사기는 화면 폭에 따라 숨겨지는 하위 메뉴와 모바일 전용 복귀 버튼을 구분한다.
+제품 한정 재검 예시는 `node _tools/check_product_inputs.cjs "$base" touch automotive-tesla-model-s space-starship`다. 제품 검사기는 주소별 첫 번째 접근 가능한 세부 부품을 선택한다. 세부 부품이 없으면 첫 단계를 선택한다. 별도 화면 검사기는 화면 폭에 따라 숨겨지는 하위 메뉴와 모바일 전용 복귀 버튼을 구분한다.
 
 ## 해석 범위
 

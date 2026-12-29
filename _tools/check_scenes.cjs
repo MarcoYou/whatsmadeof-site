@@ -1,8 +1,10 @@
 // Run with a local Pages-compatible HTTP server and Playwright.
 const assert=require('node:assert/strict')
 const {chromium,webkit}=require('playwright')
+const {offered}=require('./offered.cjs')
 const [base='http://127.0.0.1:8000/',engine='chromium']=process.argv.slice(2)
 async function check(browser,touch){
+ const {drawings}=await offered()
  const page=await browser.newPage({viewport:touch?{width:390,height:844}:{width:1440,height:900},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'})
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
@@ -13,25 +15,40 @@ async function check(browser,touch){
  const picker=q('#scene-select')
  await picker.waitFor()
  const keys=await picker.locator('option').evaluateAll(els=>els.map(o=>o.value))
- assert.equal(new Set(keys).size,17)
+ // A place stays while the site offers a product for it. A place that is a
+ // direct link stays only with that product.
+ const {all,kept}=await page.evaluate(list=>{
+  const kept={}
+  for(const [scene,[,points]] of Object.entries(views)){
+   const stay=points.map(([id])=>id).filter(id=>{
+    const [,,,targets,direct]=places[id]||[]
+    if(!targets)return false
+    return direct?list.includes(targets):targets.split(' ').some(slug=>list.includes(slug))
+   })
+   if(stay.length)kept[scene]=stay
+  }
+  return {all:Object.keys(views),kept}
+ },drawings)
+ assert.deepEqual(keys,Object.keys(kept))
+ assert(keys.length>1&&all.length>keys.length)
  let count=0
  for(const key of keys){
   await picker.selectOption(key)
   const src='assets/scenes/'+key+'.webp'
   await q('.scene-zoom img[src^="'+src+'"]').waitFor()
-  count+=await page.evaluate(async k=>{
+  count+=await page.evaluate(async ([k,expected])=>{
    const img=document.querySelector('.scene-zoom img')
    await img.decode()
    const points=sceneAtlas[k],rows=Array.from(document.querySelectorAll('.page-layout.scenes .page-row'))
    const anchors=rows.map(a=>a.dataset.location||a.hash.split('/').pop())
    if(img.naturalWidth!==1440||img.naturalHeight!==950||img.offsetHeight>img.offsetWidth*.66+1)throw Error(k+' scale')
-   if(anchors.length!==Object.keys(points).length||new Set(anchors).size!==anchors.length||anchors.some(a=>!points[a]?.every(n=>n>0&&n<100)))throw Error(k+' anchors')
+   if(anchors.join()!==expected.join()||new Set(anchors).size!==anchors.length||anchors.some(a=>!points[a]?.every(n=>n>0&&n<100)))throw Error(k+' anchors')
    for(const row of rows.filter(r=>r.dataset.location)){
     const target=document.querySelector('.scene-figure .scene-product[data-location="'+row.dataset.location+'"]')
     if(!target||!target.offsetWidth||target.hash!==row.hash)throw Error(k+' product target')
    }
    return anchors.length
-  },key)
+  },[key,kept[key]])
   // The centre of the orbit scene opens the Starlink product.
   await press('.scene-zoom .tool')
   await press('[data-magnify]')
@@ -57,42 +74,24 @@ async function check(browser,touch){
    }
   }
  }
- assert.equal(count,90)
- await page.goto(new URL('explore.html#scene/campus',base).href)
- await q('#world image').waitFor()
- for(const k of keys){
-  await page.evaluate(key=>{location.hash='scene/'+key},k)
-  await q('#world image[href^="assets/scenes/'+k+'.webp"]').waitFor()
-  assert(await page.evaluate(key=>{
-   const targets=[...document.querySelectorAll('#world [data-open]')]
-   return targets.length===Object.keys(sceneAtlas[key]).length&&targets.every(t=>{
-    const p=document.querySelector('#pins [data-id="'+t.dataset.open+'"]')
-    if(!p)return false
-    if(t.localName==='rect'){
-     // Product links cover the body of the object, not just a point.
-     const {x,y,width,height}=t.getBBox()
-     const [u,v]=sceneAtlas[key][t.dataset.open]
-     return p.pos[0]===80+14.4*u&&p.pos[1]===-25+9.5*v&&
-      p.pos[0]>x&&p.pos[0]<x+width&&p.pos[1]>y&&p.pos[1]<y+height
-    }
-    return p.pos[0]===+t.getAttribute('cx')&&p.pos[1]===+t.getAttribute('cy')
-   })
-  },k),k)
+ // Saved links of the old map. A scene that the site no longer offers opens
+ // one that it does; the address must never end at an empty page.
+ for(const scene of all){
+  const place=kept[scene]?.at(-1)
+  await page.goto('about:blank')
+  await page.goto(new URL('explore.html#scene/'+scene+(place?'/'+place:''),base).href)
+  await picker.waitFor()
+  assert.equal(new URL(page.url()).hash,'#sage/starship/scenes/'+scene+(place?'/'+place:''))
+  const shown=await picker.inputValue()
+  if(kept[scene]){
+   assert.equal(shown,scene)
+   if(!(await q('.page-row[data-location="'+place+'"]').count()))assert.equal(await q('.page-row[aria-current]').evaluate(a=>(a.dataset.go||a.hash).split('/').pop()),place)
+  }else assert(keys.includes(shown),scene+' opens '+shown)
+  await q('.scene-zoom img[src^="assets/scenes/'+shown+'.webp"]').waitFor()
  }
- await page.evaluate(()=>{location.hash='scene/lng/carrier'})
- await press('[data-tank=membrane]')
- await q('#world image[href*="membrane.webp"]').waitFor()
- await press('[data-tank=moss]')
- await q('#world image[href*="lng.webp"]').waitFor()
- await press('#inside button')
- await press('#schematic')
- assert.equal(await page.locator('#world image').count(),0)
- assert(await page.locator('#world path').count()>0)
- await press('#schematic')
- await q('#world image').waitFor()
  assert.deepEqual(errors,[])
  await page.close()
- console.log(engine,touch?'touch':'mouse',keys.length,'scenes,',count,'anchors, enlargement, legacy map and LNG variants PASS')
+ console.log(engine,touch?'touch':'mouse',keys.length,'scenes,',count,'places, enlargement and',all.length,'saved map links PASS')
 }
 ;(async()=>{
  const browser=await ({chromium,webkit})[engine].launch()

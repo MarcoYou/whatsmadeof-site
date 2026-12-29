@@ -74,7 +74,7 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 - 고정 상태에서 위아래로 쓸면 페이지를 스크롤한다. 회전 중에는 그림 바깥을 쓴다. 두 손가락이나 키보드의 `+`, `-`로 확대·축소하고 회전 모드에서 방향키로 15도씩 돌린다. 초기화 버튼 또는 `Home`, `0`으로 처음 크기와 각도를 복원한다.
 - 모바일과 데스크톱에서 방향 선택, 회전, 레이어 버튼은 상단 한 줄에 놓인다. 도면 영역은 회전 중에도 같은 크기를 유지한다. 로컬 서버에서 Playwright로 `node _tools/check_orbit_layout.cjs http://127.0.0.1:8000/ webkit`을 실행해 버튼 간격과 캔버스 위치, DGX 스파크를 다시 잠근 뒤 원본 도면과 배율이 복원되는지 확인한다. 마지막 인수로 `chromium`도 지원한다.
 - `node _tools/build-solids.mjs`로 신뢰할 수 있는 원본 제품 도면에서 부품별 입체 형상을 생성한다. 특정 제품만 생성할 때는 제품 슬러그를 인수로 준다. `node _tools/check_solids.mjs`로 전 제품의 부품 키와 입체 형상을 확인한다. Node.js 24에서 검증했다. 입체 화면은 분해 위치와 형상의 일부를 보완한 설명용 모델이다. 실측 CAD나 실제 제조사 핀 배열을 나타내지 않는다. WebGL을 쓸 수 없는 환경에서는 원래 도면을 이용할 수 있다.
-- [산업 전경](explore.html#sage/starship/scenes/orbit/starship)은 17종의 도면을 제공한다. [배터리 공장](explore.html#sage/starship/scenes/cells/coat) 등에서 설비를 선택하면 위치가 표시된다. 그림을 누른 뒤 **확대**를 선택하면 그 위치 주변을 자세히 볼 수 있다. 이전 주소 `#scene`에서도 같은 그림을 쓰며 **도해**로 기존 동작 설명을 열 수 있다.
+- [산업 전경](explore.html#sage/starship/scenes/orbit/starship)은 지금 제공하는 제품이 있는 분야만 보여 준다. [배터리 공장](explore.html#sage/starship/scenes/cells/coat) 등에서 설비를 선택하면 위치가 표시된다. 그림을 누른 뒤 **확대**를 선택하면 그 위치 주변을 자세히 볼 수 있다. 이전 주소 `#scene`은 같은 분야와 위치의 전경으로 연결한다.
 - 스타십과 스타링크에서 **회전**을 선택해도 보기 배율과 도면 구도를 유지한다. 처음 드래그하거나 특정 방향을 선택하면 실제 회전이 시작된다. **기본**에서 원본 구도로 돌아간다. [전경과 스타십 도면 생성·검사](_tools/scene-review.md)에 재생성 순서와 한계를 기록했다.
 - 기존 제품 주소는 `assets/sage/desk/entry.js`로 연결한다. `ai-gpu.html#L0-0`은 `explore.html#sage/ai-gpu/L0-0`에서 열린다. 제품별 기존 도구가 필요한 경우에만 원래 주소에 `?original=1`을 붙인다.
 - 공급망은 `#sage/automotive-tesla-model-y/supply/root/cards`에서 확인한다. `root` 대신 부품 키를 지정할 수 있다. 보기는 `map`, `cards`, `table` 중 하나를 쓰고 `?firm=기업ID`로 범위를 좁힌다. 지구본의 선은 예시다. 기업과 부품의 관계는 개별 근거 유형과 원문을 확인한다.

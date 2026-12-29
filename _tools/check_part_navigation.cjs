@@ -1,6 +1,7 @@
 // node _tools/check_part_navigation.cjs http://127.0.0.1:8000/ [chromium|webkit]
 const assert=require('node:assert/strict')
 const {chromium,webkit}=require('playwright')
+const {offered}=require('./offered.cjs')
 const [base='http://127.0.0.1:8000/',engine='chromium']=process.argv.slice(2)
 
 async function verify(browser,touch){
@@ -69,7 +70,9 @@ async function verify(browser,touch){
  await ready('L5')
  await page.goForward()
  await ready()
- const single='lng-invar'
+ // One group only: there is no sibling to step to.
+ const {single}=await offered()
+ assert(single,'the site offers no drawing with one group')
  await page.goto(new URL('explore.html#sage/'+single,base).href)
  await ready(null,single)
  await move('down')

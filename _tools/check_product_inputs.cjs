@@ -1,15 +1,16 @@
-// Exercise each public product with native Playwright input. URL needs a trailing slash.
+// Exercise each product that the site offers with native Playwright input. URL needs a trailing slash.
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const {readFileSync}=require('node:fs')
 const {join}=require('node:path')
+const {offered}=require('./offered.cjs')
 const [base='http://127.0.0.1:8000/',only='',...slugs]=process.argv.slice(2)
 const {products}=JSON.parse(readFileSync(join(__dirname,'../assets/sage/supply/index.js'),'utf8').replace(/^export default /,'').trim().replace(/;$/,''))
-async function run(browser,mode,errors){
+async function run(browser,mode,errors,site){
  const touch=mode==='touch'
  const page=await browser.newPage({viewport:touch?{width:390,height:844}:{width:1440,height:956},isMobile:touch,hasTouch:touch,reducedMotion:'reduce'})
  page.setDefaultTimeout(30000)
- const keys=slugs.length?slugs:Object.keys(products)
+ const keys=slugs.length?site.examples(slugs):site.drawings
  let slug,passed=0
  page.on('pageerror',e=>errors.push([mode,slug,e.message]))
  page.on('response',r=>{if(r.status()>=400)errors.push([mode,slug,r.status(),r.url()])})
@@ -64,9 +65,10 @@ async function run(browser,mode,errors){
  console.log(mode,passed,'of',keys.length)
 }
 ;(async()=>{
+ const site=await offered()
  const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
  const errors=[]
- try{for(const mode of only?[only]:['mouse','touch'])await run(browser,mode,errors)}
+ try{for(const mode of only?[only]:['mouse','touch'])await run(browser,mode,errors,site)}
  finally{await browser.close()}
  assert.deepEqual(errors,[])
 })().catch(e=>{console.error(e);process.exitCode=1})

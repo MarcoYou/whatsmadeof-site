@@ -3,6 +3,7 @@ const {chromium,webkit}=require('playwright')
 const assert=require('node:assert/strict')
 const {readFileSync}=require('node:fs')
 const {checkProjection}=require('./check_transparency.cjs')
+const {offered}=require('./offered.cjs')
 const {join}=require('node:path')
 const [base='http://127.0.0.1:8000/',engine='chromium',mode='mouse',subset='all']=process.argv.slice(2)
 const touch=mode==='touch'
@@ -12,6 +13,7 @@ const {products}=JSON.parse(read('supply/index.js').replace(/^export default /,'
 const stateFor=slug=>slug==='battery-process'?'process':'partial'
 
 async function verify(browser){
+ const site=await offered()
  const errors=[],requests=[]
  const page=await browser.newPage({viewport:touch?{width:390,height:844}:{width:1440,height:900},
   isMobile:touch,hasTouch:touch,reducedMotion:'reduce'})
@@ -20,6 +22,7 @@ async function verify(browser){
  page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
  page.on('request',r=>{if(/\/solids\/|\/three-r/.test(r.url()))requests.push(r.url())})
  await page.addInitScript(()=>{
+  if(location.href==='about:blank')return // It has no storage.
   // Seed the old persistent option. Observe even state changes that happen
   // within a single paint, before Playwright can take a screenshot.
   localStorage.setItem('wmo-rotate-drawing','true')
@@ -89,19 +92,27 @@ async function verify(browser){
  if(subset!=='history'){
   const totals={}
   let count=0
-  for(const slug of Object.keys(products)){
+  for(const slug of site.drawings){
    await go(slug)
    await fresh(slug)
    const v=stateFor(slug)
    totals[v]=(totals[v]||0)+1
    if(++count%25===0)console.log(engine,mode,count,slug)
   }
+  // A saved address of a drawing that the site keeps only as a record opens the list.
+  for(const slug of site.archived){
+   await page.evaluate(url=>{location.href=url},new URL('explore.html#sage/'+slug,base).href)
+   await page.waitForFunction(()=>location.hash==='#sage/starship/catalog'&&document.querySelector('.desk[data-screen=catalog]'))
+  }
+  console.log(engine,mode,'PASS',site.archived.length,'archived addresses open the catalogue')
+  // The site leads back to a list that this visit has seen. The next test needs a visit without one.
+  await page.goto('about:blank')
   assert.deepEqual(requests,[],'unexpected 3D loads')
   assert.deepEqual(errors,[])
   console.log(engine,mode,'PASS initial frames, root information, no preselection and saved rotation ignored',count,totals)
  }
  if(subset!=='drawings'){
-  const rocket='space-starship',other='semiconductor-hbm'
+  const rocket='space-starship',[other]=site.examples(['semiconductor-socamm'])
   await go(rocket,'starship/L0-1','L0-1')
   await fresh(rocket,'L0-1')
   assert.equal(await q('[data-action=overview]').isHidden(),touch)

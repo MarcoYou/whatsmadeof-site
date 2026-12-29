@@ -5,10 +5,13 @@ const {readFileSync}=require('node:fs')
 const {join}=require('node:path')
 const {gunzipSync}=require('node:zlib')
 const rocket='space-starship'
-let lastSlug,art
-function original(slug){
- if(lastSlug!==slug){
-  if(slug===rocket){
+let last,art
+// A handset has no file of its own: the page draws it from the measures of the model.
+async function original(slug,variant){
+ const id=slug+'/'+(variant||'')
+ if(last!==id){
+  if(variant)art=(await import('../assets/sage/desk/phone-geometry.js')).phoneDrawing(variant)
+  else if(slug===rocket){
    const file=readFileSync(join(__dirname,'../assets/sage/rocket.js'),'utf8')
    const source=JSON.parse(file.split('const sageRocketArt = ')[1])
    let i=0
@@ -19,10 +22,11 @@ function original(slug){
    const source=JSON.parse(readFileSync(join(__dirname,'../assets/sage/models',slug+'.json'),'utf8'))
    art=source.gzip?JSON.parse(gunzipSync(Buffer.from(source.gzip,'base64'))):source
   }
-  lastSlug=slug
+  last=id
  }
  return art
 }
+const shell=async(slug,source)=>source.skinKeys?new Set(source.skinKeys):(await import('../assets/sage/desk/skin.js')).shellKeys(slug,source)
 function inspectSvg(m){
  const svg=m.querySelector(':scope > svg'),inverse=svg.getScreenCTM().inverse()
  const alpha=el=>{
@@ -54,12 +58,12 @@ function sameRows(rows,source,label){
  })
 }
 async function checkProjection(model,slug,mode){
- const source=original(slug)
+ const source=await original(slug,await model.getAttribute('data-variant'))
  const {frames,partial,exterior,panelOffsets}=source
  const {rows,skins,box}=await model.evaluate(inspectSvg)
  const label=slug+' '+mode
  const ghost=mode==='partial'
- const outer=ghost&&(await import('../assets/sage/desk/skin.js')).shellKeys(slug,source)
+ const outer=ghost&&await shell(slug,source)
  if(ghost){
   assert(skins.length,label+' missing translucent shell')
   assert(skins.every(([a])=>a===.5),label+' shell must be 50% opaque')
@@ -106,9 +110,8 @@ function readScene(){
  window.layerMeshes.clear()
  return parts
 }
-async function checkOrbit(slug,[partial,exploded,assembled,again]){
- const {shellKeys}=await import('../assets/sage/desk/skin.js')
- const outer=shellKeys(slug,original(slug))
+async function checkOrbit(slug,[partial,exploded,assembled,again],variant){
+ const outer=await shell(slug,await original(slug,variant))
  assert(assembled.length&&exploded.length,slug+' 3D missing opaque scene')
  assert(partial.some(m=>m.opacity===.5),slug+' 3D missing translucent shell')
  assert(partial.some(m=>m.opacity===1),slug+' 3D missing opaque interior')

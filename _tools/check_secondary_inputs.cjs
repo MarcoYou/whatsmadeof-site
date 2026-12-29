@@ -39,42 +39,20 @@ async function check(browser,touch,errors){
    await p.mouse.move(x+60,y+8,{steps:5});await p.mouse.up()
   }
  }
+ const arrive=async(hash,content)=>{
+  await q('html[data-ready=yes] '+content).waitFor()
+  assert.equal(new URL(p.url()).hash,hash)
+  assert.equal(await p.locator('#themeSwitch,#world,#industryMore').count(),0,'the old screen is gone')
+ }
  await p.route('https://**',r=>r.abort())
  p.on('pageerror',e=>errors.push([mode,p.url(),e.message]))
  const cases={
-  'explore.html#scene/campus':async()=>{
-   for(const s of ['#themeSwitch','#openSearch'])await press(s)
-   await fill('#findPart','배터리')
-   await q('#matches a').waitFor()
-   for(const s of ['#lookup form button','#showThemes','#themesDialog form button','#play','#closer','#farther','#resetMap'])await press(s)
-   await drag('#map')
-   await press('button.place')
-   await q('#inside button').waitFor()
-   await drag('#map')
-   assert(await q('#inside').isVisible())
-   await press('#inside button')
-   await q('#inside').waitFor({state:'hidden'})
-  },
-  'explore.html#industry':async()=>{
-   await press('#industryMore')
-   await select('#industryType')
-   await q('#industryType').selectOption({index:0})
-   await fill('#industryQuery','배터리')
-   await press('#industryHits a')
-   await q('.im-node').waitFor()
-  },
-  'explore.html#learn':async()=>{
-   await press('[data-lj="1"]')
-   await press('[data-lj="0"]')
-  },
-  'explore.html#ai':async()=>{
-   await select('#aiGroup')
-   await q('#aiGroup').selectOption({index:0})
-   await fill('#aiSearch','HBM')
-   await fill('#aiSearch','')
-   await press('button.sec:not(.on):visible')
-   await q('button.sec.on').waitFor()
-  },
+  // The old map, the industry map, the principles and the AI list now lead
+  // to the screens that took their place.
+  'explore.html#scene/campus':()=>arrive('#sage/starship/scenes/campus','.page-layout.scenes .scene-zoom img'),
+  'explore.html#industry':()=>arrive('#sage/starship/catalog','#catalogResults .family-card'),
+  'explore.html#learn':()=>arrive('#sage/starship/catalog','#catalogResults .family-card'),
+  'explore.html#ai':()=>arrive('#sage/starship/catalog','#catalogResults .family-card'),
   'chip.html':async()=>{
    await select('#period')
    await select('#object')
@@ -147,6 +125,7 @@ async function check(browser,touch,errors){
  for(const [path,fn] of Object.entries(cases)){
   if(filter.length&&!filter.some(key=>path.includes(key)))continue
   try{
+   await p.goto('about:blank')
    await p.goto(new URL(path,base).href,{waitUntil:'domcontentloaded'})
    await fn()
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow')
