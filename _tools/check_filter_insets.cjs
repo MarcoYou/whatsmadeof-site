@@ -20,13 +20,15 @@ async function check(page,id){
    inset:r.right-i.right,center:Math.abs(y-r.top-r.height/2),
    gap:parseFloat(css.paddingInlineEnd)-(r.right-i.left),
    clickable:document.elementFromPoint(x,y)===el, height:r.height,
+   // A finger needs 44px. A mouse works the size that it sees.
+   least:matchMedia('(pointer:coarse)').matches?44:32,
    named:!!el.getAttribute('aria-label')&&icon.getAttribute('aria-hidden')==='true'
   }
  })
  const message=id+' '+JSON.stringify(result)
  assert(result.visible&&!result.nativeArrow&&result.named,message)
  assert(result.center<=1&&result.inset>=15&&result.gap>=7,message)
- assert(result.clickable&&result.height>=44,message)
+ assert(result.clickable&&result.height>=result.least,message)
 }
 
 ;(async()=>{

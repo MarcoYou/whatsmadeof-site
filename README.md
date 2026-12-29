@@ -79,6 +79,7 @@ diff -qr -x .nojekyll -x .git -x README.md ../flat-export ../preview
 - 기존 제품 주소는 `assets/sage/desk/entry.js`로 연결한다. `ai-gpu.html#L0-0`은 `explore.html#sage/ai-gpu/L0-0`에서 열린다. 제품별 기존 도구가 필요한 경우에만 원래 주소에 `?original=1`을 붙인다.
 - 공급망은 `#sage/automotive-tesla-model-y/supply/root/cards`에서 확인한다. `root` 대신 부품 키를 지정할 수 있다. 보기는 `map`, `cards`, `table` 중 하나를 쓰고 `?firm=기업ID`로 범위를 좁힌다. 지구본의 선은 예시다. 기업과 부품의 관계는 개별 근거 유형과 원문을 확인한다.
 - 제품의 원본 투영과 레이어는 `assets/sage/desk/drawing.js`가 렌더링한다. 이 폴더의 스타일과 서체는 Sage, Geist, IBM Plex Sans KR, 아이콘은 Phosphor를 사용한다. 사용권은 상위 폴더와 `type/`에 있다.
+- 글자, 단추, 여백의 크기는 `assets/sage/desk/sizes.css` 한 파일에서 자리별로 정한다. 스타일 중 맨 뒤에 읽으며 색, 그림자, 도면은 다루지 않는다. 마우스 화면은 본문 14px, 이름과 단추 13px, 주석 12px이고 휴대폰은 본문 15px, 이름과 단추 14px, 주석 12px이다. 한 줄에 놓인 단추와 입력 칸은 보이는 높이가 같다(마우스 32px, 터치 36px). 터치 화면에서는 보이는 크기와 별개로 누르는 영역을 44px로 유지하고, 구성 부품 목록의 한 줄만 40px로 둔다. 크기를 바꾸면 `check_filter_insets.cjs`와 `check_home_switch.cjs`로 누르는 영역을 확인한다.
 - 2026-12-27에 대조한 `assets/sage/desk/soft-sage.css`와 `icons-sage.css`는 Marco 디자인 키트 1.1.0의 파일과 일치한다. 두 파일의 SHA-256 앞 16자리를 키트의 `kit/releases.json`과 비교해 버전을 확인한다. 새 모션 예제를 적용하기 전에 프로젝트에 필요한 스타일과 동작이 있는지 확인한다.
 - `assets/sage/desk/brands/index.json`은 기업 ID를 로컬 PNG 파일에 연결한다. 식별용 로고의 권리는 각 권리자에게 있으며 출처는 `credits.json`에 기록한다. 확인하지 못한 로고에는 회사명 첫 글자를 표시한다.
 - `brands/kinds.json`은 파일별 여백과 크기 설정이다. 색면은 `full`, 가로형은 `word`, 가장자리에 닿는 심벌은 `edge`, 자체 여백이 있는 심벌은 배경에 따라 `white` 또는 `mark`, 작은 원본은 `low`로 분류한다. 테마별 음각은 로고 위에 겹치는 CSS로 처리한다.

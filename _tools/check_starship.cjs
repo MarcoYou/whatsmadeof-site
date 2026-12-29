@@ -42,7 +42,9 @@ async function check(browser,touch){
  })
  const initial=await geometry()
  const [[mx,my,mw,mh],[bx,by,bw,bh],[rx,ry],[sx,sy]]=initial.slice(1,5)
- assert(bx>mx+mw/2&&by+bh<=my+1&&bw>=44&&bh>=44,'lock target above the right of the drawing')
+ // A finger needs 44px. A mouse works the size that it sees.
+ const least=touch?44:32
+ assert(bx>mx+mw/2&&by+bh<=my+1&&bw>=least&&bh>=least,'lock target above the right of the drawing')
  assert(bx+bw<=sx+.1&&Math.abs(by-sy)<1&&rx<mx+mw/2&&ry>=my+mh-1,'top and bottom control positions')
  await press('[data-action=in]')
  const zoomed=await geometry()

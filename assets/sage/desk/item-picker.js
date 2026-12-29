@@ -140,7 +140,8 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
   const up=kind==='makers'?(above>=256||above>below):below<256&&above>below
   const space=Math.max(100,up?above:below)
   const width=Math.min(innerWidth-16,Math.max(288,Math.min(360,row.width+16)))
-  opts.style.maxHeight=Math.min(264,Math.max(36,Math.floor((space-72)/44)*44))+'px'
+  const step=parseFloat(getComputedStyle(opts).getPropertyValue('--touch-target'))||44
+  opts.style.maxHeight=Math.min(6*step,Math.max(36,Math.floor((space-72)/step)*step))+'px'
   pop.dataset.side=up?'up':'down'
   pop.style.width=width+'px'
   pop.style.left=Math.max(8,Math.min(innerWidth-width-8,row.left+(row.width-width)/2))+'px'

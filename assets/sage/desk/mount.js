@@ -4,7 +4,7 @@ import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonName
 import {phoneRows,phoneFirms,phoneNames,phoneMarkets} from './phone-supply.js?v=ch1'
 import {foldables} from './foldables.js'
 import {modelIndex} from './item-catalog.js?v=duo2'
-import {itemFilter,itemPicker} from './item-picker.js?v=ch1'
+import {itemFilter,itemPicker} from './item-picker.js?v=size1'
 import {storyCard} from './item-story.js?v=fold1'
 import {partNav} from './part-nav.js'
 import {segment,selectSegment} from './segments.js?v=seg1'

@@ -1,0 +1,168 @@
+/* Sizes, place by place. This file loads last and changes no colour, shadow or drawing.
+   The kit's own files stay as they are, so a new version of the kit can replace them.
+
+   place                      mouse   tablet  phone
+   maker or page name          26      26      20
+   heading of a card           17      17      17
+   text to read                14      14      15
+   names, buttons, lists       13      14      14
+   notes and units             12      12      12
+   what you see of a button    32      36      36
+   what a press can hit        32      44      44  */
+
+/* 1. Phone, and every screen that a finger works. */
+.desk{
+ --fs-display:26px;--lh-display:31px;--fs-title:20px;--lh-title:26px;
+ --fs-heading:17px;--lh-heading:23px;--fs-value:20px;--lh-value:26px;
+ --fs-body:15px;--lh-body:23px;--fs-label:14px;--lh-label:19px;--fs-caption:12px;--lh-caption:17px;
+ --space-2:7px;--space-3:10px;--space-4:14px;--space-5:16px;--space-6:20px;--space-7:28px;--space-8:34px;--space-9:44px;--space-10:58px;
+ --radius-card:22px;--radius-tile:16px;--radius-media:26px;
+ --d-gutter:16px;--d-stack:16px;
+ --row:40px;--face:36px;--side:52px;--bar:44px;
+}
+
+/* 2. From a tablet up: text to read stands closer to its list. */
+@media(min-width:721px){
+ .desk{--fs-title:26px;--lh-title:32px;--fs-body:14px;--lh-body:21px;--d-gutter:26px}
+}
+
+/* 3. A mouse points at a pixel, so the button is as small as it looks. */
+@media(min-width:721px) and (hover:hover) and (pointer:fine){
+ .desk{
+  --fs-label:13px;--lh-label:18px;--lh-caption:16px;
+  --space-2:6px;--space-3:9px;--space-4:12px;--space-5:14px;--space-6:18px;--space-7:26px;--space-8:32px;--space-9:36px;--space-10:52px;
+  --radius-card:20px;--radius-tile:13px;--radius-media:24px;
+  --touch-target:32px;--row:31px;--face:32px;--face-inset:0px;--side:48px;--bar:34px;
+ }
+ .desk .stage{--face-inset:0px}
+}
+
+/* 4. What you see of a button is smaller than what a finger can hit.
+   Buttons, fields and segments that stand in one row show one height: --face. */
+.desk{--spare:calc((var(--touch-target) - var(--face)) / 2)}
+.desk :is(.tools>.tool,.visits,.subhead .pill,.supply-pager .tool,dialog>.line .tool,.saved-link,.supplier .disclosure){position:relative;isolation:isolate;background:none;box-shadow:none}
+.desk :is(.tools>.tool,.visits,.subhead .pill,.supply-pager .tool:enabled,dialog>.line .tool,.saved-link,.supplier .disclosure)::before{
+ content:"";position:absolute;z-index:-1;inset:var(--spare) 0;pointer-events:none;
+ border-radius:var(--pill);background:var(--pick-look);box-shadow:var(--pick-lift)
+}
+.desk :is(.tools>.tool,.supply-pager .tool:enabled,dialog>.line .tool)::before{inset:var(--spare)}
+.desk :is(.saved-link[aria-current],.supplier .disclosure[aria-expanded=true])::before{background:var(--well);box-shadow:var(--press-sm)}
+.desk .visits button:enabled:is(:hover,:focus-visible){background:none}
+/* A field is pressed in, so a clear edge above and below gives the finger its room. */
+.desk :is(header .search,.page-card input,.page-card select,.scope-field,#inside input){
+ height:var(--touch-target);min-height:var(--touch-target);padding-block:0;
+ border:0 solid transparent;border-block-width:var(--spare);background-clip:padding-box
+}
+.desk .scope-field select{inset:calc(-1 * var(--spare)) 0;height:var(--touch-target);min-height:0;border:0}
+/* A long name may take a second line, and the field grows with it. */
+.desk .scope-field{height:auto}
+.desk .scope-choice{min-height:0;padding-block:3px;width:100%}
+.desk .scope-field select{height:calc(100% + 2 * var(--spare))}
+/* Segments made of buttons: the track is as low as the ones beside it, the buttons keep their height. */
+.desk .kit-seg:has(>button){padding-block:0;background:none;box-shadow:none}
+.desk .kit-seg:has(>button)::after{
+ content:"";position:absolute;z-index:-2;inset:var(--spare) 0;pointer-events:none;
+ border-radius:var(--pill);background:var(--seg-track,var(--well));box-shadow:var(--press-sm)
+}
+.desk .kit-seg:has(>button)::before{inset-block:calc(var(--spare) + 3px)}
+.desk .kit-seg>button:active{box-shadow:none}
+/* Segments made of radios already keep a full hit area around a low track. */
+.desk :is(.theme,.supply-views,.catalog-switch){--seg-height:var(--face)}
+/* Each step is as wide as a press needs; 6px is the edge of the track. */
+.desk{--step:max(var(--touch-target),38px)}
+.desk .theme,.desk .catalog-switch{width:calc(2 * var(--step) + 6px)}
+.desk .supply-views{width:min(100%,calc(3 * var(--step) + 6px))}
+.desk .kit-seg .kit-icon,.desk .supply-views .kit-icon,.desk .catalog-switch .kit-icon{width:17px;height:17px}
+
+/* 5. Icons follow the words beside them. */
+:where(.desk) .kit-icon{width:18px;height:18px}
+.desk .kit-nav a .kit-icon{width:20px;height:20px}
+.desk :is(.flat,.map .line)>.kit-icon,.desk .stagehead>.pill .kit-icon,.desk .zoom-keys .kit-icon,.desk .drag-mode .kit-icon{width:16px;height:16px}
+.desk :is(.place,.fold,.leaf,.scope-note,.kind,.supplier-name,.source-part,.origin-link,.maker-source,.deep-mark,.inside-tree,.connection) .kit-icon,.desk .deep-mark{width:14px;height:14px}
+.desk .badge{width:30px;height:30px}
+.desk :is(.supplier .supplier-name,.company-summary) .badge{width:32px;height:32px}
+.desk :is(.company,.table-part,.item-chips,#popup) .badge{width:24px;height:24px}
+
+/* 6. The frame: the drawing gets the room that the panels give back. */
+.desk .brand svg{width:26px;height:26px}
+.desk .brand{font-size:16px;line-height:22px}
+.desk .identity h1{font-size:15px;line-height:20px}
+.desk .choose-product .kit-display{font-size:var(--fs-display);line-height:var(--lh-display)}
+.desk .choose-product .kit-icon{width:16px;height:16px}
+.desk .kit-nav{padding:5px;gap:var(--space-1)}
+.desk .kit-nav a{flex-basis:var(--touch-target)}
+@media(max-width:979px){
+ .desk header .search{border-width:var(--spare)}
+}
+/* The star keeps its place beside the name and does not push the lines apart. */
+.desk .identity .marked-name{margin-block:calc(-1 * var(--spare) - 2px)}
+.desk #tree .favorite{height:var(--row)}
+.desk :is(.root-label,.fold,.leaf,.inside-tree,.connection,.peer-links summary){min-height:var(--row)}
+.desk .parent .fold{width:var(--touch-target)}
+.desk #list{gap:var(--space-1)}
+.desk .page-row,.desk .row{padding-block:var(--space-2)}
+@media(min-width:1180px){
+ .desk{
+  grid-template-columns:var(--side) minmax(216px,.84fr) 2.46fr minmax(236px,.9fr);
+  grid-template-rows:var(--bar) 88px minmax(250px,1fr) clamp(204px,25vh,256px);
+  min-height:700px;height:min(100dvh,1020px);padding-block:22px;
+ }
+ .desk.route-open{grid-template-columns:var(--side) minmax(0,1fr);grid-template-rows:var(--bar) minmax(0,1fr);min-height:600px}
+}
+/* The list shows its stars all the time under a finger, so its names need more room. */
+@media(min-width:1180px) and (pointer:coarse){
+ .desk:not(.route-open){grid-template-columns:var(--side) minmax(224px,.9fr) 2.26fr minmax(272px,1.06fr);grid-template-rows:var(--bar) 96px minmax(250px,1fr) clamp(204px,25vh,256px)}
+}
+@media(min-width:980px) and (max-width:1179px){
+ .desk{grid-template-columns:var(--side) .95fr 1fr 1fr;grid-template-rows:var(--bar) 92px 440px auto 236px}
+ .desk.route-open{grid-template-columns:var(--side) minmax(0,1fr);grid-template-rows:var(--bar) minmax(0,1fr)}
+}
+@media(min-width:721px) and (max-width:979px){
+ .desk{grid-template-rows:var(--bar) 92px 420px auto 244px}
+ .desk.route-open{grid-template-rows:var(--bar) auto}
+}
+@media(max-width:720px){
+ .desk .choose-product .kit-display{font-size:18px;line-height:24px}
+ .desk .identity .origin .kit-heading{font-size:14px;line-height:19px}
+ .desk .kit-nav{padding:4px;width:min(320px,94%)}
+ .desk .lower{grid-template-rows:repeat(2,clamp(220px,62vw,268px))}
+ .desk .tray{height:460px}
+}
+
+/* 7. The supply chain: the name of a firm is a heading of a card, not of a page. */
+.desk .supplier h2 .supplier-name{font-size:15px;line-height:21px}
+.desk .supply-totals b{font-size:var(--fs-label)}
+.desk .supply-totals .kit-label{font-size:var(--fs-caption);line-height:var(--lh-caption)}
+.desk .supplier{padding:var(--space-4) var(--space-5) var(--space-3)}
+.desk .supplier .disclosure{padding-inline:var(--space-3)}
+@media(min-width:980px){
+ .desk .part-preview [data-img]{height:clamp(76px,calc((100dvh - 536px) / 2),176px)}
+ .desk .family-grid .catalog-tile img{height:clamp(104px,calc(50dvh - 224px),250px)}
+}
+@media(max-width:979px){
+ .desk .supplier .part-preview [data-img]{height:104px}
+}
+@media(min-width:721px){
+ .desk .supply-head .kit-title,.desk .subhead .kit-title{font-size:22px;line-height:28px}
+}
+@media(max-width:720px){
+ .desk :is(.supply-head,.subhead) .kit-title{font-size:var(--fs-title);line-height:var(--lh-title)}
+ .desk .supply-totals b{font-size:14px}
+ .desk .scope-choice{font-size:13px;line-height:17px}
+ .desk .supply-sheet .kit-label{font-size:13px;line-height:18px}
+}
+
+/* 8. Filters of the firms read like every other filter. */
+.desk .market-filters select{font-size:var(--fs-label)}
+/* The arrow keeps clear of the round end and of the words. */
+.desk .filter-picker{--picker-inset:15px}
+.desk .filter-picker>select{padding-inline-end:calc(var(--picker-inset) + var(--picker-icon) + 8px)}
+
+/* 9. Facts in a window stand as one list, in line with the text above. */
+.desk #inside>.quote{margin:0;padding:2px 0}
+
+/* 10. Safari zooms the page when a field under 16px takes the caret. */
+@media(pointer:coarse){
+ .desk :is(#findProduct,#firmSearch,#inside input[type=search]){font-size:16px}
+ .desk :is(#findProduct,#firmSearch,#inside input[type=search])::placeholder{font-size:var(--fs-label)}
+}

@@ -61,7 +61,11 @@ async function check(browser,touch){
      target:rect(pressed).left-rect(s).left,opacity:thumb.opacity,
      view:motion(s),theme:motion(document.querySelector('.theme')),
      reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,
-     size:[...s.querySelectorAll('input,button')].every(b=>rect(b).width>=44&&rect(b).height>=44)}
+     // A finger needs 44px. A mouse works the size that it sees.
+     size:[...s.querySelectorAll('input,button')].every(b=>{
+      const least=matchMedia('(pointer:coarse)').matches?44:32
+      return rect(b).width>=least&&rect(b).height>=least
+     })}
    })
    assert.deepEqual(actual.values,[value])
    assert.deepEqual(actual.view,actual.theme)
@@ -131,7 +135,7 @@ async function check(browser,touch){
     reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,duration:getComputedStyle(icon).transitionDuration,
     topRight:b.right<=split.left+.1&&Math.abs(b.top-split.top)<1&&Math.abs(head.right-split.right)<8,
     rootPath:path.right<=b.left+.1&&Math.abs(path.left-head.left)<8,
-    target:b.width>=44&&b.height>=44,icon:visible?.width&&visible.height&&icon.dataset.icon}
+    target:[b.width,b.height].every(n=>n>=(matchMedia('(pointer:coarse)').matches?44:32)),icon:visible?.width&&visible.height&&icon.dataset.icon}
   })
   assert.equal(state.pressed,String(rotating))
   assert.equal(state.mode,rotating?'rotate':'fixed')
