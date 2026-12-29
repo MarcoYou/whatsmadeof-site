@@ -1,6 +1,6 @@
 # 스마트폰 모델별 도면
 
-`electronics-phone`의 `model` 값이 정비 자료, 도면, 사양과 제조사 선택을 연결한다. 예를 들어 `explore.html#sage/electronics-phone/L1-2?model=iphone-16-pro`는 아이폰 16 Pro의 L자형 배터리를 연다. 모델을 지정하지 않으면 이 탭에서 마지막으로 선택한 모델을 사용한다. 선택 이력이 없으면 등록 순서상 첫 기종인 갤럭시 S25로 시작한다.
+`electronics-phone`의 `model` 값이 정비 자료, 도면, 사양과 제조사 선택을 연결한다. 예를 들어 `explore.html#sage/electronics-phone/L1-2?model=iphone-16-pro`는 아이폰 16 Pro의 L자형 배터리를 연다. 모델을 지정하지 않으면 이 탭에서 마지막으로 선택한 모델을 사용한다. 선택 이력이 없으면 등록 순서상 첫 기종인 갤럭시 S26으로 시작한다.
 
 ## 배치 기준
 
@@ -11,6 +11,8 @@
 | `iphone-16` | 71.6 × 147.6 × 7.8 | 세로 듀얼 카메라, 직사각형 셀, 오른쪽 세로형 탭틱 엔진 | [Apple 120648](https://support.apple.com/en-gb/120648) |
 | `iphone-16-plus` | 77.8 × 160.9 × 7.8 | 긴 직사각형 셀, 카메라와 상단 차폐판 사이의 간격, 하단 스피커 폭 | [Apple 120665](https://support.apple.com/en-us/120665) |
 | `iphone-16-pro` | 71.5 × 149.6 × 8.25 | 트리플 카메라, 라이다, 금속 L자형 셀, 짧은 기판과 가로형 탭틱 엔진 | [Apple 120805](https://support.apple.com/ko-kr/120805) |
+| `iphone-18-pro` | 71.9 × 150.0 × 8.75 | 카메라 부분까지 한 덩어리인 알루미늄 본체, 뒷면 유리와 그 안의 창, 냉각판을 겸한 배터리 받침, 왼쪽으로 팔이 뻗은 두 겹 기판 | [Apple 127390](https://support.apple.com/en-us/127390) |
+| `galaxy-s26` | 71.7 × 149.6 × 7.2 | 받침 위의 일렬 카메라 세 개, 화면으로 가는 검은 케이블과 두 갈래로 갈라지는 검은 케이블, 주황색 케이블, 왼쪽 하단 스피커 | [삼성 SM-S942B](https://www.samsung.com/uk/support/model/SM-S942BZKDEUB/) |
 | `galaxy-s25` | 70.5 × 146.9 × 7.2 | 일렬 카메라 세 개, 배터리 위 검은 케이블 두 개, 오른쪽 하단 충전 기판 | [삼성 SM-S931B](https://www.samsung.com/uk/support/model/SM-S931BZKDEUB/) |
 | `galaxy-s25-plus` | 75.8 × 158.4 × 7.3 | 더 긴 배터리와 리본 케이블, 오른쪽 안테나 배선과 넓은 하단 기판 | [삼성 SM-S936B](https://www.samsung.com/uk/support/model/SM-S936BZKDEUB/) |
 | `galaxy-s25-ultra` | 77.6 × 162.8 × 8.2 | 가로로 긴 5배 망원부와 별도 3배 카메라, 오른쪽 S펜 수납부, 왼쪽 충전 기판 | [삼성 SM-S938B](https://www.samsung.com/uk/support/model/SM-S938BZKDEUB/) |
@@ -23,6 +25,21 @@
 - [iFixit 아이폰 16·Plus](https://www.ifixit.com/News/100352/we-hot-wired-the-iphone-16)의 두 모델 병렬 스캔과 회전 영상, [16 Pro](https://www.ifixit.com/News/100693/more-modular-than-ever-before-iphone-16-pro-and-pro-max-teardown)의 Lumafield CT 영상에서 배터리 형태, 탭틱 엔진 방향과 맥세이프 자석의 위치를 확인했다. 16 Pro Max의 검은 배터리와 16 Pro의 금속 배터리를 구분했다.
 - [VRM24 S25](https://vrm24.com/instructions/how-to-disassemble-samsung-galaxy-s25-sm-s931) 4·9단계와 [S25 Ultra](https://vrm24.com/instructions/how-to-disassemble-samsung-galaxy-s25-ultra-sm-s938) 5·10단계 사진으로 코일 아래의 배선과 망원부 방향을 확인했다.
 - 유튜브 직접 재생이 차단되어 SamMobile에 공개된 [PBKreviews의 S25+ 분해 장면](https://www.sammobile.com/news/galaxy-s25-teardown-video-shows-easier-repair/)과 [JerryRigEverything의 울트라 카메라 링 분리 장면](https://www.sammobile.com/news/galaxy-s25-ultra-camera-rings-fake-teardown-video/)으로 케이블 경로와 렌즈 바깥쪽 링을 확인했다.
+
+## 2026년 기종 두 개
+
+`phones-2026.js`에서 갤럭시 S26의 화면 뒷면, 바닥, 기판과 케이블, 하단 충전부, 카메라, 무선충전 시트와 아이폰 18 Pro 전체를 그린다. S26의 유리, 옆면 틀, 배터리 몸체는 다른 갤럭시와 같은 코드를 쓰고 구멍과 절연선의 자리만 따로 준다. 오목한 윤곽과 뚫린 구멍은 같은 파일의 `plate`가 고정 그림과 회전 모형을 함께 만든다. 자리는 정비 사진 위에 본체 크기의 5mm 모눈을 얹어 읽었다. 화면 쪽에서 찍은 애플 사진은 좌우를 바꿔 읽었다.
+
+- **갤럭시 S26**: SM-S942X 수리 가이드 1.0(2026-03-06)의 45, 46, 57, 74, 84, 92, 115, 127~129, 145, 158, 161, 162쪽을 썼다. 분해도와 부품표, 무선충전 시트, 케이블이 꽂힌 상태와 뺀 상태, 기판의 양면, 화면 뒷면, 배터리를 들어낸 바닥이 나온다. 카메라 받침과 플래시, 옆 버튼은 [삼성 뉴스룸](https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-3%ec%84%b8%eb%8c%80-ai%ed%8f%b0-%ea%b0%a4%eb%9f%ad%ec%8b%9c-s26-%ec%8b%9c%eb%a6%ac%ec%a6%88-%ea%b3%b5%ea%b0%9c)의 공개 사진에서 쟀다. 왼쪽 검은 케이블(UB)은 화면으로, 두 갈래로 갈라지는 오른쪽 케이블(USB, SUB)과 주황색 케이블은 충전 기판으로 간다.
+- **아이폰 18 Pro**: 애플의 [분해도와 내부 사진](https://support.apple.com/en-us/127390), [뒷면 유리](https://support.apple.com/en-us/127397), [배터리](https://support.apple.com/en-us/127398), [카메라](https://support.apple.com/en-us/127399), [상단 스피커](https://support.apple.com/en-us/127401), 하단 스피커와 탭틱 엔진, 로직 보드 정비 사진과 [iFixit의 분해와 CT 촬영](https://www.ifixit.com/News/119329/inside-the-tiny-unfixable-eye-iphone-18-pro-and-pro-max-teardown)을 대조했다. 조립 순서는 [본체 교체 지침](https://support.apple.com/en-us/127413)을 따랐다. 배터리와 기판은 iFixit이 분해한 미국 eSIM 모델(4,288 mAh)이 기준이다. 유심 칸이 있는 모델은 [4,056 mAh](https://www.macrumors.com/2026/09/10/iphone-18-pro-max-battery-capacities-ram/)로 배터리가 작다. 배터리 받침은 애플의 정비 부품 구성에 따라 배터리와 함께 고른다.
+- 아이폰 18 Pro는 본체가 속을 가리므로 반분해에서 뒷면 유리와 본체를 함께 투명하게 한다. 이때 본체 안쪽의 검은 시트는 그리지 않는다. 배터리로 잘못 보이기 때문이다.
+- **그리지 않은 것**: 갤럭시 S26의 하단 스피커를 감싸 충전 기판을 덮는 검은 틀, 본체를 조이는 나사, 유심 받침. 아이폰의 유심 칸, 본체 옆면의 배선과 스프링.
+- 카메라가 튀어나온 높이는 두 기종 모두 공식 수치가 없다. 갤럭시 S26은 카메라까지 10.44mm라는 출시 전 [보도](https://www.gsmarena.com/samsung_reportedly_tweaked_the_galaxy_s26s_dimensions-news-70226.php), 아이폰 18 Pro는 출시 전 Pro Max 모형을 잰 [보도](https://www.macrumors.com/2026/04/23/iphone-18-pro-max-dummies-thicker-camera-plateau/)에 맞춘 추정이다. 속의 높이 배분도 설명용이다.
+- `node _tools/phone-plan.mjs <모델> <결과.png> L0-0`은 뒷면에서 수직으로 내려다본 그림을 1mm당 14화소로 만든다. 같은 크기로 줄인 정비 사진 옆에 놓고 **부품마다** 대조한다. 가려진 부품은 덮는 부품의 키를 빼고 다시 만든다. `front`를 붙이면 화면 쪽에서 본다.
+
+## 색
+
+기본 색은 제조사가 파는 색 가운데 밝은 색으로 한다(2026-12-29 사용자 결정). 갤럭시 S26은 스카이 블루, 아이폰 18 Pro는 실버, 갤럭시 S25+는 실버 쉐도우다. 색값은 제품 사진에 맞춘 근사치다.
 
 ## 폴더블 세 기종
 
@@ -42,7 +59,7 @@
 ## 모델 추가 및 검증
 
 1. `evidence/phones.json`에 고정 ID, 사양 출처와 별도의 `layout` 수리 자료를 등록한다. `family_model.layout_url`은 이 정비 자료의 주소다. 같은 기종의 출처만 정보 카드에 노출한다.
-2. `assets/sage/desk/phone-geometry.js`의 `layouts` 또는 `foldables.js`의 `foldables`에 치수와 주요 위치를 mm로 입력한다. 고정 SVG와 회전용 메시가 같은 좌표와 분해 변위를 사용한다. 반분해는 완조립 위치에 후면 덮개 불투명도 0.5를 적용한다. 프레임의 가까운 쪽 모서리를 내부 모듈보다 나중에 그려 옆면을 가린다.
+2. `assets/sage/desk/phone-geometry.js`의 `layouts` 또는 `foldables.js`의 `foldables`에 밝은 기본 색과 치수와 주요 위치를 mm로 입력한다. 고정 SVG와 회전용 메시가 같은 좌표와 분해 변위를 사용한다. 반분해는 완조립 위치에 후면 덮개 불투명도 0.5를 적용한다. 프레임의 가까운 쪽 모서리를 내부 모듈보다 나중에 그려 옆면을 가린다.
 3. `L0-0` 후면 커버와 코일, `L0-1` 프레임, `L1-0` 메인보드, `L1-1` 카메라, `L1-2` 배터리, `L1-3` 충전부, `L2-0` OLED, `L2-1` 유리의 기존 탐색 키를 유지한다. 여러 위치에서 그린 한 부품은 동일 키로 선택된다. 하위 부품 및 관련 기업 데이터는 제품군 단위이므로 모델별 공급 관계는 별도 근거가 있어야 한다.
 4. `_tools/check_phones.mjs`의 치수·카메라 수와 `_tools/check_poc.mjs`의 모델 수를 갱신한 뒤 저장소 루트에서 아래 명령으로 생성하고 검증한다. 미리보기에는 Playwright와 Chromium이 필요하다.
 

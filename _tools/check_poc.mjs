@@ -48,13 +48,13 @@ assert.deepEqual(scene.views.v[1],[['keep']])
 assert.equal(scene.places.keep[3],phone)
 
 assert.deepEqual(new Set(handsets.map(m=>m.series)),new Set(['갤럭시','아이폰']))
-assert.equal(handsets.length,9)
+assert.equal(handsets.length,11)
 for(const m of handsets){
  assert.equal(modelFor(m.id),m)
  assert.equal(m.firm,m.series==='갤럭시'?'005930':'co-703850687b')
  assert.equal(m.basis,'official')
 }
-for(const [query,id] of [['아이폰 듀오','iphone-duo'],['iPhone Duo','iphone-duo'],['제트플립','galaxy-z-flip8'],['제트폴드','galaxy-z-fold8'],
+for(const [query,id] of [['갤럭시 S26','galaxy-s26'],['아이폰 18 프로','iphone-18-pro'],['iPhone 18 Pro','iphone-18-pro'],['아이폰 듀오','iphone-duo'],['iPhone Duo','iphone-duo'],['제트플립','galaxy-z-flip8'],['제트폴드','galaxy-z-fold8'],
  ['Galaxy Z Flip8','galaxy-z-flip8'],['Galaxy Z Fold8','galaxy-z-fold8'],['갤럭시 S25+','galaxy-s25-plus'],['Galaxy S25 Ultra','galaxy-s25-ultra'],['아이폰 16 프로','iphone-16-pro'],['iPhone 16 Plus','iphone-16-plus']]){
  const matches=itemFilter(query,[],()=>[],()=>'')
  assert.deepEqual(handsets.filter(m=>matches(m.firm,m)).map(m=>m.id),[id])

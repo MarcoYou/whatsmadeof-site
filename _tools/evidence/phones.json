@@ -2,6 +2,22 @@
   {
     "firm": "005930",
     "series": "갤럭시",
+    "short": "S26",
+    "name": "갤럭시 S26",
+    "spec": "스카이 블루 · 엑시노스 2600 · 후면 50 MP + 12 MP + 10 MP",
+    "url": "https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-3%ec%84%b8%eb%8c%80-ai%ed%8f%b0-%ea%b0%a4%eb%9f%ad%ec%8b%9c-s26-%ec%8b%9c%eb%a6%ac%ec%a6%88-%ea%b3%b5%ea%b0%9c",
+    "source": "삼성전자 뉴스룸 · 갤럭시 S26 시리즈 공개",
+    "reason": "삼성전자가 발표한 갤럭시 S26의 국내 출시 사양입니다.",
+    "variant": "galaxy-s26",
+    "layout": {
+      "url": "https://www.samsung.com/uk/support/model/SM-S942BZKDEUB/",
+      "source": "갤럭시 S26 수리 가이드",
+      "reason": "SM-S942X 수리 가이드 1.0의 분해도와 사진(45, 46, 57, 74, 84, 92, 115, 127~129, 145, 158, 161, 162쪽)을 본체 크기에 맞춰 놓고 읽었습니다. 부품의 세부 치수와 배선은 근사치입니다. 카메라가 튀어나온 높이는 출시 전 보도에 맞춘 추정치입니다."
+    }
+  },
+  {
+    "firm": "005930",
+    "series": "갤럭시",
     "short": "S25",
     "name": "갤럭시 S25",
     "spec": "스냅드래곤 8 엘리트 · 256 GB · 512 GB",
@@ -45,6 +61,22 @@
       "url": "https://www.samsung.com/uk/support/model/SM-S938BZKDEUB/",
       "source": "갤럭시 S25 울트라 수리 가이드",
       "reason": "수리 가이드의 분해도와 기판 사진을 바탕으로 그렸습니다. 부품의 세부 치수와 배선은 근사치입니다."
+    }
+  },
+  {
+    "firm": "co-703850687b",
+    "series": "아이폰",
+    "short": "18 Pro",
+    "name": "아이폰 18 Pro",
+    "spec": "실버 · A20 Pro · 후면 48 MP + 48 MP + 48 MP",
+    "url": "https://www.apple.com/kr/iphone-18-pro/specs/",
+    "source": "Apple · iPhone 18 Pro 제품 사양",
+    "reason": "제조사가 공개한 국내 출시 색상과 제품 사양입니다.",
+    "variant": "iphone-18-pro",
+    "layout": {
+      "url": "https://support.apple.com/en-us/127390",
+      "source": "아이폰 18 Pro 내부 보기",
+      "reason": "애플의 분해도와 정비 사진, iFixit의 분해 사진과 CT 촬영을 본체 크기에 맞춰 놓고 읽었습니다. 배터리와 기판은 유심 칸이 없는 미국 모델이 기준입니다. 부품의 세부 치수와 배선은 근사치입니다. 카메라가 튀어나온 높이는 출시 전 보도에 맞춘 추정치입니다."
     }
   },
   {

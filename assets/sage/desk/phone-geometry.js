@@ -4,6 +4,7 @@
 import {orthographic} from './orthographic.js'
 import {phoneHinge,splitLeaves,articulate,spine} from './hinge.js'
 import {foldables,drawFoldable} from './foldables.js?v=duo2'
+import {galaxyS26,iphone18Pro} from './phones-2026.js?v=phone26'
 export const layouts={
  ...foldables,
  'iphone-16':{
@@ -24,6 +25,20 @@ export const layouts={
   cell:[5.7,46.2,62.3,129],elbow:[44.5,100.4],board:[45.5,34,67.5,99.5],haptic:[41,130,60,139],
   note:'금속으로 감싼 L자형 배터리가 기판 아래까지 이어집니다. 위쪽에는 후면 카메라 세 개와 거리를 재는 라이다 센서가 있습니다.'
  },
+ 'iphone-18-pro':{
+  size:[71.9,150,8.75,11.8],finish:['#d8d9dc','#85888f','#fcfcfd'],apple:true,pro:true,own:iphone18Pro,
+  lenses:[[14.1,13.5,7.75],[14.1,33,7.75],[32.4,23.2,7.75]],flash:[58.4,13.2],
+  keys:[[1,34.3,6],[1,47.6,10.5],[1,62.7,10.5],[-1,55.5,17],[-1,97,15]],
+  ends:{holes:[5,5],feet:[],right:[15.5,134],left:[15.5,134]},
+  note:'알루미늄 본체와 카메라 부분이 한 덩어리입니다. 화면 쪽에서 기판과 카메라를 먼저 넣고, 배터리가 붙은 냉각판 겸 받침을 그 위에 나사로 고정합니다. 뒷면은 유리로 닫습니다. 유심 칸이 있는 국내 모델은 배터리가 이보다 조금 작습니다.'
+ },
+ 'galaxy-s26':{
+  size:[71.7,149.6,7.2,8.4],finish:['#cfe0ec','#7f95a8','#f4fafe'],parts:galaxyS26,apart:{battery:[-41,40,51],board:[37,-37,67]},
+  lenses:[[13.7,13.9,7.3],[13.6,29.9,7.3],[13.7,46,7.3]],flash:[29.6,21.8],island:[3.6,3.9,23.9,55.9],mark:[36,119],
+  cell:[5.7,58.4,67.9,127.4],coil:[35.8,80.9,19.5],band:12,eye:6.2,keys:[[-1,35.4,20],[-1,62,13]],
+  ends:{speaker:19.1,sim:52.6,pins:[42.6],right:[13.8,136],left:[13.8],top:[45.7]},
+  note:'후면 카메라 세 개가 한 줄의 받침 위에 놓입니다. 기판 아래로 넓은 배터리가 이어집니다. 왼쪽 검은 케이블은 화면으로, 아래에서 둘로 갈라지는 오른쪽 검은 케이블과 주황색 배선은 하단 충전 기판으로 이어집니다.'
+ },
  'galaxy-s25':{
   size:[70.5,146.9,7.2,8.2],finish:['#b2c6dd','#76879e','#e7f3ff'],
   lenses:[[12.8,13,6.9],[12.8,29,6.9],[12.8,44.8,6.9]],flash:[26.9,20.5],
@@ -32,7 +47,7 @@ export const layouts={
   note:'왼쪽에 카메라 세 개가 세로로 놓여 있습니다. 배터리 위를 지나는 두 개의 넓은 케이블이 상단 기판과 하단 충전부를 연결합니다.'
  },
  'galaxy-s25-plus':{
-  size:[75.8,158.4,7.3,8.6],finish:['#455478','#303f5d','#a6b7db'],
+  size:[75.8,158.4,7.3,8.6],finish:['#c9cbd0','#84878f','#f6f7f9'],
   lenses:[[12.9,13,7.15],[12.9,29.7,7.15],[12.9,46.8,7.15]],flash:[28,21.4],
   cell:[5,57,72,133],board:[21,3,72,53],shield:[31,23,60,47],sub:[29,134,72,154],coil:[38,82,21.5],
   cables:[[[35,51],[35,57],[26,70],[26,93],[17,120],[17,139]],[[56,51],[55,94],[45,115],[46,138]]],
@@ -62,7 +77,7 @@ export function phoneDrawing(id){
  const weld=ramp('ph-weld','#bdab87','#f6eac8','#d1c8ac','#e6deca')
  const copper='#bb753c'
  const SHAPE={cover:'L0-0',frame:'L0-1',board:'L1-0',camera:'L1-1',battery:'L1-2',usb:'L1-3',oled:'L2-0',front:'L2-1'}
- const offsets={front:[36,-36,-109],oled:[24,-24,-74],frame:[12,-12,-20],usb:[-45,43,19],battery:[-35,34,51],board:[32,-32,67],camera:[-24,-19,62],cover:[-46,46,166]}
+ const offsets={front:[36,-36,-109],oled:[24,-24,-74],frame:[12,-12,-20],usb:[-45,43,19],battery:[-35,34,51],board:[32,-32,67],camera:[-24,-19,62],cover:[-46,46,166],...layout.apart}
  const part=(name,fn,offset=offsets[name])=>piece(SHAPE[name],offset,fn)
  function corners(x,y,X,Y,z,R,n=6){
   const a=Math.min(R,(X-x)/2,(Y-y)/2)
@@ -162,24 +177,29 @@ export function phoneDrawing(id){
   }
   for(const [p,col,t] of [[b,shine,.21],[c,rim,.15]])surface([...p,...[p[0]]],'none',col,t)
   const z=(d+.72)/2
-  for(const x of [r+2,w-r-2])port(x,h+.03,z,.82,d-1.65,.1,rim)
-  for(const y of [r+4,h-19])port(w+.03,y,z,.88,d-1.65,.1,rim,edge,true)
+  const ends=layout.ends||{}
+  for(const x of ends.feet||[r+2,w-r-2])port(x,h+.03,z,.82,d-1.65,.1,rim)
+  for(const y of ends.right||[r+4,h-19])port(w+.03,y,z,.88,d-1.65,.1,rim,edge,true)
+  // The far sides show only when the handset is turned.
+  const far=p=>face(p,rim,rim,edge,.1,false),lo=z-(d-1.65)/2,hi=z+(d-1.65)/2
+  for(const y of ends.left||[])far([[-.03,y-.44,lo],[-.03,y+.44,lo],[-.03,y+.44,hi],[-.03,y-.44,hi]])
+  for(const x of ends.top||[])far([[x-.41,-.03,lo],[x+.41,-.03,lo],[x+.41,-.03,hi],[x-.41,-.03,hi]])
   port(mid,h+.04,z,9.3,3.26,1.5,ink,shine)
   port(mid,h+.08,z,6.82,.83,.39,steel,rim)
   port(mid,h+.11,z,5.85,.43,.19,graphite)
   if(apple){
    for(const s of [-1,1]){
     port(mid+s*6.8,h+.05,z,1.42,1.42,.7,edge,shine)
-    for(let i=0;i<(s>0?5:3);i++)port(mid+s*(10+i*2.37),h+.04,z,1.49,1.49,.74,ink,rim)
+    for(let i=0;i<(ends.holes?ends.holes[+(s>0)]:s>0?5:3);i++)port(mid+s*(10+i*2.37),h+.04,z,1.49,1.49,.74,ink,rim)
    }
   }else{
-   port(ultra?mid+13:mid-13,h+.035,z,11.2,1.78,.8,ink,shine)
-   for(const x of [mid-7,mid+6.7])port(x,h+.04,z,.92,.92,.45,ink)
-   port(ultra?mid-22:mid+21,h+.05,z,15,2,.74,paint,rim)
+   port(ends.speaker||(ultra?mid+13:mid-13),h+.035,z,11.2,1.78,.8,ink,shine)
+   for(const x of ends.pins||[mid-7,mid+6.7])port(x,h+.04,z,.92,.92,.45,ink)
+   port(ends.sim||(ultra?mid-22:mid+21),h+.05,z,15,2,.74,paint,rim)
    if(ultra)port(w-6.35,h+.08,z,6.9,4.12,2,rim,bright)
   }
   // Power and volume keys are on the right from the front of a Galaxy.
-  for(const [side,y,W] of apple?[[1,34,7],[1,48,11],[1,62,11],[-1,54,16],[-1,h-35,15]]:[[-1,45,21],[-1,68,10]]){
+  for(const [side,y,W] of layout.keys||(apple?[[1,34,7],[1,48,11],[1,62,11],[-1,54,16],[-1,h-35,15]]:[[-1,45,21],[-1,68,10]])){
    const x=side>0?w+.21:-.21
    slab(x-.38,y-W/2,x+.38,y+W/2,z-1.12,z+1.12,.35,rim,alloy,rim)
    port(x+.4*side,y,z,W,2.25,1,paint,edge,true)
@@ -191,16 +211,23 @@ export function phoneDrawing(id){
    matrix,trace,flex,port,chip,shieldCan,ring,emblem,optics})
   return sheet()
  }
+ const tools={part,face,wire,surface,color,ramp,circle,alloy,ice,gold,ink,edge,steel,bright,graphite,pcb,satin,ceramic,grip,black,glass,lens,weld,copper,
+  corners,wall,slab,patch,disk,tube,screw,fleck,serial,matrix,trace,flex,port,chip,shieldCan,ring,rails,emblem,optics,pieces:()=>rows.length}
+ if(layout.own){
+  const inner=layout.own(layout,tools)
+  return {...sheet(),partial:frames[1].filter(([,i])=>i!==inner)}
+ }
+ const own=layout.parts?.(layout,tools)||{}
  // The display faces down when the handset is viewed through the rear glass.
  part('front',()=>{
   slab(.28,.28,w-.28,h-.28,0,.62,r-.28,ink,glass,ink)
   patch(1.5,1.5,w-1.5,h-1.5,.68,'#182438',glass,r-1.5)
   for(const z of [-.04,.72]){
    if(apple)slab(mid-10,3.9,mid+10,9.55,z,z+.01,2.82,'#05070c')
-   disk(mid+(apple?7:0),apple?6.72:5.1,z+.02,apple?1.88:1.72,'#050608',lens,'#465064',.24)
+   disk(mid+(apple?7:0),apple?6.72:layout.eye||5.1,z+.02,apple?1.88:1.72,'#050608',lens,'#465064',.24)
   }
  })
- part('oled',()=>{
+ part('oled',own.oled||(()=>{
   slab(.75,.75,w-.75,h-.75,.73,1.28,r-.75,'#1b242c',black)
   slab(2,2,w-2,h-2,1.28,1.33,r-1.9,'#87929c',alloy)
   patch(3.1,3.1,w-3.1,h-3.1,1.34,ink,black,r-3)
@@ -212,8 +239,8 @@ export function phoneDrawing(id){
   trace(mid+4.8,h-65,1.54,12,.88)
   matrix(11,h-17,1.42,.35,'#bcbdb2')
   serial(17,h-16,1.46,11,steel)
- })
- part('frame',()=>{
+ }))
+ part('frame',own.floor||(()=>{
   slab(0,0,w,h,1.25,bed,r,rim,satin,grip)
   patch(1.65,1.65,w-1.65,h-1.65,bed+.03,ink,black,r-1.65)
   patch(2.3,2.3,w-2.3,h-2.3,bed+.06,steel,satin,r-2.3)
@@ -233,8 +260,8 @@ export function phoneDrawing(id){
    patch(68.35,157,74,160.4,deck+.28,steel,alloy,1.1)
    for(const y of [72,96,130])fleck(68.6,y,deck+.22,5.2,.29,edge)
   }
- })
- part('battery',()=>{
+ }))
+ const powerCell=()=>{
   const [x,y,X,Y]=cell,z=deck-.43
   if(pro){
    // Two convex volumes share one uninterrupted stamped L-shaped skin.
@@ -271,7 +298,8 @@ export function phoneDrawing(id){
     for(const dx of [-6,0,6])disk(mid+dx,Y-19,z+.1,1.8,silver,ice,edge,.23)
    }
   }
- })
+ }
+ part('battery',own.battery?()=>own.battery(powerCell):powerCell)
  function chip(x,y,X,Y,z,c=ink){
   patch(x,y,X,Y,z,c,black,.45,'#787d84',.12)
   disk(x+.65,y+.65,z+.04,.22,steel)
@@ -281,7 +309,11 @@ export function phoneDrawing(id){
   slab(x,y,X,Y,z-.48,z,.87,'#c4beb1',fill,edge,edge,.16)
   for(const u of [x+.77,X-.77])for(const v of [y+.81,Y-.81])disk(u,v,z+.05,.17,edge)
  }
- part('board',()=>{
+ // Cable ends lie on the lower board of the S26.
+ if(own.eye)part('camera',own.eye)
+ if(own.fold)part('board',own.fold)
+ if(own.usb)part('usb',own.usb)
+ part('board',own.board||(()=>{
   const [x,y,X,Y]=board,z=deck-.33
   if(ultra){
    // Clearance for the 3× camera, the folded telephoto and the S Pen.
@@ -367,8 +399,8 @@ export function phoneDrawing(id){
    for(const k of [ant.slice(-2),ultra?ant.slice(0,3):ant.slice(0,2).map(([x,y],i)=>[x,i?59:y])])flex(k,4.3,deck+.355,'#b08c40')
    for(const dx of [-1.6,1.6])wire('#c0a462',.09,...ant.map(([x,y])=>[x+dx,y,deck+.39]))
   }
- })
- part('usb',()=>{
+ }))
+ if(!own.usb)part('usb',()=>{
   const z=deck-.18
   if(apple){
    const [a,b,A,B]=haptic
@@ -411,7 +443,7 @@ export function phoneDrawing(id){
  part('frame',rails)
  // The camera blocks are below the rear glass. Their protective bezels
  // sit above it, but both travel with the optics when the camera is picked.
- part('camera',()=>{
+ part('camera',own.camera||(()=>{
   const z=deck-.06
   if(apple){
    slab(4,5,pro?26:24,44.6,bed+.3,z,4,'#bbb7b1',satin)
@@ -437,7 +469,7 @@ export function phoneDrawing(id){
   }
   for(const [x,y,R] of lenses)tube(x,y,z+.05,z+.59,R*.74,ink,glass,black)
   for(const [x,y] of [[5,pro?16:22.4],[19.9,apple?42.8:51],[19.9,8]])screw(x,y,z+.13,.75)
- })
+ }))
  function ring(x,y,z,R,W,col,parts=68){
   const a=circle(x,y,z,R,parts),b=circle(x,y,z,R-W,parts)
   for(let i=0;i<parts;i++){
@@ -448,7 +480,7 @@ export function phoneDrawing(id){
  // Coil and magnetic alignment ring on the inside of the back. Keep them
  // with the cover, but lift the Galaxy charging sheet separately in the spread.
  part('cover',()=>{
-  const [x,y,R]=coil||[mid,h/2,21],z=d-.81
+  const [x,y,R]=coil||[mid,h/2,21],z=d-(own.sheet?.66:.81)
   const winding=(r,col)=>wire(col,.148,...circle(x,y,z,r,52),[x+r,y,z])
   if(apple){
    for(let i=0;i<36;i++){
@@ -459,16 +491,18 @@ export function phoneDrawing(id){
    }
    patch(x-2.95,y+31,x+2.95,y+43,z,steel,alloy,.61)
   }
-  ring(x,y,z-.04,R,6,graphite)
-  for(let i=0;i<8;i++)winding(R-.46-i*.67,i%2?'#ae724a':'#d4945f')
-  flex([[x+R*.56,y-R*.61],[x+R*.7,y-R*.92],[x+R*.7,y-R-5]],2.6,z,copper)
+  own.sheet?.()
+  const band=layout.band||6
+  ring(x,y,z-.04,R,band,graphite)
+  for(let i=0;i<Math.round(band/.75);i++)winding(R-.46-i*.67,i%2?'#ae724a':'#d4945f')
+  if(!own.sheet)flex([[x+R*.56,y-R*.61],[x+R*.7,y-R*.92],[x+R*.7,y-R-5]],2.6,z,copper)
  },[-45,44,102])
- function emblem(z,cx=mid,cy=apple?h*.495:h-20){
+ function emblem(z,cx=layout.mark?.[0]??mid,cy=layout.mark?.[1]??(apple?h*.495:h-20),k=1){
   const c=apple?rim:color(rim,.84)
   if(apple){
    // The inset is on the rear glass, not on the battery.
    const pts=[[-.3,-4.4],[2.2,-5.1],[3.8,-4.8],[5.1,-3.7],[4,-2.7],[3.45,-1.22],[3.62,.2],[4.22,1.36],[5.62,2.39],[4.7,4.25],[3.1,6],[2.3,6.1],[.1,5.44],[-2.13,6],[-3.4,5.79],[-5,3.5],[-6,.7],[-5.9,-1.6],[-5.55,-3],[-4.25,-4.39],[-2.96,-4.98],[-1.57,-4.96]]
-   const at=([u,v])=>[cx+u,cy+v,z]
+   const at=([u,v])=>[cx+u*k,cy+v*k,z]
    for(let i=0;i<pts.length;i++)face([at([0,0]),at(pts[i]),at(pts[(i+1)%pts.length])],c,c,c,0,false)
    surface(pts.map(at),c)
    face([[0,-5],[.12,-6.4],[1.3,-7.99],[3.2,-8.83],[3,-7.19],[1.98,-5.74]].map(at),c,c,c,0)
@@ -490,6 +524,7 @@ export function phoneDrawing(id){
    if(pro)slab(3.64,3.65,42.9,43.94,d+.05,d+1.59,9.86,paint,ceramic,grip,shine,.21)
    else slab(4,4.3,22.42,40.7,d+.04,d+1.29,9.15,rim,grip,grip,shine,.21)
   }
+  if(layout.island)slab(...layout.island,d+.02,d+1,10.1,paint,ceramic,grip,shine,.2)
   const [x,y]=flash,z=d+(pro?1.71:.13)
   disk(x,y,z,pro?3.49:apple?2.98:2.41,steel,satin,rim,.23)
   disk(x,y,z+.06,pro?2.88:apple?2.42:1.98,'#f5eee0',ice,bright,.12)
@@ -503,7 +538,7 @@ export function phoneDrawing(id){
    if(pro)disk(38,34.5,z+.12,.7,ink)
   }
  })
- part('camera',()=>optics(d+(apple?pro?1.57:1.23:.02)))
+ part('camera',()=>optics(d+(layout.island?1.01:apple?pro?1.57:1.23:.02)))
  function optics(z,lift){
   for(const [i,[x,y,R]] of lenses.entries()){
    const Z=z+(lift??(pro?2.2:apple?2.03:ultra&&i===3?1.27:2.26))
@@ -526,7 +561,7 @@ export function phoneDrawing(id){
  return sheet()
  function sheet(){
   const hinge=layout.hinge&&{...phoneHinge(layout),splitLeaves,articulate,spine}
-  return {variant:id,hinge,skinKeys:[SHAPE.cover],alignedOrbit:true,frames,shapes,defs:defs.join(''),solidRows:rows,
+  return {variant:id,hinge,skinKeys:layout.own?[SHAPE.cover,SHAPE.frame]:[SHAPE.cover],alignedOrbit:true,frames,shapes,defs:defs.join(''),solidRows:rows,
    description:layout.note,labelsByKey:layout.labelsByKey,notesByKey:layout.notesByKey}
  }
 }

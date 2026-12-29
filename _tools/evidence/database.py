@@ -90,7 +90,7 @@ db.executemany('INSERT INTO focus VALUES (?,?,?)', [
  ('space-starship','스페이스X 스타십','스타십 V3 · 슈퍼 헤비와 상단 우주선'),
  ('ai-dgx-spark','DGX 스파크','파운더스 에디션 · 128 GB / 4 TB'),
  ('ai-mac-studio','맥 스튜디오','2026 M5 Max · 36 GB / 512 GB'),
- ('electronics-phone','스마트폰','갤럭시 S25 3종 · 아이폰 16 3종 · 아이폰 듀오 · 갤럭시 Z 플립8 · 갤럭시 Z 폴드8'),
+ ('electronics-phone','스마트폰','갤럭시 S26 · 갤럭시 S25 3종 · 아이폰 18 Pro · 아이폰 16 3종 · 아이폰 듀오 · 갤럭시 Z 플립8 · 갤럭시 Z 폴드8'),
  ('lng-carrier','LNG 운반선','모스형'), ('lng-membrane','LNG 운반선','멤브레인형 · Mark III')])
 markets=load('companies.json')
 for ident,(en,ko) in load('observations.json')['companies'].items():
