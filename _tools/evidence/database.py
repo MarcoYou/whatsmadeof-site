@@ -86,7 +86,7 @@ for family in snapshot['families']:
         [(family['id'],slug,slug in family['roots']) for slug in family['drawings']])
 db.executemany('INSERT INTO focus VALUES (?,?,?)', [
  ('automotive-tesla-model-y','테슬라','모델 Y · 2025 상하이 생산 롱레인지 AWD'),
- ('automotive-tesla-model-s','테슬라','모델 S · 2024 듀얼 모터 AWD'),
+ ('automotive-hyundai-ioniq5','현대차','아이오닉 5 · 2027 롱레인지 AWD'),
  ('space-starship','스페이스X 스타십','스타십 V3 · 슈퍼 헤비와 상단 우주선'),
  ('ai-dgx-spark','DGX 스파크','파운더스 에디션 · 128 GB / 4 TB'),
  ('ai-mac-studio','맥 스튜디오','2026 M5 Max · 36 GB / 512 GB'),

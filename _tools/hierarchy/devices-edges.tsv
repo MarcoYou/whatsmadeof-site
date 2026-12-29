@@ -6,6 +6,13 @@ automotive-tesla-model-y	L1	automotive-motor	root	detail	후륜 구동 장치에
 automotive-tesla-model-y	L1-5	automotive-motor	L0	detail	후륜 모터의 고정자에서 철심과 그 둘레에 감긴 구리 권선을 나눠 봅니다.
 automotive-tesla-model-y	L1-5	automotive-motor	L1	detail	후륜 모터의 회전자에서 영구자석을 지지하는 철심과 회전력을 전달하는 축을 봅니다.
 automotive-tesla-model-s	root	automotive-platform	root	system	앞뒤 모터를 쓰는 모델 S의 구동계 중 배터리에서 후륜으로 이어지는 부분을 일반 구조로 봅니다.
+automotive-hyundai-ioniq5	root	automotive-platform	root	system	앞뒤 구동 장치와 바닥의 배터리가 차체에 놓이는 방식을 일반 구조로 살펴봅니다.
+automotive-hyundai-ioniq5	L0	automotive-pack	root	detail	차량 바닥의 고전압 팩에서 셀 모듈과 관리 회로를 배치하는 일반적인 구조를 살펴봅니다.
+automotive-hyundai-ioniq5	L0-0	battery-ncm-pouch	root	detail	모듈 한 개에 열두 장씩 들어가는 NCM 파우치 셀의 전극과 분리막을 봅니다.
+automotive-hyundai-ioniq5	L0-1	automotive-pack	L0	example	하부 케이스 위에 수랭판을 얹어 배터리를 받치는 다른 팩의 바닥 구조를 봅니다.
+automotive-hyundai-ioniq5	L1	automotive-motor	root	detail	구동 장치에서 모터만 따로 열어 고정자 안쪽에 놓인 영구자석 회전자를 봅니다.
+automotive-hyundai-ioniq5	L1-0	automotive-motor	L0	detail	후륜 모터의 고정자에서 철심과 그 둘레에 감긴 구리 권선을 나눠 봅니다.
+automotive-hyundai-ioniq5	L1-0	automotive-motor	L1	detail	후륜 모터의 회전자에서 영구자석을 지지하는 철심과 회전력을 전달하는 축을 봅니다.
 automotive-tesla-model-s	L0	automotive-pack	root	detail	차량 바닥의 고전압 팩에서 셀 모듈과 관리 회로를 배치하는 일반적인 구조를 살펴봅니다.
 automotive-tesla-model-s	L0-6	automotive-pack	L0	example	하부 케이스 위에 수랭판을 얹어 배터리를 받치는 다른 팩의 바닥 구조를 봅니다.
 automotive-tesla-model-s	L0-1	automotive-pack	L1	example	셀을 모듈로 묶고 관리 회로에서 전압과 온도를 확인하는 구성을 예로 봅니다.

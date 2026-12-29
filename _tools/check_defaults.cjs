@@ -101,7 +101,13 @@ async function verify(browser){
    if(++count%25===0)console.log(engine,mode,count,slug)
   }
   // A saved address of a drawing that the site keeps only as a record opens the list.
-  for(const slug of site.archived){
+  // The Model S is the exception: its place is taken by the other Tesla, whose parts have the same numbers.
+  const replaced='automotive-tesla-model-s'
+  assert(site.archived.includes(replaced))
+  await page.evaluate(url=>{location.href=url},new URL('explore.html#sage/'+replaced+'/L0-1',base).href)
+  await page.locator('html[data-ready=yes] .desk[data-slug="automotive-tesla-model-y"]').waitFor()
+  await page.locator('#model[data-focus="L0-1"]').waitFor()
+  for(const slug of site.archived.filter(slug=>slug!==replaced)){
    await page.evaluate(url=>{location.href=url},new URL('explore.html#sage/'+slug,base).href)
    await page.waitForFunction(()=>location.hash==='#sage/starship/catalog'&&document.querySelector('.desk[data-screen=catalog]'))
   }

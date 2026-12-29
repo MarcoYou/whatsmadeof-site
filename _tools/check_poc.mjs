@@ -12,7 +12,7 @@ const {itemFilter}=await read('item-picker.js')
 const {moved,movedRoute,movedPart}=await read('moved.js')
 const {roots,lines,families,membership,drawings,inFamily,pickProducts,handsets,phone,modelFor,sceneScope}=await read('families.js')
 
-assert.deepEqual(families.map(f=>f.id),['tesla','starship','spark','studio','lng','phone'])
+assert.deepEqual(families.map(f=>f.id),['car','starship','spark','studio','lng','phone'])
 // Every product on the home screen has its line and its short name for the path above the drawing.
 for(const slug of roots)assert.equal(lines.filter(l=>l.products.some(([s])=>s===slug)).length,1,slug+' stands in one line of products')
 // A lump holds two or more entries of its own module, and no entry stands in two lumps.
@@ -26,7 +26,7 @@ for(const slug of drawings){
  })
  assert.equal(held.length,new Set(held).size,slug+' puts one entry into two lumps')
 }
-assert.deepEqual([...roots],['automotive-tesla-model-y','automotive-tesla-model-s','space-starship','ai-dgx-spark','ai-mac-studio','lng-carrier','lng-membrane','electronics-phone'])
+assert.deepEqual([...roots],['automotive-tesla-model-y','automotive-hyundai-ioniq5','space-starship','ai-dgx-spark','ai-mac-studio','lng-carrier','lng-membrane','electronics-phone'])
 assert.equal(drawings.size,39)
 assert.ok(Object.keys(products).length>drawings.size)
 for(const {id,roots:start} of families){
@@ -39,7 +39,7 @@ assert.ok(inFamily('space-starlink','starship')&&!roots.has('space-starlink'))
 assert.ok(inFamily('ai-nand','studio')&&inFamily('ai-nand','spark'))
 const available=pickProducts(products)
 assert.equal(Object.values(available).reduce((n,p)=>n+p[2].length,0),601)
-assert.equal(db.references.filter(([s])=>drawings.has(s)).length,80)
+assert.equal(db.references.filter(([s])=>drawings.has(s)).length,77)
 for(const address of modelIndex(available).keys())assert.ok(drawings.has(address.split('/')[0]),address)
 const scene=sceneScope({v:['visit',[['keep'],['old']]],o:['old',[['old']]]},{
  keep:['','','','ai-server electronics-phone'],old:['','','','ai-server']})

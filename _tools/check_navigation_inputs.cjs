@@ -3,7 +3,7 @@ const {chromium,webkit}=require('playwright')
 const assert=require('node:assert/strict')
 const [base='http://127.0.0.1:8000/',engine='chromium']=process.argv.slice(2)
 async function check(browser,touch){
- const modelS='automotive-tesla-model-s',modelY='automotive-tesla-model-y'
+ const ioniq='automotive-hyundai-ioniq5',modelY='automotive-tesla-model-y'
  const page=await browser.newPage({viewport:touch?{width:390,height:844}:{width:1440,height:900},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'})
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
@@ -20,17 +20,17 @@ async function check(browser,touch){
   }
   await target[touch?'tap':'click']()
  }
- const ready=(name,slug=modelS)=>q('html[data-ready=yes] .desk[data-slug="'+slug+'"][data-screen="'+name+'"]').waitFor()
+ const ready=(name,slug=ioniq)=>q('html[data-ready=yes] .desk[data-slug="'+slug+'"][data-screen="'+name+'"]').waitFor()
  const action=k=>press(act(k))
  const state=()=>q('#model').getAttribute('data-view')
- await page.goto(new URL('explore.html#sage/'+modelS,base).href)
+ await page.goto(new URL('explore.html#sage/'+ioniq,base).href)
  await ready('products')
  assert(await q('header '+act('back')).isDisabled())
  assert.equal(await state(),'partial')
  assert.equal(await q('#model').getAttribute('data-drag'),'fixed')
  await press('header .search')
- await q('#inside input').fill('모델 s')
- await press('#matches a[href="#sage/'+modelS+'"]')
+ await q('#inside input').fill('아이오닉 5')
+ await press('#matches a[href="#sage/'+ioniq+'"]')
  await q('dialog').waitFor({state:'hidden'})
  assert.equal(await state(),'partial')
  await press('#sgSplit')

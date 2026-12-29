@@ -80,10 +80,10 @@ function picker(host,button,anchor,kind,label,active,items,signal){
 
 export function modelPicker(host,slug,products,href,signal){
  const button=host.querySelector('.choose-model')
- const items=['automotive-tesla-model-y','automotive-tesla-model-s'].map(id=>({
+ const items=['automotive-tesla-model-y','automotive-hyundai-ioniq5'].map(id=>({
   id,label:products[id][0],href:href(id),image:new URL('./'+id+'.webp',import.meta.url)
  }))
- picker(host,button,button.parentElement,'model','테슬라 차종',slug,items,signal)
+ picker(host,button,button.parentElement,'model','전기차 차종',slug,items,signal)
 }
 
 export function makerPicker(host,active,options,signal){

@@ -2104,6 +2104,16 @@
    "url": "https://job-boards.greenhouse.io/spacex/jobs/8728763002",
    "reason": "스페이스X는 스타십의 공력 조종면과 열보호 계통을 개발·생산하는 팀을 운영합니다. 개별 플랩 공급처는 미확인입니다.",
    "basis": "example"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/root",
+   "firm": "005380",
+   "model": "아이오닉 5",
+   "spec": "2027년형 · 롱레인지 사륜구동",
+   "url": "https://www.hyundai.com/contents/repn-car/catalog/spec/ioniq5-27my-spec.pdf",
+   "source": "현대자동차 · 2027 아이오닉 5 제원",
+   "reason": "롱레인지 사륜구동의 최고출력은 239kW, 최대토크는 605Nm입니다.",
+   "basis": "official"
   }
  ],
  "documents": [
@@ -2880,6 +2890,118 @@
    "source": "Tesla · 한국어 제원표",
    "url": "https://www.tesla.com/ownersmanual/modely/ko_kr/GUID-E414862C-CFA1-4A0B-9548-BE21C32CAA58.html",
    "reason": "5인승 · 15.5 V · 6.9 Ah 기준입니다. 부품 제조사와 실제 장착 여부는 차대번호별 확인이 필요합니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/root",
+   "source": "현대자동차 · 2027 아이오닉 5 제원",
+   "url": "https://www.hyundai.com/contents/repn-car/catalog/spec/ioniq5-27my-spec.pdf",
+   "reason": "길이 4,655mm, 너비 1,890mm, 높이 1,605mm, 축간거리 3,000mm입니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L0",
+   "source": "현대자동차 · 전기차 배터리 정보",
+   "url": "https://www.hyundai.com/kr/ko/service-membership/ev/ev-battery-cell-information.html",
+   "reason": "롱레인지의 배터리 용량은 84.0kWh, 정격 전압은 697V입니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L0-0",
+   "source": "현대자동차 · 전기차 배터리 정보",
+   "url": "https://www.hyundai.com/kr/ko/service-membership/ev/ev-battery-cell-information.html",
+   "reason": "셀은 파우치형이고 주요 원료는 NCM입니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L0-0",
+   "source": "현대자동차그룹 · E-GMP 기술 소개",
+   "url": "https://www.hyundaimotorgroup.com/en/story/CONT0000000000089071",
+   "reason": "뚜껑을 연 배터리 사진에서 모듈 32개의 배열을 확인했습니다. 플랫폼 전시물입니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L0-3",
+   "source": "NHTSA · ICCU 정비 안내",
+   "url": "https://static.nhtsa.gov/odi/rcl/2024/RCRIT-24V868-2367.pdf",
+   "reason": "뒷좌석 아래의 자리와 배선, 냉각수 연결을 확인했습니다.",
+   "scope": "service"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L1",
+   "source": "현대자동차 · 비상 대응 안내서 (2021)",
+   "url": "https://hyundai.com/content/dam/hyundai/au/en/documents/IONIQ_5_Emergency_Response_Guide_2021.pdf.pdf",
+   "reason": "앞뒤 모두 영구자석 동기 모터입니다. 출력은 2021년 첫 모델과 지금 모델이 다릅니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L1-0",
+   "source": "현대자동차그룹 · E-GMP 기술 소개",
+   "url": "https://www.hyundaimotorgroup.com/en/story/CONT0000000000089071",
+   "reason": "각진 구리선을 쓴 헤어핀 권선과 기름 분사 냉각을 설명합니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L1-1",
+   "source": "마크라인즈 · 먼로 분해 보고서 요약",
+   "url": "https://www.marklines.com/en/report/Munro014_202309",
+   "reason": "뒤 인버터에서 탄화규소 MOSFET 모듈을 확인했습니다. 2023년에 나온 보고서입니다.",
+   "scope": "teardown"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L1-2",
+   "source": "마크라인즈 · 먼로 분해 보고서 요약",
+   "url": "https://www.marklines.com/en/report/Munro014_202309",
+   "reason": "앞 인버터에서 IGBT 모듈을 확인했습니다. 2023년에 나온 보고서입니다.",
+   "scope": "teardown"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L1-2",
+   "source": "현대자동차 · E-GMP 공개",
+   "url": "https://www.hyundai.com/au/en/news/electrified/hyundai-motor-group-to-lead-charge-into-electric-era-with-dedicated-ev-platform-e-gmp.html",
+   "reason": "사륜구동은 앞바퀴와 모터의 연결을 끊는 장치를 갖춘다고 설명합니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L2-0",
+   "source": "현대자동차그룹 · E-GMP 기술 소개",
+   "url": "https://www.hyundaimotorgroup.com/en/story/CONT0000000000089071",
+   "reason": "뒤는 링크 다섯 개로 바퀴를 잡습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L2-3",
+   "source": "현대자동차 · 2027 아이오닉 5 제원",
+   "url": "https://www.hyundai.com/contents/repn-car/catalog/spec/ioniq5-27my-spec.pdf",
+   "reason": "20인치 타이어의 규격은 255/45R20입니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L2-4",
+   "source": "현대자동차그룹 · E-GMP 기술 소개",
+   "url": "https://www.hyundaimotorgroup.com/en/story/CONT0000000000089071",
+   "reason": "구동축과 바퀴 베어링을 하나로 합친 구조입니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L4",
+   "source": "현대자동차 · 비상 대응 안내서 (2021)",
+   "url": "https://hyundai.com/content/dam/hyundai/au/en/documents/IONIQ_5_Emergency_Response_Guide_2021.pdf.pdf",
+   "reason": "고장력강과 초고장력강을 쓴 자리를 그림으로 표시했습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L5-3",
+   "source": "현대자동차 · 비상 대응 안내서 (2021)",
+   "url": "https://hyundai.com/content/dam/hyundai/au/en/documents/IONIQ_5_Emergency_Response_Guide_2021.pdf.pdf",
+   "reason": "앞쪽 모터룸의 왼쪽에 있습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "automotive-hyundai-ioniq5/L5-4",
+   "source": "현대자동차 · 2027 아이오닉 5 소개",
+   "url": "https://www.hyundai.com/kr/ko/e/vehicles/the-new-ioniq5/intro",
+   "reason": "350kW 급속 충전기로 10%에서 80%까지 18분 이내라고 안내합니다.",
    "scope": "spec"
   }
  ]

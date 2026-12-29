@@ -1,25 +1,25 @@
-import {families,roots,drawings,handsets,phone,modelFor,preferredPhone,inFamily,pickProducts,lines} from './families.js?v=phone29'
-import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js?v=phone29'
+import {families,roots,drawings,handsets,phone,modelFor,preferredPhone,inFamily,pickProducts,lines} from './families.js?v=car30'
+import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js?v=car30'
 
 import {phoneRows,phoneFirms,phoneNames,phoneMarkets} from './phone-supply.js?v=ch1'
 import {foldables} from './foldables.js'
-import {modelIndex} from './item-catalog.js?v=phone29'
-import {itemFilter,itemPicker} from './item-picker.js?v=phone29'
+import {modelIndex} from './item-catalog.js?v=car30'
+import {itemFilter,itemPicker} from './item-picker.js?v=car30'
 import {storyCard} from './item-story.js?v=phone28'
 import {partNav} from './part-nav.js'
 import {segment,selectSegment} from './segments.js?v=seg1'
-import {draw,processDiagram,productPreview} from './drawing.js?v=line1'
+import {draw,processDiagram,productPreview} from './drawing.js?v=car30'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=depth2'
 import {viewDefaults} from './view-defaults.js?v=study1'
 import {supplyPage} from './supply.js?v=depth1'
 import {marketView} from './market-view.js?v=study1'
 import {companyDirectory} from './company-names.js'
-import {homePanels,retainVisits} from './home.js?v=line1'
+import {homePanels,retainVisits} from './home.js?v=car30'
 import {favorites} from './favorites.js?v=depth2'
-import {products as archive,types,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=line1'
-import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=line1'
+import {products as archive,types,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=car30'
+import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=car30'
 import {mobileNav} from './mobile-nav.js?v=genie1'
-import {makerPicker,modelPicker} from './model-picker.js?v=genie1'
+import {makerPicker,modelPicker} from './model-picker.js?v=car30'
 import tesla from './tesla.js'
 const products=pickProducts(archive)
 const indexedModels=modelIndex(products)
@@ -49,8 +49,9 @@ const filterPicker=select=>`<span class="filter-picker">${select}${ic('chevron-d
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 
 const norm=s=>String(s).toLowerCase().replace(/[\s·.()_-]/g,'').replaceAll('스타쉽','스타십')
-const highlight={'automotive-tesla-model-s':'Tesla','automotive-tesla-model-y':'Tesla','space-starship':'SpaceX','semiconductor-hbm':'SK hynix','ai-dgx-spark':'NVIDIA','semiconductor-cowos':'NVIDIA','semiconductor-npu-card':'FuriosaAI'}
-const teslaItems={'L0':'배터리 팩','L3-5':'타이어','L1':'구동 장치','L7-5':'시트','L4-0':'라디에이터','L7-3':'스티어링 휠'}
+const highlight={'automotive-tesla-model-y':'Tesla','space-starship':'SpaceX','semiconductor-hbm':'SK hynix','ai-dgx-spark':'NVIDIA','semiconductor-cowos':'NVIDIA','semiconductor-npu-card':'FuriosaAI'}
+const carItems={'automotive-tesla-model-y':{'L0':'배터리 팩','L3-5':'타이어','L1':'구동 장치','L7-5':'시트','L4-0':'라디에이터','L7-3':'스티어링 휠'},
+ 'automotive-hyundai-ioniq5':{'L0':'고전압 배터리','L2-3':'타이어','L1':'구동 장치','L6-0':'좌석','L3-0':'라디에이터','L6-2':'운전대'}}
 const stored=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 export function mount({slug,maker,makes,platform,data,buildPhone,index,href,go,geo,brands,kinds,names,markets,movers,views,places,sceneAtlas,trade,initialRoute='',initialView}){
@@ -108,8 +109,10 @@ const graphNames=(s,k)=>directMaterials(s,k).map(m=>m.name)
 const recipes=k=>unique(family(k).flatMap(t=>graph.materials(t).map(m=>materialLabel(m.id))))
 const name=k=>clusters[k]?.name||data.art?.labelsByKey?.[k]||nodeLabel(slug,k)
 
-const modelS=slug==='automotive-tesla-model-s',modelY=slug==='automotive-tesla-model-y'
-const stage=data.stages,isTesla=modelS||modelY,label=stage?'공정':'부품'
+// One drawn car for each maker. Other makers share the common platform drawing.
+const cars={'co-1156dec907':'automotive-tesla-model-y','005380':'automotive-hyundai-ioniq5'}
+const modelY=slug===cars['co-1156dec907'],carMaker=Object.keys(cars).find(id=>cars[id]===slug)
+const stage=data.stages,isCar=!!carMaker,label=stage?'공정':'부품'
 const desk=q('.desk'),workspace=q('#explorer'),panel=q('#page'),menus=qa('.kit-nav a')
 const dialog=q('dialog'),inside=q('#inside'),treePanel=q('#tree'),host=q('#model')
 const treeView=document.createElement('div')
@@ -171,11 +174,11 @@ const logo=id=>{
  const kind=kinds[path]||'full'
  return `<span class="badge" data-mark="${esc(kind)}" aria-hidden="true"><img src="assets/sage/desk/brands/${path}" alt="" loading="lazy" decoding="async"></span>`
 }
-const auto=isTesla||slug===platform
+const auto=isCar||slug===platform
 const makerTitle=maker?companyName(maker):page.brand||highlight[slug]
 const phoneTitle=()=>companyName(modelFor(phoneVariant).firm)+' · '+modelFor(phoneVariant).name
-const sub=slug===phone?phoneTitle():page.brand?page.model:modelS?'2024년형 · 듀얼 모터 · 사륜구동':modelY?'2025년형 · 상하이 생산 · 사륜구동':slug==='space-starship'?'스타십 V3 · 부스터와 우주선':highlight[slug]?sector:''
-const modelTitle=isTesla?`<button type="button" class="choose-model" aria-label="차종 선택 · ${esc(title)}" aria-expanded="false" aria-controls="model-choices">${esc(title)}${ic('chevron-down')}</button>`:esc(title)
+const sub=slug===phone?phoneTitle():page.brand?page.model:modelY?'2025년형 · 상하이 생산 · 사륜구동':slug==='space-starship'?'스타십 V3 · 부스터와 우주선':highlight[slug]?sector:''
+const modelTitle=isCar?`<button type="button" class="choose-model" aria-label="차종 선택 · ${esc(title)}" aria-expanded="false" aria-controls="model-choices">${esc(title)}${ic('chevron-down')}</button>`:esc(title)
 const id=q('.identity')
 id.classList.toggle('long-title',title.length>17)
 id.innerHTML=`<button class="choose-product" ${auto?'':'data-go="catalog"'} aria-label="제품 바꾸기 · ${esc(title)}"><span class="${makerTitle?'kit-display':'kit-label'}">${esc(makerTitle||sector)}</span>${ic('chevron-down')}</button><div class="origin"><div class="marked-name"><h1 class="kit-heading">${modelTitle}</h1>${star(slug,'root',title)}</div>${sub?`<p class="kit-caption">${esc(sub)}</p>`:''}</div>`
@@ -193,15 +196,13 @@ if(spec){
  window.addEventListener('resize',syncSpec,{signal})
 }
 if(auto){
- const teslaId='co-1156dec907'
- const last=recent.find(s=>s==='automotive-tesla-model-y'||s==='automotive-tesla-model-s')
- const options=[{id:teslaId,label:'테슬라',caption:'모델 Y · 모델 S',logo:logo(teslaId),href:href(isTesla?slug:last||'automotive-tesla-model-y')},
-  ...makes.map(code=>{
+ const options=[...Object.entries(cars).map(([id,s])=>({id,label:companyName(id),caption:products[s][0].split(' ').slice(1).join(' '),logo:logo(id),href:href(s)})),
+  ...makes.filter(code=>!cars[code]).map(code=>{
    const roles=products[platform][2].flatMap(row=>row[3].filter(edge=>edge[0]===code))
    return {id:code,label:companyName(code),caption:roles.length>1?'전기 승용차 · RV 조립':roles[0][2],logo:logo(code),href:href(platform,'products/all',code)}
   })]
- makerPicker(id,isTesla?teslaId:maker,options,signal)
- if(isTesla)modelPicker(id,slug,products,href,signal)
+ makerPicker(id,carMaker||maker,options,signal)
+ if(isCar)modelPicker(id,slug,products,href,signal)
  if(maker){
   const note=document.createElement('a')
   note.className='maker-source kit-caption'
@@ -262,13 +263,13 @@ function describeDiagram(){
 }
 const parent=k=>k.split(/[-~]/)[0]
 const links=k=>unique(family(k).flatMap(key=>[...(nodes[key].links||[]),...(nodes[key].peers||[]).map(x=>x.slug)])).filter(s=>s!==slug&&Object.hasOwn(products,s))
-const related=isTesla?Object.keys(teslaItems):[...groups,...ids.filter(k=>k.includes('-'))].slice(0,6)
+const related=isCar?Object.keys(carItems[slug]):[...groups,...ids.filter(k=>k.includes('-'))].slice(0,6)
 let displayed,origin=null
 function relatedItems(keys){
  if(displayed===keys)return
  displayed=keys
  const items=q('.items')
- items.innerHTML=keys.map(k=>`<button class="item kit-caption" data-related="${k}" aria-label="${esc(name(k))} 확대"><span class="asset"></span><span class="part-caption">${esc(isTesla?teslaItems[k]:name(k))}</span></button>`).join('')
+ items.innerHTML=keys.map(k=>`<button class="item kit-caption" data-related="${k}" aria-label="${esc(name(k))} 확대"><span class="asset"></span><span class="part-caption">${esc(isCar?carItems[slug][k]:name(k))}</span></button>`).join('')
  items.style.setProperty('--columns',keys.length===3?3:Math.min(3,Math.ceil(keys.length/2)))
  for(const b of items.children)drawingView.sample(b.querySelector('.asset'),b.dataset.related)
 }

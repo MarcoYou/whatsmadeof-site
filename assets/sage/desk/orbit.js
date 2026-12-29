@@ -19,6 +19,8 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
  const life=new AbortController(),{signal}=life
  let scene,camera,renderer,material,picker,direction,parts=[],size,animation
  let selected=null,split=false,gap=0,yaw=home[0],pitch=home[1],zoom=1
+ // A part whose face looks away from the reader is printed from another side.
+ const start=()=>art.turns?.[selected]||home
  let fold=0,pendingPose,shellDepth,shellMaterial,outline,sectioned=false
  const upright=[false,false]
  let loading=false,disposed=false
@@ -200,13 +202,13 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
     host.dataset.hingeAngle=fold
    }
   }
-  const start=visible()&&camera&&!fold&&!quiet()&&selected!==(key||null)&&place()
+  const seat=visible()&&camera&&!fold&&!quiet()&&selected!==(key||null)&&place()
   sectioned=section
   selected=key||null;split=open;zoom=1
   sheet?.center()
-  if(!visible()){gap=+open;return}
+  if(!visible()){[yaw,pitch]=start();gap=+open;return}
   if(moving&&gap!==+open)tween(yaw,pitch,+open,540)
-  else{cancel();gap=+open;frame();if(start)travel(start)}
+  else{cancel();gap=+open;frame();if(seat)travel(seat)}
  }
  // Unlocking only enables input. The SVG remains visible and pickable
  // until a real turn has an angle and a ready renderer.
@@ -217,7 +219,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   cancel()
   control.value='iso'
   angle.removeAttribute('aria-busy')
-  ;[yaw,pitch]=home
+  ;[yaw,pitch]=start()
   gap=+split
   if(!visible())return
   panel.hidden=true

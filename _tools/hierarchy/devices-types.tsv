@@ -2,6 +2,7 @@ automotive-charger	facility	finished	충전소에 설치하는 전력 설비로,
 automotive-motor	module	-	고정자와 회전자, 출력축을 결합해 구동 장치에 장착하는 모터 모듈입니다.
 automotive-pack	module	system	차체에 한 묶음으로 장착하며 셀 모듈과 관리 회로, 냉각판이 함께 작동하는 전력 저장 시스템입니다.
 automotive-platform	system	-	배터리 팩과 인버터, 모터, 차축이 함께 바퀴를 돌리는 구동 시스템입니다.
+automotive-hyundai-ioniq5	finished	-	파우치 셀을 담은 배터리 팩과 앞뒤 구동 장치, 차체를 조립해 운행하는 승용차입니다.
 automotive-tesla-model-s	finished	-	앞뒤 구동 장치와 차체, 실내를 갖춰 운전자가 도로에서 운행하는 승용차입니다.
 automotive-tesla-model-y	finished	-	원통형 셀을 담은 배터리 팩과 구동 장치, 차체를 조립해 운행하는 승용차입니다.
 battery-coater	equipment	-	금속박에 전극 재료를 바르고 건조해 양극판과 음극판을 만드는 생산 장비입니다.

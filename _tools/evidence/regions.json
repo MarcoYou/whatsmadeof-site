@@ -79,5 +79,14 @@
   "source": "SpaceX · Starbase",
   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
   "note": "미국 텍사스 스타베이스에서 두 단을 제작합니다. 부품 생산지와는 구분합니다."
+ },
+ {
+  "slug": "automotive-hyundai-ioniq5",
+  "market": "KR",
+  "scope": "spec",
+  "source": "현대자동차 · 전기차 배터리 정보",
+  "url": "https://www.hyundai.com/kr/ko/service-membership/ev/ev-battery-cell-information.html",
+  "note": "국내 판매 사양 기준입니다. 배터리는 국내에서 생산합니다.",
+  "production": "KR"
  }
 ]

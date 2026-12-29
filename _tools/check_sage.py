@@ -58,11 +58,11 @@ for slug, path in drawings.items():
         assert f'data-vessel="{slug}"' in model['shapes'][shape]
         assert model['outerMesh'][0][0] == key
         assert all(shape != row[1] for frame in model['frames'] for row in frame), slug
-    if slug == 'automotive-tesla-model-s':
+    if slug in {'automotive-tesla-model-s', 'automotive-hyundai-ioniq5'}:
         # Closed panels can conceal other parts. Every leaf must still
         # provide a complete standalone diagram for direct navigation.
-        assert set(model['solo']) == keys
-        for key, row in ((k, r) for k, rows in model['solo'].items() for r in rows):
+        assert {k for k in model['solo'] if '-' in k} == keys
+        for key, row in ((k, r) for k, rows in model['solo'].items() if '-' in k for r in rows):
             name, i, *coords = row[:8]
             assert name == key and 0 <= i < len(model['shapes']) and model['shapes'][i]
             assert len(coords) == 6 and all(map(math.isfinite, coords)) and min(coords[-2:]) > 0

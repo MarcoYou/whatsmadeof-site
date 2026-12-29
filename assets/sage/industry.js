@@ -1,4 +1,4 @@
-import {buildIndex,normalize,types,badges} from './industry-index.js?v=line1'
+import {buildIndex,normalize,types,badges} from './industry-index.js?v=car30'
 
 let nodes
 const quick = {'material/copper':'구리','part/tsv':'TSV','page/semiconductor-hbm':'HBM3E','place/grid':'변전소','page/ai-dgx-spark':'DGX 스파크','page/space-starship':'스타십'}

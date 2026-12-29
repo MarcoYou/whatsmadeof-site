@@ -1,12 +1,12 @@
 // The archive remains complete. Only validated downward references expand
 // the POC. Sharing a material, a supplier or a part family is not containment.
-import db from './hierarchy-data.js?v=line1'
-import {profiles} from './item-evidence.js?v=phone29'
+import db from './hierarchy-data.js?v=car30'
+import {profiles} from './item-evidence.js?v=car30'
 
 export const phone='electronics-phone'
 export const handsets=profiles[phone+'/root'].items
 export const families=[
- {id:'tesla',name:'테슬라 전기차',caption:'모델 Y · 모델 S',roots:['automotive-tesla-model-y','automotive-tesla-model-s']},
+ {id:'car',name:'전기차',caption:'모델 Y · 아이오닉 5',roots:['automotive-tesla-model-y','automotive-hyundai-ioniq5']},
  {id:'starship',name:'스타십',caption:'SpaceX',roots:['space-starship']},
  {id:'spark',name:'DGX 스파크',caption:'NVIDIA',roots:['ai-dgx-spark']},
  {id:'studio',name:'맥 스튜디오',caption:'Apple',roots:['ai-mac-studio']},
@@ -15,7 +15,7 @@ export const families=[
 ]
 // The first two steps of the path above a drawing: the line of products and the product in it.
 export const lines=[
- {name:'전기차',products:[['automotive-tesla-model-y','모델 Y'],['automotive-tesla-model-s','모델 S']]},
+ {name:'전기차',products:[['automotive-tesla-model-y','모델 Y'],['automotive-hyundai-ioniq5','아이오닉 5']]},
  {name:'우주 발사체',products:[['space-starship','스타십']]},
  {name:'개인용 AI 컴퓨터',products:[['ai-dgx-spark','DGX 스파크'],['ai-mac-studio','맥 스튜디오']]},
  {name:'LNG 운반선',products:[['lng-carrier','모스형'],['lng-membrane','멤브레인형']]},

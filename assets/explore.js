@@ -114,7 +114,7 @@ const places={
  ctower:['냉각탑','cooling','증기를 다시 물로 식히면서 데워진 냉각수를 공기로 식힙니다. 데이터센터의 냉각탑과 원리가 같습니다.','ai-tower'],
  step:['승압 변압기','grid','발전기에서 나온 전기의 전압을 높여 송전선에 싣습니다. 변전소의 변압기는 반대로 전압을 낮춥니다.','power-transformer-large ai-switchgear'],
  ev:['전기차','city','충전한 전기를 배터리에 저장해 모터를 움직입니다. 차 한 대를 통째로 열어 본 다음, 배터리와 모터의 속으로 들어가 보세요.',
-  'automotive-tesla-model-y automotive-tesla-model-s automotive-platform automotive-pack automotive-motor battery-ncm-pouch battery-lfp-pouch'],
+  'automotive-tesla-model-y automotive-hyundai-ioniq5 automotive-platform automotive-pack automotive-motor battery-ncm-pouch battery-lfp-pouch'],
  charge:['충전소 전력 공급','grid','전력망에서 받은 전압을 낮추고 충전기로 전기를 분배합니다. 저장 장치를 함께 두면 충전이 몰리는 시간대의 전력 수요에 대응할 수 있어요.',
   'automotive-charger power-transformer-pad power-transformer-small ai-switchgear battery-lfp-ess']
 }
@@ -182,7 +182,7 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
 if (window.useSage) {
  // Only the scene catalogue above is shared. The old view keeps its own event loop.
- import('./sage/desk/app.js?v=phone29').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
+ import('./sage/desk/app.js?v=car30').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
    console.error(error)
    document.documentElement.classList.remove('sage-start')
    document.body.textContent='제품 화면을 불러올 수 없습니다. '
@@ -642,7 +642,7 @@ function display(event){
    document.title='산업 연결 지도 · WhatsMadeOf'
    scrollTo(0,0)
    if(!root.children.length)root.textContent='연결 지도를 불러오는 중…'
-   import('./sage/industry.js?v=line1').then(({show})=>{
+   import('./sage/industry.js?v=car30').then(({show})=>{
      if(location.hash===hash)show(root,{objects,views,places,viewGroups,lines,SECTORS},key,id)
    }).catch(error=>{
      console.error(error)

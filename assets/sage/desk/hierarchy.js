@@ -1,4 +1,4 @@
-import {categories,types,kindOf,directMaterials,materialLabel,nodeLabel,parentsFor,peersFor,usesFor,structuresFor,descend} from './structures.js?v=line1'
+import {categories,types,kindOf,directMaterials,materialLabel,nodeLabel,parentsFor,peersFor,usesFor,structuresFor,descend} from './structures.js?v=car30'
 
 export const typePicker=available=>`<select class="kit-label" id="kind" aria-label="품목 유형"><option value="">전체 유형</option>${Object.entries(categories).filter(([id])=>!available||available.has(id)).map(([id,t])=>`<option value="${id}">${t}</option>`).join('')}</select>`
 export const inType=(slug,kind)=>!kind||types[slug].includes(kind)

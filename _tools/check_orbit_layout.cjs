@@ -7,7 +7,7 @@ async function verify(browser){
  const page=await browser.newPage({viewport:{width:440,height:748},isMobile:true,hasTouch:true,reducedMotion:'reduce'})
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
- await page.goto(new URL('explore.html#sage/automotive-tesla-model-s',url).href)
+ await page.goto(new URL('explore.html#sage/automotive-hyundai-ioniq5',url).href)
  const split=page.locator('#sgSplit')
  await page.locator('#model[data-ready=true]').waitFor()
  await page.evaluate(()=>document.fonts.ready)

@@ -1,4 +1,4 @@
-import WMDirectory from './index.js?v=line1'
+import WMDirectory from './index.js?v=car30'
 'use strict'
 ;(()=>{
  const {products:P,companies:C,book:B,base='',thumbs}=WMDirectory
