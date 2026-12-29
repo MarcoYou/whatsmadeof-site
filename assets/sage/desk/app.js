@@ -1,10 +1,11 @@
-import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v=duo2'
+import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v=depth1'
 
 import {watchCloses} from './market.js'
 import shell from "./shell.js?v=info3"
-import index from "../supply/index.js?v=study1"
+import index from "../supply/index.js?v=depth1"
 import {rocketProjection} from "./drawing.js?v=hinge1"
-import {mount} from "./mount.js?v=size1"
+import {mount} from "./mount.js?v=depth1"
+import {movedRoute} from "./moved.js?v=depth1"
 const aliases={phone,smartphone:phone,starlink:'space-starlink',models:'automotive-tesla-model-s','model-s':'automotive-tesla-model-s','tesla-model-s':'automotive-tesla-model-s',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
 // The manufacturer is an evidence filter on a common EV platform.
 const platform='automotive-platform'
@@ -40,6 +41,11 @@ function parse(){
  if(Object.hasOwn(memory,id)||/^die-[1-8]$/.test(id)){
   slug='semiconductor-hbm'
   route=memory[id]||'L4-'+(Number(id.slice(4))-1)
+ }
+ const place=movedRoute(slug,route)
+ if(place!==route){
+  history.replaceState(history.state,'',location.hash.replace(route,place))
+  route=place
  }
  if(!drawings.has(slug)){
   history.replaceState(history.state,'','#sage/starship/catalog')

@@ -18,11 +18,16 @@ let parts=0,shapes=0,tris=0,max=0
 for(const slug of slugs){
  const keys=new Set(Object.keys(data('supply/pages/'+slug+'.js').page.nodes).filter(k=>k.includes('-')))
  const rows=JSON.parse(gunzipSync(Buffer.from(data('solids/'+slug+'.json').gzip,'base64')))
+ // One entry may be drawn as several separate pieces, never twice the same.
+ const seen=new Set(),pieces=new Set()
  let n=0
  for(const row of rows){
   const [key,offset,...elements]=row
   const id=slug+' '+key
-  assert(keys.delete(key)&&elements.length&&offset.length===3&&offset.every(Number.isFinite),id)
+  assert(keys.has(key)&&elements.length&&offset.length===3&&offset.every(Number.isFinite),id)
+  const piece=JSON.stringify(row)
+  assert(!pieces.has(piece),id+' repeated')
+  pieces.add(piece);seen.add(key)
   for(const [kind,paint,...v] of elements){
    assert(/^#[0-9a-f]{6}$/i.test(paint)&&v.every(Number.isFinite),id)
    assert(kind==='p'?v.length>=9&&v.length%3===0:kind==='l'?v.length>=7&&v.length%3===1&&v[0]>0:v.length===({b:6,c:6,s:4})[kind],id)
@@ -39,6 +44,6 @@ for(const slug of slugs){
  }
  max=Math.max(max,n)
  tris+=n
- assert.equal(keys.size,0,slug)
+ assert.deepEqual([...keys].filter(k=>!seen.has(k)),[],slug)
 }
 console.log('Orbit',slugs.length,'products',parts,'parts',shapes,'primitives',tris,'triangles, largest',max)

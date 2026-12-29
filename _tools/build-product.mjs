@@ -26,11 +26,12 @@ for(const [key,[name,spec,part,materials=[],links=[],edges=[]]] of Object.entrie
   const [company,code]=index.companies[edge.id]
   companies[edge.id]??={name:company,code,product:title,url:edge.url}
  }
- const mats=materials.map(id=>{
+ // A material alone is the usual one for the job. [material, proof] is one that a source names.
+ const mats=materials.map(entry=>{
+  const [id,proof]=Array.isArray(entry)?entry:[entry,entry==='krypton'?'초기형 전기 추진용 기체':'']
   const name=industry.materials[id]??=materialNames[id]
   assert.ok(name,id)
-  const confirmed=id==='krypton'
-  return {id,name,basis:confirmed?'diagram':'typical',quote:confirmed?'초기형 전기 추진용 기체':'기능에 따른 일반 소재이며 실제 채택 여부는 미확인'}
+  return {id,name,basis:proof?'diagram':'typical',quote:proof||'기능에 따른 일반 소재이며 실제 채택 여부는 미확인'}
  })
  nodes[key]={name,spec,parts,materials:mats,links,edges}
  if(key!==parent){
@@ -46,7 +47,8 @@ if(scene){
  assert.ok([x,y,w,h].every(Number.isFinite)&&w>0&&h>0&&x>=w/2&&y>=h/2&&x+w/2<=100&&y+h/2<=100)
 }
 const keys=Object.keys(nodes).filter(k=>k.includes('-')).sort()
-for(const projection of [rows,...art.frames])assert.deepEqual(projection.map(row=>row[0]).sort(),keys)
+// An entry may hold several drawn pieces, but none may be empty or unknown.
+for(const projection of [rows,...art.frames])assert.deepEqual([...new Set(projection.map(row=>row[0]))].sort(),keys)
 const page={title,sector,model,brand,facts,refs,examples,nodes}
 out.set('assets/sage/supply/pages/'+slug+'.js','window.WMChain='+json({slug,page,titles,companies})+';\n')
 industry.pages[slug]=lines

@@ -1,5 +1,5 @@
-import data from './industry-data.js?v=qty1'
-import supply from './supply/index.js?v=link1'
+import data from './industry-data.js?v=depth1'
+import supply from './supply/index.js?v=depth1'
 
 export const types = {sector:'분야',scene:'풍경',place:'설비',page:'구조도',part:'부품',material:'소재',company:'기업'}
 export const badges = {page:'직접 근거',material:'소재 표기',typical:'대표 단면',uses:'운전 중 사용',options:'대안 소재'}

@@ -8,6 +8,7 @@ const {default:db}=await read('hierarchy-data.js')
 const {products}=await read('structures.js')
 const {modelIndex}=await read('item-catalog.js')
 const {itemFilter}=await read('item-picker.js')
+const {moved,movedRoute,movedPart}=await read('moved.js')
 const {roots,families,membership,drawings,inFamily,pickProducts,handsets,phone,modelFor,sceneScope}=await read('families.js')
 
 assert.deepEqual(families.map(f=>f.id),['tesla','starship','spark','studio','lng','phone'])
@@ -23,8 +24,8 @@ for(const {id,roots:start} of families){
 assert.ok(inFamily('space-starlink','starship')&&!roots.has('space-starlink'))
 assert.ok(inFamily('ai-nand','studio')&&inFamily('ai-nand','spark'))
 const available=pickProducts(products)
-assert.equal(Object.values(available).reduce((n,p)=>n+p[2].length,0),732)
-assert.equal(db.references.filter(([s])=>drawings.has(s)).length,82)
+assert.equal(Object.values(available).reduce((n,p)=>n+p[2].length,0),697)
+assert.equal(db.references.filter(([s])=>drawings.has(s)).length,84)
 for(const address of modelIndex(available).keys())assert.ok(drawings.has(address.split('/')[0]),address)
 const scene=sceneScope({v:['visit',[['keep'],['old']]],o:['old',[['old']]]},{
  keep:['','','','ai-server electronics-phone'],old:['','','','ai-server']})
@@ -44,4 +45,13 @@ for(const [query,id] of [['아이폰 듀오','iphone-duo'],['iPhone Duo','iphone
  const matches=itemFilter(query,[],()=>[],()=>'')
  assert.deepEqual(handsets.filter(m=>matches(m.firm,m)).map(m=>m.id),[id])
 }
+// Every address that was once public still opens a part. A key that moved is retired.
+for(const [slug,map] of Object.entries(moved)){
+ const keys=new Set(products[slug][2].map(([key])=>key))
+ for(const [old,now] of Object.entries(map))assert.ok(!keys.has(old)&&keys.has(now),slug+' '+old+' '+now)
+ for(const [old] of Object.entries(map))assert.equal(movedPart(slug+'/'+old),slug+'/'+map[old])
+}
+assert.equal(movedRoute('ai-mac-studio','L4-1'),'L7-2')
+assert.equal(movedRoute('ai-mac-studio','L6-1'),'L6-1')
+assert.equal(movedRoute('ai-dgx-spark','L4-1'),'L4-1')
 console.log('POC verified',families.length,'families,',drawings.size,'drawings,',handsets.length,'handsets')

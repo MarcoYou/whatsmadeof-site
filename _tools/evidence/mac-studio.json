@@ -52,87 +52,69 @@
   "macbattery": "https://support.apple.com/ko-kr/121986",
   "macscrews": "https://support.apple.com/ko-kr/122126",
   "macframe": "https://support.apple.com/ko-kr/121982",
-  "drawing": "https://cdsassets.apple.com/live/SZLF0YNV/service-documentation/mac-studio/122125/122125_EV.png"
+  "drawing": "https://cdsassets.apple.com/live/SZLF0YNV/service-documentation/mac-studio/122125/122125_EV.png",
+  "specs": "https://support.apple.com/ko-kr/122211",
+  "m4max": "https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/",
+  "memory": "https://www.itmedia.co.jp/news/articles/2411/06/news140.html",
+  "n3e": "https://www.techinsights.com/blog/introducing-tsmc-n3e-seen-apple-m4-soc"
  },
  "scope": "2025년 M4 Max 기본 구성. number는 Apple 정비용 주문번호이며 실제 제조 공급사나 원재료를 특정하지 않는다. 도면 위치 번호가 달라도 같은 덮개를 쓸 수 있다. 39개 그림 번호를 기준으로 하며 나사와 전지는 별도 목록이다.",
  "groups": [
   {
-   "name": "하단 덮개",
+   "key": "L6",
+   "name": "연산과 저장",
    "numbers": [
-    1,
-    2,
-    3
+    36,
+    32
    ]
   },
   {
-   "name": "전원과 프레임",
+   "key": "L1",
+   "name": "전원과 냉각",
    "numbers": [
     4,
+    38
+   ]
+  },
+  {
+   "key": "L7",
+   "name": "연결과 외장",
+   "numbers": [
+    14,
+    15,
+    18,
+    19,
+    24,
+    8,
+    9,
+    37,
+    39,
+    1,
+    2,
+    3,
     5,
     6,
     7,
-    30,
-    33
-   ]
-  },
-  {
-   "name": "안테나와 스피커",
-   "numbers": [
-    8,
-    9,
-    34,
-    35,
-    37
-   ]
-  },
-  {
-   "name": "전면 단자",
-   "numbers": [
     10,
     11,
     12,
     13,
-    14,
-    15,
-    16
-   ]
-  },
-  {
-   "name": "후면 단자와 이더넷",
-   "numbers": [
+    16,
     17,
-    18,
-    19,
     20,
     21,
     22,
     23,
-    25
-   ]
-  },
-  {
-   "name": "입출력 보드",
-   "numbers": [
-    24,
+    25,
     26,
     27,
     28,
-    29
-   ]
-  },
-  {
-   "name": "SSD와 로직 보드",
-   "numbers": [
+    29,
+    30,
     31,
-    32,
-    36
-   ]
-  },
-  {
-   "name": "팬과 외장",
-   "numbers": [
-    38,
-    39
+    33,
+    34,
+    35
    ]
   }
  ],

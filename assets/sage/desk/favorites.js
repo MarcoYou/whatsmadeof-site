@@ -1,5 +1,6 @@
 // A part ID is local to a product. Retain only the two IDs and resolve
 // the current name, diagram link and sector from the public catalogue.
+import {movedPart} from './moved.js?v=depth1'
 const key='wmo-favorites-v1'
 let temporary
 export function favorites(products,signal,changed){
@@ -10,7 +11,7 @@ export function favorites(products,signal,changed){
  function stored(){
   let values=temporary
   if(!values)try{values=JSON.parse(localStorage.getItem(key))}catch{}
-  return (Array.isArray(values)?values:[]).filter(v=>typeof v==='string')
+  return [...new Set((Array.isArray(values)?values:[]).filter(v=>typeof v==='string').map(movedPart))]
  }
  function read(){
   return new Set(stored().filter(v=>entries.has(v)))

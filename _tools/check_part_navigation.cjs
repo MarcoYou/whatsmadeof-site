@@ -78,6 +78,19 @@ async function verify(browser,touch){
  await move('down')
  await q('#part-choice:disabled').waitFor({state:'attached'})
  for(const k of ['prev','next'])assert(await key(k).isDisabled())
+ // A link and a favourite of a part that was regrouped lead to its present entry.
+ const studio='ai-mac-studio'
+ await page.evaluate(v=>localStorage.setItem('wmo-favorites-v1',v),JSON.stringify([studio+'/L7-0',studio+'/L4-1',studio+'/L4-2']))
+ await page.goto('about:blank')
+ await page.goto(new URL('explore.html#sage/'+studio+'/L4-1',base).href)
+ await ready('L7-2',studio)
+ assert.equal(new URL(page.url()).hash,'#sage/'+studio+'/L7-2')
+ const starred=await page.evaluate(async([slug])=>{
+  const {favorites}=await import('./assets/sage/desk/favorites.js')
+  const {default:index}=await import('./assets/sage/supply/index.js')
+  return favorites(index.products,new AbortController().signal,()=>{}).list().map(x=>x.slug+'/'+x.id)
+ },[studio])
+ assert.deepEqual(starred.sort(),[studio+'/L1-7',studio+'/L7-2'])
  assert.deepEqual(errors,[])
  console.log(engine,touch?'touch':'keyboard + mouse','PASS')
  await page.close()

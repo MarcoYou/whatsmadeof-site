@@ -3,7 +3,10 @@
 import {orthographic} from './orthographic.mjs'
 export function studio(keys){
  const {surface,frames,shapes,rows,defs,color,ramp,alloy,gold,ice,steel,silver,dark,brass,carbon,piece,face,wire,block,circle,barrel,bolts}=orthographic(0)
+ // Several drawn pieces may belong to one entry. A bundled piece takes the
+ // offset of the neighbour that it is fixed to, so the two move as one.
  const part=(n,offset,draw)=>piece(keys[n],offset,draw)
+ const lid=[0,0,-116],supply=[0,0,-84],frame=[0,0,-45],board=[0,0,3],flash=[-71,67,9]
  const ink='#25292f',pcb='#353a40',edge='#717c88',pad='#d6b478',grey='#a7b1bb'
  const top=ramp('studio-lid','#c8cdd2','#eef1f2','#d8dce0','#c3c8cc')
  const black=ramp('black','#25282e','#525860','#292e33')
@@ -48,9 +51,9 @@ export function studio(keys){
   if(h>w)wire('#696f76',.34,[x,y+.16,z-h*.32],[x,y+.16,z+h*.32])
   else wire('#656970',.29,[x-w*.34,y+.16,z],[x+w*.34,y+.16,z])
  }
- part(1,[0,0,-156],()=>ring(74,-.7,6,ink))
- part(2,[0,0,-139],()=>ring(73,-.35,4,grey))
- part(3,[0,0,-116],()=>{
+ part(1,lid,()=>ring(74,-.7,6,ink))
+ part(2,lid,()=>ring(73,-.35,4,grey))
+ part(3,lid,()=>{
   barrel(0,0,0,81,6.1,carbon,87.5,black)
   const intake=(a,r,z)=>[r*Math.cos(a),r*Math.sin(a),z]
   for(let i=0;i<168;i++){
@@ -70,7 +73,7 @@ export function studio(keys){
   }
   barrel(0,0,7.6,70,.4,grey)
  })
- part(4,[0,0,-84],()=>{
+ part(4,supply,()=>{
   barrel(0,0,8,71,1,ink)
   for(let i=-3;i<=3;i++){
    const x=i*15
@@ -80,15 +83,15 @@ export function studio(keys){
   for(const x of [-59,59])for(let y=-21;y<=21;y+=3)wire(carbon,.54,[x-3,y,18.1],[x+3,y,18.1])
   bolts(0,0,18.1,94,94)
  })
- part(5,[49,0,-76],()=>block(70,5,6,7,25,14,ink))
- part(6,[0,0,-49],()=>{
+ part(5,supply,()=>block(70,5,6,7,25,14,ink))
+ part(6,frame,()=>{
   for(const s of [-1,1]){
    block(0,s*86,19,168,7,5,grey,alloy)
    block(s*86,0,19,7,166,5,steel)
    for(const y of [-78,78])barrel(s*79,y,18,4,10,steel,4,alloy)
   }
  })
- part(7,[0,0,-42],()=>{block(0,0,20,157,109,2,grey,alloy);bolts(0,0,22,144,98)})
+ part(7,frame,()=>{block(0,0,20,157,109,2,grey,alloy);bolts(0,0,22,144,98)})
  for(const [n,x,y,dx,dy] of [[8,-88,32,-54,8],[9,33,90,27,42],[37,87,-15,46,-15]]){
   part(n,[dx,dy,-20],()=>{
    const h=n===9
@@ -97,32 +100,26 @@ export function studio(keys){
    wire(ink,.7,[x,y,29],[x*.65,y*.65,30],[x*.39,y*.64,32])
   })
  }
- part(30,[102,7,-53],()=>{for(const x of [67,71])block(x,12,16,2,14,15,brass,gold)})
- part(33,[67,7,-62],()=>wire(ink,1.4,[63,-18,12],[71,-22,17],[68,-24,33]))
- part(34,[62,36,-11],()=>{block(66,57,23,33,24,8,ink);barrel(66,57,31,10,1,grey);barrel(66,57,32,8,1,ink)})
- part(36,[0,0,3],()=>{
+ part(30,supply,()=>{for(const x of [67,71])block(x,12,16,2,14,15,brass,gold)})
+ part(33,supply,()=>wire(ink,1.4,[63,-18,12],[71,-22,17],[68,-24,33]))
+ part(34,frame,()=>{block(66,57,23,33,24,8,ink);barrel(66,57,31,10,1,grey);barrel(66,57,32,8,1,ink)})
+ part(36,board,()=>{
   block(0,0,32,162,154,2,pcb)
   for(let x=-74;x<=74;x+=12)for(let y=-66;y<=66;y+=14){
    if(Math.abs(x)<41&&Math.abs(y)<37)continue
    block(x,y,34,8,9,1.5,ink)
    for(const a of [-2,0,2])block(x+a,y+5.5,34,1.2,1.5,1,brass,gold)
   }
-  block(0,0,34,76,63,2,'#375850');block(0,0,36,46,45,3,steel,alloy)
-  for(const x of [-31,31])for(const y of [-11,11])block(x,y,36,12,20,2,ink)
-  bolts(0,0,36.2,70,56)
-  for(const x of [-36,36]){
-   block(x,-13,39,69,103,2,grey,alloy)
-   for(let j=-32;j<=32;j+=2)block(x+j,-13,41,.8,102,14,grey)
-  }
+  bolts(0,0,34.2,86,70)
  })
- part(32,[-71,67,9],()=>{
+ part(32,flash,()=>{
   block(-47,32,28,38,46,2,pcb)
   for(const x of [-55,-39])block(x,32,30,14,26,2,ink)
   for(let i=-15;i<=15;i+=1.6)block(-47+i,52,30,1,5,.3,pad)
  })
- part(31,[-71,68,28],()=>block(-47,32,32,36,42,.35,carbon))
- part(40,[77,39,7],()=>barrel(66,28,27,8,3.2,steel,8,alloy))
- part(35,[77,39,25],()=>barrel(66,28,30.3,8.6,1.1,ink))
+ part(31,flash,()=>block(-47,32,32,36,42,.35,carbon))
+ part(40,board,()=>barrel(66,28,27,8,3.2,steel,8,alloy))
+ part(35,board,()=>barrel(66,28,30.3,8.6,1.1,ink))
  // Use the very same openings on the service modules and on the metal
  // enclosure. A recessed connector ends just behind the 98.5 mm face.
  const usb=x=>[x,23,3.6,9,1.78],thunderbolt=x=>[x,28,3.6,9,1.75]
@@ -146,15 +143,31 @@ export function studio(keys){
   })
  }
  for(const [n,x,y] of [[10,-25,76],[11,-25,55],[12,-25,65],[13,-59,70],[16,-59,88],[17,50,-70],[20,9,-74],[21,9,-64],[22,9,-54],[26,-44,-76],[27,-55,-64],[28,-34,-64],[29,-44,-54]]){
-  const cable=[12,21,27,28].includes(n),s=Math.sign(y)
-  part(n,[x*.55,s*80,Math.abs(y)>68?23:-16],()=>{
+  const cable=[12,21,27,28].includes(n)
+  part(n,board,()=>{
    const base=n===16?28.5:34
    block(x,y,base,cable?9:17,cable?22:6,1,cable?ink:steel,cable?black:alloy)
    if(cable)for(let i=-3;i<=3;i++)block(x+i,y+9,35,.48,3,.23,brass)
    else bolts(x,y,base+1.2,13,3)
   })
  }
- part(38,[0,0,163],()=>{
+ // The processor and its memory share one package. The base configuration
+ // (14-core CPU, 36 GB) carries three memory chips; the fourth place is empty.
+ // They come after the connectors: once raised, they stand in front of them.
+ part('chip',[0,0,20],()=>{
+  block(0,0,34,76,63,2,'#375850');block(0,0,36,46,45,3,steel,alloy)
+  block(31,11,36,12,20,.3,'#2d4a43')
+ })
+ part('memory',[0,0,20],()=>{for(const [x,y] of [[-31,-11],[-31,11],[31,-11]])block(x,y,36,12,20,2,'#4b545f')})
+ // Apple names an aluminium chassis for the thermal module of this model.
+ part('thermal',[0,0,126],()=>{
+  block(0,0,39,50,48,1.2,edge,alloy)
+  for(const x of [-36,36]){
+   block(x,-13,40.2,69,103,1.8,grey,alloy)
+   for(let j=-32;j<=32;j+=2)block(x+j,-13,42,.8,102,13,grey)
+  }
+ })
+ part(38,[0,0,206],()=>{
   block(0,-62,55,154,41,28,ink)
   for(let j=-74;j<=74;j+=2)block(j,-82,56,.6,3,26,edge)
   for(const x of [-39,39]){
@@ -170,7 +183,7 @@ export function studio(keys){
    barrel(x,5,85,3,.45,steel)
   }
  })
- part(39,[0,0,405],()=>{
+ part(39,[0,0,432],()=>{
   cover(197,22,7.5,87.5,'#c8cdd0',top)
   for(const [n,,,,slots] of connectors){
    const y=n===14||n===15?98.6:-98.7

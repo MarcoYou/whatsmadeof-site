@@ -37,11 +37,15 @@ const add=(key,model,spec,reason,url=mac.sources.macparts,caption=source,firm=''
 add('root','M4 Max','36 GB · SSD 512 GB · Mac16,9','2025년 기본 구성입니다. MU963xx/A의 xx는 지역에 따라 달라집니다.',mac.sources.applekr,'Apple · Mac Studio (2025) 사양',mac.companyID)
 documents.push({path:'ai-mac-studio/root',url:mac.sources.apman6,source:'Apple · Mac Studio 식별하기',reason:'모델 식별자 Mac16,9 · 주문번호 MU963xx/A',scope:'official'})
 for(const {no,number,spec} of mac.parts){
+ // An entry that holds several parts keeps their order numbers in the database only.
+ if(mac.parts.filter(p=>keys[p.no]===keys[no]).length>1)continue
  add(keys[no],number,'서비스 부품 번호 · '+number,'분해도 '+no+'번 · '+spec+'. Apple의 정비용 주문번호이며 실제 제조사는 공개 자료에서 확인되지 않았습니다.')
 }
-add(keys[40],mac.battery.model,'동전형 전지 · BR1632A',mac.battery.scope,mac.battery.source,'Apple · 배터리 교체 지침')
-for(const [i,g] of mac.groups.entries()){
- documents.push({path:'ai-mac-studio/L'+i,url:mac.sources.macparts,source,reason:'분해도 위치 '+g.numbers.join(', ')+'번을 기능별로 묶었습니다.',scope:'structure'})
+documents.push({path:'ai-mac-studio/'+keys[40],url:mac.battery.source,source:'Apple · 배터리 교체 지침',reason:'동전형 전지 '+mac.battery.model+'. '+mac.battery.scope,scope:'structure'},
+ {path:'ai-mac-studio/L6-4',url:mac.sources.memory,source:'ITmedia · M4 시리즈의 메모리 구성',reason:'14코어 CPU와 32코어 GPU 구성은 메모리 3개로 초당 410GB를 냅니다.',scope:'spec'},
+ {path:'ai-mac-studio/L1-6',url:mac.sources.specs,source:'Apple · Mac Studio (2025) 사양',reason:'방열 모듈의 몸체 소재를 재생 알루미늄으로 적습니다.',scope:'spec'})
+for(const g of mac.groups){
+ documents.push({path:'ai-mac-studio/'+g.key,url:mac.sources.macparts,source,reason:'분해도 위치 '+g.numbers.join(', ')+'번을 기능별로 묶었습니다.',scope:'structure'})
 }
 const lookup={},firms={},aliases={}
 for(const [id,[name,ko]] of Object.entries(companies)){
