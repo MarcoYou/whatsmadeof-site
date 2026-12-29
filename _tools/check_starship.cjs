@@ -24,7 +24,7 @@ async function check(browser,touch){
    assert(await model.locator('svg [data-piece=ref]').isVisible(),'exterior is hidden')
   }else {
    assert(!keys.includes('ref'),mode+' duplicates the stack')
-   for(const key of ['L0-1','L4-1'])assert(keys.includes(key),mode+' omits '+key)
+   for(const key of ['L0-3','L0-4','L0-5','L0-6'])assert(keys.includes(key),mode+' omits '+key)
   }
  }
  assert.equal(await model.getAttribute('data-drag'),'fixed')
@@ -38,7 +38,7 @@ async function check(browser,touch){
    const {x,y,width,height}=document.querySelector(s).getBoundingClientRect()
    return [x,y,width,height]
   }
-  return [m.querySelector('svg').getAttribute('viewBox'),...['#model','.drag-mode','[data-action=reset]','#sgSplit','[data-piece=L0-0]','[data-piece=L4-1]','[data-piece=L0-1]'].map(rect)]
+  return [m.querySelector('svg').getAttribute('viewBox'),...['#model','.drag-mode','[data-action=reset]','#sgSplit','[data-piece=L0-3]','[data-piece=L0-5]','[data-piece=L6-2]'].map(rect)]
  })
  const initial=await geometry()
  const [[mx,my,mw,mh],[bx,by,bw,bh],[rx,ry],[sx,sy]]=initial.slice(1,5)
@@ -106,8 +106,8 @@ async function check(browser,touch){
  assert((await frame())[0]>70)
  await press('#sgSplit')
  assert.equal(await model.getAttribute('data-view'),'exploded')
- await press('#tree [data-key=L0-1]')
- assert.equal(await model.getAttribute('data-focus'),'L0-1')
+ await press('#tree [data-key=L0-3]')
+ assert.equal(await model.getAttribute('data-focus'),'L0-3')
  assert((await frame())[0]>70)
  assert.equal(await page.locator('[data-action=overview]').isHidden(),touch)
  await press(touch?'#path [data-action=vehicle]':'[data-action=overview]')

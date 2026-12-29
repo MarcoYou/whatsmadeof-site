@@ -1967,7 +1967,7 @@
    "basis": "example"
   },
   {
-   "path": "space-starship/L7-1",
+   "path": "space-starship/L0-6",
    "firm": "co-07db55ed85",
    "model": "",
    "spec": "",
@@ -1977,7 +1977,7 @@
    "basis": "example"
   },
   {
-   "path": "space-starship/L1-0",
+   "path": "space-starship/L1-7",
    "firm": "co-07db55ed85",
    "model": "",
    "spec": "",
@@ -1987,24 +1987,26 @@
    "basis": "example"
   },
   {
-   "path": "space-starship/L2-0",
+   "path": "space-starship/L1-7",
    "firm": "co-07db55ed85",
    "model": "",
    "spec": "",
    "source": "SpaceX · Automated Welding Technician (Starship)",
    "url": "https://job-boards.greenhouse.io/spacex/jobs/8639955002",
    "reason": "스페이스X는 스타십과 슈퍼헤비 주 탱크의 몸체 구간을 직접 제작·조립합니다. 해당 자료로 V3 개별 부품은 확인되지 않습니다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
-   "path": "space-starship/L5-0",
+   "path": "space-starship/L1-7",
    "firm": "co-07db55ed85",
    "model": "",
    "spec": "",
    "source": "SpaceX · Automated Welding Technician (Starship)",
    "url": "https://job-boards.greenhouse.io/spacex/jobs/8639955002",
    "reason": "스페이스X는 스타십과 슈퍼헤비 주 탱크의 몸체 구간을 직접 제작·조립합니다. 해당 자료로 V3 개별 부품은 확인되지 않습니다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
    "path": "space-starship/L1",
@@ -2017,74 +2019,81 @@
    "basis": "example"
   },
   {
-   "path": "space-starship/L2",
+   "path": "space-starship/L1-7",
    "firm": "co-07db55ed85",
    "model": "",
    "spec": "",
    "source": "SpaceX · Automated Welding Technician (Starship)",
    "url": "https://job-boards.greenhouse.io/spacex/jobs/8639955002",
    "reason": "스페이스X는 슈퍼헤비 추진제 탱크 구간을 직접 제작·조립합니다. 부속 배관의 제조사는 별도입니다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
-   "path": "space-starship/L5",
+   "path": "space-starship/L1-7",
    "firm": "co-07db55ed85",
    "model": "",
    "spec": "",
    "source": "SpaceX · Structures Design Engineer (Starship)",
    "url": "https://job-boards.greenhouse.io/spacex/jobs/8931443002",
    "reason": "스페이스X의 스타십 구조팀은 비행용 추진제 탱크를 직접 설계하고 제작합니다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
-   "path": "space-starship/L1-5",
+   "path": "space-starship/L1-7",
    "firm": "co-07db55ed85",
    "model": "",
    "spec": "",
    "source": "SpaceX · Build Specialist, Barrel Production",
    "url": "https://job-boards.greenhouse.io/spacex/jobs/8686807002",
    "reason": "스페이스X는 스타십 계열의 주 추진제 탱크용 돔을 생산합니다. V3의 위치별 돔 제작 내역은 확인되지 않았습니다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
-   "path": "space-starship/L2-1",
+   "path": "space-starship/L1-7",
    "firm": "co-07db55ed85",
    "model": "",
    "spec": "",
    "source": "SpaceX · Build Specialist, Barrel Production",
    "url": "https://job-boards.greenhouse.io/spacex/jobs/8686807002",
    "reason": "스페이스X는 스타십 계열의 주 추진제 탱크용 돔을 생산합니다. V3의 위치별 돔 제작 내역은 확인되지 않았습니다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
-   "path": "space-starship/L4-2",
+   "path": "space-starship/L1-7",
    "firm": "co-07db55ed85",
    "model": "",
    "spec": "",
    "source": "SpaceX · Build Specialist, Barrel Production",
    "url": "https://job-boards.greenhouse.io/spacex/jobs/8686807002",
    "reason": "스페이스X는 스타십 계열의 주 추진제 탱크용 돔을 생산합니다. V3의 위치별 돔 제작 내역은 확인되지 않았습니다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
-   "path": "space-starship/L5-1",
+   "path": "space-starship/L1-7",
    "firm": "co-07db55ed85",
    "model": "",
    "spec": "",
    "source": "SpaceX · Build Specialist, Barrel Production",
    "url": "https://job-boards.greenhouse.io/spacex/jobs/8686807002",
    "reason": "스페이스X는 스타십 계열의 주 추진제 탱크용 돔을 생산합니다. V3의 위치별 돔 제작 내역은 확인되지 않았습니다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
-   "path": "space-starship/L5-2",
+   "path": "space-starship/L1-7",
    "firm": "co-07db55ed85",
    "model": "",
    "spec": "",
    "source": "SpaceX · Build Specialist, Barrel Production",
    "url": "https://job-boards.greenhouse.io/spacex/jobs/8686807002",
    "reason": "스페이스X는 스타십 계열의 주 추진제 탱크용 돔을 생산합니다. V3의 위치별 돔 제작 내역은 확인되지 않았습니다.",
-   "basis": "example"
+   "basis": "example",
+   "bundled": true
   },
   {
    "path": "space-starship/L8",
@@ -2162,11 +2171,12 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-y/L3-4",
+   "path": "automotive-tesla-model-y/L8-7",
    "source": "Tesla Model Y · Halfshaft - Front - LH",
    "url": "https://service.tesla.com/docs/ModelY/ServiceManual/2025/en-us/GUID-4EA88F8B-2E4B-471F-8FB6-DF5568BDC9D3.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
-   "scope": "service"
+   "scope": "service",
+   "bundled": true
   },
   {
    "path": "automotive-tesla-model-y/L3-5",
@@ -2393,11 +2403,12 @@
    "scope": "service"
   },
   {
-   "path": "automotive-tesla-model-s/L3-4",
+   "path": "automotive-tesla-model-s/L8-7",
    "source": "Tesla Model S · Halfshaft - Front Drive Unit - LH",
    "url": "https://service.tesla.com/docs/ModelS/ServiceManual/Palladium/en-us/GUID-EBE3B26E-1585-421B-867F-A30E9D03A896.html",
    "reason": "정비 대상과 위치를 확인한 자료입니다. 차대번호별 장착품과 제조사는 별도 확인이 필요합니다.",
-   "scope": "service"
+   "scope": "service",
+   "bundled": true
   },
   {
    "path": "automotive-tesla-model-s/L3-5",
@@ -2582,35 +2593,35 @@
    "scope": "structure"
   },
   {
-   "path": "space-starship/L0-0",
+   "path": "space-starship/L0-3",
    "source": "SpaceX · 공모 투자설명서 203~204쪽",
    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
    "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
    "scope": "structure"
   },
   {
-   "path": "space-starship/L0-1",
+   "path": "space-starship/L0-3",
    "source": "SpaceX · 공모 투자설명서 203~204쪽",
    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
    "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
    "scope": "structure"
   },
   {
-   "path": "space-starship/L4",
+   "path": "space-starship/L0-3",
    "source": "SpaceX · 공모 투자설명서 203~204쪽",
    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
    "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
    "scope": "structure"
   },
   {
-   "path": "space-starship/L4-0",
+   "path": "space-starship/L0-3",
    "source": "SpaceX · 공모 투자설명서 203~204쪽",
    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
    "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
    "scope": "structure"
   },
   {
-   "path": "space-starship/L4-1",
+   "path": "space-starship/L0-3",
    "source": "SpaceX · 공모 투자설명서 203~204쪽",
    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
    "reason": "스타베이스의 기체 생산과 랩터 엔진 생산을 확인했습니다. 발사체 전체 자체 생산 비율을 개별 부품에 적용하지 않습니다.",
@@ -2631,7 +2642,7 @@
    "scope": "structure"
   },
   {
-   "path": "space-starship/L4",
+   "path": "space-starship/L0-3",
    "source": "Spaceflight Now · Flight 16",
    "url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
    "reason": "부스터 23호와 우주선 43호의 비행 기록입니다. 개별 부품의 납품 증거는 아닙니다.",

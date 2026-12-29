@@ -114,7 +114,7 @@ async function check(browser,touch){
  assert.equal(await q('#findProduct').inputValue(),'')
  // Saved links of the old map open the same place of the new screen.
  for(const [scene,selector,slug,view] of [
-  ['orbit/booster','.catalog-tile[href="#sage/starship/L0"]','space-starship','part'],
+  ['orbit/booster','.catalog-tile[href="#sage/starship/L0-3"]','space-starship','part'],
   ['orbit/starlink','.scene-figure .scene-product[data-location=starlink]','space-starlink','partial']
  ]){
   const hash='#sage/starship/scenes/'+scene

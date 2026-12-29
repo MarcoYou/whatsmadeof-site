@@ -15,7 +15,7 @@ async function original(slug,variant){
    const file=readFileSync(join(__dirname,'../assets/sage/rocket.js'),'utf8')
    const source=JSON.parse(file.split('const sageRocketArt = ')[1])
    let i=0
-   const frames=source.frames.map(f=>f.items.map(([id,x,y])=>[id,i++,x,y]))
+   const frames=source.frames.map(f=>f.items.map(([id,x,y,,,,was])=>[id,i++,x,y,was]))
    art={frames:frames.map(f=>f.filter(([id])=>id!=='ref')),exterior:frames[1].filter(([id])=>id==='ref')}
    assert.equal(art.exterior.length,1,'one complete Starship silhouette')
   }else{
@@ -79,7 +79,9 @@ async function checkProjection(model,slug,mode){
   sameRows(rows.filter(r=>!r.skin),internals,label+' internals')
   sameRows(rows.filter(r=>r.skin),exterior,label+' shell')
  }else{
-  if(ghost)for(const r of rows)assert.equal(r.skin,outer.has(r.key),label+' shell assignment '+r.key)
+  // An entry of the Starship holds pieces inside and outside. The shell goes by piece.
+  const piece=slug===rocket&&new Map(frames.flat().map(r=>[r[1],r[4]]))
+  if(ghost)for(const r of rows)assert.equal(r.skin,outer.has(piece?piece.get(r.shape):r.key),label+' shell assignment '+r.key)
   const full=exterior&&(mode==='assembled'||ghost&&panelOffsets)?exterior:frames[mode==='exploded'?0:1]
   sameRows(rows,full,label)
  }
@@ -99,7 +101,7 @@ function observeScene(){
    if(!mesh.isMesh)return
    const mat=mesh.material
    if(!mat.colorWrite)return // Ignore the shell's depth-only pass.
-   captured.set(mesh.id,{id:mesh.id,key:mesh.userData.key,skin:!!mesh.userData.skin,matrix:mesh.matrixWorld.toArray(),
+   captured.set(mesh.id,{id:mesh.id,key:mesh.userData.key,was:mesh.userData.was,skin:!!mesh.userData.skin,matrix:mesh.matrixWorld.toArray(),
     opacity:mat.transparent?(mat.uniforms?.alpha?.value??mat.opacity):1})
   })
   return previous.apply(this,args)
@@ -115,7 +117,7 @@ async function checkOrbit(slug,[partial,exploded,assembled,again],variant){
  assert(assembled.length&&exploded.length,slug+' 3D missing opaque scene')
  assert(partial.some(m=>m.opacity===.5),slug+' 3D missing translucent shell')
  assert(partial.some(m=>m.opacity===1),slug+' 3D missing opaque interior')
- for(const m of partial)assert.equal(m.opacity,m.skin||outer.has(m.key) ? .5 : 1,slug+' 3D opacity '+m.key)
+ for(const m of partial)assert.equal(m.opacity,m.skin||outer.has(m.was) ? .5 : 1,slug+' 3D opacity '+m.key)
  assert([...assembled,...exploded].every(m=>m.opacity===1),slug+' 3D leaked shell opacity')
  assert.deepEqual(partial,again,slug+' 3D appearance changed after cycling')
  if(slug===rocket)return // Side-by-side stages and the standalone stack are different meshes.

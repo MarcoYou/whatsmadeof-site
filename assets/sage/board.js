@@ -241,7 +241,7 @@ const sageBoardView = (() => {
     if(typeof sageRocket!=='undefined')return Promise.resolve()
     if(!artPromise)artPromise=new Promise((resolve,reject)=>{
       const s=document.createElement('script')
-      s.src='assets/sage/rocket.js?v=layers3'
+      s.src='assets/sage/rocket.js?v=depth2'
       s.onload=resolve
       s.onerror=()=>{artPromise=null;s.remove();reject(new Error('스타십 그림을 불러오지 못했습니다.'))}
       document.head.append(s)
@@ -269,7 +269,7 @@ const sageBoardView = (() => {
   async function show(){
     const hash=location.hash
     const [{viewDefaults},layers]=await Promise.all([
-      import('./desk/view-defaults.js?v=layers3'),import('./desk/layer-control.js?v=layers3')
+      import('./desk/view-defaults.js?v=layers3'),import('./desk/layer-control.js?v=depth2')
     ])
     if(root.hidden||location.hash!==hash)return
     const [route,query]=hash.split('?')

@@ -1,23 +1,23 @@
-import {families,roots,drawings,handsets,phone,modelFor,preferredPhone,inFamily,pickProducts} from './families.js?v=depth1'
-import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js?v=depth1'
+import {families,roots,drawings,handsets,phone,modelFor,preferredPhone,inFamily,pickProducts} from './families.js?v=depth2'
+import {profiles,extraMarkets,firms as comparisonFirms,aliases as comparisonNames} from './item-evidence.js?v=depth2'
 
 import {phoneRows,phoneFirms,phoneNames,phoneMarkets} from './phone-supply.js?v=ch1'
 import {foldables} from './foldables.js'
-import {modelIndex} from './item-catalog.js?v=depth1'
-import {itemFilter,itemPicker} from './item-picker.js?v=depth1'
-import {storyCard} from './item-story.js?v=depth1'
+import {modelIndex} from './item-catalog.js?v=depth2'
+import {itemFilter,itemPicker} from './item-picker.js?v=depth2'
+import {storyCard} from './item-story.js?v=depth2'
 import {partNav} from './part-nav.js'
 import {segment,selectSegment} from './segments.js?v=seg1'
-import {draw,processDiagram,productPreview} from './drawing.js?v=depth1'
-import {showLayer,layerName,nextLayer} from './layer-control.js?v=study1'
+import {draw,processDiagram,productPreview} from './drawing.js?v=depth2'
+import {showLayer,layerName,nextLayer} from './layer-control.js?v=depth2'
 import {viewDefaults} from './view-defaults.js?v=study1'
 import {supplyPage} from './supply.js?v=depth1'
 import {marketView} from './market-view.js?v=study1'
 import {companyDirectory} from './company-names.js'
-import {homePanels,retainVisits} from './home.js?v=depth1'
-import {favorites} from './favorites.js?v=depth1'
-import {products as archive,types,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=depth1'
-import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=depth1'
+import {homePanels,retainVisits} from './home.js?v=depth2'
+import {favorites} from './favorites.js?v=depth2'
+import {products as archive,types,nodeLabel,quantityLabel,kindOf,roleDescription,materialLabel,originFor,directMaterials} from './structures.js?v=depth2'
+import {hierarchy,inType,typePicker,locationRoute} from './hierarchy.js?v=depth2'
 import {mobileNav} from './mobile-nav.js?v=genie1'
 import {makerPicker,modelPicker} from './model-picker.js?v=genie1'
 import tesla from './tesla.js'
@@ -549,7 +549,7 @@ function otherPage(which,arg,subkey){
   const sel=`<select id="scene-select" class="kit-label" aria-label="전경 선택">${Object.entries(views).map(([id,[n]])=>`<option value="${esc(id)}"${id===v?' selected':''}>${esc(n)}</option>`).join('')}</select>`
   const productsHere=places[key][3].split(' ').filter(s=>Object.hasOwn(products,s))
   const examples=key==='booster'
-    ?`<div class="catalog-tiles">${productLink('space-starship','products/L0','부스터 엔진부')}</div>`
+    ?`<div class="catalog-tiles">${productLink('space-starship','products/L0-3','랩터 3 엔진')}</div>`
     :productList(productsHere)
   return block('산업 분야',filterPicker(sel)+scene+list)+block(places[key][0],`<p class="kit-body">${esc(places[key][2])}</p>`+examples)
  }

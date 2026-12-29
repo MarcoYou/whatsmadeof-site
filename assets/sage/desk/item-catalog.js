@@ -1,4 +1,4 @@
-import {profiles} from './item-evidence.js?v=depth1'
+import {profiles} from './item-evidence.js?v=depth2'
 // A drawing may illustrate a product family. Its example choices are local
 // to this node, never a bill of materials for another drawing linked to it.
 const samsung='005930', hynix='000660', micron='co-89642e90ff'
@@ -46,10 +46,10 @@ const examples={
  'automotive-tesla-model-y/L0':[model('','모델 Y용','원통형 셀 4,416개 · 모듈 4개','모델 Y 롱레인지용 배터리 팩')],
  'automotive-tesla-model-s':[model(tesla,'모델 S','2024년형 · 듀얼 모터 사륜구동','모델 S 듀얼 모터')],
  'space-starship':[model(spacex,'스타십 V3','부스터 23호 · 우주선 43호')],
- 'space-starship/L0-0':[model(spacex,'랩터 3','외곽 20기 · 중간 10기 · 중앙 3기')],
- 'space-starship/L0-1':[model(spacex,'랩터 3','지름 1.3 m · 높이 2.9 m','랩터 3 해면용')],
- 'space-starship/L4-0':[model(spacex,'랩터 3','해면용 3기 · 진공용 3기')],
- 'space-starship/L4-1':[model(spacex,'랩터 3','우주선용 대형 노즐','랩터 3 진공용')],
+ 'space-starship/L0-3':[
+  model(spacex,'랩터 3 해면용','지름 1.3 m · 높이 2.9 m'),
+  model(spacex,'랩터 3 진공용','우주선용 대형 노즐')
+ ],
  'space-starlink':[model(spacex,'스타링크','2020년 기준 · 저궤도 통신 위성','스타링크 초기형')],
  'semiconductor-hbm':[
   b200Stack,

@@ -113,8 +113,8 @@ async function verify(browser){
  }
  if(subset!=='drawings'){
   const rocket='space-starship',[other]=site.examples(['semiconductor-socamm'])
-  await go(rocket,'starship/L0-1','L0-1')
-  await fresh(rocket,'L0-1')
+  await go(rocket,'starship/L0-3','L0-3')
+  await fresh(rocket,'L0-3')
   assert.equal(await q('[data-action=overview]').isHidden(),touch)
   await press(touch?'#path [data-action=vehicle]':'[data-action=overview]')
   await ready(rocket,'partial')

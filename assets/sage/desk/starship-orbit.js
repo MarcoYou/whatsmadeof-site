@@ -44,7 +44,7 @@ function finish(T){
 export async function starshipOrbit(T,rows,host,read){
  const data=Uint8Array.from(atob(samples),c=>c.charCodeAt(0))
  const extra=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
- for(const [key,,...shapes] of rows){
+ for(const [,[,,,key],...shapes] of rows){
   for(const shape of shapes){
    const paint=shape[1]
    if(key==='L3-1'&&paint==='#c3c8cd')shape[1]='#f47832'
@@ -55,7 +55,11 @@ export async function starshipOrbit(T,rows,host,read){
   }
  }
  const count=rows.length
- rows.push(...extra)
+ // The enlarged engines belong to the entry of the piece that they replace.
+ rows.push(...extra.map(([was,offset,...shapes])=>{
+  const row=rows.find(([,o])=>o[3]===was)
+  return row?[row[0],row[1],...shapes]:[was,offset,...shapes]
+ }))
  const projected=()=>host.dataset.starship==='sheet'
  let panX=0,panY=0,blend=[]
  const home=()=>{
@@ -98,30 +102,35 @@ export async function starshipOrbit(T,rows,host,read){
   basis.makeBasis(r,u,direction).multiply(homeToView)
   let size=Math.max(w/W,h/H)
   let fit=size/unit
+  const several=selected?.includes('-')&&new Set(parts.filter(m=>m.userData.key===selected).map(m=>m.userData.was)).size>1
   // Each stage rotates around its own axis. Only the exterior uses the stack.
   for(const [i,mesh] of parts.entries()){
-   const {key,delta,center,half}=mesh.userData
+   const {key,was,alone,delta,center,half}=mesh.userData
    const sample=i>=count
-   const engine=key==='L0-1'||key==='L4-1'
-   const swap=engine||key==='L4-0'
+   const engine=was==='L0-1'||was==='L4-1'
+   const swap=engine||was==='L4-0'
    mesh.visible=(stacked===(key==='ref'))&&(!selected||key===selected||key.split('-')[0]===selected)&&
     (!swap||sample===(gap>.015))
    if(!mesh.visible)continue
    const loc=mesh.position.copy(delta).multiplyScalar(gap)
+   // One entry of several pieces closes the gaps between them.
+   const [ax,ay]=several&&alone.length?alone:[0,0]
+   const near=ax*Math.sqrt(1/3)*gap
    let scale=1
    if(sample&&engine&&gap<1){
     // The two enlarged demonstration engines seat at their true size.
-    const seat=parts.find(m=>m.userData.key===key).userData
+    const seat=parts.find(m=>m.userData.was===was).userData
     scale=linear(seat.half.z/half.z,1,gap)
     loc.copy(seat.center).lerp(center,gap).addScaledVector(center,-scale).addScaledVector(delta,gap)
    }
+   loc.x-=near;loc.y-=near;loc.z-=ay*gap
    mesh.scale.setScalar(scale)
-   if(selected&&selected.includes('-'))pivot.copy(center).multiplyScalar(scale).add(loc)
+   if(selected&&selected.includes('-')&&(!several||engine))pivot.copy(center).multiplyScalar(scale).add(loc)
    else if(key==='ref')pivot.set(0,0,150+76*gap)
    else if(sample&&engine)pivot.copy(center).multiplyScalar(scale).add(loc)
    else {
-    const booster=+key[1]<4
-    const shift=(booster?44:-44)+delta.x*gap
+    const booster=+was[1]<4
+    const shift=(booster?44:-44)+delta.x*gap-near
     pivot.set(shift,shift,booster?181:130)
     if(selected)pivot.z=(600-y-h/2)+pivot.x-pivot.y
    }

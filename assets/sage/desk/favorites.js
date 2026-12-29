@@ -1,6 +1,6 @@
 // A part ID is local to a product. Retain only the two IDs and resolve
 // the current name, diagram link and sector from the public catalogue.
-import {movedPart} from './moved.js?v=depth1'
+import {movedPart} from './moved.js?v=depth2'
 const key='wmo-favorites-v1'
 let temporary
 export function favorites(products,signal,changed){

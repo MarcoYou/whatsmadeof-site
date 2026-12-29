@@ -24,7 +24,7 @@ for(const {id,roots:start} of families){
 assert.ok(inFamily('space-starlink','starship')&&!roots.has('space-starlink'))
 assert.ok(inFamily('ai-nand','studio')&&inFamily('ai-nand','spark'))
 const available=pickProducts(products)
-assert.equal(Object.values(available).reduce((n,p)=>n+p[2].length,0),623)
+assert.equal(Object.values(available).reduce((n,p)=>n+p[2].length,0),601)
 assert.equal(db.references.filter(([s])=>drawings.has(s)).length,80)
 for(const address of modelIndex(available).keys())assert.ok(drawings.has(address.split('/')[0]),address)
 const scene=sceneScope({v:['visit',[['keep'],['old']]],o:['old',[['old']]]},{

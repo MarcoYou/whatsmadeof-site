@@ -31,8 +31,8 @@ export function showLayer(button,mode){
  button.innerHTML=icon(mode)
 }
 
-// Hit zones measured from the tip of the stacked 124 m vehicle.
+// Hit zones measured from the tip of the stacked 124 m vehicle: the ship, its
+// engines, the ring between the stages, the booster and the 33 engines below.
 export function stackBand(t){
- return t<.085?'L7':t<.235?'L6':t<.377?'L5':t<.434?'L4':
-  t<.478?'L3':t<.665?'L2':t<.925?'L1':'L0'
+ return t<.377?'L1-7':t<.434?'L0-3':t<.478?'L1-8':t<.925?'L1-7':'L0-3'
 }

@@ -19,7 +19,11 @@ const shapes=[],frames=[[],[]],solo={},defs=''
 const all=meshes.map((_,i)=>i)
 const shape=s=>shapes.push(s)-1
 const closed=bake(all,12)
-const parts=all.map(i=>bake([i],6))
+// A small part fills the sheet when it is shown alone. Trace it finer, so that its edges stay straight.
+const parts=all.map(i=>{
+ const part=bake([i],6),fine=Math.round(420/Math.max(part.box[2],part.box[3]))
+ return fine<8?part:{...bake([i],Math.min(48,fine)),box:part.box}
+})
 for(let k=0;k<9;k++){
  const ids=all.filter(i=>data[i][0].startsWith('L'+k+'-'))
  const group=bake(ids,8)

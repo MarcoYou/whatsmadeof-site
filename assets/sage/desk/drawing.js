@@ -1,7 +1,7 @@
 import {shellKeys} from './skin.js?v=study1'
-import {orbit} from './orbit.js?v=depth1'
-import {gapFor,stackBand} from './layer-control.js?v=study1'
-import {assemblyPlan,ease,mix,pose} from './assembly.js?v=depth1'
+import {orbit} from './orbit.js?v=depth2'
+import {gapFor,stackBand} from './layer-control.js?v=depth2'
+import {assemblyPlan,ease,mix,pose} from './assembly.js?v=depth2'
 import {viewport} from './viewport.js?v=hinge1'
 import {motionLayers} from './motion-layers.js?v=genie1'
 export function outlines(shapes){
@@ -35,6 +35,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
     const pouch=slug==='battery-ncm-pouch'||slug==='battery-lfp-pouch'
     const ghostKeys=data.skinKeys?new Set(data.skinKeys):shellKeys(slug,data)
     const skinStart='<g data-skin="" opacity=".5">'
+    const skinOf=row=>ghostKeys.has(row&&data.pieceSkin?row[8]:row?.[0])
     const arrange=(rows,view,ghost=false)=>rows.map(([k,i,x,y],j)=>{
       // Electrolyte is absorbed into the electrode. Let taps pass through the
       // transparent pattern in the full view. Isolated dots need their substrate.
@@ -45,9 +46,9 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
       const pores=alone?geometry[data.isolated?.[k]?.[view]]||'':''
       // Group adjacent facets once, so overlapping triangles don't build
       // up opacity. Preserve the original depth order of every other part.
-      const skin=ghost&&ghostKeys.has(k)
-      const start=skin&&!ghostKeys.has(rows[j-1]?.[0])?skinStart:''
-      const end=skin&&!ghostKeys.has(rows[j+1]?.[0])?'</g>':''
+      const skin=ghost&&skinOf(rows[j])
+      const start=skin&&!skinOf(rows[j-1])?skinStart:''
+      const end=skin&&!skinOf(rows[j+1])?'</g>':''
       return `${start}<g data-piece="${k}" data-shape="${i}" transform="translate(${x} ${y})"${ignore}>${backing}${geometry[i]}${pores}</g>${end}`
     }).join('')
     const rect=(k,rows,pad)=>tire(k)?[387,706,54,57]:bounds(rows,pad)
@@ -65,7 +66,7 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
     const quiet=()=>reduced.matches||host.closest('[data-motion="none"]')
     const plan=assemblyPlan(frames,slug,bounds)
     const projections=new Map()
-    const fullBoxes=labels?[[159,156,368,516],[172,210,268,425]]:frames.map(rows=>bounds(rows,.022))
+    const fullBoxes=labels?[data.box,[172,210,268,425]]:frames.map(rows=>bounds(rows,.022))
     // The middle stop is a material change at the fully seated pose.
     // Only the rocket has a dedicated two-stage inspection composition.
     const timeAt=m=>1-gapFor(m)
@@ -411,7 +412,7 @@ let rocket
 export async function rocketProjection(){
  if(!rocket){
    const script=document.createElement('script')
-   script.src=new URL('../rocket.js?v=layers3',import.meta.url)
+   script.src=new URL('../rocket.js?v=depth2',import.meta.url)
    rocket=new Promise((resolve,reject)=>{
      script.onload=()=>resolve(sageRocketArt)
      script.onerror=()=>{rocket=null;reject(Error('스타십 도면을 불러오지 못했습니다.'))}
@@ -422,15 +423,18 @@ export async function rocketProjection(){
 }
 export function rocketDrawing(art){
  const shapes=[]
- const frames=art.frames.map(f=>f.items.map(([id,x,y,w,h,index])=>{
+ const solo={}
+ const frames=art.frames.map(f=>f.items.map(([id,x,y,w,h,index,was,dx,dy])=>{
    const i=shapes.push(`<image width="${w}" height="${h}" preserveAspectRatio="none" href="${art.sprites[index]}"/>`)-1
-   return [id,i,x,y,0,0,w,h]
+   // Pieces of one entry stand close together when only that entry is shown.
+   if(dx!=null)(solo[id]??=[]).push([id,i,x+dx,y+dy,0,0,w,h,was])
+   return [id,i,x,y,0,0,w,h,was]
  }))
  // The scale reference is the standalone exterior. The two stages are
  // the same vehicle, so never duplicate the stack on the inspection sheet.
  const exterior=frames[1].filter(([key])=>key==='ref')
  const stages=frames.map(rows=>rows.filter(([key])=>key!=='ref'))
- return {frames:stages,shapes,defs:'',labels:[[],[]],exterior}
+ return {frames:stages,shapes,defs:'',labels:[[],[]],exterior,solo,box:art.box,pieceSkin:true}
 }
 export const productPreview=slug=>'assets/sage/supply/thumbs/'+slug+'.webp?v='+(['ships1','study1'].includes(sageCatalogue.artVersion(slug))?sageCatalogue.artVersion(slug):'whole1')
 export function processDiagram(host,nodes,pick,initialPart){

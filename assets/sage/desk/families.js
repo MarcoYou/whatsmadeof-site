@@ -1,7 +1,7 @@
 // The archive remains complete. Only validated downward references expand
 // the POC. Sharing a material, a supplier or a part family is not containment.
-import db from './hierarchy-data.js?v=depth1'
-import {profiles} from './item-evidence.js?v=depth1'
+import db from './hierarchy-data.js?v=depth2'
+import {profiles} from './item-evidence.js?v=depth2'
 
 export const phone='electronics-phone'
 export const handsets=profiles[phone+'/root'].items

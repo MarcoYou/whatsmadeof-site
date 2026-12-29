@@ -1,5 +1,5 @@
-import {stackBand} from './layer-control.js?v=study1'
-import {partMesh} from './solid-mesh.js'
+import {stackBand} from './layer-control.js?v=depth2'
+import {partMesh} from './solid-mesh.js?v=depth2'
 
 const home=[-45,Math.atan(Math.SQRT1_2)*180/Math.PI]
 const sides={iso:home,front:[0,0],back:[180,0],left:[-90,0],right:[90,0],top:[0,90],bottom:[0,-90]}
@@ -34,7 +34,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
  host.append(panel)
  const visible=()=>!panel.hidden
  function cancel(){cancelAnimationFrame(animation);animation=0}
- const shell=mesh=>mesh.userData.skin||ghostKeys.has(mesh.userData.key)
+ const shell=mesh=>mesh.userData.skin||ghostKeys.has(mesh.userData.was)
  function paint(){
   if(!sectioned||selected||gap!==0)return renderer.render(scene,camera)
   const outside=[],inside=[]
@@ -307,7 +307,7 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   try{
    const [rows,,rocketView]=await Promise.all([
     art.solidRows||sageCatalogue.solid(slug,signal),import('../../../vendor/three-r147.js'),
-    rocket?import('./starship-orbit.js?v=study1'):aligned?import('./aligned-orbit.js?v=depth1'):null
+    rocket?import('./starship-orbit.js?v=depth2'):aligned?import('./aligned-orbit.js?v=depth1'):null
    ])
    if(disposed||!pendingPose&&!warm)return
    const T=globalThis.THREE

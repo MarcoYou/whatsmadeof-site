@@ -48,7 +48,7 @@ export function assemblyPlan(frames,slug,bounds){
     const n=+id.slice(1)
     let slot=keys.indexOf(id)/Math.max(1,count-1)
     if(rocket){
-      const target=solid.filter(r=>r[0]===tag)
+      const target=solid.filter(r=>seat(r)===tag)
       if(target.length){
         const rect=bounds(target,0)
         homeX=rect[0]+rect[2]/2;homeY=rect[1]+rect[3]/2

@@ -28,7 +28,7 @@ const drive={
 }
 const launch={
  heading:'스타십이 이륙할 때',
- steps:[['L0','부스터','이륙'],['L3','연결부','단 분리'],['L4','우주선','가속']],
+ steps:[['L0-3','엔진','이륙'],['L1-8','핫스테이지 고리','단 분리'],['L6-2','위성','궤도 배치']],
  question:'왜 부스터를 분리할까요?',
  answer:'연료를 쓴 부스터를 떼어 내면 우주선이 더 가벼워져 남은 연료로 속도를 높일 수 있습니다.'
 }
@@ -44,7 +44,7 @@ function example(slug,key){
  if(/^automotive-tesla-model-[ys]$/.test(slug)&&['root','L0','L1','L2','L3'].includes(key)){
   return key==='L2'?{...drive,steps:[drive.steps[0],['L2','전륜 모터','회전'],drive.steps[2]]}:drive
  }
- if(slug==='space-starship'&&['root','L0','L3','L4'].includes(key))return launch
+ if(slug==='space-starship'&&['root','L0','L0-3','L1-8'].includes(key))return launch
 }
 export function storyCard({slug,nodes,name,partSpec=k=>nodes[k].spec,stage,groups,children,thumb,drawingView,esc,ic}){
  const story=document.getElementById('story')

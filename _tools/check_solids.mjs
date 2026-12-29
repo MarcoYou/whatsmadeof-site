@@ -24,7 +24,9 @@ for(const slug of slugs){
  for(const row of rows){
   const [key,offset,...elements]=row
   const id=slug+' '+key
-  assert(keys.has(key)&&elements.length&&offset.length===3&&offset.every(Number.isFinite),id)
+  assert(keys.has(key)&&elements.length&&(offset.length===3&&offset.every(Number.isFinite)||
+   // The Starship names the piece and says where it stands in a view of its entry only.
+   slug==='space-starship'&&offset.length===6&&/^L\d-\d$/.test(offset[3])&&offset.every((v,i)=>i===3||Number.isFinite(v))),id)
   const piece=JSON.stringify(row)
   assert(!pieces.has(piece),id+' repeated')
   pieces.add(piece);seen.add(key)

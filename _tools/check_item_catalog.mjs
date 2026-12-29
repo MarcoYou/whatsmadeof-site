@@ -69,7 +69,7 @@ for(const slug of slugs){
  assert.deepEqual(itemCatalog({slug,key:'L999-99',page,companyName}),empty)
  assert.equal(JSON.stringify(page),before,slug+' mutated')
 }
-assert(stats.total.nodes>=2779)
+assert(stats.total.nodes>=2757)
 const disk=get(nvme)
 assert.deepEqual(disk.makers,['005930','000660','co-89642e90ff','co-0a90571788','co-3a4cf6eb2c','co-eecddd10d7'])
 assert.deepEqual(disk.models.map(m=>[m.id,m.short,m.name,disk.makers.indexOf(m.firm),m.spec]),[

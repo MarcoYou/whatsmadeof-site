@@ -1,7 +1,7 @@
 // Downward links point to drawings, never to another product's supplier list.
 // Reverse, same-family and same-material navigation use different labels.
-import db from './hierarchy-data.js?v=depth1'
-import catalogue from '../supply/index.js?v=depth1'
+import db from './hierarchy-data.js?v=depth2'
+import catalogue from '../supply/index.js?v=depth2'
 export const {categories,types}=db
 export const roleDescription=s=>db.descriptions[s]
 export const kindOf=s=>types[s].map(k=>categories[k]).join(' · ')

@@ -182,7 +182,7 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
 if (window.useSage) {
  // Only the scene catalogue above is shared. The old view keeps its own event loop.
- import('./sage/desk/app.js?v=depth1').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
+ import('./sage/desk/app.js?v=depth2').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
    console.error(error)
    document.documentElement.classList.remove('sage-start')
    document.body.textContent='제품 화면을 불러올 수 없습니다. '
@@ -342,7 +342,7 @@ function showDetail(id){
  const ship=id==='carrier'
  const desc=ship&&membraneShip?'선체 안쪽에 단열 패널과 얇은 금속막을 설치합니다. GTT의 Mark III와 NO96이 대표적인 화물창 기술입니다.':description
  let next=lines[id]?link(name+' 생산라인 확대',route(lines[id])):''
- if(id==='booster')next=link('부스터 엔진부 열기','#sage/starship/L0')
+ if(id==='booster')next=link('랩터 3 엔진 열기','#sage/starship/L0-3')
  if(id==='ship')next=link('LNG 운반선과 비교하기',route('lng','carrier'))
  if(ship)next=link('모스형 · 멤브레인형 비교','compare.html#lng')+link('Mark III · NO96 주름과 열수축','compare.html#membrane')
  if(id==='amp')next=link('점검 로봇은 어떻게 움직일까?',route('ocean','rov'))
@@ -642,7 +642,7 @@ function display(event){
    document.title='산업 연결 지도 · WhatsMadeOf'
    scrollTo(0,0)
    if(!root.children.length)root.textContent='연결 지도를 불러오는 중…'
-   import('./sage/industry.js?v=depth1').then(({show})=>{
+   import('./sage/industry.js?v=depth2').then(({show})=>{
      if(location.hash===hash)show(root,{objects,views,places,viewGroups,lines,SECTORS},key,id)
    }).catch(error=>{
      console.error(error)

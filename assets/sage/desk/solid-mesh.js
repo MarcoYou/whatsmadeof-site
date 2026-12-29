@@ -65,6 +65,7 @@ export function partMesh(T,[key,offset,...shapes],material){
  geometry.computeBoundingBox()
  const mesh=new T.Mesh(geometry,material)
  const box=geometry.boundingBox
- mesh.userData={key,delta:new T.Vector3(-offset[0],offset[1],offset[2]),center:box.getCenter(new T.Vector3()),half:box.getSize(new T.Vector3()).multiplyScalar(.5)}
+ // The Starship also names the piece itself (was) and where it stands in a view of its entry only.
+ mesh.userData={key,was:offset[3]||key,alone:offset.slice(4),delta:new T.Vector3(-offset[0],offset[1],offset[2]),center:box.getCenter(new T.Vector3()),half:box.getSize(new T.Vector3()).multiplyScalar(.5)}
  return mesh
 }
