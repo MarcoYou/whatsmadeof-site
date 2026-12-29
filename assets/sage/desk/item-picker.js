@@ -258,9 +258,6 @@ export function itemPicker({slug,page,desk,companyName,findCompanies,logo,ic,esc
   q('#maker-title').textContent=records?'관련 기업':models[0]?.vessel?'건조사':slug==='semiconductor-nvme-ssd'&&key==='root'?'SSD 제조사':
    profile?.items.length?profile.items.every(x=>x.basis==='example')?'제조사 예시':
    slug==='ai-dgx-spark'&&['L5-2','L5-3'].includes(key)?'위탁 생산':'제조사':models.length?'제조사':'제조사 예시'
-  const exampleOnly=slug==='electronics-phone'&&q('#maker-title').textContent==='제조사 예시'
-  q('#maker-note').hidden=!exampleOnly
-  q('#maker-note').textContent=exampleOnly?'이런 부품을 만드는 회사의 예시입니다. 이 기종의 납품사를 뜻하지 않습니다.':''
   draw()
  }
  function sources(){

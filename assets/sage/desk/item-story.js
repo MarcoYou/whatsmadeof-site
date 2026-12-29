@@ -77,9 +77,12 @@ export function storyCard({slug,nodes,name,partSpec=k=>nodes[k].spec,stage,group
  }
  return key=>{
   const {heading,steps,text,question,answer,siblings}=example(slug,key)||context(key)
-  const stepsHTML=steps.map(([,title,caption])=>
-   `<div class="story-step"><span></span><b class="kit-label">${esc(title)}</b>${caption?'<small class="kit-caption">'+esc(caption)+'</small>':''}</div>`
-  ).join(siblings?'':ic('arrow-right'))
+  // A picture of another part leads to that part. The one on screen is only marked.
+  const stepsHTML=steps.map(([k,title,caption])=>{
+   const face=`<span></span><b class="kit-label">${esc(title)}</b>${caption?'<small class="kit-caption">'+esc(caption)+'</small>':''}`
+   return k!==key&&nodes[k]?`<button type="button" class="story-step" ${k==='root'?'data-action="vehicle"':`data-key="${esc(k)}"`} aria-label="${esc(title)} 보기">${face}</button>`:
+    `<div class="story-step"${k===key&&key!=='root'?' aria-current="true"':''}>${face}</div>`
+  }).join(siblings?'':ic('arrow-right'))
   story.innerHTML=`<h3 class="story-title kit-caption">${ic('flow')}${esc(heading)}</h3>
    <div class="story-flow">${stepsHTML}</div>
    ${text?'<p class="kit-body">'+esc(text)+'</p>':''}

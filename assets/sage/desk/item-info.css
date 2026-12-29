@@ -8,6 +8,11 @@
 .desk .story-title{display:flex;align-items:center;gap:var(--space-1);color:var(--live-ink);font-weight:var(--weight-semibold)}
 .desk .story-flow{display:flex;gap:var(--space-1);align-items:flex-start}
 .desk .story-step{flex:1;display:grid;justify-items:center;text-align:center;gap:var(--space-1);overflow-wrap:anywhere;word-break:keep-all;text-wrap:balance}
+.desk button.story-step{padding:var(--space-1) 0;border:0;border-radius:var(--radius-sm);background:none;color:inherit;font:inherit;cursor:pointer}
+.desk div.story-step{padding:var(--space-1) 0}
+.desk button.story-step:focus-visible b,.desk .story-step[aria-current] b{color:var(--live-ink)}
+@media(hover:hover){.desk button.story-step:hover b{color:var(--live-ink)}}
+.desk button.story-step:active{background:var(--well);box-shadow:var(--press-sm)}
 .desk .story-step img{width:100%;max-width:84px;height:var(--space-9);object-fit:contain}
 [data-theme=dark] .desk .story-step img{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ink) 42%,transparent))}
 .desk .story-step span{display:grid;place-items:center;width:100%}
@@ -79,6 +84,7 @@
 .desk #findProduct::placeholder{font-size:var(--fs-caption)}
 .desk #inside input[type=search]:focus-visible{outline:2px solid var(--live-ink);outline-offset:-2px}
 
-.desk #maker-note { margin:var(--space-2) 0 0; color:var(--ink-2); line-height:1.6 }
 .item-reference { overflow-wrap:anywhere; line-height:1.6 }
 .item-reference a { color:inherit; text-decoration:underline; text-underline-offset:.18em }
+.desk .place:disabled{cursor:default}
+.desk .place:disabled:hover .kit-label{color:inherit}

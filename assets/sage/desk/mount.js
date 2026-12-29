@@ -5,7 +5,7 @@ import {phoneRows,phoneFirms,phoneNames,phoneMarkets} from './phone-supply.js?v=
 import {foldables} from './foldables.js'
 import {modelIndex} from './item-catalog.js?v=phone28'
 import {itemFilter,itemPicker} from './item-picker.js?v=phone28'
-import {storyCard} from './item-story.js?v=line1'
+import {storyCard} from './item-story.js?v=phone28'
 import {partNav} from './part-nav.js'
 import {segment,selectSegment} from './segments.js?v=seg1'
 import {draw,processDiagram,productPreview} from './drawing.js?v=line1'
@@ -418,7 +418,15 @@ function refreshInfo(k){
  qty.parentElement.hidden=!qty.textContent
  q('#part').textContent=name(k)
  q('#part').parentElement.hidden=whole
- q('#location').previousElementSibling.innerHTML=ic('pin')+(whole?'산업 분야':'구조 위치')
+ // A named place in the product leads there. A place in the car or a process step is only told.
+ const place=q('#location').parentElement,reachable=!whole&&!stage&&!(modelY&&tesla[k]?.location)
+ place.disabled=!reachable
+ delete place.dataset.key;delete place.dataset.action
+ if(reachable){
+  if(parent(k)===k)place.dataset.action='vehicle'
+  else place.dataset.key=parent(k)
+ }
+ q('#location').previousElementSibling.innerHTML=ic('pin')+(whole?'산업 분야':'구조 위치')+(reachable?' '+ic('chevron-right'):'')
  q('.reading .favorite')?.remove()
  if(!whole&&!k.includes('~'))q('#part').insertAdjacentHTML('afterend',star(slug,k,name(k)))
  const spec=(modelY&&tesla[k]?.role)||partSpec(k)
