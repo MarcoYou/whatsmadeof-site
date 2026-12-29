@@ -221,7 +221,9 @@ export const exteriorRows=art=>art.exterior||art.frames[1]
         if(skin){
           const opacity=ease((state.time-.88)/.12)
           skin.setAttribute('opacity',opacity)
-          for(const g of [...art.stages,art.open])g.style.opacity=String(1-opacity)
+          art.open.style.opacity=String(1-opacity)
+          // A style would override the opacity that the pose gives to each stage.
+          for(const g of art.stages)g.setAttribute('opacity',g.getAttribute('opacity')*(1-opacity))
           if(target===1)frame.forEach((v,i)=>frame[i]=mix(v,box[i],opacity))
         }
         // If the user panned or pinched, ease out of that camera position.
