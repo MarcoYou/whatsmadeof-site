@@ -18,13 +18,14 @@ async function check(browser,id,touch){
   await page.goto(new URL('explore.html#sage/electronics-phone?model='+id,base).href)
   await page.locator('#model[data-ready=true][data-hinge-angle="0"]').waitFor()
   await page.evaluate(()=>document.fonts.ready)
-  const {x,y,width,height}=await model.boundingBox()
-  const cx=x+width/2,cy=y+height/2
-  const span=await model.evaluate(el=>{
-   const v=el.querySelector('svg').viewBox.baseVal
-   return Math.min(el.clientWidth/v.width,el.clientHeight/v.height)*Math.max(v.width,v.height)
-  })
   async function drag(close){
+   // The page moves when the product opens, so the place is measured at each turn.
+   const {x,y,width,height}=await model.boundingBox()
+   const cx=x+width/2,cy=y+height/2
+   const span=await model.evaluate(el=>{
+    const v=el.querySelector('svg').viewBox.baseVal
+    return Math.min(el.clientWidth/v.width,el.clientHeight/v.height)*Math.max(v.width,v.height)
+   })
    const input=async(type,t)=>{
     const d=span*t*(close?1:-1)
     const px=cx+(close?.18*span:0)-(flip?0:d)

@@ -166,3 +166,52 @@
  .desk :is(#findProduct,#firmSearch,#inside input[type=search]){font-size:16px}
  .desk :is(#findProduct,#firmSearch,#inside input[type=search])::placeholder{font-size:var(--fs-label)}
 }
+
+/* 11. A product that lies open gets the height. The cards below it shrink to bars:
+   a bar shows the name of its card, and a press opens the whole of it. */
+.desk{--bar-card:var(--touch-target)}
+.desk.wide-stage .lower>.kit-card{padding-block:0;height:var(--bar-card);min-height:0;gap:0;justify-content:center;border-radius:var(--radius-tile);box-shadow:var(--pick-lift);background:var(--pick-look)}
+.desk.wide-stage .lower>.kit-card::before{content:none}
+.desk.wide-stage .map{display:flex}
+.desk.wide-stage :is(.earth,.items,.example){display:none}
+.desk.wide-stage .also{position:relative}
+.desk.wide-stage .also .line,.desk.wide-stage .detail>.line{position:static}
+.desk.wide-stage .also [data-action=related]::after{content:"";position:absolute;inset:0}
+@media(min-width:1180px){
+ .desk.wide-stage:not(.route-open){grid-template-rows:var(--bar) 88px minmax(250px,1fr) var(--bar-card)}
+}
+@media(min-width:1180px) and (pointer:coarse){
+ .desk.wide-stage:not(.route-open){grid-template-rows:var(--bar) 96px minmax(250px,1fr) var(--bar-card)}
+}
+/* Narrower screens keep the facts below the drawing, so they join the row of bars. */
+@media(max-width:1179px){
+ .desk.wide-stage .lower{display:contents}
+ .desk.wide-stage .lower>.map{grid-area:map}
+ .desk.wide-stage .lower>.also{grid-area:also}
+ .desk.wide-stage .detail{display:flex;position:relative;padding-block:0;height:var(--bar-card);gap:0;justify-content:center;border-radius:var(--radius-tile);box-shadow:var(--pick-lift);background:var(--pick-look);overflow:visible}
+ .desk.wide-stage .detail>.line{width:100%}
+ .desk.wide-stage .detail>:not(.line){display:none}
+ .desk.wide-stage .detail [data-action=detail]::after{content:"";position:absolute;inset:0}
+}
+@media(min-width:980px) and (max-width:1179px){
+ .desk.wide-stage:not(.route-open){height:100svh;min-height:700px;grid-template-columns:var(--side) repeat(6,1fr);
+  grid-template-areas:"head head head head head head head" "rail id id id id tray tray" "rail model model model model tray tray" "rail detail detail map map also also";
+  grid-template-rows:var(--bar) 92px minmax(0,1fr) var(--bar-card)}
+}
+@media(min-width:721px) and (max-width:979px){
+ .desk.wide-stage:not(.route-open){height:100svh;min-height:700px;grid-template-columns:repeat(6,1fr);
+  grid-template-areas:"head head head head head head" "id id id id tray tray" "model model model model tray tray" "detail detail map map also also";
+  grid-template-rows:var(--bar) 92px minmax(0,1fr) var(--bar-card)}
+}
+@media(max-width:720px){
+ .desk.wide-stage:not(.route-open){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--d-stack) var(--space-2);row-gap:var(--space-3);
+  grid-template-areas:"head head head" "id id id" "model model model" "detail map also" "tray tray tray";grid-template-rows:none;grid-auto-rows:auto}
+ /* The page moves up to the drawing: 78px for the header, 104px for the bars and the thin menu, which is also the scroll padding. */
+ .desk.wide-stage .stage{max-height:none;min-height:320px!important;height:min(calc(100svh - 182px - env(safe-area-inset-bottom)),175vw)!important}
+ .desk.wide-stage :is(.detail,.lower>.kit-card){padding-inline:var(--space-2)}
+ .desk.wide-stage :is(.detail,.lower>.kit-card)>.line{justify-content:center}
+ .desk.wide-stage :is(.detail h2,.also h2,.map .cap){gap:5px;font-size:13px;white-space:nowrap}
+ .desk.wide-stage :is(.detail h2,.also h2,.map .cap)>.kit-icon{width:16px;height:16px}
+ .desk.wide-stage :is(.detail,.also) .line>.tool{position:absolute;inset:0;margin:0;width:100%;height:100%}
+ .desk.wide-stage :is(.detail>.line>.tool,.also>.line>.tool)>.kit-icon,.desk.wide-stage .map .line>.kit-icon{display:none}
+}

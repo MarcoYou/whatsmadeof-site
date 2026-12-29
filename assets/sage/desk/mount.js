@@ -11,7 +11,7 @@ import {segment,selectSegment} from './segments.js?v=seg1'
 import {draw,processDiagram,productPreview} from './drawing.js?v=car30'
 import {showLayer,layerName,nextLayer} from './layer-control.js?v=depth2'
 import {viewDefaults} from './view-defaults.js?v=study1'
-import {supplyPage} from './supply.js?v=car30'
+import {supplyPage} from './supply.js?v=wide31'
 import {marketView} from './market-view.js?v=study1'
 import {companyDirectory} from './company-names.js'
 import {homePanels,retainVisits} from './home.js?v=car30'
@@ -299,8 +299,6 @@ const attachLinks=(root=document)=>root.querySelectorAll('a[data-go]').forEach(a
 const row=(attr,text,after=ic('chevron-right'))=>`<button class="row kit-label" ${attr}><span>${esc(text)}</span>${after}</button>`
 const partRow=k=>row(`data-key="${k}" aria-pressed="${k===current}"`,name(k))
 const note=t=>`<p class="kit-caption quote">${esc(t)}</p>`
-const scope=note('제조·소재·설계 예시와 공시 제품군은 특정 제품에 대한 납품을 입증하지 않습니다.')
-const routeInfo=note('이 지구본의 선은 연결 방식을 보여주는 예시입니다. 특정 업체의 실제 운송 경로는 확인되지 않았습니다.')
 const linkTo=(pageId,text,icon='chevron-right',active=false)=>`<a class="page-row kit-label" href="#${esc(pageId)}" data-go="${esc(pageId)}" ${active?'aria-current="true"':''}><span>${esc(text)}</span>${ic(icon)}</a>`
 const block=(title,contents,extra='')=>`<section class="kit-card page-card ${extra}"><h2 class="kit-heading">${esc(title)}</h2>${contents}</section>`
 const openPart=k=>linkTo('products/'+k,name(k)+' 확대 보기','cube')
@@ -329,6 +327,8 @@ function syncPath(){
  if(movable)showLayer(split,modeAtRoot)
  describeDiagram()
  q('.desk').classList.toggle('part-focus',focused)
+ // A product that lies open needs the height: the cards below the drawing become bars.
+ q('.desk').classList.toggle('wide-stage',movable&&!focused&&modeAtRoot==='exploded')
 }
 function tree(){
  q("#all").textContent=groups.every(k=>folders.has(k))?"모두 접기":"모두 펼치기"
@@ -441,7 +441,7 @@ function refreshInfo(k){
  q('#mats').parentElement.hidden=!ms.length
 }
 
-const supply=supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView:samples,slug,logo,stage,label,publicTitle:()=>phoneVariant?modelFor(phoneVariant).name:title,reviewed:()=>!!handsetRows()})
+const supply=supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,panel,drawingView:samples,slug,logo,stage,label,publicTitle:()=>phoneVariant?modelFor(phoneVariant).name:title,reviewed:()=>!!handsetRows()})
 function show(t,content){
  q('#heading').textContent=t
  inside.innerHTML=content;attachLinks(inside);inside.scrollTop=0
@@ -557,7 +557,7 @@ function otherPage(which,arg,subkey){
    const route=k=>firmRoute(firm,k)+(generic?'&model='+generic.id:'')
    return `<div class="cross-firm">${productLink(s,route(),`${generic?'제품군 예시 · ':''}근거 ${found.flatMap(r=>r[3].filter(e=>e[0]===firm)).length}건`)}<div>${found.map(([k,n])=>`<a class="kit-label" href="${esc(href(s,route(k)))}">${esc(n)}${ic('chevron-right')}</a>`).join('')}</div></div>`
   }).join('')
-  return block('기업 '+allFirms.length+'곳',input('firmSearch','기업명, 티커, 종목코드 검색')+market.controls(filterPicker)+'<div class="firm-list"></div>','firm-choices')+block(info[0],`<div class="company-summary kit-label">${logo(firm)}<div class="firm-label">${alternate(firm)?`<div class="original-name" lang="en">${esc(alternate(firm))}</div>`:''}<span class="kit-caption">관련 제품 ${total}종</span></div></div>${market.details(firm)}${scope}${phoneLinks}${listing}${additional}`,'firm-detail')
+  return block('기업 '+allFirms.length+'곳',input('firmSearch','기업명, 티커, 종목코드 검색')+market.controls(filterPicker)+'<div class="firm-list"></div>','firm-choices')+block(info[0],`<div class="company-summary kit-label">${logo(firm)}<div class="firm-label">${alternate(firm)?`<div class="original-name" lang="en">${esc(alternate(firm))}</div>`:''}<span class="kit-caption">관련 제품 ${total}종</span></div></div>${market.details(firm)}${phoneLinks}${listing}${additional}`,'firm-detail')
  }
  if(which==='scenes'){
   const v=Object.hasOwn(views,arg)?arg:defaultScene
@@ -922,7 +922,7 @@ function act(a,control){
   const citations=handsetRows()?.flatMap(e=>[e,...e.refs])
   const sources=citations?[...new Map(citations.map(e=>[e.url,e.source]))].map(([url,t])=>[t,url]):page.refs
   const refs=(sources||[]).filter(([,url])=>/^https?:\/\//.test(url)).map(([t,url])=>`<a class="origin-link kit-label" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(t)} ↗</a>`).join('')
-  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. 아래쪽 방향 버튼으로 상하위 단계와 같은 단계의 부품을 오갈 수 있습니다. 경로의 이름을 누르면 같은 단계의 목록이 열립니다. Esc를 누르면 전체로 돌아옵니다.')+note('자물쇠를 눌러 회전을 켠 다음 도면을 끌거나 방향키를 누르세요. 방향 목록에서 앞·뒤·왼쪽·오른쪽·위·아래를 고를 수도 있습니다. 기본을 선택하거나 회전을 끄면 확대 비율과 선택한 부품을 유지한 채 원래 도면으로 돌아갑니다. 부품 배치와 두께는 설명을 위해 단순화했습니다. 두 손가락이나 +와 −로 확대·축소하고, 초기화 버튼이나 0으로 크기와 방향을 되돌리세요.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+scope+note(phoneVariant?phoneTitle():page.model||title)+refs)
+  show('사용 방법',note('제품명을 눌러 제품을 바꾸세요. 제품명이나 부품명 옆의 별표를 누르면 이 브라우저에 저장됩니다. 제품 탐색에서 즐겨찾기를 확인하세요. 상단 화살표로 이전 화면과 다음 화면을 오갈 수 있습니다. 그림이나 계층에서 항목을 누르면 확대됩니다. 아래쪽 방향 버튼으로 상하위 단계와 같은 단계의 부품을 오갈 수 있습니다. 경로의 이름을 누르면 같은 단계의 목록이 열립니다. Esc를 누르면 전체로 돌아옵니다.')+note('자물쇠를 눌러 회전을 켠 다음 도면을 끌거나 방향키를 누르세요. 방향 목록에서 앞·뒤·왼쪽·오른쪽·위·아래를 고를 수도 있습니다. 기본을 선택하거나 회전을 끄면 확대 비율과 선택한 부품을 유지한 채 원래 도면으로 돌아갑니다. 부품 배치와 두께는 설명을 위해 단순화했습니다. 두 손가락이나 +와 −로 확대·축소하고, 초기화 버튼이나 0으로 크기와 방향을 되돌리세요.')+note('지도·카드·표는 같은 부품과 기업을 보여 줍니다. 근거를 펼쳐 자료의 범위를 확인하세요.')+note(phoneVariant?phoneTitle():page.model||title)+refs)
  }
 }
 split.onclick=()=>{
@@ -930,6 +930,8 @@ split.onclick=()=>{
  modeAtRoot=nextLayer(modeAtRoot)
  drawingView.separate(modeAtRoot,true)
  syncPath()
+ // On a phone the page moves up, so that the drawing and its bars fill the screen.
+ if(modeAtRoot==='exploded'&&innerWidth<=720)q('.stage').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
 }
 selectSegment(q('.theme'),document.documentElement.dataset.theme==='dark'?'moon':'sun')
 desk.addEventListener('change',e=>{

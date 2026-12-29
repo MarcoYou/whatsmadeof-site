@@ -3,6 +3,32 @@
 const assert=require('node:assert/strict')
 const {webkit,chromium}=require('playwright')
 const [url='http://127.0.0.1:8000/',engine='webkit']=process.argv.slice(2)
+// A product that lies open gets the height, and the cards below it become bars.
+// A bar still opens its card, and the cards return with the closed product.
+async function bars(browser,width,height){
+ const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'})
+ await page.goto(new URL('explore.html#sage/automotive-hyundai-ioniq5',url).href)
+ await page.locator('#model[data-ready=true]').waitFor()
+ const read=()=>page.evaluate(()=>{
+  const box=s=>document.querySelector(s).getBoundingClientRect()
+  return {drawing:box('#model').height,bars:['.map','.also',...(innerWidth<1180?['.detail']:[])].map(s=>box('.desk '+s)).map(b=>[b.height,b.top,b.bottom]),
+   sideways:document.documentElement.scrollWidth-innerWidth}
+ })
+ const closed=await read()
+ await page.click('#sgSplit')
+ const open=await read(),size=width+'x'+height
+ assert(open.drawing>closed.drawing*1.2,size+' drawing '+closed.drawing+' > '+open.drawing)
+ assert(open.bars.every(([h,top,bottom])=>h<=44&&Math.abs(top-open.bars[0][1])<1&&bottom<=height),size+' bars '+JSON.stringify(open.bars))
+ assert.equal(open.sideways,0)
+ await page.locator('.also').click({position:{x:12,y:12}})
+ assert.equal(await page.locator('#heading').textContent(),'연관 품목')
+ await page.click('dialog [data-action=close]')
+ await page.click('#sgSplit')
+ const back=await read()
+ for(const b of [back,closed])b.bars=b.bars.map(([h])=>h)
+ assert.deepEqual(back,closed)
+ await page.close()
+}
 async function verify(browser){
  const page=await browser.newPage({viewport:{width:440,height:748},isMobile:true,hasTouch:true,reducedMotion:'reduce'})
  const errors=[]
@@ -13,6 +39,7 @@ async function verify(browser){
  await page.evaluate(()=>document.fonts.ready)
  assert.equal(await page.locator('#model').getAttribute('data-view'),'partial')
  assert.equal(await page.locator('#model').getAttribute('data-drag'),'fixed')
+ const closed=await page.locator('#model').boundingBox()
  await split.tap()
  assert.equal(await page.locator('#model').getAttribute('data-view'),'exploded')
  const model=page.locator('#model')
@@ -82,7 +109,7 @@ async function verify(browser){
  await drag.tap()
  assert.equal(await angle.isVisible(),false)
  assert.equal(await model.getAttribute('data-orbit'),null)
- assert.deepEqual(await model.boundingBox(),before)
+ assert.deepEqual(await model.boundingBox().then(b=>[b.width,b.height].map(Math.round)),[closed.width,closed.height].map(Math.round))
 
  // A real turn on the DGX chassis must be reversible without a separate
  // "drawing" button. Preserve the print, including its zoom, on relock.
@@ -119,5 +146,5 @@ async function verify(browser){
 }
 ;(async()=>{
  const browser=await ({webkit,chromium})[engine].launch(engine==='chromium'?{args:['--enable-unsafe-swiftshader']}:{})
- try{await verify(browser)}finally{await browser.close()}
+ try{await verify(browser);await Promise.all([[1440,900],[1040,760],[820,1180],[390,844],[393,659]].map(v=>bars(browser,...v)))}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

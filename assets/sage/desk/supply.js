@@ -1,6 +1,6 @@
 import {segment,selectSegment} from './segments.js?v=seg1'
 
-export function supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,routeInfo,panel,drawingView,slug,logo,stage,label,publicTitle,reviewed}){
+export function supplyPage({q,qa,ic,esc,unique,edges,firms,companyName,companyLabel,children,groups,name,stable,renderRoute,block,linkTo,openPart,globe,panel,drawingView,slug,logo,stage,label,publicTitle,reviewed}){
 
 // Scope, company and sort travel with the view, including browser history.
 const views=[
@@ -108,7 +108,7 @@ function companyCard([id,rows]){
 function mapPanel(grouped){
  const k=supply.part
  const statistic=slug==='automotive-tesla-model-y'&&k==='L3-5'?'tire':/^(automotive-pack|battery-)/.test(slug)?'battery':slug.startsWith('semiconductor-hbm')?'memory':''
- return `<div class="page-layout supply">${block(name(k),globe+routeInfo+(k==='root'?linkTo('products/all','전체 구조 보기','cube'):openPart(k))+(statistic?linkTo('world/'+statistic,'품목별 교역 통계','globe'):'') ,'geo-card')}
+ return `<div class="page-layout supply">${block(name(k),globe+(k==='root'?linkTo('products/all','전체 구조 보기','cube'):openPart(k))+(statistic?linkTo('world/'+statistic,'품목별 교역 통계','globe'):'') ,'geo-card')}
  ${block('관련 기업 '+grouped.length+'곳',grouped.map(([id,rows])=>`<details class="map-company" data-company="${esc(id)}"><summary class="kit-label" title="${esc(companyLabel(id))}">${logo(id)}<span>${friendlyName(id)}</span><span class="kit-caption">근거 ${rows.length}건</span>${ic('chevron-down')}</summary>${companyTitle(id)}${evidenceList(rows)}</details>`).join(''),'geo-firms')}</div>`
 }
 // Hidden header cells no longer take part in the native table layout.
