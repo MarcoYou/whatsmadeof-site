@@ -440,7 +440,7 @@ export function rocketDrawing(art){
  const stages=frames.map(rows=>rows.filter(([key])=>key!=='ref'))
  return {frames:stages,shapes,defs:'',labels:[[],[]],exterior,solo,box:art.box,pieceSkin:true}
 }
-export const productPreview=slug=>'assets/sage/supply/thumbs/'+slug+'.webp?v='+(['ships1','study1'].includes(sageCatalogue.artVersion(slug))?sageCatalogue.artVersion(slug):'whole1')
+export const productPreview=slug=>'assets/sage/supply/thumbs/'+slug+'.webp?v='+(slug==='space-starship'?'pair2':['ships1','study1'].includes(sageCatalogue.artVersion(slug))?sageCatalogue.artVersion(slug):'whole1')
 export function processDiagram(host,nodes,pick,initialPart){
  const keys=Object.keys(nodes).filter(k=>k!=='root')
  const source=k=>productPreview(k?nodes[k].links[0]:'battery-process')

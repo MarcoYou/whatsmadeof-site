@@ -61,6 +61,9 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const check=process.argv.includes('--check')
  const wanted=new Set(process.argv.slice(2).filter(s=>s!=='--check'))
  for(const s of wanted)if(!Object.hasOwn(products,s))throw Error('Unknown product '+s)
+ // The two stages of Starship stand apart on their card: starship-thumb.mjs draws it.
+ const own=new Set(['space-starship'])
+ if([...wanted].some(s=>own.has(s)))throw Error('Use _tools/starship-thumb.mjs')
  if(stages.some(s=>wanted.has(s)))wanted.add('battery-process')
  const {chromium}=createRequire(import.meta.url)('playwright')
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox']})
@@ -68,6 +71,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{
   const page=await browser.newPage()
   for(const slug of wanted.size?wanted:Object.keys(products)){
+   if(own.has(slug))continue
    const file=path('supply/thumbs/'+slug+'.webp')
    try{
     const data=await thumbnail(page,slug==='battery-process'?null:model(slug))

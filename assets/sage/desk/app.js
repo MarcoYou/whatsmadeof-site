@@ -3,8 +3,8 @@ import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v
 import {watchCloses} from './market.js'
 import shell from "./shell.js?v=fold32"
 import index from "../supply/index.js?v=car30"
-import {rocketProjection} from "./drawing.js?v=car30"
-import {mount} from "./mount.js?v=fold32"
+import {rocketProjection} from "./drawing.js?v=lean33"
+import {mount} from "./mount.js?v=lean33"
 import {movedRoute} from "./moved.js?v=depth2"
 const aliases={phone,smartphone:phone,starlink:'space-starlink',// The Model S left the tour when its production ended. Its old links open the other Tesla, whose parts have the same numbers.
  models:'automotive-tesla-model-y','model-s':'automotive-tesla-model-y','tesla-model-s':'automotive-tesla-model-y','automotive-tesla-model-s':'automotive-tesla-model-y',ioniq5:'automotive-hyundai-ioniq5','ioniq-5':'automotive-hyundai-ioniq5','hyundai-ioniq5':'automotive-hyundai-ioniq5',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
