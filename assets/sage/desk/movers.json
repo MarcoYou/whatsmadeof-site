@@ -4,7 +4,7 @@
   "minPct": 10,
   "eligible": 366,
   "checked": 353,
-  "firstClose": "2026-12-24",
+  "firstClose": "2026-12-28",
   "lastClose": "2026-12-29",
   "venues": {
     "ROCO": {
@@ -530,8 +530,8 @@
       },
       "missing": [],
       "checked": 5,
-      "from": "2026-12-17",
-      "asOf": "2026-12-24"
+      "from": "2026-12-18",
+      "asOf": "2026-12-29"
     },
     "XWBO": {
       "listings": {
