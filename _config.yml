@@ -1,4 +1,14 @@
-# Only the static site belongs in the published artifact.
+# Publish the reviewed portfolio at the existing project URL. Keep the
+# original application and its market data outside the generated site.
+theme: null
+readme_index:
+  enabled: false
+collections:
+  portfolio:
+    output: true
+    permalink: /:path
 exclude:
-  - README.md
+  - '[!_]*'
+  - _posts
   - _tools
+  - .github

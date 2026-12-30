@@ -1,14 +1,25 @@
-"""Validate public GitHub Pages output without remote builds or credentials."""
+"""Validate the public portfolio and the preserved WhatsMadeOf app separately."""
 from pathlib import Path
 import sys, re, subprocess, gzip, hashlib, json, math
 
 base = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
 files = [p for p in base.rglob('*') if p.is_file() and p.relative_to(base).parts[0] not in {'.git','_tools','_site','.github','README.md','_config.yml'}]
 pages, size, compressed, digest = {}, 0, 0, hashlib.sha256()
+portfolio = set()
 assert not (base/'.nojekyll').exists()
 for p in sorted(files):
     name=p.relative_to(base).as_posix()
     assert not p.is_symlink() and not name.startswith('.'),name
+    if name.startswith('_portfolio/'):
+        # Only this collection is published. Its page names overlap the archived app.
+        path = p.relative_to(base / '_portfolio')
+        assert re.fullmatch(r'[a-z0-9-]+\.html|assets/[a-z0-9-]+\.(?:css|js|webp|jpg|svg|woff2|pdf|mp4|txt)', path.as_posix()),name
+        assert p.stat().st_size > 0,name
+        portfolio.add(path.as_posix())
+        if p.suffix in {'.html','.css','.js','.svg'}:
+            body = p.read_bytes()
+            assert not body.startswith(b'---') and b'127.0.0.1:' not in body and b'assets/sage/' not in body,name
+        continue
     assert p.suffix in {'.js','.css','.html','.svg','.json','.webp','.jpg','.png','.txt','.woff2','.ico','.mjs','.wasm','.md','.glb','.gif','.xml','.webmanifest'} or name in {'assets/sage/desk/companies.sqlite','assets/sage/desk/hierarchy.sqlite'},name
     body=p.read_bytes()
     if p.suffix=='.html':
@@ -109,4 +120,6 @@ subprocess.run(['node', str(Path(__file__).with_name('check_memory_art.mjs')), s
 subprocess.run(['node', str(Path(__file__).with_name('check_solids.mjs')), str(base)], check=True)
 subprocess.run([sys.executable, str(Path(__file__).with_name('company_db.py')), str(base), '--check'], check=True)
 subprocess.run(['node', str(Path(__file__).with_name('check_company_names.mjs')), str(base)], check=True)
-print('Pages',len(pages),'public files',len(files),'bytes',size,'gzip',compressed,'sha256',digest.hexdigest())
+assert {'index.html','en.html','404.html','assets/folio.css','assets/marco-you-ko.pdf','assets/marco-you-en.pdf'} <= portfolio
+print('Portfolio files',len(portfolio))
+print('Archived pages',len(pages),'archived files',len(files)-len(portfolio),'bytes',size,'gzip',compressed,'sha256',digest.hexdigest())
