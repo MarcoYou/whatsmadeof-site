@@ -3,7 +3,7 @@
   "sessions": 5,
   "minPct": 10,
   "eligible": 366,
-  "checked": 352,
+  "checked": 353,
   "firstClose": "2026-12-28",
   "lastClose": "2026-12-30",
   "venues": {
@@ -324,12 +324,10 @@
         "INTC": "co-eecddd10d7",
         "ADI": "co-fb450cc20c"
       },
-      "missing": [
-        "AMKR"
-      ],
-      "checked": 38,
-      "from": "2026-12-21",
-      "asOf": "2026-12-29"
+      "missing": [],
+      "checked": 39,
+      "from": "2026-12-22",
+      "asOf": "2026-12-30"
     },
     "XNYS": {
       "listings": {
@@ -368,8 +366,8 @@
       },
       "missing": [],
       "checked": 32,
-      "from": "2026-12-21",
-      "asOf": "2026-12-29"
+      "from": "2026-12-22",
+      "asOf": "2026-12-30"
     },
     "XOSL": {
       "listings": {
@@ -531,8 +529,8 @@
       },
       "missing": [],
       "checked": 5,
-      "from": "2026-12-18",
-      "asOf": "2026-12-29"
+      "from": "2026-12-21",
+      "asOf": "2026-12-30"
     },
     "XWBO": {
       "listings": {
@@ -778,6 +776,24 @@
       ],
       "dayPct": 7.106598984771574,
       "from": "2026-12-22",
+      "asOf": "2026-12-30"
+    },
+    {
+      "id": "co-486294b533",
+      "symbol": "HMM.A",
+      "mic": "XTSE",
+      "quote": "HMM-A.TO",
+      "pct": 11.704313498239479,
+      "series": [
+        0.0,
+        0.4928,
+        6.3244,
+        5.8727,
+        9.9795,
+        11.7043
+      ],
+      "dayPct": 1.5683348227223466,
+      "from": "2026-12-21",
       "asOf": "2026-12-30"
     },
     {
