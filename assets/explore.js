@@ -59,11 +59,11 @@ const places={
  seal:['파우치 셀','cells','쌓은 전극을 파우치에 넣고 전해액을 주입한 뒤 밀봉합니다. 양극 재료에 따라 셀의 특성이 달라집니다.','battery-ncm-pouch battery-lfp-pouch'],
  formation:['활성화 설비','grid','셀을 처음 충전하고 방전해 전극 표면에 보호막이 형성되도록 합니다. 용량과 불량 여부도 확인합니다.','battery-formation battery-ncm-pouch'],
  pack:['팩 조립','storage','검사한 셀을 묶고 온도와 전압을 관리하는 회로를 연결합니다. 전기차와 전력 저장소에서 쓰는 구성을 비교해 보세요.','automotive-pack battery-lfp-ess'],
- carrier:['LNG 운반선','port','천연가스를 약 −162 °C까지 냉각해 액체로 운반합니다. 둥근 덮개 아래에 구형 독립 탱크를 둔 모스형 LNG선입니다.','lng-carrier lng-membrane lng-unloader port-propulsion'],
- unloader:['LNG 하역암','lng','부두와 배를 잇는 관절식 배관입니다. 선박 펌프가 보낸 LNG가 이 관을 지나 육상 저장탱크로 들어갑니다.','lng-unloader lng-carrier lng-terminaltank'],
+ carrier:['LNG 운반선','port','천연가스를 약 −162 °C까지 냉각해 액체로 운반합니다. 풍경의 배는 둥근 탱크를 실은 모스형이고, 도면은 지금 가장 많이 짓는 멤브레인형입니다.','lng-samsung-174k lng-unloader port-propulsion'],
+ unloader:['LNG 하역암','lng','부두와 배를 잇는 관절식 배관입니다. 선박 펌프가 보낸 LNG가 이 관을 지나 육상 저장탱크로 들어갑니다.','lng-unloader lng-samsung-174k lng-terminaltank'],
  terminaltank:['육상 저장탱크','lng','단열된 대형 탱크에 액체 상태로 저장합니다. 탱크 안에서 일부가 기체로 바뀌면 증발가스를 회수합니다.','lng-terminaltank lng-regas'],
  regas:['해수식 기화기','cooling','해수의 열로 LNG를 다시 기체로 바꿉니다. 천연가스는 배관망을 따라 발전소와 도시로 공급됩니다.','lng-regas lng-terminaltank'],
- propulsion:['선박용 엔진','backup','선미의 상부 구조물 아래에 기관실이 있습니다. 일부 LNG선은 탱크에서 생기는 증발가스를 처리해 추진 연료로도 씁니다.','port-propulsion lng-carrier port-ship'],
+ propulsion:['선박용 엔진','backup','선미의 상부 구조물 아래에 기관실이 있습니다. 일부 LNG선은 탱크에서 생기는 증발가스를 처리해 추진 연료로도 씁니다.','port-propulsion lng-samsung-174k port-ship'],
  ship:['컨테이너선','port','컨테이너를 선창과 갑판에 층층이 싣습니다. 항해 중에 움직이지 않도록 모서리를 고정합니다.','port-ship port-container port-propulsion'],
  crane:['안벽 크레인','port','스프레더가 컨테이너의 네 모서리를 잡아 선박에서 부두로 옮깁니다.','port-crane port-container'],
  box:['컨테이너 야드','storage','내린 화물은 다음 운송편을 기다립니다. 모서리와 치수가 표준화돼 같은 상자를 배와 트럭, 화차에 옮겨 실을 수 있습니다.','port-container port-ship'],
@@ -182,7 +182,7 @@ for(const [key,[sector,...names]] of Object.entries(subjects)){
 const route=(theme,id)=>'#scene/'+theme+(id?'/'+id:'')
 if (window.useSage) {
  // Only the scene catalogue above is shared. The old view keeps its own event loop.
- import('./sage/desk/app.js?v=lean33').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
+ import('./sage/desk/app.js?v=lng34').then(m=>m.start({views,places,sceneAtlas})).catch(error=>{
    console.error(error)
    document.documentElement.classList.remove('sage-start')
    document.body.textContent='제품 화면을 불러올 수 없습니다. '
@@ -642,7 +642,7 @@ function display(event){
    document.title='산업 연결 지도 · WhatsMadeOf'
    scrollTo(0,0)
    if(!root.children.length)root.textContent='연결 지도를 불러오는 중…'
-   import('./sage/industry.js?v=car30').then(({show})=>{
+   import('./sage/industry.js?v=lng34').then(({show})=>{
      if(location.hash===hash)show(root,{objects,views,places,viewGroups,lines,SECTORS},key,id)
    }).catch(error=>{
      console.error(error)

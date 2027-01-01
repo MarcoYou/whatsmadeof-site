@@ -1,4 +1,4 @@
-import {profiles} from './item-evidence.js?v=car30'
+import {profiles} from './item-evidence.js?v=lng34'
 // A drawing may illustrate a product family. Its example choices are local
 // to this node, never a bill of materials for another drawing linked to it.
 const samsung='005930', hynix='000660', micron='co-89642e90ff'
@@ -45,6 +45,7 @@ const examples={
  'automotive-tesla-model-y':[model(tesla,'모델 Y','2025년 부분변경 · 상하이 생산','모델 Y 프리미엄 롱레인지 사륜구동')],
  'automotive-tesla-model-y/L0':[model('','모델 Y용','원통형 셀 4,416개 · 모듈 4개','모델 Y 롱레인지용 배터리 팩')],
  'automotive-hyundai-ioniq5':[model('005380','아이오닉 5','2027년형 · 롱레인지 사륜구동','아이오닉 5 롱레인지 AWD')],
+ 'lng-samsung-174k':[{...model('010140','LEKHRAIB','174,000㎥ · 2026년 11월 인도','삼성중공업 LEKHRAIB'),vessel:true}],
  'space-starship':[model(spacex,'스타십 V3','부스터 23호 · 우주선 43호')],
  'space-starship/L0-3':[
   model(spacex,'랩터 3 해면용','지름 1.3 m · 높이 2.9 m'),

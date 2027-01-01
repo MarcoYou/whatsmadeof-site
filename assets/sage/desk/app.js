@@ -1,13 +1,16 @@
-import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v=car30'
+import {drawings,phone,modelFor,sceneScope,preferredPhone} from './families.js?v=lng34'
 
 import {watchCloses} from './market.js'
 import shell from "./shell.js?v=fold32"
-import index from "../supply/index.js?v=car30"
+import index from "../supply/index.js?v=lng34"
 import {rocketProjection} from "./drawing.js?v=lean33"
-import {mount} from "./mount.js?v=lean33"
+import {mount} from "./mount.js?v=lng34"
 import {movedRoute} from "./moved.js?v=depth2"
 const aliases={phone,smartphone:phone,starlink:'space-starlink',// The Model S left the tour when its production ended. Its old links open the other Tesla, whose parts have the same numbers.
- models:'automotive-tesla-model-y','model-s':'automotive-tesla-model-y','tesla-model-s':'automotive-tesla-model-y','automotive-tesla-model-s':'automotive-tesla-model-y',ioniq5:'automotive-hyundai-ioniq5','ioniq-5':'automotive-hyundai-ioniq5','hyundai-ioniq5':'automotive-hyundai-ioniq5',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm'}
+ models:'automotive-tesla-model-y','model-s':'automotive-tesla-model-y','tesla-model-s':'automotive-tesla-model-y','automotive-tesla-model-s':'automotive-tesla-model-y',ioniq5:'automotive-hyundai-ioniq5','ioniq-5':'automotive-hyundai-ioniq5','hyundai-ioniq5':'automotive-hyundai-ioniq5',starship:'space-starship',tesla:'automotive-tesla-model-y',modely:'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark',hbm4:'semiconductor-hbm4',hbm:'semiconductor-hbm',lng:'lng-samsung-174k',lekhraib:'lng-samsung-174k','lng-carrier':'lng-samsung-174k','lng-membrane':'lng-samsung-174k'}
+// One real ship took the place of two drawings of ship types. An old link opens the part that does the same work.
+const ships={'lng-carrier':{L0:'L4','L0-0':'L4-0','L0-1':'L4-0',L1:'L0','L1-0':'L0','L1-1':'L0','L1-2':'L1-1'},
+ 'lng-membrane':{L0:'L4','L0-0':'L4-0','L0-1':'L0-1','L0-2':'L0-1',L1:'L0-1','L1-0':'L0-1','L1-1':'L0-1','L1-2':'L0-1',L2:'L0-0','L2-0':'L0-1','L2-1':'L0-0'}}
 // The manufacturer is an evidence filter on a common EV platform.
 const platform='automotive-platform'
 const makes=['005380','000270','003620']
@@ -43,7 +46,7 @@ function parse(){
   slug='semiconductor-hbm'
   route=memory[id]||'L4-'+(Number(id.slice(4))-1)
  }
- const place=movedRoute(slug,route)
+ const place=movedRoute(slug,Object.hasOwn(ships,id)?route.replace(/(^|\/)(L\d+(?:-\d+)?)(?=\/|$)/,(all,start,key)=>start+(ships[id][key]||'all')):route)
  if(place!==route){
   history.replaceState(history.state,'',location.hash.replace(route,place))
   route=place

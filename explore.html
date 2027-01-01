@@ -336,6 +336,7 @@ SECTORS.push({slug:"ai",name:"AI 공급망",desc:"서버와 가속기부터 제�
 {"id":"agv","group":"터미널 이송","t":"항만 무인운반차 · AGV","s":"안벽 크레인과 야드 사이로 컨테이너를 운반하는 전동 차량입니다.","kind":"제품","suppliers":"자동화 운반 장비 · 코네크레인스, ZPMC","keywords":"구동 바퀴 배터리함 하중 프레임 적재 가이드","parts":[],"tags":["터미널 이송"],"url":"port-agv.html","svg":"<img loading=\"lazy\" alt=\"\" width=\"100%\" height=\"138\" src=\"assets/ai/agv.svg\">"}
 )}
 {const s=SECTORS.find(s=>s.slug==="lng")||{slug:"lng",name:"LNG 터미널",items:[]};if(!SECTORS.includes(s))SECTORS.push(s);s.desc="LNG선에서 내린 액화천연가스를 저장하고 다시 기체로 바꾸는 과정을 따라갑니다.";s.items.push(
+{"id":"samsung-174k","group":"LNG 운반선","t":"삼성중공업 LNG 운반선","s":"육상에서 영하 163℃로 식혀 액체로 만든 천연가스를 나르는 배입니다. 화물창과 화물 처리, 추진, 전력, 선체, 상부 구조로 나눴습니다.","kind":"제품","suppliers":"삼성중공업","keywords":"LNG선 액화천연가스 가스선 멤브레인 Mark III Flex 렉라이브 LEKHRAIB SHI Samsung Heavy Industries LNG carrier 카타르 1차 방벽 단열 패널과 2차 방벽 펌프 타워와 카고 펌프 화물 배관과 매니폴드 화물 압축기 재액화 설비 이중연료 주기관 배기가스 재순환 장치 (iCER) 프로펠러와 추진축 방향타와 조타기 이중연료 발전기 축발전기 배전반과 자동화 시스템 이중 선체 공기 윤활 장치 평형수 처리 장치 트렁크 갑판 거주구와 선교 엔진 케이싱과 굴뚝","parts":[{"id":"sus304l","n":"304L 스테인리스강 판재","url":"lng-sus304l.html"},{"id":"propulsion","n":"선박용 이중연료 엔진","url":"port-propulsion.html"}],"tags":["LNG 운반선"],"url":"lng-samsung-174k.html","svg":"<img loading=\"lazy\" alt=\"\" width=\"100%\" height=\"138\" src=\"assets/sage/supply/thumbs/lng-samsung-174k.webp\">"},
 {"id":"carrier","group":"LNG 해상 운송","t":"LNG 운반선 · 모스형","s":"액화천연가스를 구형 독립 탱크에 담아 바다를 건넙니다. 갑판 위의 둥근 덮개 아래로 탱크가 이어집니다.","kind":"제품","suppliers":"LNG선 건조 · HD현대중공업, 미쓰비시중공업","keywords":"이중 바닥 이중 선측 스커트 지지대 구형 화물탱크 상부 배관 돔 LNG선 가스선 액화천연가스 조선 Moss","parts":[],"tags":["LNG 해상 운송"],"url":"lng-carrier.html","svg":"<img loading=\"lazy\" alt=\"\" width=\"100%\" height=\"138\" src=\"assets/ai/carrier.svg\">"},
 {"id":"membrane","group":"LNG 해상 운송","t":"LNG 운반선 · 멤브레인형 (Mark III)","s":"선체 안쪽 모양을 따라 단열 패널과 금속막을 붙인 화물창입니다. 프랑스 GTT의 Mark III 계열을 예로 들어 바닥 한 구획을 분해합니다.","kind":"제품","suppliers":"화물창 설계·기술 라이선스 · GTT (Gaztransport & Technigaz) / 단열 패널 · 한국카본, 동성화인텍 / 조선 · HD현대중공업, 삼성중공업, 한화오션","keywords":"내부 선체 매스틱 받침 하부 합판 2차 단열재 · 강화 폴리우레탄폼 2차 방벽 · 트리플렉스 1차 단열재 · 강화 폴리우레탄폼 상부 합판 1차 방벽 · 304L 주름판 LNG선 멤브레인 멤브래인 맴브레인 GTT 지티티 Mark III 마크3 NO96 노96 화물창 보냉재 라이선스 라이센스 로열티 기술료 조선","parts":[{"id":"sus304l","n":"304L 스테인리스강 판재","url":"lng-sus304l.html"}],"tags":["LNG 해상 운송"],"url":"lng-membrane.html","svg":"<img loading=\"lazy\" alt=\"\" width=\"100%\" height=\"138\" src=\"assets/ai/membrane.svg\">"},
 {"id":"no96","group":"LNG 해상 운송","t":"멤브레인 화물창 · NO96","s":"평평한 인바 띠판을 나란히 놓고 가장자리를 세워 용접합니다. LNG에 닿는 1차 방벽과 그 아래 2차 방벽 모두 인바입니다.","kind":"제품","suppliers":"화물창 설계·기술 라이선스 · GTT (Gaztransport & Technigaz)","keywords":"내부 선체 매스틱 받침 2차 합판 상자 2차 팽창 펄라이트 2차 상판 2차 방벽 · 인바 막 1차 합판 상자 1차 팽창 펄라이트 1차 상판 1차 방벽 · 인바 막 LNG선 NO 96 노96 노육구 GTT 멤브레인형 Invar 저팽창 용접 인바강","parts":[{"id":"invar","n":"인바 36 합금 판재","url":"lng-invar.html"}],"tags":["LNG 해상 운송"],"url":"lng-no96.html","svg":"<img loading=\"lazy\" alt=\"\" width=\"100%\" height=\"138\" src=\"assets/ai/no96.svg\">"},
@@ -509,9 +510,9 @@ if(!document.querySelector) draw()
 <script src="assets/sage/stack.js"></script>
 <script src="assets/sage/parts-view.js?v=flow2"></script>
 <script src="assets/sage/rocket-parts.js"></script>
-<script src="assets/sage/catalogue.js?v=car30"></script>
-<script src="assets/sage/panel.js?v=car30"></script>
+<script src="assets/sage/catalogue.js?v=lng34"></script>
+<script src="assets/sage/panel.js?v=lng34"></script>
 <script src="assets/sage/board.js?v=depth2"></script>
-<script src="assets/explore.js?v=lean33"></script>
+<script src="assets/explore.js?v=lng34"></script>
 </body>
 </html>

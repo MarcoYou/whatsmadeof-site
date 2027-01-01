@@ -2,6 +2,8 @@ fuel-cell-phosphoric-acid	L3-1	ai-pump	root	example	스택으로 냉각수를 �
 fuel-cell-phosphoric-acid	L3-2	ai-exchanger	root	detail	연료전지의 열을 온수로 넘기는 판 사이로 두 유체가 따로 흐르는 구조입니다.
 lng-carrier	root	port-propulsion	root	example	LNG 운반선의 여러 추진 방식 가운데 이중연료 주기관의 구조를 예로 보여 줍니다.
 lng-membrane	L2-1	lng-sus304l	root	detail	Mark III 화물창에서 LNG와 맞닿는 304L 판에 두 방향으로 낸 주름을 보여 줍니다.
+lng-samsung-174k	L0-0	lng-sus304l	root	detail	LNG와 맞닿는 304L 판에 두 방향으로 낸 주름을 가까이에서 살펴봅니다.
+lng-samsung-174k	L2-0	port-propulsion	root	detail	이중연료 주기관 한 대를 열어 피스톤과 크랭크축, 연료 분사부를 봅니다.
 lng-no96	L1-3	lng-invar	root	detail	NO96 화물창의 두 번째 방벽을 이루는 인바 띠판 가장자리를 접어 용접한 구조입니다.
 lng-no96	L2-3	lng-invar	root	detail	LNG에 직접 닿는 첫 번째 방벽에서 인바 띠판끼리 맞대어 용접한 부분을 보여 줍니다.
 marine-amp	L1-0	ai-laser	root	example	광섬유 증폭에 필요한 빛을 만드는 펌프 광원의 예로 반도체 레이저의 발광층을 살펴봅니다.

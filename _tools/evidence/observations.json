@@ -2114,6 +2114,16 @@
    "source": "현대자동차 · 2027 아이오닉 5 제원",
    "reason": "길이 4,655mm, 너비 1,890mm, 높이 1,605mm, 축간거리 3,000mm입니다. 롱레인지 사륜구동의 최고출력은 239kW, 최대토크는 605Nm입니다.",
    "basis": "official"
+  },
+  {
+   "path": "lng-samsung-174k/root",
+   "firm": "010140",
+   "model": "LEKHRAIB",
+   "spec": "174,000㎥ · 2026년 11월 인도",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-11-18/1225674913.PDF",
+   "source": "CMES · LEKHRAIB 인도 공시",
+   "reason": "삼성중공업이 지어 2026년 11월 16일에 인도했습니다. 화물창은 GTT의 Mark III Flex입니다.",
+   "basis": "official"
   }
  ],
  "documents": [
@@ -3016,6 +3026,90 @@
    "source": "현대자동차 · 아이오닉 5 N 비상 대응 안내서 (2024)",
    "url": "https://hyundai.com/content/dam/hyundai/au/en/documents/Hyundai_Emergency_Response_Guide_IONIQ_5_N.pdf",
    "reason": "같은 84.0kWh, 697V 배터리의 셀 384개와 모듈 32개를 적었습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "lng-samsung-174k/root",
+   "source": "CMES · LEKHRAIB 명명식 소식",
+   "url": "https://www.cmenergyshipping.com/post.php?p=2140&c=cmes",
+   "reason": "길이 290m, 폭 45.8m, 깊이 26.2m이고 화물창은 네 개입니다. 운항 속력은 19.5노트입니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "lng-samsung-174k/root",
+   "source": "미국 증권거래위원회 · 삼성중공업 2073호선 건조 계약",
+   "url": "https://www.sec.gov/Archives/edgar/data/1534126/000093041313001949/c73108_ex4-28.htm",
+   "reason": "폭과 깊이가 같은 배의 흘수와 높이를 참고했습니다. 2013년 계약이고 추진 방식은 다릅니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "lng-samsung-174k/L0",
+   "source": "CMES · LEKHRAIB 인도 공시",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-11-18/1225674913.PDF",
+   "reason": "GTT의 Mark III Flex를 썼고 하루 증발률은 0.085%입니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "lng-samsung-174k/L0-0",
+   "source": "GTT · Mark III 화물창",
+   "url": "https://www.gtt.fr/activities/gtt-energy/technologies-expertise/membranes/markiii",
+   "reason": "두께 1.2mm의 304L 스테인리스 강판에 주름을 잡습니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "lng-samsung-174k/L0-1",
+   "source": "GTT · Mark III 화물창",
+   "url": "https://www.gtt.fr/activities/gtt-energy/technologies-expertise/membranes/markiii",
+   "reason": "Mark III Flex의 단열 두께는 400mm입니다. 1차 100mm, 2차 300mm로 나뉩니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "lng-samsung-174k/L1-1",
+   "source": "Bureau Veritas · LNG 운반선 안내서 (2025)",
+   "url": "https://cdn1-marine-offshore.bureauveritas.com/sites/g/files/zypfnx136/files/media/document/LNG%20brochure%20-%20May%202025%20_digital%20version%202.pdf",
+   "reason": "삼성중공업이 지은 같은 크기의 배 사진에서 배관과 통풍 마스트의 자리를 쟀습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "lng-samsung-174k/L1-3",
+   "source": "CMES · LEKHRAIB 인도 공시",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-11-18/1225674913.PDF",
+   "reason": "증발가스를 처리하는 재액화 장치를 갖췄습니다. 방식은 적혀 있지 않습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "lng-samsung-174k/L2-0",
+   "source": "WinGD · X72DF-2.2 엔진",
+   "url": "https://wingd.com/products-solutions/engines/x72df-22",
+   "reason": "5기통의 길이와 높이, 폭을 이 자료에서 가져왔습니다.",
+   "scope": "spec"
+  },
+  {
+   "path": "lng-samsung-174k/L2-1",
+   "source": "WinGD · iCER 설치 안내",
+   "url": "https://wingd.com/media/rojip4iq/x-df-20_icer-installation-guideline.pdf",
+   "reason": "엔진에 붙이는 일체형과 따로 세우는 분리형이 있습니다. 이 배의 형식은 공개되지 않아 분리형으로 그렸습니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "lng-samsung-174k/L3-1",
+   "source": "ABB · LNG 운반선 15척 축발전기",
+   "url": "https://new.abb.com/news/detail/119102/abb-permanent-magnet-shaft-generator-technology-to-power-15-lng-carriers-for-qatar-energy",
+   "reason": "삼성중공업이 카타르에너지 물량으로 짓는 15척에 영구자석 축발전기를 공급합니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "lng-samsung-174k/L4-1",
+   "source": "ABS · 공기 윤활 기술 안내",
+   "url": "https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/Air%20Lubrication%20Technology.pdf",
+   "reason": "선저의 여러 분사구로 공기를 내보내는 세이버 에어의 구조를 설명합니다.",
+   "scope": "structure"
+  },
+  {
+   "path": "lng-samsung-174k/L5-1",
+   "source": "Bureau Veritas · LNG 운반선 안내서 (2025)",
+   "url": "https://cdn1-marine-offshore.bureauveritas.com/sites/g/files/zypfnx136/files/media/document/LNG%20brochure%20-%20May%202025%20_digital%20version%202.pdf",
+   "reason": "같은 크기의 배 사진에서 거주구와 굴뚝의 높이와 폭을 쟀습니다.",
    "scope": "structure"
   }
  ]

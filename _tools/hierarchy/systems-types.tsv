@@ -19,6 +19,7 @@ lng-invar	material	-	니켈을 약 36% 넣어 저온에서 수축을 줄인 합�
 lng-membrane	finished	system	LNG를 나르는 선박으로, 도면은 선체와 단열 패널, 방벽이 맞물리는 Mark III 화물창을 보여 줍니다.
 lng-no96	system	-	선체 안에서 단열 상자와 두 겹의 인바 방벽이 함께 LNG의 누출과 열 유입을 막습니다.
 lng-regas	facility	-	터미널에 설치한 전열관에 해수를 흘려 액화천연가스를 기체로 바꾸는 설비입니다.
+lng-samsung-174k	finished	-	멤브레인형 화물창 네 개와 이중연료 주기관 두 대를 갖추고 액화천연가스를 나르는 선박입니다.
 lng-sus304l	material	-	화물창에서 LNG에 직접 닿는 주름판을 만드는 저탄소 스테인리스강 판재입니다.
 lng-terminaltank	facility	-	지상에 내조와 외조, 단열층을 설치해 하역한 LNG를 극저온으로 저장합니다.
 lng-unloader	facility	-	부두에 고정한 관절식 배관으로 선박과 육상 사이에서 LNG를 옮깁니다.

@@ -88,5 +88,14 @@
   "url": "https://www.hyundai.com/kr/ko/service-membership/ev/ev-battery-cell-information.html",
   "note": "국내 판매 사양 기준입니다. 배터리는 국내에서 생산합니다.",
   "production": "KR"
+ },
+ {
+  "slug": "lng-samsung-174k",
+  "market": "KR",
+  "scope": "spec",
+  "source": "Schulte Marine Concept · 명명식",
+  "url": "https://schultemarineconcept.com/news-category/naming-ceremony-of-174000-m3-lng-carrier-at-samsung-heavy-industry-geoje-shipyard/",
+  "note": "경상남도 거제의 삼성중공업 조선소에서 지었습니다.",
+  "production": "KR"
  }
 ]

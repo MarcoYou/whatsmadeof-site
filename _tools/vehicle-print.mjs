@@ -8,18 +8,21 @@ import {partMesh} from '../assets/sage/desk/solid-mesh.js'
 const round=v=>Math.round(v*100)/100
 
 // sequence: the layers in the order in which they are fitted, the shell last.
+// detail: pixels per unit for a part shown alone. A ship has finer marks for its size than a car.
+// tones, edge: see projector.
+// sheet: pixels for the longer side of a small part shown alone. Small machinery needs more.
 // turns: parts whose face looks away from the reader, and the side (degrees) to print them from.
-export function printVehicle(rows,{shell=['L7-0','L7-1','L7-2'],turns={},sequence}={}){
+export function printVehicle(rows,{shell=['L7-0','L7-1','L7-2'],turns={},sequence,detail=6,sheet=420,tones,edge}={}){
  if(!globalThis.THREE)runInThisContext(readFileSync(new URL('../vendor/three-r147.js',import.meta.url),'utf8'))
  const T=globalThis.THREE,meshes=rows.map(row=>partMesh(T,row,new T.MeshBasicMaterial()))
- const {project,faces,sheets,bake}=projector(T,meshes)
+ const {project,faces,sheets,bake}=projector(T,meshes,{tones,edge})
  const shapes=[],seen=new Map(),frames=[[],[]],solo={}
  const shape=s=>{if(!seen.has(s))seen.set(s,shapes.push(s)-1);return seen.get(s)}
  const all=rows.map((_,i)=>i),layer=i=>rows[i][0].split('-')[0],isShell=i=>shell.includes(rows[i][0])
  // A small part fills the sheet when it is shown alone. Trace it finer, so that its edges stay straight.
  const alone=i=>{
-  const part=bake([i],6),fine=Math.round(420/Math.max(part.box[2],part.box[3]))
-  return fine<8?part:{...bake([i],Math.min(40,fine)),box:part.box}
+  const part=bake([i],detail),fine=Math.round(sheet/Math.max(part.box[2],part.box[3]))
+  return fine<detail+2?part:{...bake([i],Math.min(sheet/10.5,fine)),box:part.box}
  }
  const parts=all.map(alone)
  const place=i=>{const [x,y,z]=rows[i][1];return project(-x,y,z).slice(0,2).map(round)}

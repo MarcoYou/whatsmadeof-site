@@ -14,7 +14,7 @@ const modes=['assembled','partial','exploded']
 const labels=['외관','반분해','분해']
 const processPage='battery-process'
 const examples=['automotive-tesla-model-y','automotive-hyundai-ioniq5','space-starship','space-starlink',
- 'ai-mac-studio','ai-dgx-spark','ai-gpu','semiconductor-socamm','lng-carrier','lng-membrane','lng-sus304l','electronics-phone']
+ 'ai-mac-studio','ai-dgx-spark','ai-gpu','semiconductor-socamm','lng-samsung-174k','lng-sus304l','electronics-phone']
 
 // Sample actual rendered parts. A changed mode or a new viewBox by itself
 // cannot make an empty layer count as a successful transition.

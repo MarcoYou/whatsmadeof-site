@@ -77,7 +77,7 @@ for(const {path,source,url,reason,scope,basis,model,firm,spec,series,variant} of
  assert(!seen.has(id),'duplicate '+id);seen.add(id)
  const entry={firm,basis,...note}
  if(model){
-  const ship=/^lng-(carrier|membrane)\/root$/.test(path)
+  const ship=/^lng-(carrier|membrane|samsung-174k)\/root$/.test(path)
   Object.assign(entry,{id:'source-'+firm+'-'+model.toLowerCase().replace(/\s+/g,'-'),short:model,name:model,spec})
   if(ship)entry.vessel=true
   if(series)Object.assign(entry,{series,id:variant})

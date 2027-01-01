@@ -101,13 +101,18 @@ async function verify(browser){
    if(++count%25===0)console.log(engine,mode,count,slug)
   }
   // A saved address of a drawing that the site keeps only as a record opens the list.
-  // The Model S is the exception: its place is taken by the other Tesla, whose parts have the same numbers.
-  const replaced='automotive-tesla-model-s'
-  assert(site.archived.includes(replaced))
-  await page.evaluate(url=>{location.href=url},new URL('explore.html#sage/'+replaced+'/L0-1',base).href)
-  await page.locator('html[data-ready=yes] .desk[data-slug="automotive-tesla-model-y"]').waitFor()
-  await page.locator('#model[data-focus="L0-1"]').waitFor()
-  for(const slug of site.archived.filter(slug=>slug!==replaced)){
+  // Three are the exception. The place of the Model S is taken by the other Tesla, whose parts have the same numbers.
+  // The place of two drawings of ship types is taken by one real ship: an old link opens the part that does the same work.
+  const replaced={'automotive-tesla-model-s/L0-1':'automotive-tesla-model-y/L0-1','lng-carrier/L1-1':'lng-samsung-174k/L0','lng-membrane/L2-1':'lng-samsung-174k/L0-0'}
+  const left=new Set(Object.keys(replaced).map(place=>place.split('/')[0]))
+  for(const [old,now] of Object.entries(replaced)){
+   const [slug,key]=now.split('/')
+   assert(site.archived.includes(old.split('/')[0]))
+   await page.evaluate(url=>{location.href=url},new URL('explore.html#sage/'+old,base).href)
+   await page.locator('html[data-ready=yes] .desk[data-slug="'+slug+'"]').waitFor()
+   await page.locator('#model[data-focus="'+key+'"]').waitFor()
+  }
+  for(const slug of site.archived.filter(slug=>!left.has(slug))){
    await page.evaluate(url=>{location.href=url},new URL('explore.html#sage/'+slug,base).href)
    await page.waitForFunction(()=>location.hash==='#sage/starship/catalog'&&document.querySelector('.desk[data-screen=catalog]'))
   }

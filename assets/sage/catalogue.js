@@ -10,7 +10,7 @@ const sageCatalogue=(()=>{
   const revised=new Set(['automotive-tesla-model-y','automotive-tesla-model-s','lng-invar','lng-sus304l','ai-dgx-spark','ai-bonder','ai-switchgear','ai-ccl','ai-cdu','ai-bbu','ai-enterprise-ssd','ai-server','ai-storage','ai-switch','ai-psu','renewable-inverter','automotive-pack','port-container'])
   const vessels=new Set(['lng-carrier','lng-membrane','port-ship'])
   const updated=new Map([['space-starlink','study1'],['space-starship','depth2'],['ai-mac-studio','m5'],
-    ['ai-dgx-spark','depth1'],['automotive-tesla-model-y','depth2'],['automotive-hyundai-ioniq5','car1'],['automotive-tesla-model-s','depth2'],
+    ['ai-dgx-spark','depth1'],['automotive-tesla-model-y','depth2'],['automotive-hyundai-ioniq5','car1'],['lng-samsung-174k','ship1'],['automotive-tesla-model-s','depth2'],
     ['battery-ncm-pouch','closed1'],['battery-lfp-pouch','closed1'],['ai-mlcc','closed1']])
   const artVersion=slug=>updated.get(slug)??(vessels.has(slug)?'study1':revised.has(slug)?'layers3':memoryArt.has(slug)?'chips1':'native1')
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
@@ -19,10 +19,11 @@ const sageCatalogue=(()=>{
   const unique=arr=>[...new Set(arr)]
   const clamp=(v,a,b)=>Math.min(Math.max(v,a),b)
   const shortened=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s
-  const aliases={starlink:'space-starlink',models:'automotive-tesla-model-y','model-s':'automotive-tesla-model-y','tesla-model-s':'automotive-tesla-model-y','automotive-tesla-model-s':'automotive-tesla-model-y','tesla':'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','modely':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark','hbm4':'semiconductor-hbm4','space-starship':'starship'}
+  const aliases={'lng-carrier':'lng-samsung-174k','lng-membrane':'lng-samsung-174k',starlink:'space-starlink',models:'automotive-tesla-model-y','model-s':'automotive-tesla-model-y','tesla-model-s':'automotive-tesla-model-y','automotive-tesla-model-s':'automotive-tesla-model-y','tesla':'automotive-tesla-model-y','model-y':'automotive-tesla-model-y','tesla-model-y':'automotive-tesla-model-y','modely':'automotive-tesla-model-y','dgx-spark':'ai-dgx-spark','hbm4':'semiconductor-hbm4','space-starship':'starship'}
   const key=k=>Object.hasOwn(aliases,k)?aliases[k]:k
   const process='battery-process'
   const headlines={
+    'lng-samsung-174k':['삼성중공업','LNG 운반선','Samsung Heavy Industries','LEKHRAIB'],
     'automotive-hyundai-ioniq5':['현대','아이오닉 5','Hyundai IONIQ 5'],
     'automotive-tesla-model-s':['Tesla','S','테슬라 모델 S'],
     'automotive-tesla-model-y':['Tesla','Y','테슬라 모델 Y'],

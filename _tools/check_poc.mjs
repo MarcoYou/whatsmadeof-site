@@ -26,8 +26,8 @@ for(const slug of drawings){
  })
  assert.equal(held.length,new Set(held).size,slug+' puts one entry into two lumps')
 }
-assert.deepEqual([...roots],['automotive-tesla-model-y','automotive-hyundai-ioniq5','space-starship','ai-dgx-spark','ai-mac-studio','lng-carrier','lng-membrane','electronics-phone'])
-assert.equal(drawings.size,39)
+assert.deepEqual([...roots],['automotive-tesla-model-y','automotive-hyundai-ioniq5','space-starship','ai-dgx-spark','ai-mac-studio','lng-samsung-174k','electronics-phone'])
+assert.equal(drawings.size,38)
 assert.ok(Object.keys(products).length>drawings.size)
 for(const {id,roots:start} of families){
  const active=new Set(start)
@@ -38,7 +38,7 @@ for(const {id,roots:start} of families){
 assert.ok(inFamily('space-starlink','starship')&&!roots.has('space-starlink'))
 assert.ok(inFamily('ai-nand','studio')&&inFamily('ai-nand','spark'))
 const available=pickProducts(products)
-assert.equal(Object.values(available).reduce((n,p)=>n+p[2].length,0),601)
+assert.equal(Object.values(available).reduce((n,p)=>n+p[2].length,0),607)
 assert.equal(db.references.filter(([s])=>drawings.has(s)).length,77)
 for(const address of modelIndex(available).keys())assert.ok(drawings.has(address.split('/')[0]),address)
 const scene=sceneScope({v:['visit',[['keep'],['old']]],o:['old',[['old']]]},{
@@ -69,5 +69,5 @@ assert.equal(movedRoute('ai-mac-studio','L4-1'),'L7-2')
 assert.equal(movedRoute('ai-mac-studio','L6-1'),'L6-1')
 assert.equal(movedRoute('ai-dgx-spark','L4-1'),'L8-3')
 assert.equal(movedRoute('automotive-tesla-model-y','L0-1'),'L0-1')
-assert.equal(movedRoute('lng-carrier','L1-1'),'L1-1')
+assert.equal(movedRoute('lng-samsung-174k','L1-1'),'L1-1')
 console.log('POC verified',families.length,'families,',drawings.size,'drawings,',handsets.length,'handsets')

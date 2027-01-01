@@ -1,0 +1,105 @@
+// LNG carrier of 174,000 m³ with membrane tanks and two propellers, Samsung Heavy Industries.
+// The ship it follows is LEKHRAIB, delivered on 16 November 2026.
+// Which parts stand as an entry and which are bundled follows the rule in
+// product-entry.md. The drawing is lng-174k-geometry.mjs.
+import {lng174k} from './lng-174k-geometry.mjs'
+import {printVehicle} from './vehicle-print.mjs'
+const ship='https://static.cninfo.com.cn/finalpage/2026-11-18/1225674913.PDF',
+ news='https://www.cmenergyshipping.com/post.php?p=2140&c=cmes',
+ naming='https://schultemarineconcept.com/news-category/naming-ceremony-of-174000-m3-lng-carrier-at-samsung-heavy-industry-geoje-shipyard/',
+ contract='https://www.sec.gov/Archives/edgar/data/1534126/000093041313001949/c73108_ex4-28.htm',
+ mark='https://www.gtt.fr/activities/gtt-energy/technologies-expertise/membranes/markiii',
+ tanks='https://www.gtt.fr/news/gtt-receives-order-samsung-heavy-industries-tank-design-15-new-lng-carriers',
+ engine='https://wingd.com/products-solutions/engines/x72df-22',
+ icer='https://wingd.com/media/rojip4iq/x-df-20_icer-installation-guideline.pdf',
+ shaft='https://new.abb.com/news/detail/119102/abb-permanent-magnet-shaft-generator-technology-to-power-15-lng-carriers-for-qatar-energy',
+ xreli='https://pressreleases.eagle.org/news/abs-verifies-samsung-heavy-industries-new-re-liquefaction-system',
+ air='https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/Air%20Lubrication%20Technology.pdf',
+ saver='https://blog.samsungshi.com/838',
+ photos='https://cdn1-marine-offshore.bureauveritas.com/sites/g/files/zypfnx136/files/media/document/LNG%20brochure%20-%20May%202025%20_digital%20version%202.pdf',
+ pumps='https://www.elliott-turbo.com/cryogenic-pumps',
+ cargo='https://cryostar.com/natural-gas/marine/cargo-handling-machinery/',
+ silla='https://sillametal.com/sub01/sub01.php'
+const refs=[['CMES · LEKHRAIB 명명식 소식 (2026)',news],['CMES · LEKHRAIB 인도 공시 (2026)',ship],['Schulte Marine Concept · LEKHRAIB 명명식 (2026)',naming],
+ ['미국 증권거래위원회 · 삼성중공업 2073호선 건조 계약 (2013)',contract],['Bureau Veritas · LNG 운반선 안내서 (2025)',photos],
+ ['GTT · Mark III 화물창',mark],['GTT · 삼성중공업 15척 화물창 설계 (2024)',tanks],['WinGD · X72DF-2.2 엔진',engine],['WinGD · iCER 설치 안내',icer],
+ ['ABB · LNG 운반선 15척 축발전기 (2024)',shaft],['ABS · 삼성중공업 재액화 시스템 검증',xreli],['ABS · 공기 윤활 기술 안내',air]]
+const yard=(kind,role,note,url)=>({id:'010140',kind,role,note,url})
+const dart=(id,role,note,no)=>({id,kind:'공시 제품군',role,note,url:'https://dart.fss.or.kr/dsaf001/main.do?rcpNo='+no})
+const make=(id,role,note,url)=>({id,kind:'제조 예시',role,note,url})
+const design=(id,role,note,url)=>({id,kind:'설계 예시',role,note,url})
+const gtt='co-d4c69475d4',wingd='co-27b9d29a40',cryostar='co-4db79d7124',dongsung='co-b6ab9d7e32',carbon='co-62fc6db89c'
+// [name, description, shared part, materials, related drawings, companies]
+const nodes={
+ root:['삼성중공업 LNG 운반선','육상에서 영하 163℃로 식혀 액체로 만든 천연가스를 나르는 배입니다. 화물창과 화물 처리, 추진, 전력, 선체, 상부 구조로 나눴습니다.',null,[],[],
+  [yard('공식 확인','LNG 운반선 건조','2026년 11월에 인도한 174,000㎥급 LEKHRAIB입니다. 카타르에너지가 빌려 쓰고 선주는 CMES입니다.',ship)]],
+ L0:['화물창','LNG를 담고 바깥의 열을 막는 부분입니다. 탱크 네 개를 앞뒤로 나란히 놓습니다.'],
+ 'L0-0':['1차 방벽','LNG와 직접 닿는 두께 1.2mm의 스테인리스 막. 바둑판 모양으로 잡은 주름이 낮은 온도에서 줄어드는 길이를 흡수함','membrane-304l',
+  [['stainless-304l','GTT가 밝힌 1차 방벽 소재']],['lng-sus304l'],
+  [dart(dongsung,'멤브레인 시트','LNG 운반선용 단열 패널과 함께 멤브레인 시트를 공급합니다.','20261113000999'),
+   design(gtt,'화물창 설계','삼성중공업이 짓는 174,000㎥급 15척의 화물창을 설계했습니다.',tanks)]],
+ 'L0-1':['단열 패널과 2차 방벽','바깥의 열을 막는 두께 400mm의 폼 패널. 두 겹 사이에 낀 2차 방벽은 1차 방벽이 새도 LNG가 선체에 닿지 않게 막음','mark3-insulation',
+  [['polyurethane-foam','GTT가 밝힌 단열 패널 소재'],['triplex','GTT가 밝힌 2차 방벽 복합재'],'plywood','mastic'],[],
+  [dart(carbon,'단열 패널','삼성중공업이 쓰는 Mark III형 보냉재를 만듭니다.','20261113001019'),
+   dart(dongsung,'단열 패널','삼성중공업과 LNG 운반선용 보냉재 공급 계약을 맺었습니다.','20261113000999'),
+   design(gtt,'화물창 설계','단열 패널과 2차 방벽을 포함한 Mark III 화물창을 설계합니다.',mark)]],
+ L1:['화물 처리','LNG를 싣고 내리고, 탱크에서 증발한 가스를 다루는 부분입니다.'],
+ 'L1-0':['펌프 타워와 카고 펌프','탱크 천장에서 바닥까지 내려온 세 다리 구조물. 맨 아래의 펌프가 LNG에 잠긴 채 화물을 밀어 올림','lng-pump-tower',['stainless'],[],
+  [make('co-c04e8378fd','카고 펌프','계열사 엘리엇이 LNG 운반선용 잠수 펌프를 만듭니다.',pumps)]],
+ 'L1-1':['화물 배관과 매니폴드','탱크 네 개를 액체 배관과 가스 배관으로 잇고, 선체 가운데의 양쪽 접속구에서 육상 설비와 연결함. 높이 솟은 통풍 마스트는 탱크의 압력이 지나치게 오르면 가스를 내보냄','lng-header',['stainless'],[],
+  [dart('023160','배관 이음쇠','LNG와 조선용 배관의 방향과 지름을 바꾸는 이음쇠를 만듭니다.','20261116000222'),
+   dart('014620','배관 이음쇠','조선용 금속 이음쇠를 만듭니다. LNG 운반선 발주가 수주로 이어집니다.','20261116000757'),
+   dart('013030','계장용 이음쇠와 밸브','계측 배관에 쓰는 정밀 이음쇠와 밸브를 만듭니다.','20261116000401')]],
+ 'L1-2':['화물 압축기','증발한 가스를 눌러 엔진의 연료로 보내고, 선적할 때는 탱크에서 밀려난 가스를 육상으로 돌려보냄. 갑판 위의 기계실에 놓음','lng-cargo-compressor',['stainless','steel'],[],
+  [make(cryostar,'화물 압축기','증발가스 압축기와 가열기, 기화기를 묶어 공급합니다.',cargo)]],
+ 'L1-3':['재액화 설비','엔진이 쓰고 남은 증발가스를 다시 액체로 만들어 탱크로 돌려보냄. 천천히 가거나 멈춰 있을 때 화물 손실을 줄임','bog-reliquefaction',['stainless','aluminum'],[],
+  [yard('제조 예시','재액화 시스템','저압 이중연료 엔진에 맞춘 재액화 시스템 X-Reli를 개발했습니다.',xreli),
+   make(cryostar,'LNG 과냉각기','화물을 미리 차게 식혀 증발을 줄이는 장치를 만듭니다.',cargo)]],
+ L2:['추진','증발한 가스를 태워 프로펠러 두 개를 돌리고 배의 방향을 잡는 부분입니다.'],
+ 'L2-0':['이중연료 주기관','가스와 연료유를 모두 태우는 저속 엔진 두 대. 실린더는 다섯 개이고 지름은 72cm','marine-main-engine',['cast-iron','steel'],['port-propulsion'],
+  [dart('082740','주기관 제작','WinGD의 이중연료 저속엔진을 만듭니다. 삼성중공업이 주요 고객입니다.','20261113000737'),
+   dart('071970','주기관 제작','LNG를 쓰는 이중연료 저속엔진을 만듭니다.','20261116001343'),
+   design(wingd,'엔진 설계','이 배에 실린 X72DF-2.2 엔진의 설계사입니다.',engine)]],
+ 'L2-1':['배기가스 재순환 장치 (iCER)','배기가스 일부를 식혀 엔진으로 되돌림. 타지 않고 빠져나가는 메탄과 연료 소비를 함께 줄임','marine-egr',['stainless'],[],
+  [design(wingd,'장치 설계','배기가스 재순환 장치 iCER의 설계사입니다.',icer)]],
+ 'L2-2':['프로펠러와 추진축','엔진의 회전으로 물을 밀어냄. 축을 두 벌로 나눠 한쪽이 고장 나도 추진력이 남음','propeller',['copper','steel'],[],
+  [make('co-28bcb72ad0','고정 피치 프로펠러','지름 11m까지 만들며 LNG 운반선에도 공급합니다.',silla),
+   dart('044490','추진축 단조품','대형 자유단조로 프로펠러축을 만듭니다.','20261203000112'),
+   dart('025890','선미부 주강품','축이 지나는 선미 보스와 프로펠러 보스를 만듭니다.','20261116001513')]],
+ 'L2-3':['방향타와 조타기','프로펠러가 밀어낸 물살을 꺾어 배의 방향을 바꿈. 위에 놓인 조타기가 유압으로 축을 돌림','marine-rudder',['steel'],[],
+  [dart('025890','방향타 주강품','방향타를 받치는 러더 혼과 축을 돌리는 틸러를 만듭니다.','20261116001513')]],
+ L3:['전력과 제어','배에서 쓰는 전기를 만들고 나누며 설비를 제어하는 부분입니다.'],
+ 'L3-0':['이중연료 발전기','가스와 연료유를 태우는 중속 엔진으로 전기를 만듦. 하역할 때 펌프와 압축기의 전력을 맡음','marine-genset',['cast-iron','copper'],[],
+  [dart('329180','발전기용 중속엔진','자체 상표 힘센엔진으로 대형 상선의 발전기용 엔진을 만듭니다.','20261116001044'),
+   dart('077970','발전기용 중속엔진','LNG 운반선을 포함한 상선의 발전기용 엔진을 만듭니다.','20261116000875'),
+   make('co-7e8fb5228b','이중연료 발전 엔진','LNG 운반선의 보조 발전에 쓰는 34DF 엔진을 만듭니다.','https://www.wartsila.com/media/news/27-08-2015-wartsila-34df-dual-fuel-auxiliary-engine-becoming-the-global-standard-for-lng-carrier-applications')]],
+ 'L3-1':['축발전기','주기관이 돌리는 추진축에서 동력을 받아 전기를 만듦. 발전기 엔진을 덜 돌려 연료를 아낌','marine-shaft-generator',[['magnet-material','ABB가 밝힌 영구자석 방식'],'copper','steel'],[],
+  [dart('267260','영구자석 축발전기','대용량 영구자석형 축발전기를 개발했습니다.','20261116001028'),
+   make('co-c64d3fcde2','영구자석 축발전기','삼성중공업이 카타르에너지 물량으로 짓는 15척의 축발전기를 수주했습니다.',shaft)]],
+ 'L3-2':['배전반과 자동화 시스템','발전기의 전기를 모아 설비마다 나누고, 엔진과 화물 설비를 한 화면에서 감시하고 제어함','marine-switchboard',['copper','steel'],[],
+  [dart('0008Z0','배전반과 통합 자동화','선박용 배전반과 통합 자동화 시스템을 만듭니다. 삼성중공업이 주요 주주입니다.','20261116001257')]],
+ L4:['선체','화물창을 두 겹으로 감싸고, 바닷물과 맞닿는 부분입니다.'],
+ 'L4-0':['이중 선체','바깥 선체와 안쪽 선체의 두 겹 구조. 스스로 서지 못하는 탱크를 안쪽 선체가 받치고, 두 겹 사이에는 평형수를 채움. 앞뒤 갑판에 계류 윈치와 닻을 둠','double-side',['steel'],[],
+  [dart('co-890833b44f','선체용 강재','삼성중공업이 강재의 매입처로 적은 회사입니다.','20261116001822'),
+   dart('004020','선체용 강재','조선용 후판과 형강을 만듭니다.','20261116001807'),
+   dart('460860','선체용 후판','조선용 두꺼운 강판을 만듭니다.','20261113000380')]],
+ 'L4-1':['공기 윤활 장치','선저에서 공기를 내보내 선체와 바닷물 사이에 공기층을 만듦. 마찰이 줄어 연료를 아낌','air-lubrication',['steel'],[],
+  [yard('제조 예시','공기 윤활 시스템','직접 개발한 세이버 에어를 LNG 운반선에 적용합니다.',saver),
+   make('0008Z0','공기 윤활 시스템','친환경 설비의 하나로 공기 윤활 시스템을 만듭니다.','https://snsys.net/eco-solution/')]],
+ 'L4-2':['평형수 처리 장치','화물을 내린 배가 채우는 바닷물을 걸러 내고 전기분해로 살균함. 바닷물에 섞인 생물이 다른 바다로 퍼지지 않게 막음','ballast-treatment',['steel'],[],
+  [make('0008Z0','평형수 처리 장치','전기분해 방식의 평형수 처리 장치를 만듭니다.','https://snsys.net/eco-solution/')]],
+ L5:['갑판과 상부 구조','화물창을 덮는 갑판과, 사람이 생활하고 배를 조종하는 부분입니다.'],
+ 'L5-0':['트렁크 갑판','상갑판보다 높게 솟아 화물창의 윗면을 덮는 갑판. 탱크를 더 높게 만들 수 있고, 그 위에 화물 배관과 기계실을 놓음','trunk-deck',['steel']],
+ 'L5-1':['거주구와 선교','선원이 생활하는 공간과 배를 조종하는 선교. 가스 위험을 피해 화물 구역의 뒤에 두고 양옆에 구명정을 매닮','marine-deckhouse',['steel'],[],
+  [dart('014940','거주구','자회사 오리엔탈마린텍이 선박용 거주구를 만듭니다. 삼성중공업이 주요 고객입니다.','20261111000211')]],
+ 'L5-2':['엔진 케이싱과 굴뚝','기관실의 배기관과 통풍로를 감싸 갑판 위로 올림','engine-casing-funnel',['steel'],[],
+  [dart('014940','엔진 케이싱과 굴뚝','자회사 오리엔탈마린텍이 기관실 케이싱과 굴뚝을 만듭니다.','20261111000211')]]
+}
+export default {
+ id:'samsung-174k',slug:'lng-samsung-174k',category:'lng',group:'LNG 운반선',title:'삼성중공업 LNG 운반선',model:'174,000㎥ 멤브레인형 · LEKHRAIB (2026)',brand:'삼성중공업',sector:'LNG 터미널',
+ refs,nodes,geometry:()=>{const rows=lng174k();return {rows,art:printVehicle(rows,{shell:['L4-0','L5-0','L5-1','L5-2'],sequence:['L4','L2','L3','L0','L5','L1'],detail:12,sheet:1000,tones:40,edge:2.4,turns:{'L2-2':-135}})}},
+ keywords:'LNG선 액화천연가스 가스선 멤브레인 Mark III Flex 렉라이브 LEKHRAIB SHI Samsung Heavy Industries LNG carrier 카타르',
+ facts:[['layers','화물 용량',174000,'㎥','탱크 네 개를 더한 용량입니다.'],['bolt','속력',19.5,'노트','운항 기준 속력입니다.']],
+ examples:['선주의 명명식 소식에서 길이 290m, 폭 45.8m, 깊이 26.2m와 장비 구성을, 같은 조선소가 지은 174,000㎥급 배의 사진에서 상부 구조와 배관의 자리를 재어 그린 구조도입니다. 겉의 색은 선주가 공개한 사진을 따랐고 배의 이름과 장식 무늬는 뺐습니다.',
+  '탱크의 길이와 기관실 속 장비의 자리, 발전기와 펌프와 압축기의 수, 프로펠러의 크기와 날개 수, 방향타의 수, 공기 분사구의 자리는 같은 크기의 배를 참고한 추정입니다. 배기가스 재순환 장치는 이 배의 형식이 공개되지 않아 분리형으로 그렸습니다.']
+}

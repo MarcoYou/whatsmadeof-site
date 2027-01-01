@@ -10,7 +10,10 @@ import {partMesh} from '../assets/sage/desk/solid-mesh.js'
 
 // Depth-test triangles and trace each part and material separately. Both the
 // original sedan sheet and the new exterior views use this same projection.
-export function projector(T,meshes){
+// tones: steps of light and shade. A long curved hull needs more than a car, or the steps show as patches.
+// edge: width in pixels of the line that closes the gap between two colours. Without it the line is .39 units wide:
+// 8 mm on a car, half a metre on a ship.
+export function projector(T,meshes,{tones=16,edge}={}){
  const project=(x,y,z)=>[(-x-y)*Math.SQRT1_2,(-x+y-2*z)/Math.sqrt(6),(-x+y+z)/Math.sqrt(3)]
  const light=new T.Vector3(.15,.7,1).normalize()
  const eye=new T.Vector3(-1,1,1).normalize()
@@ -22,7 +25,7 @@ export function projector(T,meshes){
    const [a,b,d]=[i,i+1,i+2].map(j=>project(p.getX(j),p.getY(j),p.getZ(j)))
    normal.fromBufferAttribute(n,i)
    if(normal.dot(eye)<0)normal.negate()
-   const brightness=Math.round(16*(.53+.58*Math.max(0,light.dot(normal))+.14*Math.max(0,eye.dot(normal))))/16
+   const brightness=Math.round(tones*(.53+.58*Math.max(0,light.dot(normal))+.14*Math.max(0,eye.dot(normal))))/tones
    const color=new T.Color().fromBufferAttribute(c,i).multiplyScalar(brightness).convertLinearToSRGB()
    out.push([a,b,d,color.getHexString()])
   }
@@ -103,11 +106,11 @@ export function projector(T,meshes){
    if(ink[i+W]!==f)edge(i+W+1,i+W)
    if(ink[i-1]!==f)edge(i+W,i)
   }
-  const body={}
+  const body={},line=edge?String(Math.max(.01,Math.round(edge/res*1000)/1000)).replace(/^0/,''):'.39'
   for(const {id,hex,edges} of colors.slice(1)){
    const path=contours(edges,W,res,x0,y0)
    if(!path)continue
-   body[id]=(body[id]||'')+'<path fill="#'+hex+'" stroke="#'+hex+'" stroke-width=".39" stroke-linejoin="round" d="'+path+'"/>'
+   body[id]=(body[id]||'')+'<path fill="#'+hex+'" stroke="#'+hex+'" stroke-width="'+line+'" stroke-linejoin="round" d="'+path+'"/>'
   }
   return {body,box:[x0,y0,x1-x0,y1-y0].map(round)}
  }
