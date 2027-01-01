@@ -112,35 +112,83 @@ export function starlink(){
    barrel(70,y,20,4,.7,brass)
   }
  })
+ // End-on instruments. Angle, barrel wall and front face are shared by the
+ // mesh and the print. A stroked centreline has no silhouette in the bounds.
+ function axial(x,y,z,tracker=false){
+  const vector=(u,v,t)=>tracker?[x-t,y+u,z+v]:[x+u,y+t,z+v]
+  const ring=(t,r)=>circle(0,0,0,r,32).map(([u,v])=>vector(u,v,t))
+  return (t,length,r,col,r2=r,paint=col)=>{
+   const a=ring(t,r),b=ring(t+length,r2)
+   face(a,color(col,.62),undefined,undefined,0,false)
+   // The local camera at -70 degrees looks along negative X and positive Y.
+   for(let i=0;i<a.length;i++){
+    const j=(i+1)%a.length,angle=2*Math.PI*(i+.5)/a.length
+    const light=.76+.22*Math.sin(angle)+.06*Math.cos(angle)
+    const visible=Math.sin(angle)+(tracker?1.282:-.598)*Math.cos(angle)>0
+    const tint=color(col,light)
+    face([a[i],a[j],b[j],b[i]],col,tint,tint,.09,visible)
+   }
+   face(b,col,paint,'#42505c',.12)
+  }
+ }
  piece('L1-3',electronics,()=>{
   block(-156,10,9,15,29,10,steel)
-  wire(dark,6.4,[-157,10,14],[-177,10,14])
-  wire(steel,7,[-177,10,14],[-181,10,14])
-  wire('#17283a',5.7,[-181,10,14],[-182,10,14])
-  wire('#5087af',3.8,[-182,10,14],[-183,10,14])
+  block(-157,10,19,12,27,1,carbon)
+  bolts(-157,10,20.1,8.4,23)
+  const tube=axial(-162,10,14,true)
+  tube(0,3,7.4,carbon);tube(3,1,5.9,dark)
+  for(const t of [4,6,8,10]){tube(t,.6,6.3,carbon);tube(t+.6,1.4,5.9,dark)}
+  tube(12,5,6.1,carbon,7.4);tube(17,1,7.5,steel)
+  tube(18,.2,6.6,'#151f2c');tube(18.2,.2,5.3,'#24465e')
+  tube(18.4,.15,4.6,'#101c2a');tube(18.6,.1,3.6,'#28435c')
+  axial(-180.7,11,15.2,true)(0,.1,.75,'#acced9')
  })
- // Tank, feed and discharge. No propellant or thrust is animated in the product.
+ // The feedthroughs go from both end caps to one regulator on the same plate.
  piece('L2-0',drive,()=>{
   block(130,-24,8.5,60,73,2,steel)
+  bolts(130,-24,10.6,54,65)
   for(const x of [116,144]){
-   wire(steel,5.2,[x,-48,15.3],[x,9,15.3])
-   for(const y of [-41,-3])wire(carbon,5.65,[x,y-2,15.3],[x,y+2,15.3])
-   wire(brass,3,[x,9,16],[x,14,16])
+   for(const y of [-41,-3])block(x,y,10.5,16,5,3,carbon)
+   const tube=axial(x,-52,16)
+   tube(0,2,2.2,steel,4.6);tube(2,2,4.6,steel,5.5)
+   tube(4,5,5.5,steel)
+   for(const y of [9,47]){
+    tube(y,1,5.9,dark);tube(y+1,2,6.05,carbon);tube(y+3,1,5.9,dark)
+    tube(y+4,y===9?34:5,5.5,steel)
+   }
+   tube(56,2,5.5,steel,5.1);tube(58,2,5.1,steel,3.5)
+   tube(60,1.1,3.5,steel,2);tube(61,3,2.2,brass);tube(64,2,1.45,steel)
   }
  })
  piece('L2-1',drive,()=>{
-  for(const x of [116,144])wire(brass,1.8,[x,14,16],[x,20,16],[130,20,16],[130,34,16])
   block(130,21,10,15,12,10,carbon)
   block(130,21,20,12,9,1.4,brass,gold)
+  bolts(130,21,21.5,9,6)
+  for(const x of [116,144]){
+   wire(steel,1.15,[x,14,16],[x,18,16],[x+(x===116?2:-2),20,16],[130,20,16])
+   const s=x===116?-1:1
+   block(130+9*s,20,14,3,4,4,brass)
+   block(130+11*s,20,14.5,1.5,3,3,dark)
+  }
+  axial(130,26,16)(0,3,2.5,brass)
+  axial(130,29,16)(0,5,1.52,steel)
+  barrel(130,21,21.4,3,2,dark)
+  barrel(130,21,23.4,1.8,1,steel)
  })
  piece('L2-2',drive,()=>{
-  block(131,46,8.6,42,34,11,carbon)
-  wire(steel,11,[131,39,15],[131,74,15])
-  for(const y of [54,60,66,72])wire(dark,12,[131,y,15],[131,y+2,15])
-  wire(steel,13,[131,74,15],[131,78,15])
-  wire('#1c2937',10.7,[131,78,15],[131,79,15])
-  wire('#639eb4',7.3,[131,79,15],[131,80,15])
-  wire(dark,5,[131,80,15],[131,81,15])
+  block(131,46,8.6,42,34,4,carbon)
+  for(const x of [114,148])block(x,49,12.6,5,22,9,steel)
+  bolts(131,49,21.7,34,18)
+  const tube=axial(131,34,16)
+  tube(0,6,4,steel,8);tube(6,11,9,carbon,11)
+  tube(17,3,11,steel)
+  for(const t of [20,24,28,32,36]){tube(t,2,12,dark);tube(t+2,t===36?1:2,11,steel)}
+  tube(39,3,12.5,steel);tube(42,2,13,carbon)
+  tube(44,.6,11.7,silver);tube(44.6,.3,10,'#1a2634')
+  tube(44.9,.2,8.4,'#755e4b');tube(45.1,.2,6.6,dark)
+  tube(45.3,1.1,4.2,steel);tube(46.4,.3,3,carbon)
+  wire(brass,.68,[148,53,21.5],[148,68,22],[141,75,22])
+  axial(141,75,22)(0,6,1.4,steel)
  })
  piece('L3-0',radio,()=>{
   block(0,0,21,340,134,3,carbon)

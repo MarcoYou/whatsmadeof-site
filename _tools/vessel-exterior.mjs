@@ -3,6 +3,7 @@
 // Shapes are illustrative, not specifications for a particular yard or hull.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {gzipSync,gunzipSync} from 'node:zlib'
+import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 import {bounds} from '../assets/sage/desk/drawing.js'
 
@@ -16,10 +17,8 @@ const circle=(x,y,z,r,d=r,n=28)=>Array.from({length:n},(_,i)=>{
 })
 const twice=fn=>{fn(-1);fn(1)}
 
-function vessel(slug){
+export function vessel(slug,art){
  const moss=slug==='lng-carrier',container=slug==='port-ship'
- const file=new URL('../assets/sage/models/'+slug+'.json',import.meta.url)
- const art=JSON.parse(gunzipSync(Buffer.from(JSON.parse(readFileSync(file)).gzip,'base64')))
  const first=art.shapes.findIndex(s=>s.startsWith('<g data-vessel='))
  if(first>=0)art.shapes.length=first
  let shapes=[],ink=[],X=[],Y=[]
@@ -394,8 +393,15 @@ function vessel(slug){
  }
  const envelope=bounds(art.exterior,0)
  assert.deepEqual(bounds([...art.partial,...art.exterior],0),envelope,slug+' interior exceeds exterior framing')
+ return art
+}
+function rebuild(slug){
+ const file=new URL('../assets/sage/models/'+slug+'.json',import.meta.url)
+ const art=JSON.parse(gunzipSync(Buffer.from(JSON.parse(readFileSync(file)).gzip,'base64')))
+ vessel(slug,art)
  const doc=JSON.stringify({gzip:gzipSync(JSON.stringify(art),{level:9}).toString('base64')})
  writeFileSync(file,doc)
  console.log(slug,art.outerMesh[0].length-2,'exterior primitives',art.partialMesh.reduce((n,row)=>n+row.length-2,0),'interior primitives',doc.length,'bytes')
 }
-for(const s of ['lng-carrier','lng-membrane','port-ship'])vessel(s)
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)
+ for(const s of ['lng-carrier','lng-membrane','port-ship'])rebuild(s)

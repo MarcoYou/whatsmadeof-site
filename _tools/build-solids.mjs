@@ -21,7 +21,14 @@ for(const path of readdirSync(join(root,'products'),{recursive:true})){
  const html=load('products/'+path)
  const kind=nativeProducts.has(slug)?'native':slug==='automotive-tesla-model-s'?'sedan':html.includes('assets/diagram.js')?'detail':html.includes('assets/ai.js')?'standard':'legacy'
  let data
- if(kind==='native'){
+ const plate=kind==='standard'&&html.includes('"plate":"'+slug+'"')
+ if(plate){
+  const {drawings}=await import('./illustrations/catalogue.mjs')
+  const {sheet}=await import('./illustrations/geometry.mjs')
+  const model=JSON.parse(html.match(/const MODEL=(.+?)<\/script>/)[1])
+  const keys=model.layers.flatMap((layer,i)=>layer.parts.map((_,j)=>'L'+i+'-'+j))
+  data=drawings[slug](sheet(keys),slug).rows
+ }else if(kind==='native'){
   data=nativeProducts.get(slug).geometry().rows
  }else if(kind==='sedan'){
   const {modelS}=await import('./model-s-geometry.mjs')
@@ -33,7 +40,7 @@ for(const path of readdirSync(join(root,'products'),{recursive:true})){
   data=mod[kind](slug,html,engines[kind])
  }
  // Some Sage sheets have extra clearance for tall stacks.
- if(kind==='standard'){
+ if(kind==='standard'&&!plate){
   const src=JSON.parse(load('assets/sage/models/'+slug+'.json'))
   const {frames}=src.gzip?JSON.parse(gunzipSync(Buffer.from(src.gzip,'base64'))):src
   const heights=new Map(frames[0].map(([id,,,y])=>[id,-y]))

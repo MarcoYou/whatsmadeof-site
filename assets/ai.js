@@ -40,7 +40,15 @@ const tn=document.getElementById('tn'),ts=document.getElementById('ts');if(match
 function tip(a,b){tn.textContent=a;ts.textContent=b;}
 function resetTip(){if(state.sel){const L=LAYERS[state.sel-1];if(state.sub>=0){const s=L.subs[state.sub];tip(s.name,s.spec);}else tip(L.name,L.tip);}else tip(TN0,TS0);}
 
-function layout(){
+function originalProjection(){
+ if(MODEL.plate){
+  if(!stack.querySelector('image')){
+   const preview=el('image',{href:'assets/sage/supply/thumbs/'+MODEL.plate+'.webp?v=plates1',x:40,y:120,width:640,height:480},stack)
+   preview.setAttribute('pointer-events','none')
+   svg.setAttribute('viewBox','0 90 720 540')
+  }
+  return
+ }
  const all=MODEL.layers.flatMap((L,i)=>L.parts.flatMap((p,j)=>p.shapes.map(o=>{
    const offset=(state.ex?i*GAP:0)+(state.sel===i+1?j*SG:state.sel&&state.sel<i+1?(MODEL.layers[state.sel-1].parts.length-1)*SG+12:0)
    const {x,y,z,w,d,h}=o
@@ -53,7 +61,12 @@ function layout(){
  LAYERS.forEach((L,li)=>{const n=li+1;
   L.subs.forEach((s,si)=>{let off=state.ex?li*GAP:0;if(state.sel===n)off+=si*SG;if(state.sel&&state.sel<n)off+=(LAYERS[state.sel-1].subs.length-1)*SG+12;
    s.g.style.transform='translate(0px,'+(-off)+'px)';});
-  L.g.classList.toggle('on',state.sel===n);});
+ });
+}
+let project=originalProjection
+function layout(){
+ project(state)
+ LAYERS.forEach((L,i)=>L.g.classList.toggle('on',state.sel===i+1))
  svg.classList.toggle('dim',state.sel>0);{const asm=!state.ex&&!state.sel;svg.classList.toggle('asm',asm);document.querySelectorAll('#stack [data-op]').forEach(p=>p.setAttribute('fill',p.getAttribute(asm?'data-op':'data-tr')));}
  document.getElementById('bEx').classList.toggle('on',state.ex);document.getElementById('bCo').classList.toggle('on',!state.ex);
  document.getElementById('bAll').classList.toggle('on',state.sel===0);
@@ -64,7 +77,9 @@ function layout(){
 function select(n,si){if(n)state.ex=true;document.getElementById('ci').style.display='none';document.querySelector('.side.right').scrollTop=0;state.sel=n;state.sub=n?si:-1;layout();}
 
 /* selection overlay */
-function svgRect(node){const r=node.getBoundingClientRect(),m=svg.getScreenCTM().inverse();
+function svgRect(node){const rects=(node.fragments||[node]).map(g=>g.getBoundingClientRect())
+ const edge=(side,fn)=>fn(...rects.map(r=>r[side]))
+ const r=rects.length?{left:edge('left',Math.min),top:edge('top',Math.min),right:edge('right',Math.max),bottom:edge('bottom',Math.max)}:node.getBoundingClientRect(),m=svg.getScreenCTM().inverse();
  const a=new DOMPoint(r.left,r.top).matrixTransform(m),b=new DOMPoint(r.right,r.bottom).matrixTransform(m);return {x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y};}
 let hov=null;
 function hoverBox(node,label){if(hov){hov.remove();hov=null;}document.querySelectorAll('.row.hv').forEach(r=>r.classList.remove('hv'));
@@ -73,7 +88,7 @@ function hoverBox(node,label){if(hov){hov.remove();hov=null;}document.querySelec
  if(label){const t=el('text',{x:r.x+r.w+12,y:r.y+r.h/2+4,'font-size':11,'font-family':'Pretendard Variable, Pretendard, sans-serif','font-weight':600,fill:'#fff'},hov);t.textContent=label;
   const w=t.getComputedTextLength()+12;let x=r.x+r.w+8;const vb=svg.viewBox.baseVal;if(x+w>vb.x+vb.width-4)x=Math.max(vb.x+4,r.x-8-w);t.setAttribute('x',x+6);
   hov.insertBefore(el('rect',{x:x,y:r.y+r.h/2-9,width:w,height:18,rx:3,fill:'#1e1e1e','fill-opacity':.78}),t);}
- const hit=[...document.querySelectorAll('.row')].find(row=>{const n=+row.dataset.n;if(!n)return false;const L=LAYERS[n-1];return (row.dataset.s!==undefined?L.subs[+row.dataset.s].g:L.g)===node||(row.dataset.s===undefined&&L.g.contains(node)&&!(state.sel===n));});
+ const hit=[...document.querySelectorAll('.row')].find(row=>{const n=+row.dataset.n;if(!n)return false;const L=LAYERS[n-1];return (row.dataset.s!==undefined?L.subs[+row.dataset.s].g:L.g)===node||(row.dataset.s===undefined&&(L.g.contains(node)||L.g.fragments?.includes(node))&&!(state.sel===n));});
  if(hit)hit.classList.add('hv');}
 let selG=null;
 function selBox(r,label){if(selG){selG.remove();selG=null;}if(!r)return;selG=el('g',{},ov);
@@ -1272,14 +1287,14 @@ const DETAIL={},DNAME={},DSIZE={},DKEY={},DLINK={},LV={}
 MODEL.layers.forEach(({name,tip:desc,parts},i)=>{
  const L=layer(name,desc)
  LV[name]='l'
- parts.forEach(({name,spec,cut,shapes,level},j)=>{
+ parts.forEach(({name,spec,cut,shapes,swatch,level},j)=>{
    const key='p'+i+'_'+j
    LV[name]=level
    DKEY[name]=key
    DNAME[key]=name
    DSIZE[key]=[180,120]
    DETAIL[key]=A=>section(A,cut)
-   sub(L,name,spec,colors[shapes[0].type],g=>shapes.forEach(shape=>drawPart(g,shape)))
+   sub(L,name,spec,colors[swatch||shapes[0].type],g=>shapes?.forEach(shape=>drawPart(g,shape)))
  })
 })
 
@@ -1362,7 +1377,7 @@ function lvOf(n){if(LV[n])return LV[n];const k=Object.keys(LV).find(k=>k.endsWit
 function lvB(n){const c=lvOf(n);return c?'<span class="lv'+(c==='mat'?' mat':'')+'" title="'+LVN[c]+'">'+LVT[c]+'</span>':'';}
 const LVKEY='<li class="lvk" aria-hidden="true"><span class="lv">대</span><span class="lv">중</span><span class="lv">소</span>부품 단계<span class="lv mat">소재</span>물질</li>';
 function renderTree(){
- window.wmoParts ||= {LAYERS,state,select};
+ window.wmoParts ||= {LAYERS,state,select,installProjection(fn){project=fn;layout()}};
  let h='<li class="row'+(state.sel===0?' on':'')+' open" data-n="0" style="--d:0">'+CHV+ICF+'<span class="nm">'+esc(MODEL.title)+'</span><span class="ct">프레임</span></li>'+LVKEY;
  for(let li=LAYERS.length-1;li>=0;li--){const L=LAYERS[li],n=li+1,open=state.sel===n;
   h+='<li class="row'+(open&&state.sub<0?' on':'')+(open?' open':'')+'" data-n="'+n+'" style="--d:1">'+CHV+ICG+lvB(L.name)+'<span class="nm">'+esc(L.name)+'</span><span class="ct">'+L.subs.length+'</span></li>';
