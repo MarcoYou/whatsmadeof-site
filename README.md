@@ -100,9 +100,16 @@ node _tools/tesla-exterior.mjs
 node _tools/dgx-exterior.mjs
 node _tools/bonder-exterior.mjs
 node _tools/enclosures.mjs
+node _tools/closed-solids.mjs
+node _tools/illustrations/build.mjs
+node _tools/illustrations/details.mjs
 node _tools/assembled-thumbs.mjs
 python3 _tools/check_pages.py
 ```
+
+**교체한 도면은 마지막에 다시 생성한다.** 기존 빌드가 끝나면 `_tools/illustrations/build.mjs`로 94개 도면의 고정 화면과 회전 형상을 함께 출력한다. `_tools/illustrations/details.mjs`는 기존 정밀 도면의 확대도와 누락된 조각을 복원한다. 두 명령에 `--list`를 붙이면 대상 목록을, `--check`를 붙이면 현재 결과와의 일치 여부를 확인할 수 있다. 스타링크 단독 제품을 바꿨을 때는 `node _tools/build-product.mjs starlink`도 실행한다.
+
+교체한 94개 원본 HTML에는 제목, 설명, 단면과 부품 순서를 유지하고 이전 입체 형상은 저장하지 않는다. `?original=1`로 열어도 같은 Sage 그림을 읽는다. HTTP 서버에서 확인하며 파일을 직접 열거나 도면을 받지 못했을 때는 현재 조립 썸네일을 표시한다. 흩어져 있는 소형 부품을 따로 선택하면 개수를 유지한 채 모아 보여 주며, 장착 위치는 전체 도면에서 확인한다.
 
 홈, 제품 탐색, 종목 상세의 제품 그림은 고정 상태의 완조립 외관을 사용한다. 외관 작업을 마친 뒤 `node _tools/assembled-thumbs.mjs`로 WebP를 만들고 같은 Chromium에서 `--check`로 비교한다. 제품 키를 뒤에 붙이면 선택한 제품만 갱신한다. 제조 공정에 사용한 제품을 갱신하면 공정 그림도 함께 갱신한다. 그림을 교체할 때는 `drawing.js`의 `productPreview`와 상위 모듈의 캐시 버전을 갱신한다.
 

@@ -1,5 +1,5 @@
 import {shellKeys} from './skin.js?v=study1'
-import {orbit} from './orbit.js?v=car30'
+import {orbit} from './orbit.js?v=plates1'
 import {gapFor,stackBand} from './layer-control.js?v=depth2'
 import {assemblyPlan,ease,mix,pose} from './assembly.js?v=car30'
 import {viewport} from './viewport.js?v=hinge1'
@@ -416,7 +416,7 @@ let rocket
 export async function rocketProjection(){
  if(!rocket){
    const script=document.createElement('script')
-   script.src=new URL('../rocket.js?v=depth2',import.meta.url)
+   script.src=new URL('../rocket.js?v=plates1',import.meta.url)
    rocket=new Promise((resolve,reject)=>{
      script.onload=()=>resolve(sageRocketArt)
      script.onerror=()=>{rocket=null;reject(Error('스타십 도면을 불러오지 못했습니다.'))}
@@ -434,13 +434,16 @@ export function rocketDrawing(art){
    if(dx!=null)(solo[id]??=[]).push([id,i,x+dx,y+dy,0,0,w,h,was])
    return [id,i,x,y,0,0,w,h,was]
  }))
+ for(const [id,[svg,x,y,w,h]] of Object.entries(art.details||{})){
+   solo[id]=[[id,shapes.push(svg)-1,x,y,0,0,w,h,id]]
+ }
  // The scale reference is the standalone exterior. The two stages are
  // the same vehicle, so never duplicate the stack on the inspection sheet.
  const exterior=frames[1].filter(([key])=>key==='ref')
  const stages=frames.map(rows=>rows.filter(([key])=>key!=='ref'))
  return {frames:stages,shapes,defs:'',labels:[[],[]],exterior,solo,box:art.box,pieceSkin:true}
 }
-export const productPreview=slug=>'assets/sage/supply/thumbs/'+slug+'.webp?v='+(slug==='space-starship'?'pair2':['ships1','study1'].includes(sageCatalogue.artVersion(slug))?sageCatalogue.artVersion(slug):'whole1')
+export const productPreview=slug=>'assets/sage/supply/thumbs/'+slug+'.webp?v='+(slug==='space-starship'?'pair2':['ships1','study1'].includes(sageCatalogue.artVersion(slug))?sageCatalogue.artVersion(slug):'whole1')+'&plate=1'
 export function processDiagram(host,nodes,pick,initialPart){
  const keys=Object.keys(nodes).filter(k=>k!=='root')
  const source=k=>productPreview(k?nodes[k].links[0]:'battery-process')

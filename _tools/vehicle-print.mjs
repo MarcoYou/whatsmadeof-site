@@ -12,9 +12,9 @@ const round=v=>Math.round(v*100)/100
 // tones, edge: see projector.
 // sheet: pixels for the longer side of a small part shown alone. Small machinery needs more.
 // turns: parts whose face looks away from the reader, and the side (degrees) to print them from.
-export function printVehicle(rows,{shell=['L7-0','L7-1','L7-2'],turns={},sequence,detail=6,sheet=420,tones,edge}={}){
+export function printVehicle(rows,{shell=['L7-0','L7-1','L7-2'],turns={},outerMesh=[],omitOccluded=false,sequence,detail=6,sheet=420,tones,edge}={}){
  if(!globalThis.THREE)runInThisContext(readFileSync(new URL('../vendor/three-r147.js',import.meta.url),'utf8'))
- const T=globalThis.THREE,meshes=rows.map(row=>partMesh(T,row,new T.MeshBasicMaterial()))
+ const T=globalThis.THREE,meshes=[...rows,...outerMesh].map(row=>partMesh(T,row,new T.MeshBasicMaterial()))
  const {project,faces,sheets,bake}=projector(T,meshes,{tones,edge})
  const shapes=[],seen=new Map(),frames=[[],[]],solo={}
  const shape=s=>{if(!seen.has(s))seen.set(s,shapes.push(s)-1);return seen.get(s)}
@@ -58,10 +58,17 @@ export function printVehicle(rows,{shell=['L7-0','L7-1','L7-2'],turns={},sequenc
   const held=new Set(solo[k].map(r=>r[0]))
   solo[k].unshift(...frames[0].filter(r=>r[0].split('-')[0]===k&&!held.has(r[0])))
  }
- const seated=all.filter(i=>!isShell(i)),inside=bake(seated,10).body,closed=bake(all,12).body
+ // Some studies only name working parts. Keep the unlabelled enclosure on
+ // the assembled silhouette without adding it to any standalone component.
+ const casing=outerMesh.map((_,i)=>all.length+i)
+ const seated=all.filter(i=>!isShell(i)),inside=bake(seated,10).body,closed=bake([...all,...casing],12).body
  const row=(i,body)=>[rows[i][0],shape(body||''),0,0,...parts[i].box]
- const partial=seated.map(i=>row(i,inside[i]))
- frames[1]=[...partial,...all.filter(isShell).map(i=>row(i,closed[i]))]
+ // For non-vehicle studies the placement plan comes from the exploded
+ // frame. A fully occluded underside has no ink or hit target at rest.
+ const visible=(ids,ink)=>omitOccluded?ids.filter(i=>ink[i]):ids
+ const partial=visible(seated,inside).map(i=>row(i,inside[i]))
+ frames[1]=[...partial,...visible(all.filter(isShell),closed).map(i=>row(i,closed[i]))]
  const exterior=all.filter(i=>closed[i]).map(i=>row(i,closed[i]))
- return {shapes,defs:'',frames,solo,exterior,partial,skinKeys:shell,...(sequence&&{sequence}),turns:Object.fromEntries(Object.entries(turns).map(([k,yaw])=>[k,[yaw,Math.atan(Math.SQRT1_2)*180/Math.PI]]))}
+ for(const i of casing)if(closed[i])exterior.push([outerMesh[i-rows.length][0],shape(closed[i]),0,0,...bake([i],4).box])
+ return {...(outerMesh.length&&{outerMesh}),shapes,defs:'',frames,solo,exterior,partial,skinKeys:shell,...(sequence&&{sequence}),turns:Object.fromEntries(Object.entries(turns).map(([k,yaw])=>[k,[yaw,Math.atan(Math.SQRT1_2)*180/Math.PI]]))}
 }

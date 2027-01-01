@@ -78,7 +78,7 @@ const sageCatalogue=(()=>{
     const stages=slug===process, starship=slug==="space-starship"
     const [data,art]=await Promise.all([
       page(slug,signal),
-      stages||starship?null:customArt||loadJson(base+'models/'+slug+'.json?v='+artVersion(slug),signal)
+      stages||starship?null:customArt||loadJson(base+'models/'+slug+'.json?v='+artVersion(slug)+'&plate=1',signal)
     ])
     const {page:info,companies}=data
     const {nodes,title,sector}=info
@@ -236,6 +236,6 @@ const sageCatalogue=(()=>{
     }
     return {select,zoom,reset,separate}
   }
-  const solid=(slug,signal)=>loadJson(base+'solids/'+slug+'.json?v='+(updated.get(slug)??(revised.has(slug)?'layers3':'orbit1')),signal)
+  const solid=(slug,signal)=>loadJson(base+'solids/'+slug+'.json?v='+(updated.get(slug)??(revised.has(slug)?'layers3':'orbit1'))+'&plate=1',signal)
   return {load,key,page,artVersion,solid}
 })()

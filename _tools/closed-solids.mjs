@@ -90,9 +90,29 @@ function solder(y,right){
  return faces.map(([kind,color,...v])=>[kind,color,...v.map(round)])
 }
 save('ai-mlcc',art=>{
- const board=load('solids','ai-mlcc').filter(([key])=>/^L0-[0-2]$/.test(key)).map(([key,,...shapes])=>[key,[0,0,0],...shapes])
+ // The cover and tin electrodes are ghosted in the inspection view.
+ // Keep the alternating electrode and dielectric layers behind them.
+ // Side margins and loose end caps use unfolded coordinates.
+ const source=load('solids','ai-mlcc')
+ // ai-mlcc.html lifts the last three sheets by 40 units each in the
+ // exploded print. The end margins give the exact electrode planes.
+ const levels=source.find(([key])=>key==='L2-3').slice(2).map(s=>s[4]).sort((a,b)=>a-b)
+ assert.equal(levels.length,14)
+ const seat=([type,ink,x,y,z,...rest])=>{
+  const k=levels.findIndex(h=>h>=z)
+  assert(k>=0&&type==='b')
+  return [type,ink,x,y,+(z-Math.max(0,k-10)*40).toFixed(3),...rest]
+ }
+ const stack=source.filter(([key])=>/^L[12]-/.test(key)).map(([key,,...shapes])=>
+  [key,[0,0,0],...key==='L1-0'?shapes:shapes.map(seat)])
+ const layers=stack.slice(1,4).flatMap(row=>row.slice(2)).sort((a,b)=>a[4]-b[4])
+ for(const [i,layer] of layers.entries()){
+  const next=layers[i+1]?.[4]??118
+  assert(Math.abs(layer[4]+layer[7]-next)<.002,'MLCC dielectric gap')
+ }
+ const board=source.filter(([key])=>/^L0-[0-2]$/.test(key)).map(([key,,...shapes])=>[key,[0,0,0],...shapes])
  const metal='#c9ccd0',ceramic='#6b4e38'
  const ends=y=>[...bar(2,48,[y,8,y+100,127,9],metal),...bar(152,198,[y,8,y+100,127,9],metal)]
  const body=y=>bar(46,154,[y+4,12,y+96,123,5],ceramic)
- art.partialMesh=[...board,['L0-3',[0,0,0],...[-200,0].flatMap(y=>[...solder(y,false),...solder(y,true)])],['L0-4',[0,0,0],...ends(-200),...body(-200)],['L5-3',[0,0,0],...ends(0)],['L4-0',[0,0,0],...body(0)]]
+ art.partialMesh=[...board,...stack,['L0-3',[0,0,0],...[-200,0].flatMap(y=>[...solder(y,false),...solder(y,true)])],['L0-4',[0,0,0],...ends(-200),...body(-200)],['L5-3',[0,0,0],...ends(0)],['L4-0',[0,0,0],...body(0)]]
 })

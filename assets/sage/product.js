@@ -81,10 +81,16 @@
   }
   // Reuse only visible layers. Fragments follow their original paint order.
   // Clones have no document IDs, handlers, active transforms, or selection UI.
+  let artThumbnail
   function thumbnail(slot,i) {
     const layer=LAYERS[i]
     const vector=document.createElementNS('http://www.w3.org/2000/svg','svg')
     vector.setAttribute('aria-hidden','true')
+    if(artThumbnail){
+      artThumbnail(vector,i)
+      slot.replaceChildren(vector)
+      return
+    }
     const nodes=layer.gs?.length ? layer.gs.filter(g=>!g.classList.contains('o-asm')).map(g=>g.firstElementChild) :
       layer.g instanceof SVGElement ? [layer.g] : layer.subs.flatMap(s=>s.frags||s.g?.frags||[s.g])
     for(const n of nodes) {
@@ -124,4 +130,12 @@
     bar.prepend(home)
   }
   sync()
+  if(api.installProjection&&/^https?:$/.test(location.protocol)){
+    const slug=location.pathname.split('/').pop().replace(/\.html$/,'')
+    import('./archive-art.js?v=plates1').then(m=>m.archiveArt(slug,api)).then(render=>{
+      if(!render)return
+      artThumbnail=render
+      panel.slots.forEach((slot,i)=>{if(slot.hasChildNodes())thumbnail(slot,i)})
+    }).catch(()=>{/* Keep the local preview on an unavailable connection. */})
+  }
 })()

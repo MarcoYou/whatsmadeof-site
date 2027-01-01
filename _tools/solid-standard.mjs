@@ -3,7 +3,7 @@
 import {createHash} from 'node:crypto'
 import {runInNewContext} from 'node:vm'
 
-const approved='762a774fbcc3d83b374a77f45216973542e72a1127caf1ae9c640605e1255684'
+const approved='611c13205204d8caeeed51c4e04624a7cdec3d4c1f24aed799eeab4c9685bf09'
 const tau=2*Math.PI
 const shade=(c,k)=>'#'+c.slice(1,7).match(/../g).map(s=>Math.min(255,Math.round(parseInt(s,16)*k)).toString(16).padStart(2,'0')).join('')
 const ring=(n,at)=>Array.from({length:n},(_,i)=>at(i*tau/n))

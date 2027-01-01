@@ -91,9 +91,11 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
   // The closed Spark exposes the bottom plate, rear connectors and outer casing.
   // Keep subpixel cooling fins from bleeding through its opaque lid at a tilt.
   const closedSpark=spark&&seated&&!sectioned
+  const detail=!!art.soloMesh?.[selected]
   for(const mesh of parts){
    const {key,delta,center,half}=mesh.userData
    mesh.visible=(!selected||holds(selected,key))&&
+    (mesh.userData.focusOnly?selected===key:!detail)&&
     (!closedSpark||/^(L4-3|L8-[03])$/.test(key)||key==='L8-4'&&center.z-half.z<5)&&
     (!mesh.userData.skin||seated)&&
     (!art.replacePanels?.includes(key)||!seated||mesh.userData.skin)&&
@@ -380,10 +382,11 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
    Object.assign(shellMaterial,{transparent:true,opacity:.5,depthWrite:false,depthFunc:T.EqualDepth,forceSinglePass:true})
    if(rocket)shellMaterial.uniforms.alpha.value=.5
    const bounds=[new T.Box3(),new T.Box3()]
-   function add(row,skin=false,seated=false,leaf=0){
+   function add(row,skin=false,seated=false,leaf=0,focusOnly=false){
     const mesh=partMesh(T,row,material)
-    Object.assign(mesh.userData,{skin,seated,leaf})
+    Object.assign(mesh.userData,{skin,seated,leaf,focusOnly})
     parts.push(mesh);scene.add(mesh)
+    if(focusOnly)return
     const box=mesh.geometry.boundingBox
     bounds[0].union(box)
     if(!skin&&!seated)bounds[1].union(box.clone().translate(mesh.userData.delta))
@@ -401,6 +404,13 @@ export function orbit(host,slug,{aligned,interrupt,original,quiet,projection,rep
    }
    if(partialMesh)for(const row of partialMesh)add(row,false,true)
    if(!car)for(const row of outerMesh)add(row,true)
+   // Only the single-part inspection sheet uses these local coordinates.
+   // Keep the parent assembly bounds and the original picking key.
+   for(const row of Object.values(art.soloMesh||{}))add(row,false,false,0,true)
+   for(const [key,bed] of Object.entries(art.soloSupport||{})){
+    const offset=rows.find(r=>r[0]===key)[1]
+    add([key,offset,...bed],false,false,0,true)
+   }
    // Use the print's muted contour on structural edges. Skip tiny hardware
    // and dense meshes where linework would obscure the drawing's colours.
    if(!rocket){
